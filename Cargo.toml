@@ -9,7 +9,7 @@ ashpd = { version = "0.14.0", features = ["background", "gtk4", "location", "tra
 chrono = "0.4.44"
 dirs = "7.0.0"
 gdk4 = "0.11"
-gettext-rs = { version = "0.8.0", features = ["gettext-system"] }
+gettext-rs = { version = "0.9.0", features = ["gettext-system"] }
 glib = { version = "0.22.7", features = ["v2_68"] }
 gtk = { version = "0.11.2", package = "gtk4", features = ["v4_24"] }
 ksni = "0.3.4"
@@ -20,7 +20,7 @@ lru = "0.19.0"
 parking_lot = "0.13.0"
 blake3 = "1.8.5"
 url = "2.5.8"
-notify = "8.2.0"
+notify = "9.0.0"
 num_cpus = "1.17.0"
 phf = { version = "0.14.0", features = ["macros"] }
 oo7 = { version = "0.7.1", default-features = false, features = [
@@ -51,7 +51,7 @@ tokio = { version = "1.52.1", features = [
     "process",
     "signal",
 ] }
-flexi_logger = "0.31.8"
+flexi_logger = "0.32.0"
 base64 = "0.23"
 # Reads photos' ICC colour profiles and converts the ones GTK can't describe.
 lcms2 = "6.2.0"
@@ -87,7 +87,7 @@ psd = "0.3.5"
 tempfile = "3.27.0"
 gstreamer = "0.25.4"
 gstreamer-play = "0.25.0"
-qrcode = { version = "0.14.1", default-features = false }
+qrcode = { version = "0.15.0", default-features = false }
 
 [dev-dependencies]
 
