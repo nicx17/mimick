@@ -51,6 +51,10 @@ fn load_jxl_render(path: &std::path::Path) -> Option<jxl_oxide::Render> {
     }
 }
 
+// Lazily load system fonts once across all SVG decodes rather than re-scanning fontconfig per file.
+static SVG_FONT_RESOLVER: std::sync::LazyLock<resvg::usvg::FontdbResolver> =
+    std::sync::LazyLock::new(resvg::usvg::FontdbResolver::system);
+
 pub(super) fn decode_svg_texture(path: &std::path::Path) -> Option<gdk4::Texture> {
     let bytes = match std::fs::read(path) {
         Ok(bytes) => bytes,
@@ -60,8 +64,12 @@ pub(super) fn decode_svg_texture(path: &std::path::Path) -> Option<gdk4::Texture
         }
     };
     let opt = resvg::usvg::Options::default();
+    let resolvers = resvg::usvg::Resolvers {
+        font: &*SVG_FONT_RESOLVER,
+        ..resvg::usvg::Resolvers::default()
+    };
     let prepared = inject_missing_xmlns(&bytes);
-    let tree = match resvg::usvg::Tree::from_data(&prepared, &opt) {
+    let tree = match resvg::usvg::Tree::from_data(&prepared, &opt, &resolvers) {
         Ok(tree) => tree,
         Err(err) => {
             log::warn!("SVG parse failed for {}: {}", path.display(), err);

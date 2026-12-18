@@ -5,7 +5,12 @@ edition = "2024"
 license = "GPL-3.0-or-later"
 
 [dependencies]
-ashpd = { version = "0.14.0", features = ["background", "gtk4", "location", "trash"] }
+ashpd = { version = "0.14.0", features = [
+    "background",
+    "gtk4",
+    "location",
+    "trash",
+] }
 chrono = "0.4.44"
 dirs = "7.0.0"
 gdk4 = "0.11"
@@ -14,7 +19,10 @@ glib = { version = "0.22.7", features = ["v2_68"] }
 gtk = { version = "0.11.2", package = "gtk4", features = ["v4_24"] }
 ksni = "0.3.4"
 libadwaita = { version = "0.9.1", features = ["v1_10"] }
-shumate = { version = "0.8.1", package = "libshumate", features = ["v1_7", "gtk_v4_18"] }
+shumate = { version = "0.8.1", package = "libshumate", features = [
+    "v1_7",
+    "gtk_v4_18",
+] }
 log = "0.4.29"
 lru = "0.19.0"
 parking_lot = "0.13.0"
@@ -70,7 +78,7 @@ libheif-rs = { version = "3.0.0", default-features = false, features = [
 jxl-oxide = "0.12.5"
 
 rsraw-sys = "0.1.1"
-resvg = { version = "0.50.0", default-features = false, features = [
+resvg = { version = "0.51.0", default-features = false, features = [
     "text",
     "system-fonts",
     "raster-images",
@@ -99,7 +107,7 @@ opt-level = "z"   # Optimise for binary size (less code = less mapped pages)
 codegen-units = 1 # Full whole-program optimisation
 lto = true        # Link-Time Optimisation – dead code is stripped at link time
 panic = "abort"
-strip = true # Strip debug symbols from the final binary
+strip = true      # Strip debug symbols from the final binary
 
 [lints.clippy]
 cognitive_complexity = "warn"
