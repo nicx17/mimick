@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [9.15.4] - 2026-12-19
+
+### Added
+
+- Added Immich `v4.0.0` API compatibility while preserving `v3.x` support (#359):
+  - Sent `PATCH` with `404`/`405` fallback to `PUT` on `/api/assets`, `/api/assets/{id}`, `/api/memories/{id}`, `/api/people/{id}`, `/api/stacks/{id}`, and `/api/tags/{id}` (including upload timezone fixups).
+  - Resolved the current user's UUID in `leave_album` instead of passing the removed `"me"` shortcut (`DELETE /api/albums/{id}/user/{userId}`).
+  - Deserialized newly nullable `v4` string fields as empty strings (`LibraryAlbum.description`, `AlbumUserInfo.name`, `UserSummary.name`, `Person.name`, `Account.{name, profile_image_path}`, `Session.{device_os, device_type}`).
+
+### Changed
+
+- Updated dependencies (`gettext-rs`, `notify`, `flexi_logger`, `qrcode`) and bundled `libshumate` to `1.7.1`, with Flatpak external data checker configuration (#353).
+- Updated GitHub Actions workflows (#346, #351).
+
+### Fixed
+
+- Fixed `oo7` keyring D-Bus handshake failures on systems with `xdg-dbus-proxy < 0.1.6` (such as Linux Mint Cinnamon) by pinning `ashpd` to `0.13.13` and `oo7` to `0.6.0` on `zbus 5.19.0` (#350, #359).
+- Fixed a crash when refreshing on Explore after visiting the timeline by closing the active timeline before loading Explore (#355, #359).
+- Replaced the embedded `5634×5634` PNG inside the app icon SVGs with the `512×512` PNG across all three copies (`757 KB` → `56 KB`), removing ~300 MB of resident memory when opening the library window (#356, #359).
+
 ## [9.15.3] - 2026-11-18
 
 ### Added

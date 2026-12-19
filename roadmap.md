@@ -101,6 +101,12 @@ Per-release highlights and live open issues are on the [roadmap page](https://mi
 - [x] **AUR Package** — `mimick` on the Arch User Repository (#295).
 - [x] **AppImages** — x86_64 and aarch64 AppImages attached to each release (#295).
 
+### 9.15.4 Immich v4 Compatibility & Bug Fixes
+- [x] **Immich v4.0.0 API Compatibility** — `PATCH` with `PUT` fallback for `v3.x`, UUID lookup when leaving shared albums, and handling for newly nullable `v4` string fields (#359).
+- [x] **Keyring Compatibility (`zbus 5`)** — Pinned `ashpd` (`0.13.13`) and `oo7` (`0.6.0`) to keep the `xdg-dbus-proxy < 0.1.6` handshake workaround (#350, #359).
+- [x] **Memory & Crash Fixes** — Shrank the app icon SVG from an embedded `5634×5634` PNG to `512×512` (~300 MB RAM saved on window open) and fixed the Explore refresh crash after visiting the timeline (#355, #356, #359).
+- [x] **Dependencies & Packaging** — Updated Cargo dependencies, bundled `libshumate` `1.7.1`, and configured Flatpak external data checking (#353).
+
 ### 9.15.3 Proxy Headers & Enhancements
 - [x] **Custom Proxy Headers** — Route-scoped HTTP headers for Cloudflare Access service tokens and reverse proxies, with secure keyring storage, UI manager, and live testing (#341, #344).
 - [x] **Complete Localization** — Updated all 21 languages to 100% coverage (1,486 strings each) with gettext plural support (#344).
@@ -137,7 +143,7 @@ Per-release highlights and live open issues are on the [roadmap page](https://mi
 
 Finished on `main` and coming in the next release (see the Unreleased section of [CHANGELOG.md](CHANGELOG.md)).
 
-Nothing merged yet since 9.15.3.
+Nothing merged yet since 9.15.4.
 
 ---
 
