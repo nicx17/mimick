@@ -118,6 +118,18 @@
   </keywords>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="9.15.4" date="2026-12-19">
+      <description translate="no">
+        <p>Immich v4.0.0 compatibility, memory fix, and stability updates</p>
+        <ul>
+          <li>Added Immich v4.0.0 API compatibility while keeping v3.x fallback.</li>
+          <li>Pinned ashpd and oo7 to zbus 5 to fix keyring handshake errors on older xdg-dbus-proxy versions.</li>
+          <li>Fixed a crash when refreshing on Explore after visiting the timeline.</li>
+          <li>Shrank the app icon SVG from an embedded 5634x5634 PNG to 512x512, cutting memory usage by ~300 MB when opening the library window.</li>
+          <li>Updated dependencies and bundled libshumate to 1.7.1.</li>
+        </ul>
+      </description>
+    </release>
     <release version="9.15.3" date="2026-11-18">
       <description translate="no">
         <p>Custom reverse proxy headers</p>

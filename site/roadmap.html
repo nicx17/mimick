@@ -62,7 +62,7 @@
             <span class="stat-label">Highlights shipped</span>
           </div>
           <div class="stat reveal">
-            <span class="stat-value">9.15.3</span>
+            <span class="stat-value">9.15.4</span>
             <span class="stat-label">Latest release</span>
           </div>
         </section>
@@ -98,7 +98,7 @@
 
         <section id="in-pipeline" class="roadmap-section" aria-labelledby="in-pipeline-title">
           <h2 id="in-pipeline-title">In pipeline</h2>
-          <p class="section-note">Nothing merged yet since 9.15.3.</p>
+          <p class="section-note">Nothing merged yet since 9.15.4.</p>
         </section>
 
         <section id="shipped" class="roadmap-section" aria-labelledby="shipped-title">
@@ -109,6 +109,18 @@
           </p>
 
           <ol class="timeline">
+            <li class="release reveal">
+              <div class="release-head">
+                <span class="release-version">9.15.4</span>
+                <span class="release-date">December 2026</span>
+              </div>
+              <ul class="release-items">
+                <li>Immich v4.0.0 API compatibility with v3.x fallback <a href="https://github.com/nicx17/mimick/pull/359">#359</a></li>
+                <li>Fixed keyring handshake failures on older <code>xdg-dbus-proxy</code> by pinning <code>ashpd</code> and <code>oo7</code> to <code>zbus 5</code> <a href="https://github.com/nicx17/mimick/issues/350">#350</a> <a href="https://github.com/nicx17/mimick/pull/359">#359</a></li>
+                <li>Fixed Explore refresh crash and cut ~300 MB RAM by replacing the 5634&times;5634 embedded app icon PNG with 512&times;512 <a href="https://github.com/nicx17/mimick/issues/355">#355</a> <a href="https://github.com/nicx17/mimick/issues/356">#356</a> <a href="https://github.com/nicx17/mimick/pull/359">#359</a></li>
+                <li>Updated dependencies and bundled <code>libshumate</code> 1.7.1 <a href="https://github.com/nicx17/mimick/pull/353">#353</a></li>
+              </ul>
+            </li>
             <li class="release reveal">
               <div class="release-head">
                 <span class="release-version">9.15.3</span>
