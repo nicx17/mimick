@@ -1,4 +1,4 @@
-use super::*;
+use super::{Account, LibraryAlbum, Person, Session, UserSummary, is_method_fallback_status};
 
 #[test]
 fn method_fallback_matches_only_404_and_405() {
