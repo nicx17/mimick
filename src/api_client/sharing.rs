@@ -79,7 +79,8 @@ impl ImmichApiClient {
     }
 
     pub async fn leave_album(&self, album_id: &str) -> Result<(), String> {
-        self.remove_album_user(album_id, "me").await
+        let user_id = self.fetch_current_user_id().await?;
+        self.remove_album_user(album_id, &user_id).await
     }
 
     pub async fn remove_album_user(&self, album_id: &str, user_id: &str) -> Result<(), String> {

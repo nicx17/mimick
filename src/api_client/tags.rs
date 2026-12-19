@@ -93,9 +93,7 @@ impl ImmichApiClient {
 
     async fn update_tag(&self, tag_id: &str, body: serde_json::Value) -> Result<Tag, String> {
         let path = format!("/api/tags/{tag_id}");
-        let resp = self
-            .send_json(reqwest::Method::PUT, &path, Some(body))
-            .await?;
+        let resp = self.send_patch_or_put(&path, body).await?;
         resp.json().await.map_err(|err| err.to_string())
     }
 

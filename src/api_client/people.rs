@@ -29,9 +29,7 @@ impl ImmichApiClient {
     ) -> Result<(), String> {
         let body = serde_json::to_value(update).map_err(|err| err.to_string())?;
         let path = format!("/api/people/{person_id}");
-        self.send_json(reqwest::Method::PUT, &path, Some(body))
-            .await
-            .map(|_| ())
+        self.send_patch_or_put(&path, body).await.map(|_| ())
     }
 
     pub async fn fetch_person(&self, person_id: &str) -> Result<Person, String> {

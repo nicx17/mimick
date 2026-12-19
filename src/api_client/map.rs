@@ -169,7 +169,7 @@ impl ImmichApiClient {
         longitude: f64,
     ) -> Result<(), String> {
         let body = serde_json::json!({ "ids": ids, "latitude": latitude, "longitude": longitude });
-        self.send_json(reqwest::Method::PUT, "/api/assets", Some(body))
+        self.send_patch_or_put("/api/assets", body)
             .await
             .map(|_| ())
     }
