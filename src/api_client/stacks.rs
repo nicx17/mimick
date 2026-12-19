@@ -31,13 +31,9 @@ impl ImmichApiClient {
 
     pub async fn set_stack_cover(&self, id: &str, asset_id: &str) -> Result<(), String> {
         let body = serde_json::json!({ "primaryAssetId": asset_id });
-        self.send_json(
-            reqwest::Method::PUT,
-            &format!("/api/stacks/{id}"),
-            Some(body),
-        )
-        .await
-        .map(|_| ())
+        self.send_patch_or_put(&format!("/api/stacks/{id}"), body)
+            .await
+            .map(|_| ())
     }
 
     /// Takes one photo out; Immich deletes the stack once fewer than two remain.

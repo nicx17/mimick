@@ -313,6 +313,24 @@ impl ImmichApiClient {
         Ok(resp)
     }
 
+    /// Send a JSON update using `PATCH` (Immich v4+), falling back to `PUT` on
+    /// `404`/`405` so Immich v3 servers continue to work.
+    pub(super) async fn send_patch_or_put(
+        &self,
+        path: &str,
+        body: serde_json::Value,
+    ) -> Result<reqwest::Response, String> {
+        match self
+            .send_json(reqwest::Method::PATCH, path, Some(body.clone()))
+            .await
+        {
+            Err(err) if is_method_fallback_status(&err) => {
+                self.send_json(reqwest::Method::PUT, path, Some(body)).await
+            }
+            result => result,
+        }
+    }
+
     /// Retrieve the route label (LAN/WAN) for the currently active connection URL.
     pub async fn active_route_label(&self) -> Option<String> {
         let conn = self.active_connection.read().clone()?;
@@ -521,7 +539,22 @@ impl ImmichApiClient {
     }
 }
 
+fn is_method_fallback_status(err: &str) -> bool {
+    err.starts_with("HTTP 404") || err.starts_with("HTTP 405")
+}
+
+/// Deserializes a JSON string field, treating `null` (Immich v4+) as empty.
+pub(super) fn null_as_empty<'de, D>(deserializer: D) -> Result<String, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    use serde::Deserialize;
+    Ok(Option::<String>::deserialize(deserializer)?.unwrap_or_default())
+}
+
 #[cfg(test)]
 mod header_tests;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod v4_tests;

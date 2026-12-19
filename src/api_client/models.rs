@@ -23,7 +23,7 @@ pub struct LibraryAlbum {
     #[serde(rename = "endDate", default)]
     pub end_date: Option<String>,
     /// User description of the album.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::null_as_empty")]
     pub description: String,
     /// Users associated with this album (owner + editors + viewers).
     /// In Immich v3 the top-level `ownerId` was removed; ownership is now
@@ -84,8 +84,8 @@ pub struct AlbumUser {
 pub struct AlbumUserInfo {
     /// Unique user identifier.
     pub id: String,
-    /// Display name (absent in some older album list responses).
-    #[serde(default)]
+    /// Display name (absent in some older album list responses, nullable in Immich v4+).
+    #[serde(default, deserialize_with = "super::null_as_empty")]
     pub name: String,
     #[serde(default)]
     pub email: String,
@@ -95,7 +95,7 @@ pub struct AlbumUserInfo {
 #[derive(Debug, Clone, serde::Deserialize, PartialEq, Eq)]
 pub struct UserSummary {
     pub id: String,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::null_as_empty")]
     pub name: String,
     #[serde(default)]
     pub email: String,
@@ -400,7 +400,7 @@ pub struct Person {
     /// Unique identifier of the person.
     pub id: String,
     /// Name assigned to the person.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::null_as_empty")]
     pub name: String,
     #[serde(default, rename = "isHidden")]
     pub is_hidden: bool,
@@ -583,7 +583,7 @@ pub struct AlbumUpdate {
     pub is_activity_enabled: Option<bool>,
 }
 
-/// Editable asset fields for `PUT /api/assets/{id}`; `None` fields are left unchanged.
+/// Editable asset fields for `PATCH /api/assets/{id}` (Immich v4+) or `PUT` (v3); `None` fields are left unchanged.
 #[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AssetUpdate {

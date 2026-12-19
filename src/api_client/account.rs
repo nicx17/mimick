@@ -7,12 +7,12 @@ use super::ImmichApiClient;
 #[serde(rename_all = "camelCase")]
 pub struct Account {
     pub id: String,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::null_as_empty")]
     pub name: String,
     #[serde(default)]
     pub email: String,
     /// Empty when there's no profile picture.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::null_as_empty")]
     pub profile_image_path: String,
 }
 
@@ -21,9 +21,13 @@ pub struct Account {
 #[serde(rename_all = "camelCase")]
 pub struct Session {
     pub id: String,
-    #[serde(default, rename = "deviceOS")]
+    #[serde(
+        default,
+        rename = "deviceOS",
+        deserialize_with = "super::null_as_empty"
+    )]
     pub device_os: String,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::null_as_empty")]
     pub device_type: String,
     #[serde(default)]
     pub app_version: Option<String>,

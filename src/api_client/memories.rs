@@ -73,13 +73,9 @@ impl ImmichApiClient {
 
     pub async fn mark_memory_seen(&self, id: &str, at: &str) -> Result<(), String> {
         let body = serde_json::json!({ "seenAt": at });
-        self.send_json(
-            reqwest::Method::PUT,
-            &format!("/api/memories/{id}"),
-            Some(body),
-        )
-        .await
-        .map(|_| ())
+        self.send_patch_or_put(&format!("/api/memories/{id}"), body)
+            .await
+            .map(|_| ())
     }
 
     pub async fn remove_memory_assets(&self, id: &str, asset_ids: &[String]) -> Result<(), String> {

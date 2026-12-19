@@ -15,7 +15,7 @@ pub(super) fn mime_for_path(path: &Path) -> &'static str {
     crate::media_kinds::mime_for_path(path)
 }
 
-/// Make a PUT request to the server to update the timezone offset of a specific asset.
+/// Make a PATCH (Immich v4+) or fallback PUT (Immich v3) request to update an asset's timezone.
 pub(super) async fn apply_asset_timezone_fixup(
     client: &Client,
     api_key: &str,
@@ -30,16 +30,23 @@ pub(super) async fn apply_asset_timezone_fixup(
         "timeZone": time_zone,
     });
 
-    let mut req = client
-        .put(&url)
-        .header("x-api-key", api_key)
-        .header("Accept", "application/json");
+    let send = |method: reqwest::Method| {
+        let mut req = client
+            .request(method, &url)
+            .header("x-api-key", api_key)
+            .header("Accept", "application/json");
+        for (name, val) in custom_headers {
+            req = req.header(name, val);
+        }
+        req.json(&body).send()
+    };
 
-    for (name, val) in custom_headers {
-        req = req.header(name, val);
-    }
+    let result = match send(reqwest::Method::PATCH).await {
+        Ok(resp) if matches!(resp.status().as_u16(), 404 | 405) => send(reqwest::Method::PUT).await,
+        other => other,
+    };
 
-    match req.json(&body).send().await {
+    match result {
         Ok(resp) if resp.status().is_success() => {
             log::debug!("Updated timezone for asset {} to {}", asset_id, time_zone);
         }

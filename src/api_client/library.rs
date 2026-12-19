@@ -349,37 +349,21 @@ impl ImmichApiClient {
 
     /// Update an asset's description, capture date, or favorite flag.
     pub async fn update_asset(&self, asset_id: &str, update: &AssetUpdate) -> Result<(), String> {
-        let base_url = self.require_active_url().await?;
-        let url = format!("{}/api/assets/{}", base_url, asset_id);
-        match self
-            .authorized_request(reqwest::Method::PUT, &url)
-            .header("Accept", "application/json")
-            .timeout(Duration::from_secs(15))
-            .json(update)
-            .send()
-            .await
-        {
-            Ok(resp) if resp.status().is_success() => {
-                self.clear_issue().await;
-                Ok(())
-            }
-            Ok(resp) => Err(format!("HTTP {}", resp.status())),
-            Err(err) => Err(err.to_string()),
-        }
+        let path = format!("/api/assets/{asset_id}");
+        let body = serde_json::to_value(update).map_err(|err| err.to_string())?;
+        self.send_patch_or_put(&path, body).await.map(|_| ())
     }
 
     pub async fn set_asset_rating(&self, asset_id: &str, rating: Option<u8>) -> Result<(), String> {
         let path = format!("/api/assets/{asset_id}");
         let body = serde_json::json!({ "rating": rating });
-        self.send_json(reqwest::Method::PUT, &path, Some(body))
-            .await
-            .map(|_| ())
+        self.send_patch_or_put(&path, body).await.map(|_| ())
     }
 
     /// Favorite or unfavorite many assets in one request.
     pub async fn set_assets_favorite(&self, ids: &[String], favorite: bool) -> Result<(), String> {
         let body = serde_json::json!({ "ids": ids, "isFavorite": favorite });
-        self.send_json(reqwest::Method::PUT, "/api/assets", Some(body))
+        self.send_patch_or_put("/api/assets", body)
             .await
             .map(|_| ())
     }
@@ -391,7 +375,7 @@ impl ImmichApiClient {
         description: &str,
     ) -> Result<(), String> {
         let body = serde_json::json!({ "ids": ids, "description": description });
-        self.send_json(reqwest::Method::PUT, "/api/assets", Some(body))
+        self.send_patch_or_put("/api/assets", body)
             .await
             .map(|_| ())
     }
@@ -402,19 +386,15 @@ impl ImmichApiClient {
         visibility: &str,
     ) -> Result<(), String> {
         let body = serde_json::json!({ "ids": asset_ids, "visibility": visibility });
-        self.send_json(reqwest::Method::PUT, "/api/assets", Some(body))
+        self.send_patch_or_put("/api/assets", body)
             .await
             .map(|_| ())
     }
 
     pub async fn set_assets_date(&self, ids: &[String], change: &DateChange) -> Result<(), String> {
-        self.send_json(
-            reqwest::Method::PUT,
-            "/api/assets",
-            Some(date_change_body(ids, change)),
-        )
-        .await
-        .map(|_| ())
+        self.send_patch_or_put("/api/assets", date_change_body(ids, change))
+            .await
+            .map(|_| ())
     }
 
     /// Soft-delete specified assets from the Immich server.
