@@ -556,3 +556,5 @@ where
 mod header_tests;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod v4_tests;
