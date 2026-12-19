@@ -136,6 +136,7 @@ pub(super) fn load_source_page(
     append: bool,
 ) {
     if matches!(request.1, LibrarySource::Explore) {
+        timeline::close(&ui);
         load_explore_landing(ui);
         return;
     }
