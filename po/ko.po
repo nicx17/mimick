@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 21:41+0530\n"
+"POT-Creation-Date: 2026-12-24 22:21+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Korean\n"
@@ -124,7 +124,7 @@ msgid "Immich could not accept {subject}"
 msgstr "Immich에서 {subject}을(를) 수락할 수 없습니다"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
-#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:257
+#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:263
 #: src/library/source_header/enrichment.rs:261
 msgid "Unnamed"
 msgstr "이름 없음"
@@ -450,7 +450,7 @@ msgstr "불러올 수 없습니다. API 키에 “{permission}” 권한이 필�
 #: src/library/bulk_date.rs:316 src/library/dialogs.rs:40
 #: src/library/dialogs.rs:85 src/library/dialogs.rs:110
 #: src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:487
+#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:493
 #: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:380
 #: src/library/tags_view.rs:334 src/library/trash_view.rs:262
 #: src/settings_window/connectivity.rs:334
@@ -845,15 +845,15 @@ msgstr "프로필"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:460
-#: src/library/people_view.rs:492 src/library/shared_link_dialog.rs:215
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:466
+#: src/library/people_view.rs:498 src/library/shared_link_dialog.rs:215
 #: src/library/tags_view.rs:335
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "저장"
 
 #: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:459 src/library/people_view/bulk.rs:176
+#: src/library/people_view.rs:465 src/library/people_view/bulk.rs:182
 #: src/library/person_picker.rs:163
 msgid "Name"
 msgstr "이름"
@@ -875,7 +875,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich에 대신 이름의 이니셜이 표시됩니다."
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view.rs:489
+#: src/library/people_view.rs:495
 msgid "Remove"
 msgstr "제거"
 
@@ -1277,7 +1277,7 @@ msgid "Album unpinned"
 msgstr "앨범 고정 해제됨"
 
 #: src/library/album_edit.rs:70 src/library/albums_view.rs:62
-#: src/library/people_view.rs:353 src/library/tags_view.rs:205
+#: src/library/people_view.rs:359 src/library/tags_view.rs:205
 msgid "Rename…"
 msgstr "이름 바꾸기…"
 
@@ -1713,7 +1713,7 @@ msgstr "보관 취소"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:145
 #: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:126
-#: src/library/source_header.rs:312
+#: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "보관"
 
@@ -1753,7 +1753,7 @@ msgstr "촬영 날짜"
 msgid "Pick date and time"
 msgstr "날짜 및 시간 선택"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:247
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:253
 msgid "Favorite"
 msgstr "즐겨찾기"
 
@@ -1862,13 +1862,13 @@ msgstr "“{query}” 만들기"
 
 #: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
-#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:276
+#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:277
 #: src/library/utilities/controls.rs:29
 msgid "Photos"
 msgstr "사진"
 
 #: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
-#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:310
+#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "둘러보기"
 
@@ -2174,14 +2174,14 @@ msgstr[0] "{n}개 자산"
 #: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
 #: src/library/memories.rs:134 src/library/memories_view.rs:203
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:268
+#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
 msgstr[0] "사진 {n}장"
 
 #: src/library/content_state.rs:123 src/library/server_stats_dialog.rs:231
-#: src/library/source_header.rs:272
+#: src/library/source_header.rs:273
 #, rust-format
 msgid "{n} video"
 msgid_plural "{n} videos"
@@ -2347,11 +2347,11 @@ msgstr "휴지통으로 이동"
 msgid "Delete…"
 msgstr "삭제…"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:361
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:367
 msgid "Remove from Favorites"
 msgstr "즐겨찾기에서 제거"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:363
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:369
 msgid "Add to Favorites"
 msgstr "즐겨찾기에 추가"
 
@@ -2537,7 +2537,7 @@ msgid "Could Not Load Duplicates"
 msgstr "중복 항목을 불러올 수 없음"
 
 #: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:128 src/library/people_view.rs:148
+#: src/library/memories_view.rs:128 src/library/people_view.rs:154
 #: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:96
 #: src/library/sharing_view.rs:181 src/library/tags_view.rs:76
 #, rust-format
@@ -2596,7 +2596,7 @@ msgid "Keep"
 msgstr "유지"
 
 #: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:313
+#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "휴지통으로 이동"
 
@@ -2606,7 +2606,7 @@ msgid "{size}, largest"
 msgstr "{size}, 가장 큼"
 
 #: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:48
-#: src/library/source_header.rs:309
+#: src/library/source_header.rs:310
 msgid "Recently Added"
 msgstr "최근 추가됨"
 
@@ -2682,7 +2682,7 @@ msgid "Less"
 msgstr "적음"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:337
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:343
 #: src/library/shared_links_view.rs:172
 #: src/library/source_header/enrichment.rs:246
 #: src/library/source_header/enrichment.rs:275
@@ -2910,12 +2910,12 @@ msgstr "좌표"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:278
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:291
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:283
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:296
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3287,7 +3287,7 @@ msgstr "둘러보기 (P)"
 msgid "No one is tagged yet."
 msgstr "아직 태그된 사람이 없습니다."
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:283
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:289
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "{name}의 사진 표시"
@@ -3309,7 +3309,7 @@ msgid_plural "{n} months"
 msgstr[0] "{n}개월"
 
 #: src/library/lightbox/rating.rs:28 src/library/search_filters/choices.rs:134
-#: src/library/search_view.rs:162 src/settings_window/library.rs:224
+#: src/library/search_view.rs:162 src/settings_window/library.rs:237
 #: src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "지우기"
@@ -3379,64 +3379,64 @@ msgstr "전환 효과"
 msgid "Stack Actions"
 msgstr "스택 작업"
 
-#: src/library/lightbox/stack.rs:273
+#: src/library/lightbox/stack.rs:274
 msgid "Set as Stack Cover"
 msgstr "스택 커버로 설정"
 
-#: src/library/lightbox/stack.rs:280
+#: src/library/lightbox/stack.rs:281
 msgid "Remove from Stack"
 msgstr "스택에서 제거"
 
-#: src/library/lightbox/stack.rs:288 src/library/lightbox/stack.rs:465
+#: src/library/lightbox/stack.rs:289 src/library/lightbox/stack.rs:466
 msgid "Unstack"
 msgstr "스택 해제"
 
-#: src/library/lightbox/stack.rs:299
+#: src/library/lightbox/stack.rs:300
 msgid "Keep This, Trash Others"
 msgstr "이 항목만 유지하고 나머지는 휴지통으로 이동"
 
-#: src/library/lightbox/stack.rs:301
+#: src/library/lightbox/stack.rs:302
 msgid "Keep This, Delete Others"
 msgstr "이 항목만 유지하고 나머지는 삭제"
 
-#: src/library/lightbox/stack.rs:348 src/library/lightbox/stack.rs:388
-#: src/library/lightbox/stack.rs:476
+#: src/library/lightbox/stack.rs:349 src/library/lightbox/stack.rs:389
+#: src/library/lightbox/stack.rs:477
 msgid "Couldn't change the stack"
 msgstr "스택을 변경할 수 없습니다"
 
-#: src/library/lightbox/stack.rs:403
+#: src/library/lightbox/stack.rs:404
 msgid "Stack cover changed"
 msgstr "스택 커버가 변경되었습니다"
 
-#: src/library/lightbox/stack.rs:408
+#: src/library/lightbox/stack.rs:409
 msgid "Removed from the stack"
 msgstr "스택에서 제거되었습니다"
 
-#: src/library/lightbox/stack.rs:412 src/library/lightbox/stack.rs:473
+#: src/library/lightbox/stack.rs:413 src/library/lightbox/stack.rs:474
 msgid "Unstacked"
 msgstr "스택이 해제되었습니다"
 
-#: src/library/lightbox/stack.rs:424
+#: src/library/lightbox/stack.rs:425
 #, rust-format
 msgid "Trashed {n} other photo"
 msgid_plural "Trashed {n} other photos"
 msgstr[0] "다른 사진 {n}장을 휴지통으로 이동했습니다"
 
-#: src/library/lightbox/stack.rs:430
+#: src/library/lightbox/stack.rs:431
 #, rust-format
 msgid "Deleted {n} other photo"
 msgid_plural "Deleted {n} other photos"
 msgstr[0] "다른 사진 {n}장을 삭제했습니다"
 
-#: src/library/lightbox/stack.rs:501 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:502 src/library/upload_stack.rs:122
 msgid "Couldn't stack the photos"
 msgstr "사진을 스택할 수 없습니다"
 
-#: src/library/lightbox/stack.rs:510
+#: src/library/lightbox/stack.rs:511
 msgid "Stacked, see the timeline"
 msgstr "스택되었습니다. 타임라인에서 확인하세요"
 
-#: src/library/lightbox/stack.rs:513
+#: src/library/lightbox/stack.rs:514
 #, rust-format
 msgid "Stacked {n} photo"
 msgid_plural "Stacked {n} photos"
@@ -3941,71 +3941,80 @@ msgstr "중복 항목"
 msgid "Hide hidden people"
 msgstr "숨긴 인물 숨기기"
 
-#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:154
+#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:155
 msgid "Show hidden people"
 msgstr "숨긴 인물 표시"
 
-#: src/library/people_view.rs:146 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:135 src/library/people_view/bulk.rs:121
+msgid "Hide unnamed people"
+msgstr "이름 없는 인물 숨기기"
+
+#: src/library/people_view.rs:137 src/library/people_view/bulk.rs:111
+#: src/library/people_view/bulk.rs:123
+msgid "Show unnamed people"
+msgstr "이름 없는 인물 표시"
+
+#: src/library/people_view.rs:152 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "인물을 불러올 수 없음"
 
-#: src/library/people_view.rs:176
+#: src/library/people_view.rs:182
 msgid "No People"
 msgstr "인물 없음"
 
-#: src/library/people_view.rs:177
+#: src/library/people_view.rs:183
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr "Immich가 사진 속 얼굴을 인식하면 여기에 인물이 표시됩니다."
 
-#: src/library/people_view.rs:181
+#: src/library/people_view.rs:187
 msgid "No Matches"
 msgstr "일치하는 항목 없음"
 
-#: src/library/people_view.rs:182 src/library/sharing_view.rs:323
+#: src/library/people_view.rs:188 src/library/sharing_view.rs:323
 msgid "No one matches your search."
 msgstr "검색과 일치하는 사람이 없습니다."
 
-#: src/library/people_view.rs:351
+#: src/library/people_view.rs:357
 msgid "Add Name…"
 msgstr "이름 추가…"
 
-#: src/library/people_view.rs:356 src/library/people_view/bulk.rs:44
+#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:44
 msgid "Unhide"
 msgstr "숨김 해제"
 
-#: src/library/people_view.rs:358 src/library/people_view/bulk.rs:40
+#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:40
 msgid "Hide"
 msgstr "숨기기"
 
-#: src/library/people_view.rs:370
+#: src/library/people_view.rs:376
 msgid "Set Birthday…"
 msgstr "생일 설정…"
 
-#: src/library/people_view.rs:377
+#: src/library/people_view.rs:383
 msgid "Merge People…"
 msgstr "인물 병합…"
 
-#: src/library/people_view.rs:406
+#: src/library/people_view.rs:412
 msgid "Could Not Update Person"
 msgstr "인물 정보를 업데이트할 수 없음"
 
-#: src/library/people_view.rs:453
+#: src/library/people_view.rs:459
 msgid "Add Name"
 msgstr "이름 추가"
 
-#: src/library/people_view.rs:455
+#: src/library/people_view.rs:461
 msgid "Rename Person"
 msgstr "인물 이름 바꾸기"
 
-#: src/library/people_view.rs:457
+#: src/library/people_view.rs:463
 msgid "This name is used in search and on the People page."
 msgstr "이 이름은 검색 및 '인물' 페이지에서 사용됩니다."
 
-#: src/library/people_view.rs:480
+#: src/library/people_view.rs:486
 msgid "Set Birthday"
 msgstr "생일 설정"
 
-#: src/library/people_view.rs:482
+#: src/library/people_view.rs:488
 #, rust-format
 msgid "Immich shows {name}'s age on photos."
 msgstr "Immich는 사진에 {name}의 나이를 표시합니다."
@@ -4014,32 +4023,24 @@ msgstr "Immich는 사진에 {name}의 나이를 표시합니다."
 msgid "Clear selection"
 msgstr "선택 해제"
 
-#: src/library/people_view/bulk.rs:111 src/library/people_view/bulk.rs:123
-msgid "Show unnamed people"
-msgstr "이름 없는 인물 표시"
-
-#: src/library/people_view/bulk.rs:121
-msgid "Hide unnamed people"
-msgstr "이름 없는 인물 숨기기"
-
 #: src/library/people_view/bulk.rs:148 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "인물 검색"
 
-#: src/library/people_view/bulk.rs:158
+#: src/library/people_view/bulk.rs:159
 msgid "Select people"
 msgstr "인물 선택"
 
-#: src/library/people_view/bulk.rs:176 src/library/shortcuts_dialog.rs:61
-#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:311
+#: src/library/people_view/bulk.rs:182 src/library/shortcuts_dialog.rs:61
+#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "즐겨찾기"
 
-#: src/library/people_view/bulk.rs:179
+#: src/library/people_view/bulk.rs:185
 msgid "Sort people"
 msgstr "인물 정렬"
 
-#: src/library/people_view/bulk.rs:273
+#: src/library/people_view/bulk.rs:279
 msgid "Could Not Update People"
 msgstr "인물을 업데이트할 수 없습니다"
 
@@ -4408,7 +4409,7 @@ msgstr "서버 통계"
 msgid "Videos"
 msgstr "동영상"
 
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:190
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
 msgid "Storage"
 msgstr "저장 공간"
 
@@ -5184,7 +5185,7 @@ msgid "All Albums"
 msgstr "모든 앨범"
 
 #: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:86 src/tray_icon.rs:62
+#: src/settings_window/library.rs:98 src/tray_icon.rs:62
 msgid "Library"
 msgstr "라이브러리"
 
@@ -5268,7 +5269,7 @@ msgstr "복원 또는 영구 삭제"
 msgid "Photos Immich found more than once"
 msgstr "Immich가 중복으로 발견한 사진"
 
-#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:298
+#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "대용량 파일"
 
@@ -5276,7 +5277,7 @@ msgstr "대용량 파일"
 msgid "The photos and videos taking the most space"
 msgstr "가장 많은 공간을 차지하는 사진과 동영상"
 
-#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "위치 정보 없음"
 
@@ -5284,7 +5285,7 @@ msgstr "위치 정보 없음"
 msgid "Photos and videos without a place"
 msgstr "위치 정보가 없는 사진과 동영상"
 
-#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "이상한 날짜"
 
@@ -5296,36 +5297,36 @@ msgstr "미래 날짜이거나 너무 오래된 날짜"
 msgid "Play Slideshow"
 msgstr "슬라이드 쇼 재생"
 
-#: src/library/source_header.rs:172 src/library/window_layout.rs:450
+#: src/library/source_header.rs:173 src/library/window_layout.rs:450
 msgid "Library data unavailable"
 msgstr "라이브러리 데이터를 사용할 수 없음"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:451
+#: src/library/source_header.rs:174 src/library/window_layout.rs:451
 msgid "Could not load library assets"
 msgstr "라이브러리 자산을 불러올 수 없음"
 
-#: src/library/source_header.rs:188
+#: src/library/source_header.rs:189
 msgid "Nothing Here"
 msgstr "내용 없음"
 
-#: src/library/source_header.rs:189
+#: src/library/source_header.rs:190
 msgid "There are no photos or videos to show."
 msgstr "표시할 사진이나 동영상이 없습니다."
 
-#: src/library/source_header.rs:255
+#: src/library/source_header.rs:256
 msgid "Nothing to show yet"
 msgstr "아직 표시할 내용이 없습니다"
 
-#: src/library/source_header.rs:308
+#: src/library/source_header.rs:309
 msgid "On This Computer"
 msgstr "이 컴퓨터에서"
 
-#: src/library/source_header.rs:332
+#: src/library/source_header.rs:333
 #, rust-format
 msgid "Similar to {name}"
 msgstr "{name}와(과) 유사함"
 
-#: src/library/source_header.rs:339
+#: src/library/source_header.rs:340
 msgid "Search Results"
 msgstr "검색 결과"
 
@@ -5912,7 +5913,7 @@ msgstr "GStreamer GTK 4 비디오 싱크(gst-plugin-gtk4)가 설치되지 않았
 msgid "Audio"
 msgstr "오디오"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:129
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:142
 msgid "Off"
 msgstr "끔"
 
@@ -6411,95 +6412,103 @@ msgstr "잘못된 내부 URL"
 msgid "Invalid External URL"
 msgstr "잘못된 외부 URL"
 
-#: src/settings_window/library.rs:70
+#: src/settings_window/library.rs:73
 msgid "Open Map Places in a Full Grid"
 msgstr "지도의 장소를 전체 그리드로 열기"
 
-#: src/settings_window/library.rs:71
+#: src/settings_window/library.rs:74
 msgid "Otherwise their photos open beside the map."
 msgstr "해제하면 사진이 지도 옆에 열립니다."
 
-#: src/settings_window/library.rs:88
+#: src/settings_window/library.rs:82
+msgid "Film Strip in Lightbox"
+msgstr "라이트박스 필름 스트립"
+
+#: src/settings_window/library.rs:83
+msgid "Show thumbnails beneath the current photo."
+msgstr "현재 사진 아래에 미리보기를 표시합니다."
+
+#: src/settings_window/library.rs:100
 msgid "Open Originals in Lightbox"
 msgstr "라이트박스에서 원본 열기"
 
-#: src/settings_window/library.rs:89
+#: src/settings_window/library.rs:101
 msgid "Slower to open."
 msgstr "여는 데 시간이 더 걸립니다."
 
-#: src/settings_window/library.rs:93
+#: src/settings_window/library.rs:105
 msgid "Thumbnail Quality"
 msgstr "섬네일 품질"
 
-#: src/settings_window/library.rs:94
+#: src/settings_window/library.rs:106
 msgid "Sharper thumbnails use more memory."
 msgstr "선명한 섬네일은 메모리를 더 많이 사용합니다."
 
-#: src/settings_window/library.rs:96
+#: src/settings_window/library.rs:108
 msgid "Automatic"
 msgstr "자동"
 
-#: src/settings_window/library.rs:97
+#: src/settings_window/library.rs:109
 msgid "Thumbnail"
 msgstr "섬네일"
 
-#: src/settings_window/library.rs:98
+#: src/settings_window/library.rs:110
 msgid "Preview"
 msgstr "미리보기"
 
-#: src/settings_window/library.rs:99
+#: src/settings_window/library.rs:111
 msgid "Full Size"
 msgstr "전체 크기"
 
-#: src/settings_window/library.rs:104
+#: src/settings_window/library.rs:116
 msgid "Fit Thumbnails to Tiles"
 msgstr "타일에 섬네일 맞추기"
 
-#: src/settings_window/library.rs:106
+#: src/settings_window/library.rs:118
 msgid "Preview and Full Size thumbnails use far less memory."
 msgstr "미리보기 및 전체 크기 섬네일은 메모리를 훨씬 적게 사용합니다."
 
-#: src/settings_window/library.rs:122
+#: src/settings_window/library.rs:135
 msgid "Date Headings"
 msgstr "날짜 제목"
 
-#: src/settings_window/library.rs:124
+#: src/settings_window/library.rs:137
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr "'사진', 앨범 및 기타 타임라인의 사진 사이에 날짜를 표시합니다."
 
-#: src/settings_window/library.rs:127
+#: src/settings_window/library.rs:140
 msgid "By Day"
 msgstr "일별"
 
-#: src/settings_window/library.rs:128
+#: src/settings_window/library.rs:141
 msgid "By Month"
 msgstr "월별"
 
-#: src/settings_window/library.rs:139
+#: src/settings_window/library.rs:152
 msgid "Grid Appearance"
 msgstr "그리드 모양"
 
-#: src/settings_window/library.rs:141
+#: src/settings_window/library.rs:154
 msgid "Border Width"
 msgstr "테두리 너비"
 
-#: src/settings_window/library.rs:142
+#: src/settings_window/library.rs:155
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "사진 사이의 간격(픽셀 단위)입니다. 0은 간격 없음."
 
-#: src/settings_window/library.rs:148
+#: src/settings_window/library.rs:161
 msgid "Border Color"
 msgstr "테두리 색상"
 
-#: src/settings_window/library.rs:163
+#: src/settings_window/library.rs:176
 msgid "RAW Files"
 msgstr "RAW 파일"
 
-#: src/settings_window/library.rs:165
+#: src/settings_window/library.rs:178
 msgid "Full RAW Decoding"
 msgstr "전체 RAW 디코딩"
 
-#: src/settings_window/library.rs:167
+#: src/settings_window/library.rs:180
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -6507,52 +6516,52 @@ msgstr ""
 "내장된 미리보기 대신 센서 데이터를 사용하여 카메라가 기록한 모든 색상을 재현"
 "합니다. 속도가 느리고 메모리를 더 많이 사용합니다."
 
-#: src/settings_window/library.rs:172
+#: src/settings_window/library.rs:185
 msgid "Keep Decoded RAW Files"
 msgstr "디코딩된 RAW 파일 보관"
 
-#: src/settings_window/library.rs:173
+#: src/settings_window/library.rs:186
 msgid "Reopen instantly, using disk space."
 msgstr "디스크 공간을 사용하여 즉시 다시 엽니다."
 
-#: src/settings_window/library.rs:192
+#: src/settings_window/library.rs:205
 msgid "Cache Limit (MB)"
 msgstr "캐시 한도 (MB)"
 
-#: src/settings_window/library.rs:193
+#: src/settings_window/library.rs:206
 msgid "Trimmed when Mimick starts."
 msgstr "Mimick이 시작될 때 정리됩니다."
 
-#: src/settings_window/library.rs:200
+#: src/settings_window/library.rs:213
 msgid "Memory Limit (MB)"
 msgstr "메모리 한도 (MB)"
 
-#: src/settings_window/library.rs:201
+#: src/settings_window/library.rs:214
 msgid "At most half your RAM."
 msgstr "RAM의 최대 절반까지 설정 가능합니다."
 
-#: src/settings_window/library.rs:228
+#: src/settings_window/library.rs:241
 msgid "Clear Cache"
 msgstr "캐시 지우기"
 
-#: src/settings_window/library.rs:230
+#: src/settings_window/library.rs:243
 msgid "Free the space now. Thumbnails reload as you browse."
 msgstr "지금 공간을 확보합니다. 둘러볼 때 섬네일이 다시 로드됩니다."
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:256
 msgid "Download Folder"
 msgstr "다운로드 폴더"
 
-#: src/settings_window/library.rs:244 src/settings_window/library.rs:253
+#: src/settings_window/library.rs:257 src/settings_window/library.rs:266
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "매번 확인"
 
-#: src/settings_window/library.rs:248
+#: src/settings_window/library.rs:261
 msgid "Change…"
 msgstr "변경…"
 
-#: src/settings_window/library.rs:267
+#: src/settings_window/library.rs:280
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "{limit} 중 {used} 사용 중"
@@ -7032,7 +7041,7 @@ msgstr "폴더 추가…"
 msgid "Select Watch Folder"
 msgstr "감시 폴더 선택"
 
-#: src/settings_window/wiring/library_wiring.rs:86
+#: src/settings_window/wiring/library_wiring.rs:87
 msgid "Could Not Clear Cache"
 msgstr "캐시를 지울 수 없음"
 

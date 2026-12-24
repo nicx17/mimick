@@ -138,7 +138,7 @@ pub(super) fn connect_unnamed(ui: &Rc<LibraryWindowUi>, toggle: &gtk::ToggleButt
 pub(super) fn build_toolbar(
     show_unnamed: &gtk::ToggleButton,
 ) -> (
-    gtk::Box,
+    libadwaita::WrapBox,
     gtk::SearchEntry,
     gtk::ToggleButton,
     gtk::ToggleButton,
@@ -147,6 +147,7 @@ pub(super) fn build_toolbar(
     let search = gtk::SearchEntry::builder()
         .placeholder_text(gettext("Search people"))
         .hexpand(true)
+        .max_width_chars(24)
         .build();
     let sort = sort_dropdown();
     let show_hidden = gtk::ToggleButton::builder()
@@ -157,18 +158,23 @@ pub(super) fn build_toolbar(
         .icon_name("checkbox-symbolic")
         .tooltip_text(gettext("Select people"))
         .build();
-    let toolbar = gtk::Box::builder()
+    let buttons = gtk::Box::builder()
         .orientation(gtk::Orientation::Horizontal)
         .spacing(6)
+        .build();
+    buttons.append(&sort);
+    buttons.append(show_unnamed);
+    buttons.append(&show_hidden);
+    buttons.append(&select_toggle);
+    let toolbar = libadwaita::WrapBox::builder()
+        .child_spacing(6)
+        .line_spacing(6)
         .margin_top(12)
         .margin_start(12)
         .margin_end(12)
         .build();
     toolbar.append(&search);
-    toolbar.append(&sort);
-    toolbar.append(show_unnamed);
-    toolbar.append(&show_hidden);
-    toolbar.append(&select_toggle);
+    toolbar.append(&buttons);
     (toolbar, search, show_hidden, select_toggle, sort)
 }
 

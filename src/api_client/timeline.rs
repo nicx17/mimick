@@ -130,26 +130,30 @@ struct BucketIds {
 impl BucketIds {
     /// Keeps the photos this bucket lists (dropping hidden stack members) and marks stack covers.
     fn apply_stacks(&self, assets: Vec<LibraryAsset>) -> Vec<LibraryAsset> {
-        let stacks: HashMap<&str, Option<(&str, u32)>> = self
-            .id
-            .iter()
-            .enumerate()
-            .map(|(i, id)| (id.as_str(), self.stack.get(i).and_then(stack_entry)))
-            .collect();
-        assets
-            .into_iter()
-            .filter_map(|mut asset| {
-                let entry = *stacks.get(asset.id.as_str())?;
-                if let Some((id, count)) = entry {
-                    asset.stack = Some(AssetStack {
-                        id: id.to_string(),
-                        primary_asset_id: asset.id.clone(),
-                        asset_count: count,
-                    });
-                }
-                Some(asset)
-            })
-            .collect()
+        let by_id = assets.into_iter().map(|a| (a.id.clone(), a)).collect();
+        self.order_and_apply_stacks(by_id)
+    }
+
+    /// Returns assets in the bucket's exact order with stack cover metadata applied.
+    fn order_and_apply_stacks(
+        &self,
+        mut by_id: HashMap<String, LibraryAsset>,
+    ) -> Vec<LibraryAsset> {
+        let mut ordered = Vec::with_capacity(self.id.len());
+        for (i, id) in self.id.iter().enumerate() {
+            let Some(mut asset) = by_id.remove(id.as_str()) else {
+                continue;
+            };
+            if let Some((stack_id, count)) = self.stack.get(i).and_then(stack_entry) {
+                asset.stack = Some(AssetStack {
+                    id: stack_id.to_string(),
+                    primary_asset_id: asset.id.clone(),
+                    asset_count: count,
+                });
+            }
+            ordered.push(asset);
+        }
+        ordered
     }
 }
 
@@ -198,6 +202,60 @@ impl ImmichApiClient {
         Ok((assets, index + 1 < buckets.len()))
     }
 
+    /// Fetch a `createdAt` month in bulk via `/api/search/metadata`, falling back per-ID
+    /// only for entries missing from search (e.g. partner photos).
+    pub async fn fetch_created_month_assets(
+        &self,
+        scope: &BucketScope,
+        month: &str,
+    ) -> Result<Vec<LibraryAsset>, String> {
+        let (created_after, created_before) = month_query_range(month)
+            .ok_or_else(|| fill(gettext("Invalid month {month}"), &[("month", month)]))?;
+        let filters = MetadataSearchFilters {
+            visibility: scope.visibility.map(str::to_string),
+            order: Some(scope.order),
+            created_after: Some(created_after),
+            created_before: Some(created_before),
+            ..MetadataSearchFilters::default()
+        };
+        let (bucket, found) = tokio::join!(
+            self.fetch_bucket(scope, month),
+            self.search_all_pages(&filters),
+        );
+        let bucket = bucket?;
+        let mut by_id: HashMap<String, LibraryAsset> =
+            found?.into_iter().map(|a| (a.id.clone(), a)).collect();
+        let missing: Vec<String> = bucket
+            .id
+            .iter()
+            .filter(|id| !by_id.contains_key(id.as_str()))
+            .cloned()
+            .collect();
+        if !missing.is_empty() {
+            for asset in self.fetch_assets_by_ids(&missing).await? {
+                by_id.insert(asset.id.clone(), asset);
+            }
+        }
+        Ok(bucket.order_and_apply_stacks(by_id))
+    }
+
+    async fn search_all_pages(
+        &self,
+        filters: &MetadataSearchFilters,
+    ) -> Result<Vec<LibraryAsset>, String> {
+        let mut assets = Vec::new();
+        for page in 1..=MAX_MONTH_PAGES {
+            let (items, has_more) = self
+                .search_metadata_with_filters(filters, page, MONTH_PAGE_SIZE)
+                .await?;
+            assets.extend(items);
+            if !has_more {
+                break;
+            }
+        }
+        Ok(assets)
+    }
+
     /// The photos `filters` match that were taken in `month` (local time), in `scope`'s order.
     pub async fn fetch_month_assets(
         &self,
@@ -213,16 +271,7 @@ impl ImmichApiClient {
             taken_before: Some(taken_before),
             ..filters.clone()
         };
-        let mut assets = Vec::new();
-        for page in 1..=MAX_MONTH_PAGES {
-            let (items, has_more) = self
-                .search_metadata_with_filters(&filters, page, MONTH_PAGE_SIZE)
-                .await?;
-            assets.extend(items);
-            if !has_more {
-                break;
-            }
-        }
+        let mut assets = self.search_all_pages(&filters).await?;
         if scope.with_stacked {
             assets = self.fold_stacks(scope, month, assets).await;
         }
@@ -417,6 +466,31 @@ mod tests {
         assert_eq!(ids(newest), ["late", "early"]);
         let oldest = keep_local_month(assets(), "2026-03-01", SortOrder::Asc);
         assert_eq!(ids(oldest), ["early", "late"]);
+    }
+
+    #[test]
+    fn order_and_apply_stacks_follows_bucket_order_and_drops_extras() {
+        let bucket: BucketIds =
+            serde_json::from_str(r#"{"id":["old_taken","cover"],"stack":[null,["s1","2"]]}"#)
+                .unwrap();
+        let by_id = HashMap::from([
+            (
+                "cover".into(),
+                asset("cover", Some("2026-12-01T10:00:00.000Z")),
+            ),
+            (
+                "old_taken".into(),
+                asset("old_taken", Some("2021-05-01T10:00:00.000Z")),
+            ),
+            (
+                "slack_extra".into(),
+                asset("slack_extra", Some("2026-11-30T23:00:00.000Z")),
+            ),
+        ]);
+        let kept = bucket.order_and_apply_stacks(by_id);
+        let ids: Vec<&str> = kept.iter().map(|a| a.id.as_str()).collect();
+        assert_eq!(ids, ["old_taken", "cover"]);
+        assert_eq!(kept[1].stack.as_ref().unwrap().asset_count, 2);
     }
 
     #[test]

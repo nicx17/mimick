@@ -203,9 +203,9 @@ fn build_header() -> (gtk::Box, gtk::SearchEntry, gtk::Button) {
         .hexpand(true)
         .max_width_chars(20)
         .build();
-    let filter_row = gtk::Box::builder()
-        .orientation(gtk::Orientation::Horizontal)
-        .spacing(8)
+    let filter_row = libadwaita::WrapBox::builder()
+        .child_spacing(8)
+        .line_spacing(8)
         .build();
     filter_row.append(&filter_entry);
     filter_row.append(&create_button);

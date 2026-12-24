@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 21:41+0530\n"
+"POT-Creation-Date: 2026-12-24 22:21+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -116,7 +116,7 @@ msgid "Immich could not accept {subject}"
 msgstr "Immich 无法接收 {subject}"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
-#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:257
+#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:263
 #: src/library/source_header/enrichment.rs:261
 msgid "Unnamed"
 msgstr "未命名"
@@ -431,7 +431,7 @@ msgstr "无法加载此项。您的 API 密钥需要“{permission}”权限。"
 #: src/library/bulk_date.rs:316 src/library/dialogs.rs:40
 #: src/library/dialogs.rs:85 src/library/dialogs.rs:110
 #: src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:487
+#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:493
 #: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:380
 #: src/library/tags_view.rs:334 src/library/trash_view.rs:262
 #: src/settings_window/connectivity.rs:334
@@ -821,15 +821,15 @@ msgstr "个人资料"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:460
-#: src/library/people_view.rs:492 src/library/shared_link_dialog.rs:215
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:466
+#: src/library/people_view.rs:498 src/library/shared_link_dialog.rs:215
 #: src/library/tags_view.rs:335
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "保存"
 
 #: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:459 src/library/people_view/bulk.rs:176
+#: src/library/people_view.rs:465 src/library/people_view/bulk.rs:182
 #: src/library/person_picker.rs:163
 msgid "Name"
 msgstr "名称"
@@ -851,7 +851,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich 将改为显示您的姓名首字母。"
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view.rs:489
+#: src/library/people_view.rs:495
 msgid "Remove"
 msgstr "移除"
 
@@ -1245,7 +1245,7 @@ msgid "Album unpinned"
 msgstr "相册已取消置顶"
 
 #: src/library/album_edit.rs:70 src/library/albums_view.rs:62
-#: src/library/people_view.rs:353 src/library/tags_view.rs:205
+#: src/library/people_view.rs:359 src/library/tags_view.rs:205
 msgid "Rename…"
 msgstr "重命名…"
 
@@ -1679,7 +1679,7 @@ msgstr "取消归档"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:145
 #: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:126
-#: src/library/source_header.rs:312
+#: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "归档"
 
@@ -1719,7 +1719,7 @@ msgstr "拍摄日期"
 msgid "Pick date and time"
 msgstr "选择日期和时间"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:247
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:253
 msgid "Favorite"
 msgstr "收藏"
 
@@ -1828,13 +1828,13 @@ msgstr "创建“{query}”"
 
 #: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
-#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:276
+#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:277
 #: src/library/utilities/controls.rs:29
 msgid "Photos"
 msgstr "照片"
 
 #: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
-#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:310
+#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "探索"
 
@@ -2139,14 +2139,14 @@ msgstr[0] "{n} 项资源"
 #: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
 #: src/library/memories.rs:134 src/library/memories_view.rs:203
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:268
+#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
 msgstr[0] "{n} 张照片"
 
 #: src/library/content_state.rs:123 src/library/server_stats_dialog.rs:231
-#: src/library/source_header.rs:272
+#: src/library/source_header.rs:273
 #, rust-format
 msgid "{n} video"
 msgid_plural "{n} videos"
@@ -2311,11 +2311,11 @@ msgstr "移至回收站"
 msgid "Delete…"
 msgstr "删除…"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:361
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:367
 msgid "Remove from Favorites"
 msgstr "从收藏中移除"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:363
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:369
 msgid "Add to Favorites"
 msgstr "添加至收藏"
 
@@ -2499,7 +2499,7 @@ msgid "Could Not Load Duplicates"
 msgstr "无法加载重复项"
 
 #: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:128 src/library/people_view.rs:148
+#: src/library/memories_view.rs:128 src/library/people_view.rs:154
 #: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:96
 #: src/library/sharing_view.rs:181 src/library/tags_view.rs:76
 #, rust-format
@@ -2558,7 +2558,7 @@ msgid "Keep"
 msgstr "保留"
 
 #: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:313
+#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "移至回收站"
 
@@ -2568,7 +2568,7 @@ msgid "{size}, largest"
 msgstr "{size}，最大"
 
 #: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:48
-#: src/library/source_header.rs:309
+#: src/library/source_header.rs:310
 msgid "Recently Added"
 msgstr "最近添加"
 
@@ -2644,7 +2644,7 @@ msgid "Less"
 msgstr "较少"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:337
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:343
 #: src/library/shared_links_view.rs:172
 #: src/library/source_header/enrichment.rs:246
 #: src/library/source_header/enrichment.rs:275
@@ -2872,12 +2872,12 @@ msgstr "坐标"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:278
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:291
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:283
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:296
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3246,7 +3246,7 @@ msgstr "环顾四周 (P)"
 msgid "No one is tagged yet."
 msgstr "尚未标记任何人。"
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:283
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:289
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "显示包含 {name} 的照片"
@@ -3268,7 +3268,7 @@ msgid_plural "{n} months"
 msgstr[0] "{n} 个月"
 
 #: src/library/lightbox/rating.rs:28 src/library/search_filters/choices.rs:134
-#: src/library/search_view.rs:162 src/settings_window/library.rs:224
+#: src/library/search_view.rs:162 src/settings_window/library.rs:237
 #: src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "清除"
@@ -3338,64 +3338,64 @@ msgstr "过渡效果"
 msgid "Stack Actions"
 msgstr "堆叠操作"
 
-#: src/library/lightbox/stack.rs:273
+#: src/library/lightbox/stack.rs:274
 msgid "Set as Stack Cover"
 msgstr "设为堆叠封面"
 
-#: src/library/lightbox/stack.rs:280
+#: src/library/lightbox/stack.rs:281
 msgid "Remove from Stack"
 msgstr "从堆叠中移除"
 
-#: src/library/lightbox/stack.rs:288 src/library/lightbox/stack.rs:465
+#: src/library/lightbox/stack.rs:289 src/library/lightbox/stack.rs:466
 msgid "Unstack"
 msgstr "取消堆叠"
 
-#: src/library/lightbox/stack.rs:299
+#: src/library/lightbox/stack.rs:300
 msgid "Keep This, Trash Others"
 msgstr "保留此项，其余移至回收站"
 
-#: src/library/lightbox/stack.rs:301
+#: src/library/lightbox/stack.rs:302
 msgid "Keep This, Delete Others"
 msgstr "保留此项，其余删除"
 
-#: src/library/lightbox/stack.rs:348 src/library/lightbox/stack.rs:388
-#: src/library/lightbox/stack.rs:476
+#: src/library/lightbox/stack.rs:349 src/library/lightbox/stack.rs:389
+#: src/library/lightbox/stack.rs:477
 msgid "Couldn't change the stack"
 msgstr "无法更改堆叠"
 
-#: src/library/lightbox/stack.rs:403
+#: src/library/lightbox/stack.rs:404
 msgid "Stack cover changed"
 msgstr "堆叠封面已更改"
 
-#: src/library/lightbox/stack.rs:408
+#: src/library/lightbox/stack.rs:409
 msgid "Removed from the stack"
 msgstr "已从堆叠中移除"
 
-#: src/library/lightbox/stack.rs:412 src/library/lightbox/stack.rs:473
+#: src/library/lightbox/stack.rs:413 src/library/lightbox/stack.rs:474
 msgid "Unstacked"
 msgstr "已取消堆叠"
 
-#: src/library/lightbox/stack.rs:424
+#: src/library/lightbox/stack.rs:425
 #, rust-format
 msgid "Trashed {n} other photo"
 msgid_plural "Trashed {n} other photos"
 msgstr[0] "已将其他 {n} 张照片移至回收站"
 
-#: src/library/lightbox/stack.rs:430
+#: src/library/lightbox/stack.rs:431
 #, rust-format
 msgid "Deleted {n} other photo"
 msgid_plural "Deleted {n} other photos"
 msgstr[0] "已删除其他 {n} 张照片"
 
-#: src/library/lightbox/stack.rs:501 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:502 src/library/upload_stack.rs:122
 msgid "Couldn't stack the photos"
 msgstr "无法堆叠照片"
 
-#: src/library/lightbox/stack.rs:510
+#: src/library/lightbox/stack.rs:511
 msgid "Stacked, see the timeline"
 msgstr "已堆叠，可在时间线中查看"
 
-#: src/library/lightbox/stack.rs:513
+#: src/library/lightbox/stack.rs:514
 #, rust-format
 msgid "Stacked {n} photo"
 msgid_plural "Stacked {n} photos"
@@ -3898,71 +3898,80 @@ msgstr "重复项"
 msgid "Hide hidden people"
 msgstr "隐藏已隐藏的人物"
 
-#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:154
+#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:155
 msgid "Show hidden people"
 msgstr "显示隐藏的人物"
 
-#: src/library/people_view.rs:146 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:135 src/library/people_view/bulk.rs:121
+msgid "Hide unnamed people"
+msgstr "隐藏未命名人物"
+
+#: src/library/people_view.rs:137 src/library/people_view/bulk.rs:111
+#: src/library/people_view/bulk.rs:123
+msgid "Show unnamed people"
+msgstr "显示未命名人物"
+
+#: src/library/people_view.rs:152 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "无法加载人物"
 
-#: src/library/people_view.rs:176
+#: src/library/people_view.rs:182
 msgid "No People"
 msgstr "无人物"
 
-#: src/library/people_view.rs:177
+#: src/library/people_view.rs:183
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr "当 Immich 识别出照片中的面孔后，人物将显示在这里。"
 
-#: src/library/people_view.rs:181
+#: src/library/people_view.rs:187
 msgid "No Matches"
 msgstr "无匹配项"
 
-#: src/library/people_view.rs:182 src/library/sharing_view.rs:323
+#: src/library/people_view.rs:188 src/library/sharing_view.rs:323
 msgid "No one matches your search."
 msgstr "没有人符合您的搜索条件。"
 
-#: src/library/people_view.rs:351
+#: src/library/people_view.rs:357
 msgid "Add Name…"
 msgstr "添加姓名…"
 
-#: src/library/people_view.rs:356 src/library/people_view/bulk.rs:44
+#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:44
 msgid "Unhide"
 msgstr "取消隐藏"
 
-#: src/library/people_view.rs:358 src/library/people_view/bulk.rs:40
+#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:40
 msgid "Hide"
 msgstr "隐藏"
 
-#: src/library/people_view.rs:370
+#: src/library/people_view.rs:376
 msgid "Set Birthday…"
 msgstr "设置生日…"
 
-#: src/library/people_view.rs:377
+#: src/library/people_view.rs:383
 msgid "Merge People…"
 msgstr "合并人物…"
 
-#: src/library/people_view.rs:406
+#: src/library/people_view.rs:412
 msgid "Could Not Update Person"
 msgstr "无法更新人物"
 
-#: src/library/people_view.rs:453
+#: src/library/people_view.rs:459
 msgid "Add Name"
 msgstr "添加姓名"
 
-#: src/library/people_view.rs:455
+#: src/library/people_view.rs:461
 msgid "Rename Person"
 msgstr "重命名人物"
 
-#: src/library/people_view.rs:457
+#: src/library/people_view.rs:463
 msgid "This name is used in search and on the People page."
 msgstr "该姓名将用于搜索和“人物”页面中。"
 
-#: src/library/people_view.rs:480
+#: src/library/people_view.rs:486
 msgid "Set Birthday"
 msgstr "设置生日"
 
-#: src/library/people_view.rs:482
+#: src/library/people_view.rs:488
 #, rust-format
 msgid "Immich shows {name}'s age on photos."
 msgstr "Immich 会在照片上显示 {name} 的年龄。"
@@ -3971,32 +3980,24 @@ msgstr "Immich 会在照片上显示 {name} 的年龄。"
 msgid "Clear selection"
 msgstr "清除选择"
 
-#: src/library/people_view/bulk.rs:111 src/library/people_view/bulk.rs:123
-msgid "Show unnamed people"
-msgstr "显示未命名人物"
-
-#: src/library/people_view/bulk.rs:121
-msgid "Hide unnamed people"
-msgstr "隐藏未命名人物"
-
 #: src/library/people_view/bulk.rs:148 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "搜索人物"
 
-#: src/library/people_view/bulk.rs:158
+#: src/library/people_view/bulk.rs:159
 msgid "Select people"
 msgstr "选择人物"
 
-#: src/library/people_view/bulk.rs:176 src/library/shortcuts_dialog.rs:61
-#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:311
+#: src/library/people_view/bulk.rs:182 src/library/shortcuts_dialog.rs:61
+#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "收藏"
 
-#: src/library/people_view/bulk.rs:179
+#: src/library/people_view/bulk.rs:185
 msgid "Sort people"
 msgstr "排序人物"
 
-#: src/library/people_view/bulk.rs:273
+#: src/library/people_view/bulk.rs:279
 msgid "Could Not Update People"
 msgstr "无法更新人物"
 
@@ -4365,7 +4366,7 @@ msgstr "服务器统计信息"
 msgid "Videos"
 msgstr "视频"
 
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:190
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
 msgid "Storage"
 msgstr "存储"
 
@@ -5129,7 +5130,7 @@ msgid "All Albums"
 msgstr "所有相册"
 
 #: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:86 src/tray_icon.rs:62
+#: src/settings_window/library.rs:98 src/tray_icon.rs:62
 msgid "Library"
 msgstr "媒体库"
 
@@ -5213,7 +5214,7 @@ msgstr "恢复或永久删除"
 msgid "Photos Immich found more than once"
 msgstr "Immich 发现的重复照片"
 
-#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:298
+#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "大文件"
 
@@ -5221,7 +5222,7 @@ msgstr "大文件"
 msgid "The photos and videos taking the most space"
 msgstr "占用空间最大的照片和视频"
 
-#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "缺少位置"
 
@@ -5229,7 +5230,7 @@ msgstr "缺少位置"
 msgid "Photos and videos without a place"
 msgstr "未记录地点的照片和视频"
 
-#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "异常日期"
 
@@ -5241,36 +5242,36 @@ msgstr "日期在未来或距今过于久远"
 msgid "Play Slideshow"
 msgstr "放映幻灯片"
 
-#: src/library/source_header.rs:172 src/library/window_layout.rs:450
+#: src/library/source_header.rs:173 src/library/window_layout.rs:450
 msgid "Library data unavailable"
 msgstr "图库数据不可用"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:451
+#: src/library/source_header.rs:174 src/library/window_layout.rs:451
 msgid "Could not load library assets"
 msgstr "无法加载图库资源"
 
-#: src/library/source_header.rs:188
+#: src/library/source_header.rs:189
 msgid "Nothing Here"
 msgstr "暂无内容"
 
-#: src/library/source_header.rs:189
+#: src/library/source_header.rs:190
 msgid "There are no photos or videos to show."
 msgstr "没有要显示的照片或视频。"
 
-#: src/library/source_header.rs:255
+#: src/library/source_header.rs:256
 msgid "Nothing to show yet"
 msgstr "尚无内容可显示"
 
-#: src/library/source_header.rs:308
+#: src/library/source_header.rs:309
 msgid "On This Computer"
 msgstr "在此电脑上"
 
-#: src/library/source_header.rs:332
+#: src/library/source_header.rs:333
 #, rust-format
 msgid "Similar to {name}"
 msgstr "与 {name} 相似"
 
-#: src/library/source_header.rs:339
+#: src/library/source_header.rs:340
 msgid "Search Results"
 msgstr "搜索结果"
 
@@ -5846,7 +5847,7 @@ msgstr "未安装 GStreamer GTK 4 视频接收组件 (gst-plugin-gtk4)。"
 msgid "Audio"
 msgstr "音频"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:129
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:142
 msgid "Off"
 msgstr "关闭"
 
@@ -6341,95 +6342,103 @@ msgstr "内部 URL 无效"
 msgid "Invalid External URL"
 msgstr "外部 URL 无效"
 
-#: src/settings_window/library.rs:70
+#: src/settings_window/library.rs:73
 msgid "Open Map Places in a Full Grid"
 msgstr "在完整网格中打开地图地点"
 
-#: src/settings_window/library.rs:71
+#: src/settings_window/library.rs:74
 msgid "Otherwise their photos open beside the map."
 msgstr "否则其照片将在地图旁打开。"
 
-#: src/settings_window/library.rs:88
+#: src/settings_window/library.rs:82
+msgid "Film Strip in Lightbox"
+msgstr "灯箱胶片条"
+
+#: src/settings_window/library.rs:83
+msgid "Show thumbnails beneath the current photo."
+msgstr "在当前照片下方显示缩略图。"
+
+#: src/settings_window/library.rs:100
 msgid "Open Originals in Lightbox"
 msgstr "在灯箱中打开原图"
 
-#: src/settings_window/library.rs:89
+#: src/settings_window/library.rs:101
 msgid "Slower to open."
 msgstr "打开速度较慢。"
 
-#: src/settings_window/library.rs:93
+#: src/settings_window/library.rs:105
 msgid "Thumbnail Quality"
 msgstr "缩略图质量"
 
-#: src/settings_window/library.rs:94
+#: src/settings_window/library.rs:106
 msgid "Sharper thumbnails use more memory."
 msgstr "更清晰的缩略图会占用更多内存。"
 
-#: src/settings_window/library.rs:96
+#: src/settings_window/library.rs:108
 msgid "Automatic"
 msgstr "自动"
 
-#: src/settings_window/library.rs:97
+#: src/settings_window/library.rs:109
 msgid "Thumbnail"
 msgstr "缩略图"
 
-#: src/settings_window/library.rs:98
+#: src/settings_window/library.rs:110
 msgid "Preview"
 msgstr "预览图"
 
-#: src/settings_window/library.rs:99
+#: src/settings_window/library.rs:111
 msgid "Full Size"
 msgstr "完整尺寸"
 
-#: src/settings_window/library.rs:104
+#: src/settings_window/library.rs:116
 msgid "Fit Thumbnails to Tiles"
 msgstr "使缩略图适应图块"
 
-#: src/settings_window/library.rs:106
+#: src/settings_window/library.rs:118
 msgid "Preview and Full Size thumbnails use far less memory."
 msgstr "预览图和完整尺寸缩略图所占用的内存要少得多。"
 
-#: src/settings_window/library.rs:122
+#: src/settings_window/library.rs:135
 msgid "Date Headings"
 msgstr "日期标题"
 
-#: src/settings_window/library.rs:124
+#: src/settings_window/library.rs:137
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr "在“照片”、相册和其他时间线中，照片之间显示的日期。"
 
-#: src/settings_window/library.rs:127
+#: src/settings_window/library.rs:140
 msgid "By Day"
 msgstr "按天"
 
-#: src/settings_window/library.rs:128
+#: src/settings_window/library.rs:141
 msgid "By Month"
 msgstr "按月"
 
-#: src/settings_window/library.rs:139
+#: src/settings_window/library.rs:152
 msgid "Grid Appearance"
 msgstr "网格外观"
 
-#: src/settings_window/library.rs:141
+#: src/settings_window/library.rs:154
 msgid "Border Width"
 msgstr "边框宽度"
 
-#: src/settings_window/library.rs:142
+#: src/settings_window/library.rs:155
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "照片之间的间距（以像素为单位）。0 表示无间距。"
 
-#: src/settings_window/library.rs:148
+#: src/settings_window/library.rs:161
 msgid "Border Color"
 msgstr "边框颜色"
 
-#: src/settings_window/library.rs:163
+#: src/settings_window/library.rs:176
 msgid "RAW Files"
 msgstr "RAW 文件"
 
-#: src/settings_window/library.rs:165
+#: src/settings_window/library.rs:178
 msgid "Full RAW Decoding"
 msgstr "完整 RAW 解码"
 
-#: src/settings_window/library.rs:167
+#: src/settings_window/library.rs:180
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -6437,52 +6446,52 @@ msgstr ""
 "使用传感器数据而非内嵌预览图，还原相机记录的全部色彩。速度较慢且占用更多内"
 "存。"
 
-#: src/settings_window/library.rs:172
+#: src/settings_window/library.rs:185
 msgid "Keep Decoded RAW Files"
 msgstr "保留已解码的 RAW 文件"
 
-#: src/settings_window/library.rs:173
+#: src/settings_window/library.rs:186
 msgid "Reopen instantly, using disk space."
 msgstr "可即时重新打开，但会占用磁盘空间。"
 
-#: src/settings_window/library.rs:192
+#: src/settings_window/library.rs:205
 msgid "Cache Limit (MB)"
 msgstr "缓存上限 (MB)"
 
-#: src/settings_window/library.rs:193
+#: src/settings_window/library.rs:206
 msgid "Trimmed when Mimick starts."
 msgstr "将在 Mimick 启动时清理缩减。"
 
-#: src/settings_window/library.rs:200
+#: src/settings_window/library.rs:213
 msgid "Memory Limit (MB)"
 msgstr "内存上限 (MB)"
 
-#: src/settings_window/library.rs:201
+#: src/settings_window/library.rs:214
 msgid "At most half your RAM."
 msgstr "最多为您物理内存的一半。"
 
-#: src/settings_window/library.rs:228
+#: src/settings_window/library.rs:241
 msgid "Clear Cache"
 msgstr "清除缓存"
 
-#: src/settings_window/library.rs:230
+#: src/settings_window/library.rs:243
 msgid "Free the space now. Thumbnails reload as you browse."
 msgstr "立即释放空间。缩略图将在您浏览时重新加载。"
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:256
 msgid "Download Folder"
 msgstr "下载文件夹"
 
-#: src/settings_window/library.rs:244 src/settings_window/library.rs:253
+#: src/settings_window/library.rs:257 src/settings_window/library.rs:266
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "每次询问"
 
-#: src/settings_window/library.rs:248
+#: src/settings_window/library.rs:261
 msgid "Change…"
 msgstr "更改…"
 
-#: src/settings_window/library.rs:267
+#: src/settings_window/library.rs:280
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "已使用 {used}，共 {limit}"
@@ -6958,7 +6967,7 @@ msgstr "添加文件夹…"
 msgid "Select Watch Folder"
 msgstr "选择监控文件夹"
 
-#: src/settings_window/wiring/library_wiring.rs:86
+#: src/settings_window/wiring/library_wiring.rs:87
 msgid "Could Not Clear Cache"
 msgstr "无法清除缓存"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 21:41+0530\n"
+"POT-Creation-Date: 2026-12-24 22:21+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Spanish\n"
@@ -128,7 +128,7 @@ msgid "Immich could not accept {subject}"
 msgstr "Immich no pudo aceptar {subject}"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
-#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:257
+#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:263
 #: src/library/source_header/enrichment.rs:261
 msgid "Unnamed"
 msgstr "Sin nombre"
@@ -467,7 +467,7 @@ msgstr ""
 #: src/library/bulk_date.rs:316 src/library/dialogs.rs:40
 #: src/library/dialogs.rs:85 src/library/dialogs.rs:110
 #: src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:487
+#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:493
 #: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:380
 #: src/library/tags_view.rs:334 src/library/trash_view.rs:262
 #: src/settings_window/connectivity.rs:334
@@ -864,15 +864,15 @@ msgstr "Perfil"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:460
-#: src/library/people_view.rs:492 src/library/shared_link_dialog.rs:215
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:466
+#: src/library/people_view.rs:498 src/library/shared_link_dialog.rs:215
 #: src/library/tags_view.rs:335
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "Guardar"
 
 #: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:459 src/library/people_view/bulk.rs:176
+#: src/library/people_view.rs:465 src/library/people_view/bulk.rs:182
 #: src/library/person_picker.rs:163
 msgid "Name"
 msgstr "Nombre"
@@ -894,7 +894,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich mostrará sus iniciales en su lugar."
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view.rs:489
+#: src/library/people_view.rs:495
 msgid "Remove"
 msgstr "Quitar"
 
@@ -1311,7 +1311,7 @@ msgid "Album unpinned"
 msgstr "Álbum desfijado"
 
 #: src/library/album_edit.rs:70 src/library/albums_view.rs:62
-#: src/library/people_view.rs:353 src/library/tags_view.rs:205
+#: src/library/people_view.rs:359 src/library/tags_view.rs:205
 msgid "Rename…"
 msgstr "Renombrar…"
 
@@ -1767,7 +1767,7 @@ msgstr "Desarchivar"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:145
 #: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:126
-#: src/library/source_header.rs:312
+#: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "Archivar"
 
@@ -1807,7 +1807,7 @@ msgstr "Fecha de captura"
 msgid "Pick date and time"
 msgstr "Elegir fecha y hora"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:247
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:253
 msgid "Favorite"
 msgstr "Favorito"
 
@@ -1916,13 +1916,13 @@ msgstr "Crear «{query}»"
 
 #: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
-#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:276
+#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:277
 #: src/library/utilities/controls.rs:29
 msgid "Photos"
 msgstr "Fotos"
 
 #: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
-#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:310
+#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "Explorar"
 
@@ -2244,7 +2244,7 @@ msgstr[1] "{n} elementos"
 #: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
 #: src/library/memories.rs:134 src/library/memories_view.rs:203
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:268
+#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
@@ -2252,7 +2252,7 @@ msgstr[0] "{n} foto"
 msgstr[1] "{n} fotos"
 
 #: src/library/content_state.rs:123 src/library/server_stats_dialog.rs:231
-#: src/library/source_header.rs:272
+#: src/library/source_header.rs:273
 #, rust-format
 msgid "{n} video"
 msgid_plural "{n} videos"
@@ -2419,11 +2419,11 @@ msgstr "Mover a la papelera"
 msgid "Delete…"
 msgstr "Eliminar…"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:361
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:367
 msgid "Remove from Favorites"
 msgstr "Quitar de favoritos"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:363
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:369
 msgid "Add to Favorites"
 msgstr "Añadir a favoritos"
 
@@ -2612,7 +2612,7 @@ msgid "Could Not Load Duplicates"
 msgstr "No se pudieron cargar los duplicados"
 
 #: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:128 src/library/people_view.rs:148
+#: src/library/memories_view.rs:128 src/library/people_view.rs:154
 #: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:96
 #: src/library/sharing_view.rs:181 src/library/tags_view.rs:76
 #, rust-format
@@ -2677,7 +2677,7 @@ msgid "Keep"
 msgstr "Conservar"
 
 #: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:313
+#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "Mover a la papelera"
 
@@ -2687,7 +2687,7 @@ msgid "{size}, largest"
 msgstr "{size}, la más grande"
 
 #: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:48
-#: src/library/source_header.rs:309
+#: src/library/source_header.rs:310
 msgid "Recently Added"
 msgstr "Añadidas recientemente"
 
@@ -2763,7 +2763,7 @@ msgid "Less"
 msgstr "Menos"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:337
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:343
 #: src/library/shared_links_view.rs:172
 #: src/library/source_header/enrichment.rs:246
 #: src/library/source_header/enrichment.rs:275
@@ -2996,12 +2996,12 @@ msgstr "Coordenadas"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:278
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:291
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:283
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:296
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3376,7 +3376,7 @@ msgstr "Mirar alrededor (P)"
 msgid "No one is tagged yet."
 msgstr "Nadie ha sido etiquetado aún."
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:283
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:289
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "Mostrar fotos de {name}"
@@ -3399,7 +3399,7 @@ msgstr[0] "{n} mes"
 msgstr[1] "{n} meses"
 
 #: src/library/lightbox/rating.rs:28 src/library/search_filters/choices.rs:134
-#: src/library/search_view.rs:162 src/settings_window/library.rs:224
+#: src/library/search_view.rs:162 src/settings_window/library.rs:237
 #: src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "Limpiar"
@@ -3469,66 +3469,66 @@ msgstr "Transición"
 msgid "Stack Actions"
 msgstr "Acciones de pila"
 
-#: src/library/lightbox/stack.rs:273
+#: src/library/lightbox/stack.rs:274
 msgid "Set as Stack Cover"
 msgstr "Establecer como portada de la pila"
 
-#: src/library/lightbox/stack.rs:280
+#: src/library/lightbox/stack.rs:281
 msgid "Remove from Stack"
 msgstr "Quitar de la pila"
 
-#: src/library/lightbox/stack.rs:288 src/library/lightbox/stack.rs:465
+#: src/library/lightbox/stack.rs:289 src/library/lightbox/stack.rs:466
 msgid "Unstack"
 msgstr "Desapilar"
 
-#: src/library/lightbox/stack.rs:299
+#: src/library/lightbox/stack.rs:300
 msgid "Keep This, Trash Others"
 msgstr "Conservar esta, mover las demás a la papelera"
 
-#: src/library/lightbox/stack.rs:301
+#: src/library/lightbox/stack.rs:302
 msgid "Keep This, Delete Others"
 msgstr "Conservar esta, eliminar las demás"
 
-#: src/library/lightbox/stack.rs:348 src/library/lightbox/stack.rs:388
-#: src/library/lightbox/stack.rs:476
+#: src/library/lightbox/stack.rs:349 src/library/lightbox/stack.rs:389
+#: src/library/lightbox/stack.rs:477
 msgid "Couldn't change the stack"
 msgstr "No se pudo modificar la pila"
 
-#: src/library/lightbox/stack.rs:403
+#: src/library/lightbox/stack.rs:404
 msgid "Stack cover changed"
 msgstr "Portada de la pila cambiada"
 
-#: src/library/lightbox/stack.rs:408
+#: src/library/lightbox/stack.rs:409
 msgid "Removed from the stack"
 msgstr "Quitada de la pila"
 
-#: src/library/lightbox/stack.rs:412 src/library/lightbox/stack.rs:473
+#: src/library/lightbox/stack.rs:413 src/library/lightbox/stack.rs:474
 msgid "Unstacked"
 msgstr "Desapilado"
 
-#: src/library/lightbox/stack.rs:424
+#: src/library/lightbox/stack.rs:425
 #, rust-format
 msgid "Trashed {n} other photo"
 msgid_plural "Trashed {n} other photos"
 msgstr[0] "Se movió a la papelera {n} foto más"
 msgstr[1] "Se movieron a la papelera {n} fotos más"
 
-#: src/library/lightbox/stack.rs:430
+#: src/library/lightbox/stack.rs:431
 #, rust-format
 msgid "Deleted {n} other photo"
 msgid_plural "Deleted {n} other photos"
 msgstr[0] "Se eliminó {n} foto más"
 msgstr[1] "Se eliminaron {n} fotos más"
 
-#: src/library/lightbox/stack.rs:501 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:502 src/library/upload_stack.rs:122
 msgid "Couldn't stack the photos"
 msgstr "No se pudieron apilar las fotos"
 
-#: src/library/lightbox/stack.rs:510
+#: src/library/lightbox/stack.rs:511
 msgid "Stacked, see the timeline"
 msgstr "Apiladas; consulte la cronología"
 
-#: src/library/lightbox/stack.rs:513
+#: src/library/lightbox/stack.rs:514
 #, rust-format
 msgid "Stacked {n} photo"
 msgid_plural "Stacked {n} photos"
@@ -4041,73 +4041,82 @@ msgstr "Duplicados"
 msgid "Hide hidden people"
 msgstr "Ocultar personas ocultas"
 
-#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:154
+#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:155
 msgid "Show hidden people"
 msgstr "Mostrar personas ocultas"
 
-#: src/library/people_view.rs:146 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:135 src/library/people_view/bulk.rs:121
+msgid "Hide unnamed people"
+msgstr "Ocultar personas sin nombre"
+
+#: src/library/people_view.rs:137 src/library/people_view/bulk.rs:111
+#: src/library/people_view/bulk.rs:123
+msgid "Show unnamed people"
+msgstr "Mostrar personas sin nombre"
+
+#: src/library/people_view.rs:152 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "No se pudieron cargar las personas"
 
-#: src/library/people_view.rs:176
+#: src/library/people_view.rs:182
 msgid "No People"
 msgstr "No hay personas"
 
-#: src/library/people_view.rs:177
+#: src/library/people_view.rs:183
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr ""
 "Las personas aparecen aquí una vez que Immich ha reconocido caras en sus "
 "fotos."
 
-#: src/library/people_view.rs:181
+#: src/library/people_view.rs:187
 msgid "No Matches"
 msgstr "No hay coincidencias"
 
-#: src/library/people_view.rs:182 src/library/sharing_view.rs:323
+#: src/library/people_view.rs:188 src/library/sharing_view.rs:323
 msgid "No one matches your search."
 msgstr "Nadie coincide con su búsqueda."
 
-#: src/library/people_view.rs:351
+#: src/library/people_view.rs:357
 msgid "Add Name…"
 msgstr "Añadir nombre…"
 
-#: src/library/people_view.rs:356 src/library/people_view/bulk.rs:44
+#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:44
 msgid "Unhide"
 msgstr "Desocultar"
 
-#: src/library/people_view.rs:358 src/library/people_view/bulk.rs:40
+#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:40
 msgid "Hide"
 msgstr "Ocultar"
 
-#: src/library/people_view.rs:370
+#: src/library/people_view.rs:376
 msgid "Set Birthday…"
 msgstr "Establecer cumpleaños…"
 
-#: src/library/people_view.rs:377
+#: src/library/people_view.rs:383
 msgid "Merge People…"
 msgstr "Combinar personas…"
 
-#: src/library/people_view.rs:406
+#: src/library/people_view.rs:412
 msgid "Could Not Update Person"
 msgstr "No se pudo actualizar la persona"
 
-#: src/library/people_view.rs:453
+#: src/library/people_view.rs:459
 msgid "Add Name"
 msgstr "Añadir nombre"
 
-#: src/library/people_view.rs:455
+#: src/library/people_view.rs:461
 msgid "Rename Person"
 msgstr "Renombrar persona"
 
-#: src/library/people_view.rs:457
+#: src/library/people_view.rs:463
 msgid "This name is used in search and on the People page."
 msgstr "Este nombre se usa en las búsquedas y en la página Personas."
 
-#: src/library/people_view.rs:480
+#: src/library/people_view.rs:486
 msgid "Set Birthday"
 msgstr "Establecer cumpleaños"
 
-#: src/library/people_view.rs:482
+#: src/library/people_view.rs:488
 #, rust-format
 msgid "Immich shows {name}'s age on photos."
 msgstr "Immich muestra la edad de {name} en las fotos."
@@ -4116,32 +4125,24 @@ msgstr "Immich muestra la edad de {name} en las fotos."
 msgid "Clear selection"
 msgstr "Limpiar selección"
 
-#: src/library/people_view/bulk.rs:111 src/library/people_view/bulk.rs:123
-msgid "Show unnamed people"
-msgstr "Mostrar personas sin nombre"
-
-#: src/library/people_view/bulk.rs:121
-msgid "Hide unnamed people"
-msgstr "Ocultar personas sin nombre"
-
 #: src/library/people_view/bulk.rs:148 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "Buscar personas"
 
-#: src/library/people_view/bulk.rs:158
+#: src/library/people_view/bulk.rs:159
 msgid "Select people"
 msgstr "Seleccionar personas"
 
-#: src/library/people_view/bulk.rs:176 src/library/shortcuts_dialog.rs:61
-#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:311
+#: src/library/people_view/bulk.rs:182 src/library/shortcuts_dialog.rs:61
+#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "Favoritos"
 
-#: src/library/people_view/bulk.rs:179
+#: src/library/people_view/bulk.rs:185
 msgid "Sort people"
 msgstr "Ordenar personas"
 
-#: src/library/people_view/bulk.rs:273
+#: src/library/people_view/bulk.rs:279
 msgid "Could Not Update People"
 msgstr "No se pudo actualizar a las personas"
 
@@ -4512,7 +4513,7 @@ msgstr "Estadísticas del servidor"
 msgid "Videos"
 msgstr "Vídeos"
 
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:190
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
 msgid "Storage"
 msgstr "Almacenamiento"
 
@@ -5295,7 +5296,7 @@ msgid "All Albums"
 msgstr "Todos los álbumes"
 
 #: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:86 src/tray_icon.rs:62
+#: src/settings_window/library.rs:98 src/tray_icon.rs:62
 msgid "Library"
 msgstr "Biblioteca"
 
@@ -5379,7 +5380,7 @@ msgstr "Restaurar o eliminar permanentemente"
 msgid "Photos Immich found more than once"
 msgstr "Fotos que Immich encontró más de una vez"
 
-#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:298
+#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "Archivos grandes"
 
@@ -5387,7 +5388,7 @@ msgstr "Archivos grandes"
 msgid "The photos and videos taking the most space"
 msgstr "Las fotos y vídeos que ocupan más espacio"
 
-#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "Sin ubicación"
 
@@ -5395,7 +5396,7 @@ msgstr "Sin ubicación"
 msgid "Photos and videos without a place"
 msgstr "Fotos y vídeos sin ubicación"
 
-#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "Fechas inusuales"
 
@@ -5407,36 +5408,36 @@ msgstr "Con fecha en el futuro o demasiado antigua"
 msgid "Play Slideshow"
 msgstr "Reproducir pase de diapositivas"
 
-#: src/library/source_header.rs:172 src/library/window_layout.rs:450
+#: src/library/source_header.rs:173 src/library/window_layout.rs:450
 msgid "Library data unavailable"
 msgstr "Datos de la biblioteca no disponibles"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:451
+#: src/library/source_header.rs:174 src/library/window_layout.rs:451
 msgid "Could not load library assets"
 msgstr "No se pudieron cargar los elementos de la biblioteca"
 
-#: src/library/source_header.rs:188
+#: src/library/source_header.rs:189
 msgid "Nothing Here"
 msgstr "No hay nada aquí"
 
-#: src/library/source_header.rs:189
+#: src/library/source_header.rs:190
 msgid "There are no photos or videos to show."
 msgstr "No hay fotos ni vídeos que mostrar."
 
-#: src/library/source_header.rs:255
+#: src/library/source_header.rs:256
 msgid "Nothing to show yet"
 msgstr "Nada que mostrar todavía"
 
-#: src/library/source_header.rs:308
+#: src/library/source_header.rs:309
 msgid "On This Computer"
 msgstr "En este equipo"
 
-#: src/library/source_header.rs:332
+#: src/library/source_header.rs:333
 #, rust-format
 msgid "Similar to {name}"
 msgstr "Similar a {name}"
 
-#: src/library/source_header.rs:339
+#: src/library/source_header.rs:340
 msgid "Search Results"
 msgstr "Resultados de la búsqueda"
 
@@ -6038,7 +6039,7 @@ msgstr ""
 msgid "Audio"
 msgstr "Audio"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:129
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:142
 msgid "Off"
 msgstr "Desactivado"
 
@@ -6544,97 +6545,105 @@ msgstr "URL interna no válida"
 msgid "Invalid External URL"
 msgstr "URL externa no válida"
 
-#: src/settings_window/library.rs:70
+#: src/settings_window/library.rs:73
 msgid "Open Map Places in a Full Grid"
 msgstr "Abrir lugares del mapa en cuadrícula completa"
 
-#: src/settings_window/library.rs:71
+#: src/settings_window/library.rs:74
 msgid "Otherwise their photos open beside the map."
 msgstr "De lo contrario, sus fotos se abrirán junto al mapa."
 
-#: src/settings_window/library.rs:88
+#: src/settings_window/library.rs:82
+msgid "Film Strip in Lightbox"
+msgstr "Tira de película en el visor"
+
+#: src/settings_window/library.rs:83
+msgid "Show thumbnails beneath the current photo."
+msgstr "Mostrar miniaturas debajo de la foto actual."
+
+#: src/settings_window/library.rs:100
 msgid "Open Originals in Lightbox"
 msgstr "Abrir originales en el visor"
 
-#: src/settings_window/library.rs:89
+#: src/settings_window/library.rs:101
 msgid "Slower to open."
 msgstr "Tarda más en abrirse."
 
-#: src/settings_window/library.rs:93
+#: src/settings_window/library.rs:105
 msgid "Thumbnail Quality"
 msgstr "Calidad de miniaturas"
 
-#: src/settings_window/library.rs:94
+#: src/settings_window/library.rs:106
 msgid "Sharper thumbnails use more memory."
 msgstr "Las miniaturas más nítidas consumen más memoria."
 
-#: src/settings_window/library.rs:96
+#: src/settings_window/library.rs:108
 msgid "Automatic"
 msgstr "Automática"
 
-#: src/settings_window/library.rs:97
+#: src/settings_window/library.rs:109
 msgid "Thumbnail"
 msgstr "Miniatura"
 
-#: src/settings_window/library.rs:98
+#: src/settings_window/library.rs:110
 msgid "Preview"
 msgstr "Vista previa"
 
-#: src/settings_window/library.rs:99
+#: src/settings_window/library.rs:111
 msgid "Full Size"
 msgstr "Tamaño completo"
 
-#: src/settings_window/library.rs:104
+#: src/settings_window/library.rs:116
 msgid "Fit Thumbnails to Tiles"
 msgstr "Ajustar miniaturas a los mosaicos"
 
-#: src/settings_window/library.rs:106
+#: src/settings_window/library.rs:118
 msgid "Preview and Full Size thumbnails use far less memory."
 msgstr ""
 "Las miniaturas de vista previa y tamaño completo consumen mucha menos "
 "memoria."
 
-#: src/settings_window/library.rs:122
+#: src/settings_window/library.rs:135
 msgid "Date Headings"
 msgstr "Encabezados de fecha"
 
-#: src/settings_window/library.rs:124
+#: src/settings_window/library.rs:137
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr "Fechas entre fotos en Fotos, álbumes y otras cronologías."
 
-#: src/settings_window/library.rs:127
+#: src/settings_window/library.rs:140
 msgid "By Day"
 msgstr "Por día"
 
-#: src/settings_window/library.rs:128
+#: src/settings_window/library.rs:141
 msgid "By Month"
 msgstr "Por mes"
 
-#: src/settings_window/library.rs:139
+#: src/settings_window/library.rs:152
 msgid "Grid Appearance"
 msgstr "Apariencia de la cuadrícula"
 
-#: src/settings_window/library.rs:141
+#: src/settings_window/library.rs:154
 msgid "Border Width"
 msgstr "Ancho del borde"
 
-#: src/settings_window/library.rs:142
+#: src/settings_window/library.rs:155
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "Espacio entre fotos, en píxeles. 0 para ninguno."
 
-#: src/settings_window/library.rs:148
+#: src/settings_window/library.rs:161
 msgid "Border Color"
 msgstr "Color del borde"
 
-#: src/settings_window/library.rs:163
+#: src/settings_window/library.rs:176
 msgid "RAW Files"
 msgstr "Archivos RAW"
 
-#: src/settings_window/library.rs:165
+#: src/settings_window/library.rs:178
 msgid "Full RAW Decoding"
 msgstr "Decodificación RAW completa"
 
-#: src/settings_window/library.rs:167
+#: src/settings_window/library.rs:180
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -6642,53 +6651,53 @@ msgstr ""
 "Usa los datos del sensor, no la vista previa incrustada, con todos los "
 "colores que capturó la cámara. Es más lento y consume más memoria."
 
-#: src/settings_window/library.rs:172
+#: src/settings_window/library.rs:185
 msgid "Keep Decoded RAW Files"
 msgstr "Conservar archivos RAW decodificados"
 
-#: src/settings_window/library.rs:173
+#: src/settings_window/library.rs:186
 msgid "Reopen instantly, using disk space."
 msgstr "Se vuelven a abrir al instante, utilizando espacio en disco."
 
-#: src/settings_window/library.rs:192
+#: src/settings_window/library.rs:205
 msgid "Cache Limit (MB)"
 msgstr "Límite de caché (MB)"
 
-#: src/settings_window/library.rs:193
+#: src/settings_window/library.rs:206
 msgid "Trimmed when Mimick starts."
 msgstr "Se recorta al iniciar Mimick."
 
-#: src/settings_window/library.rs:200
+#: src/settings_window/library.rs:213
 msgid "Memory Limit (MB)"
 msgstr "Límite de memoria (MB)"
 
-#: src/settings_window/library.rs:201
+#: src/settings_window/library.rs:214
 msgid "At most half your RAM."
 msgstr "Como máximo la mitad de su RAM."
 
-#: src/settings_window/library.rs:228
+#: src/settings_window/library.rs:241
 msgid "Clear Cache"
 msgstr "Limpiar caché"
 
-#: src/settings_window/library.rs:230
+#: src/settings_window/library.rs:243
 msgid "Free the space now. Thumbnails reload as you browse."
 msgstr ""
 "Libera el espacio ahora. Las miniaturas se vuelven a cargar al navegar."
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:256
 msgid "Download Folder"
 msgstr "Carpeta de descarga"
 
-#: src/settings_window/library.rs:244 src/settings_window/library.rs:253
+#: src/settings_window/library.rs:257 src/settings_window/library.rs:266
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "Preguntar cada vez"
 
-#: src/settings_window/library.rs:248
+#: src/settings_window/library.rs:261
 msgid "Change…"
 msgstr "Cambiar…"
 
-#: src/settings_window/library.rs:267
+#: src/settings_window/library.rs:280
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "Usando {used} de {limit}"
@@ -7177,7 +7186,7 @@ msgstr "Añadir carpeta…"
 msgid "Select Watch Folder"
 msgstr "Seleccionar carpeta vigilada"
 
-#: src/settings_window/wiring/library_wiring.rs:86
+#: src/settings_window/wiring/library_wiring.rs:87
 msgid "Could Not Clear Cache"
 msgstr "No se pudo limpiar la caché"
 

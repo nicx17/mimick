@@ -44,6 +44,7 @@ pub(crate) fn connect_library_rows(
     connect_grid_quality_row(ctx, library);
     connect_grid_fit_row(ctx, library);
     connect_map_full_grid_row(ctx, &library.map_full_grid_row);
+    connect_film_strip_row(ctx, &library.film_strip_row);
     connect_date_headings_row(ctx, &library.date_headings_row);
     connect_raw_rows(ctx, library);
     connect_disk_cache_row(ctx, &library.disk_cache_row);
@@ -131,6 +132,18 @@ fn connect_map_full_grid_row(ctx: &Arc<AppContext>, row: &adw::SwitchRow) {
         let active = row.is_active();
         save_flag(&ctx, |d| {
             std::mem::replace(&mut d.library_map_full_grid, active) != active
+        });
+    });
+}
+
+fn connect_film_strip_row(ctx: &Arc<AppContext>, row: &adw::SwitchRow) {
+    let active = ctx.config.read().data.library_film_strip;
+    row.set_active(active);
+    let ctx = ctx.clone();
+    row.connect_active_notify(move |row| {
+        let active = row.is_active();
+        save_flag(&ctx, |d| {
+            std::mem::replace(&mut d.library_film_strip, active) != active
         });
     });
 }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 21:41+0530\n"
+"POT-Creation-Date: 2026-12-24 22:21+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Konkani (Romi)\n"
@@ -125,7 +125,7 @@ msgid "Immich could not accept {subject}"
 msgstr "Immich {subject} manun gheunk xoklem na"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
-#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:257
+#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:263
 #: src/library/source_header/enrichment.rs:261
 msgid "Unnamed"
 msgstr "Nanv nasil'lem"
@@ -462,7 +462,7 @@ msgstr ""
 #: src/library/bulk_date.rs:316 src/library/dialogs.rs:40
 #: src/library/dialogs.rs:85 src/library/dialogs.rs:110
 #: src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:487
+#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:493
 #: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:380
 #: src/library/tags_view.rs:334 src/library/trash_view.rs:262
 #: src/settings_window/connectivity.rs:334
@@ -858,15 +858,15 @@ msgstr "Profile"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:460
-#: src/library/people_view.rs:492 src/library/shared_link_dialog.rs:215
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:466
+#: src/library/people_view.rs:498 src/library/shared_link_dialog.rs:215
 #: src/library/tags_view.rs:335
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "Sambhall"
 
 #: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:459 src/library/people_view/bulk.rs:176
+#: src/library/people_view.rs:465 src/library/people_view/bulk.rs:182
 #: src/library/person_picker.rs:163
 msgid "Name"
 msgstr "Nanv"
@@ -888,7 +888,7 @@ msgid "Immich shows your initials instead."
 msgstr "Tachea bodla Immich tumchim survatechim okxoram dakoita."
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view.rs:489
+#: src/library/people_view.rs:495
 msgid "Remove"
 msgstr "Kaddun Uddoyat"
 
@@ -1304,7 +1304,7 @@ msgid "Album unpinned"
 msgstr "Album unpin kelam"
 
 #: src/library/album_edit.rs:70 src/library/albums_view.rs:62
-#: src/library/people_view.rs:353 src/library/tags_view.rs:205
+#: src/library/people_view.rs:359 src/library/tags_view.rs:205
 msgid "Rename…"
 msgstr "Nanv Bodlat…"
 
@@ -1753,7 +1753,7 @@ msgstr "Unarchive"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:145
 #: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:126
-#: src/library/source_header.rs:312
+#: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "Archive"
 
@@ -1793,7 +1793,7 @@ msgstr "Kaddil'li tariq"
 msgid "Pick date and time"
 msgstr "Tariq ani vell vinchat"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:247
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:253
 msgid "Favorite"
 msgstr "Favorite"
 
@@ -1902,13 +1902,13 @@ msgstr "“{query}” Toiar Korat"
 
 #: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
-#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:276
+#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:277
 #: src/library/utilities/controls.rs:29
 msgid "Photos"
 msgstr "Fotvam"
 
 #: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
-#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:310
+#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "Explore"
 
@@ -2229,7 +2229,7 @@ msgstr[1] "{n} assets"
 #: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
 #: src/library/memories.rs:134 src/library/memories_view.rs:203
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:268
+#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
@@ -2237,7 +2237,7 @@ msgstr[0] "{n} fotov"
 msgstr[1] "{n} fotvam"
 
 #: src/library/content_state.rs:123 src/library/server_stats_dialog.rs:231
-#: src/library/source_header.rs:272
+#: src/library/source_header.rs:273
 #, rust-format
 msgid "{n} video"
 msgid_plural "{n} videos"
@@ -2404,11 +2404,11 @@ msgstr "Kachreant Vhorat"
 msgid "Delete…"
 msgstr "Kaddun Uddoyat…"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:361
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:367
 msgid "Remove from Favorites"
 msgstr "Favorites-antlean Kaddat"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:363
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:369
 msgid "Add to Favorites"
 msgstr "Favorites-ant Ghalat"
 
@@ -2597,7 +2597,7 @@ msgid "Could Not Load Duplicates"
 msgstr "Duplicates Load Korunk Zalem Na"
 
 #: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:128 src/library/people_view.rs:148
+#: src/library/memories_view.rs:128 src/library/people_view.rs:154
 #: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:96
 #: src/library/sharing_view.rs:181 src/library/tags_view.rs:76
 #, rust-format
@@ -2660,7 +2660,7 @@ msgid "Keep"
 msgstr "Dovrat"
 
 #: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:313
+#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "Kachreant Vhorat"
 
@@ -2670,7 +2670,7 @@ msgid "{size}, largest"
 msgstr "{size}, soglleanvodd"
 
 #: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:48
-#: src/library/source_header.rs:309
+#: src/library/source_header.rs:310
 msgid "Recently Added"
 msgstr "Halinchanch Zoddik Kel'le"
 
@@ -2746,7 +2746,7 @@ msgid "Less"
 msgstr "Unnem"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:337
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:343
 #: src/library/shared_links_view.rs:172
 #: src/library/source_header/enrichment.rs:246
 #: src/library/source_header/enrichment.rs:275
@@ -2979,12 +2979,12 @@ msgstr "Coordinates"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:278
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:291
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:283
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:296
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3358,7 +3358,7 @@ msgstr "Bhonvtonnim polleyat (P)"
 msgid "No one is tagged yet."
 msgstr "Azun konnakuch tag korunk na."
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:283
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:289
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "{name}-achim fotvam dakoiat"
@@ -3381,7 +3381,7 @@ msgstr[0] "{n} mhoino"
 msgstr[1] "{n} mhoine"
 
 #: src/library/lightbox/rating.rs:28 src/library/search_filters/choices.rs:134
-#: src/library/search_view.rs:162 src/settings_window/library.rs:224
+#: src/library/search_view.rs:162 src/settings_window/library.rs:237
 #: src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "Saf kor"
@@ -3451,66 +3451,66 @@ msgstr "Transition"
 msgid "Stack Actions"
 msgstr "Stack Karvayee"
 
-#: src/library/lightbox/stack.rs:273
+#: src/library/lightbox/stack.rs:274
 msgid "Set as Stack Cover"
 msgstr "Stack Cover mhonn Dovrat"
 
-#: src/library/lightbox/stack.rs:280
+#: src/library/lightbox/stack.rs:281
 msgid "Remove from Stack"
 msgstr "Stackantlean Kaddat"
 
-#: src/library/lightbox/stack.rs:288 src/library/lightbox/stack.rs:465
+#: src/library/lightbox/stack.rs:289 src/library/lightbox/stack.rs:466
 msgid "Unstack"
 msgstr "Unstack Korat"
 
-#: src/library/lightbox/stack.rs:299
+#: src/library/lightbox/stack.rs:300
 msgid "Keep This, Trash Others"
 msgstr "Hem Dovrat, Dusre Kachreant Vhorat"
 
-#: src/library/lightbox/stack.rs:301
+#: src/library/lightbox/stack.rs:302
 msgid "Keep This, Delete Others"
 msgstr "Hem Dovrat, Dusre Kaddun Uddoyat"
 
-#: src/library/lightbox/stack.rs:348 src/library/lightbox/stack.rs:388
-#: src/library/lightbox/stack.rs:476
+#: src/library/lightbox/stack.rs:349 src/library/lightbox/stack.rs:389
+#: src/library/lightbox/stack.rs:477
 msgid "Couldn't change the stack"
 msgstr "Stack bodlunk zalem na"
 
-#: src/library/lightbox/stack.rs:403
+#: src/library/lightbox/stack.rs:404
 msgid "Stack cover changed"
 msgstr "Stack cover bodol'lem"
 
-#: src/library/lightbox/stack.rs:408
+#: src/library/lightbox/stack.rs:409
 msgid "Removed from the stack"
 msgstr "Stackantlean kaddun uddoilem"
 
-#: src/library/lightbox/stack.rs:412 src/library/lightbox/stack.rs:473
+#: src/library/lightbox/stack.rs:413 src/library/lightbox/stack.rs:474
 msgid "Unstacked"
 msgstr "Unstack kelem"
 
-#: src/library/lightbox/stack.rs:424
+#: src/library/lightbox/stack.rs:425
 #, rust-format
 msgid "Trashed {n} other photo"
 msgid_plural "Trashed {n} other photos"
 msgstr[0] "{n} dusro fotov kachreant vhelo"
 msgstr[1] "{n} dusre fotvam kachreant vhele"
 
-#: src/library/lightbox/stack.rs:430
+#: src/library/lightbox/stack.rs:431
 #, rust-format
 msgid "Deleted {n} other photo"
 msgid_plural "Deleted {n} other photos"
 msgstr[0] "{n} dusro fotov kaddun uddoilo"
 msgstr[1] "{n} dusre fotvam kaddun uddoile"
 
-#: src/library/lightbox/stack.rs:501 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:502 src/library/upload_stack.rs:122
 msgid "Couldn't stack the photos"
 msgstr "Fotvam stack korunk zalem na"
 
-#: src/library/lightbox/stack.rs:510
+#: src/library/lightbox/stack.rs:511
 msgid "Stacked, see the timeline"
 msgstr "Stack kelim, timeline polleyat"
 
-#: src/library/lightbox/stack.rs:513
+#: src/library/lightbox/stack.rs:514
 #, rust-format
 msgid "Stacked {n} photo"
 msgid_plural "Stacked {n} photos"
@@ -4020,71 +4020,80 @@ msgstr "Duplicates"
 msgid "Hide hidden people"
 msgstr "Lipoil'lea lokank lipoiat"
 
-#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:154
+#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:155
 msgid "Show hidden people"
 msgstr "Lipoil'lea lokank dakhoiat"
 
-#: src/library/people_view.rs:146 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:135 src/library/people_view/bulk.rs:121
+msgid "Hide unnamed people"
+msgstr "Nanv naslole lok lipoi"
+
+#: src/library/people_view.rs:137 src/library/people_view/bulk.rs:111
+#: src/library/people_view/bulk.rs:123
+msgid "Show unnamed people"
+msgstr "Nanv naslole lok dakhoi"
+
+#: src/library/people_view.rs:152 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "Lok Load Korunk Zalem Na"
 
-#: src/library/people_view.rs:176
+#: src/library/people_view.rs:182
 msgid "No People"
 msgstr "Koslech Lok Nant"
 
-#: src/library/people_view.rs:177
+#: src/library/people_view.rs:183
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr "Immich-an tumchea fotvamni chehre vollkhitanch lok hanga disun yetat."
 
-#: src/library/people_view.rs:181
+#: src/library/people_view.rs:187
 msgid "No Matches"
 msgstr "Kainch Mellunk Na"
 
-#: src/library/people_view.rs:182 src/library/sharing_view.rs:323
+#: src/library/people_view.rs:188 src/library/sharing_view.rs:323
 msgid "No one matches your search."
 msgstr "Tumchea sodak konnuch zullona."
 
-#: src/library/people_view.rs:351
+#: src/library/people_view.rs:357
 msgid "Add Name…"
 msgstr "Nanv Zoddik Korat…"
 
-#: src/library/people_view.rs:356 src/library/people_view/bulk.rs:44
+#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:44
 msgid "Unhide"
 msgstr "Dakhovn Diat"
 
-#: src/library/people_view.rs:358 src/library/people_view/bulk.rs:40
+#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:40
 msgid "Hide"
 msgstr "Lipoiat"
 
-#: src/library/people_view.rs:370
+#: src/library/people_view.rs:376
 msgid "Set Birthday…"
 msgstr "Zolmdis Manddat…"
 
-#: src/library/people_view.rs:377
+#: src/library/people_view.rs:383
 msgid "Merge People…"
 msgstr "Lokank Ektthaim Korat…"
 
-#: src/library/people_view.rs:406
+#: src/library/people_view.rs:412
 msgid "Could Not Update Person"
 msgstr "Monxak Sudharunk Zalem Na"
 
-#: src/library/people_view.rs:453
+#: src/library/people_view.rs:459
 msgid "Add Name"
 msgstr "Nanv Zoddik Korat"
 
-#: src/library/people_view.rs:455
+#: src/library/people_view.rs:461
 msgid "Rename Person"
 msgstr "Monxachem Nanv Bodlat"
 
-#: src/library/people_view.rs:457
+#: src/library/people_view.rs:463
 msgid "This name is used in search and on the People page."
 msgstr "Hem nanv sodant ani Lokachea panacher vaporlem zata."
 
-#: src/library/people_view.rs:480
+#: src/library/people_view.rs:486
 msgid "Set Birthday"
 msgstr "Zolmdis Manddat"
 
-#: src/library/people_view.rs:482
+#: src/library/people_view.rs:488
 #, rust-format
 msgid "Immich shows {name}'s age on photos."
 msgstr "Immich fotvamcher {name}-achi piray dakhoita."
@@ -4093,32 +4102,24 @@ msgstr "Immich fotvamcher {name}-achi piray dakhoita."
 msgid "Clear selection"
 msgstr "Vinchovn saf korat"
 
-#: src/library/people_view/bulk.rs:111 src/library/people_view/bulk.rs:123
-msgid "Show unnamed people"
-msgstr "Nanv naslole lok dakhoi"
-
-#: src/library/people_view/bulk.rs:121
-msgid "Hide unnamed people"
-msgstr "Nanv naslole lok lipoi"
-
 #: src/library/people_view/bulk.rs:148 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "Lokank sodat"
 
-#: src/library/people_view/bulk.rs:158
+#: src/library/people_view/bulk.rs:159
 msgid "Select people"
 msgstr "Lok vinch"
 
-#: src/library/people_view/bulk.rs:176 src/library/shortcuts_dialog.rs:61
-#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:311
+#: src/library/people_view/bulk.rs:182 src/library/shortcuts_dialog.rs:61
+#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "Favorites"
 
-#: src/library/people_view/bulk.rs:179
+#: src/library/people_view/bulk.rs:185
 msgid "Sort people"
 msgstr "Lok mandd"
 
-#: src/library/people_view/bulk.rs:273
+#: src/library/people_view/bulk.rs:279
 msgid "Could Not Update People"
 msgstr "Lok update korunk zalem na"
 
@@ -4488,7 +4489,7 @@ msgstr "Server ankddevari"
 msgid "Videos"
 msgstr "Videos"
 
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:190
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
 msgid "Storage"
 msgstr "Sathvo"
 
@@ -5270,7 +5271,7 @@ msgid "All Albums"
 msgstr "Saglle Album"
 
 #: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:86 src/tray_icon.rs:62
+#: src/settings_window/library.rs:98 src/tray_icon.rs:62
 msgid "Library"
 msgstr "Library"
 
@@ -5354,7 +5355,7 @@ msgstr "Porot haddat vo sodamkhatir kaddun uddoyat"
 msgid "Photos Immich found more than once"
 msgstr "Immich-ak eka poros chodd pavtti mell'llele fotov"
 
-#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:298
+#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "Vhoddleo Fayli"
 
@@ -5362,7 +5363,7 @@ msgstr "Vhoddleo Fayli"
 msgid "The photos and videos taking the most space"
 msgstr "Saglleanvodd zaga gheupi fotvam ani video"
 
-#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "Zago Mellunk Na"
 
@@ -5370,7 +5371,7 @@ msgstr "Zago Mellunk Na"
 msgid "Photos and videos without a place"
 msgstr "Zago naslelim fotvam ani video"
 
-#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "Oxabhabhik Tarkho"
 
@@ -5382,36 +5383,36 @@ msgstr "Fuddarachi tarikh axil'li, vo khub adli"
 msgid "Play Slideshow"
 msgstr "Slideshow Choloiiat"
 
-#: src/library/source_header.rs:172 src/library/window_layout.rs:450
+#: src/library/source_header.rs:173 src/library/window_layout.rs:450
 msgid "Library data unavailable"
 msgstr "Library data uplobdh na"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:451
+#: src/library/source_header.rs:174 src/library/window_layout.rs:451
 msgid "Could not load library assets"
 msgstr "Library assets load korunk zalem na"
 
-#: src/library/source_header.rs:188
+#: src/library/source_header.rs:189
 msgid "Nothing Here"
 msgstr "Hangam Kainch Na"
 
-#: src/library/source_header.rs:189
+#: src/library/source_header.rs:190
 msgid "There are no photos or videos to show."
 msgstr "Dakhouñk kosle-i fotvam vo video nant."
 
-#: src/library/source_header.rs:255
+#: src/library/source_header.rs:256
 msgid "Nothing to show yet"
 msgstr "Azun dakhouñk kainch na"
 
-#: src/library/source_header.rs:308
+#: src/library/source_header.rs:309
 msgid "On This Computer"
 msgstr "Hea Computeracher"
 
-#: src/library/source_header.rs:332
+#: src/library/source_header.rs:333
 #, rust-format
 msgid "Similar to {name}"
 msgstr "{name} sarkem"
 
-#: src/library/source_header.rs:339
+#: src/library/source_header.rs:340
 msgid "Search Results"
 msgstr "Sodiche Porinnam"
 
@@ -6007,7 +6008,7 @@ msgstr "GStreamer GTK 4 video sink (gst-plugin-gtk4) install kel'lem na."
 msgid "Audio"
 msgstr "Audio"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:129
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:142
 msgid "Off"
 msgstr "Bond"
 
@@ -6513,95 +6514,103 @@ msgstr "Omany Internal URL"
 msgid "Invalid External URL"
 msgstr "Omany External URL"
 
-#: src/settings_window/library.rs:70
+#: src/settings_window/library.rs:73
 msgid "Open Map Places in a Full Grid"
 msgstr "Nokxantle Zage Purnn Grid-ant Ugoddat"
 
-#: src/settings_window/library.rs:71
+#: src/settings_window/library.rs:74
 msgid "Otherwise their photos open beside the map."
 msgstr "Na zalear tanche fotov nokxea kuxik ugoddttat."
 
-#: src/settings_window/library.rs:88
+#: src/settings_window/library.rs:82
+msgid "Film Strip in Lightbox"
+msgstr "Lightboxant Film Strip"
+
+#: src/settings_window/library.rs:83
+msgid "Show thumbnails beneath the current photo."
+msgstr "Chalu photo sokol thumbnail dakhoi."
+
+#: src/settings_window/library.rs:100
 msgid "Open Originals in Lightbox"
 msgstr "Mull fotov Lightbox-ant ugoddat"
 
-#: src/settings_window/library.rs:89
+#: src/settings_window/library.rs:101
 msgid "Slower to open."
 msgstr "Ugoddpak chodd vell lagta."
 
-#: src/settings_window/library.rs:93
+#: src/settings_window/library.rs:105
 msgid "Thumbnail Quality"
 msgstr "Thumbnail Gunnvotta"
 
-#: src/settings_window/library.rs:94
+#: src/settings_window/library.rs:106
 msgid "Sharper thumbnails use more memory."
 msgstr "Nitoll thumbnails chodd memory vaportat."
 
-#: src/settings_window/library.rs:96
+#: src/settings_window/library.rs:108
 msgid "Automatic"
 msgstr "Ap-xik"
 
-#: src/settings_window/library.rs:97
+#: src/settings_window/library.rs:109
 msgid "Thumbnail"
 msgstr "Thumbnail"
 
-#: src/settings_window/library.rs:98
+#: src/settings_window/library.rs:110
 msgid "Preview"
 msgstr "Preview"
 
-#: src/settings_window/library.rs:99
+#: src/settings_window/library.rs:111
 msgid "Full Size"
 msgstr "Purnn Akar"
 
-#: src/settings_window/library.rs:104
+#: src/settings_window/library.rs:116
 msgid "Fit Thumbnails to Tiles"
 msgstr "Thumbnails Tiles-ak Basoiat"
 
-#: src/settings_window/library.rs:106
+#: src/settings_window/library.rs:118
 msgid "Preview and Full Size thumbnails use far less memory."
 msgstr "Preview ani Full Size thumbnails khub unni memory vaportat."
 
-#: src/settings_window/library.rs:122
+#: src/settings_window/library.rs:135
 msgid "Date Headings"
 msgstr "Tarkeche Mathalle"
 
-#: src/settings_window/library.rs:124
+#: src/settings_window/library.rs:137
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr "Fotvam, albumam ani her timelines modhlea fotvanchi tarikh."
 
-#: src/settings_window/library.rs:127
+#: src/settings_window/library.rs:140
 msgid "By Day"
 msgstr "Disa Pramannem"
 
-#: src/settings_window/library.rs:128
+#: src/settings_window/library.rs:141
 msgid "By Month"
 msgstr "Mhoinea Pramannem"
 
-#: src/settings_window/library.rs:139
+#: src/settings_window/library.rs:152
 msgid "Grid Appearance"
 msgstr "Grid Dekhavo"
 
-#: src/settings_window/library.rs:141
+#: src/settings_window/library.rs:154
 msgid "Border Width"
 msgstr "Kondeachi Rundai"
 
-#: src/settings_window/library.rs:142
+#: src/settings_window/library.rs:155
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "Fotvam modhli zaga, pixels-ant. Kosli-i naka aslear 0."
 
-#: src/settings_window/library.rs:148
+#: src/settings_window/library.rs:161
 msgid "Border Color"
 msgstr "Kondeacho Rong"
 
-#: src/settings_window/library.rs:163
+#: src/settings_window/library.rs:176
 msgid "RAW Files"
 msgstr "RAW Fayli"
 
-#: src/settings_window/library.rs:165
+#: src/settings_window/library.rs:178
 msgid "Full RAW Decoding"
 msgstr "Purnn RAW Decoding"
 
-#: src/settings_window/library.rs:167
+#: src/settings_window/library.rs:180
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -6609,52 +6618,52 @@ msgstr ""
 "Kameran nond kel'lea dor eka ronga soit sensoracho data vaporta, bhitor "
 "axil'lo preview nhoi. Sopoxtt vell lagta ani chodd memory vaporta."
 
-#: src/settings_window/library.rs:172
+#: src/settings_window/library.rs:185
 msgid "Keep Decoded RAW Files"
 msgstr "Decode Kel'leo RAW Fayli Dovorat"
 
-#: src/settings_window/library.rs:173
+#: src/settings_window/library.rs:186
 msgid "Reopen instantly, using disk space."
 msgstr "Disk zaga vaporun, rokddench porot ugoddat."
 
-#: src/settings_window/library.rs:192
+#: src/settings_window/library.rs:205
 msgid "Cache Limit (MB)"
 msgstr "Cache Xim' (MB)"
 
-#: src/settings_window/library.rs:193
+#: src/settings_window/library.rs:206
 msgid "Trimmed when Mimick starts."
 msgstr "Mimick suru zatana katorlem zata."
 
-#: src/settings_window/library.rs:200
+#: src/settings_window/library.rs:213
 msgid "Memory Limit (MB)"
 msgstr "Memory Xim' (MB)"
 
-#: src/settings_window/library.rs:201
+#: src/settings_window/library.rs:214
 msgid "At most half your RAM."
 msgstr "Tumchea RAM-ache choddant chodd ordhem."
 
-#: src/settings_window/library.rs:228
+#: src/settings_window/library.rs:241
 msgid "Clear Cache"
 msgstr "Cache Saf Korat"
 
-#: src/settings_window/library.rs:230
+#: src/settings_window/library.rs:243
 msgid "Free the space now. Thumbnails reload as you browse."
 msgstr "Zaga atanch mukt korat. Tumi bhonvtana thumbnails porot load zatat."
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:256
 msgid "Download Folder"
 msgstr "Download Folder"
 
-#: src/settings_window/library.rs:244 src/settings_window/library.rs:253
+#: src/settings_window/library.rs:257 src/settings_window/library.rs:266
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "Dor pavtti vicharat"
 
-#: src/settings_window/library.rs:248
+#: src/settings_window/library.rs:261
 msgid "Change…"
 msgstr "Bodlat…"
 
-#: src/settings_window/library.rs:267
+#: src/settings_window/library.rs:280
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "{limit} modhlem {used} vaporlem"
@@ -7143,7 +7152,7 @@ msgstr "Folder Zoddik Korat…"
 msgid "Select Watch Folder"
 msgstr "Watch Folder Vinchat"
 
-#: src/settings_window/wiring/library_wiring.rs:86
+#: src/settings_window/wiring/library_wiring.rs:87
 msgid "Could Not Clear Cache"
 msgstr "Cache Saf Korunk Zalem Na"
 

@@ -188,6 +188,12 @@ pub(super) async fn fetch(
         Plan::Months {
             scope,
             filters: None,
+        } if scope.order_by == Some("createdAt") => {
+            api.fetch_created_month_assets(scope, key).await
+        }
+        Plan::Months {
+            scope,
+            filters: None,
         } => api.fetch_bucket_month_assets(scope, key).await,
         Plan::Pages { source, order, .. } => {
             let page = u32::try_from(section + 1).unwrap_or(u32::MAX);

@@ -167,7 +167,6 @@ impl Lightbox {
         self.live_button.set_opacity(opacity);
         self.panorama.button.set_opacity(opacity);
         self.stack.root.set_opacity(opacity);
-        self.film_strip.root.set_opacity(opacity);
         self.unavailable.overlay.set_opacity(opacity);
         self.picture.ocr.area.set_opacity(opacity);
     }

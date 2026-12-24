@@ -79,7 +79,7 @@ pub(super) fn build_people_view() -> PeopleView {
 fn build_toolbar(
     show_unnamed: &gtk::ToggleButton,
 ) -> (
-    gtk::Box,
+    libadwaita::WrapBox,
     gtk::SearchEntry,
     gtk::ToggleButton,
     gtk::ToggleButton,

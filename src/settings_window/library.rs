@@ -7,6 +7,7 @@ pub struct LibraryWidgets {
     /// Library-only sections, hidden while the library view is off.
     pub library_groups: Vec<adw::PreferencesGroup>,
     pub preview_full_row: adw::SwitchRow,
+    pub film_strip_row: adw::SwitchRow,
     pub grid_quality_row: adw::ComboRow,
     pub grid_fit_row: adw::SwitchRow,
     pub date_headings_row: adw::ComboRow,
@@ -33,6 +34,7 @@ pub fn build_library_group(settings_page: &adw::PreferencesPage) -> LibraryWidge
     let (viewer, preview_full_row, grid_quality_row, grid_fit_row, date_headings_row) =
         build_viewer_group(settings_page);
     let map_full_grid_row = map_full_grid_row(&viewer);
+    let film_strip_row = film_strip_row(&viewer);
     let (grid, border_width_row, border_color_btn) = build_appearance_group(settings_page);
     let (raw, raw_full_decode_row, raw_cache_row) = build_raw_group(settings_page);
     let (
@@ -48,6 +50,7 @@ pub fn build_library_group(settings_page: &adw::PreferencesPage) -> LibraryWidge
     LibraryWidgets {
         library_groups: vec![viewer, grid, raw, storage],
         preview_full_row,
+        film_strip_row,
         grid_quality_row,
         grid_fit_row,
         date_headings_row,
@@ -69,6 +72,15 @@ fn map_full_grid_row(viewer: &adw::PreferencesGroup) -> adw::SwitchRow {
     let row = adw::SwitchRow::builder()
         .title(gettext("Open Map Places in a Full Grid"))
         .subtitle(gettext("Otherwise their photos open beside the map."))
+        .build();
+    viewer.add(&row);
+    row
+}
+
+fn film_strip_row(viewer: &adw::PreferencesGroup) -> adw::SwitchRow {
+    let row = adw::SwitchRow::builder()
+        .title(gettext("Film Strip in Lightbox"))
+        .subtitle(gettext("Show thumbnails beneath the current photo."))
         .build();
     viewer.add(&row);
     row

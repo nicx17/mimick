@@ -672,6 +672,40 @@ button.mimick-stack-thumb.mimick-stack-current {
     outline-offset: -2px;
 }
 
+/* ── Film Strip ────────────────────────────────────────────────── */
+
+.mimick-film-strip {
+    padding: 2px 4px;
+}
+
+button.mimick-film-thumb {
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 8px;
+    opacity: 0.6;
+    transform: scale(0.92);
+    transition: opacity 200ms cubic-bezier(0.2, 0.0, 0.0, 1.0),
+                transform 220ms cubic-bezier(0.2, 0.0, 0.0, 1.0);
+}
+
+button.mimick-film-thumb:hover {
+    opacity: 0.9;
+    transform: scale(0.98);
+}
+
+button.mimick-film-thumb.mimick-film-current {
+    opacity: 1;
+    transform: scale(1.0);
+}
+
+.mimick-film-indicator {
+    border-radius: 8px;
+    outline: 2px solid @accent_color;
+    outline-offset: -2px;
+    box-shadow: 0 1px 4px alpha(@accent_color, 0.35);
+}
+
 /* ── Duplicates ────────────────────────────────────────────────── */
 
 button.mimick-duplicate-card {

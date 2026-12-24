@@ -92,6 +92,7 @@ impl Lightbox {
             && !self.edit_mode.is_active()
             && !self.ui.window.is_fullscreen();
         self.stack.root.set_visible(shown);
+        self.sync_film_strip_visible();
     }
 
     /// Drops the loaded stack, so the next render fetches it again.
