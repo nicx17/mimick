@@ -14,7 +14,7 @@ use crate::i18n::{fill, gettext_noop};
 use crate::library::LibraryWindowUi;
 
 use super::queue_card::QueueCard;
-use super::{confirm, error_row, note_row, show_error};
+use super::{boxed_list, confirm, error_row, note_row, show_error};
 
 const POLL_SECS: u64 = 2;
 
@@ -43,7 +43,7 @@ pub(super) struct QueuesState {
     pub(super) ui: Rc<LibraryWindowUi>,
     pub(super) dialog: libadwaita::PreferencesDialog,
     pub(super) container: gtk::Box,
-    status_box: gtk::Box,
+    status_list: gtk::ListBox,
     cards: Rc<RefCell<HashMap<String, QueueCard>>>,
     pub(super) slide: Rc<Cell<f64>>,
     pub(super) pulse: Rc<Cell<f64>>,
@@ -62,10 +62,8 @@ pub(super) fn page(
         .icon_name("view-refresh-symbolic")
         .build();
     let (header, live_toggle, refresh) = build_header_controls();
-    let status_box = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .build();
-    status_box.append(&note_row(&gettext("Loading…")));
+    let status_list = boxed_list();
+    status_list.append(&note_row(&gettext("Loading…")));
     let container = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .spacing(10)
@@ -75,7 +73,7 @@ pub(super) fn page(
         .description(gettext("Live throughput sampled every 2 seconds."))
         .header_suffix(&header)
         .build();
-    queues_group.add(&status_box);
+    queues_group.add(&status_list);
     queues_group.add(&container);
     page.add(&queues_group);
     page.add(&build_manual_jobs(ui, dialog));
@@ -83,7 +81,7 @@ pub(super) fn page(
         ui: ui.clone(),
         dialog: dialog.clone(),
         container,
-        status_box,
+        status_list,
         cards: Rc::default(),
         slide: Rc::new(Cell::new(1.0)),
         pulse: Rc::new(Cell::new(0.0)),
@@ -156,24 +154,24 @@ pub(super) fn reload(state: &QueuesState) {
         match state.ui.ctx.api_client.fetch_queues().await {
             Ok(queues) => apply_queues(&state, &queues),
             Err(err) => {
-                clear_box(&state.status_box);
-                state.status_box.set_visible(true);
-                state.status_box.append(&error_row(&err, "queue.read"));
+                state.status_list.remove_all();
+                state.status_list.set_visible(true);
+                state.status_list.append(&error_row(&err, "queue.read"));
             }
         }
     });
 }
 
 fn apply_queues(state: &QueuesState, queues: &[QueueInfo]) {
-    clear_box(&state.status_box);
+    state.status_list.remove_all();
     if queues.is_empty() {
-        state.status_box.set_visible(true);
+        state.status_list.set_visible(true);
         state
-            .status_box
+            .status_list
             .append(&note_row(&gettext("No queues returned.")));
         return;
     }
-    state.status_box.set_visible(false);
+    state.status_list.set_visible(false);
     let mut any_active = false;
     {
         let mut cards = state.cards.borrow_mut();
@@ -225,9 +223,20 @@ fn sync_pulse_animation(state: &QueuesState, any_active: bool) {
     if state.pulse_anim.borrow().is_some() {
         return;
     }
-    let (pulse, cards) = (state.pulse.clone(), state.cards.clone());
+    let (pulse, cards, slide_anim) = (
+        state.pulse.clone(),
+        state.cards.clone(),
+        state.slide_anim.clone(),
+    );
     let target = libadwaita::CallbackAnimationTarget::new(move |value| {
         pulse.set(value);
+        let sliding = slide_anim
+            .borrow()
+            .as_ref()
+            .is_some_and(|a| a.state() == libadwaita::AnimationState::Playing);
+        if sliding {
+            return;
+        }
         for card in cards.borrow().values() {
             if card.history.borrow().has_active() {
                 card.canvas.queue_draw();
@@ -282,12 +291,6 @@ pub(super) fn empty_closure(
                 });
             },
         );
-    }
-}
-
-fn clear_box(container: &gtk::Box) {
-    while let Some(child) = container.first_child() {
-        container.remove(&child);
     }
 }
 
