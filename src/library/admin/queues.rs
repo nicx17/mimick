@@ -91,26 +91,12 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> QueuesTab {
         .title(gettext("Queues"))
         .build();
     list_group.add(&grid);
-    let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(20)
-        .margin_top(16)
-        .margin_bottom(24)
-        .margin_start(12)
-        .margin_end(12)
-        .build();
-    content.append(&queues_group);
-    content.append(&list_group);
-    content.append(&build_manual_jobs(ui));
-    let clamp = libadwaita::Clamp::builder()
-        .maximum_size(1040)
-        .child(&content)
-        .build();
-    let root = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .child(&clamp)
-        .build();
+    let manual = build_manual_jobs(ui);
+    let root = super::tab_scroller(&[
+        queues_group.upcast_ref(),
+        list_group.upcast_ref(),
+        manual.upcast_ref(),
+    ]);
     let state = QueuesState {
         ui: ui.clone(),
         grid,

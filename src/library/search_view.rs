@@ -16,7 +16,7 @@ use libadwaita::prelude::*;
 
 use crate::api_client::{LibraryFeatures, MetadataSearchFilters, Tag};
 use crate::library::search_filters::{
-    Choice, FilterWidgets, FlagsGroup, build_camera_group, build_date_group, build_flags_group,
+    Choice, FilterWidgets, build_camera_group, build_date_group, build_flags_group,
     build_location_group, build_picks_group, build_text_group,
 };
 use crate::library::search_panel::{active_filter_count, build_side_panel, filters_label};
@@ -182,19 +182,7 @@ fn build_action_row() -> ActionRow {
 /// The filter rows, and a column holding all their groups.
 fn build_filter_panel() -> (FilterWidgets, gtk::Box) {
     let (text_group, filename_row, description_row, ocr_row) = build_text_group();
-    let FlagsGroup {
-        group: flags_group,
-        type_row,
-        favorite: fav,
-        motion,
-        not_in_album: not_album,
-        deleted,
-        offline,
-        encoded,
-        visibility: vis,
-        rating,
-        order,
-    } = build_flags_group();
+    let flags = build_flags_group();
     let (date_group, taken_after, taken_before, created_after, created_before) = build_date_group();
     let (camera_group, camera) = build_camera_group();
     let (loc_group, place) = build_location_group();
@@ -203,7 +191,7 @@ fn build_filter_panel() -> (FilterWidgets, gtk::Box) {
     let filter_box = stack_groups(&[
         &text_group,
         &picks_group,
-        &flags_group,
+        &flags.group,
         &date_group,
         &camera_group,
         &loc_group,
@@ -213,16 +201,16 @@ fn build_filter_panel() -> (FilterWidgets, gtk::Box) {
         filename_row,
         description_row,
         ocr_row,
-        type_row,
-        favorite_row: fav,
-        motion_row: motion,
-        not_in_album_row: not_album,
-        with_deleted_row: deleted,
-        offline_row: offline,
-        encoded_row: encoded,
-        visibility_row: vis,
-        rating_row: rating,
-        order_row: order,
+        type_row: flags.type_row,
+        favorite_row: flags.favorite,
+        motion_row: flags.motion,
+        not_in_album_row: flags.not_in_album,
+        with_deleted_row: flags.deleted,
+        offline_row: flags.offline,
+        encoded_row: flags.encoded,
+        visibility_row: flags.visibility,
+        rating_row: flags.rating,
+        order_row: flags.order,
         taken_after_row: taken_after,
         taken_before_row: taken_before,
         created_after_row: created_after,

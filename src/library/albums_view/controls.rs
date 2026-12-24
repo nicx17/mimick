@@ -48,41 +48,46 @@ pub(super) struct AlbumsControls {
     pub expanded_years: Rc<RefCell<Vec<gtk::Expander>>>,
 }
 
+fn icon_toggle(icon: &str, tooltip: &str) -> gtk::ToggleButton {
+    gtk::ToggleButton::builder()
+        .icon_name(icon)
+        .tooltip_text(tooltip)
+        .build()
+}
+
+fn hidden_flat_button(label: &str) -> gtk::Button {
+    gtk::Button::builder()
+        .label(label)
+        .css_classes(["flat"])
+        .visible(false)
+        .build()
+}
+
 impl AlbumsControls {
     pub(super) fn new() -> Self {
         let (filter_box, filter_all, filter_owned, filter_shared) = build_filter_group();
-        let sort_dir = gtk::ToggleButton::builder()
-            .icon_name("view-sort-descending-symbolic")
-            .tooltip_text(gettext("Reverse sort order"))
-            .build();
-        let group_year = gtk::ToggleButton::builder()
-            .icon_name("x-office-calendar-symbolic")
-            .tooltip_text(gettext("Group by year"))
-            .build();
-        let list_view = gtk::ToggleButton::builder()
-            .icon_name("view-list-symbolic")
-            .tooltip_text(gettext("List view"))
-            .build();
-        let expand_all = gtk::Button::builder()
-            .label(gettext("Expand all"))
-            .css_classes(["flat"])
-            .visible(false)
-            .build();
-        let collapse_all = gtk::Button::builder()
-            .label(gettext("Collapse all"))
-            .css_classes(["flat"])
-            .visible(false)
-            .build();
+        let sort_dir = icon_toggle(
+            "view-sort-descending-symbolic",
+            &gettext("Reverse sort order"),
+        );
+        let group_year = icon_toggle("x-office-calendar-symbolic", &gettext("Group by year"));
+        let list_view = icon_toggle("view-list-symbolic", &gettext("List view"));
+        let expand_all = hidden_flat_button(&gettext("Expand all"));
+        let collapse_all = hidden_flat_button(&gettext("Collapse all"));
         let row = libadwaita::WrapBox::builder()
             .child_spacing(6)
             .line_spacing(6)
             .build();
-        row.append(&filter_box);
-        row.append(&sort_dir);
-        row.append(&group_year);
-        row.append(&list_view);
-        row.append(&expand_all);
-        row.append(&collapse_all);
+        for w in [
+            filter_box.upcast_ref::<gtk::Widget>(),
+            sort_dir.upcast_ref(),
+            group_year.upcast_ref(),
+            list_view.upcast_ref(),
+            expand_all.upcast_ref(),
+            collapse_all.upcast_ref(),
+        ] {
+            row.append(w);
+        }
         Self {
             row,
             filter_box,
@@ -104,57 +109,65 @@ impl AlbumsControls {
 
     pub(super) fn connect(&self, rerender: Rc<dyn Fn()>) {
         connect_filter_buttons(self, &rerender);
-        let (asc, cb) = (self.ascending.clone(), rerender.clone());
-        self.sort_dir.connect_toggled(move |btn| {
-            asc.set(btn.is_active());
-            btn.set_icon_name(if btn.is_active() {
-                "view-sort-ascending-symbolic"
-            } else {
-                "view-sort-descending-symbolic"
-            });
-            cb();
-        });
-        let (grouped, expand, collapse, cb) = (
-            self.grouped.clone(),
-            self.expand_all.clone(),
-            self.collapse_all.clone(),
-            rerender.clone(),
-        );
-        self.group_year.connect_toggled(move |btn| {
-            let active = btn.is_active();
-            grouped.set(active);
-            expand.set_visible(active);
-            collapse.set_visible(active);
-            cb();
-        });
-        let (list_mode, cb) = (self.list_mode.clone(), rerender);
-        self.list_view.connect_toggled(move |btn| {
-            list_mode.set(btn.is_active());
-            btn.set_icon_name(if btn.is_active() {
-                "view-grid-symbolic"
-            } else {
-                "view-list-symbolic"
-            });
-            btn.set_tooltip_text(Some(&if btn.is_active() {
-                gettext("Grid view")
-            } else {
-                gettext("List view")
-            }));
-            cb();
-        });
-        let list = self.expanded_years.clone();
-        self.expand_all.connect_clicked(move |_| {
-            for exp in list.borrow().iter() {
-                exp.set_expanded(true);
-            }
-        });
-        let list = self.expanded_years.clone();
-        self.collapse_all.connect_clicked(move |_| {
-            for exp in list.borrow().iter() {
-                exp.set_expanded(false);
-            }
-        });
+        connect_view_toggles(self, &rerender);
+        connect_expand_buttons(self);
     }
+}
+
+fn connect_view_toggles(controls: &AlbumsControls, rerender: &Rc<dyn Fn()>) {
+    let (asc, cb) = (controls.ascending.clone(), rerender.clone());
+    controls.sort_dir.connect_toggled(move |btn| {
+        asc.set(btn.is_active());
+        btn.set_icon_name(if btn.is_active() {
+            "view-sort-ascending-symbolic"
+        } else {
+            "view-sort-descending-symbolic"
+        });
+        cb();
+    });
+    let (grouped, expand, collapse, cb) = (
+        controls.grouped.clone(),
+        controls.expand_all.clone(),
+        controls.collapse_all.clone(),
+        rerender.clone(),
+    );
+    controls.group_year.connect_toggled(move |btn| {
+        let active = btn.is_active();
+        grouped.set(active);
+        expand.set_visible(active);
+        collapse.set_visible(active);
+        cb();
+    });
+    let (list_mode, cb) = (controls.list_mode.clone(), rerender.clone());
+    controls.list_view.connect_toggled(move |btn| {
+        list_mode.set(btn.is_active());
+        btn.set_icon_name(if btn.is_active() {
+            "view-grid-symbolic"
+        } else {
+            "view-list-symbolic"
+        });
+        btn.set_tooltip_text(Some(&if btn.is_active() {
+            gettext("Grid view")
+        } else {
+            gettext("List view")
+        }));
+        cb();
+    });
+}
+
+fn connect_expand_buttons(controls: &AlbumsControls) {
+    let list = controls.expanded_years.clone();
+    controls.expand_all.connect_clicked(move |_| {
+        for exp in list.borrow().iter() {
+            exp.set_expanded(true);
+        }
+    });
+    let list = controls.expanded_years.clone();
+    controls.collapse_all.connect_clicked(move |_| {
+        for exp in list.borrow().iter() {
+            exp.set_expanded(false);
+        }
+    });
 }
 
 fn connect_filter_buttons(controls: &AlbumsControls, rerender: &Rc<dyn Fn()>) {

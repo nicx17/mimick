@@ -31,6 +31,33 @@ pub(super) struct BulkState {
     pub clear_btn: gtk::Button,
 }
 
+fn flat_button(label: &str) -> gtk::Button {
+    gtk::Button::builder()
+        .label(label)
+        .css_classes(["flat"])
+        .build()
+}
+
+fn build_bulk_bar(widgets: &[&gtk::Widget]) -> gtk::Revealer {
+    let inner = libadwaita::WrapBox::builder()
+        .child_spacing(6)
+        .line_spacing(6)
+        .margin_top(6)
+        .margin_bottom(6)
+        .margin_start(12)
+        .margin_end(12)
+        .css_classes(["toolbar"])
+        .build();
+    for widget in widgets {
+        inner.append(*widget);
+    }
+    gtk::Revealer::builder()
+        .transition_type(gtk::RevealerTransitionType::SlideDown)
+        .reveal_child(false)
+        .child(&inner)
+        .build()
+}
+
 impl BulkState {
     pub(super) fn new() -> Self {
         let count = gtk::Label::builder()
@@ -38,43 +65,22 @@ impl BulkState {
             .hexpand(true)
             .ellipsize(gtk::pango::EllipsizeMode::End)
             .build();
-        let share_btn = gtk::Button::builder()
-            .label(gettext("Share…"))
-            .css_classes(["flat"])
-            .visible(false)
-            .build();
-        let hide_btn = gtk::Button::builder()
-            .label(gettext("Hide"))
-            .css_classes(["flat"])
-            .build();
-        let unhide_btn = gtk::Button::builder()
-            .label(gettext("Unhide"))
-            .css_classes(["flat"])
-            .build();
+        let share_btn = flat_button(&gettext("Share…"));
+        share_btn.set_visible(false);
+        let hide_btn = flat_button(&gettext("Hide"));
+        let unhide_btn = flat_button(&gettext("Unhide"));
         let clear_btn = gtk::Button::builder()
             .icon_name("edit-clear-symbolic")
             .tooltip_text(gettext("Clear selection"))
             .css_classes(["flat"])
             .build();
-        let inner = libadwaita::WrapBox::builder()
-            .child_spacing(6)
-            .line_spacing(6)
-            .margin_top(6)
-            .margin_bottom(6)
-            .margin_start(12)
-            .margin_end(12)
-            .css_classes(["toolbar"])
-            .build();
-        inner.append(&count);
-        inner.append(&clear_btn);
-        inner.append(&share_btn);
-        inner.append(&hide_btn);
-        inner.append(&unhide_btn);
-        let bar = gtk::Revealer::builder()
-            .transition_type(gtk::RevealerTransitionType::SlideDown)
-            .reveal_child(false)
-            .child(&inner)
-            .build();
+        let bar = build_bulk_bar(&[
+            count.upcast_ref(),
+            clear_btn.upcast_ref(),
+            share_btn.upcast_ref(),
+            hide_btn.upcast_ref(),
+            unhide_btn.upcast_ref(),
+        ]);
         Self {
             active: Cell::new(false),
             sort: Cell::new(PeopleSort::Favorites),

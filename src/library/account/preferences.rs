@@ -50,87 +50,128 @@ pub(super) fn page(ui: &Rc<LibraryWindowUi>) -> libadwaita::PreferencesPage {
     page
 }
 
+struct FeatureGroupWidgets {
+    group: libadwaita::PreferencesGroup,
+    memories: libadwaita::SwitchRow,
+    ratings: libadwaita::SwitchRow,
+    tags: libadwaita::SwitchRow,
+    folders: libadwaita::SwitchRow,
+    folders_sidebar_web: libadwaita::SwitchRow,
+    recently_added_sidebar_web: libadwaita::SwitchRow,
+    album_default_order: libadwaita::ComboRow,
+    shared_links: libadwaita::SwitchRow,
+    people: libadwaita::SwitchRow,
+}
+
+fn build_album_order_row() -> libadwaita::ComboRow {
+    libadwaita::ComboRow::builder()
+        .title(gettext("Default Album Order"))
+        .model(&gtk::StringList::new(&[
+            &gettext("Newest First"),
+            &gettext("Oldest First"),
+        ]))
+        .build()
+}
+
+fn build_features_group() -> FeatureGroupWidgets {
+    let group = hidden_group(&gettext("Features"));
+    let memories = switch_row(&gettext("Memories"), &gettext("Show “On this day” cards"));
+    let ratings = switch_row(&gettext("Ratings"), &gettext("Show star ratings on photos"));
+    let tags = switch_row(&gettext("Tags"), &gettext("Show Tags in the library"));
+    let folders = switch_row(&gettext("Folders"), &gettext("Show Folders in the library"));
+    let folders_sidebar_web = switch_row(
+        &gettext("Folders in Web Sidebar"),
+        &gettext("Show Folders in Immich's web sidebar"),
+    );
+    let recently_added_sidebar_web = switch_row(
+        &gettext("Recently Added in Web Sidebar"),
+        &gettext("Show Recently Added in Immich's web sidebar"),
+    );
+    recently_added_sidebar_web.set_visible(false);
+    let album_default_order = build_album_order_row();
+    let shared_links = switch_row(
+        &gettext("Shared Links"),
+        &gettext("Show Shared Links in the library"),
+    );
+    let people = switch_row(&gettext("People"), &gettext("Show People in the library"));
+    for row in [
+        &memories,
+        &ratings,
+        &tags,
+        &folders,
+        &folders_sidebar_web,
+        &recently_added_sidebar_web,
+        &shared_links,
+        &people,
+    ] {
+        group.add(row);
+    }
+    group.add(&album_default_order);
+    FeatureGroupWidgets {
+        group,
+        memories,
+        ratings,
+        tags,
+        folders,
+        folders_sidebar_web,
+        recently_added_sidebar_web,
+        album_default_order,
+        shared_links,
+        people,
+    }
+}
+
+fn hidden_group(title: &str) -> libadwaita::PreferencesGroup {
+    libadwaita::PreferencesGroup::builder()
+        .title(title)
+        .visible(false)
+        .build()
+}
+
+fn build_memories_group() -> (libadwaita::PreferencesGroup, libadwaita::SpinRow) {
+    let group = hidden_group(&gettext("Memories"));
+    let duration = libadwaita::SpinRow::with_range(1.0, 60.0, 1.0);
+    duration.set_title(&gettext("Duration (seconds)"));
+    duration.set_subtitle(&gettext("How long each memory photo stays on screen"));
+    group.add(&duration);
+    (group, duration)
+}
+
+fn build_downloads_group() -> (libadwaita::PreferencesGroup, libadwaita::SwitchRow) {
+    let group = hidden_group(&gettext("Downloads"));
+    let embedded_videos = switch_row(
+        &gettext("Include Embedded Videos"),
+        &gettext("Include motion photo clips in album zip downloads"),
+    );
+    group.add(&embedded_videos);
+    (group, embedded_videos)
+}
+
 impl PrefControls {
     fn new() -> Self {
         let status_group = libadwaita::PreferencesGroup::new();
         let status_row = note_row(&gettext("Loading preferences…"));
         status_group.add(&status_row);
-        let features_group = libadwaita::PreferencesGroup::builder()
-            .title(gettext("Features"))
-            .visible(false)
-            .build();
-        let memories = switch_row(&gettext("Memories"), &gettext("Show “On this day” cards"));
-        let ratings = switch_row(&gettext("Ratings"), &gettext("Show star ratings on photos"));
-        let tags = switch_row(&gettext("Tags"), &gettext("Show Tags in the library"));
-        let folders = switch_row(&gettext("Folders"), &gettext("Show Folders in the library"));
-        let folders_sidebar_web = switch_row(
-            &gettext("Folders in Web Sidebar"),
-            &gettext("Show Folders in Immich's web sidebar"),
-        );
-        let recently_added_sidebar_web = switch_row(
-            &gettext("Recently Added in Web Sidebar"),
-            &gettext("Show Recently Added in Immich's web sidebar"),
-        );
-        recently_added_sidebar_web.set_visible(false);
-        let album_default_order = libadwaita::ComboRow::builder()
-            .title(gettext("Default Album Order"))
-            .model(&gtk::StringList::new(&[
-                &gettext("Newest First"),
-                &gettext("Oldest First"),
-            ]))
-            .build();
-        let shared_links = switch_row(
-            &gettext("Shared Links"),
-            &gettext("Show Shared Links in the library"),
-        );
-        let people = switch_row(&gettext("People"), &gettext("Show People in the library"));
-        for row in [
-            &memories,
-            &ratings,
-            &tags,
-            &folders,
-            &folders_sidebar_web,
-            &recently_added_sidebar_web,
-            &shared_links,
-            &people,
-        ] {
-            features_group.add(row);
-        }
-        features_group.add(&album_default_order);
-        let memories_group = libadwaita::PreferencesGroup::builder()
-            .title(gettext("Memories"))
-            .visible(false)
-            .build();
-        let memories_duration = libadwaita::SpinRow::with_range(1.0, 60.0, 1.0);
-        memories_duration.set_title(&gettext("Duration (seconds)"));
-        memories_duration.set_subtitle(&gettext("How long each memory photo stays on screen"));
-        memories_group.add(&memories_duration);
-        let downloads_group = libadwaita::PreferencesGroup::builder()
-            .title(gettext("Downloads"))
-            .visible(false)
-            .build();
-        let embedded_videos = switch_row(
-            &gettext("Include Embedded Videos"),
-            &gettext("Include motion photo clips in album zip downloads"),
-        );
-        downloads_group.add(&embedded_videos);
+        let feat = build_features_group();
+        let (memories_group, memories_duration) = build_memories_group();
+        let (downloads_group, embedded_videos) = build_downloads_group();
         Self {
             suppress: Rc::new(Cell::new(true)),
             status_group,
             status_row,
-            features_group,
+            features_group: feat.group,
             memories_group,
             downloads_group,
-            memories,
+            memories: feat.memories,
             memories_duration,
-            ratings,
-            tags,
-            folders,
-            folders_sidebar_web,
-            recently_added_sidebar_web,
-            album_default_order,
-            shared_links,
-            people,
+            ratings: feat.ratings,
+            tags: feat.tags,
+            folders: feat.folders,
+            folders_sidebar_web: feat.folders_sidebar_web,
+            recently_added_sidebar_web: feat.recently_added_sidebar_web,
+            album_default_order: feat.album_default_order,
+            shared_links: feat.shared_links,
+            people: feat.people,
             embedded_videos,
         }
     }

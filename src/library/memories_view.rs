@@ -27,26 +27,7 @@ pub(super) struct MemoriesView {
 }
 
 pub(super) fn build_memories_view() -> MemoriesView {
-    let filter_all = gtk::ToggleButton::builder()
-        .label(gettext("All"))
-        .active(true)
-        .build();
-    let filter_saved = gtk::ToggleButton::builder()
-        .label(gettext("Saved"))
-        .group(&filter_all)
-        .build();
-    let seg = gtk::Box::builder()
-        .css_classes(["linked"])
-        .halign(gtk::Align::Start)
-        .build();
-    seg.append(&filter_all);
-    seg.append(&filter_saved);
-    let toolbar = gtk::Box::builder()
-        .margin_top(12)
-        .margin_start(16)
-        .margin_end(16)
-        .build();
-    toolbar.append(&seg);
+    let (toolbar, filter_all, filter_saved) = build_filter_bar();
     let grid = gtk::FlowBox::builder()
         .selection_mode(gtk::SelectionMode::None)
         .homogeneous(true)
@@ -89,6 +70,30 @@ pub(super) fn build_memories_view() -> MemoriesView {
         saved_only: Cell::new(false),
         memories: RefCell::default(),
     }
+}
+
+fn build_filter_bar() -> (gtk::Box, gtk::ToggleButton, gtk::ToggleButton) {
+    let filter_all = gtk::ToggleButton::builder()
+        .label(gettext("All"))
+        .active(true)
+        .build();
+    let filter_saved = gtk::ToggleButton::builder()
+        .label(gettext("Saved"))
+        .group(&filter_all)
+        .build();
+    let seg = gtk::Box::builder()
+        .css_classes(["linked"])
+        .halign(gtk::Align::Start)
+        .build();
+    seg.append(&filter_all);
+    seg.append(&filter_saved);
+    let toolbar = gtk::Box::builder()
+        .margin_top(12)
+        .margin_start(16)
+        .margin_end(16)
+        .build();
+    toolbar.append(&seg);
+    (toolbar, filter_all, filter_saved)
 }
 
 pub(super) fn connect_memories_view(ui: &Rc<LibraryWindowUi>) {
@@ -184,6 +189,13 @@ fn memory_card(ui: &Rc<LibraryWindowUi>, memory: &Memory, this_year: i32) -> gtk
 
 fn card_footer(ui: &Rc<LibraryWindowUi>, memory: &Memory, title: &str) -> gtk::Box {
     let row = gtk::Box::builder().spacing(4).build();
+    row.append(&card_text_box(title, memory.assets.len()));
+    row.append(&save_memory_button(ui, memory));
+    row.append(&delete_memory_button(ui, memory, title));
+    row
+}
+
+fn card_text_box(title: &str, count: usize) -> gtk::Box {
     let text = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .hexpand(true)
@@ -196,7 +208,6 @@ fn card_footer(ui: &Rc<LibraryWindowUi>, memory: &Memory, title: &str) -> gtk::B
             .css_classes(["caption-heading"])
             .build(),
     );
-    let count = memory.assets.len();
     text.append(
         &gtk::Label::builder()
             .label(fill(
@@ -207,6 +218,10 @@ fn card_footer(ui: &Rc<LibraryWindowUi>, memory: &Memory, title: &str) -> gtk::B
             .css_classes(["caption", "dim-label"])
             .build(),
     );
+    text
+}
+
+fn save_memory_button(ui: &Rc<LibraryWindowUi>, memory: &Memory) -> gtk::Button {
     let save_btn = gtk::Button::builder()
         .icon_name(if memory.is_saved {
             "starred-symbolic"
@@ -223,6 +238,10 @@ fn card_footer(ui: &Rc<LibraryWindowUi>, memory: &Memory, title: &str) -> gtk::B
         .build();
     let (ui_save, id, next) = (ui.clone(), memory.id.clone(), !memory.is_saved);
     save_btn.connect_clicked(move |_| toggle_saved(ui_save.clone(), id.clone(), next));
+    save_btn
+}
+
+fn delete_memory_button(ui: &Rc<LibraryWindowUi>, memory: &Memory, title: &str) -> gtk::Button {
     let del_btn = gtk::Button::builder()
         .icon_name("user-trash-symbolic")
         .tooltip_text(gettext("Delete memory"))
@@ -241,10 +260,7 @@ fn card_footer(ui: &Rc<LibraryWindowUi>, memory: &Memory, title: &str) -> gtk::B
             move || delete_memory(ui_rm.clone(), id.clone()),
         );
     });
-    row.append(&text);
-    row.append(&save_btn);
-    row.append(&del_btn);
-    row
+    del_btn
 }
 
 fn toggle_saved(ui: Rc<LibraryWindowUi>, id: String, saved: bool) {

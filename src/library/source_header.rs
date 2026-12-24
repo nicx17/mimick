@@ -230,7 +230,7 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>, source: &LibrarySource) {
     }
     // Before the ⋯ menu, which comes once the album's details load.
     if super::controls::current_album(ui).is_some() {
-        header.actions.append(&ui.source_revealer);
+        header.actions.append(&ui.controls.source_revealer);
     }
     let (leading, title) = basics(ui, source);
     set_leading(ui, leading);

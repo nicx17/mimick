@@ -98,8 +98,17 @@ pub struct AlbumsViewParts {
     cached_ctx: Rc<RefCell<Option<Arc<AppContext>>>>,
 }
 
-/// Construct the hierarchical panels and containers for the albums listing page.
-pub fn build_albums_view() -> AlbumsViewParts {
+struct AlbumsShell {
+    root: gtk::ScrolledWindow,
+    create_button: gtk::Button,
+    stats: gtk::Label,
+    controls: controls::AlbumsControls,
+    sections_box: gtk::Box,
+    empty: libadwaita::StatusPage,
+    filter_entry: gtk::SearchEntry,
+}
+
+fn build_albums_shell() -> AlbumsShell {
     let outer = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .spacing(16)
@@ -129,21 +138,35 @@ pub fn build_albums_view() -> AlbumsViewParts {
         .hscrollbar_policy(gtk::PolicyType::Never)
         .vexpand(true)
         .build();
-    let parts = AlbumsViewParts {
+    AlbumsShell {
         root,
-        populated: Rc::new(Cell::new(false)),
         create_button,
         stats,
         controls,
         sections_box,
+        empty,
+        filter_entry,
+    }
+}
+
+/// Construct the hierarchical panels and containers for the albums listing page.
+pub fn build_albums_view() -> AlbumsViewParts {
+    let shell = build_albums_shell();
+    let parts = AlbumsViewParts {
+        root: shell.root,
+        populated: Rc::new(Cell::new(false)),
+        create_button: shell.create_button,
+        stats: shell.stats,
+        controls: shell.controls,
+        sections_box: shell.sections_box,
         shared_only: Rc::default(),
         pin_supported: Rc::new(Cell::new(false)),
         cached_share: Rc::default(),
-        empty,
+        empty: shell.empty,
         cached_albums: Rc::default(),
         cached_click: Rc::default(),
         search_query: Rc::default(),
-        filter_entry,
+        filter_entry: shell.filter_entry,
         sort_mode: Rc::new(Cell::new(AlbumsSort::default())),
         cached_ctx: Rc::default(),
     };
@@ -294,6 +317,30 @@ fn render_albums(parts: &AlbumsViewParts) {
     render_state(&RenderState::from_parts(parts));
 }
 
+fn apply_album_filter<'a>(
+    state: &RenderState,
+    recent: &mut Vec<&'a LibraryAlbum>,
+    owned: &mut Vec<&'a LibraryAlbum>,
+    shared: &mut Vec<&'a LibraryAlbum>,
+) {
+    if state.shared_only.get() {
+        recent.clear();
+        *owned = shared_by_you(std::mem::take(owned));
+        return;
+    }
+    match state.controls.filter.get() {
+        AlbumsFilter::All => {}
+        AlbumsFilter::Owned => {
+            recent.clear();
+            shared.clear();
+        }
+        AlbumsFilter::Shared => {
+            recent.clear();
+            owned.clear();
+        }
+    }
+}
+
 fn render_state(state: &RenderState) {
     let (Some(ctx), Some(on_click)) = (
         state.cached_ctx.borrow().clone(),
@@ -308,27 +355,11 @@ fn render_state(state: &RenderState) {
 
     let current_user = ctx.current_user_id.lock().clone().unwrap_or_default();
     let query = state.search_query.borrow().clone();
-    let sort = state.sort_mode.get();
-    let asc = state.controls.ascending.get();
+    let (sort, asc) = (state.sort_mode.get(), state.controls.ascending.get());
     let albums = state.cached_albums.borrow();
     let (mut recent, mut owned, mut shared) =
         project_albums_sorted(&albums, &current_user, &query, sort, asc);
-    if state.shared_only.get() {
-        recent.clear();
-        owned = shared_by_you(owned);
-    } else {
-        match state.controls.filter.get() {
-            AlbumsFilter::All => {}
-            AlbumsFilter::Owned => {
-                recent.clear();
-                shared.clear();
-            }
-            AlbumsFilter::Shared => {
-                recent.clear();
-                owned.clear();
-            }
-        }
-    }
+    apply_album_filter(state, &mut recent, &mut owned, &mut shared);
     let share = state.cached_share.borrow().clone();
     let pin_ok = state.pin_supported.get();
     let menu_for = |album: &LibraryAlbum| {
@@ -347,6 +378,7 @@ fn render_state(state: &RenderState) {
             current_user.is_empty(),
         );
     } else {
+        let nothing_shared = state.shared_only.get() && owned.is_empty() && shared.is_empty();
         render_sections(
             state,
             (&recent, &owned, &shared),
@@ -355,7 +387,6 @@ fn render_state(state: &RenderState) {
             &on_click,
             &menu_for,
         );
-        let nothing_shared = state.shared_only.get() && owned.is_empty() && shared.is_empty();
         show_empty_state(state, nothing_shared, current_user.is_empty());
     }
     state.populated.set(true);

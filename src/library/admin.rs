@@ -117,6 +117,11 @@ fn ensure_built(ui: &Rc<LibraryWindowUi>) {
     if ui.admin.initialized.replace(true) {
         return;
     }
+    populate_tabs(ui);
+    wire_polling(ui);
+}
+
+fn populate_tabs(ui: &Rc<LibraryWindowUi>) {
     let stack = &ui.admin.stack;
     let ov = overview::build(ui);
     add_tab(
@@ -158,15 +163,16 @@ fn ensure_built(ui: &Rc<LibraryWindowUi>) {
         &gettext("Users"),
         "system-users-symbolic",
     );
-
     *ui.admin.overview.borrow_mut() = Some(ov);
     *ui.admin.queues.borrow_mut() = Some(q);
     *ui.admin.libraries.borrow_mut() = Some(libs);
     *ui.admin.backups.borrow_mut() = Some(bk);
     *ui.admin.users.borrow_mut() = Some(us);
+}
 
+fn wire_polling(ui: &Rc<LibraryWindowUi>) {
     let weak = Rc::downgrade(ui);
-    stack.connect_visible_child_name_notify(move |_| {
+    ui.admin.stack.connect_visible_child_name_notify(move |_| {
         if let Some(ui) = weak.upgrade() {
             let on_admin =
                 super::navigation::current(&ui) == Location::Page(LibraryPage::ServerAdmin);
@@ -201,15 +207,18 @@ fn sync_queue_polling(ui: &LibraryWindowUi, on_admin_page: bool) {
     }
 }
 
-fn single_group_tab(group: &libadwaita::PreferencesGroup) -> gtk::ScrolledWindow {
+fn tab_scroller(children: &[&gtk::Widget]) -> gtk::ScrolledWindow {
     let content = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
+        .spacing(20)
         .margin_top(16)
         .margin_bottom(24)
         .margin_start(12)
         .margin_end(12)
         .build();
-    content.append(group);
+    for child in children {
+        content.append(*child);
+    }
     let clamp = libadwaita::Clamp::builder()
         .maximum_size(1040)
         .child(&content)
@@ -219,6 +228,10 @@ fn single_group_tab(group: &libadwaita::PreferencesGroup) -> gtk::ScrolledWindow
         .vexpand(true)
         .child(&clamp)
         .build()
+}
+
+fn single_group_tab(group: &libadwaita::PreferencesGroup) -> gtk::ScrolledWindow {
+    tab_scroller(&[group.upcast_ref()])
 }
 
 fn editor_dialog(

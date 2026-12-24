@@ -344,37 +344,39 @@ fn cluster_actions_row(
         .build();
     wrap.append(&regen);
     if member_count > 1 {
-        let leave = gtk::Button::builder()
-            .label(gettext("Leave Group"))
-            .css_classes(["flat", "destructive-action"])
-            .build();
-        let (ui_l, id_l) = (ui.clone(), group_id.to_string());
-        leave.connect_clicked(move |_| {
-            let (ui_confirm, id) = (ui_l.clone(), id_l.clone());
-            confirm(
-                &ui_l,
-                &gettext("Leave People Group?"),
-                &gettext("You will move into a new face clustering group of your own."),
-                &gettext("Leave Group"),
-                move || {
-                    let (ui, id) = (ui_confirm.clone(), id.clone());
-                    glib::MainContext::default().spawn_local(async move {
-                        match ui.ctx.api_client.leave_cluster_group(&id).await {
-                            Ok(()) => load_cluster_group(&ui).await,
-                            Err(err) => {
-                                show_alert_dialog(&ui, &gettext("Could Not Leave Group"), &err)
-                            }
-                        }
-                    });
-                },
-            );
-        });
-        wrap.append(&leave);
+        wrap.append(&leave_group_button(ui, group_id));
     }
     gtk::ListBoxRow::builder()
         .activatable(false)
         .child(&wrap)
         .build()
+}
+
+fn leave_group_button(ui: &Rc<LibraryWindowUi>, group_id: &str) -> gtk::Button {
+    let leave = gtk::Button::builder()
+        .label(gettext("Leave Group"))
+        .css_classes(["flat", "destructive-action"])
+        .build();
+    let (ui_l, id_l) = (ui.clone(), group_id.to_string());
+    leave.connect_clicked(move |_| {
+        let (ui_confirm, id) = (ui_l.clone(), id_l.clone());
+        confirm(
+            &ui_l,
+            &gettext("Leave People Group?"),
+            &gettext("You will move into a new face clustering group of your own."),
+            &gettext("Leave Group"),
+            move || {
+                let (ui, id) = (ui_confirm.clone(), id.clone());
+                glib::MainContext::default().spawn_local(async move {
+                    match ui.ctx.api_client.leave_cluster_group(&id).await {
+                        Ok(()) => load_cluster_group(&ui).await,
+                        Err(err) => show_alert_dialog(&ui, &gettext("Could Not Leave Group"), &err),
+                    }
+                });
+            },
+        );
+    });
+    leave
 }
 
 fn present_invite_dialog(ui: &Rc<LibraryWindowUi>) {

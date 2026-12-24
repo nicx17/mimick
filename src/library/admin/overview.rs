@@ -101,6 +101,12 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> OverviewTab {
     }
 }
 
+fn titled_group(title: &str, child: &impl IsA<gtk::Widget>) -> libadwaita::PreferencesGroup {
+    let group = libadwaita::PreferencesGroup::builder().title(title).build();
+    group.add(child);
+    group
+}
+
 fn build_layout(
     ui: &Rc<LibraryWindowUi>,
     kpi_grid: &gtk::FlowBox,
@@ -118,51 +124,21 @@ fn build_layout(
     let ui_mail = ui.clone();
     test_email.connect_clicked(move |_| send_test_email(ui_mail.clone()));
 
-    let integ_group = libadwaita::PreferencesGroup::builder()
-        .title(gettext("Integrity Report"))
-        .header_suffix(&test_email)
-        .build();
-    integ_group.add(integrity_list);
-    let usage_group = libadwaita::PreferencesGroup::builder()
-        .title(gettext("Storage by User"))
-        .build();
-    usage_group.add(usage_list);
-    let feat_group = libadwaita::PreferencesGroup::builder()
-        .title(gettext("Server Features"))
-        .build();
-    feat_group.add(features_box);
-    let runtime_group = libadwaita::PreferencesGroup::builder()
-        .title(gettext("Server Runtime"))
-        .build();
-    runtime_group.add(runtime_list);
-    let history_group = libadwaita::PreferencesGroup::builder()
-        .title(gettext("Version History"))
-        .build();
-    history_group.add(history_list);
+    let integ_group = titled_group(&gettext("Integrity Report"), integrity_list);
+    integ_group.set_header_suffix(Some(&test_email));
+    let usage_group = titled_group(&gettext("Storage by User"), usage_list);
+    let feat_group = titled_group(&gettext("Server Features"), features_box);
+    let runtime_group = titled_group(&gettext("Server Runtime"), runtime_list);
+    let history_group = titled_group(&gettext("Version History"), history_list);
 
-    let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(20)
-        .margin_top(16)
-        .margin_bottom(24)
-        .margin_start(12)
-        .margin_end(12)
-        .build();
-    content.append(kpi_grid);
-    content.append(&integ_group);
-    content.append(&usage_group);
-    content.append(&feat_group);
-    content.append(&runtime_group);
-    content.append(&history_group);
-    let clamp = libadwaita::Clamp::builder()
-        .maximum_size(1040)
-        .child(&content)
-        .build();
-    gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .child(&clamp)
-        .build()
+    super::tab_scroller(&[
+        kpi_grid.upcast_ref(),
+        integ_group.upcast_ref(),
+        usage_group.upcast_ref(),
+        feat_group.upcast_ref(),
+        runtime_group.upcast_ref(),
+        history_group.upcast_ref(),
+    ])
 }
 
 fn send_test_email(ui: Rc<LibraryWindowUi>) {
@@ -319,52 +295,61 @@ fn render_integrity(
     res: Result<IntegritySummary, String>,
 ) {
     list.remove_all();
-    match res {
-        Ok(s) => {
-            let rows = [
-                ("missing_file", gettext("Missing files"), s.missing_file),
-                (
-                    "untracked_file",
-                    gettext("Untracked files"),
-                    s.untracked_file,
-                ),
-                (
-                    "checksum_mismatch",
-                    gettext("Checksum mismatches"),
-                    s.checksum_mismatch,
-                ),
-            ];
-            for (kind, title, count) in rows {
-                let row = libadwaita::ActionRow::builder()
-                    .title(&title)
-                    .use_markup(false)
-                    .build();
-                let badge = gtk::Label::builder()
-                    .label(count.to_string())
-                    .valign(gtk::Align::Center)
-                    .css_classes([
-                        "mimick-queue-pill",
-                        if count == 0 { "is-idle" } else { "is-failed" },
-                    ])
-                    .build();
-                row.add_suffix(&badge);
-                if count > 0 {
-                    let inspect = gtk::Button::builder()
-                        .label(gettext("Inspect…"))
-                        .valign(gtk::Align::Center)
-                        .css_classes(["flat"])
-                        .build();
-                    let (ui_i, title_i) = (ui.clone(), title.clone());
-                    inspect.connect_clicked(move |_| {
-                        integrity_dialog::present(&ui_i, kind, &title_i);
-                    });
-                    row.add_suffix(&inspect);
-                }
-                list.append(&row);
-            }
+    let s = match res {
+        Ok(s) => s,
+        Err(err) => {
+            list.append(&note_row(&err));
+            return;
         }
-        Err(err) => list.append(&note_row(&err)),
+    };
+    let rows = [
+        ("missing_file", gettext("Missing files"), s.missing_file),
+        (
+            "untracked_file",
+            gettext("Untracked files"),
+            s.untracked_file,
+        ),
+        (
+            "checksum_mismatch",
+            gettext("Checksum mismatches"),
+            s.checksum_mismatch,
+        ),
+    ];
+    for (kind, title, count) in rows {
+        list.append(&integrity_row(ui, kind, &title, count));
     }
+}
+
+fn integrity_row(
+    ui: &Rc<LibraryWindowUi>,
+    kind: &'static str,
+    title: &str,
+    count: u64,
+) -> libadwaita::ActionRow {
+    let row = libadwaita::ActionRow::builder()
+        .title(title)
+        .use_markup(false)
+        .build();
+    let badge = gtk::Label::builder()
+        .label(count.to_string())
+        .valign(gtk::Align::Center)
+        .css_classes([
+            "mimick-queue-pill",
+            if count == 0 { "is-idle" } else { "is-failed" },
+        ])
+        .build();
+    row.add_suffix(&badge);
+    if count > 0 {
+        let inspect = gtk::Button::builder()
+            .label(gettext("Inspect…"))
+            .valign(gtk::Align::Center)
+            .css_classes(["flat"])
+            .build();
+        let (ui_i, title_i) = (ui.clone(), title.to_string());
+        inspect.connect_clicked(move |_| integrity_dialog::present(&ui_i, kind, &title_i));
+        row.add_suffix(&inspect);
+    }
+    row
 }
 
 fn render_usage(list: &gtk::ListBox, res: Result<ServerStatistics, String>) {

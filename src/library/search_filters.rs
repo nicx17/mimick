@@ -115,14 +115,16 @@ pub(super) struct FlagsGroup {
     pub order: libadwaita::ComboRow,
 }
 
-pub(super) fn build_flags_group() -> FlagsGroup {
-    fn switch(t: &str) -> libadwaita::SwitchRow {
-        libadwaita::SwitchRow::builder().title(t).build()
-    }
+fn switch_row(title: &str) -> libadwaita::SwitchRow {
+    libadwaita::SwitchRow::builder().title(title).build()
+}
 
-    let group = libadwaita::PreferencesGroup::builder()
-        .title(gettext("Type and flags"))
-        .build();
+fn flag_combos() -> (
+    libadwaita::ComboRow,
+    libadwaita::ComboRow,
+    libadwaita::ComboRow,
+    libadwaita::ComboRow,
+) {
     let type_row = combo_row(
         &gettext("Asset type"),
         &[
@@ -131,12 +133,6 @@ pub(super) fn build_flags_group() -> FlagsGroup {
             &gettext("Video only"),
         ],
     );
-    let fav = switch(&gettext("Favourites only"));
-    let motion = switch(&gettext("Motion photos only"));
-    let not_album = switch(&gettext("Not in any album"));
-    let deleted = switch(&gettext("Include deleted"));
-    let offline = switch(&gettext("Offline only"));
-    let encoded = switch(&gettext("Transcoded only"));
     let vis = combo_row(
         &gettext("Visibility"),
         &[
@@ -159,16 +155,27 @@ pub(super) fn build_flags_group() -> FlagsGroup {
             &gettext("Oldest first"),
         ],
     );
+    (type_row, vis, rating, order)
+}
+
+pub(super) fn build_flags_group() -> FlagsGroup {
+    let group = libadwaita::PreferencesGroup::builder()
+        .title(gettext("Type and flags"))
+        .build();
+    let (type_row, vis, rating, order) = flag_combos();
+    let fav = switch_row(&gettext("Favourites only"));
+    let motion = switch_row(&gettext("Motion photos only"));
+    let not_album = switch_row(&gettext("Not in any album"));
+    let deleted = switch_row(&gettext("Include deleted"));
+    let offline = switch_row(&gettext("Offline only"));
+    let encoded = switch_row(&gettext("Transcoded only"));
     group.add(&type_row);
-    group.add(&fav);
-    group.add(&motion);
-    group.add(&not_album);
-    group.add(&deleted);
-    group.add(&offline);
-    group.add(&encoded);
-    group.add(&vis);
-    group.add(&rating);
-    group.add(&order);
+    for row in [&fav, &motion, &not_album, &deleted, &offline, &encoded] {
+        group.add(row);
+    }
+    for row in [&vis, &rating, &order] {
+        group.add(row);
+    }
     FlagsGroup {
         group,
         type_row,

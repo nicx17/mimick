@@ -120,12 +120,7 @@ fn non_empty(raw: &str) -> Option<String> {
     (!trimmed.is_empty()).then(|| trimmed.to_string())
 }
 
-fn submit(
-    state: &UsersState,
-    editor: &libadwaita::Dialog,
-    edit_id: Option<&str>,
-    form: &FormWidgets,
-) {
+fn read_form(state: &UsersState, form: &FormWidgets) -> Option<AdminUserCreate> {
     let name = form.name.text().trim().to_string();
     let email = form.email.text().trim().to_string();
     if email.is_empty() || name.is_empty() {
@@ -134,58 +129,67 @@ fn submit(
             &gettext("Invalid User"),
             &gettext("Enter both a name and an email address."),
         );
-        return;
+        return None;
     }
-    let quota = match parse_quota_bytes(&form.quota_gib.text()) {
+    let quota_size_in_bytes = match parse_quota_bytes(&form.quota_gib.text()) {
         Ok(q) => q,
         Err(msg) => {
             show_error(&state.ui.window, &gettext("Invalid Quota"), &msg);
-            return;
+            return None;
         }
     };
-    let password = non_empty(&form.password.text());
-    let storage_label = non_empty(&form.storage_label.text());
-    let is_admin = form.is_admin.is_active();
-    let should_change_password = form.must_change.is_active();
+    Some(AdminUserCreate {
+        email,
+        name,
+        password: non_empty(&form.password.text()),
+        is_admin: form.is_admin.is_active(),
+        quota_size_in_bytes,
+        should_change_password: form.must_change.is_active(),
+        storage_label: non_empty(&form.storage_label.text()),
+    })
+}
+
+fn user_update_body(draft: &AdminUserCreate) -> Value {
+    let mut body = Map::new();
+    body.insert("name".into(), json!(draft.name));
+    body.insert("email".into(), json!(draft.email));
+    body.insert("isAdmin".into(), json!(draft.is_admin));
+    body.insert(
+        "shouldChangePassword".into(),
+        json!(draft.should_change_password),
+    );
+    body.insert(
+        "quotaSizeInBytes".into(),
+        draft.quota_size_in_bytes.map_or(Value::Null, |q| json!(q)),
+    );
+    body.insert(
+        "storageLabel".into(),
+        draft
+            .storage_label
+            .as_ref()
+            .map_or(Value::Null, |l| json!(l)),
+    );
+    if let Some(pw) = &draft.password {
+        body.insert("password".into(), json!(pw));
+    }
+    Value::Object(body)
+}
+
+fn submit(
+    state: &UsersState,
+    editor: &libadwaita::Dialog,
+    edit_id: Option<&str>,
+    form: &FormWidgets,
+) {
+    let Some(draft) = read_form(state, form) else {
+        return;
+    };
     let (state, editor, edit_id) = (state.clone(), editor.clone(), edit_id.map(str::to_string));
     glib::MainContext::default().spawn_local(async move {
+        let api = &state.ui.ctx.api_client;
         let res = match edit_id {
-            Some(id) => {
-                let mut body = Map::new();
-                body.insert("name".into(), json!(name));
-                body.insert("email".into(), json!(email));
-                body.insert("isAdmin".into(), json!(is_admin));
-                body.insert("shouldChangePassword".into(), json!(should_change_password));
-                body.insert(
-                    "quotaSizeInBytes".into(),
-                    quota.map_or(Value::Null, |q| json!(q)),
-                );
-                body.insert(
-                    "storageLabel".into(),
-                    storage_label.map_or(Value::Null, |l| json!(l)),
-                );
-                if let Some(pw) = password {
-                    body.insert("password".into(), json!(pw));
-                }
-                state
-                    .ui
-                    .ctx
-                    .api_client
-                    .update_admin_user(&id, Value::Object(body))
-                    .await
-            }
-            None => {
-                let draft = AdminUserCreate {
-                    email,
-                    name,
-                    password,
-                    is_admin,
-                    quota_size_in_bytes: quota,
-                    should_change_password,
-                    storage_label,
-                };
-                state.ui.ctx.api_client.create_admin_user(&draft).await
-            }
+            Some(id) => api.update_admin_user(&id, user_update_body(&draft)).await,
+            None => api.create_admin_user(&draft).await,
         };
         match res {
             Ok(_) => {

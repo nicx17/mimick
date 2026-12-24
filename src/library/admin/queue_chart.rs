@@ -117,6 +117,27 @@ pub(super) struct DrawParams {
     pub(super) fg: (f64, f64, f64),
 }
 
+const SERIES_SPECS: [SeriesSpec; 3] = [
+    SeriesSpec {
+        value_of: |s| s.waiting,
+        color: (0.90, 0.65, 0.04),
+        fill_alpha: 0.13,
+        stroke_w: 1.5,
+    },
+    SeriesSpec {
+        value_of: |s| s.failed,
+        color: (0.88, 0.11, 0.14),
+        fill_alpha: 0.14,
+        stroke_w: 1.5,
+    },
+    SeriesSpec {
+        value_of: |s| s.active,
+        color: (0.21, 0.52, 0.89),
+        fill_alpha: 0.18,
+        stroke_w: 2.0,
+    },
+];
+
 /// Draw a Resources-style framed oscilloscope graph with scrolling orthogonal grid.
 pub(super) fn draw_waveform(
     cr: &cairo::Context,
@@ -135,54 +156,34 @@ pub(super) fn draw_waveform(
         w: (width - 1.0).max(1.0),
         h: (height - footer_h - 1.0).max(1.0),
     };
-    let step_x = rect.w / (MAX_SAMPLES - 1) as f64;
-    let slide_px = (1.0 - params.slide.clamp(0.0, 1.0)) * step_x;
-
     clip_rounded_rect(cr, rect, 7.0);
     let _ = cr.save();
     cr.clip();
-    cr.set_source_rgba(params.fg.0, params.fg.1, params.fg.2, 0.03);
-    let _ = cr.paint();
-
-    draw_grid(cr, rect, step_x, history.scroll_ticks, slide_px, params.fg);
-
-    if history.samples.is_empty() || history.is_quiet() {
-        draw_baseline(cr, rect, params.paused, params.fg);
-    } else {
-        let max_val = history.smooth_max(params.slide);
-        let shift = if history.samples.len() >= 2 {
-            slide_px
-        } else {
-            0.0
-        };
-        let specs = [
-            SeriesSpec {
-                value_of: |s| s.waiting,
-                color: (0.90, 0.65, 0.04),
-                fill_alpha: 0.13,
-                stroke_w: 1.5,
-            },
-            SeriesSpec {
-                value_of: |s| s.failed,
-                color: (0.88, 0.11, 0.14),
-                fill_alpha: 0.14,
-                stroke_w: 1.5,
-            },
-            SeriesSpec {
-                value_of: |s| s.active,
-                color: (0.21, 0.52, 0.89),
-                fill_alpha: 0.18,
-                stroke_w: 2.0,
-            },
-        ];
-        for spec in specs {
-            draw_series_layer(cr, &history.samples, rect, max_val, shift, spec);
-        }
-    }
+    draw_plot_body(cr, rect, history, params);
     let _ = cr.restore();
-
     draw_border(cr, rect, 7.0, params.fg);
     draw_axis_labels(cr, rect, history, params);
+}
+
+fn draw_plot_body(cr: &cairo::Context, rect: PlotRect, history: &QueueHistory, params: DrawParams) {
+    let step_x = rect.w / (MAX_SAMPLES - 1) as f64;
+    let slide_px = (1.0 - params.slide.clamp(0.0, 1.0)) * step_x;
+    cr.set_source_rgba(params.fg.0, params.fg.1, params.fg.2, 0.03);
+    let _ = cr.paint();
+    draw_grid(cr, rect, step_x, history.scroll_ticks, slide_px, params.fg);
+    if history.samples.is_empty() || history.is_quiet() {
+        draw_baseline(cr, rect, params.paused, params.fg);
+        return;
+    }
+    let max_val = history.smooth_max(params.slide);
+    let shift = if history.samples.len() >= 2 {
+        slide_px
+    } else {
+        0.0
+    };
+    for spec in SERIES_SPECS {
+        draw_series_layer(cr, &history.samples, rect, max_val, shift, spec);
+    }
 }
 
 #[derive(Clone, Copy)]

@@ -215,12 +215,7 @@ struct LibraryWindowUi {
     transfer: window_layout::TransferParts,
     search_view: SearchViewParts,
     filters_split: libadwaita::OverlaySplitView,
-    sort_mode: gtk::DropDown,
-    source_mode: gtk::DropDown,
-    source_revealer: gtk::Revealer,
-    /// Its menu holds Paste; shown wherever new photos can go.
-    upload_button: libadwaita::SplitButton,
-    controls_row: gtk::Box,
+    controls: window_layout::ControlsParts,
     back_button: gtk::Button,
     /// Header search on phones, which have no other one-tap way in; hidden when search is off.
     search_button: gtk::Button,

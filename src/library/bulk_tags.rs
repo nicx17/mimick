@@ -89,22 +89,7 @@ fn build_dialog(
         .selection_mode(gtk::SelectionMode::None)
         .css_classes(["boxed-list"])
         .build();
-    let scroller = gtk::ScrolledWindow::builder()
-        .vexpand(true)
-        .propagate_natural_height(false)
-        .child(&list)
-        .build();
-    let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(10)
-        .margin_top(12)
-        .margin_bottom(12)
-        .margin_start(12)
-        .margin_end(12)
-        .build();
-    content.append(&entry);
-    content.append(&status);
-    content.append(&scroller);
+    let content = build_dialog_body(&entry, &status, &list);
     let view = libadwaita::ToolbarView::new();
     view.add_top_bar(&header);
     view.set_content(Some(&content));
@@ -121,6 +106,30 @@ fn build_dialog(
         status,
         apply_btn,
     }
+}
+
+fn build_dialog_body(
+    entry: &gtk::SearchEntry,
+    status: &gtk::Label,
+    list: &gtk::ListBox,
+) -> gtk::Box {
+    let scroller = gtk::ScrolledWindow::builder()
+        .vexpand(true)
+        .propagate_natural_height(false)
+        .child(list)
+        .build();
+    let content = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .spacing(10)
+        .margin_top(12)
+        .margin_bottom(12)
+        .margin_start(12)
+        .margin_end(12)
+        .build();
+    content.append(entry);
+    content.append(status);
+    content.append(&scroller);
+    content
 }
 
 impl DialogState {

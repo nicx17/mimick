@@ -104,7 +104,7 @@ fn connect_shortcuts_action(ui: &Rc<LibraryWindowUi>) {
 
 /// Upload and header search buttons and the F5 shortcut; Back is wired in `connect_back_controls`.
 fn connect_navigation_controls(ui: &Rc<LibraryWindowUi>) {
-    ui.upload_button.connect_clicked(clone!(
+    ui.controls.upload_button.connect_clicked(clone!(
         #[strong]
         ui,
         move |_| {

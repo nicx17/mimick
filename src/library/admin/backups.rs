@@ -101,13 +101,23 @@ fn backup_row(
         .build();
     let (ui_dl, name_dl) = (ui.clone(), backup.filename.clone());
     dl.connect_clicked(move |_| save_backup(ui_dl.clone(), name_dl.clone()));
+    row.add_suffix(&dl);
+    row.add_suffix(&delete_backup_button(ui, list, &backup.filename));
+    row
+}
+
+fn delete_backup_button(
+    ui: &Rc<LibraryWindowUi>,
+    list: &gtk::ListBox,
+    filename: &str,
+) -> gtk::Button {
     let del = gtk::Button::builder()
         .icon_name("user-trash-symbolic")
         .tooltip_text(gettext("Delete backup"))
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui_del, list_del, name_del) = (ui.clone(), list.clone(), backup.filename.clone());
+    let (ui_del, list_del, name_del) = (ui.clone(), list.clone(), filename.to_string());
     del.connect_clicked(move |_| {
         let (ui_c, list_c, name) = (ui_del.clone(), list_del.clone(), name_del.clone());
         confirm(
@@ -129,9 +139,7 @@ fn backup_row(
             },
         );
     });
-    row.add_suffix(&dl);
-    row.add_suffix(&del);
-    row
+    del
 }
 
 fn save_backup(ui: Rc<LibraryWindowUi>, filename: String) {

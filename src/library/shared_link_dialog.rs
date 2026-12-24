@@ -92,6 +92,22 @@ fn targets_album(mode: &LinkDialogMode) -> bool {
     }
 }
 
+fn entry_row(title: &str, text: Option<&str>) -> libadwaita::EntryRow {
+    libadwaita::EntryRow::builder()
+        .title(title)
+        .text(text.unwrap_or_default())
+        .build()
+}
+
+fn password_row(has_password: bool) -> libadwaita::PasswordEntryRow {
+    let title = if has_password {
+        gettext("Password (leave empty to keep)")
+    } else {
+        gettext("Password (optional)")
+    };
+    libadwaita::PasswordEntryRow::builder().title(title).build()
+}
+
 impl LinkForm {
     fn new(mode: &LinkDialogMode) -> Self {
         let existing = match mode {
@@ -99,33 +115,22 @@ impl LinkForm {
             LinkDialogMode::Create(_) => None,
         };
         let current_expiry = existing.and_then(|l| l.expires_at.clone());
-        let is_album = targets_album(mode);
         let labels = expiry_labels(current_expiry.as_deref());
         let label_refs: Vec<&str> = labels.iter().map(String::as_str).collect();
         let form = Self {
-            description: libadwaita::EntryRow::builder()
-                .title(gettext("Description"))
-                .text(
-                    existing
-                        .and_then(|l| l.description.clone())
-                        .unwrap_or_default(),
-                )
-                .build(),
-            slug: libadwaita::EntryRow::builder()
-                .title(gettext("Custom URL slug (optional)"))
-                .text(existing.and_then(|l| l.slug.clone()).unwrap_or_default())
-                .build(),
+            description: entry_row(
+                &gettext("Description"),
+                existing.and_then(|l| l.description.as_deref()),
+            ),
+            slug: entry_row(
+                &gettext("Custom URL slug (optional)"),
+                existing.and_then(|l| l.slug.as_deref()),
+            ),
             expiry: libadwaita::ComboRow::builder()
                 .title(gettext("Expires"))
                 .model(&gtk::StringList::new(&label_refs))
                 .build(),
-            password: libadwaita::PasswordEntryRow::builder()
-                .title(if existing.is_some_and(|l| l.password.is_some()) {
-                    gettext("Password (leave empty to keep)")
-                } else {
-                    gettext("Password (optional)")
-                })
-                .build(),
+            password: password_row(existing.is_some_and(|l| l.password.is_some())),
             allow_download: switch(
                 &gettext("Allow downloads"),
                 &gettext("Visitors can download originals"),
@@ -144,7 +149,7 @@ impl LinkForm {
             current_expiry,
         };
         // Uploading only makes sense into an album.
-        form.allow_upload.set_visible(is_album);
+        form.allow_upload.set_visible(targets_album(mode));
         form
     }
 

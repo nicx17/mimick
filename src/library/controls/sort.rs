@@ -26,12 +26,12 @@ pub(super) fn connect_sort_controls(ui: &Rc<LibraryWindowUi>) {
             if view.as_deref() == Some("grid") && ui.interaction.album_sort_applied.get() {
                 let mode = ui.ctx.library_state.lock().sort_mode.clone();
                 ui.interaction.sort_suppressed.set(true);
-                ui.sort_mode.set_model(Some(&model));
-                ui.sort_mode.set_selected(grid_sort_index(&mode));
+                ui.controls.sort_mode.set_model(Some(&model));
+                ui.controls.sort_mode.set_selected(grid_sort_index(&mode));
                 ui.interaction.sort_suppressed.set(false);
             } else {
-                ui.sort_mode.set_model(Some(&model));
-                ui.sort_mode.set_selected(0);
+                ui.controls.sort_mode.set_model(Some(&model));
+                ui.controls.sort_mode.set_selected(0);
             }
             // Switching views resets in-view filters: Albums resets its album filter,
             // Explore its people search, and the grid views reset both.
@@ -44,7 +44,7 @@ pub(super) fn connect_sort_controls(ui: &Rc<LibraryWindowUi>) {
         }
     ));
 
-    ui.sort_mode.connect_selected_notify(clone!(
+    ui.controls.sort_mode.connect_selected_notify(clone!(
         #[strong]
         ui,
         move |dropdown| apply_sort_selection(&ui, dropdown.selected())
@@ -144,7 +144,7 @@ pub(in crate::library) fn show_sort_mode(ui: &LibraryWindowUi, mode: LibrarySort
     ui.ctx.library_state.lock().apply_sort(mode);
     if ui.content_stack.visible_child_name().as_deref() == Some("grid") {
         ui.interaction.sort_suppressed.set(true);
-        ui.sort_mode.set_selected(index);
+        ui.controls.sort_mode.set_selected(index);
         ui.interaction.sort_suppressed.set(false);
     }
 }

@@ -70,7 +70,7 @@ fn dialog_heading(people: &[Person]) -> String {
     }
 }
 
-fn build_state(ui: &Rc<LibraryWindowUi>, people: Vec<Person>) -> SharePeopleState {
+fn build_role_group() -> (libadwaita::PreferencesGroup, libadwaita::ComboRow) {
     let role = libadwaita::ComboRow::builder()
         .title(gettext("Access"))
         .model(&gtk::StringList::new(&[
@@ -80,8 +80,13 @@ fn build_state(ui: &Rc<LibraryWindowUi>, people: Vec<Person>) -> SharePeopleStat
         ]))
         .selected(0)
         .build();
-    let role_group = libadwaita::PreferencesGroup::new();
-    role_group.add(&role);
+    let group = libadwaita::PreferencesGroup::new();
+    group.add(&role);
+    (group, role)
+}
+
+fn build_state(ui: &Rc<LibraryWindowUi>, people: Vec<Person>) -> SharePeopleState {
+    let (role_group, role) = build_role_group();
     let existing_group = libadwaita::PreferencesGroup::builder()
         .title(gettext("Currently Shared With"))
         .visible(false)
