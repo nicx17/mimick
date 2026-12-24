@@ -233,6 +233,7 @@ impl LibraryWindowUi {
             folders: content.pages.folders,
             sharing: content.pages.sharing,
             duplicates: content.pages.duplicates,
+            memories_page: content.pages.memories_page,
             map: content.map,
             header: content.header,
             memories: content.memories,

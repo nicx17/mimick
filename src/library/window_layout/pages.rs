@@ -2,6 +2,7 @@
 
 use crate::library::duplicates_view::{DuplicatesView, build_duplicates_view};
 use crate::library::folders_view::{FoldersView, build_folders_view};
+use crate::library::memories_view::{MemoriesView, build_memories_view};
 use crate::library::people_view::{PeopleView, build_people_view};
 use crate::library::shared_links_view::{SharedLinksView, build_shared_links_view};
 use crate::library::sharing_view::{SharingView, build_sharing_view};
@@ -14,6 +15,7 @@ pub(super) struct Pages {
     pub(super) folders: FoldersView,
     pub(super) sharing: SharingView,
     pub(super) duplicates: DuplicatesView,
+    pub(super) memories_page: MemoriesView,
 }
 
 impl Pages {
@@ -30,6 +32,8 @@ impl Pages {
         stack.add_named(&sharing.root, Some("sharing"));
         let duplicates = build_duplicates_view();
         stack.add_named(&duplicates.root, Some("duplicates"));
+        let memories_page = build_memories_view();
+        stack.add_named(&memories_page.root, Some("memories"));
         Self {
             shared_links,
             people,
@@ -37,6 +41,7 @@ impl Pages {
             folders,
             sharing,
             duplicates,
+            memories_page,
         }
     }
 }

@@ -17,8 +17,11 @@ pub struct FilterWidgets {
     pub motion_row: libadwaita::SwitchRow,
     pub not_in_album_row: libadwaita::SwitchRow,
     pub with_deleted_row: libadwaita::SwitchRow,
+    pub offline_row: libadwaita::SwitchRow,
+    pub encoded_row: libadwaita::SwitchRow,
     pub visibility_row: libadwaita::ComboRow,
     pub rating_row: libadwaita::ComboRow,
+    pub order_row: libadwaita::ComboRow,
     pub taken_after_row: libadwaita::EntryRow,
     pub taken_before_row: libadwaita::EntryRow,
     pub created_after_row: libadwaita::EntryRow,
@@ -105,8 +108,11 @@ pub(super) struct FlagsGroup {
     pub motion: libadwaita::SwitchRow,
     pub not_in_album: libadwaita::SwitchRow,
     pub deleted: libadwaita::SwitchRow,
+    pub offline: libadwaita::SwitchRow,
+    pub encoded: libadwaita::SwitchRow,
     pub visibility: libadwaita::ComboRow,
     pub rating: libadwaita::ComboRow,
+    pub order: libadwaita::ComboRow,
 }
 
 pub(super) fn build_flags_group() -> FlagsGroup {
@@ -129,6 +135,8 @@ pub(super) fn build_flags_group() -> FlagsGroup {
     let motion = switch(&gettext("Motion photos only"));
     let not_album = switch(&gettext("Not in any album"));
     let deleted = switch(&gettext("Include deleted"));
+    let offline = switch(&gettext("Offline only"));
+    let encoded = switch(&gettext("Transcoded only"));
     let vis = combo_row(
         &gettext("Visibility"),
         &[
@@ -143,13 +151,24 @@ pub(super) fn build_flags_group() -> FlagsGroup {
         &gettext("Minimum rating"),
         &[&gettext("Any"), "1+", "2+", "3+", "4+", "5"],
     );
+    let order = combo_row(
+        &gettext("Sort order"),
+        &[
+            &gettext("Default"),
+            &gettext("Newest first"),
+            &gettext("Oldest first"),
+        ],
+    );
     group.add(&type_row);
     group.add(&fav);
     group.add(&motion);
     group.add(&not_album);
     group.add(&deleted);
+    group.add(&offline);
+    group.add(&encoded);
     group.add(&vis);
     group.add(&rating);
+    group.add(&order);
     FlagsGroup {
         group,
         type_row,
@@ -157,8 +176,11 @@ pub(super) fn build_flags_group() -> FlagsGroup {
         motion,
         not_in_album: not_album,
         deleted,
+        offline,
+        encoded,
         visibility: vis,
         rating,
+        order,
     }
 }
 

@@ -54,7 +54,13 @@ pub(super) fn connect_sort_controls(ui: &Rc<LibraryWindowUi>) {
 /// Sort options for the visible content view.
 fn sort_labels_for_view(view: Option<&str>) -> Vec<String> {
     match view {
-        Some("albums") => vec![gettext("Newest"), gettext("Name"), gettext("Most assets")],
+        Some("albums") => vec![
+            gettext("Newest"),
+            gettext("Last updated"),
+            gettext("Recent photo"),
+            gettext("Name"),
+            gettext("Most assets"),
+        ],
         Some("explore") => vec![gettext("Default")],
         _ => vec![
             gettext("Newest"),
@@ -152,8 +158,10 @@ fn apply_sort_selection(ui: &Rc<LibraryWindowUi>, selected: u32) {
     let view = ui.content_stack.visible_child_name();
     if view.as_deref() == Some("albums") {
         let mode = match selected {
-            1 => albums_view::AlbumsSort::Name,
-            2 => albums_view::AlbumsSort::MostAssets,
+            1 => albums_view::AlbumsSort::Updated,
+            2 => albums_view::AlbumsSort::RecentPhoto,
+            3 => albums_view::AlbumsSort::Name,
+            4 => albums_view::AlbumsSort::MostAssets,
             _ => albums_view::AlbumsSort::Newest,
         };
         albums_view::set_sort_mode(&ui.albums, mode);
@@ -205,7 +213,7 @@ mod tests {
 
     #[test]
     fn sort_labels_follow_the_visible_view() {
-        assert_eq!(sort_labels_for_view(Some("albums"))[2], "Most assets");
+        assert_eq!(sort_labels_for_view(Some("albums"))[4], "Most assets");
         assert_eq!(sort_labels_for_view(Some("explore")), &["Default"]);
         assert_eq!(sort_labels_for_view(Some("grid"))[1], "Oldest");
         assert_eq!(sort_labels_for_view(None)[0], "Newest");

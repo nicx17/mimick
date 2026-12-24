@@ -20,6 +20,7 @@ mod details;
 mod edit;
 mod face_people;
 mod faces;
+mod film_strip;
 mod fullscreen;
 mod interaction;
 mod live;
@@ -192,6 +193,7 @@ pub(super) struct Lightbox {
     /// A stack member picked in the stack strip, shown in place of the grid item.
     member: RefCell<Option<AssetObject>>,
     stack: stack::StackStrip,
+    film_strip: film_strip::FilmStrip,
     /// The shown photo's faces, for face mode and for naming the one pointed at.
     faces: faces::PhotoFaces,
     face_mode: faces::FaceMode,
@@ -256,6 +258,7 @@ pub(super) fn open_lightbox(ui: Rc<LibraryWindowUi>, position: u32) {
     log::debug!("Lightbox opened at position {position}");
 }
 
+pub(super) use live::{link_live_photo, unlink_live_photo};
 pub(super) use slideshow::SlideshowOptions;
 pub(super) use stack::{append_unstack_button, stack_selected};
 

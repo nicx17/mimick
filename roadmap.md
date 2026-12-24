@@ -145,6 +145,8 @@ Finished on `main` and coming in the next release (see the Unreleased section of
 
 Nothing merged yet since 9.15.4.
 
+*(On branch `feat/web-parity-updates`: bulk tagging & rating, Account Preferences/Profile/API Keys, offline asset badge & download guard, Recently Added timeline, People bulk hide/unhide/sort/unnamed/cover, Albums filter/sort/year-group/list/pin, shared-link custom slug, Search offline/transcoded/order filters, Live Photo link/unlink, dedicated Memories page, lightbox film strip, RAW+JPEG pair stacking, and in-album search.)*
+
 ---
 
 ## Planned

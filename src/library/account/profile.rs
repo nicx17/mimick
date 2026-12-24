@@ -19,6 +19,8 @@ struct Profile {
     avatar: libadwaita::Avatar,
     name: gtk::Label,
     email: gtk::Label,
+    name_row: libadwaita::EntryRow,
+    save_name: gtk::Button,
     change: gtk::Button,
     remove: gtk::Button,
 }
@@ -32,11 +34,16 @@ pub(super) fn page(
     group.add(&profile.header());
     group.add(&profile.buttons());
     group.add(&hint());
+    let details = libadwaita::PreferencesGroup::builder()
+        .title(gettext("Display Name"))
+        .build();
+    details.add(&profile.name_row);
     let page = libadwaita::PreferencesPage::builder()
         .title(gettext("Profile"))
         .icon_name("avatar-default-symbolic")
         .build();
     page.add(&group);
+    page.add(&details);
     profile.connect(ui, dialog);
     profile.load(ui);
     page
@@ -44,6 +51,15 @@ pub(super) fn page(
 
 impl Profile {
     fn new() -> Self {
+        let save_name = gtk::Button::builder()
+            .label(gettext("Save"))
+            .valign(gtk::Align::Center)
+            .css_classes(["suggested-action"])
+            .build();
+        let name_row = libadwaita::EntryRow::builder()
+            .title(gettext("Name"))
+            .build();
+        name_row.add_suffix(&save_name);
         Self {
             avatar: libadwaita::Avatar::new(AVATAR_SIZE, None, true),
             name: gtk::Label::builder()
@@ -57,6 +73,8 @@ impl Profile {
                 .wrap(true)
                 .wrap_mode(gtk::pango::WrapMode::WordChar)
                 .build(),
+            name_row,
+            save_name,
             change: gtk::Button::builder()
                 .label(gettext("Change Picture…"))
                 .css_classes(["pill"])
@@ -113,6 +131,30 @@ impl Profile {
                 move || remove(&ui, profile.clone()),
             );
         });
+        let (profile, ui_name, dialog_ref) = (self.clone(), ui.clone(), dialog.clone());
+        self.save_name.connect_clicked(move |_| {
+            let new_name = profile.name_row.text().trim().to_string();
+            if new_name.is_empty() {
+                return;
+            }
+            let (profile, ui, dialog) = (profile.clone(), ui_name.clone(), dialog_ref.clone());
+            profile.save_name.set_sensitive(false);
+            glib::MainContext::default().spawn_local(async move {
+                let res = ui.ctx.api_client.update_account_name(&new_name).await;
+                profile.save_name.set_sensitive(true);
+                match res {
+                    Ok(account) => {
+                        profile.name.set_label(&account.name);
+                        profile.avatar.set_text(Some(&account.name));
+                        toast(&dialog, &gettext("Display name updated"));
+                    }
+                    Err(err) => toast(
+                        &dialog,
+                        &fill(gettext("Couldn't save: {err}"), &[("err", &err)]),
+                    ),
+                }
+            });
+        });
     }
 
     fn load(self: &Rc<Self>, ui: &Rc<LibraryWindowUi>) {
@@ -130,6 +172,7 @@ impl Profile {
 
     async fn show(&self, ui: &LibraryWindowUi, account: Account) {
         self.name.set_label(&account.name);
+        self.name_row.set_text(&account.name);
         self.email.set_label(&account.email);
         self.avatar.set_text(Some(&account.name));
         let has_picture = !account.profile_image_path.is_empty();

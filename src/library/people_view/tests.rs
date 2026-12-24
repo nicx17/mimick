@@ -11,16 +11,20 @@ fn person(id: &str, name: &str, hidden: bool) -> Person {
 }
 
 #[test]
-fn visible_people_filters_hidden_and_search() {
+fn visible_people_filters_hidden_unnamed_and_search() {
     let people = vec![
         person("1", "Ana", false),
         person("2", "Ben", true),
         person("3", "", false),
     ];
     let ids = |shown: Vec<&Person>| shown.iter().map(|p| p.id.clone()).collect::<Vec<_>>();
-    assert_eq!(ids(visible_people(&people, "", false)), ["1", "3"]);
-    assert_eq!(ids(visible_people(&people, "", true)), ["1", "2", "3"]);
-    assert_eq!(ids(visible_people(&people, "be", true)), ["2"]);
+    assert_eq!(ids(visible_people(&people, "", false, true)), ["1", "3"]);
+    assert_eq!(ids(visible_people(&people, "", false, false)), ["1"]);
+    assert_eq!(
+        ids(visible_people(&people, "", true, true)),
+        ["1", "2", "3"]
+    );
+    assert_eq!(ids(visible_people(&people, "be", true, false)), ["2"]);
 }
 
 #[test]
@@ -32,7 +36,7 @@ fn favorites_come_first_in_their_original_order() {
     ];
     people[1].is_favorite = true;
     people[2].is_favorite = true;
-    let ids: Vec<&str> = visible_people(&people, "", false)
+    let ids: Vec<&str> = visible_people(&people, "", false, true)
         .iter()
         .map(|p| p.id.as_str())
         .collect();

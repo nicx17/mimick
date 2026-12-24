@@ -1,6 +1,6 @@
 //! Album cover tile and thumbnail loading.
 use crate::i18n::{fill, plural_n};
-use gettextrs::ngettext;
+use gettextrs::{gettext, ngettext};
 
 use std::sync::Arc;
 
@@ -23,7 +23,22 @@ pub(super) fn album_tile(
         .spacing(4)
         .build();
     let (thumb, picture) = cover_frame();
-    tile_box.append(&thumb);
+    if album.is_pinned {
+        let overlay = gtk::Overlay::builder().child(&thumb).build();
+        let pin = gtk::Image::builder()
+            .icon_name("view-pin-symbolic")
+            .halign(gtk::Align::End)
+            .valign(gtk::Align::Start)
+            .margin_top(6)
+            .margin_end(6)
+            .tooltip_text(gettext("Pinned"))
+            .css_classes(["osd", "circular"])
+            .build();
+        overlay.add_overlay(&pin);
+        tile_box.append(&overlay);
+    } else {
+        tile_box.append(&thumb);
+    }
     tile_box.append(&build_album_metadata(album));
 
     let button = gtk::Button::builder()

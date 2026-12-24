@@ -21,6 +21,22 @@ pub(super) fn connect(ui: &Rc<LibraryWindowUi>) {
     ui.bulk
         .description
         .connect_clicked(move |_| edit_description(&ui_description));
+    let ui_tags = ui.clone();
+    ui.bulk.tags.connect_clicked(move |_| {
+        if let Some(ids) = owned_ids_or_explain(&ui_tags) {
+            super::bulk_tags::present(&ui_tags, ids);
+        }
+    });
+    let ui_rating = ui.clone();
+    ui.bulk.rating.connect_clicked(move |_| {
+        if let Some(ids) = owned_ids_or_explain(&ui_rating) {
+            super::bulk_rating::present(&ui_rating, ids);
+        }
+    });
+    let ui_live = ui.clone();
+    ui.bulk
+        .link_live
+        .connect_clicked(move |_| link_selected_live_pair(&ui_live));
     for (job, button) in &ui.bulk.jobs {
         let (ui, job) = (ui.clone(), *job);
         button.connect_clicked(move |_| {
@@ -140,6 +156,41 @@ fn edit_description(ui: &Rc<LibraryWindowUi>) {
         },
         move |text| save_description(&ui_save, ids.clone(), text),
     );
+}
+
+fn link_selected_live_pair(ui: &Rc<LibraryWindowUi>) {
+    let owned: Vec<AssetObject> = selected_items(ui)
+        .into_iter()
+        .filter(|item| is_mine(ui, item))
+        .collect();
+    if let Some((img_id, vid_id)) = find_live_pair(&owned) {
+        super::lightbox::link_live_photo(ui, img_id, vid_id);
+        return;
+    }
+    ui.toasts.add_toast(libadwaita::Toast::new(&gettext(
+        "Select one photo and one video to link",
+    )));
+}
+
+fn find_live_pair(items: &[AssetObject]) -> Option<(String, String)> {
+    if items.len() != 2 {
+        return None;
+    }
+    let is_img = |a: &AssetObject| {
+        a.property::<String>("asset-type")
+            .eq_ignore_ascii_case("IMAGE")
+    };
+    let is_vid = |a: &AssetObject| {
+        a.property::<String>("asset-type")
+            .eq_ignore_ascii_case("VIDEO")
+    };
+    if is_img(&items[0]) && is_vid(&items[1]) {
+        Some((items[0].id(), items[1].id()))
+    } else if is_img(&items[1]) && is_vid(&items[0]) {
+        Some((items[1].id(), items[0].id()))
+    } else {
+        None
+    }
 }
 
 fn save_description(ui: &Rc<LibraryWindowUi>, ids: Vec<String>, text: String) {

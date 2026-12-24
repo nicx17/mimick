@@ -302,7 +302,7 @@ pub(super) fn remote_filters(
     order: Option<SortOrder>,
 ) -> Option<MetadataSearchFilters> {
     let base = match source {
-        LibrarySource::AllAssets => MetadataSearchFilters {
+        LibrarySource::AllAssets | LibrarySource::RecentlyAdded => MetadataSearchFilters {
             visibility: Some("timeline".to_string()),
             ..MetadataSearchFilters::default()
         },

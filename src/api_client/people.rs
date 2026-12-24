@@ -32,6 +32,21 @@ impl ImmichApiClient {
         self.send_patch_or_put(&path, body).await.map(|_| ())
     }
 
+    /// Bulk-update visibility or other fields on multiple people (`PUT /api/people`).
+    pub async fn set_people_hidden(&self, ids: &[String], hidden: bool) -> Result<(), String> {
+        if ids.is_empty() {
+            return Ok(());
+        }
+        let people: Vec<serde_json::Value> = ids
+            .iter()
+            .map(|id| serde_json::json!({ "id": id, "isHidden": hidden }))
+            .collect();
+        let body = serde_json::json!({ "people": people });
+        self.send_json(reqwest::Method::PUT, "/api/people", Some(body))
+            .await
+            .map(|_| ())
+    }
+
     pub async fn fetch_person(&self, person_id: &str) -> Result<Person, String> {
         let path = format!("/api/people/{person_id}");
         let resp = self.send_json(reqwest::Method::GET, &path, None).await?;

@@ -25,7 +25,21 @@ fn album(id: &str, name: &str, owner: &str, count: u32, created: &str) -> Librar
         order: None,
         is_activity_enabled: true,
         has_shared_link: false,
+        is_pinned: false,
     }
+}
+
+fn project_albums<'a>(
+    albums: &'a [LibraryAlbum],
+    current_user: &str,
+    query: &str,
+    sort: AlbumsSort,
+) -> (
+    Vec<&'a LibraryAlbum>,
+    Vec<&'a LibraryAlbum>,
+    Vec<&'a LibraryAlbum>,
+) {
+    project_albums_sorted(albums, current_user, query, sort, false)
 }
 
 fn fixture() -> Vec<LibraryAlbum> {
@@ -148,7 +162,28 @@ fn project_recent_caps_at_eight() {
 #[test]
 fn tile_actions_follow_album_owner() {
     let items = fixture();
-    assert_eq!(tile_actions(&items[0], "me"), Some(OWN_ALBUM_ACTIONS));
-    assert_eq!(tile_actions(&items[1], "me"), Some(SHARED_ALBUM_ACTIONS));
-    assert_eq!(tile_actions(&items[0], ""), None);
+    assert_eq!(
+        tile_actions(&items[0], "me", false),
+        Some(OWN_ALBUM_ACTIONS[1..].to_vec())
+    );
+    assert_eq!(
+        tile_actions(&items[0], "me", true),
+        Some(OWN_ALBUM_ACTIONS.to_vec())
+    );
+    assert_eq!(
+        tile_actions(&items[1], "me", false),
+        Some(SHARED_ALBUM_ACTIONS[1..].to_vec())
+    );
+    assert_eq!(tile_actions(&items[0], "", true), None);
+}
+
+#[test]
+fn pinned_albums_float_first_and_group_by_year() {
+    let mut items = fixture();
+    items[2].is_pinned = true;
+    items[0].end_date = Some("2026-02-01T00:00:00Z".into());
+    let (_, owned, _) = project_albums_sorted(&items, "me", "", AlbumsSort::Newest, false);
+    assert_eq!(owned[0].id, "a3");
+    let groups = controls::group_albums_by_year(&owned);
+    assert_eq!(groups[0].0, "2026");
 }

@@ -53,6 +53,7 @@ impl Lightbox {
         self.start_picture_load(&info);
         // After the load bumps `load_gen`, or the stack arrives looking stale and is dropped.
         self.sync_stack();
+        self.sync_film_strip();
         self.fill_neighbours();
         self.details.loading.set_visible(true);
         if info.is_local() && !info.is_video() {
@@ -166,6 +167,7 @@ impl Lightbox {
         self.live_button.set_opacity(opacity);
         self.panorama.button.set_opacity(opacity);
         self.stack.root.set_opacity(opacity);
+        self.film_strip.root.set_opacity(opacity);
         self.unavailable.overlay.set_opacity(opacity);
         self.picture.ocr.area.set_opacity(opacity);
     }

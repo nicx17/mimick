@@ -53,11 +53,28 @@ struct RotatedKey {
     secret: String,
 }
 
+/// Newly created API key and its one-time secret (`POST /api/api-keys`).
+#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CreatedApiKey {
+    pub id: String,
+    #[serde(default)]
+    pub name: String,
+    pub secret: String,
+}
+
 impl ImmichApiClient {
     pub async fn fetch_account(&self) -> Result<Account, String> {
         let resp = self
             .send_json(reqwest::Method::GET, "/api/users/me", None)
             .await?;
+        resp.json().await.map_err(|err| err.to_string())
+    }
+
+    /// Update the signed-in user's display name (`PATCH /api/users/me` on v4+, `PUT` on v3).
+    pub async fn update_account_name(&self, name: &str) -> Result<Account, String> {
+        let body = serde_json::json!({ "name": name });
+        let resp = self.send_patch_or_put("/api/users/me", body).await?;
         resp.json().await.map_err(|err| err.to_string())
     }
 
@@ -129,6 +146,19 @@ impl ImmichApiClient {
     pub async fn fetch_current_api_key(&self) -> Result<ApiKey, String> {
         let resp = self
             .send_json(reqwest::Method::GET, "/api/api-keys/me", None)
+            .await?;
+        resp.json().await.map_err(|err| err.to_string())
+    }
+
+    /// Create a new API key (`POST /api/api-keys`). The returned secret is shown once.
+    pub async fn create_api_key(
+        &self,
+        name: &str,
+        permissions: &[&str],
+    ) -> Result<CreatedApiKey, String> {
+        let body = serde_json::json!({ "name": name, "permissions": permissions });
+        let resp = self
+            .send_json(reqwest::Method::POST, "/api/api-keys", Some(body))
             .await?;
         resp.json().await.map_err(|err| err.to_string())
     }

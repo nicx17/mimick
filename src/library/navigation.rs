@@ -167,6 +167,7 @@ fn show_page(ui: &Rc<LibraryWindowUi>, page: &LibraryPage) {
         }
         LibraryPage::Map { .. } => {}
         LibraryPage::Duplicates => super::duplicates_view::show(ui),
+        LibraryPage::Memories => super::memories_view::show(ui),
     }
 }
 
@@ -207,6 +208,7 @@ fn page_title(page: &LibraryPage) -> String {
         LibraryPage::Search => gettext("Search"),
         LibraryPage::Map { album } => map_title(album.as_ref()),
         LibraryPage::Duplicates => gettext("Duplicates"),
+        LibraryPage::Memories => gettext("Memories"),
     }
 }
 
@@ -334,6 +336,7 @@ fn page_key(page: &LibraryPage) -> &'static str {
         LibraryPage::Search => "search",
         LibraryPage::Map { .. } => "map",
         LibraryPage::Duplicates => "duplicates",
+        LibraryPage::Memories => "memories",
     }
 }
 
@@ -346,6 +349,7 @@ fn source_target(source: &LibrarySource) -> SidebarTarget {
         | LibrarySource::Unified
         | LibrarySource::LocalAll
         | LibrarySource::Memory { .. } => "photos",
+        LibrarySource::RecentlyAdded => "recently-added",
         LibrarySource::Explore | LibrarySource::Place { .. } | LibrarySource::Thing { .. } => {
             "explore"
         }
@@ -375,8 +379,12 @@ fn source_target(source: &LibrarySource) -> SidebarTarget {
 type KeyLocation = (&'static str, fn() -> Location);
 
 /// Sidebar keys and where each one goes; a table, so adding a page doesn't grow a `match`.
-const KEY_LOCATIONS: [KeyLocation; 18] = [
+const KEY_LOCATIONS: [KeyLocation; 20] = [
     ("photos", || Location::Source(LibrarySource::AllAssets)),
+    ("recently-added", || {
+        Location::Source(LibrarySource::RecentlyAdded)
+    }),
+    ("memories", || Location::Page(LibraryPage::Memories)),
     ("explore", || Location::Source(LibrarySource::Explore)),
     ("map", || Location::Page(LibraryPage::Map { album: None })),
     ("favorites", || Location::Source(LibrarySource::Favorites)),
@@ -425,8 +433,10 @@ pub(super) fn location_for_key(key: &str) -> Option<Location> {
 mod tests {
     use super::*;
 
-    const KEYS: [&str; 18] = [
+    const KEYS: [&str; 20] = [
         "photos",
+        "recently-added",
+        "memories",
         "explore",
         "map",
         "favorites",

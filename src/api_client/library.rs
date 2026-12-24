@@ -360,6 +360,18 @@ impl ImmichApiClient {
         self.send_patch_or_put(&path, body).await.map(|_| ())
     }
 
+    /// Set or clear the rating on many assets in one request.
+    pub async fn set_assets_rating(
+        &self,
+        ids: &[String],
+        rating: Option<u8>,
+    ) -> Result<(), String> {
+        let body = serde_json::json!({ "ids": ids, "rating": rating });
+        self.send_patch_or_put("/api/assets", body)
+            .await
+            .map(|_| ())
+    }
+
     /// Favorite or unfavorite many assets in one request.
     pub async fn set_assets_favorite(&self, ids: &[String], favorite: bool) -> Result<(), String> {
         let body = serde_json::json!({ "ids": ids, "isFavorite": favorite });
@@ -430,6 +442,17 @@ impl ImmichApiClient {
             Ok(resp) => Err(format!("HTTP {}", resp.status())),
             Err(err) => Err(err.to_string()),
         }
+    }
+
+    /// Link or unlink a live/motion photo's video clip (`PATCH /api/assets/{id}` or `PUT` on v3).
+    pub async fn set_live_photo_video(
+        &self,
+        asset_id: &str,
+        video_id: Option<&str>,
+    ) -> Result<(), String> {
+        let body = serde_json::json!({ "livePhotoVideoId": video_id });
+        let path = format!("/api/assets/{asset_id}");
+        self.send_patch_or_put(&path, body).await.map(|_| ())
     }
 }
 

@@ -44,6 +44,8 @@ pub(super) fn append_manage_buttons(
         let on_stacked: Rc<dyn Fn()> = Rc::new(move || on_edited(true));
         crate::library::upload_stack::append_button(menu, ui, item, remote_id.clone(), on_stacked);
         append_edit_buttons(menu, ui, item, remote_id.clone(), hooks.on_edited);
+        append_person_cover_button(menu, ui, item, &remote_id);
+        append_live_unlink_button(menu, ui, item, &remote_id);
         append_profile_button(menu, ui, item, remote_id);
         crate::library::asset_jobs::append_refresh_buttons(menu, ui, item);
     }
@@ -160,6 +162,76 @@ fn append_edit_buttons(
             move || crate::library::lightbox::tag_people(&ui, &item),
         );
     }
+}
+
+/// "Set as Person Cover" when viewing a person's timeline.
+fn append_person_cover_button(
+    menu: &Menu,
+    ui: &Rc<LibraryWindowUi>,
+    item: &AssetObject,
+    asset_id: &str,
+) {
+    let crate::library::state::Location::Source(crate::library::state::LibrarySource::Person {
+        id: person_id,
+        ..
+    }) = crate::library::navigation::current(ui)
+    else {
+        return;
+    };
+    if !item
+        .property::<String>("asset-type")
+        .eq_ignore_ascii_case("IMAGE")
+    {
+        return;
+    }
+    let (ui, asset_id) = (ui.clone(), asset_id.to_string());
+    menu.add_with_icon(
+        "avatar-default-symbolic",
+        &gettext("Set as Person Cover"),
+        false,
+        move || {
+            let (ui, person_id, asset_id) = (ui.clone(), person_id.clone(), asset_id.clone());
+            glib::MainContext::default().spawn_local(async move {
+                let update = crate::api_client::PersonUpdate {
+                    feature_face_asset_id: Some(asset_id),
+                    ..Default::default()
+                };
+                match ui.ctx.api_client.update_person(&person_id, &update).await {
+                    Ok(()) => {
+                        ui.toasts
+                            .add_toast(libadwaita::Toast::new(&gettext("Person cover updated")));
+                        crate::library::source_header::refresh(&ui);
+                    }
+                    Err(err) => {
+                        crate::library::context_menu::show_error_toast(
+                            &ui,
+                            &gettext("Couldn't update person cover"),
+                            &err,
+                        );
+                    }
+                }
+            });
+        },
+    );
+}
+
+/// "Unlink Live Photo" for owned live/motion photos.
+fn append_live_unlink_button(
+    menu: &Menu,
+    ui: &Rc<LibraryWindowUi>,
+    item: &AssetObject,
+    asset_id: &str,
+) {
+    if item.live_video_id().is_empty() {
+        return;
+    }
+    let (ui, asset_id) = (ui.clone(), asset_id.to_string());
+    menu.add_with_icon(
+        "mimick-live-symbolic",
+        &gettext("Unlink Live Photo"),
+        false,
+        move || crate::library::lightbox::unlink_live_photo(&ui, asset_id.clone()),
+    );
 }
 
 /// "Set as Profile Picture" on your own photos, as in Immich's viewer menu.

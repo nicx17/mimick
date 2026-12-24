@@ -300,6 +300,7 @@ fn remote_asset_object(asset: &LibraryAsset, ctx: &AppContext) -> AssetObject {
     }
     let size = asset.exif_info.as_ref().and_then(|e| e.file_size_in_byte);
     object.set_file_size(size.unwrap_or(0));
+    object.set_is_offline(asset.is_offline);
     object
 }
 

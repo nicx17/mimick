@@ -159,9 +159,28 @@ fn show_album(ui: &Rc<LibraryWindowUi>, album: LibraryAlbum, me: &str) {
     add_album_actions(ui, &album, me);
 }
 
-/// Share (for the owner), Download, and Create Share Link in the album's header.
+/// Share (for the owner), Search, Download, and Create Share Link in the album's header.
 fn add_album_actions(ui: &Rc<LibraryWindowUi>, album: &LibraryAlbum, me: &str) {
     let header = &ui.header;
+    let (ui_search, search_id) = (ui.clone(), album.id.clone());
+    add_action(
+        header,
+        "system-search-symbolic",
+        &gettext("Search in album"),
+        move || {
+            let filters = MetadataSearchFilters {
+                album_ids: Some(vec![search_id.clone()]),
+                ..MetadataSearchFilters::default()
+            };
+            super::super::navigation::navigate_source(
+                &ui_search,
+                LibrarySource::AdvancedSearch {
+                    filters: Box::new(filters),
+                },
+            );
+            super::super::search_view::select_album(&ui_search.search_view, &search_id);
+        },
+    );
     if owns_album(album, me) {
         let (ui_share, share_album) = (ui.clone(), album.clone());
         add_action(

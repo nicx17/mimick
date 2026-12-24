@@ -17,6 +17,8 @@ const ZONE_SLACK_HOURS: i64 = 14;
 pub struct BucketScope {
     pub visibility: Option<&'static str>,
     pub order: SortOrder,
+    /// `"createdAt"` groups and sorts by date added instead of date taken.
+    pub order_by: Option<&'static str>,
     /// Lists only each stack's cover, as Photos does.
     pub with_stacked: bool,
     pub user_id: Option<String>,
@@ -34,6 +36,7 @@ impl BucketScope {
         Self {
             visibility: None,
             order,
+            order_by: None,
             with_stacked: false,
             user_id: None,
             with_partners: false,
@@ -52,6 +55,17 @@ impl BucketScope {
             with_stacked: true,
             with_partners: true,
             ..Self::all(SortOrder::Desc)
+        }
+    }
+
+    /// Recently Added: timeline grouped and ordered by date added (`createdAt`).
+    pub fn recently_added(order: SortOrder) -> Self {
+        Self {
+            visibility: Some("timeline"),
+            order_by: Some("createdAt"),
+            with_stacked: true,
+            with_partners: true,
+            ..Self::all(order)
         }
     }
 
@@ -75,6 +89,7 @@ impl BucketScope {
         let pairs = [
             ("visibility", self.visibility.map(str::to_string)),
             ("order", Some(order.to_string())),
+            ("orderBy", self.order_by.map(str::to_string)),
             ("withStacked", flag(self.with_stacked)),
             ("userId", self.user_id.clone()),
             ("withPartners", flag(self.with_partners)),
@@ -296,6 +311,7 @@ mod tests {
             is_favorite: false,
             visibility: String::new(),
             is_edited: false,
+            is_offline: false,
             owner_id: String::new(),
             local_date_time: local.map(str::to_string),
             live_photo_video_id: None,

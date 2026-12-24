@@ -12,6 +12,7 @@ use super::LibraryWindowUi;
 mod avatar_crop;
 mod devices;
 mod keys;
+mod preferences;
 mod profile;
 
 pub(super) use profile::set_from_photo;
@@ -37,6 +38,7 @@ fn present(ui: &Rc<LibraryWindowUi>) {
         .search_enabled(false)
         .build();
     dialog.add(&profile::page(ui, &dialog));
+    dialog.add(&preferences::page(ui));
     dialog.add(&devices::page(ui, &dialog));
     dialog.add(&keys::page(ui, &dialog));
     dialog.present(Some(&ui.window));

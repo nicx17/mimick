@@ -131,7 +131,23 @@ pub(super) fn open_with_chooser(window: &impl IsA<gtk::Window>, path: &Path) {
     );
 }
 
+fn is_asset_offline(ui: &LibraryWindowUi, asset_id: &str) -> bool {
+    let model = &ui.grid.model;
+    (0..model.n_items()).any(|i| {
+        model
+            .item(i)
+            .and_downcast::<super::asset_object::AssetObject>()
+            .is_some_and(|obj| obj.id() == asset_id && obj.is_offline())
+    })
+}
+
 pub(super) fn start_download(ui: Rc<LibraryWindowUi>, asset_id: String, filename: String) {
+    if is_asset_offline(&ui, &asset_id) {
+        ui.toasts.add_toast(libadwaita::Toast::new(&gettext(
+            "This file is offline on the Immich server.",
+        )));
+        return;
+    }
     begin_download_session(&ui.ctx, filename.clone());
     glib::MainContext::default().spawn_local(clone!(
         #[strong]
@@ -171,6 +187,30 @@ enum ConflictAction {
 }
 
 pub(super) fn start_download_group(ui: Rc<LibraryWindowUi>, downloads: Vec<(String, String)>) {
+    let total = downloads.len();
+    let online: Vec<(String, String)> = downloads
+        .into_iter()
+        .filter(|(id, _)| !is_asset_offline(&ui, id))
+        .collect();
+    if online.is_empty() {
+        ui.toasts.add_toast(libadwaita::Toast::new(&gettext(
+            "Selected files are offline on the Immich server.",
+        )));
+        return;
+    }
+    let skipped = total - online.len();
+    if skipped > 0 {
+        let msg = fill(
+            ngettext(
+                "Skipped {n} offline file",
+                "Skipped {n} offline files",
+                plural_n(skipped),
+            ),
+            &[("n", &skipped.to_string())],
+        );
+        ui.toasts.add_toast(libadwaita::Toast::new(&msg));
+    }
+    let downloads = online;
     begin_download_session(
         &ui.ctx,
         fill(

@@ -193,6 +193,23 @@ fn open(ui: &Rc<LibraryWindowUi>, id: &str) {
     }
 }
 
+/// Open a memory directly from the dedicated Memories page.
+pub(super) fn open_memory(ui: &Rc<LibraryWindowUi>, memory: Memory) {
+    let title = memory_title(&memory, chrono::Local::now().year());
+    let id = memory.id.clone();
+    {
+        let mut cached = ui.memories.memories.borrow_mut();
+        if !cached.iter().any(|m| m.id == id) {
+            cached.push(memory.clone());
+        }
+    }
+    super::navigation::navigate_source(ui, LibrarySource::Memory { id, title });
+    play_when_loaded(ui);
+    if memory.seen_at.is_none() {
+        mark_seen(ui, memory.id);
+    }
+}
+
 /// Starts the slideshow once the memory's photos reach the grid, unless the user moved on.
 fn play_when_loaded(ui: &Rc<LibraryWindowUi>) {
     let generation = ui.ctx.library_state.lock().generation;
@@ -325,6 +342,7 @@ mod tests {
             },
             assets: Vec::new(),
             seen_at: None,
+            is_saved: false,
             memory_at: "2023-11-06T00:00:00.000Z".into(),
         }
     }

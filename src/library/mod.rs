@@ -41,6 +41,8 @@ mod bottom_nav;
 mod bulk_date;
 mod bulk_more;
 mod bulk_overflow;
+mod bulk_rating;
+mod bulk_tags;
 pub mod explore_view;
 mod favorites;
 pub mod local_exif;
@@ -85,6 +87,7 @@ mod inbox;
 mod lightbox;
 mod map;
 mod memories;
+mod memories_view;
 mod nav_history;
 mod navigation;
 mod people_view;
@@ -121,6 +124,7 @@ mod shared_links_view;
 mod sharing_view;
 mod shortcuts_dialog;
 mod source_header;
+mod stack_pairs;
 pub mod staging_view;
 mod tags_view;
 mod trash_view;
@@ -195,6 +199,7 @@ struct LibraryWindowUi {
     folders: folders_view::FoldersView,
     sharing: sharing_view::SharingView,
     duplicates: duplicates_view::DuplicatesView,
+    memories_page: memories_view::MemoriesView,
     map: map::MapView,
     header: source_header::SourceHeader,
     memories: memories::MemoriesRow,
@@ -288,6 +293,7 @@ fn connect_window_controls(ui: &Rc<LibraryWindowUi>) {
     folders_view::connect_folders_view(ui);
     sharing_view::connect_sharing_view(ui.clone());
     duplicates_view::connect_duplicates_view(ui.clone());
+    memories_view::connect_memories_view(ui);
     shared_links_view::connect_shared_links_view(ui.clone());
     map::connect_map_view(ui);
     timeline::connect(ui);
@@ -355,6 +361,7 @@ fn connect_menus(ui: Rc<LibraryWindowUi>) {
     albums_view::set_share_handler(
         &ui.albums,
         Rc::new(move |album, action| match action {
+            albums_view::AlbumAction::TogglePin => album_edit::toggle_pin(&ui_for_share, &album),
             albums_view::AlbumAction::Share => {
                 album_share_dialog::present(ui_for_share.clone(), album)
             }

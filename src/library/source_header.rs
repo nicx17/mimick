@@ -306,6 +306,7 @@ fn utility_title(source: &LibrarySource) -> Option<String> {
 fn library_title(source: &LibrarySource) -> Option<String> {
     let title = match source {
         LibrarySource::LocalAll => gettext("On This Computer"),
+        LibrarySource::RecentlyAdded => gettext("Recently Added"),
         LibrarySource::Explore => gettext("Explore"),
         LibrarySource::Favorites => gettext("Favorites"),
         LibrarySource::Archive => gettext("Archive"),

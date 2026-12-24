@@ -319,7 +319,7 @@ In selection mode:
 - **Move to trash** — moves selected remote assets to the Immich trash after a confirmation dialog. They can be restored from the [Trash](#trash) view or the Immich web UI. Local copies in your watch folders are kept, and local-only assets are skipped (the dialog says how many).
 - **Clear** — deselects all items without taking action
 
-The **⋯** (More actions) menu holds **Edit Description…**, which gives every selected photo you own the same description, and **Refresh Faces**, **Refresh Metadata**, **Refresh Thumbnails**, and **Refresh Video**, which ask Immich to redo that work on them (needs `job.create`).
+The **⋯** (More actions) menu holds **Edit Description…**, which gives every selected photo you own the same description, **Edit Tags…**, which tags or untags every selected photo you own (on Immich v4.0.0+, tags already on the selection are pre-checked with All/Some/None states and applied in bulk; older v3 servers show Add and Remove buttons per tag), **Set Rating…**, which sets or clears the star rating across selected owned photos, and **Refresh Faces**, **Refresh Metadata**, **Refresh Thumbnails**, and **Refresh Video**, which ask Immich to redo that work on them (needs `job.create`).
 
 **Ctrl+A** selects every photo in the view, not only the ones scrolled to so far: Photos loads its remaining months, and albums, search, and other views their remaining pages, then selects them all.
 
@@ -607,7 +607,8 @@ Album sync is on-demand — it runs only when you press **Sync**. For automatic 
 
 ## People
 
-- The **People** sidebar entry shows every recognized face. Type in the search box to filter by name; the eye button also shows people you've hidden (dimmed). Typing two or more letters also asks Immich, so people past the first 500 it lists are found too.
+- The **People** sidebar entry shows every recognized face. Type in the search box to filter by name; the sort menu orders by **Favorites** or **Name**, and the eye button also shows people you've hidden (dimmed). Typing two or more letters also asks Immich, so people past the first 500 it lists are found too.
+- The checkbox button enters selection mode so you can **Hide** or **Unhide** multiple people at once (`person.update`).
 - Click a face to see that person's photos.
 - The **⋯** button on each face has:
   - **Rename…** (or **Add Name…**)
@@ -664,9 +665,10 @@ Album sync is on-demand — it runs only when you press **Sync**. For automatic 
 
 ## Account
 
-**Account** in the main menu has three pages; on narrow windows their switcher is at the bottom.
+**Account** in the main menu has four pages; on narrow windows their switcher is at the bottom.
 
 - **Profile** shows your picture, name, and email. **Change Picture…** picks a JPEG, PNG, or WebP file, then lets you crop it: drag the photo in the round frame and zoom with the slider, a pinch, the scroll wheel, or **+** and **−**; **Set** uploads it. **Remove Picture** goes back to your initials. To use one of your photos, choose **Set as Profile Picture** in its menu. Needs `user.read` and `userProfileImage.read`, `.update`, and `.delete`.
+- **Preferences** edits your Immich account toggles (**Memories** and its duration, **Ratings**, **Tags**, **Folders**, **Shared Links**, **People**, and **Include Embedded Videos** for album zip downloads) and refreshes sidebar visibility immediately. Needs `userPreference.read` and `userPreference.update`.
 - **Devices** lists the browsers and apps signed in to your account, with when each was last used; the sign-out button signs one out. Mimick signs in with an API key, so it isn't in the list. Needs `session.read` and `session.delete`.
 - **API Keys** shows the key Mimick uses under **This App** and your other keys under **Other Keys**, each with when it was made and how many permissions it has. Delete keys you no longer use (asks first). On Immich 3.2 or newer, **Rotate…** gives Mimick's key a new secret: Mimick starts using it at once and saves it in your keyring, and anything else using the same key stops working until you give it the new secret. If the keyring can't be written, Mimick shows the new secret so you can paste it in Settings. Make new keys in Immich's web app. Needs `apiKey.read` and `apiKey.delete`, and `apiKey.rotate` for Rotate.
 

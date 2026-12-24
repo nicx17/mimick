@@ -8,6 +8,8 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
         gettext_noop("Library"),
         &[
             "photos",
+            "recently-added",
+            "memories",
             "explore",
             "map",
             "people",
@@ -35,12 +37,24 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
 /// Fixed sidebar destinations: title, subtitle, icon, and the key the sidebar handler matches.
 pub(super) type FixedRow = (&'static str, &'static str, &'static str, &'static str);
 
-pub(super) const FIXED_ROWS: [FixedRow; 18] = [
+pub(super) const FIXED_ROWS: [FixedRow; 20] = [
     fixed_row(
         gettext_noop("Photos"),
         gettext_noop("Timeline of every photo and video"),
         "image-x-generic-symbolic",
         "photos",
+    ),
+    fixed_row(
+        gettext_noop("Recently Added"),
+        gettext_noop("Ordered by when they were added"),
+        "document-open-recent-symbolic",
+        "recently-added",
+    ),
+    fixed_row(
+        gettext_noop("Memories"),
+        gettext_noop("On this day and saved memories"),
+        "x-office-calendar-symbolic",
+        "memories",
     ),
     fixed_row(
         gettext_noop("Search"),

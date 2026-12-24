@@ -8,6 +8,55 @@ use super::context_menu::show_error_toast;
 use super::dialogs::{TextPrompt, prompt_multiline, prompt_text};
 use super::state::LibrarySource;
 
+pub(super) fn is_immich_v4(ui: &LibraryWindowUi) -> bool {
+    ui.ctx
+        .library_state
+        .lock()
+        .status
+        .about
+        .as_ref()
+        .is_some_and(|about| {
+            about
+                .version
+                .trim()
+                .trim_start_matches('v')
+                .split('.')
+                .next()
+                .and_then(|major| major.parse::<u32>().ok())
+                .is_some_and(|major| major >= 4)
+        })
+}
+
+pub(super) fn toggle_pin(ui: &Rc<LibraryWindowUi>, album: &LibraryAlbum) {
+    let next = !album.is_pinned;
+    let update = AlbumUpdate {
+        is_pinned: Some(next),
+        ..AlbumUpdate::default()
+    };
+    let album_id = album.id.clone();
+    save(ui.clone(), album_id.clone(), update, move |ui| {
+        if let Some(cached) = ui
+            .ctx
+            .library_state
+            .lock()
+            .albums
+            .iter_mut()
+            .find(|a| a.id == album_id)
+        {
+            cached.is_pinned = next;
+        }
+        let msg = if next {
+            gettext("Album pinned")
+        } else {
+            gettext("Album unpinned")
+        };
+        ui.toasts.add_toast(libadwaita::Toast::new(&msg));
+        ui.albums.populated.set(false);
+        super::refresh_library_after_mutation(ui.clone(), false);
+        super::source_header::refresh(ui);
+    });
+}
+
 pub(super) fn album_menu_items(
     ui: &Rc<LibraryWindowUi>,
     album: &LibraryAlbum,
@@ -15,8 +64,8 @@ pub(super) fn album_menu_items(
     let (ui_rename, album_rename) = (ui.clone(), album.clone());
     let (ui_describe, album_describe) = (ui.clone(), album.clone());
     let (ui_options, album_options) = (ui.clone(), album.clone());
-    let (ui_delete, album_delete) = (ui.clone(), album.clone());
-    vec![
+    let (ui_pairs, ui_delete, album_delete) = (ui.clone(), ui.clone(), album.clone());
+    let mut items: Vec<(String, Box<dyn Fn()>)> = vec![
         (
             gettext("Rename…"),
             Box::new(move || rename(&ui_rename, &album_rename)),
@@ -30,10 +79,27 @@ pub(super) fn album_menu_items(
             Box::new(move || super::album_options::present(&ui_options, album_options.clone())),
         ),
         (
+            gettext("Stack RAW+JPEG Pairs…"),
+            Box::new(move || super::stack_pairs::prompt_stack_pairs(&ui_pairs)),
+        ),
+        (
             gettext("Delete Album…"),
             Box::new(move || super::album_delete::confirm_delete(&ui_delete, album_delete.clone())),
         ),
-    ]
+    ];
+    if is_immich_v4(ui) {
+        let (ui_pin, album_pin) = (ui.clone(), album.clone());
+        let label = if album.is_pinned {
+            gettext("Unpin Album")
+        } else {
+            gettext("Pin Album")
+        };
+        items.insert(
+            0,
+            (label, Box::new(move || toggle_pin(&ui_pin, &album_pin))),
+        );
+    }
+    items
 }
 
 pub(super) fn rename(ui: &Rc<LibraryWindowUi>, album: &LibraryAlbum) {
