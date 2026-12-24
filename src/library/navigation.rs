@@ -110,6 +110,9 @@ fn show(ui: &Rc<LibraryWindowUi>, location: &Location) {
     if !search_form {
         ui.search_view.filters_toggle.set_active(false);
     }
+    if !matches!(location, Location::Page(LibraryPage::ServerAdmin)) {
+        super::admin::on_leave(ui);
+    }
     match location {
         Location::Source(source) => {
             super::controls::sync_album_order(ui, source);
@@ -169,6 +172,7 @@ fn show_page(ui: &Rc<LibraryWindowUi>, page: &LibraryPage) {
         LibraryPage::Duplicates => super::duplicates_view::show(ui),
         LibraryPage::Memories => super::memories_view::show(ui),
         LibraryPage::Workflows => super::workflows_view::show(ui),
+        LibraryPage::ServerAdmin => super::admin::show(ui),
     }
 }
 
@@ -211,6 +215,7 @@ fn page_title(page: &LibraryPage) -> String {
         LibraryPage::Duplicates => gettext("Duplicates"),
         LibraryPage::Memories => gettext("Memories"),
         LibraryPage::Workflows => gettext("Workflows"),
+        LibraryPage::ServerAdmin => gettext("Server Management"),
     }
 }
 
@@ -340,6 +345,7 @@ fn page_key(page: &LibraryPage) -> &'static str {
         LibraryPage::Duplicates => "duplicates",
         LibraryPage::Memories => "memories",
         LibraryPage::Workflows => "workflows",
+        LibraryPage::ServerAdmin => "server-admin",
     }
 }
 
@@ -382,7 +388,7 @@ fn source_target(source: &LibrarySource) -> SidebarTarget {
 type KeyLocation = (&'static str, fn() -> Location);
 
 /// Sidebar keys and where each one goes; a table, so adding a page doesn't grow a `match`.
-const KEY_LOCATIONS: [KeyLocation; 21] = [
+const KEY_LOCATIONS: [KeyLocation; 22] = [
     ("photos", || Location::Source(LibrarySource::AllAssets)),
     ("recently-added", || {
         Location::Source(LibrarySource::RecentlyAdded)
@@ -424,6 +430,7 @@ const KEY_LOCATIONS: [KeyLocation; 21] = [
         })
     }),
     ("workflows", || Location::Page(LibraryPage::Workflows)),
+    ("server-admin", || Location::Page(LibraryPage::ServerAdmin)),
 ];
 
 pub(super) fn location_for_key(key: &str) -> Option<Location> {
@@ -437,7 +444,7 @@ pub(super) fn location_for_key(key: &str) -> Option<Location> {
 mod tests {
     use super::*;
 
-    const KEYS: [&str; 21] = [
+    const KEYS: [&str; 22] = [
         "photos",
         "recently-added",
         "memories",
@@ -459,6 +466,7 @@ mod tests {
         "missing-location",
         "unusual-dates",
         "workflows",
+        "server-admin",
     ];
 
     #[test]

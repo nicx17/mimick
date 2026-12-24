@@ -235,6 +235,7 @@ impl LibraryWindowUi {
             duplicates: content.pages.duplicates,
             memories_page: content.pages.memories_page,
             workflows: content.pages.workflows,
+            admin: content.pages.admin,
             map: content.map,
             header: content.header,
             memories: content.memories,

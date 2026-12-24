@@ -31,6 +31,7 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
             "missing-location",
             "unusual-dates",
             "workflows",
+            "server-admin",
         ],
     ),
 ];
@@ -38,7 +39,7 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
 /// Fixed sidebar destinations: title, subtitle, icon, and the key the sidebar handler matches.
 pub(super) type FixedRow = (&'static str, &'static str, &'static str, &'static str);
 
-pub(super) const FIXED_ROWS: [FixedRow; 21] = [
+pub(super) const FIXED_ROWS: [FixedRow; 22] = [
     fixed_row(
         gettext_noop("Photos"),
         gettext_noop("Timeline of every photo and video"),
@@ -164,6 +165,12 @@ pub(super) const FIXED_ROWS: [FixedRow; 21] = [
         gettext_noop("Automate actions on photos and videos"),
         "preferences-system-symbolic",
         "workflows",
+    ),
+    fixed_row(
+        gettext_noop("Server Management"),
+        gettext_noop("Storage, queues, libraries, backups, and users"),
+        "network-server-symbolic",
+        "server-admin",
     ),
 ];
 

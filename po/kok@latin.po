@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 22:58+0530\n"
+"POT-Creation-Date: 2026-12-25 03:14+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Konkani (Romi)\n"
@@ -420,10 +420,11 @@ msgid "Installed {version} on {date}"
 msgstr "{date} disa {version} install kelam"
 
 #: src/library/about_dialog.rs:135 src/library/about_dialog.rs:150
+#: src/library/admin/overview.rs:291
 msgid "Immich Server"
 msgstr "Immich Server"
 
-#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:37
+#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:139
 msgid "Version History"
 msgstr "Avruticho Itihas"
 
@@ -444,7 +445,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:334
+#: src/library/account.rs:35 src/library/window_layout.rs:335
 msgid "Account"
 msgstr "Account"
 
@@ -457,7 +458,7 @@ msgstr ""
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
-#: src/library/admin.rs:107 src/library/album_delete.rs:123
+#: src/library/admin.rs:250 src/library/album_delete.rs:123
 #: src/library/album_link.rs:187 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
@@ -585,7 +586,7 @@ msgstr "API Chavi toiar kor"
 msgid "The secret is shown once after creation."
 msgstr "Secret ekdam toiar zatach fokot ek pavtt dakhoita."
 
-#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:312
+#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:322
 #: src/library/admin/user_editor.rs:109 src/library/album_picker.rs:433
 #: src/library/album_wiring.rs:36 src/library/tags_view.rs:253
 #: src/library/workflows_view/editor.rs:198
@@ -617,7 +618,7 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:152 src/library/admin.rs:89
+#: src/library/account/keys.rs:152 src/library/admin.rs:232
 #: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
 #: src/library/shortcuts_dialog.rs:179
 msgid "Close"
@@ -718,8 +719,8 @@ msgstr ""
 "korunk zaina."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/admin/backups.rs:120 src/library/admin/libraries.rs:140
-#: src/library/admin/users.rs:239 src/library/album_activity/feed.rs:245
+#: src/library/admin/backups.rs:133 src/library/admin/libraries.rs:157
+#: src/library/admin/users.rs:256 src/library/album_activity/feed.rs:245
 #: src/library/duplicates_view.rs:334 src/library/lightbox/files.rs:166
 #: src/library/memories_view.rs:240 src/library/shared_links_view.rs:361
 #: src/library/tags_view.rs:184 src/library/tags_view.rs:305
@@ -745,7 +746,7 @@ msgid "Features"
 msgstr "Suvidha"
 
 #: src/library/account/preferences.rs:62 src/library/account/preferences.rs:101
-#: src/library/navigation.rs:212 src/library/sidebar/rows.rs:55
+#: src/library/navigation.rs:216 src/library/sidebar/rows.rs:56
 msgid "Memories"
 msgstr "Ugddas"
 
@@ -766,14 +767,14 @@ msgid "Show Tags in the library"
 msgstr "Library-nt tagam dakhoi"
 
 #: src/library/account/preferences.rs:64 src/library/asset_tags.rs:51
-#: src/library/navigation.rs:206 src/library/search_filters.rs:87
-#: src/library/sidebar/rows.rs:115
+#: src/library/navigation.rs:210 src/library/search_filters.rs:87
+#: src/library/sidebar/rows.rs:116
 msgid "Tags"
 msgstr "Tagam"
 
 #: src/library/account/preferences.rs:65 src/library/folders_view.rs:115
-#: src/library/navigation.rs:207 src/library/shortcuts_dialog.rs:262
-#: src/library/sidebar/rows.rs:121
+#: src/library/navigation.rs:211 src/library/shortcuts_dialog.rs:262
+#: src/library/sidebar/rows.rs:122
 msgid "Folders"
 msgstr "Folders"
 
@@ -809,8 +810,8 @@ msgstr "Nove Poylean"
 msgid "Oldest First"
 msgstr "Pornne Poylean"
 
-#: src/library/account/preferences.rs:83 src/library/navigation.rs:204
-#: src/library/sidebar/rows.rs:97
+#: src/library/account/preferences.rs:83 src/library/navigation.rs:208
+#: src/library/sidebar/rows.rs:98
 msgid "Shared Links"
 msgstr "Share Kel'leo Linki"
 
@@ -820,8 +821,8 @@ msgstr "Library-nt share kel'leo linki dakhoi"
 
 #: src/library/account/preferences.rs:86 src/library/bottom_nav.rs:14
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
-#: src/library/navigation.rs:205 src/library/search_filters.rs:86
-#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:79
+#: src/library/navigation.rs:209 src/library/search_filters.rs:86
+#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:80
 msgid "People"
 msgstr "Lok"
 
@@ -861,7 +862,7 @@ msgstr "Dakhoichem nanv"
 msgid "Profile"
 msgstr "Profile"
 
-#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:310
+#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:320
 #: src/library/admin/user_editor.rs:107 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
@@ -872,7 +873,7 @@ msgstr "Profile"
 msgid "Save"
 msgstr "Sambhall"
 
-#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:169
+#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:186
 #: src/library/admin/user_editor.rs:62 src/library/controls/sort.rs:61
 #: src/library/people_view.rs:471 src/library/people_view/bulk.rs:196
 #: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
@@ -1061,251 +1062,443 @@ msgstr "Immich-an vinovnni nhekarli: {err}"
 msgid "Move to trash"
 msgstr "Trash-ant haloyat"
 
-#: src/library/admin.rs:48 src/library/window_layout.rs:336
-msgid "Server Management"
-msgstr "Server Vyavosthapon"
+#: src/library/admin.rs:126
+msgid "Overview"
+msgstr "Sankshipt"
 
-#: src/library/admin.rs:79
+#: src/library/admin.rs:134 src/library/admin/queues.rs:91
+msgid "Queues"
+msgstr "Queues"
+
+#: src/library/admin.rs:142
+msgid "Libraries"
+msgstr "Libraries"
+
+#: src/library/admin.rs:150
+msgid "Backups"
+msgstr "Backups"
+
+#: src/library/admin.rs:158 src/library/admin/users.rs:44
+msgid "Users"
+msgstr "Vaporpi"
+
+#: src/library/admin.rs:222
 #, rust-format
 msgid "{err} — requires the “{permission}” permission."
 msgstr "{err} — “{permission}” porvangi zai."
 
-#: src/library/admin/backups.rs:20
-msgid "Backups"
-msgstr "Backups"
-
-#: src/library/admin/backups.rs:24
+#: src/library/admin/backups.rs:29
 msgid "Back Up Now"
 msgstr "Atam Backup kor"
 
-#: src/library/admin/backups.rs:29
+#: src/library/admin/backups.rs:34
 msgid "Database Backups"
 msgstr "Database Backups"
 
-#: src/library/admin/backups.rs:34 src/library/admin/libraries.rs:38
-#: src/library/admin/overview.rs:45 src/library/admin/queues.rs:78
-#: src/library/admin/users.rs:47 src/library/album_activity/feed.rs:260
-#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
+#: src/library/admin/backups.rs:55 src/library/admin/integrity_dialog.rs:16
+#: src/library/admin/libraries.rs:59 src/library/admin/overview.rs:81
+#: src/library/admin/queues.rs:72 src/library/admin/users.rs:66
+#: src/library/album_activity/feed.rs:260 src/library/content_state.rs:213
+#: src/library/server_stats_dialog.rs:42
 msgid "Loading…"
 msgstr "Load zata…"
 
-#: src/library/admin/backups.rs:42
+#: src/library/admin/backups.rs:63
 msgid "Database backup queued"
 msgstr "Database backup rangen ghal'lem"
 
-#: src/library/admin/backups.rs:45
+#: src/library/admin/backups.rs:66
 msgid "Could Not Start Backup"
 msgstr "Backup suru korunk zala na"
 
-#: src/library/admin/backups.rs:62
+#: src/library/admin/backups.rs:86
 msgid "No database backups found."
 msgstr "Database backups mell'le nant."
 
-#: src/library/admin/backups.rs:91
+#: src/library/admin/backups.rs:114
 msgid "Download backup"
 msgstr "Backup download kor"
 
-#: src/library/admin/backups.rs:99
+#: src/library/admin/backups.rs:122
 msgid "Delete backup"
 msgstr "Backup kadd"
 
-#: src/library/admin/backups.rs:118 src/library/admin/libraries.rs:138
-#: src/library/admin/users.rs:237 src/library/lightbox/files.rs:164
+#: src/library/admin/backups.rs:131 src/library/admin/libraries.rs:155
+#: src/library/admin/users.rs:254 src/library/lightbox/files.rs:164
 #: src/library/workflows_view.rs:295
 #, rust-format
 msgid "Delete {name}?"
 msgstr "{name} kaddun uddounche?"
 
-#: src/library/admin/backups.rs:119
+#: src/library/admin/backups.rs:132
 msgid "This database backup will be permanently removed."
 msgstr "Ho database backup sodam khatir kaddtolo."
 
-#: src/library/admin/backups.rs:128
+#: src/library/admin/backups.rs:141
 msgid "Could Not Delete Backup"
 msgstr "Backup kaddunk zala na"
 
-#: src/library/admin/backups.rs:141
+#: src/library/admin/backups.rs:155
 msgid "Save Database Backup"
 msgstr "Database Backup sanv"
 
-#: src/library/admin/backups.rs:158
+#: src/library/admin/backups.rs:172
 msgid "Backup saved"
 msgstr "Backup sanvlem"
 
-#: src/library/admin/backups.rs:160
+#: src/library/admin/backups.rs:175
 msgid "Could Not Save Backup"
 msgstr "Backup sanvunk zala na"
 
-#: src/library/admin/backups.rs:163
+#: src/library/admin/backups.rs:179
 msgid "Could Not Download Backup"
 msgstr "Backup download korunk zala na"
 
-#: src/library/admin/libraries.rs:22
-msgid "Libraries"
-msgstr "Libraries"
+#: src/library/admin/integrity_dialog.rs:54
+msgid "No items flagged."
+msgstr "Konnchya vostunk khun na."
 
-#: src/library/admin/libraries.rs:27
+#: src/library/admin/integrity_dialog.rs:82
+#: src/library/folders_view/path_bar.rs:40
+msgid "Copy path"
+msgstr "Path copy korat"
+
+#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:87
+msgid "Path copied"
+msgstr "Path copy kelo"
+
+#: src/library/admin/integrity_dialog.rs:98
+msgid "Remove entry"
+msgstr "Nond kadd"
+
+#: src/library/admin/integrity_dialog.rs:108
+msgid "Could Not Remove Entry"
+msgstr "Nond kaddunk zali na"
+
+#: src/library/admin/libraries.rs:32
 msgid "New external library"
 msgstr "Novi bhairi library"
 
-#: src/library/admin/libraries.rs:33
+#: src/library/admin/libraries.rs:38
 msgid "External Libraries"
 msgstr "Bhairleo Libraries"
 
-#: src/library/admin/libraries.rs:54
+#: src/library/admin/libraries.rs:78
 msgid "No external libraries configured."
 msgstr "Bhairleo libraries set kel'leo nant."
 
-#: src/library/admin/libraries.rs:72 src/library/content_state.rs:24
+#: src/library/admin/libraries.rs:95 src/library/content_state.rs:24
 #, rust-format
 msgid "{n} asset"
 msgid_plural "{n} assets"
 msgstr[0] "{n} asset"
 msgstr[1] "{n} assets"
 
-#: src/library/admin/libraries.rs:86
+#: src/library/admin/libraries.rs:109
 msgid "Scan"
 msgstr "Scan kor"
 
-#: src/library/admin/libraries.rs:96
+#: src/library/admin/libraries.rs:119
 msgid "Library scan started"
 msgstr "Library scan suru zalo"
 
-#: src/library/admin/libraries.rs:97
+#: src/library/admin/libraries.rs:120
 msgid "Could Not Scan Library"
 msgstr "Library scan korunk zali na"
 
-#: src/library/admin/libraries.rs:114
+#: src/library/admin/libraries.rs:136
 msgid "Library actions"
 msgstr "Library karyo"
 
-#: src/library/admin/libraries.rs:124 src/library/admin/users.rs:204
+#: src/library/admin/libraries.rs:146 src/library/admin/users.rs:221
 #: src/library/shared_links_view.rs:215 src/library/workflows_view.rs:249
 msgid "Edit…"
 msgstr "Bodlat…"
 
-#: src/library/admin/libraries.rs:128 src/library/admin/users.rs:209
+#: src/library/admin/libraries.rs:150 src/library/admin/users.rs:226
 #: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
 #: src/library/tags_view.rs:213 src/library/workflows_view.rs:261
 msgid "Delete…"
 msgstr "Kaddun Uddoyat…"
 
-#: src/library/admin/libraries.rs:139
+#: src/library/admin/libraries.rs:156
 msgid "Files on disk are kept; Immich removes the library entry."
 msgstr "Diskacher failo urtole; Immich library nond kaddtolo."
 
-#: src/library/admin/libraries.rs:149
+#: src/library/admin/libraries.rs:166
 msgid "Could Not Delete Library"
 msgstr "Library kaddunk zali na"
 
-#: src/library/admin/libraries.rs:193
+#: src/library/admin/libraries.rs:205
 msgid "Invalid Library"
 msgstr "Chukichi Library"
 
-#: src/library/admin/libraries.rs:194
+#: src/library/admin/libraries.rs:206
 msgid "Enter a library name."
 msgstr "Library-chem naav ghal."
 
-#: src/library/admin/libraries.rs:229 src/library/admin/libraries.rs:242
+#: src/library/admin/libraries.rs:239 src/library/admin/libraries.rs:252
 msgid "Could Not Save Library"
 msgstr "Library sanvunk zali na"
 
-#: src/library/admin/libraries.rs:230
+#: src/library/admin/libraries.rs:240
 msgid "Could not determine current user ID."
 msgstr "Atanchi user ID mell'li na."
 
-#: src/library/admin/libraries.rs:279
+#: src/library/admin/libraries.rs:289
 msgid "Import Paths"
 msgstr "Import Paths"
 
-#: src/library/admin/libraries.rs:280
+#: src/library/admin/libraries.rs:290
 msgid "One path per line."
 msgstr "Ek oli-r ek path."
 
-#: src/library/admin/libraries.rs:284
+#: src/library/admin/libraries.rs:294
 msgid "Exclusion Patterns"
 msgstr "Exclusion Patterns"
 
-#: src/library/admin/libraries.rs:285
+#: src/library/admin/libraries.rs:295
 msgid "One glob pattern per line."
 msgstr "Ek oli-r ek glob pattern."
 
-#: src/library/admin/libraries.rs:323
+#: src/library/admin/libraries.rs:333
 msgid "Edit Library"
 msgstr "Library sompadit kor"
 
-#: src/library/admin/libraries.rs:325
+#: src/library/admin/libraries.rs:335
 msgid "New Library"
 msgstr "Novi Library"
 
-#: src/library/admin/overview.rs:17
-msgid "Overview"
-msgstr "Sankshipt"
+#: src/library/admin/overview.rs:114
+msgid "Send Test Email"
+msgstr "Test email dhadd"
 
-#: src/library/admin/overview.rs:22 src/library/server_stats_dialog.rs:104
-#: src/settings_window/library.rs:202
-msgid "Storage"
-msgstr "Sathvo"
-
-#: src/library/admin/overview.rs:27
+#: src/library/admin/overview.rs:122
 msgid "Integrity Report"
 msgstr "Integrity Report"
 
-#: src/library/admin/overview.rs:32
-msgid "Maintenance"
-msgstr "Samball"
-
-#: src/library/admin/overview.rs:79
-#, rust-format
-msgid "{used} of {total}"
-msgstr "{total} modli {used}"
-
-#: src/library/admin/overview.rs:83
-#, rust-format
-msgid "{free} available ({pct}%)"
-msgstr "{free} khali ({pct}%)"
-
-#: src/library/admin/overview.rs:107
-msgid "Missing files"
-msgstr "Gelloleo failo"
-
-#: src/library/admin/overview.rs:108
-msgid "Untracked files"
-msgstr "Untracked failo"
-
-#: src/library/admin/overview.rs:109
-msgid "Checksum mismatches"
-msgstr "Checksum chuko"
-
-#: src/library/admin/overview.rs:129
-msgid "Maintenance mode active"
-msgstr "Maintenance mode chalu"
+#: src/library/admin/overview.rs:127
+msgid "Storage by User"
+msgstr "Vaporpya pormonnem storage"
 
 #: src/library/admin/overview.rs:131
+msgid "Server Features"
+msgstr "Server gun"
+
+#: src/library/admin/overview.rs:135
+msgid "Server Runtime"
+msgstr "Server Runtime"
+
+#: src/library/admin/overview.rs:173
+msgid "Test email sent"
+msgstr "Test email dhaddli"
+
+#: src/library/admin/overview.rs:174
+msgid "Could Not Send Test Email"
+msgstr "Test email dhaddunk zali na"
+
+#: src/library/admin/overview.rs:231 src/library/admin/overview.rs:250
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:202
+msgid "Storage"
+msgstr "Sathvo"
+
+#: src/library/admin/overview.rs:234
+#, rust-format
+msgid "{used} of {total} · {free} free"
+msgstr "{total} modli {used} · {free} khali"
+
+#: src/library/admin/overview.rs:257 src/library/admin/overview.rs:271
+msgid "Library Totals"
+msgstr "Library ekunn"
+
+#: src/library/admin/overview.rs:262 src/library/content_state.rs:119
+#: src/library/explore_view/calendar.rs:43 src/library/header_format.rs:177
+#: src/library/map/markers.rs:125 src/library/memories.rs:134
+#: src/library/memories_view.rs:203 src/library/server_stats_dialog.rs:227
+#: src/library/source_header.rs:269
+#, rust-format
+msgid "{n} photo"
+msgid_plural "{n} photos"
+msgstr[0] "{n} fotov"
+msgstr[1] "{n} fotvam"
+
+#: src/library/admin/overview.rs:266 src/library/content_state.rs:123
+#: src/library/server_stats_dialog.rs:231 src/library/source_header.rs:273
+#, rust-format
+msgid "{n} video"
+msgid_plural "{n} videos"
+msgstr[0] "{n} video"
+msgstr[1] "{n} videos"
+
+#: src/library/admin/overview.rs:283
+#, rust-format
+msgid "Update available: {version}"
+msgstr "Update asa: {version}"
+
+#: src/library/admin/overview.rs:286 src/settings_window/status_poll.rs:289
+#: src/settings_window/status_poll.rs:295
+msgid "Up to date"
+msgstr "Taja asa"
+
+#: src/library/admin/overview.rs:287 src/library/admin/overview.rs:289
+msgid "Version check unavailable"
+msgstr "Version topasni na"
+
+#: src/library/admin/overview.rs:298 src/library/admin/queue_card.rs:85
+#: src/library/admin/queue_card.rs:385
+msgid "Active"
+msgstr "Chalu"
+
+#: src/library/admin/overview.rs:300
+msgid "Healthy"
+msgstr "Borem"
+
+#: src/library/admin/overview.rs:303
 msgid "Running normally"
 msgstr "Sadharonn chalta"
 
-#: src/library/admin/overview.rs:156
+#: src/library/admin/overview.rs:310 src/library/admin/overview.rs:312
+msgid "Maintenance"
+msgstr "Samball"
+
+#: src/library/admin/overview.rs:325
+msgid "Missing files"
+msgstr "Gelloleo failo"
+
+#: src/library/admin/overview.rs:328
+msgid "Untracked files"
+msgstr "Untracked failo"
+
+#: src/library/admin/overview.rs:333
+msgid "Checksum mismatches"
+msgstr "Checksum chuko"
+
+#: src/library/admin/overview.rs:353
+msgid "Inspect…"
+msgstr "Topas…"
+
+#: src/library/admin/overview.rs:400
+msgid "No user usage data."
+msgstr "Vaporpi vapor data na."
+
+#: src/library/admin/overview.rs:427
+msgid "Runtime versions unavailable."
+msgstr "Runtime versions mell'le nant."
+
+#: src/library/admin/overview.rs:453
 msgid "No version history recorded."
 msgstr "Version itihas nond na."
 
-#: src/library/admin/queues.rs:23
+#: src/library/admin/queue_card.rs:86 src/library/admin/queue_card.rs:389
+msgid "Waiting"
+msgstr "Ravta"
+
+#: src/library/admin/queue_card.rs:87 src/library/admin/queue_card.rs:387
+msgid "Failed"
+msgstr "Aposhol'lem"
+
+#: src/library/admin/queue_card.rs:88
+msgid "Delayed"
+msgstr "Ushira"
+
+#: src/library/admin/queue_card.rs:210
+#, rust-format
+msgid ""
+"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr ""
+"Chalu {active} · Ravpi {waiting} · Aposhol'le {failed} · Ushira {delayed}"
+
+#: src/library/admin/queue_card.rs:252 src/library/admin/queue_card.rs:313
+#: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
+#: src/settings_window/wiring.rs:261 src/settings_window/wiring.rs:282
+msgid "Pause"
+msgstr "Thamboyat"
+
+#: src/library/admin/queue_card.rs:252
+msgid "Pause or resume queue"
+msgstr "Q thambai vo porot suru kor"
+
+#: src/library/admin/queue_card.rs:259
+msgid "Missing"
+msgstr "Baki axil'le"
+
+#: src/library/admin/queue_card.rs:259
+msgid "Queue unprocessed items"
+msgstr "Prosess korunk na te vost q-nt ghal"
+
+#: src/library/admin/queue_card.rs:263 src/library/albums_view/controls.rs:183
+#: src/library/memories_view.rs:31 src/library/workflows_view/logs.rs:17
+msgid "All"
+msgstr "Sogllem"
+
+#: src/library/admin/queue_card.rs:264
+msgid "Re-process all items in this queue"
+msgstr "He q-ntle soglle vost porot prosess kor"
+
+#: src/library/admin/queue_card.rs:272
+msgid "Start"
+msgstr "Suru kor"
+
+#: src/library/admin/queue_card.rs:272
+msgid "Start this job queue"
+msgstr "Hi kamachi q suru kor"
+
+#: src/library/admin/queue_card.rs:280 src/library/admin/queue_card.rs:324
+msgid "Empty"
+msgstr "Rikami kor"
+
+#: src/library/admin/queue_card.rs:280
+msgid "Remove waiting jobs"
+msgstr "Rakhun axil'lim kamam kadd"
+
+#: src/library/admin/queue_card.rs:286 src/library/admin/queue_card.rs:336
+msgid "Clear Failed"
+msgstr "Bighoddl'lim kadd"
+
+#: src/library/admin/queue_card.rs:287
+msgid "Remove waiting and failed jobs"
+msgstr "Rakhun axil'lim ani bighoddl'lim kamam kadd"
+
+#: src/library/admin/queue_card.rs:311 src/settings_window/status_poll.rs:113
+#: src/settings_window/wiring.rs:259 src/settings_window/wiring.rs:280
+msgid "Resume"
+msgstr "Porot Suru Korat"
+
+#: src/library/admin/queue_card.rs:319
+#, rust-format
+msgid "Empty ({count})"
+msgstr "Rikami kor ({count})"
+
+#: src/library/admin/queue_card.rs:330
+#, rust-format
+msgid "Clear Failed ({count})"
+msgstr "Bighoddl'lim kadd ({count})"
+
+#: src/library/admin/queue_card.rs:383 src/settings_window/status_poll.rs:210
+msgid "Paused"
+msgstr "Thamboilam"
+
+#: src/library/admin/queue_card.rs:391
+msgid "Idle"
+msgstr "Shant"
+
+#: src/library/admin/queues.rs:21
 msgid "Backup Database"
 msgstr "Database Backup kor"
 
-#: src/library/admin/queues.rs:24
+#: src/library/admin/queues.rs:22
 msgid "Create Memories"
 msgstr "Memories toyar kor"
 
-#: src/library/admin/queues.rs:25
+#: src/library/admin/queues.rs:23
 msgid "Clean Up People"
 msgstr "Monis nitoll kor"
 
-#: src/library/admin/queues.rs:26
+#: src/library/admin/queues.rs:24
 msgid "Clean Up Tags"
 msgstr "Tags nitoll kor"
 
-#: src/library/admin/queues.rs:27
+#: src/library/admin/queues.rs:25
 msgid "Clean Up Users"
 msgstr "Vaporpi nitoll kor"
 
@@ -1313,149 +1506,93 @@ msgstr "Vaporpi nitoll kor"
 msgid "Check Missing Files"
 msgstr "Gelloleo failo topas"
 
-#: src/library/admin/queues.rs:31
+#: src/library/admin/queues.rs:32
 msgid "Check Untracked Files"
 msgstr "Untracked failo topas"
 
-#: src/library/admin/queues.rs:33
+#: src/library/admin/queues.rs:36
 msgid "Check Checksums"
 msgstr "Checksums topas"
 
-#: src/library/admin/queues.rs:71
-msgid "Queues"
-msgstr "Queues"
-
 #: src/library/admin/queues.rs:84
-msgid "Background Queues"
-msgstr "Background Queues"
+msgid "System Activity"
+msgstr "System halchal"
 
 #: src/library/admin/queues.rs:85
 msgid "Live throughput sampled every 2 seconds."
 msgstr "Dor 2 second-ak live goti mozta."
 
-#: src/library/admin/queues.rs:113 src/library/lightbox/live.rs:16
+#: src/library/admin/queues.rs:132 src/library/lightbox/live.rs:16
 msgid "Live"
 msgstr "Live"
 
-#: src/library/admin/queues.rs:115
+#: src/library/admin/queues.rs:134
 msgid "Auto-refresh queue waveforms"
 msgstr "Queue graphs apap porot load kor"
 
-#: src/library/admin/queues.rs:121
+#: src/library/admin/queues.rs:140
 msgid "Refresh queues"
 msgstr "Queues porot load kor"
 
-#: src/library/admin/queues.rs:183
+#: src/library/admin/queues.rs:196
 msgid "No queues returned."
 msgstr "Queues mell'le nant."
 
-#: src/library/admin/queues.rs:279
-msgid "Run queue"
-msgstr "Queue choloi"
-
-#: src/library/admin/queues.rs:291
+#: src/library/admin/queues.rs:247
 msgid "Could Not Update Queue"
 msgstr "Queue update korunk zali na"
 
-#: src/library/admin/queues.rs:378
+#: src/library/admin/queues.rs:258
 #, rust-format
-msgid "Active {n}"
-msgstr "Chalu {n}"
+msgid "Run all {name} jobs?"
+msgstr "Sogllim {name} kamam chalovunk?"
 
-#: src/library/admin/queues.rs:382
-#, rust-format
-msgid "Waiting {n}"
-msgstr "Ravpi {n}"
+#: src/library/admin/queues.rs:259
+msgid "This re-processes every item in this queue and may take a long time."
+msgstr "Hatun he q-ntli dor ek vost porot prosess zata ani khup vell lagunk xokta."
 
-#: src/library/admin/queues.rs:386
-#, rust-format
-msgid "Failed {n}"
-msgstr "Aposhol'le {n}"
+#: src/library/admin/queues.rs:260 src/library/admin/queues.rs:322
+msgid "Run"
+msgstr "Choloi"
 
-#: src/library/admin/queues.rs:390
-#, rust-format
-msgid "Delayed {n}"
-msgstr "Ushira {n}"
+#: src/library/admin/queues.rs:276 src/library/admin/queues.rs:332
+msgid "Job queued"
+msgstr "Kam rangen ghal'lem"
 
-#: src/library/admin/queues.rs:394
-#, rust-format
-msgid "Done {n}"
-msgstr "Purn {n}"
+#: src/library/admin/queues.rs:277 src/library/admin/queues.rs:333
+msgid "Could Not Start Job"
+msgstr "Kam suru korunk zalam na"
 
-#: src/library/admin/queues.rs:407 src/settings_window/status_poll.rs:210
-msgid "Paused"
-msgstr "Thamboilam"
-
-#: src/library/admin/queues.rs:409
-msgid "Active"
-msgstr "Chalu"
-
-#: src/library/admin/queues.rs:411
-msgid "Failed"
-msgstr "Aposhol'lem"
-
-#: src/library/admin/queues.rs:413
-msgid "Waiting"
-msgstr "Ravta"
-
-#: src/library/admin/queues.rs:415
-msgid "Idle"
-msgstr "Shant"
-
-#: src/library/admin/queues.rs:481
-msgid "Queue actions"
-msgstr "Queue karyo"
-
-#: src/library/admin/queues.rs:490
-msgid "Empty Waiting Jobs"
-msgstr "Ravpi kama khali kor"
-
-#: src/library/admin/queues.rs:491
-msgid "Clear Failed Jobs"
-msgstr "Aposhol'li kama kadd"
-
-#: src/library/admin/queues.rs:503
+#: src/library/admin/queues.rs:287
 #, rust-format
 msgid "Clear queue {name}?"
 msgstr "{name} queue khali korchi?"
 
-#: src/library/admin/queues.rs:505
+#: src/library/admin/queues.rs:289
 msgid "This removes waiting and failed jobs in this queue."
 msgstr "Hem ravpi ani aposhol'li kama kaddtolo."
 
-#: src/library/admin/queues.rs:507
+#: src/library/admin/queues.rs:291
 msgid "This removes waiting jobs in this queue."
 msgstr "Hem ravpi kama kaddtolo."
 
-#: src/library/admin/queues.rs:509 src/library/lightbox/rating.rs:28
+#: src/library/admin/queues.rs:293 src/library/lightbox/rating.rs:28
 #: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
 #: src/settings_window/library.rs:236 src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "Saf kor"
 
-#: src/library/admin/queues.rs:521
+#: src/library/admin/queues.rs:305
 msgid "Could Not Clear Queue"
 msgstr "Queue khali korunk zali na"
 
-#: src/library/admin/queues.rs:541
+#: src/library/admin/queues.rs:315
 msgid "Manual Jobs"
 msgstr "Hatan Kama"
 
-#: src/library/admin/queues.rs:542
+#: src/library/admin/queues.rs:317
 msgid "Trigger maintenance and integrity jobs immediately."
 msgstr "Samball ani integrity kama atanch suru kor."
-
-#: src/library/admin/queues.rs:546
-msgid "Run"
-msgstr "Choloi"
-
-#: src/library/admin/queues.rs:556
-msgid "Job queued"
-msgstr "Kam rangen ghal'lem"
-
-#: src/library/admin/queues.rs:557
-msgid "Could Not Start Job"
-msgstr "Kam suru korunk zalam na"
 
 #: src/library/admin/user_editor.rs:66
 msgid "Email"
@@ -1517,62 +1654,58 @@ msgstr "Chukicho Quota"
 msgid "Could Not Save User"
 msgstr "Vaporpyak sanvunk zala na"
 
-#: src/library/admin/users.rs:35 src/library/admin/users.rs:41
-msgid "Users"
-msgstr "Vaporpi"
-
-#: src/library/admin/users.rs:68
+#: src/library/admin/users.rs:85
 msgid "Search users"
 msgstr "Vaporpi sod"
 
-#: src/library/admin/users.rs:73
+#: src/library/admin/users.rs:90
 msgid "Show deleted users"
 msgstr "Kaddlole vaporpi dakoi"
 
-#: src/library/admin/users.rs:78
+#: src/library/admin/users.rs:95
 msgid "New user"
 msgstr "Novo vaporpi"
 
-#: src/library/admin/users.rs:138
+#: src/library/admin/users.rs:155
 msgid "No matching users."
 msgstr "Zulpi vaporpi nant."
 
-#: src/library/admin/users.rs:157 src/library/people_share_dialog.rs:79
+#: src/library/admin/users.rs:174 src/library/people_share_dialog.rs:79
 #: src/library/people_share_dialog.rs:328
 msgid "Admin"
 msgstr "Admin"
 
-#: src/library/admin/users.rs:160
+#: src/library/admin/users.rs:177
 msgid "Deleted"
 msgstr "Kaddlolo"
 
-#: src/library/admin/users.rs:185
+#: src/library/admin/users.rs:202
 msgid "User actions"
 msgstr "Vaporpi karyo"
 
-#: src/library/admin/users.rs:193 src/library/context_menu/manage.rs:355
+#: src/library/admin/users.rs:210 src/library/context_menu/manage.rs:355
 msgid "Restore"
 msgstr "Porot Sthapit Korat"
 
-#: src/library/admin/users.rs:198
+#: src/library/admin/users.rs:215
 msgid "Delete Permanently…"
 msgstr "Sodam khatir kadd…"
 
-#: src/library/admin/users.rs:222
+#: src/library/admin/users.rs:239
 msgid "Could Not Restore User"
 msgstr "Vaporpyak porot haddunk zala na"
 
-#: src/library/admin/users.rs:231
+#: src/library/admin/users.rs:248
 msgid "This permanently deletes the user and their assets."
 msgstr "Hem vaporpyak ani tacheo failo sodam khatir kaddtolo."
 
-#: src/library/admin/users.rs:233
+#: src/library/admin/users.rs:250
 msgid ""
 "This schedules the user for deletion. You can restore them before cleanup "
 "runs."
 msgstr "Hem kaddpacho vel tharoita. Nitoll korchê poilim porot haddum yeta."
 
-#: src/library/admin/users.rs:246
+#: src/library/admin/users.rs:264
 msgid "Could Not Delete User"
 msgstr "Vaporpyak kaddunk zala na"
 
@@ -1882,11 +2015,11 @@ msgstr "Zoddil'lo folder"
 msgid "Unlink"
 msgstr "Zoddp kaddat"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:498
+#: src/library/album_link.rs:54 src/library/window_layout.rs:499
 msgid "No local folder linked"
 msgstr "Kosloi thollavi folder zoddunk na"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:500
+#: src/library/album_link.rs:56 src/library/window_layout.rs:501
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Ho album sync korpak zoddil'lea folderant fayli soddat"
 
@@ -2237,11 +2370,6 @@ msgstr "Sogllem bond kor"
 msgid "Grid view"
 msgstr "Grid view"
 
-#: src/library/albums_view/controls.rs:183 src/library/memories_view.rs:31
-#: src/library/workflows_view/logs.rs:17
-msgid "All"
-msgstr "Sogllem"
-
 #: src/library/albums_view/controls.rs:187 src/library/albums_view/list.rs:144
 msgid "Owned"
 msgstr "Aplem"
@@ -2273,7 +2401,7 @@ msgid "Unarchive"
 msgstr "Unarchive"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:145
-#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:127
+#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:128
 #: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "Archive"
@@ -2424,25 +2552,25 @@ msgstr "“{query}” Toiar Korat"
 
 #: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
-#: src/library/sidebar/rows.rs:43 src/library/source_header.rs:277
+#: src/library/sidebar/rows.rs:44 src/library/source_header.rs:277
 #: src/library/utilities/controls.rs:29
 msgid "Photos"
 msgstr "Fotvam"
 
 #: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
-#: src/library/sidebar/rows.rs:67 src/library/source_header.rs:311
+#: src/library/sidebar/rows.rs:68 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "Explore"
 
-#: src/library/bottom_nav.rs:12 src/library/navigation.rs:179
+#: src/library/bottom_nav.rs:12 src/library/navigation.rs:183
 #: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:261
-#: src/library/sidebar/rows.rs:73
+#: src/library/sidebar/rows.rs:74
 msgid "Map"
 msgstr "Nokxo"
 
-#: src/library/bottom_nav.rs:13 src/library/navigation.rs:202
+#: src/library/bottom_nav.rs:13 src/library/navigation.rs:206
 #: src/library/search_filters.rs:88 src/library/shortcuts_dialog.rs:64
-#: src/library/sidebar/rows.rs:85
+#: src/library/sidebar/rows.rs:86
 msgid "Albums"
 msgstr "Albumam"
 
@@ -2741,24 +2869,6 @@ msgstr "Paste kel'lem chitr upload kelem"
 msgid "Couldn't paste the image"
 msgstr "Chitr paste korunk zalem na"
 
-#: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
-#: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:134 src/library/memories_view.rs:203
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
-#, rust-format
-msgid "{n} photo"
-msgid_plural "{n} photos"
-msgstr[0] "{n} fotov"
-msgstr[1] "{n} fotvam"
-
-#: src/library/content_state.rs:123 src/library/server_stats_dialog.rs:231
-#: src/library/source_header.rs:273
-#, rust-format
-msgid "{n} video"
-msgid_plural "{n} videos"
-msgstr[0] "{n} video"
-msgstr[1] "{n} videos"
-
 #: src/library/content_state.rs:128 src/library/sidebar.rs:36
 msgid "Statistics unavailable"
 msgstr "Ankddevari uplobdh na"
@@ -2931,7 +3041,7 @@ msgid "Photo Actions"
 msgstr "Fotvacheo Karvayee"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:366
+#: src/library/window_layout.rs:367
 msgid "Newest"
 msgstr "Sagllean Nove"
 
@@ -2956,11 +3066,11 @@ msgstr "Mullavem"
 msgid "Oldest"
 msgstr "Sagllean Porne"
 
-#: src/library/controls/sort.rs:68 src/library/window_layout.rs:367
+#: src/library/controls/sort.rs:68 src/library/window_layout.rs:368
 msgid "Filename"
 msgstr "Fayliche Nanv"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:368
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:369
 msgid "File Type"
 msgstr "Faylicho Prokar"
 
@@ -3168,7 +3278,7 @@ msgid "Keep"
 msgstr "Dovrat"
 
 #: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:133 src/library/source_header.rs:314
+#: src/library/sidebar/rows.rs:134 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "Kachreant Vhorat"
 
@@ -3177,7 +3287,7 @@ msgstr "Kachreant Vhorat"
 msgid "{size}, largest"
 msgstr "{size}, soglleanvodd"
 
-#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:49
+#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:50
 #: src/library/source_header.rs:310
 msgid "Recently Added"
 msgstr "Halinchanch Zoddik Kel'le"
@@ -3315,10 +3425,6 @@ msgstr "Favorite update korunk zalem na"
 msgid "Could Not Load Folders"
 msgstr "Folders Load Korunk Zalem Na"
 
-#: src/library/folders_view.rs:87
-msgid "Path copied"
-msgstr "Path copy kelo"
-
 #: src/library/folders_view.rs:131
 msgid "No Folders"
 msgstr "Folders Nant"
@@ -3334,10 +3440,6 @@ msgstr "Folderacho path"
 #: src/library/folders_view/path_bar.rs:36
 msgid "Enter a path (Ctrl+L)"
 msgstr "Path bhorat (Ctrl+L)"
-
-#: src/library/folders_view/path_bar.rs:40
-msgid "Copy path"
-msgstr "Path copy korat"
 
 #: src/library/folders_view/path_bar.rs:219
 #, rust-format
@@ -3397,7 +3499,7 @@ msgid "Shared by {owner}"
 msgstr "{owner}-an vanttlam"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:331 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:332 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Suchna"
 
@@ -4560,33 +4662,38 @@ msgstr "Ugddas update korunk zaunk na"
 msgid "Couldn't delete memory"
 msgstr "Ugddas kaddunk zaunk na"
 
-#: src/library/mod.rs:420
+#: src/library/mod.rs:421
 msgid "Drop files to upload"
 msgstr "Upload korpak fayli hanga haddun sodyat"
 
-#: src/library/navigation.rs:203 src/library/sidebar/rows.rs:91
+#: src/library/navigation.rs:207 src/library/sidebar/rows.rs:92
 msgid "Shared Albums"
 msgstr "Share Kel'le Album"
 
-#: src/library/navigation.rs:208 src/library/shortcuts_dialog.rs:65
-#: src/library/sidebar/rows.rs:103
+#: src/library/navigation.rs:212 src/library/shortcuts_dialog.rs:65
+#: src/library/sidebar/rows.rs:104
 msgid "Sharing"
 msgstr "Sharing"
 
-#: src/library/navigation.rs:209 src/library/search_panel.rs:77
+#: src/library/navigation.rs:213 src/library/search_panel.rs:77
 #: src/library/search_view.rs:166 src/library/shortcuts_dialog.rs:33
-#: src/library/sidebar/rows.rs:61
+#: src/library/sidebar/rows.rs:62
 msgid "Search"
 msgstr "Sod"
 
-#: src/library/navigation.rs:211 src/library/sidebar/rows.rs:139
+#: src/library/navigation.rs:215 src/library/sidebar/rows.rs:140
 msgid "Duplicates"
 msgstr "Duplicates"
 
-#: src/library/navigation.rs:213 src/library/sidebar/rows.rs:163
+#: src/library/navigation.rs:217 src/library/sidebar/rows.rs:164
 #: src/library/workflows_view.rs:41
 msgid "Workflows"
 msgstr "Workflows"
+
+#: src/library/navigation.rs:218 src/library/sidebar/rows.rs:170
+#: src/library/window_layout.rs:337
+msgid "Server Management"
+msgstr "Server Vyavosthapon"
 
 #: src/library/people_share_dialog.rs:60
 #, rust-format
@@ -4738,7 +4845,7 @@ msgid "Select people"
 msgstr "Lok vinch"
 
 #: src/library/people_view/bulk.rs:196 src/library/shortcuts_dialog.rs:61
-#: src/library/sidebar/rows.rs:109 src/library/source_header.rs:312
+#: src/library/sidebar/rows.rs:110 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "Favorites"
 
@@ -5402,7 +5509,7 @@ msgid "Never expires"
 msgstr "Kednach muddot sompona"
 
 #: src/library/shared_links_view.rs:414 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:419
+#: src/library/window_layout.rs:420
 msgid "Upload"
 msgstr "Upload"
 
@@ -5633,7 +5740,7 @@ msgstr "Manddavoll Ugoddat"
 msgid "Toggle sidebar"
 msgstr "Sidebar bond/ugodd korat"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:330
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:331
 msgid "Refresh"
 msgstr "Novsorat"
 
@@ -6018,111 +6125,115 @@ msgstr "Bhonvat"
 msgid "Utilities"
 msgstr "Upkaronnam"
 
-#: src/library/sidebar/rows.rs:44
+#: src/library/sidebar/rows.rs:45
 msgid "Timeline of every photo and video"
 msgstr "Dor eka fotvachi ani videochi timeline"
 
-#: src/library/sidebar/rows.rs:50
+#: src/library/sidebar/rows.rs:51
 msgid "Ordered by when they were added"
 msgstr "Zoddil'lea vella pormonnem manddlelem"
 
-#: src/library/sidebar/rows.rs:56
+#: src/library/sidebar/rows.rs:57
 msgid "On this day and saved memories"
 msgstr "Hea disar ani save kel'le ugddas"
 
-#: src/library/sidebar/rows.rs:62
+#: src/library/sidebar/rows.rs:63
 msgid "Find photos, videos, and text"
 msgstr "Fotvam, video ani borovp sodat"
 
-#: src/library/sidebar/rows.rs:68
+#: src/library/sidebar/rows.rs:69
 msgid "People, places, and things"
 msgstr "Lok, zage, ani vostu"
 
-#: src/library/sidebar/rows.rs:74
+#: src/library/sidebar/rows.rs:75
 msgid "Photos by where they were taken"
 msgstr "Fotvank khoim kaddil'le te pormonnem"
 
-#: src/library/sidebar/rows.rs:80
+#: src/library/sidebar/rows.rs:81
 msgid "Faces Immich has recognized"
 msgstr "Immich-an ollkhil'le chehre"
 
-#: src/library/sidebar/rows.rs:86
+#: src/library/sidebar/rows.rs:87
 msgid "Recent, owned, and shared"
 msgstr "Halinche, aple ani vanttlil'le"
 
-#: src/library/sidebar/rows.rs:92
+#: src/library/sidebar/rows.rs:93
 msgid "Shared with you and by you"
 msgstr "Tumche kodden ani tumchean vanttlil'le"
 
-#: src/library/sidebar/rows.rs:98
+#: src/library/sidebar/rows.rs:99
 msgid "Public links you've created"
 msgstr "Tumi toiar kel'leo lokik links"
 
-#: src/library/sidebar/rows.rs:104
+#: src/library/sidebar/rows.rs:105
 msgid "Partners who share libraries"
 msgstr "Library vanttpi bhagidar"
 
-#: src/library/sidebar/rows.rs:110
+#: src/library/sidebar/rows.rs:111
 msgid "Photos and videos you've marked"
 msgstr "Tumi khunn kel'le fotvam ani video"
 
-#: src/library/sidebar/rows.rs:116
+#: src/library/sidebar/rows.rs:117
 msgid "Browse and organize tags"
 msgstr "Tags bhonvat ani manddat"
 
-#: src/library/sidebar/rows.rs:122
+#: src/library/sidebar/rows.rs:123
 msgid "Browse by folder on the server"
 msgstr "Serveracher folder pormonnem bhonvat"
 
-#: src/library/sidebar/rows.rs:128
+#: src/library/sidebar/rows.rs:129
 msgid "Hidden from Photos"
 msgstr "Fotvam thaun lipoil'lem"
 
-#: src/library/sidebar/rows.rs:134
+#: src/library/sidebar/rows.rs:135
 msgid "Restore or permanently delete"
 msgstr "Porot haddat vo sodamkhatir kaddun uddoyat"
 
-#: src/library/sidebar/rows.rs:140
+#: src/library/sidebar/rows.rs:141
 msgid "Photos Immich found more than once"
 msgstr "Immich-ak eka poros chodd pavtti mell'llele fotov"
 
-#: src/library/sidebar/rows.rs:145 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:146 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "Vhoddleo Fayli"
 
-#: src/library/sidebar/rows.rs:146
+#: src/library/sidebar/rows.rs:147
 msgid "The photos and videos taking the most space"
 msgstr "Saglleanvodd zaga gheupi fotvam ani video"
 
-#: src/library/sidebar/rows.rs:151 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:152 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "Zago Mellunk Na"
 
-#: src/library/sidebar/rows.rs:152
+#: src/library/sidebar/rows.rs:153
 msgid "Photos and videos without a place"
 msgstr "Zago naslelim fotvam ani video"
 
-#: src/library/sidebar/rows.rs:157 src/library/source_header.rs:301
+#: src/library/sidebar/rows.rs:158 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "Oxabhabhik Tarkho"
 
-#: src/library/sidebar/rows.rs:158
+#: src/library/sidebar/rows.rs:159
 msgid "Dated in the future, or too long ago"
 msgstr "Fuddarachi tarikh axil'li, vo khub adli"
 
-#: src/library/sidebar/rows.rs:164
+#: src/library/sidebar/rows.rs:165
 msgid "Automate actions on photos and videos"
 msgstr "Fottvam ani videancher karyo svoyonchalit kor"
+
+#: src/library/sidebar/rows.rs:171
+msgid "Storage, queues, libraries, backups, and users"
+msgstr "Storage, queues, libraries, backups ani vaporpi"
 
 #: src/library/source_header.rs:77
 msgid "Play Slideshow"
 msgstr "Slideshow Choloiiat"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:455
+#: src/library/source_header.rs:173 src/library/window_layout.rs:456
 msgid "Library data unavailable"
 msgstr "Library data uplobdh na"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:456
+#: src/library/source_header.rs:174 src/library/window_layout.rs:457
 msgid "Could not load library assets"
 msgstr "Library assets load korunk zalem na"
 
@@ -6205,7 +6316,7 @@ msgid "Upload to album"
 msgstr "Albumant upload korat"
 
 #: src/library/source_loading.rs:55 src/library/upload_picker.rs:32
-#: src/library/window_layout.rs:428
+#: src/library/window_layout.rs:429
 msgid "Upload to library"
 msgstr "Library-nt upload korat"
 
@@ -6755,81 +6866,81 @@ msgstr "Subtitles"
 msgid "Mimick Library"
 msgstr "Mimick Library"
 
-#: src/library/window_layout.rs:282
+#: src/library/window_layout.rs:283
 msgid "Toggle sidebar (F9)"
 msgstr "Sidebar bodlat (F9)"
 
-#: src/library/window_layout.rs:286
+#: src/library/window_layout.rs:287
 msgid "Back (Alt+Left)"
 msgstr "Fattim (Alt+Left)"
 
-#: src/library/window_layout.rs:291
+#: src/library/window_layout.rs:292
 msgid "Menu"
 msgstr "Menu"
 
-#: src/library/window_layout.rs:299
+#: src/library/window_layout.rs:300
 msgid "Search (Ctrl+K)"
 msgstr "Sod (Ctrl+K)"
 
-#: src/library/window_layout.rs:305
+#: src/library/window_layout.rs:306
 msgid "Select assets (Esc to exit)"
 msgstr "Assets vinchat (Bhair sorunk Esc)"
 
-#: src/library/window_layout.rs:339 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:340 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Rang Topaspi"
 
-#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:343 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:73
 msgid "Settings"
 msgstr "Manddavoll"
 
-#: src/library/window_layout.rs:343
+#: src/library/window_layout.rs:344
 msgid "Keyboard Shortcuts"
 msgstr "Keyboard Shortcuts"
 
-#: src/library/window_layout.rs:344 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:345 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Mimick-a Vixim"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:400
 msgid "Remote"
 msgstr "Remote"
 
-#: src/library/window_layout.rs:400
+#: src/library/window_layout.rs:401
 msgid "Local"
 msgstr "Local"
 
-#: src/library/window_layout.rs:401
+#: src/library/window_layout.rs:402
 msgid "Unified"
 msgstr "Unified"
 
-#: src/library/window_layout.rs:404
+#: src/library/window_layout.rs:405
 msgid "Asset source"
 msgstr "Asset source"
 
-#: src/library/window_layout.rs:421
+#: src/library/window_layout.rs:422
 msgid "Paste from Clipboard"
 msgstr "Clipboard-antlean Paste Korat"
 
-#: src/library/window_layout.rs:429
+#: src/library/window_layout.rs:430
 msgid "More ways to upload"
 msgstr "Upload korche her marg"
 
-#: src/library/window_layout.rs:450
+#: src/library/window_layout.rs:451
 msgid "Nothing to show"
 msgstr "Dakhouñk kainch na"
 
-#: src/library/window_layout.rs:451
+#: src/library/window_layout.rs:452
 msgid "No assets match the current view"
 msgstr "Sod'deachea dekhaveak kosle-i assets zullonant"
 
-#: src/library/window_layout.rs:506
+#: src/library/window_layout.rs:507
 #: src/settings_window/watch_folders/rules_dialog.rs:238
 msgid "Sync"
 msgstr "Sync"
 
-#: src/library/window_layout.rs:512
+#: src/library/window_layout.rs:513
 msgid "Link"
 msgstr "Link"
 
@@ -7721,11 +7832,6 @@ msgstr "Taja Asa"
 msgid "Sync Now"
 msgstr "Atanch Sync Korat"
 
-#: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
-#: src/settings_window/wiring.rs:261 src/settings_window/wiring.rs:282
-msgid "Pause"
-msgstr "Thamboyat"
-
 #: src/settings_window/status.rs:155
 msgid "Queue…"
 msgstr "Rang…"
@@ -7737,11 +7843,6 @@ msgstr "Lakx Divnk Zai"
 #: src/settings_window/status.rs:226
 msgid "Failed uploads"
 msgstr "Fottlole uploads"
-
-#: src/settings_window/status_poll.rs:113 src/settings_window/wiring.rs:259
-#: src/settings_window/wiring.rs:280
-msgid "Resume"
-msgstr "Porot Suru Korat"
 
 #: src/settings_window/status_poll.rs:127
 msgid "No server set up yet"
@@ -7799,11 +7900,6 @@ msgstr "Nimnno upload {when}"
 #, rust-format
 msgid "Uploading {done} of {total}"
 msgstr "{total} modhlem {done} upload zata"
-
-#: src/settings_window/status_poll.rs:289
-#: src/settings_window/status_poll.rs:295
-msgid "Up to date"
-msgstr "Taja asa"
 
 #: src/settings_window/status_poll.rs:292
 #, rust-format
@@ -8198,11 +8294,37 @@ msgstr "Manddavoll - Server connection ani watch folders"
 msgid "Status page with sync health dashboard"
 msgstr "Sync bholaiki dashboard soit sthiti pan"
 
+#~ msgid "Run queue"
+#~ msgstr "Queue choloi"
+
+#~ msgid "Queue actions"
+#~ msgstr "Queue karyo"
+
 #, rust-format
-#~ msgid ""
-#~ "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-#~ msgstr ""
-#~ "Chalu {active} · Ravpi {waiting} · Aposhol'le {failed} · Ushira {delayed}"
+#~ msgid "{free} available ({pct}%)"
+#~ msgstr "{free} khali ({pct}%)"
+
+#~ msgid "Maintenance mode active"
+#~ msgstr "Maintenance mode chalu"
+
+#~ msgid "Background Queues"
+#~ msgstr "Background Queues"
+
+#, rust-format
+#~ msgid "Active {n}"
+#~ msgstr "Chalu {n}"
+
+#, rust-format
+#~ msgid "Waiting {n}"
+#~ msgstr "Ravpi {n}"
+
+#, rust-format
+#~ msgid "Failed {n}"
+#~ msgstr "Aposhol'le {n}"
+
+#, rust-format
+#~ msgid "Done {n}"
+#~ msgstr "Purn {n}"
 
 #~ msgid "Make new keys in Immich's web app."
 #~ msgstr "Immich-achea web app-ant noveo keys toiar korat."

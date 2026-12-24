@@ -1,4 +1,4 @@
-//! Server Management → External Libraries: list, scan, create, edit, and delete.
+//! Server Management → External Libraries tab: list, scan, create, edit, and delete.
 
 use std::rc::Rc;
 
@@ -14,14 +14,19 @@ use crate::library::lightbox::format_datetime_display;
 
 use super::{boxed_list, confirm, error_row, note_row, show_error};
 
-pub(super) fn page(
-    ui: &Rc<LibraryWindowUi>,
-    dialog: &libadwaita::PreferencesDialog,
-) -> libadwaita::PreferencesPage {
-    let page = libadwaita::PreferencesPage::builder()
-        .title(gettext("Libraries"))
-        .icon_name("folder-symbolic")
-        .build();
+pub(super) struct LibrariesTab {
+    pub(super) root: gtk::ScrolledWindow,
+    ui: Rc<LibraryWindowUi>,
+    list: gtk::ListBox,
+}
+
+impl LibrariesTab {
+    pub(super) fn reload(&self) {
+        reload(self.ui.clone(), self.list.clone());
+    }
+}
+
+pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> LibrariesTab {
     let add = gtk::Button::builder()
         .icon_name("list-add-symbolic")
         .tooltip_text(gettext("New external library"))
@@ -34,21 +39,40 @@ pub(super) fn page(
         .header_suffix(&add)
         .build();
     group.add(&list);
-    page.add(&group);
+    let content = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .margin_top(16)
+        .margin_bottom(24)
+        .margin_start(12)
+        .margin_end(12)
+        .build();
+    content.append(&group);
+    let clamp = libadwaita::Clamp::builder()
+        .maximum_size(1040)
+        .child(&content)
+        .build();
+    let root = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .vexpand(true)
+        .child(&clamp)
+        .build();
     list.append(&note_row(&gettext("Loading…")));
-    let (ui_add, dlg_add, list_add) = (ui.clone(), dialog.clone(), list.clone());
-    add.connect_clicked(move |_| present_editor(&ui_add, &dlg_add, &list_add, None));
-    reload(ui.clone(), dialog.clone(), list);
-    page
+    let (ui_add, list_add) = (ui.clone(), list.clone());
+    add.connect_clicked(move |_| present_editor(&ui_add, &list_add, None));
+    LibrariesTab {
+        root,
+        ui: ui.clone(),
+        list,
+    }
 }
 
-fn reload(ui: Rc<LibraryWindowUi>, dialog: libadwaita::PreferencesDialog, list: gtk::ListBox) {
+fn reload(ui: Rc<LibraryWindowUi>, list: gtk::ListBox) {
     glib::MainContext::default().spawn_local(async move {
         match ui.ctx.api_client.fetch_libraries().await {
             Ok(libs) => {
                 list.remove_all();
                 for lib in &libs {
-                    list.append(&library_row(&ui, &dialog, &list, lib));
+                    list.append(&library_row(&ui, &list, lib));
                 }
                 if libs.is_empty() {
                     list.append(&note_row(&gettext("No external libraries configured.")));
@@ -64,7 +88,6 @@ fn reload(ui: Rc<LibraryWindowUi>, dialog: libadwaita::PreferencesDialog, list: 
 
 fn library_row(
     ui: &Rc<LibraryWindowUi>,
-    dialog: &libadwaita::PreferencesDialog,
     list: &gtk::ListBox,
     lib: &ExternalLibrary,
 ) -> libadwaita::ActionRow {
@@ -86,26 +109,25 @@ fn library_row(
         .label(gettext("Scan"))
         .valign(gtk::Align::Center)
         .build();
-    let (ui_s, dlg_s, id_s) = (ui.clone(), dialog.clone(), lib.id.clone());
+    let (ui_s, id_s) = (ui.clone(), lib.id.clone());
     scan.connect_clicked(move |_| {
-        let (ui, dlg, id) = (ui_s.clone(), dlg_s.clone(), id_s.clone());
+        let (ui, id) = (ui_s.clone(), id_s.clone());
         glib::MainContext::default().spawn_local(async move {
             match ui.ctx.api_client.scan_library(&id).await {
                 Ok(()) => ui
                     .toasts
                     .add_toast(libadwaita::Toast::new(&gettext("Library scan started"))),
-                Err(err) => show_error(&dlg, &gettext("Could Not Scan Library"), &err),
+                Err(err) => show_error(&ui.window, &gettext("Could Not Scan Library"), &err),
             }
         });
     });
     row.add_suffix(&scan);
-    row.add_suffix(&library_menu(ui, dialog, list, lib));
+    row.add_suffix(&library_menu(ui, list, lib));
     row
 }
 
 fn library_menu(
     ui: &Rc<LibraryWindowUi>,
-    dialog: &libadwaita::PreferencesDialog,
     list: &gtk::ListBox,
     lib: &ExternalLibrary,
 ) -> gtk::MenuButton {
@@ -115,39 +137,35 @@ fn library_menu(
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui_e, dlg_e, list_e, lib_e) = (ui.clone(), dialog.clone(), list.clone(), lib.clone());
-    let (ui_d, dlg_d, list_d, lib_d) = (ui.clone(), dialog.clone(), list.clone(), lib.clone());
+    let (ui_e, list_e, lib_e) = (ui.clone(), list.clone(), lib.clone());
+    let (ui_d, list_d, lib_d) = (ui.clone(), list.clone(), lib.clone());
     popover_menu(
         &btn,
         vec![
             (
                 gettext("Edit…"),
-                Box::new(move || present_editor(&ui_e, &dlg_e, &list_e, Some(&lib_e))),
+                Box::new(move || present_editor(&ui_e, &list_e, Some(&lib_e))),
             ),
             (
                 gettext("Delete…"),
                 Box::new(move || {
-                    let (ui_c, dlg_c, list_c, id) = (
-                        ui_d.clone(),
-                        dlg_d.clone(),
-                        list_d.clone(),
-                        lib_d.id.clone(),
-                    );
+                    let (ui_c, list_c, id) = (ui_d.clone(), list_d.clone(), lib_d.id.clone());
                     confirm(
-                        &dlg_d,
+                        &ui_d.window,
                         &fill(gettext("Delete {name}?"), &[("name", &lib_d.name)]),
                         &gettext("Files on disk are kept; Immich removes the library entry."),
                         &gettext("Delete"),
                         true,
                         move || {
-                            let (ui, dlg, list, id) =
-                                (ui_c.clone(), dlg_c.clone(), list_c.clone(), id.clone());
+                            let (ui, list, id) = (ui_c.clone(), list_c.clone(), id.clone());
                             glib::MainContext::default().spawn_local(async move {
                                 match ui.ctx.api_client.delete_library(&id).await {
-                                    Ok(()) => reload(ui, dlg, list),
-                                    Err(err) => {
-                                        show_error(&dlg, &gettext("Could Not Delete Library"), &err)
-                                    }
+                                    Ok(()) => reload(ui, list),
+                                    Err(err) => show_error(
+                                        &ui.window,
+                                        &gettext("Could Not Delete Library"),
+                                        &err,
+                                    ),
                                 }
                             });
                         },
@@ -161,7 +179,6 @@ fn library_menu(
 
 fn present_editor(
     ui: &Rc<LibraryWindowUi>,
-    parent: &libadwaita::PreferencesDialog,
     list: &gtk::ListBox,
     existing: Option<&ExternalLibrary>,
 ) {
@@ -173,12 +190,7 @@ fn present_editor(
     let excl_view = lines_view(existing.map_or(&[], |l| l.exclusion_patterns.as_slice()));
     let body = editor_body(&name, &paths_view, &excl_view);
     let (editor, save) = editor_dialog(existing.is_some(), &body);
-    let (ui, parent_save, list, edit_id) = (
-        ui.clone(),
-        parent.clone(),
-        list.clone(),
-        existing.map(|l| l.id.clone()),
-    );
+    let (ui_save, list, edit_id) = (ui.clone(), list.clone(), existing.map(|l| l.id.clone()));
     let editor_close = editor.clone();
     save.connect_clicked(move |_| {
         let draft = LibraryDraft {
@@ -189,27 +201,25 @@ fn present_editor(
         };
         if draft.name.is_empty() {
             show_error(
-                &parent_save,
+                &ui_save.window,
                 &gettext("Invalid Library"),
                 &gettext("Enter a library name."),
             );
             return;
         }
         save_library(
-            ui.clone(),
-            parent_save.clone(),
+            ui_save.clone(),
             editor_close.clone(),
             list.clone(),
             edit_id.clone(),
             draft,
         );
     });
-    editor.present(Some(parent));
+    editor.present(Some(&ui.window));
 }
 
 fn save_library(
     ui: Rc<LibraryWindowUi>,
-    parent: libadwaita::PreferencesDialog,
     editor: libadwaita::Dialog,
     list: gtk::ListBox,
     edit_id: Option<String>,
@@ -225,7 +235,7 @@ fn save_library(
                 draft.owner_id = crate::library::ensure_current_user_id(&ui.ctx).await;
                 if draft.owner_id.is_none() {
                     show_error(
-                        &parent,
+                        &ui.window,
                         &gettext("Could Not Save Library"),
                         &gettext("Could not determine current user ID."),
                     );
@@ -237,9 +247,9 @@ fn save_library(
         match res {
             Ok(_) => {
                 editor.close();
-                reload(ui, parent, list);
+                reload(ui, list);
             }
-            Err(err) => show_error(&parent, &gettext("Could Not Save Library"), &err),
+            Err(err) => show_error(&ui.window, &gettext("Could Not Save Library"), &err),
         }
     });
 }

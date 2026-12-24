@@ -1,5 +1,6 @@
 //! Admin server management endpoints: storage, integrity, maintenance, queues, libraries, backups.
 
+use std::collections::BTreeMap;
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
@@ -108,6 +109,28 @@ struct BackupListDto {
     backups: Vec<DatabaseBackup>,
 }
 
+/// Latest release check returned by `GET /api/server/version-check`.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct VersionCheckState {
+    pub checked_at: Option<String>,
+    pub release_version: Option<String>,
+}
+
+/// One flagged file returned by `GET /api/admin/integrity/report`.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct IntegrityItem {
+    pub id: String,
+    pub path: String,
+    #[serde(rename = "type")]
+    pub report_type: String,
+}
+
+#[derive(Deserialize)]
+struct IntegrityReportDto {
+    items: Vec<IntegrityItem>,
+}
+
 impl ImmichApiClient {
     pub async fn fetch_server_storage(&self) -> Result<ServerStorage, String> {
         let resp = self
@@ -179,6 +202,19 @@ impl ImmichApiClient {
             }
             Err(err) => Err(err),
         }
+    }
+
+    /// Queue assets for a job type (`PUT /api/jobs/{name}`, `command: "start"`).
+    /// When `force` is `false`, only unprocessed items are queued ("Missing").
+    pub async fn start_queue_job(&self, name: &str, force: bool) -> Result<(), String> {
+        let path = format!("/api/jobs/{name}");
+        self.send_json(
+            reqwest::Method::PUT,
+            &path,
+            Some(json!({ "command": "start", "force": force })),
+        )
+        .await
+        .map(|_| ())
     }
 
     async fn send_legacy_job_command(&self, name: &str, command: &str) -> Result<(), String> {
@@ -268,6 +304,51 @@ impl ImmichApiClient {
             reqwest::Method::DELETE,
             "/api/admin/database-backups",
             Some(json!({ "backups": filenames })),
+        )
+        .await
+        .map(|_| ())
+    }
+
+    pub async fn fetch_version_check(&self) -> Result<VersionCheckState, String> {
+        let resp = self
+            .send_json(reqwest::Method::GET, "/api/server/version-check", None)
+            .await?;
+        resp.json().await.map_err(|err| err.to_string())
+    }
+
+    pub async fn fetch_integrity_report(
+        &self,
+        report_type: &str,
+        limit: u32,
+    ) -> Result<Vec<IntegrityItem>, String> {
+        let mut query = url::form_urlencoded::Serializer::new(String::new());
+        query.append_pair("type", report_type);
+        query.append_pair("limit", &limit.max(1).to_string());
+        let path = format!("/api/admin/integrity/report?{}", query.finish());
+        let resp = self.send_json(reqwest::Method::GET, &path, None).await?;
+        let body: IntegrityReportDto = resp.json().await.map_err(|err| err.to_string())?;
+        Ok(body.items)
+    }
+
+    pub async fn delete_integrity_item(&self, id: &str) -> Result<(), String> {
+        let path = format!("/api/admin/integrity/report/{id}");
+        self.send_json(reqwest::Method::DELETE, &path, None)
+            .await
+            .map(|_| ())
+    }
+
+    pub async fn fetch_raw_server_features(&self) -> Result<BTreeMap<String, bool>, String> {
+        let resp = self
+            .send_json(reqwest::Method::GET, "/api/server/features", None)
+            .await?;
+        resp.json().await.map_err(|err| err.to_string())
+    }
+
+    pub async fn send_test_email(&self) -> Result<(), String> {
+        self.send_json(
+            reqwest::Method::POST,
+            "/api/admin/notifications/test-email",
+            None,
         )
         .await
         .map(|_| ())

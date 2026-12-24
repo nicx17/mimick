@@ -49,7 +49,7 @@ pub(super) fn present(state: &UsersState, existing: Option<&AdminUser>) {
     );
     let form_save = form.clone();
     save.connect_clicked(move |_| submit(&state_save, &dlg_close, edit_id.as_deref(), &form_save));
-    dialog.present(Some(&state.dialog));
+    dialog.present(Some(&state.ui.window));
 }
 
 fn build_form(existing: Option<&AdminUser>) -> FormWidgets {
@@ -157,7 +157,7 @@ fn submit(
     let email = form.email.text().trim().to_string();
     if email.is_empty() || name.is_empty() {
         show_error(
-            &state.dialog,
+            &state.ui.window,
             &gettext("Invalid User"),
             &gettext("Enter both a name and an email address."),
         );
@@ -166,7 +166,7 @@ fn submit(
     let quota = match parse_quota_bytes(&form.quota_gib.text()) {
         Ok(q) => q,
         Err(msg) => {
-            show_error(&state.dialog, &gettext("Invalid Quota"), &msg);
+            show_error(&state.ui.window, &gettext("Invalid Quota"), &msg);
             return;
         }
     };
@@ -219,7 +219,7 @@ fn submit(
                 editor.close();
                 super::reload(&state);
             }
-            Err(err) => show_error(&state.dialog, &gettext("Could Not Save User"), &err),
+            Err(err) => show_error(&state.ui.window, &gettext("Could Not Save User"), &err),
         }
     });
 }

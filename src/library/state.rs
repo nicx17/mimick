@@ -156,6 +156,7 @@ pub enum LibraryPage {
     Duplicates,
     Memories,
     Workflows,
+    ServerAdmin,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

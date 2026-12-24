@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 22:58+0530\n"
+"POT-Creation-Date: 2026-12-25 03:14+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Indonesian\n"
@@ -417,10 +417,11 @@ msgid "Installed {version} on {date}"
 msgstr "Versi {version} terpasang pada {date}"
 
 #: src/library/about_dialog.rs:135 src/library/about_dialog.rs:150
+#: src/library/admin/overview.rs:291
 msgid "Immich Server"
 msgstr "Server Immich"
 
-#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:37
+#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:139
 msgid "Version History"
 msgstr "Riwayat Versi"
 
@@ -440,7 +441,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:334
+#: src/library/account.rs:35 src/library/window_layout.rs:335
 msgid "Account"
 msgstr "Akun"
 
@@ -451,7 +452,7 @@ msgstr "Tidak dapat memuat ini. Kunci API Anda memerlukan izin “{permission}�
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
-#: src/library/admin.rs:107 src/library/album_delete.rs:123
+#: src/library/admin.rs:250 src/library/album_delete.rs:123
 #: src/library/album_link.rs:187 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
@@ -581,7 +582,7 @@ msgstr "Buat Kunci API"
 msgid "The secret is shown once after creation."
 msgstr "Rahasia hanya ditampilkan satu kali setelah dibuat."
 
-#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:312
+#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:322
 #: src/library/admin/user_editor.rs:109 src/library/album_picker.rs:433
 #: src/library/album_wiring.rs:36 src/library/tags_view.rs:253
 #: src/library/workflows_view/editor.rs:198
@@ -613,7 +614,7 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:152 src/library/admin.rs:89
+#: src/library/account/keys.rs:152 src/library/admin.rs:232
 #: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
 #: src/library/shortcuts_dialog.rs:179
 msgid "Close"
@@ -713,8 +714,8 @@ msgstr ""
 "dibatalkan."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/admin/backups.rs:120 src/library/admin/libraries.rs:140
-#: src/library/admin/users.rs:239 src/library/album_activity/feed.rs:245
+#: src/library/admin/backups.rs:133 src/library/admin/libraries.rs:157
+#: src/library/admin/users.rs:256 src/library/album_activity/feed.rs:245
 #: src/library/duplicates_view.rs:334 src/library/lightbox/files.rs:166
 #: src/library/memories_view.rs:240 src/library/shared_links_view.rs:361
 #: src/library/tags_view.rs:184 src/library/tags_view.rs:305
@@ -740,7 +741,7 @@ msgid "Features"
 msgstr "Fitur"
 
 #: src/library/account/preferences.rs:62 src/library/account/preferences.rs:101
-#: src/library/navigation.rs:212 src/library/sidebar/rows.rs:55
+#: src/library/navigation.rs:216 src/library/sidebar/rows.rs:56
 msgid "Memories"
 msgstr "Kenangan"
 
@@ -761,14 +762,14 @@ msgid "Show Tags in the library"
 msgstr "Tampilkan tag di pustaka"
 
 #: src/library/account/preferences.rs:64 src/library/asset_tags.rs:51
-#: src/library/navigation.rs:206 src/library/search_filters.rs:87
-#: src/library/sidebar/rows.rs:115
+#: src/library/navigation.rs:210 src/library/search_filters.rs:87
+#: src/library/sidebar/rows.rs:116
 msgid "Tags"
 msgstr "Tag"
 
 #: src/library/account/preferences.rs:65 src/library/folders_view.rs:115
-#: src/library/navigation.rs:207 src/library/shortcuts_dialog.rs:262
-#: src/library/sidebar/rows.rs:121
+#: src/library/navigation.rs:211 src/library/shortcuts_dialog.rs:262
+#: src/library/sidebar/rows.rs:122
 msgid "Folders"
 msgstr "Folder"
 
@@ -804,8 +805,8 @@ msgstr "Terbaru Pertama"
 msgid "Oldest First"
 msgstr "Terlama Pertama"
 
-#: src/library/account/preferences.rs:83 src/library/navigation.rs:204
-#: src/library/sidebar/rows.rs:97
+#: src/library/account/preferences.rs:83 src/library/navigation.rs:208
+#: src/library/sidebar/rows.rs:98
 msgid "Shared Links"
 msgstr "Tautan Bersama"
 
@@ -815,8 +816,8 @@ msgstr "Tampilkan tautan bersama di pustaka"
 
 #: src/library/account/preferences.rs:86 src/library/bottom_nav.rs:14
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
-#: src/library/navigation.rs:205 src/library/search_filters.rs:86
-#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:79
+#: src/library/navigation.rs:209 src/library/search_filters.rs:86
+#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:80
 msgid "People"
 msgstr "Orang"
 
@@ -856,7 +857,7 @@ msgstr "Nama Tampilan"
 msgid "Profile"
 msgstr "Profil"
 
-#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:310
+#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:320
 #: src/library/admin/user_editor.rs:107 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
@@ -867,7 +868,7 @@ msgstr "Profil"
 msgid "Save"
 msgstr "Simpan"
 
-#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:169
+#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:186
 #: src/library/admin/user_editor.rs:62 src/library/controls/sort.rs:61
 #: src/library/people_view.rs:471 src/library/people_view/bulk.rs:196
 #: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
@@ -1051,250 +1052,440 @@ msgstr "Immich menolak permintaan: {err}"
 msgid "Move to trash"
 msgstr "Pindahkan ke tempat sampah"
 
-#: src/library/admin.rs:48 src/library/window_layout.rs:336
-msgid "Server Management"
-msgstr "Manajemen Server"
+#: src/library/admin.rs:126
+msgid "Overview"
+msgstr "Ringkasan"
 
-#: src/library/admin.rs:79
+#: src/library/admin.rs:134 src/library/admin/queues.rs:91
+msgid "Queues"
+msgstr "Antrean"
+
+#: src/library/admin.rs:142
+msgid "Libraries"
+msgstr "Pustaka"
+
+#: src/library/admin.rs:150
+msgid "Backups"
+msgstr "Cadangan"
+
+#: src/library/admin.rs:158 src/library/admin/users.rs:44
+msgid "Users"
+msgstr "Pengguna"
+
+#: src/library/admin.rs:222
 #, rust-format
 msgid "{err} — requires the “{permission}” permission."
 msgstr "{err} — memerlukan izin “{permission}”."
 
-#: src/library/admin/backups.rs:20
-msgid "Backups"
-msgstr "Cadangan"
-
-#: src/library/admin/backups.rs:24
+#: src/library/admin/backups.rs:29
 msgid "Back Up Now"
 msgstr "Cadangkan Sekarang"
 
-#: src/library/admin/backups.rs:29
+#: src/library/admin/backups.rs:34
 msgid "Database Backups"
 msgstr "Cadangan Database"
 
-#: src/library/admin/backups.rs:34 src/library/admin/libraries.rs:38
-#: src/library/admin/overview.rs:45 src/library/admin/queues.rs:78
-#: src/library/admin/users.rs:47 src/library/album_activity/feed.rs:260
-#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
+#: src/library/admin/backups.rs:55 src/library/admin/integrity_dialog.rs:16
+#: src/library/admin/libraries.rs:59 src/library/admin/overview.rs:81
+#: src/library/admin/queues.rs:72 src/library/admin/users.rs:66
+#: src/library/album_activity/feed.rs:260 src/library/content_state.rs:213
+#: src/library/server_stats_dialog.rs:42
 msgid "Loading…"
 msgstr "Memuat…"
 
-#: src/library/admin/backups.rs:42
+#: src/library/admin/backups.rs:63
 msgid "Database backup queued"
 msgstr "Cadangan database diantrekan"
 
-#: src/library/admin/backups.rs:45
+#: src/library/admin/backups.rs:66
 msgid "Could Not Start Backup"
 msgstr "Tidak Dapat Memulai Cadangan"
 
-#: src/library/admin/backups.rs:62
+#: src/library/admin/backups.rs:86
 msgid "No database backups found."
 msgstr "Tidak ada cadangan database ditemukan."
 
-#: src/library/admin/backups.rs:91
+#: src/library/admin/backups.rs:114
 msgid "Download backup"
 msgstr "Unduh cadangan"
 
-#: src/library/admin/backups.rs:99
+#: src/library/admin/backups.rs:122
 msgid "Delete backup"
 msgstr "Hapus cadangan"
 
-#: src/library/admin/backups.rs:118 src/library/admin/libraries.rs:138
-#: src/library/admin/users.rs:237 src/library/lightbox/files.rs:164
+#: src/library/admin/backups.rs:131 src/library/admin/libraries.rs:155
+#: src/library/admin/users.rs:254 src/library/lightbox/files.rs:164
 #: src/library/workflows_view.rs:295
 #, rust-format
 msgid "Delete {name}?"
 msgstr "Hapus {name}?"
 
-#: src/library/admin/backups.rs:119
+#: src/library/admin/backups.rs:132
 msgid "This database backup will be permanently removed."
 msgstr "Cadangan database ini akan dihapus secara permanen."
 
-#: src/library/admin/backups.rs:128
+#: src/library/admin/backups.rs:141
 msgid "Could Not Delete Backup"
 msgstr "Tidak Dapat Menghapus Cadangan"
 
-#: src/library/admin/backups.rs:141
+#: src/library/admin/backups.rs:155
 msgid "Save Database Backup"
 msgstr "Simpan Cadangan Database"
 
-#: src/library/admin/backups.rs:158
+#: src/library/admin/backups.rs:172
 msgid "Backup saved"
 msgstr "Cadangan disimpan"
 
-#: src/library/admin/backups.rs:160
+#: src/library/admin/backups.rs:175
 msgid "Could Not Save Backup"
 msgstr "Tidak Dapat Menyimpan Cadangan"
 
-#: src/library/admin/backups.rs:163
+#: src/library/admin/backups.rs:179
 msgid "Could Not Download Backup"
 msgstr "Tidak Dapat Mengunduh Cadangan"
 
-#: src/library/admin/libraries.rs:22
-msgid "Libraries"
-msgstr "Pustaka"
+#: src/library/admin/integrity_dialog.rs:54
+msgid "No items flagged."
+msgstr "Tidak ada item yang ditandai."
 
-#: src/library/admin/libraries.rs:27
+#: src/library/admin/integrity_dialog.rs:82
+#: src/library/folders_view/path_bar.rs:40
+msgid "Copy path"
+msgstr "Salin jalur"
+
+#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:87
+msgid "Path copied"
+msgstr "Jalur disalin"
+
+#: src/library/admin/integrity_dialog.rs:98
+msgid "Remove entry"
+msgstr "Hapus entri"
+
+#: src/library/admin/integrity_dialog.rs:108
+msgid "Could Not Remove Entry"
+msgstr "Tidak Dapat Menghapus Entri"
+
+#: src/library/admin/libraries.rs:32
 msgid "New external library"
 msgstr "Pustaka eksternal baru"
 
-#: src/library/admin/libraries.rs:33
+#: src/library/admin/libraries.rs:38
 msgid "External Libraries"
 msgstr "Pustaka Eksternal"
 
-#: src/library/admin/libraries.rs:54
+#: src/library/admin/libraries.rs:78
 msgid "No external libraries configured."
 msgstr "Tidak ada pustaka eksternal yang dikonfigurasi."
 
-#: src/library/admin/libraries.rs:72 src/library/content_state.rs:24
+#: src/library/admin/libraries.rs:95 src/library/content_state.rs:24
 #, rust-format
 msgid "{n} asset"
 msgid_plural "{n} assets"
 msgstr[0] "{n} aset"
 
-#: src/library/admin/libraries.rs:86
+#: src/library/admin/libraries.rs:109
 msgid "Scan"
 msgstr "Pindai"
 
-#: src/library/admin/libraries.rs:96
+#: src/library/admin/libraries.rs:119
 msgid "Library scan started"
 msgstr "Pemindaian pustaka dimulai"
 
-#: src/library/admin/libraries.rs:97
+#: src/library/admin/libraries.rs:120
 msgid "Could Not Scan Library"
 msgstr "Tidak Dapat Memindai Pustaka"
 
-#: src/library/admin/libraries.rs:114
+#: src/library/admin/libraries.rs:136
 msgid "Library actions"
 msgstr "Tindakan pustaka"
 
-#: src/library/admin/libraries.rs:124 src/library/admin/users.rs:204
+#: src/library/admin/libraries.rs:146 src/library/admin/users.rs:221
 #: src/library/shared_links_view.rs:215 src/library/workflows_view.rs:249
 msgid "Edit…"
 msgstr "Edit…"
 
-#: src/library/admin/libraries.rs:128 src/library/admin/users.rs:209
+#: src/library/admin/libraries.rs:150 src/library/admin/users.rs:226
 #: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
 #: src/library/tags_view.rs:213 src/library/workflows_view.rs:261
 msgid "Delete…"
 msgstr "Hapus…"
 
-#: src/library/admin/libraries.rs:139
+#: src/library/admin/libraries.rs:156
 msgid "Files on disk are kept; Immich removes the library entry."
 msgstr "File di disk disimpan; Immich menghapus entri pustaka."
 
-#: src/library/admin/libraries.rs:149
+#: src/library/admin/libraries.rs:166
 msgid "Could Not Delete Library"
 msgstr "Tidak Dapat Menghapus Pustaka"
 
-#: src/library/admin/libraries.rs:193
+#: src/library/admin/libraries.rs:205
 msgid "Invalid Library"
 msgstr "Pustaka Tidak Valid"
 
-#: src/library/admin/libraries.rs:194
+#: src/library/admin/libraries.rs:206
 msgid "Enter a library name."
 msgstr "Masukkan nama pustaka."
 
-#: src/library/admin/libraries.rs:229 src/library/admin/libraries.rs:242
+#: src/library/admin/libraries.rs:239 src/library/admin/libraries.rs:252
 msgid "Could Not Save Library"
 msgstr "Tidak Dapat Menyimpan Pustaka"
 
-#: src/library/admin/libraries.rs:230
+#: src/library/admin/libraries.rs:240
 msgid "Could not determine current user ID."
 msgstr "Tidak dapat menentukan ID pengguna saat ini."
 
-#: src/library/admin/libraries.rs:279
+#: src/library/admin/libraries.rs:289
 msgid "Import Paths"
 msgstr "Jalur Impor"
 
-#: src/library/admin/libraries.rs:280
+#: src/library/admin/libraries.rs:290
 msgid "One path per line."
 msgstr "Satu jalur per baris."
 
-#: src/library/admin/libraries.rs:284
+#: src/library/admin/libraries.rs:294
 msgid "Exclusion Patterns"
 msgstr "Pola Pengecualian"
 
-#: src/library/admin/libraries.rs:285
+#: src/library/admin/libraries.rs:295
 msgid "One glob pattern per line."
 msgstr "Satu pola glob per baris."
 
-#: src/library/admin/libraries.rs:323
+#: src/library/admin/libraries.rs:333
 msgid "Edit Library"
 msgstr "Edit Pustaka"
 
-#: src/library/admin/libraries.rs:325
+#: src/library/admin/libraries.rs:335
 msgid "New Library"
 msgstr "Pustaka Baru"
 
-#: src/library/admin/overview.rs:17
-msgid "Overview"
-msgstr "Ringkasan"
+#: src/library/admin/overview.rs:114
+msgid "Send Test Email"
+msgstr "Kirim Email Uji"
 
-#: src/library/admin/overview.rs:22 src/library/server_stats_dialog.rs:104
-#: src/settings_window/library.rs:202
-msgid "Storage"
-msgstr "Penyimpanan"
-
-#: src/library/admin/overview.rs:27
+#: src/library/admin/overview.rs:122
 msgid "Integrity Report"
 msgstr "Laporan Integritas"
 
-#: src/library/admin/overview.rs:32
-msgid "Maintenance"
-msgstr "Pemeliharaan"
-
-#: src/library/admin/overview.rs:79
-#, rust-format
-msgid "{used} of {total}"
-msgstr "{used} dari {total}"
-
-#: src/library/admin/overview.rs:83
-#, rust-format
-msgid "{free} available ({pct}%)"
-msgstr "{free} tersedia ({pct}%)"
-
-#: src/library/admin/overview.rs:107
-msgid "Missing files"
-msgstr "File hilang"
-
-#: src/library/admin/overview.rs:108
-msgid "Untracked files"
-msgstr "File tak terlacak"
-
-#: src/library/admin/overview.rs:109
-msgid "Checksum mismatches"
-msgstr "Checksum tidak cocok"
-
-#: src/library/admin/overview.rs:129
-msgid "Maintenance mode active"
-msgstr "Mode pemeliharaan aktif"
+#: src/library/admin/overview.rs:127
+msgid "Storage by User"
+msgstr "Penyimpanan per Pengguna"
 
 #: src/library/admin/overview.rs:131
+msgid "Server Features"
+msgstr "Fitur Server"
+
+#: src/library/admin/overview.rs:135
+msgid "Server Runtime"
+msgstr "Runtime Server"
+
+#: src/library/admin/overview.rs:173
+msgid "Test email sent"
+msgstr "Email uji terkirim"
+
+#: src/library/admin/overview.rs:174
+msgid "Could Not Send Test Email"
+msgstr "Tidak Dapat Mengirim Email Uji"
+
+#: src/library/admin/overview.rs:231 src/library/admin/overview.rs:250
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:202
+msgid "Storage"
+msgstr "Penyimpanan"
+
+#: src/library/admin/overview.rs:234
+#, rust-format
+msgid "{used} of {total} · {free} free"
+msgstr "{used} dari {total} · {free} kosong"
+
+#: src/library/admin/overview.rs:257 src/library/admin/overview.rs:271
+msgid "Library Totals"
+msgstr "Total Pustaka"
+
+#: src/library/admin/overview.rs:262 src/library/content_state.rs:119
+#: src/library/explore_view/calendar.rs:43 src/library/header_format.rs:177
+#: src/library/map/markers.rs:125 src/library/memories.rs:134
+#: src/library/memories_view.rs:203 src/library/server_stats_dialog.rs:227
+#: src/library/source_header.rs:269
+#, rust-format
+msgid "{n} photo"
+msgid_plural "{n} photos"
+msgstr[0] "{n} foto"
+
+#: src/library/admin/overview.rs:266 src/library/content_state.rs:123
+#: src/library/server_stats_dialog.rs:231 src/library/source_header.rs:273
+#, rust-format
+msgid "{n} video"
+msgid_plural "{n} videos"
+msgstr[0] "{n} video"
+
+#: src/library/admin/overview.rs:283
+#, rust-format
+msgid "Update available: {version}"
+msgstr "Pembaruan tersedia: {version}"
+
+#: src/library/admin/overview.rs:286 src/settings_window/status_poll.rs:289
+#: src/settings_window/status_poll.rs:295
+msgid "Up to date"
+msgstr "Mutakhir"
+
+#: src/library/admin/overview.rs:287 src/library/admin/overview.rs:289
+msgid "Version check unavailable"
+msgstr "Pemeriksaan versi tidak tersedia"
+
+#: src/library/admin/overview.rs:298 src/library/admin/queue_card.rs:85
+#: src/library/admin/queue_card.rs:385
+msgid "Active"
+msgstr "Aktif"
+
+#: src/library/admin/overview.rs:300
+msgid "Healthy"
+msgstr "Sehat"
+
+#: src/library/admin/overview.rs:303
 msgid "Running normally"
 msgstr "Berjalan normal"
 
-#: src/library/admin/overview.rs:156
+#: src/library/admin/overview.rs:310 src/library/admin/overview.rs:312
+msgid "Maintenance"
+msgstr "Pemeliharaan"
+
+#: src/library/admin/overview.rs:325
+msgid "Missing files"
+msgstr "File hilang"
+
+#: src/library/admin/overview.rs:328
+msgid "Untracked files"
+msgstr "File tak terlacak"
+
+#: src/library/admin/overview.rs:333
+msgid "Checksum mismatches"
+msgstr "Checksum tidak cocok"
+
+#: src/library/admin/overview.rs:353
+msgid "Inspect…"
+msgstr "Periksa…"
+
+#: src/library/admin/overview.rs:400
+msgid "No user usage data."
+msgstr "Tidak ada data penggunaan pengguna."
+
+#: src/library/admin/overview.rs:427
+msgid "Runtime versions unavailable."
+msgstr "Versi runtime tidak tersedia."
+
+#: src/library/admin/overview.rs:453
 msgid "No version history recorded."
 msgstr "Tidak ada riwayat versi."
 
-#: src/library/admin/queues.rs:23
+#: src/library/admin/queue_card.rs:86 src/library/admin/queue_card.rs:389
+msgid "Waiting"
+msgstr "Menunggu"
+
+#: src/library/admin/queue_card.rs:87 src/library/admin/queue_card.rs:387
+msgid "Failed"
+msgstr "Gagal"
+
+#: src/library/admin/queue_card.rs:88
+msgid "Delayed"
+msgstr "Tertunda"
+
+#: src/library/admin/queue_card.rs:210
+#, rust-format
+msgid ""
+"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr ""
+"Aktif {active} · Menunggu {waiting} · Gagal {failed} · Tertunda {delayed}"
+
+#: src/library/admin/queue_card.rs:252 src/library/admin/queue_card.rs:313
+#: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
+#: src/settings_window/wiring.rs:261 src/settings_window/wiring.rs:282
+msgid "Pause"
+msgstr "Jeda"
+
+#: src/library/admin/queue_card.rs:252
+msgid "Pause or resume queue"
+msgstr "Jeda atau lanjutkan antrean"
+
+#: src/library/admin/queue_card.rs:259
+msgid "Missing"
+msgstr "Belum Diproses"
+
+#: src/library/admin/queue_card.rs:259
+msgid "Queue unprocessed items"
+msgstr "Antrekan item yang belum diproses"
+
+#: src/library/admin/queue_card.rs:263 src/library/albums_view/controls.rs:183
+#: src/library/memories_view.rs:31 src/library/workflows_view/logs.rs:17
+msgid "All"
+msgstr "Semua"
+
+#: src/library/admin/queue_card.rs:264
+msgid "Re-process all items in this queue"
+msgstr "Proses ulang semua item di antrean ini"
+
+#: src/library/admin/queue_card.rs:272
+msgid "Start"
+msgstr "Mulai"
+
+#: src/library/admin/queue_card.rs:272
+msgid "Start this job queue"
+msgstr "Mulai antrean tugas ini"
+
+#: src/library/admin/queue_card.rs:280 src/library/admin/queue_card.rs:324
+msgid "Empty"
+msgstr "Kosongkan"
+
+#: src/library/admin/queue_card.rs:280
+msgid "Remove waiting jobs"
+msgstr "Hapus tugas yang menunggu"
+
+#: src/library/admin/queue_card.rs:286 src/library/admin/queue_card.rs:336
+msgid "Clear Failed"
+msgstr "Hapus yang Gagal"
+
+#: src/library/admin/queue_card.rs:287
+msgid "Remove waiting and failed jobs"
+msgstr "Hapus tugas yang menunggu dan gagal"
+
+#: src/library/admin/queue_card.rs:311 src/settings_window/status_poll.rs:113
+#: src/settings_window/wiring.rs:259 src/settings_window/wiring.rs:280
+msgid "Resume"
+msgstr "Lanjutkan"
+
+#: src/library/admin/queue_card.rs:319
+#, rust-format
+msgid "Empty ({count})"
+msgstr "Kosongkan ({count})"
+
+#: src/library/admin/queue_card.rs:330
+#, rust-format
+msgid "Clear Failed ({count})"
+msgstr "Hapus yang Gagal ({count})"
+
+#: src/library/admin/queue_card.rs:383 src/settings_window/status_poll.rs:210
+msgid "Paused"
+msgstr "Dijeda"
+
+#: src/library/admin/queue_card.rs:391
+msgid "Idle"
+msgstr "Siaga"
+
+#: src/library/admin/queues.rs:21
 msgid "Backup Database"
 msgstr "Cadangkan Database"
 
-#: src/library/admin/queues.rs:24
+#: src/library/admin/queues.rs:22
 msgid "Create Memories"
 msgstr "Buat Kenangan"
 
-#: src/library/admin/queues.rs:25
+#: src/library/admin/queues.rs:23
 msgid "Clean Up People"
 msgstr "Bersihkan Orang"
 
-#: src/library/admin/queues.rs:26
+#: src/library/admin/queues.rs:24
 msgid "Clean Up Tags"
 msgstr "Bersihkan Tag"
 
-#: src/library/admin/queues.rs:27
+#: src/library/admin/queues.rs:25
 msgid "Clean Up Users"
 msgstr "Bersihkan Pengguna"
 
@@ -1302,149 +1493,93 @@ msgstr "Bersihkan Pengguna"
 msgid "Check Missing Files"
 msgstr "Periksa File Hilang"
 
-#: src/library/admin/queues.rs:31
+#: src/library/admin/queues.rs:32
 msgid "Check Untracked Files"
 msgstr "Periksa File Tak Terlacak"
 
-#: src/library/admin/queues.rs:33
+#: src/library/admin/queues.rs:36
 msgid "Check Checksums"
 msgstr "Periksa Checksum"
 
-#: src/library/admin/queues.rs:71
-msgid "Queues"
-msgstr "Antrean"
-
 #: src/library/admin/queues.rs:84
-msgid "Background Queues"
-msgstr "Antrean Latar Belakang"
+msgid "System Activity"
+msgstr "Aktivitas Sistem"
 
 #: src/library/admin/queues.rs:85
 msgid "Live throughput sampled every 2 seconds."
 msgstr "Throughput langsung diukur setiap 2 detik."
 
-#: src/library/admin/queues.rs:113 src/library/lightbox/live.rs:16
+#: src/library/admin/queues.rs:132 src/library/lightbox/live.rs:16
 msgid "Live"
 msgstr "Live"
 
-#: src/library/admin/queues.rs:115
+#: src/library/admin/queues.rs:134
 msgid "Auto-refresh queue waveforms"
 msgstr "Segarkan grafik antrean otomatis"
 
-#: src/library/admin/queues.rs:121
+#: src/library/admin/queues.rs:140
 msgid "Refresh queues"
 msgstr "Segarkan antrean"
 
-#: src/library/admin/queues.rs:183
+#: src/library/admin/queues.rs:196
 msgid "No queues returned."
 msgstr "Tidak ada antrean yang dikembalikan."
 
-#: src/library/admin/queues.rs:279
-msgid "Run queue"
-msgstr "Jalankan antrean"
-
-#: src/library/admin/queues.rs:291
+#: src/library/admin/queues.rs:247
 msgid "Could Not Update Queue"
 msgstr "Tidak Dapat Memperbarui Antrean"
 
-#: src/library/admin/queues.rs:378
+#: src/library/admin/queues.rs:258
 #, rust-format
-msgid "Active {n}"
-msgstr "Aktif {n}"
+msgid "Run all {name} jobs?"
+msgstr "Jalankan semua tugas {name}?"
 
-#: src/library/admin/queues.rs:382
-#, rust-format
-msgid "Waiting {n}"
-msgstr "Menunggu {n}"
+#: src/library/admin/queues.rs:259
+msgid "This re-processes every item in this queue and may take a long time."
+msgstr "Ini memproses ulang setiap item di antrean ini dan mungkin memakan waktu lama."
 
-#: src/library/admin/queues.rs:386
-#, rust-format
-msgid "Failed {n}"
-msgstr "Gagal {n}"
+#: src/library/admin/queues.rs:260 src/library/admin/queues.rs:322
+msgid "Run"
+msgstr "Jalankan"
 
-#: src/library/admin/queues.rs:390
-#, rust-format
-msgid "Delayed {n}"
-msgstr "Tertunda {n}"
+#: src/library/admin/queues.rs:276 src/library/admin/queues.rs:332
+msgid "Job queued"
+msgstr "Tugas diantrekan"
 
-#: src/library/admin/queues.rs:394
-#, rust-format
-msgid "Done {n}"
-msgstr "Selesai {n}"
+#: src/library/admin/queues.rs:277 src/library/admin/queues.rs:333
+msgid "Could Not Start Job"
+msgstr "Tidak Dapat Memulai Tugas"
 
-#: src/library/admin/queues.rs:407 src/settings_window/status_poll.rs:210
-msgid "Paused"
-msgstr "Dijeda"
-
-#: src/library/admin/queues.rs:409
-msgid "Active"
-msgstr "Aktif"
-
-#: src/library/admin/queues.rs:411
-msgid "Failed"
-msgstr "Gagal"
-
-#: src/library/admin/queues.rs:413
-msgid "Waiting"
-msgstr "Menunggu"
-
-#: src/library/admin/queues.rs:415
-msgid "Idle"
-msgstr "Siaga"
-
-#: src/library/admin/queues.rs:481
-msgid "Queue actions"
-msgstr "Tindakan antrean"
-
-#: src/library/admin/queues.rs:490
-msgid "Empty Waiting Jobs"
-msgstr "Kosongkan Tugas Menunggu"
-
-#: src/library/admin/queues.rs:491
-msgid "Clear Failed Jobs"
-msgstr "Hapus Tugas Gagal"
-
-#: src/library/admin/queues.rs:503
+#: src/library/admin/queues.rs:287
 #, rust-format
 msgid "Clear queue {name}?"
 msgstr "Kosongkan antrean {name}?"
 
-#: src/library/admin/queues.rs:505
+#: src/library/admin/queues.rs:289
 msgid "This removes waiting and failed jobs in this queue."
 msgstr "Ini menghapus tugas menunggu dan gagal di antrean ini."
 
-#: src/library/admin/queues.rs:507
+#: src/library/admin/queues.rs:291
 msgid "This removes waiting jobs in this queue."
 msgstr "Ini menghapus tugas menunggu di antrean ini."
 
-#: src/library/admin/queues.rs:509 src/library/lightbox/rating.rs:28
+#: src/library/admin/queues.rs:293 src/library/lightbox/rating.rs:28
 #: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
 #: src/settings_window/library.rs:236 src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "Bersihkan"
 
-#: src/library/admin/queues.rs:521
+#: src/library/admin/queues.rs:305
 msgid "Could Not Clear Queue"
 msgstr "Tidak Dapat Mengosongkan Antrean"
 
-#: src/library/admin/queues.rs:541
+#: src/library/admin/queues.rs:315
 msgid "Manual Jobs"
 msgstr "Tugas Manual"
 
-#: src/library/admin/queues.rs:542
+#: src/library/admin/queues.rs:317
 msgid "Trigger maintenance and integrity jobs immediately."
 msgstr "Jalankan tugas pemeliharaan dan integritas segera."
-
-#: src/library/admin/queues.rs:546
-msgid "Run"
-msgstr "Jalankan"
-
-#: src/library/admin/queues.rs:556
-msgid "Job queued"
-msgstr "Tugas diantrekan"
-
-#: src/library/admin/queues.rs:557
-msgid "Could Not Start Job"
-msgstr "Tidak Dapat Memulai Tugas"
 
 #: src/library/admin/user_editor.rs:66
 msgid "Email"
@@ -1506,63 +1641,59 @@ msgstr "Kuota Tidak Valid"
 msgid "Could Not Save User"
 msgstr "Tidak Dapat Menyimpan Pengguna"
 
-#: src/library/admin/users.rs:35 src/library/admin/users.rs:41
-msgid "Users"
-msgstr "Pengguna"
-
-#: src/library/admin/users.rs:68
+#: src/library/admin/users.rs:85
 msgid "Search users"
 msgstr "Cari pengguna"
 
-#: src/library/admin/users.rs:73
+#: src/library/admin/users.rs:90
 msgid "Show deleted users"
 msgstr "Tampilkan pengguna terhapus"
 
-#: src/library/admin/users.rs:78
+#: src/library/admin/users.rs:95
 msgid "New user"
 msgstr "Pengguna baru"
 
-#: src/library/admin/users.rs:138
+#: src/library/admin/users.rs:155
 msgid "No matching users."
 msgstr "Tidak ada pengguna yang cocok."
 
-#: src/library/admin/users.rs:157 src/library/people_share_dialog.rs:79
+#: src/library/admin/users.rs:174 src/library/people_share_dialog.rs:79
 #: src/library/people_share_dialog.rs:328
 msgid "Admin"
 msgstr "Admin"
 
-#: src/library/admin/users.rs:160
+#: src/library/admin/users.rs:177
 msgid "Deleted"
 msgstr "Dihapus"
 
-#: src/library/admin/users.rs:185
+#: src/library/admin/users.rs:202
 msgid "User actions"
 msgstr "Tindakan pengguna"
 
-#: src/library/admin/users.rs:193 src/library/context_menu/manage.rs:355
+#: src/library/admin/users.rs:210 src/library/context_menu/manage.rs:355
 msgid "Restore"
 msgstr "Pulihkan"
 
-#: src/library/admin/users.rs:198
+#: src/library/admin/users.rs:215
 msgid "Delete Permanently…"
 msgstr "Hapus Permanen…"
 
-#: src/library/admin/users.rs:222
+#: src/library/admin/users.rs:239
 msgid "Could Not Restore User"
 msgstr "Tidak Dapat Memulihkan Pengguna"
 
-#: src/library/admin/users.rs:231
+#: src/library/admin/users.rs:248
 msgid "This permanently deletes the user and their assets."
 msgstr "Ini menghapus pengguna dan asetnya secara permanen."
 
-#: src/library/admin/users.rs:233
+#: src/library/admin/users.rs:250
 msgid ""
 "This schedules the user for deletion. You can restore them before cleanup "
 "runs."
 msgstr ""
 "Ini menjadwalkan penghapusan. Anda dapat memulihkannya sebelum pembersihan."
 
-#: src/library/admin/users.rs:246
+#: src/library/admin/users.rs:264
 msgid "Could Not Delete User"
 msgstr "Tidak Dapat Menghapus Pengguna"
 
@@ -1865,11 +1996,11 @@ msgstr "Folder tertaut"
 msgid "Unlink"
 msgstr "Putuskan Tautan"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:498
+#: src/library/album_link.rs:54 src/library/window_layout.rs:499
 msgid "No local folder linked"
 msgstr "Tidak ada folder lokal yang ditautkan"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:500
+#: src/library/album_link.rs:56 src/library/window_layout.rs:501
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Jatuhkan berkas ke dalam folder tertaut untuk menyinkronkan album ini"
 
@@ -2211,11 +2342,6 @@ msgstr "Ciutkan semua"
 msgid "Grid view"
 msgstr "Tampilan kisi"
 
-#: src/library/albums_view/controls.rs:183 src/library/memories_view.rs:31
-#: src/library/workflows_view/logs.rs:17
-msgid "All"
-msgstr "Semua"
-
 #: src/library/albums_view/controls.rs:187 src/library/albums_view/list.rs:144
 msgid "Owned"
 msgstr "Milik Sendiri"
@@ -2246,7 +2372,7 @@ msgid "Unarchive"
 msgstr "Keluarkan dari Arsip"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:145
-#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:127
+#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:128
 #: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "Arsipkan"
@@ -2397,25 +2523,25 @@ msgstr "Buat “{query}”"
 
 #: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
-#: src/library/sidebar/rows.rs:43 src/library/source_header.rs:277
+#: src/library/sidebar/rows.rs:44 src/library/source_header.rs:277
 #: src/library/utilities/controls.rs:29
 msgid "Photos"
 msgstr "Foto"
 
 #: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
-#: src/library/sidebar/rows.rs:67 src/library/source_header.rs:311
+#: src/library/sidebar/rows.rs:68 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "Jelajah"
 
-#: src/library/bottom_nav.rs:12 src/library/navigation.rs:179
+#: src/library/bottom_nav.rs:12 src/library/navigation.rs:183
 #: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:261
-#: src/library/sidebar/rows.rs:73
+#: src/library/sidebar/rows.rs:74
 msgid "Map"
 msgstr "Peta"
 
-#: src/library/bottom_nav.rs:13 src/library/navigation.rs:202
+#: src/library/bottom_nav.rs:13 src/library/navigation.rs:206
 #: src/library/search_filters.rs:88 src/library/shortcuts_dialog.rs:64
-#: src/library/sidebar/rows.rs:85
+#: src/library/sidebar/rows.rs:86
 msgid "Albums"
 msgstr "Album"
 
@@ -2703,22 +2829,6 @@ msgstr "Gambar yang ditempel telah diunggah"
 msgid "Couldn't paste the image"
 msgstr "Tidak dapat menempelkan gambar"
 
-#: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
-#: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:134 src/library/memories_view.rs:203
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
-#, rust-format
-msgid "{n} photo"
-msgid_plural "{n} photos"
-msgstr[0] "{n} foto"
-
-#: src/library/content_state.rs:123 src/library/server_stats_dialog.rs:231
-#: src/library/source_header.rs:273
-#, rust-format
-msgid "{n} video"
-msgid_plural "{n} videos"
-msgstr[0] "{n} video"
-
 #: src/library/content_state.rs:128 src/library/sidebar.rs:36
 msgid "Statistics unavailable"
 msgstr "Statistik tidak tersedia"
@@ -2891,7 +3001,7 @@ msgid "Photo Actions"
 msgstr "Tindakan Foto"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:366
+#: src/library/window_layout.rs:367
 msgid "Newest"
 msgstr "Terbaru"
 
@@ -2916,11 +3026,11 @@ msgstr "Baku"
 msgid "Oldest"
 msgstr "Terlama"
 
-#: src/library/controls/sort.rs:68 src/library/window_layout.rs:367
+#: src/library/controls/sort.rs:68 src/library/window_layout.rs:368
 msgid "Filename"
 msgstr "Nama berkas"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:368
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:369
 msgid "File Type"
 msgstr "Jenis Berkas"
 
@@ -3122,7 +3232,7 @@ msgid "Keep"
 msgstr "Simpan"
 
 #: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:133 src/library/source_header.rs:314
+#: src/library/sidebar/rows.rs:134 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "Buang ke Tempat Sampah"
 
@@ -3131,7 +3241,7 @@ msgstr "Buang ke Tempat Sampah"
 msgid "{size}, largest"
 msgstr "{size}, terbesar"
 
-#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:49
+#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:50
 #: src/library/source_header.rs:310
 msgid "Recently Added"
 msgstr "Baru Ditambahkan"
@@ -3266,10 +3376,6 @@ msgstr "Tidak dapat memperbarui favorit"
 msgid "Could Not Load Folders"
 msgstr "Tidak Dapat Memuat Folder"
 
-#: src/library/folders_view.rs:87
-msgid "Path copied"
-msgstr "Jalur disalin"
-
 #: src/library/folders_view.rs:131
 msgid "No Folders"
 msgstr "Tidak Ada Folder"
@@ -3285,10 +3391,6 @@ msgstr "Jalur folder"
 #: src/library/folders_view/path_bar.rs:36
 msgid "Enter a path (Ctrl+L)"
 msgstr "Masukkan jalur (Ctrl+L)"
-
-#: src/library/folders_view/path_bar.rs:40
-msgid "Copy path"
-msgstr "Salin jalur"
 
 #: src/library/folders_view/path_bar.rs:219
 #, rust-format
@@ -3346,7 +3448,7 @@ msgid "Shared by {owner}"
 msgstr "Dibagikan oleh {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:331 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:332 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Pemberitahuan"
 
@@ -4505,33 +4607,38 @@ msgstr "Tidak dapat memperbarui kenangan"
 msgid "Couldn't delete memory"
 msgstr "Tidak dapat menghapus kenangan"
 
-#: src/library/mod.rs:420
+#: src/library/mod.rs:421
 msgid "Drop files to upload"
 msgstr "Jatuhkan berkas untuk mengunggah"
 
-#: src/library/navigation.rs:203 src/library/sidebar/rows.rs:91
+#: src/library/navigation.rs:207 src/library/sidebar/rows.rs:92
 msgid "Shared Albums"
 msgstr "Album Bersama"
 
-#: src/library/navigation.rs:208 src/library/shortcuts_dialog.rs:65
-#: src/library/sidebar/rows.rs:103
+#: src/library/navigation.rs:212 src/library/shortcuts_dialog.rs:65
+#: src/library/sidebar/rows.rs:104
 msgid "Sharing"
 msgstr "Berbagi"
 
-#: src/library/navigation.rs:209 src/library/search_panel.rs:77
+#: src/library/navigation.rs:213 src/library/search_panel.rs:77
 #: src/library/search_view.rs:166 src/library/shortcuts_dialog.rs:33
-#: src/library/sidebar/rows.rs:61
+#: src/library/sidebar/rows.rs:62
 msgid "Search"
 msgstr "Cari"
 
-#: src/library/navigation.rs:211 src/library/sidebar/rows.rs:139
+#: src/library/navigation.rs:215 src/library/sidebar/rows.rs:140
 msgid "Duplicates"
 msgstr "Duplikat"
 
-#: src/library/navigation.rs:213 src/library/sidebar/rows.rs:163
+#: src/library/navigation.rs:217 src/library/sidebar/rows.rs:164
 #: src/library/workflows_view.rs:41
 msgid "Workflows"
 msgstr "Alur Kerja"
+
+#: src/library/navigation.rs:218 src/library/sidebar/rows.rs:170
+#: src/library/window_layout.rs:337
+msgid "Server Management"
+msgstr "Manajemen Server"
 
 #: src/library/people_share_dialog.rs:60
 #, rust-format
@@ -4685,7 +4792,7 @@ msgid "Select people"
 msgstr "Pilih orang"
 
 #: src/library/people_view/bulk.rs:196 src/library/shortcuts_dialog.rs:61
-#: src/library/sidebar/rows.rs:109 src/library/source_header.rs:312
+#: src/library/sidebar/rows.rs:110 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "Favorit"
 
@@ -5346,7 +5453,7 @@ msgid "Never expires"
 msgstr "Tidak pernah kedaluwarsa"
 
 #: src/library/shared_links_view.rs:414 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:419
+#: src/library/window_layout.rs:420
 msgid "Upload"
 msgstr "Unggah"
 
@@ -5577,7 +5684,7 @@ msgstr "Buka Pengaturan"
 msgid "Toggle sidebar"
 msgstr "Alihkan bilah sisi"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:330
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:331
 msgid "Refresh"
 msgstr "Segarkan"
 
@@ -5962,111 +6069,115 @@ msgstr "Jelajahi"
 msgid "Utilities"
 msgstr "Utilitas"
 
-#: src/library/sidebar/rows.rs:44
+#: src/library/sidebar/rows.rs:45
 msgid "Timeline of every photo and video"
 msgstr "Garis waktu semua foto dan video"
 
-#: src/library/sidebar/rows.rs:50
+#: src/library/sidebar/rows.rs:51
 msgid "Ordered by when they were added"
 msgstr "Diurutkan berdasarkan waktu ditambahkan"
 
-#: src/library/sidebar/rows.rs:56
+#: src/library/sidebar/rows.rs:57
 msgid "On this day and saved memories"
 msgstr "Pada hari ini dan kenangan tersimpan"
 
-#: src/library/sidebar/rows.rs:62
+#: src/library/sidebar/rows.rs:63
 msgid "Find photos, videos, and text"
 msgstr "Temukan foto, video, dan teks"
 
-#: src/library/sidebar/rows.rs:68
+#: src/library/sidebar/rows.rs:69
 msgid "People, places, and things"
 msgstr "Orang, tempat, dan objek"
 
-#: src/library/sidebar/rows.rs:74
+#: src/library/sidebar/rows.rs:75
 msgid "Photos by where they were taken"
 msgstr "Foto berdasarkan lokasi pengambilannya"
 
-#: src/library/sidebar/rows.rs:80
+#: src/library/sidebar/rows.rs:81
 msgid "Faces Immich has recognized"
 msgstr "Wajah yang telah dikenali Immich"
 
-#: src/library/sidebar/rows.rs:86
+#: src/library/sidebar/rows.rs:87
 msgid "Recent, owned, and shared"
 msgstr "Terbaru, milik sendiri, dan dibagikan"
 
-#: src/library/sidebar/rows.rs:92
+#: src/library/sidebar/rows.rs:93
 msgid "Shared with you and by you"
 msgstr "Dibagikan dengan Anda dan oleh Anda"
 
-#: src/library/sidebar/rows.rs:98
+#: src/library/sidebar/rows.rs:99
 msgid "Public links you've created"
 msgstr "Tautan publik yang telah Anda buat"
 
-#: src/library/sidebar/rows.rs:104
+#: src/library/sidebar/rows.rs:105
 msgid "Partners who share libraries"
 msgstr "Mitra yang berbagi pustaka"
 
-#: src/library/sidebar/rows.rs:110
+#: src/library/sidebar/rows.rs:111
 msgid "Photos and videos you've marked"
 msgstr "Foto dan video yang telah Anda tandai"
 
-#: src/library/sidebar/rows.rs:116
+#: src/library/sidebar/rows.rs:117
 msgid "Browse and organize tags"
 msgstr "Jelajahi dan atur tag"
 
-#: src/library/sidebar/rows.rs:122
+#: src/library/sidebar/rows.rs:123
 msgid "Browse by folder on the server"
 msgstr "Jelajahi berdasarkan folder di server"
 
-#: src/library/sidebar/rows.rs:128
+#: src/library/sidebar/rows.rs:129
 msgid "Hidden from Photos"
 msgstr "Disembunyikan dari Foto"
 
-#: src/library/sidebar/rows.rs:134
+#: src/library/sidebar/rows.rs:135
 msgid "Restore or permanently delete"
 msgstr "Pulihkan atau hapus secara permanen"
 
-#: src/library/sidebar/rows.rs:140
+#: src/library/sidebar/rows.rs:141
 msgid "Photos Immich found more than once"
 msgstr "Foto yang ditemukan Immich lebih dari sekali"
 
-#: src/library/sidebar/rows.rs:145 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:146 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "Berkas Besar"
 
-#: src/library/sidebar/rows.rs:146
+#: src/library/sidebar/rows.rs:147
 msgid "The photos and videos taking the most space"
 msgstr "Foto dan video yang memakan paling banyak ruang"
 
-#: src/library/sidebar/rows.rs:151 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:152 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "Lokasi Tidak Ada"
 
-#: src/library/sidebar/rows.rs:152
+#: src/library/sidebar/rows.rs:153
 msgid "Photos and videos without a place"
 msgstr "Foto dan video tanpa lokasi"
 
-#: src/library/sidebar/rows.rs:157 src/library/source_header.rs:301
+#: src/library/sidebar/rows.rs:158 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "Tanggal Tidak Biasa"
 
-#: src/library/sidebar/rows.rs:158
+#: src/library/sidebar/rows.rs:159
 msgid "Dated in the future, or too long ago"
 msgstr "Bertanggal di masa depan, atau terlalu lampau"
 
-#: src/library/sidebar/rows.rs:164
+#: src/library/sidebar/rows.rs:165
 msgid "Automate actions on photos and videos"
 msgstr "Otomatiskan tindakan pada foto dan video"
+
+#: src/library/sidebar/rows.rs:171
+msgid "Storage, queues, libraries, backups, and users"
+msgstr "Penyimpanan, antrean, pustaka, cadangan, dan pengguna"
 
 #: src/library/source_header.rs:77
 msgid "Play Slideshow"
 msgstr "Putar Tayangan Salindia"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:455
+#: src/library/source_header.rs:173 src/library/window_layout.rs:456
 msgid "Library data unavailable"
 msgstr "Data pustaka tidak tersedia"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:456
+#: src/library/source_header.rs:174 src/library/window_layout.rs:457
 msgid "Could not load library assets"
 msgstr "Tidak dapat memuat aset pustaka"
 
@@ -6149,7 +6260,7 @@ msgid "Upload to album"
 msgstr "Unggah ke album"
 
 #: src/library/source_loading.rs:55 src/library/upload_picker.rs:32
-#: src/library/window_layout.rs:428
+#: src/library/window_layout.rs:429
 msgid "Upload to library"
 msgstr "Unggah ke pustaka"
 
@@ -6690,81 +6801,81 @@ msgstr "Subtitel"
 msgid "Mimick Library"
 msgstr "Pustaka Mimick"
 
-#: src/library/window_layout.rs:282
+#: src/library/window_layout.rs:283
 msgid "Toggle sidebar (F9)"
 msgstr "Alihkan bilah sisi (F9)"
 
-#: src/library/window_layout.rs:286
+#: src/library/window_layout.rs:287
 msgid "Back (Alt+Left)"
 msgstr "Kembali (Alt+Kiri)"
 
-#: src/library/window_layout.rs:291
+#: src/library/window_layout.rs:292
 msgid "Menu"
 msgstr "Menu"
 
-#: src/library/window_layout.rs:299
+#: src/library/window_layout.rs:300
 msgid "Search (Ctrl+K)"
 msgstr "Cari (Ctrl+K)"
 
-#: src/library/window_layout.rs:305
+#: src/library/window_layout.rs:306
 msgid "Select assets (Esc to exit)"
 msgstr "Pilih aset (Esc untuk keluar)"
 
-#: src/library/window_layout.rs:339 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:340 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Pemeriksa Antrean"
 
-#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:343 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:73
 msgid "Settings"
 msgstr "Pengaturan"
 
-#: src/library/window_layout.rs:343
+#: src/library/window_layout.rs:344
 msgid "Keyboard Shortcuts"
 msgstr "Pintasan Papan Tik"
 
-#: src/library/window_layout.rs:344 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:345 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Tentang Mimick"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:400
 msgid "Remote"
 msgstr "Jarak Jauh"
 
-#: src/library/window_layout.rs:400
+#: src/library/window_layout.rs:401
 msgid "Local"
 msgstr "Lokal"
 
-#: src/library/window_layout.rs:401
+#: src/library/window_layout.rs:402
 msgid "Unified"
 msgstr "Terpadu"
 
-#: src/library/window_layout.rs:404
+#: src/library/window_layout.rs:405
 msgid "Asset source"
 msgstr "Sumber aset"
 
-#: src/library/window_layout.rs:421
+#: src/library/window_layout.rs:422
 msgid "Paste from Clipboard"
 msgstr "Tempel dari Papan Klip"
 
-#: src/library/window_layout.rs:429
+#: src/library/window_layout.rs:430
 msgid "More ways to upload"
 msgstr "Cara lain untuk mengunggah"
 
-#: src/library/window_layout.rs:450
+#: src/library/window_layout.rs:451
 msgid "Nothing to show"
 msgstr "Tidak ada yang ditampilkan"
 
-#: src/library/window_layout.rs:451
+#: src/library/window_layout.rs:452
 msgid "No assets match the current view"
 msgstr "Tidak ada aset yang cocok dengan tampilan saat ini"
 
-#: src/library/window_layout.rs:506
+#: src/library/window_layout.rs:507
 #: src/settings_window/watch_folders/rules_dialog.rs:238
 msgid "Sync"
 msgstr "Sinkronkan"
 
-#: src/library/window_layout.rs:512
+#: src/library/window_layout.rs:513
 msgid "Link"
 msgstr "Tautan"
 
@@ -7651,11 +7762,6 @@ msgstr "Mutakhir"
 msgid "Sync Now"
 msgstr "Sinkronkan Sekarang"
 
-#: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
-#: src/settings_window/wiring.rs:261 src/settings_window/wiring.rs:282
-msgid "Pause"
-msgstr "Jeda"
-
 #: src/settings_window/status.rs:155
 msgid "Queue…"
 msgstr "Antrean…"
@@ -7667,11 +7773,6 @@ msgstr "Perlu Perhatian"
 #: src/settings_window/status.rs:226
 msgid "Failed uploads"
 msgstr "Unggahan gagal"
-
-#: src/settings_window/status_poll.rs:113 src/settings_window/wiring.rs:259
-#: src/settings_window/wiring.rs:280
-msgid "Resume"
-msgstr "Lanjutkan"
 
 #: src/settings_window/status_poll.rs:127
 msgid "No server set up yet"
@@ -7728,11 +7829,6 @@ msgstr "Unggahan terakhir {when}"
 #, rust-format
 msgid "Uploading {done} of {total}"
 msgstr "Mengunggah {done} dari {total}"
-
-#: src/settings_window/status_poll.rs:289
-#: src/settings_window/status_poll.rs:295
-msgid "Up to date"
-msgstr "Mutakhir"
 
 #: src/settings_window/status_poll.rs:292
 #, rust-format
@@ -8125,11 +8221,37 @@ msgstr "Pengaturan - Koneksi server dan folder pantauan"
 msgid "Status page with sync health dashboard"
 msgstr "Halaman status dengan dasbor kesehatan sinkronisasi"
 
+#~ msgid "Run queue"
+#~ msgstr "Jalankan antrean"
+
+#~ msgid "Queue actions"
+#~ msgstr "Tindakan antrean"
+
 #, rust-format
-#~ msgid ""
-#~ "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-#~ msgstr ""
-#~ "Aktif {active} · Menunggu {waiting} · Gagal {failed} · Tertunda {delayed}"
+#~ msgid "{free} available ({pct}%)"
+#~ msgstr "{free} tersedia ({pct}%)"
+
+#~ msgid "Maintenance mode active"
+#~ msgstr "Mode pemeliharaan aktif"
+
+#~ msgid "Background Queues"
+#~ msgstr "Antrean Latar Belakang"
+
+#, rust-format
+#~ msgid "Active {n}"
+#~ msgstr "Aktif {n}"
+
+#, rust-format
+#~ msgid "Waiting {n}"
+#~ msgstr "Menunggu {n}"
+
+#, rust-format
+#~ msgid "Failed {n}"
+#~ msgstr "Gagal {n}"
+
+#, rust-format
+#~ msgid "Done {n}"
+#~ msgstr "Selesai {n}"
 
 #~ msgid "Make new keys in Immich's web app."
 #~ msgstr "Buat kunci baru di aplikasi web Immich."

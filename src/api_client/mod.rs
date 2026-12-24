@@ -18,8 +18,8 @@ pub use account::{Account, ApiKey, Session};
 mod admin;
 pub use admin::users::{AdminUser, AdminUserCreate};
 pub use admin::{
-    DatabaseBackup, ExternalLibrary, IntegritySummary, LibraryDraft, MaintenanceStatus, QueueInfo,
-    ServerStorage,
+    DatabaseBackup, ExternalLibrary, IntegrityItem, IntegritySummary, LibraryDraft,
+    MaintenanceStatus, QueueInfo, ServerStorage, VersionCheckState,
 };
 mod activities;
 pub use activities::{Activity, ActivityKind, ActivityStatistics, NewActivity};

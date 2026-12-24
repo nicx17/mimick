@@ -1,4 +1,4 @@
-//! Server Management → Users: search, create, edit, delete/force-delete, and restore.
+//! Server Management → Users tab: search, create, edit, delete/force-delete, and restore.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -20,21 +20,24 @@ mod editor;
 #[derive(Clone)]
 pub(super) struct UsersState {
     pub(super) ui: Rc<LibraryWindowUi>,
-    pub(super) dialog: libadwaita::PreferencesDialog,
     pub(super) list: gtk::ListBox,
     search: gtk::SearchEntry,
     show_deleted: gtk::ToggleButton,
     users: Rc<RefCell<Vec<AdminUser>>>,
 }
 
-pub(super) fn page(
-    ui: &Rc<LibraryWindowUi>,
-    dialog: &libadwaita::PreferencesDialog,
-) -> libadwaita::PreferencesPage {
-    let page = libadwaita::PreferencesPage::builder()
-        .title(gettext("Users"))
-        .icon_name("system-users-symbolic")
-        .build();
+pub(super) struct UsersTab {
+    pub(super) root: gtk::ScrolledWindow,
+    state: UsersState,
+}
+
+impl UsersTab {
+    pub(super) fn reload(&self) {
+        reload(&self.state);
+    }
+}
+
+pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> UsersTab {
     let (header, search, show_deleted, add) = build_controls();
     let list = boxed_list();
     let group = libadwaita::PreferencesGroup::builder()
@@ -43,19 +46,33 @@ pub(super) fn page(
         .build();
     group.add(&search);
     group.add(&list);
-    page.add(&group);
+    let content = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .margin_top(16)
+        .margin_bottom(24)
+        .margin_start(12)
+        .margin_end(12)
+        .build();
+    content.append(&group);
+    let clamp = libadwaita::Clamp::builder()
+        .maximum_size(1040)
+        .child(&content)
+        .build();
+    let root = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .vexpand(true)
+        .child(&clamp)
+        .build();
     list.append(&note_row(&gettext("Loading…")));
     let state = UsersState {
         ui: ui.clone(),
-        dialog: dialog.clone(),
         list,
         search,
         show_deleted,
         users: Rc::default(),
     };
     wire(&state, &add);
-    reload(&state);
-    page
+    UsersTab { root, state }
 }
 
 fn build_controls() -> (
@@ -219,7 +236,7 @@ fn restore_user(state: &UsersState, id: &str) {
     glib::MainContext::default().spawn_local(async move {
         match state.ui.ctx.api_client.restore_admin_user(&id).await {
             Ok(_) => reload(&state),
-            Err(err) => show_error(&state.dialog, &gettext("Could Not Restore User"), &err),
+            Err(err) => show_error(&state.ui.window, &gettext("Could Not Restore User"), &err),
         }
     });
 }
@@ -233,7 +250,7 @@ fn confirm_delete(state: &UsersState, user: &AdminUser, force: bool) {
         gettext("This schedules the user for deletion. You can restore them before cleanup runs.")
     };
     confirm(
-        &state.dialog,
+        &state.ui.window,
         &fill(gettext("Delete {name}?"), &[("name", &name)]),
         &body,
         &gettext("Delete"),
@@ -243,7 +260,9 @@ fn confirm_delete(state: &UsersState, user: &AdminUser, force: bool) {
             glib::MainContext::default().spawn_local(async move {
                 match state.ui.ctx.api_client.delete_admin_user(&id, force).await {
                     Ok(()) => reload(&state),
-                    Err(err) => show_error(&state.dialog, &gettext("Could Not Delete User"), &err),
+                    Err(err) => {
+                        show_error(&state.ui.window, &gettext("Could Not Delete User"), &err)
+                    }
                 }
             });
         },

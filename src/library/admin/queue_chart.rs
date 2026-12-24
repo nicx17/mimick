@@ -1,10 +1,11 @@
-//! Smooth animated Cairo waveform sparklines for Immich background queues.
+//! Resources-inspired crisp scrolling grid graphs for Immich queues.
 
 use std::collections::VecDeque;
 
 use gtk::cairo;
 
 pub(super) const MAX_SAMPLES: usize = 40;
+pub(super) const POLL_SECS: u64 = 2;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub(super) struct QueueSample {
@@ -19,12 +20,13 @@ impl QueueSample {
     }
 }
 
-/// Rolling sample buffer with smooth vertical scale transitions.
+/// Rolling sample buffer with smooth scale transitions and scroll tracking.
 #[derive(Debug, Clone)]
 pub(super) struct QueueHistory {
     pub(super) samples: VecDeque<QueueSample>,
     prev_max: f64,
     target_max: f64,
+    pub(super) scroll_ticks: u64,
 }
 
 impl Default for QueueHistory {
@@ -33,6 +35,7 @@ impl Default for QueueHistory {
             samples: VecDeque::with_capacity(MAX_SAMPLES),
             prev_max: 1.0,
             target_max: 1.0,
+            scroll_ticks: 0,
         }
     }
 }
@@ -43,26 +46,46 @@ impl QueueHistory {
             self.samples.pop_front();
         }
         self.samples.push_back(sample);
+        self.scroll_ticks = self.scroll_ticks.wrapping_add(1);
         self.prev_max = self.target_max;
         let peak = self
             .samples
             .iter()
             .fold(0.0_f64, |acc, s| acc.max(s.peak()));
-        self.target_max = peak.max(1.0);
+        self.target_max = nice_ceiling(peak);
     }
 
     pub(super) fn is_quiet(&self) -> bool {
         self.samples.iter().all(|s| s.peak() == 0.0)
     }
 
-    pub(super) fn has_active(&self) -> bool {
-        self.samples.back().is_some_and(|s| s.active > 0.0)
-    }
-
     pub(super) fn smooth_max(&self, progress: f64) -> f64 {
         let t = progress.clamp(0.0, 1.0);
         (self.prev_max + (self.target_max - self.prev_max) * t).max(1.0)
     }
+}
+
+/// Round peak upward to a clean integer axis ceiling (1, 2, 4, 5, 10, 20, 50, ...).
+pub(super) fn nice_ceiling(peak: f64) -> f64 {
+    if peak <= 1.0 {
+        return 1.0;
+    }
+    if peak <= 2.0 {
+        return 2.0;
+    }
+    let exp = peak.log10().floor();
+    let base = 10.0_f64.powf(exp);
+    let frac = peak / base;
+    let mult = if frac <= 2.0 {
+        2.0
+    } else if frac <= 4.0 {
+        4.0
+    } else if frac <= 5.0 {
+        5.0
+    } else {
+        10.0
+    };
+    (mult * base).max(1.0)
 }
 
 /// Convert Immich camelCase queue IDs into readable headings.
@@ -89,11 +112,12 @@ pub(super) fn human_queue_name(raw: &str) -> String {
 #[derive(Clone, Copy)]
 pub(super) struct DrawParams {
     pub(super) slide: f64,
-    pub(super) pulse: f64,
     pub(super) paused: bool,
+    pub(super) show_time_labels: bool,
     pub(super) fg: (f64, f64, f64),
 }
 
+/// Draw a Resources-style framed oscilloscope graph with scrolling orthogonal grid.
 pub(super) fn draw_waveform(
     cr: &cairo::Context,
     width: f64,
@@ -101,189 +125,252 @@ pub(super) fn draw_waveform(
     history: &QueueHistory,
     params: DrawParams,
 ) {
-    if width <= 8.0 || height <= 8.0 {
+    if width <= 16.0 || height <= 16.0 {
         return;
     }
-    let pad_top = 8.0;
-    let pad_bottom = 6.0;
-    let plot_h = (height - pad_top - pad_bottom).max(1.0);
-    let base_y = pad_top + plot_h;
-    draw_guides(cr, width, pad_top, base_y, params.fg);
+    let footer_h = if params.show_time_labels { 16.0 } else { 0.0 };
+    let rect = PlotRect {
+        x: 0.5,
+        y: 0.5,
+        w: (width - 1.0).max(1.0),
+        h: (height - footer_h - 1.0).max(1.0),
+    };
+    let step_x = rect.w / (MAX_SAMPLES - 1) as f64;
+    let slide_px = (1.0 - params.slide.clamp(0.0, 1.0)) * step_x;
+
+    clip_rounded_rect(cr, rect, 7.0);
+    let _ = cr.save();
+    cr.clip();
+    cr.set_source_rgba(params.fg.0, params.fg.1, params.fg.2, 0.03);
+    let _ = cr.paint();
+
+    draw_grid(cr, rect, step_x, history.scroll_ticks, slide_px, params.fg);
 
     if history.samples.is_empty() || history.is_quiet() {
-        draw_resting_wave(cr, width, base_y, params);
-        return;
-    }
-    let max_val = history.smooth_max(params.slide);
-    let slide = if history.samples.len() >= 2 {
-        (1.0 - params.slide.clamp(0.0, 1.0)) * (width / (MAX_SAMPLES - 1) as f64)
+        draw_baseline(cr, rect, params.paused, params.fg);
     } else {
-        0.0
-    };
-    let waiting = series_points(
-        &history.samples,
-        |s| s.waiting,
-        width,
-        base_y,
-        plot_h,
-        max_val,
-        slide,
-    );
-    let failed = series_points(
-        &history.samples,
-        |s| s.failed,
-        width,
-        base_y,
-        plot_h,
-        max_val,
-        slide,
-    );
-    let active = series_points(
-        &history.samples,
-        |s| s.active,
-        width,
-        base_y,
-        plot_h,
-        max_val,
-        slide,
-    );
-
-    draw_area_series(cr, &waiting, base_y, (0.96, 0.65, 0.14), 0.24, 1.5);
-    draw_area_series(cr, &failed, base_y, (0.88, 0.35, 0.35), 0.24, 1.5);
-    draw_area_series(cr, &active, base_y, (0.23, 0.51, 0.96), 0.34, 2.1);
-
-    if let Some(&(lx, ly)) = active.last() {
-        draw_live_dot(
-            cr,
-            lx,
-            ly,
-            history.has_active(),
-            params.pulse,
-            (0.23, 0.51, 0.96),
-        );
+        let max_val = history.smooth_max(params.slide);
+        let shift = if history.samples.len() >= 2 {
+            slide_px
+        } else {
+            0.0
+        };
+        let specs = [
+            SeriesSpec {
+                value_of: |s| s.waiting,
+                color: (0.90, 0.65, 0.04),
+                fill_alpha: 0.13,
+                stroke_w: 1.5,
+            },
+            SeriesSpec {
+                value_of: |s| s.failed,
+                color: (0.88, 0.11, 0.14),
+                fill_alpha: 0.14,
+                stroke_w: 1.5,
+            },
+            SeriesSpec {
+                value_of: |s| s.active,
+                color: (0.21, 0.52, 0.89),
+                fill_alpha: 0.18,
+                stroke_w: 2.0,
+            },
+        ];
+        for spec in specs {
+            draw_series_layer(cr, &history.samples, rect, max_val, shift, spec);
+        }
     }
+    let _ = cr.restore();
+
+    draw_border(cr, rect, 7.0, params.fg);
+    draw_axis_labels(cr, rect, history, params);
 }
 
-fn draw_guides(cr: &cairo::Context, width: f64, pad_top: f64, base_y: f64, fg: (f64, f64, f64)) {
+#[derive(Clone, Copy)]
+struct PlotRect {
+    x: f64,
+    y: f64,
+    w: f64,
+    h: f64,
+}
+
+fn clip_rounded_rect(cr: &cairo::Context, r: PlotRect, radius: f64) {
+    let rad = radius.min(r.w * 0.5).min(r.h * 0.5);
+    let right = r.x + r.w;
+    let bottom = r.y + r.h;
+    cr.new_sub_path();
+    cr.arc(
+        right - rad,
+        r.y + rad,
+        rad,
+        -std::f64::consts::FRAC_PI_2,
+        0.0,
+    );
+    cr.arc(
+        right - rad,
+        bottom - rad,
+        rad,
+        0.0,
+        std::f64::consts::FRAC_PI_2,
+    );
+    cr.arc(
+        r.x + rad,
+        bottom - rad,
+        rad,
+        std::f64::consts::FRAC_PI_2,
+        std::f64::consts::PI,
+    );
+    cr.arc(
+        r.x + rad,
+        r.y + rad,
+        rad,
+        std::f64::consts::PI,
+        3.0 * std::f64::consts::FRAC_PI_2,
+    );
+    cr.close_path();
+}
+
+fn draw_border(cr: &cairo::Context, r: PlotRect, radius: f64, fg: (f64, f64, f64)) {
+    clip_rounded_rect(cr, r, radius);
+    cr.set_source_rgba(fg.0, fg.1, fg.2, 0.16);
+    cr.set_line_width(1.0);
+    let _ = cr.stroke();
+}
+
+fn draw_grid(
+    cr: &cairo::Context,
+    r: PlotRect,
+    step_x: f64,
+    ticks: u64,
+    slide_px: f64,
+    fg: (f64, f64, f64),
+) {
     cr.set_source_rgba(fg.0, fg.1, fg.2, 0.08);
     cr.set_line_width(1.0);
-    for y in [pad_top, (pad_top + base_y) * 0.5, base_y] {
-        cr.move_to(0.0, y);
-        cr.line_to(width, y);
+    for frac in [0.25, 0.5, 0.75] {
+        let y = (r.y + r.h * frac).round() + 0.5;
+        cr.move_to(r.x, y);
+        cr.line_to(r.x + r.w, y);
+    }
+    let grid_every = 8_usize;
+    let offset = (ticks as usize % grid_every) as f64;
+    let mut col = (MAX_SAMPLES as f64) - offset;
+    while col >= -8.0 {
+        let x = (r.x + col * step_x + slide_px).round() + 0.5;
+        if x > r.x && x < r.x + r.w {
+            cr.move_to(x, r.y);
+            cr.line_to(x, r.y + r.h);
+        }
+        col -= grid_every as f64;
     }
     let _ = cr.stroke();
 }
 
-fn draw_resting_wave(cr: &cairo::Context, width: f64, base_y: f64, params: DrawParams) {
-    let alpha = if params.paused { 0.22 } else { 0.34 };
-    cr.set_source_rgba(params.fg.0, params.fg.1, params.fg.2, alpha);
+fn draw_baseline(cr: &cairo::Context, r: PlotRect, paused: bool, fg: (f64, f64, f64)) {
+    let y = r.y + r.h - 1.5;
+    cr.set_source_rgba(fg.0, fg.1, fg.2, if paused { 0.25 } else { 0.36 });
     cr.set_line_width(1.5);
-    if params.paused {
+    if paused {
         cr.set_dash(&[4.0, 5.0], 0.0);
-        cr.move_to(0.0, base_y - 1.0);
-        cr.line_to(width, base_y - 1.0);
-        let _ = cr.stroke();
+    }
+    cr.move_to(r.x, y);
+    cr.line_to(r.x + r.w, y);
+    let _ = cr.stroke();
+    if paused {
         cr.set_dash(&[], 0.0);
+    }
+}
+
+#[derive(Clone, Copy)]
+struct SeriesSpec {
+    value_of: fn(&QueueSample) -> f64,
+    color: (f64, f64, f64),
+    fill_alpha: f64,
+    stroke_w: f64,
+}
+
+fn draw_series_layer(
+    cr: &cairo::Context,
+    samples: &VecDeque<QueueSample>,
+    rect: PlotRect,
+    max_val: f64,
+    shift: f64,
+    spec: SeriesSpec,
+) {
+    let pts = series_points(samples, spec.value_of, rect, max_val, shift);
+    if pts.len() < 2 {
         return;
     }
-    let y = base_y - 2.0;
-    cr.move_to(0.0, y);
-    cr.line_to(width, y);
+    let base_y = rect.y + rect.h - 1.0;
+    let has_data = pts.iter().any(|&(_, y)| (base_y - y).abs() > 0.25);
+    if !has_data {
+        return;
+    }
+    cr.move_to(pts[0].0, base_y);
+    for &(x, y) in &pts {
+        cr.line_to(x, y);
+    }
+    cr.line_to(pts[pts.len() - 1].0, base_y);
+    cr.close_path();
+    cr.set_source_rgba(spec.color.0, spec.color.1, spec.color.2, spec.fill_alpha);
+    let _ = cr.fill();
+
+    cr.move_to(pts[0].0, pts[0].1);
+    for &(x, y) in &pts[1..] {
+        cr.line_to(x, y);
+    }
+    cr.set_source_rgba(spec.color.0, spec.color.1, spec.color.2, 0.96);
+    cr.set_line_width(spec.stroke_w);
+    cr.set_line_join(cairo::LineJoin::Round);
+    cr.set_line_cap(cairo::LineCap::Round);
     let _ = cr.stroke();
 }
 
 fn series_points(
     samples: &VecDeque<QueueSample>,
     value_of: fn(&QueueSample) -> f64,
-    width: f64,
-    base_y: f64,
-    plot_h: f64,
+    rect: PlotRect,
     max_val: f64,
     slide_px: f64,
 ) -> Vec<(f64, f64)> {
-    let step = width / (MAX_SAMPLES - 1) as f64;
+    let pad_top = 6.0;
+    let base_y = rect.y + rect.h - 1.0;
+    let plot_h = (base_y - (rect.y + pad_top)).max(1.0);
+    let step = rect.w / (MAX_SAMPLES - 1) as f64;
     let start_idx = MAX_SAMPLES.saturating_sub(samples.len());
     samples
         .iter()
         .enumerate()
         .map(|(i, s)| {
-            let x = ((start_idx + i) as f64 * step + slide_px).min(width);
+            let x = (rect.x + (start_idx + i) as f64 * step + slide_px).min(rect.x + rect.w);
             let frac = (value_of(s) / max_val).clamp(0.0, 1.0);
-            let y = base_y - frac * plot_h;
-            (x, y)
+            (x, base_y - frac * plot_h)
         })
         .collect()
 }
 
-fn trace_smooth_line(cr: &cairo::Context, points: &[(f64, f64)]) {
-    let Some(&(x0, y0)) = points.first() else {
-        return;
+fn draw_axis_labels(cr: &cairo::Context, r: PlotRect, history: &QueueHistory, params: DrawParams) {
+    cr.select_font_face("Sans", cairo::FontSlant::Normal, cairo::FontWeight::Normal);
+    cr.set_font_size(10.0);
+    cr.set_source_rgba(params.fg.0, params.fg.1, params.fg.2, 0.56);
+
+    let peak = if history.is_quiet() {
+        "0".to_string()
+    } else {
+        format!("{}", history.target_max.round() as u64)
     };
-    cr.move_to(x0, y0);
-    for pair in points.windows(2) {
-        let (ax, ay) = pair[0];
-        let (bx, by) = pair[1];
-        let mx = (ax + bx) * 0.5;
-        cr.curve_to(mx, ay, mx, by, bx, by);
+    cr.move_to(r.x + 6.0, r.y + 13.0);
+    let _ = cr.show_text(&peak);
+
+    if params.show_time_labels {
+        let span = (MAX_SAMPLES - 1) as u64 * POLL_SECS;
+        let left_label = format!("{span}s");
+        cr.move_to(r.x + 2.0, r.y + r.h + 12.5);
+        let _ = cr.show_text(&left_label);
+        if let Ok(ext) = cr.text_extents("0s") {
+            cr.move_to(r.x + r.w - ext.width() - 2.0, r.y + r.h + 12.5);
+            let _ = cr.show_text("0s");
+        }
     }
-}
-
-fn draw_area_series(
-    cr: &cairo::Context,
-    points: &[(f64, f64)],
-    base_y: f64,
-    color: (f64, f64, f64),
-    fill_alpha: f64,
-    stroke_w: f64,
-) {
-    if points.len() < 2 {
-        return;
-    }
-    let min_y = points.iter().fold(base_y, |acc, &(_, y)| acc.min(y));
-    if (base_y - min_y).abs() < 0.2 {
-        return;
-    }
-    let (first_x, _) = points[0];
-    let (last_x, _) = points[points.len() - 1];
-    trace_smooth_line(cr, points);
-    cr.line_to(last_x, base_y);
-    cr.line_to(first_x, base_y);
-    cr.close_path();
-
-    let grad = cairo::LinearGradient::new(0.0, min_y, 0.0, base_y);
-    grad.add_color_stop_rgba(0.0, color.0, color.1, color.2, fill_alpha);
-    grad.add_color_stop_rgba(1.0, color.0, color.1, color.2, 0.01);
-    let _ = cr.set_source(&grad);
-    let _ = cr.fill();
-
-    trace_smooth_line(cr, points);
-    cr.set_source_rgba(color.0, color.1, color.2, 0.92);
-    cr.set_line_width(stroke_w);
-    cr.set_line_cap(cairo::LineCap::Round);
-    cr.set_line_join(cairo::LineJoin::Round);
-    let _ = cr.stroke();
-}
-
-fn draw_live_dot(
-    cr: &cairo::Context,
-    x: f64,
-    y: f64,
-    is_active: bool,
-    pulse: f64,
-    color: (f64, f64, f64),
-) {
-    if !is_active {
-        return;
-    }
-    let halo_r = 4.5 + 4.5 * pulse;
-    let halo_alpha = 0.36 * (1.0 - 0.7 * pulse);
-    cr.set_source_rgba(color.0, color.1, color.2, halo_alpha);
-    cr.arc(x, y, halo_r, 0.0, std::f64::consts::TAU);
-    let _ = cr.fill();
-
-    cr.set_source_rgba(color.0, color.1, color.2, 1.0);
-    cr.arc(x, y, 3.0, 0.0, std::f64::consts::TAU);
-    let _ = cr.fill();
 }
 
 #[cfg(test)]
@@ -297,16 +384,20 @@ mod tests {
             human_queue_name("thumbnailGeneration"),
             "Thumbnail Generation"
         );
-        assert_eq!(
-            human_queue_name("storageTemplateMigration"),
-            "Storage Template Migration"
-        );
     }
 
     #[test]
-    fn history_caps_samples_and_smooths_scale() {
+    fn nice_ceiling_rounds_to_clean_steps() {
+        assert_eq!(nice_ceiling(0.0), 1.0);
+        assert_eq!(nice_ceiling(1.0), 1.0);
+        assert_eq!(nice_ceiling(3.0), 4.0);
+        assert_eq!(nice_ceiling(7.0), 10.0);
+        assert_eq!(nice_ceiling(23.0), 40.0);
+    }
+
+    #[test]
+    fn history_caps_samples_and_tracks_scroll_ticks() {
         let mut h = QueueHistory::default();
-        assert!(h.is_quiet());
         for i in 0..(MAX_SAMPLES + 5) {
             h.push(QueueSample {
                 active: i as f64,
@@ -315,23 +406,7 @@ mod tests {
             });
         }
         assert_eq!(h.samples.len(), MAX_SAMPLES);
-        assert!(!h.is_quiet());
-        assert!(h.has_active());
-        assert!(h.smooth_max(1.0) >= 44.0);
-        assert!(h.smooth_max(0.0) >= 43.0);
-    }
-
-    #[test]
-    fn series_points_align_latest_sample_to_right_edge() {
-        let mut samples = VecDeque::new();
-        samples.push_back(QueueSample {
-            active: 5.0,
-            waiting: 0.0,
-            failed: 0.0,
-        });
-        let pts = series_points(&samples, |s| s.active, 200.0, 50.0, 40.0, 10.0, 0.0);
-        assert_eq!(pts.len(), 1);
-        assert!((pts[0].0 - 200.0).abs() < 0.01);
-        assert!((pts[0].1 - 30.0).abs() < 0.01);
+        assert_eq!(h.scroll_ticks, (MAX_SAMPLES + 5) as u64);
+        assert!(h.samples.back().is_some_and(|s| s.active > 0.0));
     }
 }

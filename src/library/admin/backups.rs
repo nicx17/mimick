@@ -1,4 +1,4 @@
-//! Server Management → Database Backups: list, trigger, download, and delete.
+//! Server Management → Database Backups tab: list, trigger, download, and delete.
 
 use std::rc::Rc;
 
@@ -12,14 +12,19 @@ use crate::library::LibraryWindowUi;
 
 use super::{boxed_list, confirm, format_bytes, note_row, show_error};
 
-pub(super) fn page(
-    ui: &Rc<LibraryWindowUi>,
-    dialog: &libadwaita::PreferencesDialog,
-) -> libadwaita::PreferencesPage {
-    let page = libadwaita::PreferencesPage::builder()
-        .title(gettext("Backups"))
-        .icon_name("drive-harddisk-symbolic")
-        .build();
+pub(super) struct BackupsTab {
+    pub(super) root: gtk::ScrolledWindow,
+    ui: Rc<LibraryWindowUi>,
+    list: gtk::ListBox,
+}
+
+impl BackupsTab {
+    pub(super) fn reload(&self) {
+        reload(self.ui.clone(), self.list.clone());
+    }
+}
+
+pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> BackupsTab {
     let create = gtk::Button::builder()
         .label(gettext("Back Up Now"))
         .valign(gtk::Align::Center)
@@ -30,33 +35,52 @@ pub(super) fn page(
         .header_suffix(&create)
         .build();
     group.add(&list);
-    page.add(&group);
+    let content = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .margin_top(16)
+        .margin_bottom(24)
+        .margin_start(12)
+        .margin_end(12)
+        .build();
+    content.append(&group);
+    let clamp = libadwaita::Clamp::builder()
+        .maximum_size(1040)
+        .child(&content)
+        .build();
+    let root = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .vexpand(true)
+        .child(&clamp)
+        .build();
     list.append(&note_row(&gettext("Loading…")));
-    let (ui_c, dlg_c, list_c) = (ui.clone(), dialog.clone(), list.clone());
+    let (ui_c, list_c) = (ui.clone(), list.clone());
     create.connect_clicked(move |_| {
-        let (ui, dlg, list) = (ui_c.clone(), dlg_c.clone(), list_c.clone());
+        let (ui, list) = (ui_c.clone(), list_c.clone());
         glib::MainContext::default().spawn_local(async move {
             match ui.ctx.api_client.create_manual_job("backup-database").await {
                 Ok(()) => {
                     ui.toasts
                         .add_toast(libadwaita::Toast::new(&gettext("Database backup queued")));
-                    reload(ui, dlg, list);
+                    reload(ui, list);
                 }
-                Err(err) => show_error(&dlg, &gettext("Could Not Start Backup"), &err),
+                Err(err) => show_error(&ui.window, &gettext("Could Not Start Backup"), &err),
             }
         });
     });
-    reload(ui.clone(), dialog.clone(), list);
-    page
+    BackupsTab {
+        root,
+        ui: ui.clone(),
+        list,
+    }
 }
 
-fn reload(ui: Rc<LibraryWindowUi>, dialog: libadwaita::PreferencesDialog, list: gtk::ListBox) {
+fn reload(ui: Rc<LibraryWindowUi>, list: gtk::ListBox) {
     glib::MainContext::default().spawn_local(async move {
         match ui.ctx.api_client.fetch_database_backups().await {
             Ok(backups) => {
                 list.remove_all();
                 for backup in &backups {
-                    list.append(&backup_row(&ui, &dialog, &list, backup));
+                    list.append(&backup_row(&ui, &list, backup));
                 }
                 if backups.is_empty() {
                     list.append(&note_row(&gettext("No database backups found.")));
@@ -72,7 +96,6 @@ fn reload(ui: Rc<LibraryWindowUi>, dialog: libadwaita::PreferencesDialog, list: 
 
 fn backup_row(
     ui: &Rc<LibraryWindowUi>,
-    dialog: &libadwaita::PreferencesDialog,
     list: &gtk::ListBox,
     backup: &DatabaseBackup,
 ) -> libadwaita::ActionRow {
@@ -92,40 +115,31 @@ fn backup_row(
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui_dl, dlg_dl, name_dl) = (ui.clone(), dialog.clone(), backup.filename.clone());
-    dl.connect_clicked(move |_| save_backup(ui_dl.clone(), dlg_dl.clone(), name_dl.clone()));
+    let (ui_dl, name_dl) = (ui.clone(), backup.filename.clone());
+    dl.connect_clicked(move |_| save_backup(ui_dl.clone(), name_dl.clone()));
     let del = gtk::Button::builder()
         .icon_name("user-trash-symbolic")
         .tooltip_text(gettext("Delete backup"))
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui_del, dlg_del, list_del, name_del) = (
-        ui.clone(),
-        dialog.clone(),
-        list.clone(),
-        backup.filename.clone(),
-    );
+    let (ui_del, list_del, name_del) = (ui.clone(), list.clone(), backup.filename.clone());
     del.connect_clicked(move |_| {
-        let (ui_c, dlg_c, list_c, name) = (
-            ui_del.clone(),
-            dlg_del.clone(),
-            list_del.clone(),
-            name_del.clone(),
-        );
+        let (ui_c, list_c, name) = (ui_del.clone(), list_del.clone(), name_del.clone());
         confirm(
-            &dlg_del,
+            &ui_del.window,
             &fill(gettext("Delete {name}?"), &[("name", &name_del)]),
             &gettext("This database backup will be permanently removed."),
             &gettext("Delete"),
             true,
             move || {
-                let (ui, dlg, list, name) =
-                    (ui_c.clone(), dlg_c.clone(), list_c.clone(), name.clone());
+                let (ui, list, name) = (ui_c.clone(), list_c.clone(), name.clone());
                 glib::MainContext::default().spawn_local(async move {
                     match ui.ctx.api_client.delete_database_backups(&[name]).await {
-                        Ok(()) => reload(ui, dlg, list),
-                        Err(err) => show_error(&dlg, &gettext("Could Not Delete Backup"), &err),
+                        Ok(()) => reload(ui, list),
+                        Err(err) => {
+                            show_error(&ui.window, &gettext("Could Not Delete Backup"), &err)
+                        }
                     }
                 });
             },
@@ -136,7 +150,7 @@ fn backup_row(
     row
 }
 
-fn save_backup(ui: Rc<LibraryWindowUi>, dialog: libadwaita::PreferencesDialog, filename: String) {
+fn save_backup(ui: Rc<LibraryWindowUi>, filename: String) {
     let picker = gtk::FileDialog::builder()
         .title(gettext("Save Database Backup"))
         .initial_name(&filename)
@@ -149,18 +163,20 @@ fn save_backup(ui: Rc<LibraryWindowUi>, dialog: libadwaita::PreferencesDialog, f
         let Some(path) = target.path() else {
             return;
         };
-        let (ui, dlg, filename) = (ui.clone(), dialog.clone(), filename.clone());
+        let (ui, filename) = (ui.clone(), filename.clone());
         glib::MainContext::default().spawn_local(async move {
             match ui.ctx.api_client.download_database_backup(&filename).await {
                 Ok(bytes) => match tokio::fs::write(&path, bytes).await {
                     Ok(()) => ui
                         .toasts
                         .add_toast(libadwaita::Toast::new(&gettext("Backup saved"))),
-                    Err(err) => {
-                        show_error(&dlg, &gettext("Could Not Save Backup"), &err.to_string())
-                    }
+                    Err(err) => show_error(
+                        &ui.window,
+                        &gettext("Could Not Save Backup"),
+                        &err.to_string(),
+                    ),
                 },
-                Err(err) => show_error(&dlg, &gettext("Could Not Download Backup"), &err),
+                Err(err) => show_error(&ui.window, &gettext("Could Not Download Backup"), &err),
             }
         });
     });

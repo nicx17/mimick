@@ -1,4 +1,4 @@
-//! Server Management → Queues & Jobs: live animated waveform cards and manual jobs.
+//! Server Management → Queues & Jobs: Resources-style hero monitor, grid, and manual jobs.
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -13,10 +13,9 @@ use crate::api_client::QueueInfo;
 use crate::i18n::{fill, gettext_noop};
 use crate::library::LibraryWindowUi;
 
-use super::queue_card::QueueCard;
+use super::queue_card::{HeroMonitor, QueueCard};
+use super::queue_chart::POLL_SECS;
 use super::{boxed_list, confirm, error_row, note_row, show_error};
-
-const POLL_SECS: u64 = 2;
 
 const MANUAL_JOBS: [(&str, &str); 8] = [
     ("backup-database", gettext_noop("Backup Database")),
@@ -41,59 +40,91 @@ const MANUAL_JOBS: [(&str, &str); 8] = [
 #[derive(Clone)]
 pub(super) struct QueuesState {
     pub(super) ui: Rc<LibraryWindowUi>,
-    pub(super) dialog: libadwaita::PreferencesDialog,
-    pub(super) container: gtk::Box,
+    pub(super) grid: gtk::FlowBox,
+    hero: Rc<HeroMonitor>,
     status_list: gtk::ListBox,
     cards: Rc<RefCell<HashMap<String, QueueCard>>>,
     pub(super) slide: Rc<Cell<f64>>,
-    pub(super) pulse: Rc<Cell<f64>>,
     slide_anim: Rc<RefCell<Option<libadwaita::TimedAnimation>>>,
-    pulse_anim: Rc<RefCell<Option<libadwaita::TimedAnimation>>>,
     poll_source: Rc<RefCell<Option<glib::SourceId>>>,
     live_toggle: gtk::ToggleButton,
 }
 
-pub(super) fn page(
-    ui: &Rc<LibraryWindowUi>,
-    dialog: &libadwaita::PreferencesDialog,
-) -> libadwaita::PreferencesPage {
-    let page = libadwaita::PreferencesPage::builder()
-        .title(gettext("Queues"))
-        .icon_name("view-refresh-symbolic")
-        .build();
+pub(super) struct QueuesTab {
+    pub(super) root: gtk::ScrolledWindow,
+    state: QueuesState,
+}
+
+impl QueuesTab {
+    pub(super) fn set_active(&self, active: bool) {
+        if active {
+            reload(&self.state);
+            start_polling(&self.state);
+        } else {
+            stop_polling(&self.state);
+        }
+    }
+}
+
+pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> QueuesTab {
     let (header, live_toggle, refresh) = build_header_controls();
     let status_list = boxed_list();
     status_list.append(&note_row(&gettext("Loading…")));
-    let container = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(10)
+    let slide = Rc::new(Cell::new(1.0));
+    let hero = Rc::new(HeroMonitor::build(&slide));
+    let grid = gtk::FlowBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .homogeneous(true)
+        .min_children_per_line(1)
+        .max_children_per_line(2)
+        .column_spacing(12)
+        .row_spacing(12)
         .build();
     let queues_group = libadwaita::PreferencesGroup::builder()
-        .title(gettext("Background Queues"))
+        .title(gettext("System Activity"))
         .description(gettext("Live throughput sampled every 2 seconds."))
         .header_suffix(&header)
         .build();
     queues_group.add(&status_list);
-    queues_group.add(&container);
-    page.add(&queues_group);
-    page.add(&build_manual_jobs(ui, dialog));
+    queues_group.add(&hero.root);
+    let list_group = libadwaita::PreferencesGroup::builder()
+        .title(gettext("Queues"))
+        .build();
+    list_group.add(&grid);
+    let content = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .spacing(20)
+        .margin_top(16)
+        .margin_bottom(24)
+        .margin_start(12)
+        .margin_end(12)
+        .build();
+    content.append(&queues_group);
+    content.append(&list_group);
+    content.append(&build_manual_jobs(ui));
+    let clamp = libadwaita::Clamp::builder()
+        .maximum_size(1040)
+        .child(&content)
+        .build();
+    let root = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .vexpand(true)
+        .child(&clamp)
+        .build();
     let state = QueuesState {
         ui: ui.clone(),
-        dialog: dialog.clone(),
-        container,
+        grid,
+        hero,
         status_list,
         cards: Rc::default(),
-        slide: Rc::new(Cell::new(1.0)),
-        pulse: Rc::new(Cell::new(0.0)),
+        slide,
         slide_anim: Rc::default(),
-        pulse_anim: Rc::default(),
         poll_source: Rc::default(),
         live_toggle,
     };
-    wire_controls(&state, &refresh);
-    reload(&state);
-    start_polling(&state);
-    page
+    let s_ref = state.clone();
+    refresh.connect_clicked(move |_| reload(&s_ref));
+    QueuesTab { root, state }
 }
 
 fn build_header_controls() -> (gtk::Box, gtk::ToggleButton, gtk::Button) {
@@ -119,33 +150,27 @@ fn build_header_controls() -> (gtk::Box, gtk::ToggleButton, gtk::Button) {
     (header, live, refresh)
 }
 
-fn wire_controls(state: &QueuesState, refresh: &gtk::Button) {
-    let s_ref = state.clone();
-    refresh.connect_clicked(move |_| reload(&s_ref));
-    let s_closed = state.clone();
-    state.dialog.connect_closed(move |_| {
-        if let Some(id) = s_closed.poll_source.borrow_mut().take() {
-            id.remove();
-        }
-        if let Some(anim) = s_closed.slide_anim.borrow_mut().take() {
-            anim.pause();
-        }
-        if let Some(anim) = s_closed.pulse_anim.borrow_mut().take() {
-            anim.pause();
-        }
-        s_closed.cards.borrow_mut().clear();
-    });
-}
-
 fn start_polling(state: &QueuesState) {
-    let weak = Rc::new(state.clone());
+    if state.poll_source.borrow().is_some() {
+        return;
+    }
+    let state_poll = state.clone();
     let source = glib::timeout_add_local(Duration::from_secs(POLL_SECS), move || {
-        if weak.live_toggle.is_active() {
-            reload(&weak);
+        if state_poll.live_toggle.is_active() {
+            reload(&state_poll);
         }
         glib::ControlFlow::Continue
     });
     *state.poll_source.borrow_mut() = Some(source);
+}
+
+fn stop_polling(state: &QueuesState) {
+    if let Some(id) = state.poll_source.borrow_mut().take() {
+        id.remove();
+    }
+    if let Some(anim) = state.slide_anim.borrow_mut().take() {
+        anim.pause();
+    }
 }
 
 pub(super) fn reload(state: &QueuesState) {
@@ -172,13 +197,10 @@ fn apply_queues(state: &QueuesState, queues: &[QueueInfo]) {
         return;
     }
     state.status_list.set_visible(false);
-    let mut any_active = false;
+    state.hero.update(queues);
     {
         let mut cards = state.cards.borrow_mut();
         for queue in queues {
-            if queue.statistics.active > 0 {
-                any_active = true;
-            }
             let card = cards
                 .entry(queue.name.clone())
                 .or_insert_with(|| QueueCard::build(state, queue));
@@ -186,118 +208,109 @@ fn apply_queues(state: &QueuesState, queues: &[QueueInfo]) {
         }
     }
     trigger_slide_animation(state);
-    sync_pulse_animation(state, any_active);
 }
 
 fn trigger_slide_animation(state: &QueuesState) {
     if let Some(prev) = state.slide_anim.borrow_mut().take() {
         prev.pause();
     }
-    let (slide, cards) = (state.slide.clone(), state.cards.clone());
+    let (slide, cards, hero) = (state.slide.clone(), state.cards.clone(), state.hero.clone());
     let target = libadwaita::CallbackAnimationTarget::new(move |value| {
         slide.set(value);
+        hero.canvas.queue_draw();
         for card in cards.borrow().values() {
             card.canvas.queue_draw();
         }
     });
     let anim = libadwaita::TimedAnimation::builder()
-        .widget(&state.container)
+        .widget(&state.grid)
         .value_from(0.0)
         .value_to(1.0)
-        .duration(850)
-        .easing(libadwaita::Easing::EaseOutCubic)
+        .duration((POLL_SECS * 1000) as u32)
+        .easing(libadwaita::Easing::Linear)
         .target(&target)
         .build();
     anim.play();
     *state.slide_anim.borrow_mut() = Some(anim);
 }
 
-fn sync_pulse_animation(state: &QueuesState, any_active: bool) {
-    if !any_active {
-        if let Some(anim) = state.pulse_anim.borrow_mut().take() {
-            anim.pause();
-        }
-        state.pulse.set(0.0);
-        return;
-    }
-    if state.pulse_anim.borrow().is_some() {
-        return;
-    }
-    let (pulse, cards, slide_anim) = (
-        state.pulse.clone(),
-        state.cards.clone(),
-        state.slide_anim.clone(),
-    );
-    let target = libadwaita::CallbackAnimationTarget::new(move |value| {
-        pulse.set(value);
-        let sliding = slide_anim
-            .borrow()
-            .as_ref()
-            .is_some_and(|a| a.state() == libadwaita::AnimationState::Playing);
-        if sliding {
-            return;
-        }
-        for card in cards.borrow().values() {
-            if card.history.borrow().has_active() {
-                card.canvas.queue_draw();
-            }
-        }
-    });
-    let anim = libadwaita::TimedAnimation::builder()
-        .widget(&state.container)
-        .value_from(0.0)
-        .value_to(1.0)
-        .duration(1400)
-        .easing(libadwaita::Easing::EaseInOutSine)
-        .repeat_count(0)
-        .alternate(true)
-        .target(&target)
-        .build();
-    anim.play();
-    *state.pulse_anim.borrow_mut() = Some(anim);
-}
-
-pub(super) fn empty_closure(
-    state: &QueuesState,
-    name: &str,
-    include_failed: bool,
-) -> impl Fn() + 'static {
+pub(super) fn toggle_pause(state: &QueuesState, name: &str, paused: bool) {
     let (state, name) = (state.clone(), name.to_string());
-    move || {
-        let (s_c, name_c) = (state.clone(), name.clone());
+    glib::MainContext::default().spawn_local(async move {
+        if let Err(err) = state
+            .ui
+            .ctx
+            .api_client
+            .set_queue_paused(&name, paused)
+            .await
+        {
+            show_error(&state.ui.window, &gettext("Could Not Update Queue"), &err);
+        }
+        reload(&state);
+    });
+}
+
+pub(super) fn trigger_start(state: &QueuesState, name: &str, force: bool) {
+    if force {
+        let (s_c, name_c) = (state.clone(), name.to_string());
         confirm(
-            &state.dialog,
-            &fill(gettext("Clear queue {name}?"), &[("name", &name)]),
-            &if include_failed {
-                gettext("This removes waiting and failed jobs in this queue.")
-            } else {
-                gettext("This removes waiting jobs in this queue.")
-            },
-            &gettext("Clear"),
+            &state.ui.window,
+            &fill(gettext("Run all {name} jobs?"), &[("name", name)]),
+            &gettext("This re-processes every item in this queue and may take a long time."),
+            &gettext("Run"),
             true,
-            move || {
-                let (state, name) = (s_c.clone(), name_c.clone());
-                glib::MainContext::default().spawn_local(async move {
-                    if let Err(err) = state
-                        .ui
-                        .ctx
-                        .api_client
-                        .empty_queue(&name, include_failed)
-                        .await
-                    {
-                        show_error(&state.dialog, &gettext("Could Not Clear Queue"), &err);
-                    }
-                    reload(&state);
-                });
-            },
+            move || spawn_start_job(&s_c, &name_c, true),
         );
+    } else {
+        spawn_start_job(state, name, false);
     }
 }
 
-fn build_manual_jobs(
-    ui: &Rc<LibraryWindowUi>,
-    dialog: &libadwaita::PreferencesDialog,
-) -> libadwaita::PreferencesGroup {
+fn spawn_start_job(state: &QueuesState, name: &str, force: bool) {
+    let (state, name) = (state.clone(), name.to_string());
+    glib::MainContext::default().spawn_local(async move {
+        match state.ui.ctx.api_client.start_queue_job(&name, force).await {
+            Ok(()) => state
+                .ui
+                .toasts
+                .add_toast(libadwaita::Toast::new(&gettext("Job queued"))),
+            Err(err) => show_error(&state.ui.window, &gettext("Could Not Start Job"), &err),
+        }
+        reload(&state);
+    });
+}
+
+pub(super) fn prompt_empty(state: &QueuesState, name: &str, include_failed: bool) {
+    let (s_c, name_c) = (state.clone(), name.to_string());
+    confirm(
+        &state.ui.window,
+        &fill(gettext("Clear queue {name}?"), &[("name", name)]),
+        &if include_failed {
+            gettext("This removes waiting and failed jobs in this queue.")
+        } else {
+            gettext("This removes waiting jobs in this queue.")
+        },
+        &gettext("Clear"),
+        true,
+        move || {
+            let (state, name) = (s_c.clone(), name_c.clone());
+            glib::MainContext::default().spawn_local(async move {
+                if let Err(err) = state
+                    .ui
+                    .ctx
+                    .api_client
+                    .empty_queue(&name, include_failed)
+                    .await
+                {
+                    show_error(&state.ui.window, &gettext("Could Not Clear Queue"), &err);
+                }
+                reload(&state);
+            });
+        },
+    );
+}
+
+fn build_manual_jobs(ui: &Rc<LibraryWindowUi>) -> libadwaita::PreferencesGroup {
     let group = libadwaita::PreferencesGroup::builder()
         .title(gettext("Manual Jobs"))
         .description(gettext(
@@ -309,15 +322,15 @@ fn build_manual_jobs(
             .label(gettext("Run"))
             .valign(gtk::Align::Center)
             .build();
-        let (ui_j, dlg_j) = (ui.clone(), dialog.clone());
+        let ui_j = ui.clone();
         run.connect_clicked(move |_| {
-            let (ui, dlg) = (ui_j.clone(), dlg_j.clone());
+            let ui = ui_j.clone();
             glib::MainContext::default().spawn_local(async move {
                 match ui.ctx.api_client.create_manual_job(id).await {
                     Ok(()) => ui
                         .toasts
                         .add_toast(libadwaita::Toast::new(&gettext("Job queued"))),
-                    Err(err) => show_error(&dlg, &gettext("Could Not Start Job"), &err),
+                    Err(err) => show_error(&ui.window, &gettext("Could Not Start Job"), &err),
                 }
             });
         });

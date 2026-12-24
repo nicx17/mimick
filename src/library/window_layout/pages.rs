@@ -1,5 +1,6 @@
 //! The library pages beside the grid, each a child of the content stack.
 
+use crate::library::admin::{AdminView, build_admin_view};
 use crate::library::duplicates_view::{DuplicatesView, build_duplicates_view};
 use crate::library::folders_view::{FoldersView, build_folders_view};
 use crate::library::memories_view::{MemoriesView, build_memories_view};
@@ -18,6 +19,7 @@ pub(super) struct Pages {
     pub(super) duplicates: DuplicatesView,
     pub(super) memories_page: MemoriesView,
     pub(super) workflows: WorkflowsView,
+    pub(super) admin: AdminView,
 }
 
 impl Pages {
@@ -38,6 +40,8 @@ impl Pages {
         stack.add_named(&memories_page.root, Some("memories"));
         let workflows = build_workflows_view();
         stack.add_named(&workflows.root, Some("workflows"));
+        let admin = build_admin_view();
+        stack.add_named(&admin.root, Some("server-admin"));
         Self {
             shared_links,
             people,
@@ -47,6 +51,7 @@ impl Pages {
             duplicates,
             memories_page,
             workflows,
+            admin,
         }
     }
 }

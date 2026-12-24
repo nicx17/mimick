@@ -204,6 +204,7 @@ struct LibraryWindowUi {
     duplicates: duplicates_view::DuplicatesView,
     memories_page: memories_view::MemoriesView,
     workflows: workflows_view::WorkflowsView,
+    admin: admin::AdminView,
     map: map::MapView,
     header: source_header::SourceHeader,
     memories: memories::MemoriesRow,
