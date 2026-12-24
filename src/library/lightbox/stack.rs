@@ -156,23 +156,13 @@ impl Lightbox {
     }
 
     fn stack_thumb(self: &Rc<Self>, asset_id: &str) -> gtk::Button {
-        let picture = gtk::Picture::builder()
-            .content_fit(gtk::ContentFit::Cover)
-            .width_request(THUMB_SIZE)
-            .height_request(THUMB_SIZE)
-            .build();
-        crate::library::thumbnail_loader::load_into_picture(
-            self.ui.ctx.clone(),
-            asset_id.to_string(),
-            picture.clone(),
-            false,
+        let button = strip_thumb_button(
+            &self.ui.ctx,
+            asset_id,
+            THUMB_SIZE,
+            "mimick-stack-thumb",
+            asset_id,
         );
-        let button = gtk::Button::builder()
-            .child(&picture)
-            .overflow(gtk::Overflow::Hidden)
-            .css_classes(["flat", "mimick-stack-thumb"])
-            .build();
-        button.set_widget_name(asset_id);
         let (lb, id) = (Rc::downgrade(self), asset_id.to_string());
         button.connect_clicked(move |_| {
             if let Some(lb) = lb.upgrade() {
@@ -182,7 +172,36 @@ impl Lightbox {
         self.connect_thumb_menu(&button, asset_id);
         button
     }
+}
 
+pub(super) fn strip_thumb_button(
+    ctx: &std::sync::Arc<crate::app_context::AppContext>,
+    asset_id: &str,
+    size: i32,
+    css_class: &str,
+    widget_name: &str,
+) -> gtk::Button {
+    let picture = gtk::Picture::builder()
+        .content_fit(gtk::ContentFit::Cover)
+        .width_request(size)
+        .height_request(size)
+        .build();
+    crate::library::thumbnail_loader::load_into_picture(
+        ctx.clone(),
+        asset_id.to_string(),
+        picture.clone(),
+        false,
+    );
+    let button = gtk::Button::builder()
+        .child(&picture)
+        .overflow(gtk::Overflow::Hidden)
+        .css_classes(["flat", css_class])
+        .build();
+    button.set_widget_name(widget_name);
+    button
+}
+
+impl Lightbox {
     /// Right-click, long-press, or the Menu key on a thumbnail acts on that photo directly.
     fn connect_thumb_menu(self: &Rc<Self>, button: &gtk::Button, asset_id: &str) {
         let (lb, id) = (Rc::downgrade(self), asset_id.to_string());

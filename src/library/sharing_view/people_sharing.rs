@@ -15,7 +15,7 @@ use crate::i18n::fill;
 use crate::library::LibraryWindowUi;
 use crate::library::album_share_dialog::{addable_users, display_name};
 use crate::library::context_menu::show_alert_dialog;
-use crate::library::dialogs::confirm;
+use crate::library::dialogs::{confirm, list_dialog};
 use crate::library::people_share_dialog::role_label;
 
 pub(super) struct PeopleSharingSection {
@@ -389,39 +389,13 @@ fn present_invite_dialog(ui: &Rc<LibraryWindowUi>) {
         .iter()
         .map(|u| u.id.clone())
         .collect();
-    let list = gtk::ListBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .css_classes(["boxed-list"])
-        .build();
-    let status = gtk::Label::builder()
-        .label(gettext("Loading users…"))
-        .wrap(true)
-        .css_classes(["dim-label"])
-        .build();
-    let body = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(12)
-        .margin_top(12)
-        .margin_bottom(16)
-        .margin_start(12)
-        .margin_end(12)
-        .build();
-    body.append(&status);
-    body.append(&list);
-    let scroller = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .child(&body)
-        .build();
-    let toolbar = libadwaita::ToolbarView::new();
-    toolbar.add_top_bar(&libadwaita::HeaderBar::new());
-    toolbar.set_content(Some(&scroller));
-    let dialog = libadwaita::Dialog::builder()
-        .title(gettext("Invite to People Group"))
-        .content_width(420)
-        .content_height(480)
-        .child(&toolbar)
-        .build();
+    let (dialog, status, list) = list_dialog(
+        &gettext("Invite to People Group"),
+        420,
+        480,
+        &gettext("Loading users…"),
+        None,
+    );
     let (ui_load, dialog_load) = (ui.clone(), dialog.clone());
     glib::MainContext::default().spawn_local(async move {
         let Ok(users) = ui_load.ctx.api_client.list_users().await else {

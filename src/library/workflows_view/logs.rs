@@ -9,6 +9,7 @@ use libadwaita::prelude::*;
 use crate::api_client::{Workflow, WorkflowLogEntry, WorkflowLogs};
 use crate::i18n::fill;
 use crate::library::LibraryWindowUi;
+use crate::library::dialogs::list_dialog;
 use crate::library::lightbox::format_datetime_display;
 
 pub(super) fn present(ui: &Rc<LibraryWindowUi>, wf: &Workflow) {
@@ -22,27 +23,19 @@ pub(super) fn present(ui: &Rc<LibraryWindowUi>, wf: &Workflow) {
         .selected(0)
         .halign(gtk::Align::Start)
         .build();
-    let list = gtk::ListBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .css_classes(["boxed-list"])
-        .build();
-    let status = gtk::Label::builder()
-        .label(gettext("Loading logs…"))
-        .wrap(true)
-        .css_classes(["dim-label"])
-        .build();
-    let body = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(12)
-        .margin_top(12)
-        .margin_bottom(16)
-        .margin_start(12)
-        .margin_end(12)
-        .build();
-    body.append(&filter);
-    body.append(&status);
-    body.append(&list);
-    let dialog = logs_dialog(wf, &body);
+    let name = wf
+        .name
+        .as_deref()
+        .filter(|s| !s.trim().is_empty())
+        .map(str::to_string)
+        .unwrap_or_else(|| gettext("Untitled Workflow"));
+    let (dialog, status, list) = list_dialog(
+        &fill(gettext("Logs — {name}"), &[("name", &name)]),
+        460,
+        560,
+        &gettext("Loading logs…"),
+        Some(filter.upcast_ref()),
+    );
     let wf_id = wf.id.clone();
     load_logs(
         ui.clone(),
@@ -63,29 +56,6 @@ pub(super) fn present(ui: &Rc<LibraryWindowUi>, wf: &Workflow) {
         );
     });
     dialog.present(Some(&ui.window));
-}
-
-fn logs_dialog(wf: &Workflow, body: &gtk::Box) -> libadwaita::Dialog {
-    let scroller = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .child(body)
-        .build();
-    let toolbar = libadwaita::ToolbarView::new();
-    toolbar.add_top_bar(&libadwaita::HeaderBar::new());
-    toolbar.set_content(Some(&scroller));
-    let name = wf
-        .name
-        .as_deref()
-        .filter(|s| !s.trim().is_empty())
-        .map(str::to_string)
-        .unwrap_or_else(|| gettext("Untitled Workflow"));
-    libadwaita::Dialog::builder()
-        .title(fill(gettext("Logs — {name}"), &[("name", &name)]))
-        .content_width(460)
-        .content_height(560)
-        .child(&toolbar)
-        .build()
 }
 
 fn result_filter(index: u32) -> Option<&'static str> {

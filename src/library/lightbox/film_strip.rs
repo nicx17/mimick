@@ -78,13 +78,17 @@ impl FilmStrip {
     }
 
     pub(super) fn clear(&self) {
+        self.reset_tiles();
+        self.root.set_visible(false);
+    }
+
+    fn reset_tiles(&self) {
         self.stop_animations();
         self.ring_ready.set(false);
         self.tiles.borrow_mut().clear();
         while let Some(child) = self.thumbs.first_child() {
             self.thumbs.remove(&child);
         }
-        self.root.set_visible(false);
     }
 
     fn stop_animations(&self) {
@@ -228,12 +232,7 @@ impl Lightbox {
     }
 
     fn rebuild_film_strip(self: &Rc<Self>, start: u32, end: u32) {
-        self.film_strip.stop_animations();
-        self.film_strip.ring_ready.set(false);
-        self.film_strip.tiles.borrow_mut().clear();
-        while let Some(child) = self.film_strip.thumbs.first_child() {
-            self.film_strip.thumbs.remove(&child);
-        }
+        self.film_strip.reset_tiles();
         let mut tiles = VecDeque::new();
         for idx in start..end {
             if let Some(id) = asset_at(&self.ui, idx) {
@@ -246,23 +245,13 @@ impl Lightbox {
     }
 
     fn film_thumb(self: &Rc<Self>, idx: u32, asset_id: &str) -> gtk::Button {
-        let picture = gtk::Picture::builder()
-            .content_fit(gtk::ContentFit::Cover)
-            .width_request(THUMB_SIZE)
-            .height_request(THUMB_SIZE)
-            .build();
-        crate::library::thumbnail_loader::load_into_picture(
-            self.ui.ctx.clone(),
-            asset_id.to_string(),
-            picture.clone(),
-            false,
+        let button = super::stack::strip_thumb_button(
+            &self.ui.ctx,
+            asset_id,
+            THUMB_SIZE,
+            "mimick-film-thumb",
+            &idx.to_string(),
         );
-        let button = gtk::Button::builder()
-            .child(&picture)
-            .overflow(gtk::Overflow::Hidden)
-            .css_classes(["flat", "mimick-film-thumb"])
-            .build();
-        button.set_widget_name(&idx.to_string());
         let lb = Rc::downgrade(self);
         button.connect_clicked(move |_| {
             if let Some(lb) = lb.upgrade() {

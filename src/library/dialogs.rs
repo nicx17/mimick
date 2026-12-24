@@ -120,6 +120,52 @@ pub(super) fn confirm(
     dialog.present(Some(&ui.window));
 }
 
+pub(super) fn list_dialog(
+    title: &str,
+    width: i32,
+    height: i32,
+    loading: &str,
+    top: Option<&gtk::Widget>,
+) -> (libadwaita::Dialog, gtk::Label, gtk::ListBox) {
+    let list = gtk::ListBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .css_classes(["boxed-list"])
+        .build();
+    let status = gtk::Label::builder()
+        .label(loading)
+        .wrap(true)
+        .css_classes(["dim-label"])
+        .build();
+    let body = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .spacing(12)
+        .margin_top(12)
+        .margin_bottom(16)
+        .margin_start(12)
+        .margin_end(12)
+        .build();
+    if let Some(widget) = top {
+        body.append(widget);
+    }
+    body.append(&status);
+    body.append(&list);
+    let scroller = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .vexpand(true)
+        .child(&body)
+        .build();
+    let toolbar = libadwaita::ToolbarView::new();
+    toolbar.add_top_bar(&libadwaita::HeaderBar::new());
+    toolbar.set_content(Some(&scroller));
+    let dialog = libadwaita::Dialog::builder()
+        .title(title)
+        .content_width(width)
+        .content_height(height)
+        .child(&toolbar)
+        .build();
+    (dialog, status, list)
+}
+
 pub(super) fn popover_menu(button: &gtk::MenuButton, items: Vec<(String, Box<dyn Fn()>)>) {
     let popover = gtk::Popover::new();
     let content = gtk::Box::builder()
