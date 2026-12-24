@@ -1,7 +1,6 @@
 //! Admin server management endpoints: storage, integrity, maintenance, queues, libraries, backups.
 
 use std::collections::BTreeMap;
-use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -284,19 +283,9 @@ impl ImmichApiClient {
     }
 
     pub async fn download_database_backup(&self, filename: &str) -> Result<Vec<u8>, String> {
-        let base_url = self.require_active_url().await?;
         let encoded = urlencoding_segment(filename);
-        let url = format!("{base_url}/api/admin/database-backups/{encoded}");
-        let resp = self
-            .authorized_request(reqwest::Method::GET, &url)
-            .timeout(Duration::from_secs(300))
-            .send()
+        self.download_bytes(&format!("/api/admin/database-backups/{encoded}"), 300)
             .await
-            .map_err(|err| err.to_string())?;
-        if !resp.status().is_success() {
-            return Err(format!("HTTP {}", resp.status()));
-        }
-        Ok(resp.bytes().await.map_err(|err| err.to_string())?.to_vec())
     }
 
     pub async fn delete_database_backups(&self, filenames: &[String]) -> Result<(), String> {

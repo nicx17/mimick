@@ -12,7 +12,9 @@ use crate::library::LibraryWindowUi;
 use crate::library::dialogs::popover_menu;
 use crate::library::lightbox::format_datetime_display;
 
-use super::{boxed_list, confirm, error_row, note_row, show_error};
+use super::{
+    boxed_list, confirm, editor_dialog, error_row, note_row, show_error, single_group_tab,
+};
 
 pub(super) struct LibrariesTab {
     pub(super) root: gtk::ScrolledWindow,
@@ -39,23 +41,7 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> LibrariesTab {
         .header_suffix(&add)
         .build();
     group.add(&list);
-    let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .margin_top(16)
-        .margin_bottom(24)
-        .margin_start(12)
-        .margin_end(12)
-        .build();
-    content.append(&group);
-    let clamp = libadwaita::Clamp::builder()
-        .maximum_size(1040)
-        .child(&content)
-        .build();
-    let root = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .child(&clamp)
-        .build();
+    let root = single_group_tab(&group);
     list.append(&note_row(&gettext("Loading…")));
     let (ui_add, list_add) = (ui.clone(), list.clone());
     add.connect_clicked(move |_| present_editor(&ui_add, &list_add, None));
@@ -189,7 +175,12 @@ fn present_editor(
     let paths_view = lines_view(existing.map_or(&[], |l| l.import_paths.as_slice()));
     let excl_view = lines_view(existing.map_or(&[], |l| l.exclusion_patterns.as_slice()));
     let body = editor_body(&name, &paths_view, &excl_view);
-    let (editor, save) = editor_dialog(existing.is_some(), &body);
+    let (title, save_label) = if existing.is_some() {
+        (gettext("Edit Library"), gettext("Save"))
+    } else {
+        (gettext("New Library"), gettext("Create"))
+    };
+    let (editor, save) = editor_dialog(&title, &save_label, &body, 500);
     let (ui_save, list, edit_id) = (ui.clone(), list.clone(), existing.map(|l| l.id.clone()));
     let editor_close = editor.clone();
     save.connect_clicked(move |_| {
@@ -307,36 +298,4 @@ fn editor_body(
     body.append(&paths_group);
     body.append(&excl_group);
     body
-}
-
-fn editor_dialog(editing: bool, body: &gtk::Box) -> (libadwaita::Dialog, gtk::Button) {
-    let scroller = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .child(body)
-        .build();
-    let save = gtk::Button::builder()
-        .label(if editing {
-            gettext("Save")
-        } else {
-            gettext("Create")
-        })
-        .css_classes(["suggested-action"])
-        .build();
-    let header = libadwaita::HeaderBar::new();
-    header.pack_end(&save);
-    let toolbar = libadwaita::ToolbarView::new();
-    toolbar.add_top_bar(&header);
-    toolbar.set_content(Some(&scroller));
-    let dialog = libadwaita::Dialog::builder()
-        .title(if editing {
-            gettext("Edit Library")
-        } else {
-            gettext("New Library")
-        })
-        .content_width(440)
-        .content_height(500)
-        .child(&toolbar)
-        .build();
-    (dialog, save)
 }

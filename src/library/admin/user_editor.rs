@@ -7,7 +7,7 @@ use serde_json::{Map, Value, json};
 
 use crate::api_client::{AdminUser, AdminUserCreate};
 
-use super::super::show_error;
+use super::super::{editor_dialog, show_error};
 use super::UsersState;
 
 const GIB: f64 = 1024.0 * 1024.0 * 1024.0;
@@ -41,7 +41,12 @@ pub(super) fn present(state: &UsersState, existing: Option<&AdminUser>) {
         .margin_end(12)
         .build();
     body.append(&group);
-    let (dialog, save) = build_dialog(existing.is_some(), &body);
+    let (title, save_label) = if existing.is_some() {
+        (gettext("Edit User"), gettext("Save"))
+    } else {
+        (gettext("New User"), gettext("Create"))
+    };
+    let (dialog, save) = editor_dialog(&title, &save_label, &body, 540);
     let (state_save, edit_id, dlg_close) = (
         state.clone(),
         existing.map(|u| u.id.clone()),
@@ -94,38 +99,6 @@ fn build_form(existing: Option<&AdminUser>) -> FormWidgets {
             .active(existing.is_none_or(|u| u.should_change_password))
             .build(),
     }
-}
-
-fn build_dialog(editing: bool, body: &gtk::Box) -> (libadwaita::Dialog, gtk::Button) {
-    let scroller = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .child(body)
-        .build();
-    let save = gtk::Button::builder()
-        .label(if editing {
-            gettext("Save")
-        } else {
-            gettext("Create")
-        })
-        .css_classes(["suggested-action"])
-        .build();
-    let header = libadwaita::HeaderBar::new();
-    header.pack_end(&save);
-    let toolbar = libadwaita::ToolbarView::new();
-    toolbar.add_top_bar(&header);
-    toolbar.set_content(Some(&scroller));
-    let dialog = libadwaita::Dialog::builder()
-        .title(if editing {
-            gettext("Edit User")
-        } else {
-            gettext("New User")
-        })
-        .content_width(440)
-        .content_height(540)
-        .child(&toolbar)
-        .build();
-    (dialog, save)
 }
 
 fn parse_quota_bytes(raw: &str) -> Result<Option<u64>, String> {

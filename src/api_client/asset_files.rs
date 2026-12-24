@@ -1,7 +1,5 @@
 //! Asset files inspector (`/api/asset-files`, Immich v4+).
 
-use std::time::Duration;
-
 use serde::Deserialize;
 
 use super::ImmichApiClient;
@@ -71,18 +69,8 @@ impl ImmichApiClient {
     }
 
     pub async fn download_asset_file(&self, file_id: &str) -> Result<Vec<u8>, String> {
-        let base_url = self.require_active_url().await?;
-        let url = format!("{base_url}/api/asset-files/{file_id}/download");
-        let resp = self
-            .authorized_request(reqwest::Method::GET, &url)
-            .timeout(Duration::from_secs(120))
-            .send()
+        self.download_bytes(&format!("/api/asset-files/{file_id}/download"), 120)
             .await
-            .map_err(|err| err.to_string())?;
-        if !resp.status().is_success() {
-            return Err(format!("HTTP {}", resp.status()));
-        }
-        Ok(resp.bytes().await.map_err(|err| err.to_string())?.to_vec())
     }
 
     pub async fn delete_asset_file(&self, file_id: &str) -> Result<(), String> {

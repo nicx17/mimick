@@ -201,6 +201,55 @@ fn sync_queue_polling(ui: &LibraryWindowUi, on_admin_page: bool) {
     }
 }
 
+fn single_group_tab(group: &libadwaita::PreferencesGroup) -> gtk::ScrolledWindow {
+    let content = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .margin_top(16)
+        .margin_bottom(24)
+        .margin_start(12)
+        .margin_end(12)
+        .build();
+    content.append(group);
+    let clamp = libadwaita::Clamp::builder()
+        .maximum_size(1040)
+        .child(&content)
+        .build();
+    gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .vexpand(true)
+        .child(&clamp)
+        .build()
+}
+
+fn editor_dialog(
+    title: &str,
+    save_label: &str,
+    body: &gtk::Box,
+    height: i32,
+) -> (libadwaita::Dialog, gtk::Button) {
+    let scroller = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .vexpand(true)
+        .child(body)
+        .build();
+    let save = gtk::Button::builder()
+        .label(save_label)
+        .css_classes(["suggested-action"])
+        .build();
+    let header = libadwaita::HeaderBar::new();
+    header.pack_end(&save);
+    let toolbar = libadwaita::ToolbarView::new();
+    toolbar.add_top_bar(&header);
+    toolbar.set_content(Some(&scroller));
+    let dialog = libadwaita::Dialog::builder()
+        .title(title)
+        .content_width(440)
+        .content_height(height)
+        .child(&toolbar)
+        .build();
+    (dialog, save)
+}
+
 fn boxed_list() -> gtk::ListBox {
     gtk::ListBox::builder()
         .selection_mode(gtk::SelectionMode::None)

@@ -10,7 +10,7 @@ use crate::api_client::DatabaseBackup;
 use crate::i18n::fill;
 use crate::library::LibraryWindowUi;
 
-use super::{boxed_list, confirm, format_bytes, note_row, show_error};
+use super::{boxed_list, confirm, format_bytes, note_row, show_error, single_group_tab};
 
 pub(super) struct BackupsTab {
     pub(super) root: gtk::ScrolledWindow,
@@ -35,23 +35,7 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> BackupsTab {
         .header_suffix(&create)
         .build();
     group.add(&list);
-    let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .margin_top(16)
-        .margin_bottom(24)
-        .margin_start(12)
-        .margin_end(12)
-        .build();
-    content.append(&group);
-    let clamp = libadwaita::Clamp::builder()
-        .maximum_size(1040)
-        .child(&content)
-        .build();
-    let root = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .child(&clamp)
-        .build();
+    let root = single_group_tab(&group);
     list.append(&note_row(&gettext("Loading…")));
     let (ui_c, list_c) = (ui.clone(), list.clone());
     create.connect_clicked(move |_| {

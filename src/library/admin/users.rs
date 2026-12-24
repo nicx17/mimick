@@ -12,7 +12,7 @@ use crate::i18n::fill;
 use crate::library::LibraryWindowUi;
 use crate::library::dialogs::popover_menu;
 
-use super::{boxed_list, confirm, error_row, format_bytes, note_row, show_error};
+use super::{boxed_list, confirm, error_row, format_bytes, note_row, show_error, single_group_tab};
 
 #[path = "user_editor.rs"]
 mod editor;
@@ -46,23 +46,7 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> UsersTab {
         .build();
     group.add(&search);
     group.add(&list);
-    let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .margin_top(16)
-        .margin_bottom(24)
-        .margin_start(12)
-        .margin_end(12)
-        .build();
-    content.append(&group);
-    let clamp = libadwaita::Clamp::builder()
-        .maximum_size(1040)
-        .child(&content)
-        .build();
-    let root = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .child(&clamp)
-        .build();
+    let root = single_group_tab(&group);
     list.append(&note_row(&gettext("Loading…")));
     let state = UsersState {
         ui: ui.clone(),

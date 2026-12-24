@@ -340,6 +340,26 @@ impl ImmichApiClient {
         Ok(resp)
     }
 
+    /// Download raw bytes from `path` with a custom timeout.
+    pub(super) async fn download_bytes(
+        &self,
+        path: &str,
+        timeout_secs: u64,
+    ) -> Result<Vec<u8>, String> {
+        let base_url = self.require_active_url().await?;
+        let url = format!("{base_url}{path}");
+        let resp = self
+            .authorized_request(reqwest::Method::GET, &url)
+            .timeout(Duration::from_secs(timeout_secs))
+            .send()
+            .await
+            .map_err(|err| err.to_string())?;
+        if !resp.status().is_success() {
+            return Err(format!("HTTP {}", resp.status()));
+        }
+        Ok(resp.bytes().await.map_err(|err| err.to_string())?.to_vec())
+    }
+
     /// Send a JSON update using `PATCH` (Immich v4+), falling back to `PUT` on
     /// `404`/`405` so Immich v3 servers continue to work.
     pub(super) async fn send_patch_or_put(

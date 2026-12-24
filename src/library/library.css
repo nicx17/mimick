@@ -684,19 +684,30 @@ button.mimick-film-thumb {
     min-height: 0;
     border-radius: 8px;
     opacity: 0.6;
-    transform: scale(0.92);
-    transition: opacity 200ms cubic-bezier(0.2, 0.0, 0.0, 1.0),
-                transform 220ms cubic-bezier(0.2, 0.0, 0.0, 1.0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    button.mimick-film-thumb {
+        transform: scale(0.92);
+        transition: opacity 200ms cubic-bezier(0.2, 0.0, 0.0, 1.0),
+                    transform 220ms cubic-bezier(0.2, 0.0, 0.0, 1.0);
+    }
+
+    button.mimick-film-thumb:hover {
+        transform: scale(0.98);
+    }
+
+    button.mimick-film-thumb.mimick-film-current {
+        transform: scale(1.0);
+    }
 }
 
 button.mimick-film-thumb:hover {
     opacity: 0.9;
-    transform: scale(0.98);
 }
 
 button.mimick-film-thumb.mimick-film-current {
     opacity: 1;
-    transform: scale(1.0);
 }
 
 .mimick-film-indicator {
@@ -946,7 +957,10 @@ button.mimick-minimap {
     .mimick-pressable:active,
     .mimick-cell:active,
     .mimick-explore-tile:active,
-    .mimick-person-avatar:active {
+    .mimick-person-avatar:active,
+    button.mimick-film-thumb,
+    button.mimick-film-thumb:hover,
+    button.mimick-film-thumb.mimick-film-current {
         transform: none;
     }
 }
