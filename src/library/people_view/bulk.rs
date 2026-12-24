@@ -7,8 +7,9 @@ use std::collections::HashSet;
 use std::rc::Rc;
 
 use gtk::prelude::*;
+use libadwaita::prelude::*;
 
-use crate::api_client::Person;
+use crate::api_client::{Person, PersonUpdate};
 use crate::library::LibraryWindowUi;
 use crate::library::context_menu::show_alert_dialog;
 
@@ -24,6 +25,7 @@ pub(super) struct BulkState {
     pub selected: RefCell<HashSet<String>>,
     pub bar: gtk::Revealer,
     pub count: gtk::Label,
+    pub share_btn: gtk::Button,
     pub hide_btn: gtk::Button,
     pub unhide_btn: gtk::Button,
     pub clear_btn: gtk::Button,
@@ -35,6 +37,11 @@ impl BulkState {
             .xalign(0.0)
             .hexpand(true)
             .ellipsize(gtk::pango::EllipsizeMode::End)
+            .build();
+        let share_btn = gtk::Button::builder()
+            .label(gettext("Share…"))
+            .css_classes(["flat"])
+            .visible(false)
             .build();
         let hide_btn = gtk::Button::builder()
             .label(gettext("Hide"))
@@ -49,9 +56,9 @@ impl BulkState {
             .tooltip_text(gettext("Clear selection"))
             .css_classes(["flat"])
             .build();
-        let inner = gtk::Box::builder()
-            .orientation(gtk::Orientation::Horizontal)
-            .spacing(6)
+        let inner = libadwaita::WrapBox::builder()
+            .child_spacing(6)
+            .line_spacing(6)
             .margin_top(6)
             .margin_bottom(6)
             .margin_start(12)
@@ -60,6 +67,7 @@ impl BulkState {
             .build();
         inner.append(&count);
         inner.append(&clear_btn);
+        inner.append(&share_btn);
         inner.append(&hide_btn);
         inner.append(&unhide_btn);
         let bar = gtk::Revealer::builder()
@@ -73,6 +81,7 @@ impl BulkState {
             selected: RefCell::default(),
             bar,
             count,
+            share_btn,
             hide_btn,
             unhide_btn,
             clear_btn,
@@ -86,8 +95,13 @@ impl BulkState {
             ngettext("{n} selected", "{n} selected", plural_n(n)),
             &[("n", &n.to_string())],
         ));
+        self.share_btn.set_sensitive(n > 0);
         self.hide_btn.set_sensitive(n > 0);
         self.unhide_btn.set_sensitive(n > 0);
+    }
+
+    pub(super) fn sync_v4(&self, is_v4: bool) {
+        self.share_btn.set_visible(is_v4);
     }
 
     pub(super) fn toggle_id(&self, id: &str) {
@@ -256,6 +270,11 @@ pub(super) fn connect(
         ui_clear.people.bulk.clear();
         super::render(&ui_clear);
     });
+    let ui_share = ui.clone();
+    ui.people
+        .bulk
+        .share_btn
+        .connect_clicked(move |_| share_selected(&ui_share));
     let ui_hide = ui.clone();
     ui.people
         .bulk
@@ -266,6 +285,25 @@ pub(super) fn connect(
         .bulk
         .unhide_btn
         .connect_clicked(move |_| apply_hidden(&ui_unhide, false));
+}
+
+fn share_selected(ui: &Rc<LibraryWindowUi>) {
+    let ids = ui.people.bulk.selected.borrow();
+    if ids.is_empty() {
+        return;
+    }
+    let mut seen = HashSet::new();
+    let people: Vec<Person> = ui
+        .people
+        .people
+        .borrow()
+        .iter()
+        .chain(ui.people.found.borrow().iter())
+        .filter(|p| ids.contains(&p.id) && seen.insert(p.id.clone()))
+        .cloned()
+        .collect();
+    drop(ids);
+    super::super::people_share_dialog::present(ui, people);
 }
 
 fn apply_hidden(ui: &Rc<LibraryWindowUi>, hidden: bool) {
@@ -290,6 +328,59 @@ fn apply_hidden(ui: &Rc<LibraryWindowUi>, hidden: bool) {
         ui.people.bulk.clear();
         super::render(&ui);
     });
+}
+
+pub(super) fn edit_birthday(ui: &Rc<LibraryWindowUi>, person: &Person) {
+    let calendar = gtk::Calendar::builder().halign(gtk::Align::Center).build();
+    if let Some((year, month, day)) = person.birth_date.as_deref().and_then(parse_date) {
+        calendar.set_year(year);
+        calendar.set_month(month - 1);
+        calendar.set_day(day);
+    }
+    let dialog = libadwaita::AlertDialog::builder()
+        .heading(gettext("Set Birthday"))
+        .body(fill(
+            gettext("Immich shows {name}'s age on photos."),
+            &[("name", &super::display_name(person))],
+        ))
+        .extra_child(&calendar)
+        .build();
+    dialog.add_response("cancel", &gettext("Cancel"));
+    if person.birth_date.is_some() {
+        dialog.add_response("clear", &gettext("Remove"));
+        dialog.set_response_appearance("clear", libadwaita::ResponseAppearance::Destructive);
+    }
+    dialog.add_response("save", &gettext("Save"));
+    dialog.set_response_appearance("save", libadwaita::ResponseAppearance::Suggested);
+    dialog.set_default_response(Some("save"));
+    dialog.set_close_response("cancel");
+    let (ui_save, person_id) = (ui.clone(), person.id.clone());
+    dialog.connect_response(None, move |_, response| {
+        let birth_date = match response {
+            "save" => Some(format!(
+                "{:04}-{:02}-{:02}",
+                calendar.year(),
+                calendar.month() + 1,
+                calendar.day()
+            )),
+            "clear" => None,
+            _ => return,
+        };
+        let update = PersonUpdate {
+            birth_date: Some(birth_date),
+            ..PersonUpdate::default()
+        };
+        super::save(&ui_save, &person_id, update);
+    });
+    dialog.present(Some(&ui.window));
+}
+
+pub(super) fn parse_date(date: &str) -> Option<(i32, i32, i32)> {
+    let mut parts = date.get(..10)?.split('-');
+    let year = parts.next()?.parse().ok()?;
+    let month = parts.next()?.parse().ok()?;
+    let day = parts.next()?.parse().ok()?;
+    Some((year, month, day))
 }
 
 #[cfg(test)]

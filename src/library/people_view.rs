@@ -4,7 +4,6 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use gtk::prelude::*;
-use libadwaita::prelude::*;
 
 use crate::api_client::{Person, PersonUpdate};
 
@@ -137,6 +136,7 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
             gettext("Show unnamed people")
         }));
     ui.content_stack.set_visible_child_name("people");
+    ui.people.bulk.sync_v4(super::album_edit::is_immich_v4(ui));
     reload(ui.clone());
 }
 
@@ -368,12 +368,12 @@ pub(super) fn person_menu_items(
     } else {
         gettext("Add to Favorites")
     };
-    vec![
+    let mut items = vec![
         menu_item(ui, person, rename_label, rename),
         menu_item(ui, person, favorite_label, |ui, person| {
             set_favorite(ui, person, !person.is_favorite);
         }),
-        menu_item(ui, person, gettext("Set Birthday…"), edit_birthday),
+        menu_item(ui, person, gettext("Set Birthday…"), bulk::edit_birthday),
         menu_item(ui, person, hide_label, |ui, person| {
             set_hidden(ui, person, !person.is_hidden);
         }),
@@ -383,7 +383,13 @@ pub(super) fn person_menu_items(
             gettext("Merge People…"),
             super::person_merge_dialog::present,
         ),
-    ]
+    ];
+    if super::album_edit::is_immich_v4(ui) {
+        items.push(menu_item(ui, person, gettext("Share…"), |ui, person| {
+            super::people_share_dialog::present(ui, vec![person.clone()])
+        }));
+    }
+    items
 }
 
 /// A menu entry that runs `action` on its own copy of `ui` and `person`.
@@ -475,58 +481,7 @@ fn rename(ui: &Rc<LibraryWindowUi>, person: &Person) {
     );
 }
 
-fn edit_birthday(ui: &Rc<LibraryWindowUi>, person: &Person) {
-    let calendar = gtk::Calendar::builder().halign(gtk::Align::Center).build();
-    if let Some((year, month, day)) = person.birth_date.as_deref().and_then(parse_date) {
-        calendar.set_year(year);
-        calendar.set_month(month - 1);
-        calendar.set_day(day);
-    }
-    let dialog = libadwaita::AlertDialog::builder()
-        .heading(gettext("Set Birthday"))
-        .body(fill(
-            gettext("Immich shows {name}'s age on photos."),
-            &[("name", &display_name(person))],
-        ))
-        .extra_child(&calendar)
-        .build();
-    dialog.add_response("cancel", &gettext("Cancel"));
-    if person.birth_date.is_some() {
-        dialog.add_response("clear", &gettext("Remove"));
-        dialog.set_response_appearance("clear", libadwaita::ResponseAppearance::Destructive);
-    }
-    dialog.add_response("save", &gettext("Save"));
-    dialog.set_response_appearance("save", libadwaita::ResponseAppearance::Suggested);
-    dialog.set_default_response(Some("save"));
-    dialog.set_close_response("cancel");
-    let (ui_save, person_id) = (ui.clone(), person.id.clone());
-    dialog.connect_response(None, move |_, response| {
-        let birth_date = match response {
-            "save" => Some(format!(
-                "{:04}-{:02}-{:02}",
-                calendar.year(),
-                calendar.month() + 1,
-                calendar.day()
-            )),
-            "clear" => None,
-            _ => return,
-        };
-        let update = PersonUpdate {
-            birth_date: Some(birth_date),
-            ..PersonUpdate::default()
-        };
-        save(&ui_save, &person_id, update);
-    });
-    dialog.present(Some(&ui.window));
-}
-
-fn parse_date(date: &str) -> Option<(i32, i32, i32)> {
-    let mut parts = date.get(..10)?.split('-');
-    let year = parts.next()?.parse().ok()?;
-    let month = parts.next()?.parse().ok()?;
-    let day = parts.next()?.parse().ok()?;
-    Some((year, month, day))
-}
-
+#[cfg(test)]
+use bulk::parse_date;
 #[cfg(test)]
 mod tests;

@@ -168,6 +168,7 @@ fn show_page(ui: &Rc<LibraryWindowUi>, page: &LibraryPage) {
         LibraryPage::Map { .. } => {}
         LibraryPage::Duplicates => super::duplicates_view::show(ui),
         LibraryPage::Memories => super::memories_view::show(ui),
+        LibraryPage::Workflows => super::workflows_view::show(ui),
     }
 }
 
@@ -209,6 +210,7 @@ fn page_title(page: &LibraryPage) -> String {
         LibraryPage::Map { album } => map_title(album.as_ref()),
         LibraryPage::Duplicates => gettext("Duplicates"),
         LibraryPage::Memories => gettext("Memories"),
+        LibraryPage::Workflows => gettext("Workflows"),
     }
 }
 
@@ -337,6 +339,7 @@ fn page_key(page: &LibraryPage) -> &'static str {
         LibraryPage::Map { .. } => "map",
         LibraryPage::Duplicates => "duplicates",
         LibraryPage::Memories => "memories",
+        LibraryPage::Workflows => "workflows",
     }
 }
 
@@ -379,7 +382,7 @@ fn source_target(source: &LibrarySource) -> SidebarTarget {
 type KeyLocation = (&'static str, fn() -> Location);
 
 /// Sidebar keys and where each one goes; a table, so adding a page doesn't grow a `match`.
-const KEY_LOCATIONS: [KeyLocation; 20] = [
+const KEY_LOCATIONS: [KeyLocation; 21] = [
     ("photos", || Location::Source(LibrarySource::AllAssets)),
     ("recently-added", || {
         Location::Source(LibrarySource::RecentlyAdded)
@@ -420,6 +423,7 @@ const KEY_LOCATIONS: [KeyLocation; 20] = [
             which: OddDates::default(),
         })
     }),
+    ("workflows", || Location::Page(LibraryPage::Workflows)),
 ];
 
 pub(super) fn location_for_key(key: &str) -> Option<Location> {
@@ -433,7 +437,7 @@ pub(super) fn location_for_key(key: &str) -> Option<Location> {
 mod tests {
     use super::*;
 
-    const KEYS: [&str; 20] = [
+    const KEYS: [&str; 21] = [
         "photos",
         "recently-added",
         "memories",
@@ -454,6 +458,7 @@ mod tests {
         "large-files",
         "missing-location",
         "unusual-dates",
+        "workflows",
     ];
 
     #[test]

@@ -327,11 +327,16 @@ fn test_search_response_parses_next_page() {
     let response: SearchResponse = serde_json::from_value(serde_json::json!({
         "assets": {
             "items": [],
-            "nextPage": "2"
+            "nextPage": "2",
+            "nextCursor": "opaque-cursor"
         }
     }))
     .unwrap();
     assert_eq!(response.assets.next_page.as_deref(), Some("2"));
+    assert_eq!(
+        response.assets.next_cursor.as_deref(),
+        Some("opaque-cursor")
+    );
 }
 
 #[test]

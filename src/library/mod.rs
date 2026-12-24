@@ -58,6 +58,7 @@ mod thumbnail_loader;
 mod about_dialog;
 mod account;
 mod actions;
+mod admin;
 mod album_activity;
 mod album_assets;
 mod album_delete;
@@ -90,6 +91,7 @@ mod memories;
 mod memories_view;
 mod nav_history;
 mod navigation;
+mod people_share_dialog;
 mod people_view;
 mod person_merge_dialog;
 mod person_picker;
@@ -134,6 +136,7 @@ mod upload_stack;
 mod utilities;
 mod video_player;
 mod window_layout;
+mod workflows_view;
 use search_wiring::{connect_lightweight_filters, connect_search_view};
 
 const PAGE_SIZE: u32 = 50;
@@ -200,6 +203,7 @@ struct LibraryWindowUi {
     sharing: sharing_view::SharingView,
     duplicates: duplicates_view::DuplicatesView,
     memories_page: memories_view::MemoriesView,
+    workflows: workflows_view::WorkflowsView,
     map: map::MapView,
     header: source_header::SourceHeader,
     memories: memories::MemoriesRow,
@@ -294,6 +298,7 @@ fn connect_window_controls(ui: &Rc<LibraryWindowUi>) {
     sharing_view::connect_sharing_view(ui.clone());
     duplicates_view::connect_duplicates_view(ui.clone());
     memories_view::connect_memories_view(ui);
+    workflows_view::connect_workflows_view(ui.clone());
     shared_links_view::connect_shared_links_view(ui.clone());
     map::connect_map_view(ui);
     timeline::connect(ui);
@@ -391,6 +396,7 @@ fn bootstrap_window(ui: Rc<LibraryWindowUi>) {
     fetch_current_user(ui.clone());
     connect_albums_create(ui.clone());
     account::connect(&ui);
+    admin::connect(&ui);
     let timers = vec![
         spawn_server_ping_loop(ui.clone()),
         spawn_transfer_poll_loop(ui.clone()),
@@ -508,7 +514,12 @@ fn spawn_transfer_poll_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
 /// Fetch current logged-in API user ID and store it in app context.
 fn fetch_current_user(ui: Rc<LibraryWindowUi>) {
     glib::MainContext::default().spawn_local(async move {
-        ensure_current_user_id(&ui.ctx).await;
+        if let Ok(account) = ui.ctx.api_client.fetch_account().await {
+            *ui.ctx.current_user_id.lock() = Some(account.id);
+            admin::set_enabled(&ui, account.is_admin);
+        } else {
+            ensure_current_user_id(&ui.ctx).await;
+        }
     });
 }
 

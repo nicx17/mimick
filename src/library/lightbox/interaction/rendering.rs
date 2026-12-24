@@ -112,6 +112,7 @@ impl Lightbox {
         self.details.people.clear();
         self.details.tags.clear();
         self.details.albums.clear();
+        self.details.files.clear();
         self.details.activity.clear();
     }
 

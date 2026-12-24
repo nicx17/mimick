@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 22:21+0530\n"
+"POT-Creation-Date: 2026-12-24 22:58+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Czech\n"
@@ -124,8 +124,8 @@ msgid "Immich could not accept {subject}"
 msgstr "Server Immich nemohl přijmout: {subject}"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
-#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:263
-#: src/library/source_header/enrichment.rs:261
+#: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
+#: src/library/people_view.rs:263 src/library/source_header/enrichment.rs:261
 msgid "Unnamed"
 msgstr "Bez názvu"
 
@@ -178,7 +178,7 @@ msgstr "Vypršel časový limit požadavku na server Immich"
 msgid "Check network quality and server responsiveness, then retry."
 msgstr "Zkontrolujte kvalitu sítě a odezvu serveru a zkuste to znovu."
 
-#: src/api_client/errors.rs:126 src/api_client/mod.rs:436
+#: src/api_client/errors.rs:126 src/api_client/mod.rs:462
 msgid "Could not reach the Immich server"
 msgstr "K serveru Immich se nelze připojit"
 
@@ -240,11 +240,11 @@ msgstr "Požadavek na statistiky knihovny selhal před dokončením"
 msgid "The server version request failed before completion"
 msgstr "Požadavek na verzi serveru selhal před dokončením"
 
-#: src/api_client/mod.rs:541
+#: src/api_client/mod.rs:567
 msgid "No active connection"
 msgstr "Žádné aktivní připojení"
 
-#: src/api_client/search.rs:342
+#: src/api_client/search.rs:349
 msgid "Immich can't count by file name or deleted photos"
 msgstr ""
 "Server Immich nemůže počítat podle názvu souboru ani smazaných fotografií"
@@ -258,7 +258,7 @@ msgstr "Server Immich nevrátil štítek „{value}“"
 msgid "Renaming tags needs a newer version of Immich."
 msgstr "Přejmenování štítků vyžaduje novější verzi serveru Immich."
 
-#: src/api_client/timeline.rs:209
+#: src/api_client/timeline.rs:213 src/api_client/timeline.rs:267
 #, rust-format
 msgid "Invalid month {month}"
 msgstr "Neplatný měsíc: {month}"
@@ -420,7 +420,7 @@ msgstr "Nainstalována verze {version} dne {date}"
 msgid "Immich Server"
 msgstr "Server Immich"
 
-#: src/library/about_dialog.rs:214
+#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:37
 msgid "Version History"
 msgstr "Historie verzí"
 
@@ -440,7 +440,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:333
+#: src/library/account.rs:35 src/library/window_layout.rs:334
 msgid "Account"
 msgstr "Účet"
 
@@ -451,13 +451,13 @@ msgstr "Toto nelze načíst. Váš klíč API vyžaduje oprávnění „{permiss
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
-#: src/library/album_delete.rs:123 src/library/album_link.rs:187
-#: src/library/album_wiring.rs:35 src/library/asset_edit.rs:253
-#: src/library/bulk_date.rs:316 src/library/dialogs.rs:40
-#: src/library/dialogs.rs:85 src/library/dialogs.rs:110
-#: src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:493
-#: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:380
+#: src/library/admin.rs:107 src/library/album_delete.rs:123
+#: src/library/album_link.rs:187 src/library/album_wiring.rs:35
+#: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
+#: src/library/dialogs.rs:40 src/library/dialogs.rs:85
+#: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
+#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:348
+#: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:388
 #: src/library/tags_view.rs:334 src/library/trash_view.rs:262
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:120
@@ -580,8 +580,10 @@ msgstr "Vytvořit klíč API"
 msgid "The secret is shown once after creation."
 msgstr "Tajný klíč se zobrazí pouze jednou po vytvoření."
 
-#: src/library/account/keys.rs:99 src/library/album_picker.rs:433
+#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:312
+#: src/library/admin/user_editor.rs:109 src/library/album_picker.rs:433
 #: src/library/album_wiring.rs:36 src/library/tags_view.rs:253
+#: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "Vytvořit"
 
@@ -610,8 +612,9 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:152 src/library/content_state.rs:370
-#: src/library/server_stats_dialog.rs:27 src/library/shortcuts_dialog.rs:179
+#: src/library/account/keys.rs:152 src/library/admin.rs:89
+#: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
+#: src/library/shortcuts_dialog.rs:179
 msgid "Close"
 msgstr "Zavřít"
 
@@ -712,9 +715,12 @@ msgstr ""
 "vrátit zpět."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:334
+#: src/library/admin/backups.rs:120 src/library/admin/libraries.rs:140
+#: src/library/admin/users.rs:239 src/library/album_activity/feed.rs:245
+#: src/library/duplicates_view.rs:334 src/library/lightbox/files.rs:166
 #: src/library/memories_view.rs:240 src/library/shared_links_view.rs:361
 #: src/library/tags_view.rs:184 src/library/tags_view.rs:305
+#: src/library/workflows_view.rs:297
 msgid "Delete"
 msgstr "Smazat"
 
@@ -736,7 +742,7 @@ msgid "Features"
 msgstr "Funkce"
 
 #: src/library/account/preferences.rs:62 src/library/account/preferences.rs:101
-#: src/library/navigation.rs:211 src/library/sidebar/rows.rs:54
+#: src/library/navigation.rs:212 src/library/sidebar/rows.rs:55
 msgid "Memories"
 msgstr "Vzpomínky"
 
@@ -757,14 +763,14 @@ msgid "Show Tags in the library"
 msgstr "Zobrazit štítky v knihovně"
 
 #: src/library/account/preferences.rs:64 src/library/asset_tags.rs:51
-#: src/library/navigation.rs:205 src/library/search_filters.rs:87
-#: src/library/sidebar/rows.rs:114
+#: src/library/navigation.rs:206 src/library/search_filters.rs:87
+#: src/library/sidebar/rows.rs:115
 msgid "Tags"
 msgstr "Štítky"
 
 #: src/library/account/preferences.rs:65 src/library/folders_view.rs:115
-#: src/library/navigation.rs:206 src/library/shortcuts_dialog.rs:262
-#: src/library/sidebar/rows.rs:120
+#: src/library/navigation.rs:207 src/library/shortcuts_dialog.rs:262
+#: src/library/sidebar/rows.rs:121
 msgid "Folders"
 msgstr "Složky"
 
@@ -800,8 +806,8 @@ msgstr "Nejprve nejnovější"
 msgid "Oldest First"
 msgstr "Nejprve nejstarší"
 
-#: src/library/account/preferences.rs:83 src/library/navigation.rs:203
-#: src/library/sidebar/rows.rs:96
+#: src/library/account/preferences.rs:83 src/library/navigation.rs:204
+#: src/library/sidebar/rows.rs:97
 msgid "Shared Links"
 msgstr "Sdílené odkazy"
 
@@ -811,8 +817,8 @@ msgstr "Zobrazit sdílené odkazy v knihovně"
 
 #: src/library/account/preferences.rs:86 src/library/bottom_nav.rs:14
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
-#: src/library/navigation.rs:204 src/library/search_filters.rs:86
-#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:78
+#: src/library/navigation.rs:205 src/library/search_filters.rs:86
+#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:79
 msgid "People"
 msgstr "Lidé"
 
@@ -852,19 +858,21 @@ msgstr "Zobrazované jméno"
 msgid "Profile"
 msgstr "Profil"
 
-#: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
+#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:310
+#: src/library/admin/user_editor.rs:107 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:466
-#: src/library/people_view.rs:498 src/library/shared_link_dialog.rs:215
-#: src/library/tags_view.rs:335
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:472
+#: src/library/people_view/bulk.rs:353 src/library/shared_link_dialog.rs:215
+#: src/library/tags_view.rs:335 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "Uložit"
 
-#: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:465 src/library/people_view/bulk.rs:182
-#: src/library/person_picker.rs:163
+#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:169
+#: src/library/admin/user_editor.rs:62 src/library/controls/sort.rs:61
+#: src/library/people_view.rs:471 src/library/people_view/bulk.rs:196
+#: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "Název"
 
@@ -885,7 +893,7 @@ msgid "Immich shows your initials instead."
 msgstr "Server Immich místo něj zobrazí vaše iniciály."
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view.rs:495
+#: src/library/people_view/bulk.rs:350
 msgid "Remove"
 msgstr "Odstranit"
 
@@ -956,7 +964,7 @@ msgstr "Nový odkaz…"
 msgid "Add to Existing Link…"
 msgstr "Přidat ke stávajícímu odkazu…"
 
-#: src/library/actions.rs:270 src/library/people_view/bulk.rs:86
+#: src/library/actions.rs:270 src/library/people_view/bulk.rs:95
 #: src/library/utilities.rs:194
 #, rust-format
 msgid "{n} selected"
@@ -1055,6 +1063,522 @@ msgstr "Server Immich odmítl požadavek: {err}"
 msgid "Move to trash"
 msgstr "Přesunout do koše"
 
+#: src/library/admin.rs:48 src/library/window_layout.rs:336
+msgid "Server Management"
+msgstr "Správa serveru"
+
+#: src/library/admin.rs:79
+#, rust-format
+msgid "{err} — requires the “{permission}” permission."
+msgstr "{err} — vyžaduje oprávnění „{permission}“."
+
+#: src/library/admin/backups.rs:20
+msgid "Backups"
+msgstr "Zálohy"
+
+#: src/library/admin/backups.rs:24
+msgid "Back Up Now"
+msgstr "Zálohovat nyní"
+
+#: src/library/admin/backups.rs:29
+msgid "Database Backups"
+msgstr "Zálohy databáze"
+
+#: src/library/admin/backups.rs:34 src/library/admin/libraries.rs:38
+#: src/library/admin/overview.rs:45 src/library/admin/queues.rs:78
+#: src/library/admin/users.rs:47 src/library/album_activity/feed.rs:260
+#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
+msgid "Loading…"
+msgstr "Načítání…"
+
+#: src/library/admin/backups.rs:42
+msgid "Database backup queued"
+msgstr "Záloha databáze zařazena do fronty"
+
+#: src/library/admin/backups.rs:45
+msgid "Could Not Start Backup"
+msgstr "Zálohu se nepodařilo spustit"
+
+#: src/library/admin/backups.rs:62
+msgid "No database backups found."
+msgstr "Nenalezeny žádné zálohy databáze."
+
+#: src/library/admin/backups.rs:91
+msgid "Download backup"
+msgstr "Stáhnout zálohu"
+
+#: src/library/admin/backups.rs:99
+msgid "Delete backup"
+msgstr "Smazat zálohu"
+
+#: src/library/admin/backups.rs:118 src/library/admin/libraries.rs:138
+#: src/library/admin/users.rs:237 src/library/lightbox/files.rs:164
+#: src/library/workflows_view.rs:295
+#, rust-format
+msgid "Delete {name}?"
+msgstr "Smazat {name}?"
+
+#: src/library/admin/backups.rs:119
+msgid "This database backup will be permanently removed."
+msgstr "Tato záloha databáze bude trvale odstraněna."
+
+#: src/library/admin/backups.rs:128
+msgid "Could Not Delete Backup"
+msgstr "Zálohu se nepodařilo smazat"
+
+#: src/library/admin/backups.rs:141
+msgid "Save Database Backup"
+msgstr "Uložit zálohu databáze"
+
+#: src/library/admin/backups.rs:158
+msgid "Backup saved"
+msgstr "Záloha uložena"
+
+#: src/library/admin/backups.rs:160
+msgid "Could Not Save Backup"
+msgstr "Zálohu se nepodařilo uložit"
+
+#: src/library/admin/backups.rs:163
+msgid "Could Not Download Backup"
+msgstr "Zálohu se nepodařilo stáhnout"
+
+#: src/library/admin/libraries.rs:22
+msgid "Libraries"
+msgstr "Knihovny"
+
+#: src/library/admin/libraries.rs:27
+msgid "New external library"
+msgstr "Nová externí knihovna"
+
+#: src/library/admin/libraries.rs:33
+msgid "External Libraries"
+msgstr "Externí knihovny"
+
+#: src/library/admin/libraries.rs:54
+msgid "No external libraries configured."
+msgstr "Nejsou nastaveny žádné externí knihovny."
+
+#: src/library/admin/libraries.rs:72 src/library/content_state.rs:24
+#, rust-format
+msgid "{n} asset"
+msgid_plural "{n} assets"
+msgstr[0] "{n} položka"
+msgstr[1] "{n} položky"
+msgstr[2] "{n} položek"
+
+#: src/library/admin/libraries.rs:86
+msgid "Scan"
+msgstr "Skenovat"
+
+#: src/library/admin/libraries.rs:96
+msgid "Library scan started"
+msgstr "Skenování knihovny spuštěno"
+
+#: src/library/admin/libraries.rs:97
+msgid "Could Not Scan Library"
+msgstr "Knihovnu se nepodařilo naskenovat"
+
+#: src/library/admin/libraries.rs:114
+msgid "Library actions"
+msgstr "Akce knihovny"
+
+#: src/library/admin/libraries.rs:124 src/library/admin/users.rs:204
+#: src/library/shared_links_view.rs:215 src/library/workflows_view.rs:249
+msgid "Edit…"
+msgstr "Upravit…"
+
+#: src/library/admin/libraries.rs:128 src/library/admin/users.rs:209
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
+#: src/library/tags_view.rs:213 src/library/workflows_view.rs:261
+msgid "Delete…"
+msgstr "Smazat…"
+
+#: src/library/admin/libraries.rs:139
+msgid "Files on disk are kept; Immich removes the library entry."
+msgstr "Soubory na disku zůstanou; Immich odebere záznam knihovny."
+
+#: src/library/admin/libraries.rs:149
+msgid "Could Not Delete Library"
+msgstr "Knihovnu se nepodařilo smazat"
+
+#: src/library/admin/libraries.rs:193
+msgid "Invalid Library"
+msgstr "Neplatná knihovna"
+
+#: src/library/admin/libraries.rs:194
+msgid "Enter a library name."
+msgstr "Zadejte název knihovny."
+
+#: src/library/admin/libraries.rs:229 src/library/admin/libraries.rs:242
+msgid "Could Not Save Library"
+msgstr "Knihovnu se nepodařilo uložit"
+
+#: src/library/admin/libraries.rs:230
+msgid "Could not determine current user ID."
+msgstr "Nepodařilo se určit ID aktuálního uživatele."
+
+#: src/library/admin/libraries.rs:279
+msgid "Import Paths"
+msgstr "Cesty importu"
+
+#: src/library/admin/libraries.rs:280
+msgid "One path per line."
+msgstr "Jedna cesta na řádek."
+
+#: src/library/admin/libraries.rs:284
+msgid "Exclusion Patterns"
+msgstr "Vzory vyloučení"
+
+#: src/library/admin/libraries.rs:285
+msgid "One glob pattern per line."
+msgstr "Jeden glob vzor na řádek."
+
+#: src/library/admin/libraries.rs:323
+msgid "Edit Library"
+msgstr "Upravit knihovnu"
+
+#: src/library/admin/libraries.rs:325
+msgid "New Library"
+msgstr "Nová knihovna"
+
+#: src/library/admin/overview.rs:17
+msgid "Overview"
+msgstr "Přehled"
+
+#: src/library/admin/overview.rs:22 src/library/server_stats_dialog.rs:104
+#: src/settings_window/library.rs:202
+msgid "Storage"
+msgstr "Úložiště"
+
+#: src/library/admin/overview.rs:27
+msgid "Integrity Report"
+msgstr "Kontrola integrity"
+
+#: src/library/admin/overview.rs:32
+msgid "Maintenance"
+msgstr "Údržba"
+
+#: src/library/admin/overview.rs:79
+#, rust-format
+msgid "{used} of {total}"
+msgstr "{used} z {total}"
+
+#: src/library/admin/overview.rs:83
+#, rust-format
+msgid "{free} available ({pct}%)"
+msgstr "{free} volných ({pct}%)"
+
+#: src/library/admin/overview.rs:107
+msgid "Missing files"
+msgstr "Chybějící soubory"
+
+#: src/library/admin/overview.rs:108
+msgid "Untracked files"
+msgstr "Nesledované soubory"
+
+#: src/library/admin/overview.rs:109
+msgid "Checksum mismatches"
+msgstr "Nesoulady kontrolního součtu"
+
+#: src/library/admin/overview.rs:129
+msgid "Maintenance mode active"
+msgstr "Režim údržby je aktivní"
+
+#: src/library/admin/overview.rs:131
+msgid "Running normally"
+msgstr "Běží normálně"
+
+#: src/library/admin/overview.rs:156
+msgid "No version history recorded."
+msgstr "Není zaznamenána žádná historie verzí."
+
+#: src/library/admin/queues.rs:23
+msgid "Backup Database"
+msgstr "Zálohovat databázi"
+
+#: src/library/admin/queues.rs:24
+msgid "Create Memories"
+msgstr "Vytvořit vzpomínky"
+
+#: src/library/admin/queues.rs:25
+msgid "Clean Up People"
+msgstr "Vyčistit osoby"
+
+#: src/library/admin/queues.rs:26
+msgid "Clean Up Tags"
+msgstr "Vyčistit štítky"
+
+#: src/library/admin/queues.rs:27
+msgid "Clean Up Users"
+msgstr "Vyčistit uživatele"
+
+#: src/library/admin/queues.rs:28
+msgid "Check Missing Files"
+msgstr "Zkontrolovat chybějící soubory"
+
+#: src/library/admin/queues.rs:31
+msgid "Check Untracked Files"
+msgstr "Zkontrolovat nesledované soubory"
+
+#: src/library/admin/queues.rs:33
+msgid "Check Checksums"
+msgstr "Zkontrolovat kontrolní součty"
+
+#: src/library/admin/queues.rs:71
+msgid "Queues"
+msgstr "Fronty"
+
+#: src/library/admin/queues.rs:84
+msgid "Background Queues"
+msgstr "Fronty na pozadí"
+
+#: src/library/admin/queues.rs:85
+msgid "Live throughput sampled every 2 seconds."
+msgstr "Živá propustnost měřená každé 2 sekundy."
+
+#: src/library/admin/queues.rs:113 src/library/lightbox/live.rs:16
+msgid "Live"
+msgstr "Live"
+
+#: src/library/admin/queues.rs:115
+msgid "Auto-refresh queue waveforms"
+msgstr "Automaticky obnovovat grafy front"
+
+#: src/library/admin/queues.rs:121
+msgid "Refresh queues"
+msgstr "Obnovit fronty"
+
+#: src/library/admin/queues.rs:183
+msgid "No queues returned."
+msgstr "Nebyly vráceny žádné fronty."
+
+#: src/library/admin/queues.rs:279
+msgid "Run queue"
+msgstr "Spustit frontu"
+
+#: src/library/admin/queues.rs:291
+msgid "Could Not Update Queue"
+msgstr "Frontu se nepodařilo aktualizovat"
+
+#: src/library/admin/queues.rs:378
+#, rust-format
+msgid "Active {n}"
+msgstr "Aktivní {n}"
+
+#: src/library/admin/queues.rs:382
+#, rust-format
+msgid "Waiting {n}"
+msgstr "Čekající {n}"
+
+#: src/library/admin/queues.rs:386
+#, rust-format
+msgid "Failed {n}"
+msgstr "Neúspěšné {n}"
+
+#: src/library/admin/queues.rs:390
+#, rust-format
+msgid "Delayed {n}"
+msgstr "Odložené {n}"
+
+#: src/library/admin/queues.rs:394
+#, rust-format
+msgid "Done {n}"
+msgstr "Hotovo {n}"
+
+#: src/library/admin/queues.rs:407 src/settings_window/status_poll.rs:210
+msgid "Paused"
+msgstr "Pozastaveno"
+
+#: src/library/admin/queues.rs:409
+msgid "Active"
+msgstr "Aktivní"
+
+#: src/library/admin/queues.rs:411
+msgid "Failed"
+msgstr "Neúspěšné"
+
+#: src/library/admin/queues.rs:413
+msgid "Waiting"
+msgstr "Čeká"
+
+#: src/library/admin/queues.rs:415
+msgid "Idle"
+msgstr "Nečinná"
+
+#: src/library/admin/queues.rs:481
+msgid "Queue actions"
+msgstr "Akce fronty"
+
+#: src/library/admin/queues.rs:490
+msgid "Empty Waiting Jobs"
+msgstr "Vyprázdnit čekající úlohy"
+
+#: src/library/admin/queues.rs:491
+msgid "Clear Failed Jobs"
+msgstr "Vymazat neúspěšné úlohy"
+
+#: src/library/admin/queues.rs:503
+#, rust-format
+msgid "Clear queue {name}?"
+msgstr "Vyprázdnit frontu {name}?"
+
+#: src/library/admin/queues.rs:505
+msgid "This removes waiting and failed jobs in this queue."
+msgstr "Odebere čekající i neúspěšné úlohy v této frontě."
+
+#: src/library/admin/queues.rs:507
+msgid "This removes waiting jobs in this queue."
+msgstr "Odebere čekající úlohy v této frontě."
+
+#: src/library/admin/queues.rs:509 src/library/lightbox/rating.rs:28
+#: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
+#: src/settings_window/library.rs:236 src/settings_window/queue_inspector.rs:43
+msgid "Clear"
+msgstr "Vymazat"
+
+#: src/library/admin/queues.rs:521
+msgid "Could Not Clear Queue"
+msgstr "Frontu se nepodařilo vyprázdnit"
+
+#: src/library/admin/queues.rs:541
+msgid "Manual Jobs"
+msgstr "Ruční úlohy"
+
+#: src/library/admin/queues.rs:542
+msgid "Trigger maintenance and integrity jobs immediately."
+msgstr "Okamžitě spustit úlohy údržby a integrity."
+
+#: src/library/admin/queues.rs:546
+msgid "Run"
+msgstr "Spustit"
+
+#: src/library/admin/queues.rs:556
+msgid "Job queued"
+msgstr "Úloha zařazena do fronty"
+
+#: src/library/admin/queues.rs:557
+msgid "Could Not Start Job"
+msgstr "Úlohu se nepodařilo spustit"
+
+#: src/library/admin/user_editor.rs:66
+msgid "Email"
+msgstr "E-mail"
+
+#: src/library/admin/user_editor.rs:71
+msgid "New password (optional)"
+msgstr "Nové heslo (volitelné)"
+
+#: src/library/admin/user_editor.rs:73 src/library/shared_link_dialog.rs:126
+msgid "Password (optional)"
+msgstr "Heslo (nepovinné)"
+
+#: src/library/admin/user_editor.rs:77
+msgid "Storage quota in GiB (empty = unlimited)"
+msgstr "Kvóta úložiště v GiB (prázdné = neomezeno)"
+
+#: src/library/admin/user_editor.rs:81
+msgid "Storage label (optional)"
+msgstr "Štítek úložiště (volitelný)"
+
+#: src/library/admin/user_editor.rs:89
+msgid "Administrator"
+msgstr "Správce"
+
+#: src/library/admin/user_editor.rs:93
+msgid "Require password change"
+msgstr "Vyžadovat změnu hesla"
+
+#: src/library/admin/user_editor.rs:120
+msgid "Edit User"
+msgstr "Upravit uživatele"
+
+#: src/library/admin/user_editor.rs:122
+msgid "New User"
+msgstr "Nový uživatel"
+
+#: src/library/admin/user_editor.rs:138
+msgid "Quota must be a number in GiB."
+msgstr "Kvóta musí být číslo v GiB."
+
+#: src/library/admin/user_editor.rs:140
+msgid "Quota must be zero or positive."
+msgstr "Kvóta musí být nula nebo kladná."
+
+#: src/library/admin/user_editor.rs:161
+msgid "Invalid User"
+msgstr "Neplatný uživatel"
+
+#: src/library/admin/user_editor.rs:162
+msgid "Enter both a name and an email address."
+msgstr "Zadejte jméno i e-mailovou adresu."
+
+#: src/library/admin/user_editor.rs:169
+msgid "Invalid Quota"
+msgstr "Neplatná kvóta"
+
+#: src/library/admin/user_editor.rs:222
+msgid "Could Not Save User"
+msgstr "Uživatele se nepodařilo uložit"
+
+#: src/library/admin/users.rs:35 src/library/admin/users.rs:41
+msgid "Users"
+msgstr "Uživatelé"
+
+#: src/library/admin/users.rs:68
+msgid "Search users"
+msgstr "Hledat uživatele"
+
+#: src/library/admin/users.rs:73
+msgid "Show deleted users"
+msgstr "Zobrazit smazané uživatele"
+
+#: src/library/admin/users.rs:78
+msgid "New user"
+msgstr "Nový uživatel"
+
+#: src/library/admin/users.rs:138
+msgid "No matching users."
+msgstr "Žádní odpovídající uživatelé."
+
+#: src/library/admin/users.rs:157 src/library/people_share_dialog.rs:79
+#: src/library/people_share_dialog.rs:328
+msgid "Admin"
+msgstr "Správce"
+
+#: src/library/admin/users.rs:160
+msgid "Deleted"
+msgstr "Smazáno"
+
+#: src/library/admin/users.rs:185
+msgid "User actions"
+msgstr "Akce uživatele"
+
+#: src/library/admin/users.rs:193 src/library/context_menu/manage.rs:355
+msgid "Restore"
+msgstr "Obnovit"
+
+#: src/library/admin/users.rs:198
+msgid "Delete Permanently…"
+msgstr "Smazat trvale…"
+
+#: src/library/admin/users.rs:222
+msgid "Could Not Restore User"
+msgstr "Uživatele se nepodařilo obnovit"
+
+#: src/library/admin/users.rs:231
+msgid "This permanently deletes the user and their assets."
+msgstr "Trvale smaže uživatele a všechny jeho položky."
+
+#: src/library/admin/users.rs:233
+msgid ""
+"This schedules the user for deletion. You can restore them before cleanup "
+"runs."
+msgstr "Naplánuje smazání uživatele. Před vyčištěním ho můžete obnovit."
+
+#: src/library/admin/users.rs:246
+msgid "Could Not Delete User"
+msgstr "Uživatele se nepodařilo smazat"
+
 #: src/library/album_activity.rs:60
 #, rust-format
 msgid "{n} like"
@@ -1115,11 +1639,6 @@ msgstr "Komentář se nepodařilo odeslat"
 #: src/library/album_activity/feed.rs:202
 msgid "Couldn't delete"
 msgstr "Nepodařilo se smazat"
-
-#: src/library/album_activity/feed.rs:260 src/library/content_state.rs:213
-#: src/library/server_stats_dialog.rs:42
-msgid "Loading…"
-msgstr "Načítání…"
 
 #: src/library/album_assets.rs:79
 #, rust-format
@@ -1367,11 +1886,11 @@ msgstr "Propojená složka"
 msgid "Unlink"
 msgstr "Odpojit"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:493
+#: src/library/album_link.rs:54 src/library/window_layout.rs:498
 msgid "No local folder linked"
 msgstr "Není propojena žádná místní složka"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:495
+#: src/library/album_link.rs:56 src/library/window_layout.rs:500
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Přetažením souborů do propojené složky toto album synchronizujete"
 
@@ -1588,7 +2107,8 @@ msgstr "Žádná odpovídající alba"
 msgid "Shared with"
 msgstr "Sdíleno s"
 
-#: src/library/album_share_dialog.rs:40 src/library/sharing_view.rs:271
+#: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:90
+#: src/library/sharing_view.rs:279
 msgid "Find people by name or email"
 msgstr "Vyhledat osoby podle jména nebo e-mailu"
 
@@ -1625,7 +2145,7 @@ msgstr "Přestat sdílet s touto osobou"
 msgid "Could Not Remove Person"
 msgstr "Osobu nelze odebrat"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:368
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:376
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "Přidat"
@@ -1655,7 +2175,8 @@ msgstr "Zvolte název pro nové album."
 msgid "Could not load albums: {err}"
 msgstr "Alba se nepodařilo načíst: {err}"
 
-#: src/library/albums_view.rs:60
+#: src/library/albums_view.rs:60 src/library/people_view.rs:388
+#: src/library/people_view/bulk.rs:42
 msgid "Share…"
 msgstr "Sdílet…"
 
@@ -1741,6 +2262,7 @@ msgid "Grid view"
 msgstr "Mřížka"
 
 #: src/library/albums_view/controls.rs:183 src/library/memories_view.rs:31
+#: src/library/workflows_view/logs.rs:17
 msgid "All"
 msgstr "Vše"
 
@@ -1775,7 +2297,7 @@ msgid "Unarchive"
 msgstr "Vyjmout z archivu"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:145
-#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:126
+#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:127
 #: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "Archivovat"
@@ -1822,6 +2344,7 @@ msgstr "Oblíbené"
 
 #: src/library/asset_edit.rs:192 src/library/bulk_more.rs:154
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:107
+#: src/library/workflows_view/editor.rs:124
 msgid "Description"
 msgstr "Popis"
 
@@ -1925,25 +2448,25 @@ msgstr "Vytvořit „{query}“"
 
 #: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
-#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:277
+#: src/library/sidebar/rows.rs:43 src/library/source_header.rs:277
 #: src/library/utilities/controls.rs:29
 msgid "Photos"
 msgstr "Fotografie"
 
 #: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
-#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:311
+#: src/library/sidebar/rows.rs:67 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "Prozkoumat"
 
-#: src/library/bottom_nav.rs:12 src/library/navigation.rs:178
+#: src/library/bottom_nav.rs:12 src/library/navigation.rs:179
 #: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:261
-#: src/library/sidebar/rows.rs:72
+#: src/library/sidebar/rows.rs:73
 msgid "Map"
 msgstr "Mapa"
 
-#: src/library/bottom_nav.rs:13 src/library/navigation.rs:201
+#: src/library/bottom_nav.rs:13 src/library/navigation.rs:202
 #: src/library/search_filters.rs:88 src/library/shortcuts_dialog.rs:64
-#: src/library/sidebar/rows.rs:84
+#: src/library/sidebar/rows.rs:85
 msgid "Albums"
 msgstr "Alba"
 
@@ -2258,14 +2781,6 @@ msgstr "Vložený obrázek byl nahrán"
 msgid "Couldn't paste the image"
 msgstr "Obrázek se nepodařilo vložit"
 
-#: src/library/content_state.rs:24
-#, rust-format
-msgid "{n} asset"
-msgid_plural "{n} assets"
-msgstr[0] "{n} položka"
-msgstr[1] "{n} položky"
-msgstr[2] "{n} položek"
-
 #: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
 #: src/library/memories.rs:134 src/library/memories_view.rs:203
@@ -2389,7 +2904,7 @@ msgstr "Podrobnosti"
 msgid "Add to Share Link…"
 msgstr "Přidat k odkazu pro sdílení…"
 
-#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:434
+#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:438
 msgid "Add to Album…"
 msgstr "Přidat do alba…"
 
@@ -2401,7 +2916,7 @@ msgstr "Nastavit jako obálku alba"
 msgid "Remove from Album"
 msgstr "Odebrat z alba"
 
-#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:432
+#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:436
 msgid "Edit Info…"
 msgstr "Upravit informace…"
 
@@ -2441,11 +2956,6 @@ msgstr "Nastavit polohu…"
 msgid "Move to Trash"
 msgstr "Přesunout do koše"
 
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
-#: src/library/tags_view.rs:213
-msgid "Delete…"
-msgstr "Smazat…"
-
 #: src/library/context_menu/manage.rs:303 src/library/people_view.rs:367
 msgid "Remove from Favorites"
 msgstr "Odebrat z oblíbených"
@@ -2453,10 +2963,6 @@ msgstr "Odebrat z oblíbených"
 #: src/library/context_menu/manage.rs:305 src/library/people_view.rs:369
 msgid "Add to Favorites"
 msgstr "Přidat do oblíbených"
-
-#: src/library/context_menu/manage.rs:355
-msgid "Restore"
-msgstr "Obnovit"
 
 #: src/library/context_menu/manage.rs:365 src/library/trash_view.rs:207
 msgid "Delete Permanently"
@@ -2467,7 +2973,7 @@ msgid "Photo Actions"
 msgstr "Akce s fotografií"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:361
+#: src/library/window_layout.rs:366
 msgid "Newest"
 msgstr "Nejnovější"
 
@@ -2492,11 +2998,11 @@ msgstr "Výchozí"
 msgid "Oldest"
 msgstr "Nejstarší"
 
-#: src/library/controls/sort.rs:68 src/library/window_layout.rs:362
+#: src/library/controls/sort.rs:68 src/library/window_layout.rs:367
 msgid "Filename"
 msgstr "Název souboru"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:363
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:368
 msgid "File Type"
 msgstr "Typ souboru"
 
@@ -2643,8 +3149,10 @@ msgstr "Duplikáty nelze načíst"
 
 #: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
 #: src/library/memories_view.rs:128 src/library/people_view.rs:154
-#: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:96
-#: src/library/sharing_view.rs:181 src/library/tags_view.rs:76
+#: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:104
+#: src/library/sharing_view.rs:189 src/library/tags_view.rs:76
+#: src/library/workflows_view.rs:138 src/library/workflows_view.rs:222
+#: src/library/workflows_view.rs:310 src/library/workflows_view/editor.rs:387
 #, rust-format
 msgid ""
 "{err}\n"
@@ -2709,7 +3217,7 @@ msgid "Keep"
 msgstr "Ponechat"
 
 #: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:314
+#: src/library/sidebar/rows.rs:133 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "Do koše"
 
@@ -2718,7 +3226,7 @@ msgstr "Do koše"
 msgid "{size}, largest"
 msgstr "{size}, největší"
 
-#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:48
+#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:49
 #: src/library/source_header.rs:310
 msgid "Recently Added"
 msgstr "Nedávno přidané"
@@ -2943,7 +3451,7 @@ msgid "Shared by {owner}"
 msgstr "Sdíleno uživatelem {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:330 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:331 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Oznámení"
 
@@ -3033,12 +3541,12 @@ msgstr "Souřadnice"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:291
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:290
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:296
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:295
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3175,7 +3683,7 @@ msgstr "Obnovit vše"
 msgid "Revert to Original…"
 msgstr "Vrátit k originálu…"
 
-#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:294
+#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:295
 msgid "Edit Photo"
 msgstr "Upravit fotografii"
 
@@ -3306,11 +3814,80 @@ msgstr "Server Immich změnu nepřijal"
 msgid "Unknown Person"
 msgstr "Neznámá osoba"
 
-#: src/library/lightbox/interaction.rs:226 src/library/lightbox/widgets.rs:343
+#: src/library/lightbox/files.rs:25
+#: src/settings_window/watch_folders/rules_dialog.rs:252
+msgid "Files"
+msgstr "Soubory"
+
+#: src/library/lightbox/files.rs:83
+msgid "Fullsize"
+msgstr "Plná velikost"
+
+#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:110
+msgid "Preview"
+msgstr "Náhled"
+
+#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:109
+msgid "Thumbnail"
+msgstr "Miniatura"
+
+#: src/library/lightbox/files.rs:86
+msgid "Sidecar"
+msgstr "Doprovodný soubor"
+
+#: src/library/lightbox/files.rs:87
+msgid "Encoded Video"
+msgstr "Kódované video"
+
+#: src/library/lightbox/files.rs:94
+msgid "Edited"
+msgstr "Upraveno"
+
+#: src/library/lightbox/files.rs:97
+msgid "Progressive"
+msgstr "Progresivní"
+
+#: src/library/lightbox/files.rs:100
+msgid "Transparent"
+msgstr "Průhledný"
+
+#: src/library/lightbox/files.rs:108
+msgid "Download file"
+msgstr "Stáhnout soubor"
+
+#: src/library/lightbox/files.rs:119
+msgid "Save Asset File"
+msgstr "Uložit soubor položky"
+
+#: src/library/lightbox/files.rs:136
+msgid "File saved"
+msgstr "Soubor uložen"
+
+#: src/library/lightbox/files.rs:138
+msgid "Could Not Save File"
+msgstr "Soubor se nepodařilo uložit"
+
+#: src/library/lightbox/files.rs:141
+msgid "Could Not Download File"
+msgstr "Soubor se nepodařilo stáhnout"
+
+#: src/library/lightbox/files.rs:154
+msgid "Delete file"
+msgstr "Smazat soubor"
+
+#: src/library/lightbox/files.rs:165
+msgid "This removes the generated or sidecar file from Immich."
+msgstr "Odebere vygenerovaný nebo doprovodný soubor z Immich."
+
+#: src/library/lightbox/files.rs:173
+msgid "Could Not Delete File"
+msgstr "Soubor se nepodařilo smazat"
+
+#: src/library/lightbox/interaction.rs:226 src/library/lightbox/widgets.rs:344
 msgid "Raw"
 msgstr "RAW"
 
-#: src/library/lightbox/interaction.rs:228 src/library/lightbox/widgets.rs:345
+#: src/library/lightbox/interaction.rs:228 src/library/lightbox/widgets.rs:346
 msgid "Prev"
 msgstr "Předchozí"
 
@@ -3334,10 +3911,6 @@ msgstr "Pouze na serveru Immich"
 #, rust-format
 msgid "Created: {date}"
 msgstr "Vytvořeno: {date}"
-
-#: src/library/lightbox/live.rs:16
-msgid "Live"
-msgstr "Live"
 
 #: src/library/lightbox/live.rs:19
 msgid "Play motion (Space)"
@@ -3388,7 +3961,7 @@ msgstr "Kopírovat veškerý text"
 msgid "Hide recognized text (T)"
 msgstr "Skrýt rozpoznaný text (T)"
 
-#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:352
+#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:353
 msgid "Show recognized text (T)"
 msgstr "Zobrazit rozpoznaný text (T)"
 
@@ -3435,12 +4008,6 @@ msgstr[0] "{n} měsíc"
 msgstr[1] "{n} měsíce"
 msgstr[2] "{n} měsíců"
 
-#: src/library/lightbox/rating.rs:28 src/library/search_filters/choices.rs:134
-#: src/library/search_view.rs:162 src/settings_window/library.rs:237
-#: src/settings_window/queue_inspector.rs:43
-msgid "Clear"
-msgstr "Vymazat"
-
 #: src/library/lightbox/rating.rs:33
 msgid "Rating"
 msgstr "Hodnocení"
@@ -3450,11 +4017,11 @@ msgstr "Hodnocení"
 msgid "Pause (Space)"
 msgstr "Pozastavit (Mezerník)"
 
-#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:150
+#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:151
 msgid "Previous (Left)"
 msgstr "Předchozí (Vlevo)"
 
-#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:151
+#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:152
 msgid "Next (Right)"
 msgstr "Následující (Vpravo)"
 
@@ -3579,59 +4146,59 @@ msgstr[2] "Do sady přidáno {n} fotografií"
 msgid "The video file is no longer on disk."
 msgstr "Soubor videa se již nenachází na disku."
 
-#: src/library/lightbox/widgets.rs:142
+#: src/library/lightbox/widgets.rs:143
 msgid "Back to library"
 msgstr "Zpět do knihovny"
 
-#: src/library/lightbox/widgets.rs:154
+#: src/library/lightbox/widgets.rs:155
 msgid "Toggle details (I)"
 msgstr "Přepnout podrobnosti (I)"
 
-#: src/library/lightbox/widgets.rs:161
+#: src/library/lightbox/widgets.rs:162
 msgid "More (Shift+F10)"
 msgstr "Více (Shift+F10)"
 
-#: src/library/lightbox/widgets.rs:242
+#: src/library/lightbox/widgets.rs:243
 msgid "Preview unavailable"
 msgstr "Náhled není k dispozici"
 
-#: src/library/lightbox/widgets.rs:252
+#: src/library/lightbox/widgets.rs:253
 msgid "Open in external app"
 msgstr "Otevřít v externí aplikaci"
 
-#: src/library/lightbox/widgets.rs:286
+#: src/library/lightbox/widgets.rs:287
 msgid "Play video (Space)"
 msgstr "Přehrát video (Mezerník)"
 
-#: src/library/lightbox/widgets.rs:297
+#: src/library/lightbox/widgets.rs:298
 msgid "Download asset"
 msgstr "Stáhnout položku"
 
-#: src/library/lightbox/widgets.rs:298
+#: src/library/lightbox/widgets.rs:299
 msgid "Open with…"
 msgstr "Otevřít pomocí…"
 
-#: src/library/lightbox/widgets.rs:299
+#: src/library/lightbox/widgets.rs:300
 msgid "Move to trash (Delete)"
 msgstr "Přesunout do koše (Delete)"
 
-#: src/library/lightbox/widgets.rs:347
+#: src/library/lightbox/widgets.rs:348
 msgid "Toggle preview vs original full-resolution image"
 msgstr "Přepnout mezi náhledem a původním obrázkem v plném rozlišení"
 
-#: src/library/lightbox/widgets.rs:359
+#: src/library/lightbox/widgets.rs:360
 msgid "Zoom out (Ctrl+-)"
 msgstr "Oddálit (Ctrl+-)"
 
-#: src/library/lightbox/widgets.rs:360
+#: src/library/lightbox/widgets.rs:361
 msgid "Zoom in (Ctrl++)"
 msgstr "Přiblížit (Ctrl++)"
 
-#: src/library/lightbox/widgets.rs:363
+#: src/library/lightbox/widgets.rs:364
 msgid "Reset zoom (Ctrl+0)"
 msgstr "Výchozí přiblížení (Ctrl+0)"
 
-#: src/library/lightbox/widgets.rs:452
+#: src/library/lightbox/widgets.rs:456
 msgid "Loading details…"
 msgstr "Načítání podrobností…"
 
@@ -4055,43 +4622,119 @@ msgstr "Vzpomínku se nepodařilo aktualizovat"
 msgid "Couldn't delete memory"
 msgstr "Vzpomínku se nepodařilo smazat"
 
-#: src/library/mod.rs:414
+#: src/library/mod.rs:420
 msgid "Drop files to upload"
 msgstr "Přetažením souborů je nahrajete"
 
-#: src/library/navigation.rs:202 src/library/sidebar/rows.rs:90
+#: src/library/navigation.rs:203 src/library/sidebar/rows.rs:91
 msgid "Shared Albums"
 msgstr "Sdílená alba"
 
-#: src/library/navigation.rs:207 src/library/shortcuts_dialog.rs:65
-#: src/library/sidebar/rows.rs:102
+#: src/library/navigation.rs:208 src/library/shortcuts_dialog.rs:65
+#: src/library/sidebar/rows.rs:103
 msgid "Sharing"
 msgstr "Sdílení"
 
-#: src/library/navigation.rs:208 src/library/search_panel.rs:77
+#: src/library/navigation.rs:209 src/library/search_panel.rs:77
 #: src/library/search_view.rs:166 src/library/shortcuts_dialog.rs:33
-#: src/library/sidebar/rows.rs:60
+#: src/library/sidebar/rows.rs:61
 msgid "Search"
 msgstr "Hledat"
 
-#: src/library/navigation.rs:210 src/library/sidebar/rows.rs:138
+#: src/library/navigation.rs:211 src/library/sidebar/rows.rs:139
 msgid "Duplicates"
 msgstr "Duplikáty"
 
-#: src/library/people_view.rs:119
+#: src/library/navigation.rs:213 src/library/sidebar/rows.rs:163
+#: src/library/workflows_view.rs:41
+msgid "Workflows"
+msgstr "Pracovní postupy"
+
+#: src/library/people_share_dialog.rs:60
+#, rust-format
+msgid "Share {name}"
+msgstr "Sdílet {name}"
+
+#: src/library/people_share_dialog.rs:64
+#, rust-format
+msgid "Share {n} Person"
+msgid_plural "Share {n} People"
+msgstr[0] "Sdílet {n} osobu"
+msgstr[1] "Sdílet {n} osoby"
+msgstr[2] "Sdílet {n} osob"
+
+#: src/library/people_share_dialog.rs:75
+msgid "Access"
+msgstr "Přístup"
+
+#: src/library/people_share_dialog.rs:77 src/library/people_share_dialog.rs:326
+msgid "Read"
+msgstr "Čtení"
+
+#: src/library/people_share_dialog.rs:78 src/library/people_share_dialog.rs:327
+msgid "Write"
+msgstr "Zápis"
+
+#: src/library/people_share_dialog.rs:86
+msgid "Currently Shared With"
+msgstr "Aktuálně sdíleno s"
+
+#: src/library/people_share_dialog.rs:93
+#: src/library/sharing_view/people_sharing.rs:397
+msgid "Loading users…"
+msgstr "Načítání uživatelů…"
+
+#: src/library/people_share_dialog.rs:156 src/library/sharing_view.rs:389
+msgid "Share"
+msgstr "Sdílet"
+
+#: src/library/people_share_dialog.rs:203
+msgid "Sharing people requires Immich v4 or newer."
+msgstr "Sdílení osob vyžaduje Immich v4 nebo novější."
+
+#: src/library/people_share_dialog.rs:231
+#: src/library/sharing_view/people_sharing.rs:159
+msgid "Revoke access"
+msgstr "Odebrat přístup"
+
+#: src/library/people_share_dialog.rs:247
+#: src/library/sharing_view/people_sharing.rs:174
+msgid "Could Not Revoke Access"
+msgstr "Přístup se nepodařilo odebrat"
+
+#: src/library/people_share_dialog.rs:266
+msgid "No other users found. Listing users needs the 'user.read' permission."
+msgstr ""
+"Nenalezeni žádní další uživatelé. Výpis uživatelů vyžaduje oprávnění "
+"'user.read'."
+
+#: src/library/people_share_dialog.rs:268 src/library/people_view.rs:188
+#: src/library/sharing_view.rs:331
+msgid "No one matches your search."
+msgstr "Hledání neodpovídá žádná osoba."
+
+#: src/library/people_share_dialog.rs:317
+msgid "People shared"
+msgstr "Osoby sdíleny"
+
+#: src/library/people_share_dialog.rs:319
+msgid "Could Not Share People"
+msgstr "Osoby se nepodařilo sdílet"
+
+#: src/library/people_view.rs:118
 msgid "Hide hidden people"
 msgstr "Skrýt skryté lidi"
 
-#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:155
+#: src/library/people_view.rs:120 src/library/people_view/bulk.rs:169
 msgid "Show hidden people"
 msgstr "Zobrazit skryté lidi"
 
-#: src/library/people_view.rs:135 src/library/people_view/bulk.rs:121
+#: src/library/people_view.rs:134 src/library/people_view/bulk.rs:135
 msgid "Hide unnamed people"
 msgstr "Skrýt nepojmenované lidi"
 
-#: src/library/people_view.rs:137 src/library/people_view/bulk.rs:111
-#: src/library/people_view/bulk.rs:123
+#: src/library/people_view.rs:136 src/library/people_view/bulk.rs:125
+#: src/library/people_view/bulk.rs:137
 msgid "Show unnamed people"
 msgstr "Zobrazit nepojmenované lidi"
 
@@ -4112,19 +4755,15 @@ msgstr ""
 msgid "No Matches"
 msgstr "Žádné výsledky"
 
-#: src/library/people_view.rs:188 src/library/sharing_view.rs:323
-msgid "No one matches your search."
-msgstr "Hledání neodpovídá žádná osoba."
-
 #: src/library/people_view.rs:357
 msgid "Add Name…"
 msgstr "Přidat jméno…"
 
-#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:44
+#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:51
 msgid "Unhide"
 msgstr "Odkrýt"
 
-#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:40
+#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:47
 msgid "Hide"
 msgstr "Skrýt"
 
@@ -4136,55 +4775,55 @@ msgstr "Nastavit datum narození…"
 msgid "Merge People…"
 msgstr "Sloučit lidi…"
 
-#: src/library/people_view.rs:412
+#: src/library/people_view.rs:418
 msgid "Could Not Update Person"
 msgstr "Osobu nelze aktualizovat"
 
-#: src/library/people_view.rs:459
+#: src/library/people_view.rs:465
 msgid "Add Name"
 msgstr "Přidat jméno"
 
-#: src/library/people_view.rs:461
+#: src/library/people_view.rs:467
 msgid "Rename Person"
 msgstr "Přejmenovat osobu"
 
-#: src/library/people_view.rs:463
+#: src/library/people_view.rs:469
 msgid "This name is used in search and on the People page."
 msgstr "Toto jméno se používá při vyhledávání a na stránce Lidé."
 
-#: src/library/people_view.rs:486
-msgid "Set Birthday"
-msgstr "Nastavit datum narození"
-
-#: src/library/people_view.rs:488
-#, rust-format
-msgid "Immich shows {name}'s age on photos."
-msgstr "Immich zobrazuje věk osoby {name} na fotografiích."
-
-#: src/library/people_view/bulk.rs:49 src/library/window_layout/bulk_bar.rs:256
+#: src/library/people_view/bulk.rs:56 src/library/window_layout/bulk_bar.rs:256
 msgid "Clear selection"
 msgstr "Zrušit výběr"
 
-#: src/library/people_view/bulk.rs:148 src/library/person_merge_dialog.rs:67
+#: src/library/people_view/bulk.rs:162 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "Hledat lidi"
 
-#: src/library/people_view/bulk.rs:159
+#: src/library/people_view/bulk.rs:173
 msgid "Select people"
 msgstr "Vybrat lidi"
 
-#: src/library/people_view/bulk.rs:182 src/library/shortcuts_dialog.rs:61
-#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:312
+#: src/library/people_view/bulk.rs:196 src/library/shortcuts_dialog.rs:61
+#: src/library/sidebar/rows.rs:109 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "Oblíbené"
 
-#: src/library/people_view/bulk.rs:185
+#: src/library/people_view/bulk.rs:199
 msgid "Sort people"
 msgstr "Seřadit lidi"
 
-#: src/library/people_view/bulk.rs:279
+#: src/library/people_view/bulk.rs:317
 msgid "Could Not Update People"
 msgstr "Lidi se nepodařilo aktualizovat"
+
+#: src/library/people_view/bulk.rs:341
+msgid "Set Birthday"
+msgstr "Nastavit datum narození"
+
+#: src/library/people_view/bulk.rs:343
+#, rust-format
+msgid "Immich shows {name}'s age on photos."
+msgstr "Immich zobrazuje věk osoby {name} na fotografiích."
 
 #: src/library/person_merge_dialog.rs:47 src/library/person_merge_dialog.rs:157
 msgid "Merge"
@@ -4553,10 +5192,6 @@ msgstr "Statistiky serveru"
 msgid "Videos"
 msgstr "Videa"
 
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
-msgid "Storage"
-msgstr "Úložiště"
-
 #: src/library/server_stats_dialog.rs:113
 msgid "By user"
 msgstr "Podle uživatele"
@@ -4632,10 +5267,6 @@ msgstr "Vyprší"
 #: src/library/shared_link_dialog.rs:124
 msgid "Password (leave empty to keep)"
 msgstr "Heslo (ponechte prázdné pro zachování)"
-
-#: src/library/shared_link_dialog.rs:126
-msgid "Password (optional)"
-msgstr "Heslo (nepovinné)"
 
 #: src/library/shared_link_dialog.rs:130
 msgid "Allow downloads"
@@ -4805,10 +5436,6 @@ msgstr "Sdílené odkazy nelze načíst"
 msgid "Photos…"
 msgstr "Fotografie…"
 
-#: src/library/shared_links_view.rs:215
-msgid "Edit…"
-msgstr "Upravit…"
-
 #: src/library/shared_links_view.rs:311
 msgid "Show QR code"
 msgstr "Zobrazit kód QR"
@@ -4843,7 +5470,7 @@ msgid "Never expires"
 msgstr "Platnost nikdy nevyprší"
 
 #: src/library/shared_links_view.rs:414 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:414
+#: src/library/window_layout.rs:419
 msgid "Upload"
 msgstr "Nahrávání"
 
@@ -4855,23 +5482,23 @@ msgstr "EXIF"
 msgid "Password"
 msgstr "Heslo"
 
-#: src/library/sharing_view.rs:29
+#: src/library/sharing_view.rs:32
 msgid "Add partner"
 msgstr "Přidat partnera"
 
-#: src/library/sharing_view.rs:34
+#: src/library/sharing_view.rs:37
 msgid "You Share With"
 msgstr "Sdílíte s"
 
-#: src/library/sharing_view.rs:35
+#: src/library/sharing_view.rs:38
 msgid "Partners can see all your photos and videos."
 msgstr "Partneři mohou vidět všechny vaše fotografie a videa."
 
-#: src/library/sharing_view.rs:39
+#: src/library/sharing_view.rs:42
 msgid "Sharing With You"
 msgstr "Sdílejí s vámi"
 
-#: src/library/sharing_view.rs:41
+#: src/library/sharing_view.rs:44
 msgid ""
 "People who added you as a partner. Switch one on to see their photos in "
 "Photos."
@@ -4879,66 +5506,66 @@ msgstr ""
 "Lidé, kteří si vás přidali jako partnera. Zapnutím přepínače zobrazíte "
 "jejich fotografie v zobrazení Fotografie."
 
-#: src/library/sharing_view.rs:94
+#: src/library/sharing_view.rs:102
 msgid "Could Not Load Partners"
 msgstr "Partnery nelze načíst"
 
-#: src/library/sharing_view.rs:117
+#: src/library/sharing_view.rs:125
 msgid "Use + to share your library with someone."
 msgstr "Použijte tlačítko +, chcete-li svou knihovnu s někým sdílet."
 
-#: src/library/sharing_view.rs:127
+#: src/library/sharing_view.rs:135
 msgid "No one is sharing with you."
 msgstr "Nikdo s vámi nesdílí."
 
-#: src/library/sharing_view.rs:169
+#: src/library/sharing_view.rs:177
 msgid "Show in Photos"
 msgstr "Zobrazovat v zobrazení Fotografie"
 
-#: src/library/sharing_view.rs:179
+#: src/library/sharing_view.rs:187
 msgid "Could Not Change Partner"
 msgstr "Partnera nelze změnit"
 
-#: src/library/sharing_view.rs:203
+#: src/library/sharing_view.rs:211
 msgid "Stop sharing"
 msgstr "Ukončit sdílení"
 
-#: src/library/sharing_view.rs:214
+#: src/library/sharing_view.rs:222
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "Ukončit sdílení s uživatelem {name}?"
 
-#: src/library/sharing_view.rs:217
+#: src/library/sharing_view.rs:225
 msgid "They'll no longer see your photos and videos."
 msgstr "Tato osoba již neuvidí vaše fotografie a videa."
 
-#: src/library/sharing_view.rs:218
+#: src/library/sharing_view.rs:226
 msgid "Stop Sharing"
 msgstr "Ukončit sdílení"
 
-#: src/library/sharing_view.rs:222
+#: src/library/sharing_view.rs:230
 msgid "Could Not Remove Partner"
 msgstr "Partnera nelze odebrat"
 
-#: src/library/sharing_view.rs:279
+#: src/library/sharing_view.rs:287
 msgid "Loading people…"
 msgstr "Načítání lidí…"
 
-#: src/library/sharing_view.rs:321
+#: src/library/sharing_view.rs:329
 msgid "No other people found. Listing people needs the 'user.read' permission."
 msgstr ""
 "Nebyly nalezeny žádné další osoby. Výpis osob vyžaduje oprávnění „user.read“."
 
-#: src/library/sharing_view.rs:354
+#: src/library/sharing_view.rs:362
 msgid "Add Partner"
 msgstr "Přidat partnera"
 
-#: src/library/sharing_view.rs:377
+#: src/library/sharing_view.rs:385
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "Sdílet svou knihovnu s osobou {name}?"
 
-#: src/library/sharing_view.rs:378
+#: src/library/sharing_view.rs:386
 msgid ""
 "They'll be able to see all your photos and videos. You can stop sharing at "
 "any time."
@@ -4946,13 +5573,120 @@ msgstr ""
 "Tato osoba bude moci vidět všechny vaše fotografie a videa. Sdílení můžete "
 "kdykoli ukončit."
 
-#: src/library/sharing_view.rs:381
-msgid "Share"
-msgstr "Sdílet"
-
-#: src/library/sharing_view.rs:388
+#: src/library/sharing_view.rs:396
 msgid "Could Not Add Partner"
 msgstr "Partnera nelze přidat"
+
+#: src/library/sharing_view/people_sharing.rs:33
+msgid "Shared People"
+msgstr "Sdílené osoby"
+
+#: src/library/sharing_view/people_sharing.rs:34
+msgid "People shared between you and other users."
+msgstr "Osoby sdílené mezi vámi a ostatními uživateli."
+
+#: src/library/sharing_view/people_sharing.rs:39
+msgid "Invite user to group"
+msgstr "Pozvat uživatele do skupiny"
+
+#: src/library/sharing_view/people_sharing.rs:44
+msgid "People Group"
+msgstr "Skupina osob"
+
+#: src/library/sharing_view/people_sharing.rs:46
+msgid "Users who share face recognition clustering with you."
+msgstr "Uživatelé, kteří s vámi sdílejí seskupování obličejů."
+
+#: src/library/sharing_view/people_sharing.rs:138
+#, rust-format
+msgid "Shared with {name}"
+msgstr "Sdíleno s {name}"
+
+#: src/library/sharing_view/people_sharing.rs:148
+#, rust-format
+msgid "Shared by {name}"
+msgstr "Sdílí {name}"
+
+#: src/library/sharing_view/people_sharing.rs:248
+msgid "Group Invitation"
+msgstr "Pozvánka do skupiny"
+
+#: src/library/sharing_view/people_sharing.rs:253
+msgid "Accept"
+msgstr "Přijmout"
+
+#: src/library/sharing_view/people_sharing.rs:258
+msgid "Decline"
+msgstr "Odmítnout"
+
+#: src/library/sharing_view/people_sharing.rs:268
+msgid "Could Not Join Group"
+msgstr "Do skupiny se nepodařilo připojit"
+
+#: src/library/sharing_view/people_sharing.rs:278
+msgid "Could Not Decline Invitation"
+msgstr "Pozvánku se nepodařilo odmítnout"
+
+#: src/library/sharing_view/people_sharing.rs:292
+msgid "Pending Invitation"
+msgstr "Čekající pozvánka"
+
+#: src/library/sharing_view/people_sharing.rs:298
+msgid "Cancel invitation"
+msgstr "Zrušit pozvánku"
+
+#: src/library/sharing_view/people_sharing.rs:308
+msgid "Could Not Cancel Invitation"
+msgstr "Pozvánku se nepodařilo zrušit"
+
+#: src/library/sharing_view/people_sharing.rs:322
+msgid "Regenerate People"
+msgstr "Znovu vytvořit osoby"
+
+#: src/library/sharing_view/people_sharing.rs:331
+msgid "People regeneration queued"
+msgstr "Znovuvytvoření osob zařazeno do fronty"
+
+#: src/library/sharing_view/people_sharing.rs:333
+msgid "Could Not Regenerate People"
+msgstr "Osoby se nepodařilo znovu vytvořit"
+
+#: src/library/sharing_view/people_sharing.rs:348
+#: src/library/sharing_view/people_sharing.rs:358
+msgid "Leave Group"
+msgstr "Opustit skupinu"
+
+#: src/library/sharing_view/people_sharing.rs:356
+msgid "Leave People Group?"
+msgstr "Opustit skupinu osob?"
+
+#: src/library/sharing_view/people_sharing.rs:357
+msgid "You will move into a new face clustering group of your own."
+msgstr "Přesunete se do nové vlastní skupiny seskupování obličejů."
+
+#: src/library/sharing_view/people_sharing.rs:365
+msgid "Could Not Leave Group"
+msgstr "Skupinu se nepodařilo opustit"
+
+#: src/library/sharing_view/people_sharing.rs:420
+msgid "Invite to People Group"
+msgstr "Pozvat do skupiny osob"
+
+#: src/library/sharing_view/people_sharing.rs:428
+msgid "Could not load users."
+msgstr "Uživatele se nepodařilo načíst."
+
+#: src/library/sharing_view/people_sharing.rs:433
+msgid "No users available to invite."
+msgstr "Nejsou k dispozici žádní uživatelé k pozvání."
+
+#: src/library/sharing_view/people_sharing.rs:449
+msgid "Invite"
+msgstr "Pozvat"
+
+#: src/library/sharing_view/people_sharing.rs:477
+msgid "Could Not Send Invitation"
+msgstr "Pozvánku se nepodařilo odeslat"
 
 #: src/library/shortcuts_dialog.rs:29
 msgid "Show keyboard shortcuts"
@@ -4966,7 +5700,7 @@ msgstr "Otevřít Nastavení"
 msgid "Toggle sidebar"
 msgstr "Přepnout postranní panel"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:329
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:330
 msgid "Refresh"
 msgstr "Obnovit"
 
@@ -5351,107 +6085,111 @@ msgstr "Procházet"
 msgid "Utilities"
 msgstr "Nástroje"
 
-#: src/library/sidebar/rows.rs:43
+#: src/library/sidebar/rows.rs:44
 msgid "Timeline of every photo and video"
 msgstr "Časová osa všech fotografií a videí"
 
-#: src/library/sidebar/rows.rs:49
+#: src/library/sidebar/rows.rs:50
 msgid "Ordered by when they were added"
 msgstr "Seřazeno podle data přidání"
 
-#: src/library/sidebar/rows.rs:55
+#: src/library/sidebar/rows.rs:56
 msgid "On this day and saved memories"
 msgstr "V tento den a uložené vzpomínky"
 
-#: src/library/sidebar/rows.rs:61
+#: src/library/sidebar/rows.rs:62
 msgid "Find photos, videos, and text"
 msgstr "Hledat fotografie, videa a text"
 
-#: src/library/sidebar/rows.rs:67
+#: src/library/sidebar/rows.rs:68
 msgid "People, places, and things"
 msgstr "Lidé, místa a věci"
 
-#: src/library/sidebar/rows.rs:73
+#: src/library/sidebar/rows.rs:74
 msgid "Photos by where they were taken"
 msgstr "Fotografie podle místa pořízení"
 
-#: src/library/sidebar/rows.rs:79
+#: src/library/sidebar/rows.rs:80
 msgid "Faces Immich has recognized"
 msgstr "Tváře, které Immich rozpoznal"
 
-#: src/library/sidebar/rows.rs:85
+#: src/library/sidebar/rows.rs:86
 msgid "Recent, owned, and shared"
 msgstr "Nedávná, vlastní a sdílená"
 
-#: src/library/sidebar/rows.rs:91
+#: src/library/sidebar/rows.rs:92
 msgid "Shared with you and by you"
 msgstr "Sdílená s vámi i vámi"
 
-#: src/library/sidebar/rows.rs:97
+#: src/library/sidebar/rows.rs:98
 msgid "Public links you've created"
 msgstr "Veřejné odkazy, které jste vytvořili"
 
-#: src/library/sidebar/rows.rs:103
+#: src/library/sidebar/rows.rs:104
 msgid "Partners who share libraries"
 msgstr "Partneři, kteří sdílejí knihovny"
 
-#: src/library/sidebar/rows.rs:109
+#: src/library/sidebar/rows.rs:110
 msgid "Photos and videos you've marked"
 msgstr "Označené fotografie a videa"
 
-#: src/library/sidebar/rows.rs:115
+#: src/library/sidebar/rows.rs:116
 msgid "Browse and organize tags"
 msgstr "Procházet a uspořádat štítky"
 
-#: src/library/sidebar/rows.rs:121
+#: src/library/sidebar/rows.rs:122
 msgid "Browse by folder on the server"
 msgstr "Procházet podle složek na serveru"
 
-#: src/library/sidebar/rows.rs:127
+#: src/library/sidebar/rows.rs:128
 msgid "Hidden from Photos"
 msgstr "Skryto ze zobrazení Fotografie"
 
-#: src/library/sidebar/rows.rs:133
+#: src/library/sidebar/rows.rs:134
 msgid "Restore or permanently delete"
 msgstr "Obnovit nebo trvale smazat"
 
-#: src/library/sidebar/rows.rs:139
+#: src/library/sidebar/rows.rs:140
 msgid "Photos Immich found more than once"
 msgstr "Fotografie, které Immich nalezl více než jednou"
 
-#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:145 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "Velké soubory"
 
-#: src/library/sidebar/rows.rs:145
+#: src/library/sidebar/rows.rs:146
 msgid "The photos and videos taking the most space"
 msgstr "Fotografie a videa zabírající nejvíce místa"
 
-#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:151 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "Chybějící poloha"
 
-#: src/library/sidebar/rows.rs:151
+#: src/library/sidebar/rows.rs:152
 msgid "Photos and videos without a place"
 msgstr "Fotografie a videa bez přiřazeného místa"
 
-#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:301
+#: src/library/sidebar/rows.rs:157 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "Neobvyklá data"
 
-#: src/library/sidebar/rows.rs:157
+#: src/library/sidebar/rows.rs:158
 msgid "Dated in the future, or too long ago"
 msgstr "S datem v budoucnosti nebo příliš dávno"
+
+#: src/library/sidebar/rows.rs:164
+msgid "Automate actions on photos and videos"
+msgstr "Automatizujte akce u fotek a videí"
 
 #: src/library/source_header.rs:77
 msgid "Play Slideshow"
 msgstr "Spustit prezentaci"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:450
+#: src/library/source_header.rs:173 src/library/window_layout.rs:455
 msgid "Library data unavailable"
 msgstr "Data knihovny nejsou k dispozici"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:451
+#: src/library/source_header.rs:174 src/library/window_layout.rs:456
 msgid "Could not load library assets"
 msgstr "Položky knihovny se nepodařilo načíst"
 
@@ -5534,7 +6272,7 @@ msgid "Upload to album"
 msgstr "Nahrát do alba"
 
 #: src/library/source_loading.rs:55 src/library/upload_picker.rs:32
-#: src/library/window_layout.rs:423
+#: src/library/window_layout.rs:428
 msgid "Upload to library"
 msgstr "Nahrát do knihovny"
 
@@ -6093,7 +6831,7 @@ msgstr "Výstup videa GTK 4 pro GStreamer (gst-plugin-gtk4) není nainstalován.
 msgid "Audio"
 msgstr "Zvuk"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:142
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:141
 msgid "Off"
 msgstr "Vypnuto"
 
@@ -6105,81 +6843,81 @@ msgstr "Titulky"
 msgid "Mimick Library"
 msgstr "Knihovna Mimick"
 
-#: src/library/window_layout.rs:281
+#: src/library/window_layout.rs:282
 msgid "Toggle sidebar (F9)"
 msgstr "Přepnout postranní panel (F9)"
 
-#: src/library/window_layout.rs:285
+#: src/library/window_layout.rs:286
 msgid "Back (Alt+Left)"
 msgstr "Zpět (Alt+vlevo)"
 
-#: src/library/window_layout.rs:290
+#: src/library/window_layout.rs:291
 msgid "Menu"
 msgstr "Nabídka"
 
-#: src/library/window_layout.rs:298
+#: src/library/window_layout.rs:299
 msgid "Search (Ctrl+K)"
 msgstr "Hledat (Ctrl+K)"
 
-#: src/library/window_layout.rs:304
+#: src/library/window_layout.rs:305
 msgid "Select assets (Esc to exit)"
 msgstr "Vybrat položky (Esc pro ukončení)"
 
-#: src/library/window_layout.rs:334 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:339 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Inspektor fronty"
 
-#: src/library/window_layout.rs:337 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:73
 msgid "Settings"
 msgstr "Nastavení"
 
-#: src/library/window_layout.rs:338
+#: src/library/window_layout.rs:343
 msgid "Keyboard Shortcuts"
 msgstr "Klávesové zkratky"
 
-#: src/library/window_layout.rs:339 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:344 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "O aplikaci Mimick"
 
-#: src/library/window_layout.rs:394
+#: src/library/window_layout.rs:399
 msgid "Remote"
 msgstr "Vzdálené"
 
-#: src/library/window_layout.rs:395
+#: src/library/window_layout.rs:400
 msgid "Local"
 msgstr "Místní"
 
-#: src/library/window_layout.rs:396
+#: src/library/window_layout.rs:401
 msgid "Unified"
 msgstr "Sjednocené"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:404
 msgid "Asset source"
 msgstr "Zdroj položek"
 
-#: src/library/window_layout.rs:416
+#: src/library/window_layout.rs:421
 msgid "Paste from Clipboard"
 msgstr "Vložit ze schránky"
 
-#: src/library/window_layout.rs:424
+#: src/library/window_layout.rs:429
 msgid "More ways to upload"
 msgstr "Další způsoby nahrávání"
 
-#: src/library/window_layout.rs:445
+#: src/library/window_layout.rs:450
 msgid "Nothing to show"
 msgstr "Nic k zobrazení"
 
-#: src/library/window_layout.rs:446
+#: src/library/window_layout.rs:451
 msgid "No assets match the current view"
 msgstr "Žádné položky neodpovídají aktuálnímu zobrazení"
 
-#: src/library/window_layout.rs:501
+#: src/library/window_layout.rs:506
 #: src/settings_window/watch_folders/rules_dialog.rs:238
 msgid "Sync"
 msgstr "Synchronizovat"
 
-#: src/library/window_layout.rs:507
+#: src/library/window_layout.rs:512
 msgid "Link"
 msgstr "Propojit"
 
@@ -6230,6 +6968,196 @@ msgstr "Sdílet vybrané"
 #: src/library/window_layout/responsive.rs:173
 msgid "Sync…"
 msgstr "Synchronizovat…"
+
+#: src/library/workflows_view.rs:36
+msgid "New workflow"
+msgstr "Nový pracovní postup"
+
+#: src/library/workflows_view.rs:43
+msgid "Automate actions when photos are created or updated."
+msgstr "Automatizujte akce při vytvoření nebo úpravě fotek."
+
+#: src/library/workflows_view.rs:136
+msgid "Could Not Load Workflows"
+msgstr "Pracovní postupy se nepodařilo načíst"
+
+#: src/library/workflows_view.rs:149
+msgid "No Workflows"
+msgstr "Žádné pracovní postupy"
+
+#: src/library/workflows_view.rs:151
+msgid "Use + to create a workflow."
+msgstr "Použijte + pro vytvoření pracovního postupu."
+
+#: src/library/workflows_view.rs:173
+#, rust-format
+msgid "{n} step"
+msgid_plural "{n} steps"
+msgstr[0] "{n} krok"
+msgstr[1] "{n} kroky"
+msgstr[2] "{n} kroků"
+
+#: src/library/workflows_view.rs:187 src/library/workflows_view.rs:291
+#: src/library/workflows_view/logs.rs:82
+msgid "Untitled Workflow"
+msgstr "Nepojmenovaný postup"
+
+#: src/library/workflows_view.rs:204
+msgid "Enable workflow"
+msgstr "Povolit pracovní postup"
+
+#: src/library/workflows_view.rs:220
+msgid "Could Not Update Workflow"
+msgstr "Pracovní postup se nepodařilo aktualizovat"
+
+#: src/library/workflows_view.rs:237
+msgid "Workflow options"
+msgstr "Možnosti pracovního postupu"
+
+#: src/library/workflows_view.rs:253
+msgid "View Logs…"
+msgstr "Zobrazit protokoly…"
+
+#: src/library/workflows_view.rs:257
+msgid "Copy Share JSON"
+msgstr "Kopírovat JSON ke sdílení"
+
+#: src/library/workflows_view.rs:279
+msgid "Workflow JSON copied"
+msgstr "JSON pracovního postupu zkopírován"
+
+#: src/library/workflows_view.rs:281
+msgid "Could Not Export Workflow"
+msgstr "Pracovní postup se nepodařilo exportovat"
+
+#: src/library/workflows_view.rs:296
+msgid "This workflow will stop running and be removed."
+msgstr "Tento pracovní postup se přestane spouštět a bude odstraněn."
+
+#: src/library/workflows_view.rs:308
+msgid "Could Not Delete Workflow"
+msgstr "Pracovní postup se nepodařilo smazat"
+
+#: src/library/workflows_view/editor.rs:136
+msgid "Trigger"
+msgstr "Spouštěč"
+
+#: src/library/workflows_view/editor.rs:141
+msgid "Enabled"
+msgstr "Povoleno"
+
+#: src/library/workflows_view/editor.rs:145
+msgid "Log runs"
+msgstr "Protokolovat spuštění"
+
+#: src/library/workflows_view/editor.rs:146
+msgid "Available on Immich v4 and newer"
+msgstr "Dostupné v Immich v4 a novějším"
+
+#: src/library/workflows_view/editor.rs:155
+msgid "Add step"
+msgstr "Přidat krok"
+
+#: src/library/workflows_view/editor.rs:160
+msgid "Steps"
+msgstr "Kroky"
+
+#: src/library/workflows_view/editor.rs:161
+msgid "Plugin method and optional JSON object config."
+msgstr "Metoda zásuvného modulu a volitelná konfigurace JSON objektu."
+
+#: src/library/workflows_view/editor.rs:210
+msgid "Edit Workflow"
+msgstr "Upravit pracovní postup"
+
+#: src/library/workflows_view/editor.rs:212
+msgid "New Workflow"
+msgstr "Nový pracovní postup"
+
+#: src/library/workflows_view/editor.rs:227
+msgid "Blank workflow"
+msgstr "Prázdný postup"
+
+#: src/library/workflows_view/editor.rs:231
+msgid "Template"
+msgstr "Šablona"
+
+#: src/library/workflows_view/editor.rs:317
+#, rust-format
+msgid "Step {n} needs a plugin method key."
+msgstr "Krok {n} vyžaduje klíč metody zásuvného modulu."
+
+#: src/library/workflows_view/editor.rs:325
+#, rust-format
+msgid "Step {n} config is invalid: {err}"
+msgstr "Konfigurace kroku {n} je neplatná: {err}"
+
+#: src/library/workflows_view/editor.rs:354
+msgid "Invalid Workflow"
+msgstr "Neplatný pracovní postup"
+
+#: src/library/workflows_view/editor.rs:385
+msgid "Could Not Save Workflow"
+msgstr "Pracovní postup se nepodařilo uložit"
+
+#: src/library/workflows_view/logs.rs:18
+msgid "Completed"
+msgstr "Dokončeno"
+
+#: src/library/workflows_view/logs.rs:19
+msgid "Halted"
+msgstr "Zastaveno"
+
+#: src/library/workflows_view/logs.rs:20
+msgid "Error"
+msgstr "Chyba"
+
+#: src/library/workflows_view/logs.rs:30 src/library/workflows_view/logs.rs:107
+msgid "Loading logs…"
+msgstr "Načítání protokolů…"
+
+#: src/library/workflows_view/logs.rs:84
+#, rust-format
+msgid "Logs — {name}"
+msgstr "Protokoly — {name}"
+
+#: src/library/workflows_view/logs.rs:118
+msgid "No workflow runs recorded yet."
+msgstr "Zatím nejsou zaznamenána žádná spuštění."
+
+#: src/library/workflows_view/logs.rs:127
+msgid "Workflow logs require Immich v4 or newer."
+msgstr "Protokoly pracovních postupů vyžadují Immich v4 nebo novější."
+
+#: src/library/workflows_view/logs.rs:131
+#, rust-format
+msgid "Could not load logs: {err}"
+msgstr "Protokoly se nepodařilo načíst: {err}"
+
+#: src/library/workflows_view/logs.rs:150
+#, rust-format
+msgid "Step {index}: {method}"
+msgstr "Krok {index}: {method}"
+
+#: src/library/workflows_view/step_row.rs:36
+msgid "Plugin method key"
+msgstr "Klíč metody zásuvného modulu"
+
+#: src/library/workflows_view/step_row.rs:42
+msgid "Enable step"
+msgstr "Povolit krok"
+
+#: src/library/workflows_view/step_row.rs:70
+msgid "Remove step"
+msgstr "Odebrat krok"
+
+#: src/library/workflows_view/step_row.rs:89
+msgid "Choose method…"
+msgstr "Vybrat metodu…"
+
+#: src/library/workflows_view/step_row.rs:141
+msgid "Step config must be a JSON object or empty."
+msgstr "Konfigurace kroku musí být JSON objekt nebo prázdná."
 
 #: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:481
 msgid "Paused by user"
@@ -6636,14 +7564,6 @@ msgstr "Ostřejší miniatury spotřebovávají více paměti."
 msgid "Automatic"
 msgstr "Automaticky"
 
-#: src/settings_window/library.rs:109
-msgid "Thumbnail"
-msgstr "Miniatura"
-
-#: src/settings_window/library.rs:110
-msgid "Preview"
-msgstr "Náhled"
-
 #: src/settings_window/library.rs:111
 msgid "Full Size"
 msgstr "Plná velikost"
@@ -6657,48 +7577,48 @@ msgid "Preview and Full Size thumbnails use far less memory."
 msgstr ""
 "Miniatury náhledu a plné velikosti spotřebovávají podstatně méně paměti."
 
-#: src/settings_window/library.rs:135
+#: src/settings_window/library.rs:134
 msgid "Date Headings"
 msgstr "Záhlaví s datem"
 
-#: src/settings_window/library.rs:137
+#: src/settings_window/library.rs:136
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr ""
 "Data mezi fotografiemi ve Fotografiích, albech a dalších časových osách."
 
-#: src/settings_window/library.rs:140
+#: src/settings_window/library.rs:139
 msgid "By Day"
 msgstr "Podle dne"
 
-#: src/settings_window/library.rs:141
+#: src/settings_window/library.rs:140
 msgid "By Month"
 msgstr "Podle měsíce"
 
-#: src/settings_window/library.rs:152
+#: src/settings_window/library.rs:151
 msgid "Grid Appearance"
 msgstr "Vzhled mřížky"
 
-#: src/settings_window/library.rs:154
+#: src/settings_window/library.rs:153
 msgid "Border Width"
 msgstr "Šířka ohraničení"
 
-#: src/settings_window/library.rs:155
+#: src/settings_window/library.rs:154
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "Mezera mezi fotografiemi v pixelech. 0 pro žádnou."
 
-#: src/settings_window/library.rs:161
+#: src/settings_window/library.rs:160
 msgid "Border Color"
 msgstr "Barva ohraničení"
 
-#: src/settings_window/library.rs:176
+#: src/settings_window/library.rs:175
 msgid "RAW Files"
 msgstr "Soubory RAW"
 
-#: src/settings_window/library.rs:178
+#: src/settings_window/library.rs:177
 msgid "Full RAW Decoding"
 msgstr "Plné dekódování formátu RAW"
 
-#: src/settings_window/library.rs:180
+#: src/settings_window/library.rs:179
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -6706,52 +7626,52 @@ msgstr ""
 "Používá data snímače, nikoli vložený náhled, se všemi barvami zaznamenanými "
 "fotoaparátem. Je pomalejší a spotřebovává více paměti."
 
-#: src/settings_window/library.rs:185
+#: src/settings_window/library.rs:184
 msgid "Keep Decoded RAW Files"
 msgstr "Zachovávat dekódované soubory RAW"
 
-#: src/settings_window/library.rs:186
+#: src/settings_window/library.rs:185
 msgid "Reopen instantly, using disk space."
 msgstr "Okamžité opětovné otevření za cenu využití místa na disku."
 
-#: src/settings_window/library.rs:205
+#: src/settings_window/library.rs:204
 msgid "Cache Limit (MB)"
 msgstr "Limit mezipaměti (MB)"
 
-#: src/settings_window/library.rs:206
+#: src/settings_window/library.rs:205
 msgid "Trimmed when Mimick starts."
 msgstr "Zkrátí se při spuštění aplikace Mimick."
 
-#: src/settings_window/library.rs:213
+#: src/settings_window/library.rs:212
 msgid "Memory Limit (MB)"
 msgstr "Limit paměti (MB)"
 
-#: src/settings_window/library.rs:214
+#: src/settings_window/library.rs:213
 msgid "At most half your RAM."
 msgstr "Maximálně polovina vaší paměti RAM."
 
-#: src/settings_window/library.rs:241
+#: src/settings_window/library.rs:240
 msgid "Clear Cache"
 msgstr "Vymazat mezipaměť"
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:242
 msgid "Free the space now. Thumbnails reload as you browse."
 msgstr "Uvolněte místo nyní. Miniatury se znovu načtou při procházení."
 
-#: src/settings_window/library.rs:256
+#: src/settings_window/library.rs:255
 msgid "Download Folder"
 msgstr "Složka pro stahování"
 
-#: src/settings_window/library.rs:257 src/settings_window/library.rs:266
+#: src/settings_window/library.rs:256 src/settings_window/library.rs:265
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "Ptat se pokaždé"
 
-#: src/settings_window/library.rs:261
+#: src/settings_window/library.rs:260
 msgid "Change…"
 msgstr "Změnit…"
 
-#: src/settings_window/library.rs:280
+#: src/settings_window/library.rs:279
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "Využito {used} z {limit}"
@@ -6948,10 +7868,6 @@ msgstr "Dosud nenastaveno"
 msgid "Connect Mimick to your Immich server to start."
 msgstr "Pro zahájení připojte Mimick k vašemu serveru Immich."
 
-#: src/settings_window/status_poll.rs:210
-msgid "Paused"
-msgstr "Pozastaveno"
-
 #: src/settings_window/status_poll.rs:228
 msgid "Can't Reach Immich"
 msgstr "Nelze se spojit se serverem Immich"
@@ -7078,10 +7994,6 @@ msgstr "Není k dispozici pro nahrávání do knihovny."
 #: src/settings_window/watch_folders/rules_dialog.rs:245
 msgid "Deletions"
 msgstr "Mazání"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:252
-msgid "Files"
-msgstr "Soubory"
 
 #: src/settings_window/watch_folders/rules_dialog.rs:280
 msgid "Delete from Immich Too"
@@ -7382,6 +8294,13 @@ msgstr "Nastavení – připojení k serveru a sledované složky"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Stavová stránka s přehledem stavu synchronizace"
+
+#, rust-format
+#~ msgid ""
+#~ "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+#~ msgstr ""
+#~ "Aktivní {active} · Čekající {waiting} · Neúspěšné {failed} · Odložené "
+#~ "{delayed}"
 
 #~ msgid "Make new keys in Immich's web app."
 #~ msgstr "Nové klíče lze vytvořit ve webové aplikaci Immich."

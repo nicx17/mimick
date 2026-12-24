@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 22:21+0530\n"
+"POT-Creation-Date: 2026-12-24 22:58+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: German\n"
@@ -132,8 +132,8 @@ msgid "Immich could not accept {subject}"
 msgstr "Immich konnte {subject} nicht annehmen"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
-#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:263
-#: src/library/source_header/enrichment.rs:261
+#: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
+#: src/library/people_view.rs:263 src/library/source_header/enrichment.rs:261
 msgid "Unnamed"
 msgstr "Unbenannt"
 
@@ -188,7 +188,7 @@ msgstr ""
 "Überprüfen Sie die Netzwerkqualität und die Serverantwortzeit und versuchen "
 "Sie es dann erneut."
 
-#: src/api_client/errors.rs:126 src/api_client/mod.rs:436
+#: src/api_client/errors.rs:126 src/api_client/mod.rs:462
 msgid "Could not reach the Immich server"
 msgstr "Der Immich-Server konnte nicht erreicht werden"
 
@@ -258,11 +258,11 @@ msgid "The server version request failed before completion"
 msgstr ""
 "Die Anfrage nach der Serverversion ist vor dem Abschluss fehlgeschlagen"
 
-#: src/api_client/mod.rs:541
+#: src/api_client/mod.rs:567
 msgid "No active connection"
 msgstr "Keine aktive Verbindung"
 
-#: src/api_client/search.rs:342
+#: src/api_client/search.rs:349
 msgid "Immich can't count by file name or deleted photos"
 msgstr "Immich kann nicht nach Dateiname oder gelöschten Fotos zählen"
 
@@ -276,7 +276,7 @@ msgid "Renaming tags needs a newer version of Immich."
 msgstr ""
 "Das Umbenennen von Schlagwörtern erfordert eine neuere Version von Immich."
 
-#: src/api_client/timeline.rs:209
+#: src/api_client/timeline.rs:213 src/api_client/timeline.rs:267
 #, rust-format
 msgid "Invalid month {month}"
 msgstr "Ungültiger Monat {month}"
@@ -440,7 +440,7 @@ msgstr "Version {version} installiert am {date}"
 msgid "Immich Server"
 msgstr "Immich-Server"
 
-#: src/library/about_dialog.rs:214
+#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:37
 msgid "Version History"
 msgstr "Versionsverlauf"
 
@@ -461,7 +461,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:333
+#: src/library/account.rs:35 src/library/window_layout.rs:334
 msgid "Account"
 msgstr "Konto"
 
@@ -474,13 +474,13 @@ msgstr ""
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
-#: src/library/album_delete.rs:123 src/library/album_link.rs:187
-#: src/library/album_wiring.rs:35 src/library/asset_edit.rs:253
-#: src/library/bulk_date.rs:316 src/library/dialogs.rs:40
-#: src/library/dialogs.rs:85 src/library/dialogs.rs:110
-#: src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:493
-#: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:380
+#: src/library/admin.rs:107 src/library/album_delete.rs:123
+#: src/library/album_link.rs:187 src/library/album_wiring.rs:35
+#: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
+#: src/library/dialogs.rs:40 src/library/dialogs.rs:85
+#: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
+#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:348
+#: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:388
 #: src/library/tags_view.rs:334 src/library/trash_view.rs:262
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:120
@@ -602,8 +602,10 @@ msgstr "API-Schlüssel erstellen"
 msgid "The secret is shown once after creation."
 msgstr "Der geheime Schlüssel wird nach dem Erstellen nur einmal angezeigt."
 
-#: src/library/account/keys.rs:99 src/library/album_picker.rs:433
+#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:312
+#: src/library/admin/user_editor.rs:109 src/library/album_picker.rs:433
 #: src/library/album_wiring.rs:36 src/library/tags_view.rs:253
+#: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "Erstellen"
 
@@ -633,8 +635,9 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:152 src/library/content_state.rs:370
-#: src/library/server_stats_dialog.rs:27 src/library/shortcuts_dialog.rs:179
+#: src/library/account/keys.rs:152 src/library/admin.rs:89
+#: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
+#: src/library/shortcuts_dialog.rs:179
 msgid "Close"
 msgstr "Schließen"
 
@@ -734,9 +737,12 @@ msgstr ""
 "rückgängig gemacht werden."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:334
+#: src/library/admin/backups.rs:120 src/library/admin/libraries.rs:140
+#: src/library/admin/users.rs:239 src/library/album_activity/feed.rs:245
+#: src/library/duplicates_view.rs:334 src/library/lightbox/files.rs:166
 #: src/library/memories_view.rs:240 src/library/shared_links_view.rs:361
 #: src/library/tags_view.rs:184 src/library/tags_view.rs:305
+#: src/library/workflows_view.rs:297
 msgid "Delete"
 msgstr "Löschen"
 
@@ -758,7 +764,7 @@ msgid "Features"
 msgstr "Funktionen"
 
 #: src/library/account/preferences.rs:62 src/library/account/preferences.rs:101
-#: src/library/navigation.rs:211 src/library/sidebar/rows.rs:54
+#: src/library/navigation.rs:212 src/library/sidebar/rows.rs:55
 msgid "Memories"
 msgstr "Erinnerungen"
 
@@ -779,14 +785,14 @@ msgid "Show Tags in the library"
 msgstr "Schlagwörter in der Mediathek anzeigen"
 
 #: src/library/account/preferences.rs:64 src/library/asset_tags.rs:51
-#: src/library/navigation.rs:205 src/library/search_filters.rs:87
-#: src/library/sidebar/rows.rs:114
+#: src/library/navigation.rs:206 src/library/search_filters.rs:87
+#: src/library/sidebar/rows.rs:115
 msgid "Tags"
 msgstr "Schlagwörter"
 
 #: src/library/account/preferences.rs:65 src/library/folders_view.rs:115
-#: src/library/navigation.rs:206 src/library/shortcuts_dialog.rs:262
-#: src/library/sidebar/rows.rs:120
+#: src/library/navigation.rs:207 src/library/shortcuts_dialog.rs:262
+#: src/library/sidebar/rows.rs:121
 msgid "Folders"
 msgstr "Ordner"
 
@@ -822,8 +828,8 @@ msgstr "Neueste zuerst"
 msgid "Oldest First"
 msgstr "Älteste zuerst"
 
-#: src/library/account/preferences.rs:83 src/library/navigation.rs:203
-#: src/library/sidebar/rows.rs:96
+#: src/library/account/preferences.rs:83 src/library/navigation.rs:204
+#: src/library/sidebar/rows.rs:97
 msgid "Shared Links"
 msgstr "Geteilte Links"
 
@@ -833,8 +839,8 @@ msgstr "Geteilte Links in der Mediathek anzeigen"
 
 #: src/library/account/preferences.rs:86 src/library/bottom_nav.rs:14
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
-#: src/library/navigation.rs:204 src/library/search_filters.rs:86
-#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:78
+#: src/library/navigation.rs:205 src/library/search_filters.rs:86
+#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:79
 msgid "People"
 msgstr "Personen"
 
@@ -874,19 +880,21 @@ msgstr "Anzeigename"
 msgid "Profile"
 msgstr "Profil"
 
-#: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
+#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:310
+#: src/library/admin/user_editor.rs:107 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:466
-#: src/library/people_view.rs:498 src/library/shared_link_dialog.rs:215
-#: src/library/tags_view.rs:335
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:472
+#: src/library/people_view/bulk.rs:353 src/library/shared_link_dialog.rs:215
+#: src/library/tags_view.rs:335 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "Speichern"
 
-#: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:465 src/library/people_view/bulk.rs:182
-#: src/library/person_picker.rs:163
+#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:169
+#: src/library/admin/user_editor.rs:62 src/library/controls/sort.rs:61
+#: src/library/people_view.rs:471 src/library/people_view/bulk.rs:196
+#: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "Name"
 
@@ -907,7 +915,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich zeigt stattdessen Ihre Initialen an."
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view.rs:495
+#: src/library/people_view/bulk.rs:350
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -978,7 +986,7 @@ msgstr "Neuer Link…"
 msgid "Add to Existing Link…"
 msgstr "Zu bestehendem Link hinzufügen…"
 
-#: src/library/actions.rs:270 src/library/people_view/bulk.rs:86
+#: src/library/actions.rs:270 src/library/people_view/bulk.rs:95
 #: src/library/utilities.rs:194
 #, rust-format
 msgid "{n} selected"
@@ -1078,6 +1086,525 @@ msgstr "Immich hat die Anfrage abgelehnt: {err}"
 msgid "Move to trash"
 msgstr "In den Papierkorb verschieben"
 
+#: src/library/admin.rs:48 src/library/window_layout.rs:336
+msgid "Server Management"
+msgstr "Serververwaltung"
+
+#: src/library/admin.rs:79
+#, rust-format
+msgid "{err} — requires the “{permission}” permission."
+msgstr "{err} — erfordert die Berechtigung „{permission}“."
+
+#: src/library/admin/backups.rs:20
+msgid "Backups"
+msgstr "Sicherungen"
+
+#: src/library/admin/backups.rs:24
+msgid "Back Up Now"
+msgstr "Jetzt sichern"
+
+#: src/library/admin/backups.rs:29
+msgid "Database Backups"
+msgstr "Datenbanksicherungen"
+
+#: src/library/admin/backups.rs:34 src/library/admin/libraries.rs:38
+#: src/library/admin/overview.rs:45 src/library/admin/queues.rs:78
+#: src/library/admin/users.rs:47 src/library/album_activity/feed.rs:260
+#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
+msgid "Loading…"
+msgstr "Wird geladen…"
+
+#: src/library/admin/backups.rs:42
+msgid "Database backup queued"
+msgstr "Datenbanksicherung eingereiht"
+
+#: src/library/admin/backups.rs:45
+msgid "Could Not Start Backup"
+msgstr "Sicherung konnte nicht gestartet werden"
+
+#: src/library/admin/backups.rs:62
+msgid "No database backups found."
+msgstr "Keine Datenbanksicherungen gefunden."
+
+#: src/library/admin/backups.rs:91
+msgid "Download backup"
+msgstr "Sicherung herunterladen"
+
+#: src/library/admin/backups.rs:99
+msgid "Delete backup"
+msgstr "Sicherung löschen"
+
+#: src/library/admin/backups.rs:118 src/library/admin/libraries.rs:138
+#: src/library/admin/users.rs:237 src/library/lightbox/files.rs:164
+#: src/library/workflows_view.rs:295
+#, rust-format
+msgid "Delete {name}?"
+msgstr "{name} löschen?"
+
+#: src/library/admin/backups.rs:119
+msgid "This database backup will be permanently removed."
+msgstr "Diese Datenbanksicherung wird dauerhaft entfernt."
+
+#: src/library/admin/backups.rs:128
+msgid "Could Not Delete Backup"
+msgstr "Sicherung konnte nicht gelöscht werden"
+
+#: src/library/admin/backups.rs:141
+msgid "Save Database Backup"
+msgstr "Datenbanksicherung speichern"
+
+#: src/library/admin/backups.rs:158
+msgid "Backup saved"
+msgstr "Sicherung gespeichert"
+
+#: src/library/admin/backups.rs:160
+msgid "Could Not Save Backup"
+msgstr "Sicherung konnte nicht gespeichert werden"
+
+#: src/library/admin/backups.rs:163
+msgid "Could Not Download Backup"
+msgstr "Sicherung konnte nicht heruntergeladen werden"
+
+#: src/library/admin/libraries.rs:22
+msgid "Libraries"
+msgstr "Bibliotheken"
+
+#: src/library/admin/libraries.rs:27
+msgid "New external library"
+msgstr "Neue externe Bibliothek"
+
+#: src/library/admin/libraries.rs:33
+msgid "External Libraries"
+msgstr "Externe Bibliotheken"
+
+#: src/library/admin/libraries.rs:54
+msgid "No external libraries configured."
+msgstr "Keine externen Bibliotheken konfiguriert."
+
+#: src/library/admin/libraries.rs:72 src/library/content_state.rs:24
+#, rust-format
+msgid "{n} asset"
+msgid_plural "{n} assets"
+msgstr[0] "{n} Medium"
+msgstr[1] "{n} Medien"
+
+#: src/library/admin/libraries.rs:86
+msgid "Scan"
+msgstr "Scannen"
+
+#: src/library/admin/libraries.rs:96
+msgid "Library scan started"
+msgstr "Bibliotheksscan gestartet"
+
+#: src/library/admin/libraries.rs:97
+msgid "Could Not Scan Library"
+msgstr "Bibliothek konnte nicht gescannt werden"
+
+#: src/library/admin/libraries.rs:114
+msgid "Library actions"
+msgstr "Bibliotheksaktionen"
+
+#: src/library/admin/libraries.rs:124 src/library/admin/users.rs:204
+#: src/library/shared_links_view.rs:215 src/library/workflows_view.rs:249
+msgid "Edit…"
+msgstr "Bearbeiten…"
+
+#: src/library/admin/libraries.rs:128 src/library/admin/users.rs:209
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
+#: src/library/tags_view.rs:213 src/library/workflows_view.rs:261
+msgid "Delete…"
+msgstr "Löschen…"
+
+#: src/library/admin/libraries.rs:139
+msgid "Files on disk are kept; Immich removes the library entry."
+msgstr ""
+"Dateien auf der Festplatte bleiben erhalten; Immich entfernt den "
+"Bibliothekseintrag."
+
+#: src/library/admin/libraries.rs:149
+msgid "Could Not Delete Library"
+msgstr "Bibliothek konnte nicht gelöscht werden"
+
+#: src/library/admin/libraries.rs:193
+msgid "Invalid Library"
+msgstr "Ungültige Bibliothek"
+
+#: src/library/admin/libraries.rs:194
+msgid "Enter a library name."
+msgstr "Bibliotheksnamen eingeben."
+
+#: src/library/admin/libraries.rs:229 src/library/admin/libraries.rs:242
+msgid "Could Not Save Library"
+msgstr "Bibliothek konnte nicht gespeichert werden"
+
+#: src/library/admin/libraries.rs:230
+msgid "Could not determine current user ID."
+msgstr "Aktuelle Benutzer-ID konnte nicht ermittelt werden."
+
+#: src/library/admin/libraries.rs:279
+msgid "Import Paths"
+msgstr "Importpfade"
+
+#: src/library/admin/libraries.rs:280
+msgid "One path per line."
+msgstr "Ein Pfad pro Zeile."
+
+#: src/library/admin/libraries.rs:284
+msgid "Exclusion Patterns"
+msgstr "Ausschlussmuster"
+
+#: src/library/admin/libraries.rs:285
+msgid "One glob pattern per line."
+msgstr "Ein Glob-Muster pro Zeile."
+
+#: src/library/admin/libraries.rs:323
+msgid "Edit Library"
+msgstr "Bibliothek bearbeiten"
+
+#: src/library/admin/libraries.rs:325
+msgid "New Library"
+msgstr "Neue Bibliothek"
+
+#: src/library/admin/overview.rs:17
+msgid "Overview"
+msgstr "Übersicht"
+
+#: src/library/admin/overview.rs:22 src/library/server_stats_dialog.rs:104
+#: src/settings_window/library.rs:202
+msgid "Storage"
+msgstr "Speicher"
+
+#: src/library/admin/overview.rs:27
+msgid "Integrity Report"
+msgstr "Integritätsbericht"
+
+#: src/library/admin/overview.rs:32
+msgid "Maintenance"
+msgstr "Wartung"
+
+#: src/library/admin/overview.rs:79
+#, rust-format
+msgid "{used} of {total}"
+msgstr "{used} von {total}"
+
+#: src/library/admin/overview.rs:83
+#, rust-format
+msgid "{free} available ({pct}%)"
+msgstr "{free} verfügbar ({pct}%)"
+
+#: src/library/admin/overview.rs:107
+msgid "Missing files"
+msgstr "Fehlende Dateien"
+
+#: src/library/admin/overview.rs:108
+msgid "Untracked files"
+msgstr "Nicht erfasste Dateien"
+
+#: src/library/admin/overview.rs:109
+msgid "Checksum mismatches"
+msgstr "Prüfsummenfehler"
+
+#: src/library/admin/overview.rs:129
+msgid "Maintenance mode active"
+msgstr "Wartungsmodus aktiv"
+
+#: src/library/admin/overview.rs:131
+msgid "Running normally"
+msgstr "Läuft normal"
+
+#: src/library/admin/overview.rs:156
+msgid "No version history recorded."
+msgstr "Kein Versionsverlauf aufgezeichnet."
+
+#: src/library/admin/queues.rs:23
+msgid "Backup Database"
+msgstr "Datenbank sichern"
+
+#: src/library/admin/queues.rs:24
+msgid "Create Memories"
+msgstr "Erinnerungen erstellen"
+
+#: src/library/admin/queues.rs:25
+msgid "Clean Up People"
+msgstr "Personen bereinigen"
+
+#: src/library/admin/queues.rs:26
+msgid "Clean Up Tags"
+msgstr "Schlagwörter bereinigen"
+
+#: src/library/admin/queues.rs:27
+msgid "Clean Up Users"
+msgstr "Benutzer bereinigen"
+
+#: src/library/admin/queues.rs:28
+msgid "Check Missing Files"
+msgstr "Fehlende Dateien prüfen"
+
+#: src/library/admin/queues.rs:31
+msgid "Check Untracked Files"
+msgstr "Nicht erfasste Dateien prüfen"
+
+#: src/library/admin/queues.rs:33
+msgid "Check Checksums"
+msgstr "Prüfsummen prüfen"
+
+#: src/library/admin/queues.rs:71
+msgid "Queues"
+msgstr "Warteschlangen"
+
+#: src/library/admin/queues.rs:84
+msgid "Background Queues"
+msgstr "Hintergrund-Warteschlangen"
+
+#: src/library/admin/queues.rs:85
+msgid "Live throughput sampled every 2 seconds."
+msgstr "Live-Durchsatz, alle 2 Sekunden aktualisiert."
+
+#: src/library/admin/queues.rs:113 src/library/lightbox/live.rs:16
+msgid "Live"
+msgstr "Live"
+
+#: src/library/admin/queues.rs:115
+msgid "Auto-refresh queue waveforms"
+msgstr "Warteschlangen-Kurven automatisch aktualisieren"
+
+#: src/library/admin/queues.rs:121
+msgid "Refresh queues"
+msgstr "Warteschlangen aktualisieren"
+
+#: src/library/admin/queues.rs:183
+msgid "No queues returned."
+msgstr "Keine Warteschlangen zurückgegeben."
+
+#: src/library/admin/queues.rs:279
+msgid "Run queue"
+msgstr "Warteschlange ausführen"
+
+#: src/library/admin/queues.rs:291
+msgid "Could Not Update Queue"
+msgstr "Warteschlange konnte nicht aktualisiert werden"
+
+#: src/library/admin/queues.rs:378
+#, rust-format
+msgid "Active {n}"
+msgstr "Aktiv {n}"
+
+#: src/library/admin/queues.rs:382
+#, rust-format
+msgid "Waiting {n}"
+msgstr "Wartend {n}"
+
+#: src/library/admin/queues.rs:386
+#, rust-format
+msgid "Failed {n}"
+msgstr "Fehlgeschlagen {n}"
+
+#: src/library/admin/queues.rs:390
+#, rust-format
+msgid "Delayed {n}"
+msgstr "Verzögert {n}"
+
+#: src/library/admin/queues.rs:394
+#, rust-format
+msgid "Done {n}"
+msgstr "Fertig {n}"
+
+#: src/library/admin/queues.rs:407 src/settings_window/status_poll.rs:210
+msgid "Paused"
+msgstr "Pausiert"
+
+#: src/library/admin/queues.rs:409
+msgid "Active"
+msgstr "Aktiv"
+
+#: src/library/admin/queues.rs:411
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: src/library/admin/queues.rs:413
+msgid "Waiting"
+msgstr "Wartend"
+
+#: src/library/admin/queues.rs:415
+msgid "Idle"
+msgstr "Inaktiv"
+
+#: src/library/admin/queues.rs:481
+msgid "Queue actions"
+msgstr "Warteschlangenaktionen"
+
+#: src/library/admin/queues.rs:490
+msgid "Empty Waiting Jobs"
+msgstr "Wartende Aufträge leeren"
+
+#: src/library/admin/queues.rs:491
+msgid "Clear Failed Jobs"
+msgstr "Fehlgeschlagene Aufträge löschen"
+
+#: src/library/admin/queues.rs:503
+#, rust-format
+msgid "Clear queue {name}?"
+msgstr "Warteschlange {name} leeren?"
+
+#: src/library/admin/queues.rs:505
+msgid "This removes waiting and failed jobs in this queue."
+msgstr "Dadurch werden wartende und fehlgeschlagene Aufträge entfernt."
+
+#: src/library/admin/queues.rs:507
+msgid "This removes waiting jobs in this queue."
+msgstr "Dadurch werden wartende Aufträge entfernt."
+
+#: src/library/admin/queues.rs:509 src/library/lightbox/rating.rs:28
+#: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
+#: src/settings_window/library.rs:236 src/settings_window/queue_inspector.rs:43
+msgid "Clear"
+msgstr "Leeren"
+
+#: src/library/admin/queues.rs:521
+msgid "Could Not Clear Queue"
+msgstr "Warteschlange konnte nicht geleert werden"
+
+#: src/library/admin/queues.rs:541
+msgid "Manual Jobs"
+msgstr "Manuelle Aufträge"
+
+#: src/library/admin/queues.rs:542
+msgid "Trigger maintenance and integrity jobs immediately."
+msgstr "Wartungs- und Integritätsaufträge sofort ausführen."
+
+#: src/library/admin/queues.rs:546
+msgid "Run"
+msgstr "Ausführen"
+
+#: src/library/admin/queues.rs:556
+msgid "Job queued"
+msgstr "Auftrag eingereiht"
+
+#: src/library/admin/queues.rs:557
+msgid "Could Not Start Job"
+msgstr "Auftrag konnte nicht gestartet werden"
+
+#: src/library/admin/user_editor.rs:66
+msgid "Email"
+msgstr "E-Mail"
+
+#: src/library/admin/user_editor.rs:71
+msgid "New password (optional)"
+msgstr "Neues Passwort (optional)"
+
+#: src/library/admin/user_editor.rs:73 src/library/shared_link_dialog.rs:126
+msgid "Password (optional)"
+msgstr "Passwort (optional)"
+
+#: src/library/admin/user_editor.rs:77
+msgid "Storage quota in GiB (empty = unlimited)"
+msgstr "Speicherlimit in GiB (leer = unbegrenzt)"
+
+#: src/library/admin/user_editor.rs:81
+msgid "Storage label (optional)"
+msgstr "Speicherbezeichnung (optional)"
+
+#: src/library/admin/user_editor.rs:89
+msgid "Administrator"
+msgstr "Administrator"
+
+#: src/library/admin/user_editor.rs:93
+msgid "Require password change"
+msgstr "Passwortänderung erzwingen"
+
+#: src/library/admin/user_editor.rs:120
+msgid "Edit User"
+msgstr "Benutzer bearbeiten"
+
+#: src/library/admin/user_editor.rs:122
+msgid "New User"
+msgstr "Neuer Benutzer"
+
+#: src/library/admin/user_editor.rs:138
+msgid "Quota must be a number in GiB."
+msgstr "Limit muss eine Zahl in GiB sein."
+
+#: src/library/admin/user_editor.rs:140
+msgid "Quota must be zero or positive."
+msgstr "Limit muss null oder positiv sein."
+
+#: src/library/admin/user_editor.rs:161
+msgid "Invalid User"
+msgstr "Ungültiger Benutzer"
+
+#: src/library/admin/user_editor.rs:162
+msgid "Enter both a name and an email address."
+msgstr "Name und E-Mail-Adresse eingeben."
+
+#: src/library/admin/user_editor.rs:169
+msgid "Invalid Quota"
+msgstr "Ungültiges Limit"
+
+#: src/library/admin/user_editor.rs:222
+msgid "Could Not Save User"
+msgstr "Benutzer konnte nicht gespeichert werden"
+
+#: src/library/admin/users.rs:35 src/library/admin/users.rs:41
+msgid "Users"
+msgstr "Benutzer"
+
+#: src/library/admin/users.rs:68
+msgid "Search users"
+msgstr "Benutzer suchen"
+
+#: src/library/admin/users.rs:73
+msgid "Show deleted users"
+msgstr "Gelöschte Benutzer anzeigen"
+
+#: src/library/admin/users.rs:78
+msgid "New user"
+msgstr "Neuer Benutzer"
+
+#: src/library/admin/users.rs:138
+msgid "No matching users."
+msgstr "Keine passenden Benutzer."
+
+#: src/library/admin/users.rs:157 src/library/people_share_dialog.rs:79
+#: src/library/people_share_dialog.rs:328
+msgid "Admin"
+msgstr "Admin"
+
+#: src/library/admin/users.rs:160
+msgid "Deleted"
+msgstr "Gelöscht"
+
+#: src/library/admin/users.rs:185
+msgid "User actions"
+msgstr "Benutzeraktionen"
+
+#: src/library/admin/users.rs:193 src/library/context_menu/manage.rs:355
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+#: src/library/admin/users.rs:198
+msgid "Delete Permanently…"
+msgstr "Dauerhaft löschen…"
+
+#: src/library/admin/users.rs:222
+msgid "Could Not Restore User"
+msgstr "Benutzer konnte nicht wiederhergestellt werden"
+
+#: src/library/admin/users.rs:231
+msgid "This permanently deletes the user and their assets."
+msgstr "Dies löscht den Benutzer und alle seine Medien dauerhaft."
+
+#: src/library/admin/users.rs:233
+msgid ""
+"This schedules the user for deletion. You can restore them before cleanup "
+"runs."
+msgstr ""
+"Dies plant den Benutzer zum Löschen ein. Wiederherstellung bis zur "
+"Bereinigung möglich."
+
+#: src/library/admin/users.rs:246
+msgid "Could Not Delete User"
+msgstr "Benutzer konnte nicht gelöscht werden"
+
 #: src/library/album_activity.rs:60
 #, rust-format
 msgid "{n} like"
@@ -1136,11 +1663,6 @@ msgstr "Kommentar konnte nicht gesendet werden"
 #: src/library/album_activity/feed.rs:202
 msgid "Couldn't delete"
 msgstr "Konnte nicht gelöscht werden"
-
-#: src/library/album_activity/feed.rs:260 src/library/content_state.rs:213
-#: src/library/server_stats_dialog.rs:42
-msgid "Loading…"
-msgstr "Wird geladen…"
 
 #: src/library/album_assets.rs:79
 #, rust-format
@@ -1388,11 +1910,11 @@ msgstr "Verknüpfter Ordner"
 msgid "Unlink"
 msgstr "Verknüpfung aufheben"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:493
+#: src/library/album_link.rs:54 src/library/window_layout.rs:498
 msgid "No local folder linked"
 msgstr "Kein lokaler Ordner verknüpft"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:495
+#: src/library/album_link.rs:56 src/library/window_layout.rs:500
 msgid "Drop files in the linked folder to sync this album"
 msgstr ""
 "Dateien im verknüpften Ordner ablegen, um dieses Album zu synchronisieren"
@@ -1600,7 +2122,8 @@ msgstr "Keine passenden Alben"
 msgid "Shared with"
 msgstr "Geteilt mit"
 
-#: src/library/album_share_dialog.rs:40 src/library/sharing_view.rs:271
+#: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:90
+#: src/library/sharing_view.rs:279
 msgid "Find people by name or email"
 msgstr "Personen nach Name oder E-Mail-Adresse suchen"
 
@@ -1637,7 +2160,7 @@ msgstr "Freigabe für diese Person beenden"
 msgid "Could Not Remove Person"
 msgstr "Person konnte nicht entfernt werden"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:368
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:376
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "Hinzufügen"
@@ -1666,7 +2189,8 @@ msgstr "Wählen Sie einen Namen für das neue Album."
 msgid "Could not load albums: {err}"
 msgstr "Alben konnten nicht geladen werden: {err}"
 
-#: src/library/albums_view.rs:60
+#: src/library/albums_view.rs:60 src/library/people_view.rs:388
+#: src/library/people_view/bulk.rs:42
 msgid "Share…"
 msgstr "Teilen…"
 
@@ -1751,6 +2275,7 @@ msgid "Grid view"
 msgstr "Rasteransicht"
 
 #: src/library/albums_view/controls.rs:183 src/library/memories_view.rs:31
+#: src/library/workflows_view/logs.rs:17
 msgid "All"
 msgstr "Alle"
 
@@ -1784,7 +2309,7 @@ msgid "Unarchive"
 msgstr "Dearchivieren"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:145
-#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:126
+#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:127
 #: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "Archivieren"
@@ -1831,6 +2356,7 @@ msgstr "Favorit"
 
 #: src/library/asset_edit.rs:192 src/library/bulk_more.rs:154
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:107
+#: src/library/workflows_view/editor.rs:124
 msgid "Description"
 msgstr "Beschreibung"
 
@@ -1934,25 +2460,25 @@ msgstr "»{query}« erstellen"
 
 #: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
-#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:277
+#: src/library/sidebar/rows.rs:43 src/library/source_header.rs:277
 #: src/library/utilities/controls.rs:29
 msgid "Photos"
 msgstr "Fotos"
 
 #: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
-#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:311
+#: src/library/sidebar/rows.rs:67 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "Entdecken"
 
-#: src/library/bottom_nav.rs:12 src/library/navigation.rs:178
+#: src/library/bottom_nav.rs:12 src/library/navigation.rs:179
 #: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:261
-#: src/library/sidebar/rows.rs:72
+#: src/library/sidebar/rows.rs:73
 msgid "Map"
 msgstr "Karte"
 
-#: src/library/bottom_nav.rs:13 src/library/navigation.rs:201
+#: src/library/bottom_nav.rs:13 src/library/navigation.rs:202
 #: src/library/search_filters.rs:88 src/library/shortcuts_dialog.rs:64
-#: src/library/sidebar/rows.rs:84
+#: src/library/sidebar/rows.rs:85
 msgid "Albums"
 msgstr "Alben"
 
@@ -2253,13 +2779,6 @@ msgstr "Eingefügtes Bild hochgeladen"
 msgid "Couldn't paste the image"
 msgstr "Bild konnte nicht eingefügt werden"
 
-#: src/library/content_state.rs:24
-#, rust-format
-msgid "{n} asset"
-msgid_plural "{n} assets"
-msgstr[0] "{n} Medium"
-msgstr[1] "{n} Medien"
-
 #: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
 #: src/library/memories.rs:134 src/library/memories_view.rs:203
@@ -2381,7 +2900,7 @@ msgstr "Details"
 msgid "Add to Share Link…"
 msgstr "Zu Freigabe-Link hinzufügen…"
 
-#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:434
+#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:438
 msgid "Add to Album…"
 msgstr "Zu Album hinzufügen…"
 
@@ -2393,7 +2912,7 @@ msgstr "Als Album-Titelbild festlegen"
 msgid "Remove from Album"
 msgstr "Aus Album entfernen"
 
-#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:432
+#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:436
 msgid "Edit Info…"
 msgstr "Info bearbeiten…"
 
@@ -2433,11 +2952,6 @@ msgstr "Ort festlegen…"
 msgid "Move to Trash"
 msgstr "In den Papierkorb verschieben"
 
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
-#: src/library/tags_view.rs:213
-msgid "Delete…"
-msgstr "Löschen…"
-
 #: src/library/context_menu/manage.rs:303 src/library/people_view.rs:367
 msgid "Remove from Favorites"
 msgstr "Aus Favoriten entfernen"
@@ -2445,10 +2959,6 @@ msgstr "Aus Favoriten entfernen"
 #: src/library/context_menu/manage.rs:305 src/library/people_view.rs:369
 msgid "Add to Favorites"
 msgstr "Zu Favoriten hinzufügen"
-
-#: src/library/context_menu/manage.rs:355
-msgid "Restore"
-msgstr "Wiederherstellen"
 
 #: src/library/context_menu/manage.rs:365 src/library/trash_view.rs:207
 msgid "Delete Permanently"
@@ -2459,7 +2969,7 @@ msgid "Photo Actions"
 msgstr "Foto-Aktionen"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:361
+#: src/library/window_layout.rs:366
 msgid "Newest"
 msgstr "Neueste"
 
@@ -2484,11 +2994,11 @@ msgstr "Standard"
 msgid "Oldest"
 msgstr "Älteste"
 
-#: src/library/controls/sort.rs:68 src/library/window_layout.rs:362
+#: src/library/controls/sort.rs:68 src/library/window_layout.rs:367
 msgid "Filename"
 msgstr "Dateiname"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:363
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:368
 msgid "File Type"
 msgstr "Dateityp"
 
@@ -2634,8 +3144,10 @@ msgstr "Duplikate konnten nicht geladen werden"
 
 #: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
 #: src/library/memories_view.rs:128 src/library/people_view.rs:154
-#: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:96
-#: src/library/sharing_view.rs:181 src/library/tags_view.rs:76
+#: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:104
+#: src/library/sharing_view.rs:189 src/library/tags_view.rs:76
+#: src/library/workflows_view.rs:138 src/library/workflows_view.rs:222
+#: src/library/workflows_view.rs:310 src/library/workflows_view/editor.rs:387
 #, rust-format
 msgid ""
 "{err}\n"
@@ -2698,7 +3210,7 @@ msgid "Keep"
 msgstr "Behalten"
 
 #: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:314
+#: src/library/sidebar/rows.rs:133 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "Papierkorb"
 
@@ -2707,7 +3219,7 @@ msgstr "Papierkorb"
 msgid "{size}, largest"
 msgstr "{size}, am größten"
 
-#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:48
+#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:49
 #: src/library/source_header.rs:310
 msgid "Recently Added"
 msgstr "Kürzlich hinzugefügt"
@@ -2927,7 +3439,7 @@ msgid "Shared by {owner}"
 msgstr "Geteilt von {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:330 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:331 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
@@ -3017,12 +3529,12 @@ msgstr "Koordinaten"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:291
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:290
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:296
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:295
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3159,7 +3671,7 @@ msgstr "Alles zurücksetzen"
 msgid "Revert to Original…"
 msgstr "Auf Original zurücksetzen…"
 
-#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:294
+#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:295
 msgid "Edit Photo"
 msgstr "Foto bearbeiten"
 
@@ -3293,11 +3805,80 @@ msgstr "Immich hat die Änderung nicht übernommen"
 msgid "Unknown Person"
 msgstr "Unbekannte Person"
 
-#: src/library/lightbox/interaction.rs:226 src/library/lightbox/widgets.rs:343
+#: src/library/lightbox/files.rs:25
+#: src/settings_window/watch_folders/rules_dialog.rs:252
+msgid "Files"
+msgstr "Dateien"
+
+#: src/library/lightbox/files.rs:83
+msgid "Fullsize"
+msgstr "Volle Größe"
+
+#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:110
+msgid "Preview"
+msgstr "Vorschau"
+
+#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:109
+msgid "Thumbnail"
+msgstr "Vorschaubild"
+
+#: src/library/lightbox/files.rs:86
+msgid "Sidecar"
+msgstr "Sidecar-Datei"
+
+#: src/library/lightbox/files.rs:87
+msgid "Encoded Video"
+msgstr "Kodiertes Video"
+
+#: src/library/lightbox/files.rs:94
+msgid "Edited"
+msgstr "Bearbeitet"
+
+#: src/library/lightbox/files.rs:97
+msgid "Progressive"
+msgstr "Progressiv"
+
+#: src/library/lightbox/files.rs:100
+msgid "Transparent"
+msgstr "Transparent"
+
+#: src/library/lightbox/files.rs:108
+msgid "Download file"
+msgstr "Datei herunterladen"
+
+#: src/library/lightbox/files.rs:119
+msgid "Save Asset File"
+msgstr "Mediendatei speichern"
+
+#: src/library/lightbox/files.rs:136
+msgid "File saved"
+msgstr "Datei gespeichert"
+
+#: src/library/lightbox/files.rs:138
+msgid "Could Not Save File"
+msgstr "Datei konnte nicht gespeichert werden"
+
+#: src/library/lightbox/files.rs:141
+msgid "Could Not Download File"
+msgstr "Datei konnte nicht heruntergeladen werden"
+
+#: src/library/lightbox/files.rs:154
+msgid "Delete file"
+msgstr "Datei löschen"
+
+#: src/library/lightbox/files.rs:165
+msgid "This removes the generated or sidecar file from Immich."
+msgstr "Dadurch wird die erzeugte oder Sidecar-Datei aus Immich entfernt."
+
+#: src/library/lightbox/files.rs:173
+msgid "Could Not Delete File"
+msgstr "Datei konnte nicht gelöscht werden"
+
+#: src/library/lightbox/interaction.rs:226 src/library/lightbox/widgets.rs:344
 msgid "Raw"
 msgstr "Raw"
 
-#: src/library/lightbox/interaction.rs:228 src/library/lightbox/widgets.rs:345
+#: src/library/lightbox/interaction.rs:228 src/library/lightbox/widgets.rs:346
 msgid "Prev"
 msgstr "Zurück"
 
@@ -3321,10 +3902,6 @@ msgstr "Nur auf Immich"
 #, rust-format
 msgid "Created: {date}"
 msgstr "Erstellt: {date}"
-
-#: src/library/lightbox/live.rs:16
-msgid "Live"
-msgstr "Live"
 
 #: src/library/lightbox/live.rs:19
 msgid "Play motion (Space)"
@@ -3375,7 +3952,7 @@ msgstr "Gesamten Text kopieren"
 msgid "Hide recognized text (T)"
 msgstr "Erkannten Text ausblenden (T)"
 
-#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:352
+#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:353
 msgid "Show recognized text (T)"
 msgstr "Erkannten Text anzeigen (T)"
 
@@ -3421,12 +3998,6 @@ msgid_plural "{n} months"
 msgstr[0] "{n} Monat"
 msgstr[1] "{n} Monate"
 
-#: src/library/lightbox/rating.rs:28 src/library/search_filters/choices.rs:134
-#: src/library/search_view.rs:162 src/settings_window/library.rs:237
-#: src/settings_window/queue_inspector.rs:43
-msgid "Clear"
-msgstr "Leeren"
-
 #: src/library/lightbox/rating.rs:33
 msgid "Rating"
 msgstr "Bewertung"
@@ -3436,11 +4007,11 @@ msgstr "Bewertung"
 msgid "Pause (Space)"
 msgstr "Pause (Leertaste)"
 
-#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:150
+#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:151
 msgid "Previous (Left)"
 msgstr "Zurück (Links)"
 
-#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:151
+#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:152
 msgid "Next (Right)"
 msgstr "Weiter (Rechts)"
 
@@ -3562,59 +4133,59 @@ msgstr[1] "{n} Fotos gestapelt"
 msgid "The video file is no longer on disk."
 msgstr "Die Videodatei befindet sich nicht mehr auf dem Datenträger."
 
-#: src/library/lightbox/widgets.rs:142
+#: src/library/lightbox/widgets.rs:143
 msgid "Back to library"
 msgstr "Zurück zur Bibliothek"
 
-#: src/library/lightbox/widgets.rs:154
+#: src/library/lightbox/widgets.rs:155
 msgid "Toggle details (I)"
 msgstr "Details umschalten (I)"
 
-#: src/library/lightbox/widgets.rs:161
+#: src/library/lightbox/widgets.rs:162
 msgid "More (Shift+F10)"
 msgstr "Mehr (Umschalt+F10)"
 
-#: src/library/lightbox/widgets.rs:242
+#: src/library/lightbox/widgets.rs:243
 msgid "Preview unavailable"
 msgstr "Vorschau nicht verfügbar"
 
-#: src/library/lightbox/widgets.rs:252
+#: src/library/lightbox/widgets.rs:253
 msgid "Open in external app"
 msgstr "In externer Anwendung öffnen"
 
-#: src/library/lightbox/widgets.rs:286
+#: src/library/lightbox/widgets.rs:287
 msgid "Play video (Space)"
 msgstr "Video abspielen (Leertaste)"
 
-#: src/library/lightbox/widgets.rs:297
+#: src/library/lightbox/widgets.rs:298
 msgid "Download asset"
 msgstr "Medium herunterladen"
 
-#: src/library/lightbox/widgets.rs:298
+#: src/library/lightbox/widgets.rs:299
 msgid "Open with…"
 msgstr "Öffnen mit…"
 
-#: src/library/lightbox/widgets.rs:299
+#: src/library/lightbox/widgets.rs:300
 msgid "Move to trash (Delete)"
 msgstr "In den Papierkorb verschieben (Entf)"
 
-#: src/library/lightbox/widgets.rs:347
+#: src/library/lightbox/widgets.rs:348
 msgid "Toggle preview vs original full-resolution image"
 msgstr "Zwischen Vorschau und Originalbild in voller Auflösung umschalten"
 
-#: src/library/lightbox/widgets.rs:359
+#: src/library/lightbox/widgets.rs:360
 msgid "Zoom out (Ctrl+-)"
 msgstr "Verkleinern (Strg+-)"
 
-#: src/library/lightbox/widgets.rs:360
+#: src/library/lightbox/widgets.rs:361
 msgid "Zoom in (Ctrl++)"
 msgstr "Vergrößern (Strg++)"
 
-#: src/library/lightbox/widgets.rs:363
+#: src/library/lightbox/widgets.rs:364
 msgid "Reset zoom (Ctrl+0)"
 msgstr "Zoom zurücksetzen (Strg+0)"
 
-#: src/library/lightbox/widgets.rs:452
+#: src/library/lightbox/widgets.rs:456
 msgid "Loading details…"
 msgstr "Details werden geladen…"
 
@@ -4040,43 +4611,118 @@ msgstr "Erinnerung konnte nicht aktualisiert werden"
 msgid "Couldn't delete memory"
 msgstr "Erinnerung konnte nicht gelöscht werden"
 
-#: src/library/mod.rs:414
+#: src/library/mod.rs:420
 msgid "Drop files to upload"
 msgstr "Dateien zum Hochladen hier ablegen"
 
-#: src/library/navigation.rs:202 src/library/sidebar/rows.rs:90
+#: src/library/navigation.rs:203 src/library/sidebar/rows.rs:91
 msgid "Shared Albums"
 msgstr "Geteilte Alben"
 
-#: src/library/navigation.rs:207 src/library/shortcuts_dialog.rs:65
-#: src/library/sidebar/rows.rs:102
+#: src/library/navigation.rs:208 src/library/shortcuts_dialog.rs:65
+#: src/library/sidebar/rows.rs:103
 msgid "Sharing"
 msgstr "Freigaben"
 
-#: src/library/navigation.rs:208 src/library/search_panel.rs:77
+#: src/library/navigation.rs:209 src/library/search_panel.rs:77
 #: src/library/search_view.rs:166 src/library/shortcuts_dialog.rs:33
-#: src/library/sidebar/rows.rs:60
+#: src/library/sidebar/rows.rs:61
 msgid "Search"
 msgstr "Suchen"
 
-#: src/library/navigation.rs:210 src/library/sidebar/rows.rs:138
+#: src/library/navigation.rs:211 src/library/sidebar/rows.rs:139
 msgid "Duplicates"
 msgstr "Duplikate"
 
-#: src/library/people_view.rs:119
+#: src/library/navigation.rs:213 src/library/sidebar/rows.rs:163
+#: src/library/workflows_view.rs:41
+msgid "Workflows"
+msgstr "Workflows"
+
+#: src/library/people_share_dialog.rs:60
+#, rust-format
+msgid "Share {name}"
+msgstr "{name} teilen"
+
+#: src/library/people_share_dialog.rs:64
+#, rust-format
+msgid "Share {n} Person"
+msgid_plural "Share {n} People"
+msgstr[0] "{n} Person teilen"
+msgstr[1] "{n} Personen teilen"
+
+#: src/library/people_share_dialog.rs:75
+msgid "Access"
+msgstr "Zugriff"
+
+#: src/library/people_share_dialog.rs:77 src/library/people_share_dialog.rs:326
+msgid "Read"
+msgstr "Lesen"
+
+#: src/library/people_share_dialog.rs:78 src/library/people_share_dialog.rs:327
+msgid "Write"
+msgstr "Schreiben"
+
+#: src/library/people_share_dialog.rs:86
+msgid "Currently Shared With"
+msgstr "Derzeit geteilt mit"
+
+#: src/library/people_share_dialog.rs:93
+#: src/library/sharing_view/people_sharing.rs:397
+msgid "Loading users…"
+msgstr "Benutzer werden geladen…"
+
+#: src/library/people_share_dialog.rs:156 src/library/sharing_view.rs:389
+msgid "Share"
+msgstr "Teilen"
+
+#: src/library/people_share_dialog.rs:203
+msgid "Sharing people requires Immich v4 or newer."
+msgstr "Das Teilen von Personen erfordert Immich v4 oder neuer."
+
+#: src/library/people_share_dialog.rs:231
+#: src/library/sharing_view/people_sharing.rs:159
+msgid "Revoke access"
+msgstr "Zugriff entziehen"
+
+#: src/library/people_share_dialog.rs:247
+#: src/library/sharing_view/people_sharing.rs:174
+msgid "Could Not Revoke Access"
+msgstr "Zugriff konnte nicht entzogen werden"
+
+#: src/library/people_share_dialog.rs:266
+msgid "No other users found. Listing users needs the 'user.read' permission."
+msgstr ""
+"Keine weiteren Benutzer gefunden. Zum Auflisten ist die Berechtigung "
+"'user.read' nötig."
+
+#: src/library/people_share_dialog.rs:268 src/library/people_view.rs:188
+#: src/library/sharing_view.rs:331
+msgid "No one matches your search."
+msgstr "Niemand entspricht Ihrer Suche."
+
+#: src/library/people_share_dialog.rs:317
+msgid "People shared"
+msgstr "Personen geteilt"
+
+#: src/library/people_share_dialog.rs:319
+msgid "Could Not Share People"
+msgstr "Personen konnten nicht geteilt werden"
+
+#: src/library/people_view.rs:118
 msgid "Hide hidden people"
 msgstr "Ausgeblendete Personen verbergen"
 
-#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:155
+#: src/library/people_view.rs:120 src/library/people_view/bulk.rs:169
 msgid "Show hidden people"
 msgstr "Ausgeblendete Personen anzeigen"
 
-#: src/library/people_view.rs:135 src/library/people_view/bulk.rs:121
+#: src/library/people_view.rs:134 src/library/people_view/bulk.rs:135
 msgid "Hide unnamed people"
 msgstr "Unbenannte Personen ausblenden"
 
-#: src/library/people_view.rs:137 src/library/people_view/bulk.rs:111
-#: src/library/people_view/bulk.rs:123
+#: src/library/people_view.rs:136 src/library/people_view/bulk.rs:125
+#: src/library/people_view/bulk.rs:137
 msgid "Show unnamed people"
 msgstr "Unbenannte Personen anzeigen"
 
@@ -4097,19 +4743,15 @@ msgstr ""
 msgid "No Matches"
 msgstr "Keine Treffer"
 
-#: src/library/people_view.rs:188 src/library/sharing_view.rs:323
-msgid "No one matches your search."
-msgstr "Niemand entspricht Ihrer Suche."
-
 #: src/library/people_view.rs:357
 msgid "Add Name…"
 msgstr "Namen hinzufügen…"
 
-#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:44
+#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:51
 msgid "Unhide"
 msgstr "Einblenden"
 
-#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:40
+#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:47
 msgid "Hide"
 msgstr "Ausblenden"
 
@@ -4121,55 +4763,55 @@ msgstr "Geburtstag festlegen…"
 msgid "Merge People…"
 msgstr "Personen zusammenführen…"
 
-#: src/library/people_view.rs:412
+#: src/library/people_view.rs:418
 msgid "Could Not Update Person"
 msgstr "Person konnte nicht aktualisiert werden"
 
-#: src/library/people_view.rs:459
+#: src/library/people_view.rs:465
 msgid "Add Name"
 msgstr "Namen hinzufügen"
 
-#: src/library/people_view.rs:461
+#: src/library/people_view.rs:467
 msgid "Rename Person"
 msgstr "Person umbenennen"
 
-#: src/library/people_view.rs:463
+#: src/library/people_view.rs:469
 msgid "This name is used in search and on the People page."
 msgstr "Dieser Name wird in der Suche und auf der Seite „Personen“ verwendet."
 
-#: src/library/people_view.rs:486
-msgid "Set Birthday"
-msgstr "Geburtstag festlegen"
-
-#: src/library/people_view.rs:488
-#, rust-format
-msgid "Immich shows {name}'s age on photos."
-msgstr "Immich zeigt das Alter von {name} auf Fotos an."
-
-#: src/library/people_view/bulk.rs:49 src/library/window_layout/bulk_bar.rs:256
+#: src/library/people_view/bulk.rs:56 src/library/window_layout/bulk_bar.rs:256
 msgid "Clear selection"
 msgstr "Auswahl aufheben"
 
-#: src/library/people_view/bulk.rs:148 src/library/person_merge_dialog.rs:67
+#: src/library/people_view/bulk.rs:162 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "Personen suchen"
 
-#: src/library/people_view/bulk.rs:159
+#: src/library/people_view/bulk.rs:173
 msgid "Select people"
 msgstr "Personen auswählen"
 
-#: src/library/people_view/bulk.rs:182 src/library/shortcuts_dialog.rs:61
-#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:312
+#: src/library/people_view/bulk.rs:196 src/library/shortcuts_dialog.rs:61
+#: src/library/sidebar/rows.rs:109 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "Favoriten"
 
-#: src/library/people_view/bulk.rs:185
+#: src/library/people_view/bulk.rs:199
 msgid "Sort people"
 msgstr "Personen sortieren"
 
-#: src/library/people_view/bulk.rs:279
+#: src/library/people_view/bulk.rs:317
 msgid "Could Not Update People"
 msgstr "Personen konnten nicht aktualisiert werden"
+
+#: src/library/people_view/bulk.rs:341
+msgid "Set Birthday"
+msgstr "Geburtstag festlegen"
+
+#: src/library/people_view/bulk.rs:343
+#, rust-format
+msgid "Immich shows {name}'s age on photos."
+msgstr "Immich zeigt das Alter von {name} auf Fotos an."
 
 #: src/library/person_merge_dialog.rs:47 src/library/person_merge_dialog.rs:157
 msgid "Merge"
@@ -4539,10 +5181,6 @@ msgstr "Serverstatistiken"
 msgid "Videos"
 msgstr "Videos"
 
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
-msgid "Storage"
-msgstr "Speicher"
-
 #: src/library/server_stats_dialog.rs:113
 msgid "By user"
 msgstr "Nach Benutzer"
@@ -4618,10 +5256,6 @@ msgstr "Gültig bis"
 #: src/library/shared_link_dialog.rs:124
 msgid "Password (leave empty to keep)"
 msgstr "Passwort (leer lassen zum Beibehalten)"
-
-#: src/library/shared_link_dialog.rs:126
-msgid "Password (optional)"
-msgstr "Passwort (optional)"
 
 #: src/library/shared_link_dialog.rs:130
 msgid "Allow downloads"
@@ -4790,10 +5424,6 @@ msgstr "Geteilte Links konnten nicht geladen werden"
 msgid "Photos…"
 msgstr "Fotos…"
 
-#: src/library/shared_links_view.rs:215
-msgid "Edit…"
-msgstr "Bearbeiten…"
-
 #: src/library/shared_links_view.rs:311
 msgid "Show QR code"
 msgstr "QR-Code anzeigen"
@@ -4830,7 +5460,7 @@ msgid "Never expires"
 msgstr "Läuft nie ab"
 
 #: src/library/shared_links_view.rs:414 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:414
+#: src/library/window_layout.rs:419
 msgid "Upload"
 msgstr "Hochladen"
 
@@ -4842,23 +5472,23 @@ msgstr "EXIF"
 msgid "Password"
 msgstr "Passwort"
 
-#: src/library/sharing_view.rs:29
+#: src/library/sharing_view.rs:32
 msgid "Add partner"
 msgstr "Partner hinzufügen"
 
-#: src/library/sharing_view.rs:34
+#: src/library/sharing_view.rs:37
 msgid "You Share With"
 msgstr "Sie teilen mit"
 
-#: src/library/sharing_view.rs:35
+#: src/library/sharing_view.rs:38
 msgid "Partners can see all your photos and videos."
 msgstr "Partner können alle Ihre Fotos und Videos sehen."
 
-#: src/library/sharing_view.rs:39
+#: src/library/sharing_view.rs:42
 msgid "Sharing With You"
 msgstr "Teilen mit Ihnen"
 
-#: src/library/sharing_view.rs:41
+#: src/library/sharing_view.rs:44
 msgid ""
 "People who added you as a partner. Switch one on to see their photos in "
 "Photos."
@@ -4866,67 +5496,67 @@ msgstr ""
 "Personen, die Sie als Partner hinzugefügt haben. Aktivieren Sie einen, um "
 "die entsprechenden Fotos unter „Fotos“ anzuzeigen."
 
-#: src/library/sharing_view.rs:94
+#: src/library/sharing_view.rs:102
 msgid "Could Not Load Partners"
 msgstr "Partner konnten nicht geladen werden"
 
-#: src/library/sharing_view.rs:117
+#: src/library/sharing_view.rs:125
 msgid "Use + to share your library with someone."
 msgstr "Verwenden Sie +, um Ihre Bibliothek mit jemandem zu teilen."
 
-#: src/library/sharing_view.rs:127
+#: src/library/sharing_view.rs:135
 msgid "No one is sharing with you."
 msgstr "Niemand teilt mit Ihnen."
 
-#: src/library/sharing_view.rs:169
+#: src/library/sharing_view.rs:177
 msgid "Show in Photos"
 msgstr "In Fotos anzeigen"
 
-#: src/library/sharing_view.rs:179
+#: src/library/sharing_view.rs:187
 msgid "Could Not Change Partner"
 msgstr "Partner konnte nicht geändert werden"
 
-#: src/library/sharing_view.rs:203
+#: src/library/sharing_view.rs:211
 msgid "Stop sharing"
 msgstr "Freigabe beenden"
 
-#: src/library/sharing_view.rs:214
+#: src/library/sharing_view.rs:222
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "Freigabe für {name} beenden?"
 
-#: src/library/sharing_view.rs:217
+#: src/library/sharing_view.rs:225
 msgid "They'll no longer see your photos and videos."
 msgstr "Diese Person wird Ihre Fotos und Videos nicht mehr sehen können."
 
-#: src/library/sharing_view.rs:218
+#: src/library/sharing_view.rs:226
 msgid "Stop Sharing"
 msgstr "Freigabe beenden"
 
-#: src/library/sharing_view.rs:222
+#: src/library/sharing_view.rs:230
 msgid "Could Not Remove Partner"
 msgstr "Partner konnte nicht entfernt werden"
 
-#: src/library/sharing_view.rs:279
+#: src/library/sharing_view.rs:287
 msgid "Loading people…"
 msgstr "Personen werden geladen…"
 
-#: src/library/sharing_view.rs:321
+#: src/library/sharing_view.rs:329
 msgid "No other people found. Listing people needs the 'user.read' permission."
 msgstr ""
 "Keine weiteren Personen gefunden. Das Auflisten von Personen erfordert die "
 "Berechtigung 'user.read'."
 
-#: src/library/sharing_view.rs:354
+#: src/library/sharing_view.rs:362
 msgid "Add Partner"
 msgstr "Partner hinzufügen"
 
-#: src/library/sharing_view.rs:377
+#: src/library/sharing_view.rs:385
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "Ihre Bibliothek mit {name} teilen?"
 
-#: src/library/sharing_view.rs:378
+#: src/library/sharing_view.rs:386
 msgid ""
 "They'll be able to see all your photos and videos. You can stop sharing at "
 "any time."
@@ -4934,13 +5564,120 @@ msgstr ""
 "Diese Person wird alle Ihre Fotos und Videos sehen können. Sie können die "
 "Freigabe jederzeit beenden."
 
-#: src/library/sharing_view.rs:381
-msgid "Share"
-msgstr "Teilen"
-
-#: src/library/sharing_view.rs:388
+#: src/library/sharing_view.rs:396
 msgid "Could Not Add Partner"
 msgstr "Partner konnte nicht hinzugefügt werden"
+
+#: src/library/sharing_view/people_sharing.rs:33
+msgid "Shared People"
+msgstr "Geteilte Personen"
+
+#: src/library/sharing_view/people_sharing.rs:34
+msgid "People shared between you and other users."
+msgstr "Personen, die zwischen dir und anderen Benutzern geteilt werden."
+
+#: src/library/sharing_view/people_sharing.rs:39
+msgid "Invite user to group"
+msgstr "Benutzer in Gruppe einladen"
+
+#: src/library/sharing_view/people_sharing.rs:44
+msgid "People Group"
+msgstr "Personengruppe"
+
+#: src/library/sharing_view/people_sharing.rs:46
+msgid "Users who share face recognition clustering with you."
+msgstr "Benutzer, die die Gesichtserkennungs-Gruppierung mit dir teilen."
+
+#: src/library/sharing_view/people_sharing.rs:138
+#, rust-format
+msgid "Shared with {name}"
+msgstr "Geteilt mit {name}"
+
+#: src/library/sharing_view/people_sharing.rs:148
+#, rust-format
+msgid "Shared by {name}"
+msgstr "Geteilt von {name}"
+
+#: src/library/sharing_view/people_sharing.rs:248
+msgid "Group Invitation"
+msgstr "Gruppeneinladung"
+
+#: src/library/sharing_view/people_sharing.rs:253
+msgid "Accept"
+msgstr "Annehmen"
+
+#: src/library/sharing_view/people_sharing.rs:258
+msgid "Decline"
+msgstr "Ablehnen"
+
+#: src/library/sharing_view/people_sharing.rs:268
+msgid "Could Not Join Group"
+msgstr "Gruppe konnte nicht beigetreten werden"
+
+#: src/library/sharing_view/people_sharing.rs:278
+msgid "Could Not Decline Invitation"
+msgstr "Einladung konnte nicht abgelehnt werden"
+
+#: src/library/sharing_view/people_sharing.rs:292
+msgid "Pending Invitation"
+msgstr "Ausstehende Einladung"
+
+#: src/library/sharing_view/people_sharing.rs:298
+msgid "Cancel invitation"
+msgstr "Einladung abbrechen"
+
+#: src/library/sharing_view/people_sharing.rs:308
+msgid "Could Not Cancel Invitation"
+msgstr "Einladung konnte nicht abgebrochen werden"
+
+#: src/library/sharing_view/people_sharing.rs:322
+msgid "Regenerate People"
+msgstr "Personen neu erkennen"
+
+#: src/library/sharing_view/people_sharing.rs:331
+msgid "People regeneration queued"
+msgstr "Neuerkennung von Personen eingereiht"
+
+#: src/library/sharing_view/people_sharing.rs:333
+msgid "Could Not Regenerate People"
+msgstr "Personen konnten nicht neu erkannt werden"
+
+#: src/library/sharing_view/people_sharing.rs:348
+#: src/library/sharing_view/people_sharing.rs:358
+msgid "Leave Group"
+msgstr "Gruppe verlassen"
+
+#: src/library/sharing_view/people_sharing.rs:356
+msgid "Leave People Group?"
+msgstr "Personengruppe verlassen?"
+
+#: src/library/sharing_view/people_sharing.rs:357
+msgid "You will move into a new face clustering group of your own."
+msgstr "Du wechselst in eine neue eigene Gesichtserkennungs-Gruppe."
+
+#: src/library/sharing_view/people_sharing.rs:365
+msgid "Could Not Leave Group"
+msgstr "Gruppe konnte nicht verlassen werden"
+
+#: src/library/sharing_view/people_sharing.rs:420
+msgid "Invite to People Group"
+msgstr "In Personengruppe einladen"
+
+#: src/library/sharing_view/people_sharing.rs:428
+msgid "Could not load users."
+msgstr "Benutzer konnten nicht geladen werden."
+
+#: src/library/sharing_view/people_sharing.rs:433
+msgid "No users available to invite."
+msgstr "Keine Benutzer zum Einladen verfügbar."
+
+#: src/library/sharing_view/people_sharing.rs:449
+msgid "Invite"
+msgstr "Einladen"
+
+#: src/library/sharing_view/people_sharing.rs:477
+msgid "Could Not Send Invitation"
+msgstr "Einladung konnte nicht gesendet werden"
 
 #: src/library/shortcuts_dialog.rs:29
 msgid "Show keyboard shortcuts"
@@ -4954,7 +5691,7 @@ msgstr "Einstellungen öffnen"
 msgid "Toggle sidebar"
 msgstr "Seitenleiste ein-/ausblenden"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:329
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:330
 msgid "Refresh"
 msgstr "Aktualisieren"
 
@@ -5343,107 +6080,111 @@ msgstr "Durchsuchen"
 msgid "Utilities"
 msgstr "Dienstprogramme"
 
-#: src/library/sidebar/rows.rs:43
+#: src/library/sidebar/rows.rs:44
 msgid "Timeline of every photo and video"
 msgstr "Zeitleiste aller Fotos und Videos"
 
-#: src/library/sidebar/rows.rs:49
+#: src/library/sidebar/rows.rs:50
 msgid "Ordered by when they were added"
 msgstr "Sortiert nach Hinzufügedatum"
 
-#: src/library/sidebar/rows.rs:55
+#: src/library/sidebar/rows.rs:56
 msgid "On this day and saved memories"
 msgstr "An diesem Tag und gespeicherte Erinnerungen"
 
-#: src/library/sidebar/rows.rs:61
+#: src/library/sidebar/rows.rs:62
 msgid "Find photos, videos, and text"
 msgstr "Fotos, Videos und Text finden"
 
-#: src/library/sidebar/rows.rs:67
+#: src/library/sidebar/rows.rs:68
 msgid "People, places, and things"
 msgstr "Personen, Orte und Dinge"
 
-#: src/library/sidebar/rows.rs:73
+#: src/library/sidebar/rows.rs:74
 msgid "Photos by where they were taken"
 msgstr "Fotos nach Aufnahmeort"
 
-#: src/library/sidebar/rows.rs:79
+#: src/library/sidebar/rows.rs:80
 msgid "Faces Immich has recognized"
 msgstr "Von Immich erkannte Gesichter"
 
-#: src/library/sidebar/rows.rs:85
+#: src/library/sidebar/rows.rs:86
 msgid "Recent, owned, and shared"
 msgstr "Zuletzt verwendet, eigene und geteilte"
 
-#: src/library/sidebar/rows.rs:91
+#: src/library/sidebar/rows.rs:92
 msgid "Shared with you and by you"
 msgstr "Mit Ihnen und von Ihnen geteilt"
 
-#: src/library/sidebar/rows.rs:97
+#: src/library/sidebar/rows.rs:98
 msgid "Public links you've created"
 msgstr "Öffentliche Links, die Sie erstellt haben"
 
-#: src/library/sidebar/rows.rs:103
+#: src/library/sidebar/rows.rs:104
 msgid "Partners who share libraries"
 msgstr "Partner, die Bibliotheken teilen"
 
-#: src/library/sidebar/rows.rs:109
+#: src/library/sidebar/rows.rs:110
 msgid "Photos and videos you've marked"
 msgstr "Von Ihnen markierte Fotos und Videos"
 
-#: src/library/sidebar/rows.rs:115
+#: src/library/sidebar/rows.rs:116
 msgid "Browse and organize tags"
 msgstr "Schlagwörter durchsuchen und verwalten"
 
-#: src/library/sidebar/rows.rs:121
+#: src/library/sidebar/rows.rs:122
 msgid "Browse by folder on the server"
 msgstr "Nach Ordner auf dem Server durchsuchen"
 
-#: src/library/sidebar/rows.rs:127
+#: src/library/sidebar/rows.rs:128
 msgid "Hidden from Photos"
 msgstr "Aus »Fotos« ausgeblendet"
 
-#: src/library/sidebar/rows.rs:133
+#: src/library/sidebar/rows.rs:134
 msgid "Restore or permanently delete"
 msgstr "Wiederherstellen oder dauerhaft löschen"
 
-#: src/library/sidebar/rows.rs:139
+#: src/library/sidebar/rows.rs:140
 msgid "Photos Immich found more than once"
 msgstr "Fotos, die Immich mehrfach gefunden hat"
 
-#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:145 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "Große Dateien"
 
-#: src/library/sidebar/rows.rs:145
+#: src/library/sidebar/rows.rs:146
 msgid "The photos and videos taking the most space"
 msgstr "Die Fotos und Videos, die den meisten Speicherplatz belegen"
 
-#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:151 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "Fehlender Aufnahmeort"
 
-#: src/library/sidebar/rows.rs:151
+#: src/library/sidebar/rows.rs:152
 msgid "Photos and videos without a place"
 msgstr "Fotos und Videos ohne Ort"
 
-#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:301
+#: src/library/sidebar/rows.rs:157 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "Ungewöhnliche Daten"
 
-#: src/library/sidebar/rows.rs:157
+#: src/library/sidebar/rows.rs:158
 msgid "Dated in the future, or too long ago"
 msgstr "Mit Datum in der Zukunft oder zu weit in der Vergangenheit"
+
+#: src/library/sidebar/rows.rs:164
+msgid "Automate actions on photos and videos"
+msgstr "Aktionen für Fotos und Videos automatisieren"
 
 #: src/library/source_header.rs:77
 msgid "Play Slideshow"
 msgstr "Diaschau starten"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:450
+#: src/library/source_header.rs:173 src/library/window_layout.rs:455
 msgid "Library data unavailable"
 msgstr "Bibliotheksdaten nicht verfügbar"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:451
+#: src/library/source_header.rs:174 src/library/window_layout.rs:456
 msgid "Could not load library assets"
 msgstr "Bibliotheksmedien konnten nicht geladen werden"
 
@@ -5526,7 +6267,7 @@ msgid "Upload to album"
 msgstr "In Album hochladen"
 
 #: src/library/source_loading.rs:55 src/library/upload_picker.rs:32
-#: src/library/window_layout.rs:423
+#: src/library/window_layout.rs:428
 msgid "Upload to library"
 msgstr "In Bibliothek hochladen"
 
@@ -6078,7 +6819,7 @@ msgstr ""
 msgid "Audio"
 msgstr "Audio"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:142
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:141
 msgid "Off"
 msgstr "Aus"
 
@@ -6090,81 +6831,81 @@ msgstr "Untertitel"
 msgid "Mimick Library"
 msgstr "Mimick-Bibliothek"
 
-#: src/library/window_layout.rs:281
+#: src/library/window_layout.rs:282
 msgid "Toggle sidebar (F9)"
 msgstr "Seitenleiste umschalten (F9)"
 
-#: src/library/window_layout.rs:285
+#: src/library/window_layout.rs:286
 msgid "Back (Alt+Left)"
 msgstr "Zurück (Alt+Links)"
 
-#: src/library/window_layout.rs:290
+#: src/library/window_layout.rs:291
 msgid "Menu"
 msgstr "Menü"
 
-#: src/library/window_layout.rs:298
+#: src/library/window_layout.rs:299
 msgid "Search (Ctrl+K)"
 msgstr "Suchen (Strg+K)"
 
-#: src/library/window_layout.rs:304
+#: src/library/window_layout.rs:305
 msgid "Select assets (Esc to exit)"
 msgstr "Medien auswählen (Esc zum Beenden)"
 
-#: src/library/window_layout.rs:334 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:339 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Warteschlangen-Inspektor"
 
-#: src/library/window_layout.rs:337 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:73
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/library/window_layout.rs:338
+#: src/library/window_layout.rs:343
 msgid "Keyboard Shortcuts"
 msgstr "Tastaturkürzel"
 
-#: src/library/window_layout.rs:339 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:344 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Info zu Mimick"
 
-#: src/library/window_layout.rs:394
+#: src/library/window_layout.rs:399
 msgid "Remote"
 msgstr "Entfernt"
 
-#: src/library/window_layout.rs:395
+#: src/library/window_layout.rs:400
 msgid "Local"
 msgstr "Lokal"
 
-#: src/library/window_layout.rs:396
+#: src/library/window_layout.rs:401
 msgid "Unified"
 msgstr "Zusammengeführt"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:404
 msgid "Asset source"
 msgstr "Medienquelle"
 
-#: src/library/window_layout.rs:416
+#: src/library/window_layout.rs:421
 msgid "Paste from Clipboard"
 msgstr "Aus Zwischenablage einfügen"
 
-#: src/library/window_layout.rs:424
+#: src/library/window_layout.rs:429
 msgid "More ways to upload"
 msgstr "Weitere Möglichkeiten zum Hochladen"
 
-#: src/library/window_layout.rs:445
+#: src/library/window_layout.rs:450
 msgid "Nothing to show"
 msgstr "Nichts anzuzeigen"
 
-#: src/library/window_layout.rs:446
+#: src/library/window_layout.rs:451
 msgid "No assets match the current view"
 msgstr "Keine Medien entsprechen der aktuellen Ansicht"
 
-#: src/library/window_layout.rs:501
+#: src/library/window_layout.rs:506
 #: src/settings_window/watch_folders/rules_dialog.rs:238
 msgid "Sync"
 msgstr "Synchronisieren"
 
-#: src/library/window_layout.rs:507
+#: src/library/window_layout.rs:512
 msgid "Link"
 msgstr "Verknüpfen"
 
@@ -6215,6 +6956,195 @@ msgstr "Ausgewählte teilen"
 #: src/library/window_layout/responsive.rs:173
 msgid "Sync…"
 msgstr "Synchronisieren…"
+
+#: src/library/workflows_view.rs:36
+msgid "New workflow"
+msgstr "Neuer Workflow"
+
+#: src/library/workflows_view.rs:43
+msgid "Automate actions when photos are created or updated."
+msgstr "Aktionen automatisieren, wenn Fotos erstellt oder aktualisiert werden."
+
+#: src/library/workflows_view.rs:136
+msgid "Could Not Load Workflows"
+msgstr "Workflows konnten nicht geladen werden"
+
+#: src/library/workflows_view.rs:149
+msgid "No Workflows"
+msgstr "Keine Workflows"
+
+#: src/library/workflows_view.rs:151
+msgid "Use + to create a workflow."
+msgstr "Nutze +, um einen Workflow zu erstellen."
+
+#: src/library/workflows_view.rs:173
+#, rust-format
+msgid "{n} step"
+msgid_plural "{n} steps"
+msgstr[0] "{n} Schritt"
+msgstr[1] "{n} Schritte"
+
+#: src/library/workflows_view.rs:187 src/library/workflows_view.rs:291
+#: src/library/workflows_view/logs.rs:82
+msgid "Untitled Workflow"
+msgstr "Unbenannter Workflow"
+
+#: src/library/workflows_view.rs:204
+msgid "Enable workflow"
+msgstr "Workflow aktivieren"
+
+#: src/library/workflows_view.rs:220
+msgid "Could Not Update Workflow"
+msgstr "Workflow konnte nicht aktualisiert werden"
+
+#: src/library/workflows_view.rs:237
+msgid "Workflow options"
+msgstr "Workflow-Optionen"
+
+#: src/library/workflows_view.rs:253
+msgid "View Logs…"
+msgstr "Protokolle anzeigen…"
+
+#: src/library/workflows_view.rs:257
+msgid "Copy Share JSON"
+msgstr "Freigabe-JSON kopieren"
+
+#: src/library/workflows_view.rs:279
+msgid "Workflow JSON copied"
+msgstr "Workflow-JSON kopiert"
+
+#: src/library/workflows_view.rs:281
+msgid "Could Not Export Workflow"
+msgstr "Workflow konnte nicht exportiert werden"
+
+#: src/library/workflows_view.rs:296
+msgid "This workflow will stop running and be removed."
+msgstr "Dieser Workflow wird gestoppt und entfernt."
+
+#: src/library/workflows_view.rs:308
+msgid "Could Not Delete Workflow"
+msgstr "Workflow konnte nicht gelöscht werden"
+
+#: src/library/workflows_view/editor.rs:136
+msgid "Trigger"
+msgstr "Auslöser"
+
+#: src/library/workflows_view/editor.rs:141
+msgid "Enabled"
+msgstr "Aktiviert"
+
+#: src/library/workflows_view/editor.rs:145
+msgid "Log runs"
+msgstr "Läufe protokollieren"
+
+#: src/library/workflows_view/editor.rs:146
+msgid "Available on Immich v4 and newer"
+msgstr "Verfügbar ab Immich v4"
+
+#: src/library/workflows_view/editor.rs:155
+msgid "Add step"
+msgstr "Schritt hinzufügen"
+
+#: src/library/workflows_view/editor.rs:160
+msgid "Steps"
+msgstr "Schritte"
+
+#: src/library/workflows_view/editor.rs:161
+msgid "Plugin method and optional JSON object config."
+msgstr "Plugin-Methode und optionale JSON-Objekt-Konfiguration."
+
+#: src/library/workflows_view/editor.rs:210
+msgid "Edit Workflow"
+msgstr "Workflow bearbeiten"
+
+#: src/library/workflows_view/editor.rs:212
+msgid "New Workflow"
+msgstr "Neuer Workflow"
+
+#: src/library/workflows_view/editor.rs:227
+msgid "Blank workflow"
+msgstr "Leerer Workflow"
+
+#: src/library/workflows_view/editor.rs:231
+msgid "Template"
+msgstr "Vorlage"
+
+#: src/library/workflows_view/editor.rs:317
+#, rust-format
+msgid "Step {n} needs a plugin method key."
+msgstr "Schritt {n} benötigt einen Plugin-Methodenschlüssel."
+
+#: src/library/workflows_view/editor.rs:325
+#, rust-format
+msgid "Step {n} config is invalid: {err}"
+msgstr "Konfiguration von Schritt {n} ist ungültig: {err}"
+
+#: src/library/workflows_view/editor.rs:354
+msgid "Invalid Workflow"
+msgstr "Ungültiger Workflow"
+
+#: src/library/workflows_view/editor.rs:385
+msgid "Could Not Save Workflow"
+msgstr "Workflow konnte nicht gespeichert werden"
+
+#: src/library/workflows_view/logs.rs:18
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: src/library/workflows_view/logs.rs:19
+msgid "Halted"
+msgstr "Angehalten"
+
+#: src/library/workflows_view/logs.rs:20
+msgid "Error"
+msgstr "Fehler"
+
+#: src/library/workflows_view/logs.rs:30 src/library/workflows_view/logs.rs:107
+msgid "Loading logs…"
+msgstr "Protokolle werden geladen…"
+
+#: src/library/workflows_view/logs.rs:84
+#, rust-format
+msgid "Logs — {name}"
+msgstr "Protokolle — {name}"
+
+#: src/library/workflows_view/logs.rs:118
+msgid "No workflow runs recorded yet."
+msgstr "Noch keine Workflow-Läufe aufgezeichnet."
+
+#: src/library/workflows_view/logs.rs:127
+msgid "Workflow logs require Immich v4 or newer."
+msgstr "Workflow-Protokolle erfordern Immich v4 oder neuer."
+
+#: src/library/workflows_view/logs.rs:131
+#, rust-format
+msgid "Could not load logs: {err}"
+msgstr "Protokolle konnten nicht geladen werden: {err}"
+
+#: src/library/workflows_view/logs.rs:150
+#, rust-format
+msgid "Step {index}: {method}"
+msgstr "Schritt {index}: {method}"
+
+#: src/library/workflows_view/step_row.rs:36
+msgid "Plugin method key"
+msgstr "Plugin-Methodenschlüssel"
+
+#: src/library/workflows_view/step_row.rs:42
+msgid "Enable step"
+msgstr "Schritt aktivieren"
+
+#: src/library/workflows_view/step_row.rs:70
+msgid "Remove step"
+msgstr "Schritt entfernen"
+
+#: src/library/workflows_view/step_row.rs:89
+msgid "Choose method…"
+msgstr "Methode wählen…"
+
+#: src/library/workflows_view/step_row.rs:141
+msgid "Step config must be a JSON object or empty."
+msgstr "Schritt-Konfiguration muss ein JSON-Objekt oder leer sein."
 
 #: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:481
 msgid "Paused by user"
@@ -6622,14 +7552,6 @@ msgstr "Schärfere Vorschaubilder verbrauchen mehr Speicher."
 msgid "Automatic"
 msgstr "Automatisch"
 
-#: src/settings_window/library.rs:109
-msgid "Thumbnail"
-msgstr "Vorschaubild"
-
-#: src/settings_window/library.rs:110
-msgid "Preview"
-msgstr "Vorschau"
-
 #: src/settings_window/library.rs:111
 msgid "Full Size"
 msgstr "Originalgröße"
@@ -6644,47 +7566,47 @@ msgstr ""
 "Vorschau- und Originalgrößen-Vorschaubilder verbrauchen deutlich weniger "
 "Speicher."
 
-#: src/settings_window/library.rs:135
+#: src/settings_window/library.rs:134
 msgid "Date Headings"
 msgstr "Datumsüberschriften"
 
-#: src/settings_window/library.rs:137
+#: src/settings_window/library.rs:136
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr "Datumsangaben zwischen Fotos in Fotos, Alben und anderen Zeitleisten."
 
-#: src/settings_window/library.rs:140
+#: src/settings_window/library.rs:139
 msgid "By Day"
 msgstr "Nach Tag"
 
-#: src/settings_window/library.rs:141
+#: src/settings_window/library.rs:140
 msgid "By Month"
 msgstr "Nach Monat"
 
-#: src/settings_window/library.rs:152
+#: src/settings_window/library.rs:151
 msgid "Grid Appearance"
 msgstr "Raster-Erscheinungsbild"
 
-#: src/settings_window/library.rs:154
+#: src/settings_window/library.rs:153
 msgid "Border Width"
 msgstr "Rahmenbreite"
 
-#: src/settings_window/library.rs:155
+#: src/settings_window/library.rs:154
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "Abstand zwischen Fotos in Pixeln. 0 für keinen."
 
-#: src/settings_window/library.rs:161
+#: src/settings_window/library.rs:160
 msgid "Border Color"
 msgstr "Rahmenfarbe"
 
-#: src/settings_window/library.rs:176
+#: src/settings_window/library.rs:175
 msgid "RAW Files"
 msgstr "RAW-Dateien"
 
-#: src/settings_window/library.rs:178
+#: src/settings_window/library.rs:177
 msgid "Full RAW Decoding"
 msgstr "Vollständige RAW-Dekodierung"
 
-#: src/settings_window/library.rs:180
+#: src/settings_window/library.rs:179
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -6692,54 +7614,54 @@ msgstr ""
 "Verwendet die Sensordaten anstelle der eingebetteten Vorschau mit allen von "
 "der Kamera aufgezeichneten Farben. Langsamer und verbraucht mehr Speicher."
 
-#: src/settings_window/library.rs:185
+#: src/settings_window/library.rs:184
 msgid "Keep Decoded RAW Files"
 msgstr "Dekodierte RAW-Dateien behalten"
 
-#: src/settings_window/library.rs:186
+#: src/settings_window/library.rs:185
 msgid "Reopen instantly, using disk space."
 msgstr "Sofortiges Wiederöffnen auf Kosten von Speicherplatz."
 
-#: src/settings_window/library.rs:205
+#: src/settings_window/library.rs:204
 msgid "Cache Limit (MB)"
 msgstr "Cache-Limit (MB)"
 
-#: src/settings_window/library.rs:206
+#: src/settings_window/library.rs:205
 msgid "Trimmed when Mimick starts."
 msgstr "Wird beim Start von Mimick bereinigt."
 
-#: src/settings_window/library.rs:213
+#: src/settings_window/library.rs:212
 msgid "Memory Limit (MB)"
 msgstr "Speicherlimit (MB)"
 
-#: src/settings_window/library.rs:214
+#: src/settings_window/library.rs:213
 msgid "At most half your RAM."
 msgstr "Höchstens die Hälfte Ihres Arbeitsspeichers."
 
-#: src/settings_window/library.rs:241
+#: src/settings_window/library.rs:240
 msgid "Clear Cache"
 msgstr "Cache leeren"
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:242
 msgid "Free the space now. Thumbnails reload as you browse."
 msgstr ""
 "Speicherplatz jetzt freigeben. Vorschaubilder werden beim Durchsuchen neu "
 "geladen."
 
-#: src/settings_window/library.rs:256
+#: src/settings_window/library.rs:255
 msgid "Download Folder"
 msgstr "Download-Ordner"
 
-#: src/settings_window/library.rs:257 src/settings_window/library.rs:266
+#: src/settings_window/library.rs:256 src/settings_window/library.rs:265
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "Jedes Mal nachfragen"
 
-#: src/settings_window/library.rs:261
+#: src/settings_window/library.rs:260
 msgid "Change…"
 msgstr "Ändern…"
 
-#: src/settings_window/library.rs:280
+#: src/settings_window/library.rs:279
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "{used} von {limit} belegt"
@@ -6935,10 +7857,6 @@ msgstr "Noch nicht eingerichtet"
 msgid "Connect Mimick to your Immich server to start."
 msgstr "Verbinden Sie Mimick mit Ihrem Immich-Server, um zu beginnen."
 
-#: src/settings_window/status_poll.rs:210
-msgid "Paused"
-msgstr "Pausiert"
-
 #: src/settings_window/status_poll.rs:228
 msgid "Can't Reach Immich"
 msgstr "Immich kann nicht erreicht werden"
@@ -7065,10 +7983,6 @@ msgstr "Nicht verfügbar für Bibliotheks-Uploads."
 #: src/settings_window/watch_folders/rules_dialog.rs:245
 msgid "Deletions"
 msgstr "Löschungen"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:252
-msgid "Files"
-msgstr "Dateien"
 
 #: src/settings_window/watch_folders/rules_dialog.rs:280
 msgid "Delete from Immich Too"
@@ -7371,6 +8285,13 @@ msgstr "Einstellungen – Serververbindung und überwachte Ordner"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Statusseite mit Übersicht zum Synchronisationszustand"
+
+#, rust-format
+#~ msgid ""
+#~ "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+#~ msgstr ""
+#~ "Aktiv {active} · Wartend {waiting} · Fehlgeschlagen {failed} · Verzögert "
+#~ "{delayed}"
 
 #~ msgid "Make new keys in Immich's web app."
 #~ msgstr "Erstellen Sie neue Schlüssel in der Immich-Webanwendung."

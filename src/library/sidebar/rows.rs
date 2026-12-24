@@ -30,6 +30,7 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
             "large-files",
             "missing-location",
             "unusual-dates",
+            "workflows",
         ],
     ),
 ];
@@ -37,7 +38,7 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
 /// Fixed sidebar destinations: title, subtitle, icon, and the key the sidebar handler matches.
 pub(super) type FixedRow = (&'static str, &'static str, &'static str, &'static str);
 
-pub(super) const FIXED_ROWS: [FixedRow; 20] = [
+pub(super) const FIXED_ROWS: [FixedRow; 21] = [
     fixed_row(
         gettext_noop("Photos"),
         gettext_noop("Timeline of every photo and video"),
@@ -157,6 +158,12 @@ pub(super) const FIXED_ROWS: [FixedRow; 20] = [
         gettext_noop("Dated in the future, or too long ago"),
         "x-office-calendar-symbolic",
         "unusual-dates",
+    ),
+    fixed_row(
+        gettext_noop("Workflows"),
+        gettext_noop("Automate actions on photos and videos"),
+        "preferences-system-symbolic",
+        "workflows",
     ),
 ];
 

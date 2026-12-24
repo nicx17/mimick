@@ -234,6 +234,7 @@ impl LibraryWindowUi {
             sharing: content.pages.sharing,
             duplicates: content.pages.duplicates,
             memories_page: content.pages.memories_page,
+            workflows: content.pages.workflows,
             map: content.map,
             header: content.header,
             memories: content.memories,
@@ -331,6 +332,10 @@ fn main_menu() -> gtk::gio::Menu {
     menu.append_section(None, &library);
     let account = gtk::gio::Menu::new();
     account.append(Some(&gettext("Account")), Some("win.account"));
+    account.append(
+        Some(&gettext("Server Management")),
+        Some("win.server-admin"),
+    );
     account.append(Some(&gettext("Queue Inspector")), Some("win.queue"));
     menu.append_section(None, &account);
     let app = gtk::gio::Menu::new();

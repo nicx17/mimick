@@ -1006,3 +1006,82 @@ row.mimick-unread .title {
     background-color: @accent_bg_color;
 }
 
+/* ── Server Management Queue Waveforms ─────────────────────────── */
+
+.mimick-queue-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    transition: opacity 220ms ease, background-color 220ms ease;
+}
+
+.mimick-queue-canvas {
+    border-radius: 8px;
+    background-color: alpha(@card_fg_color, 0.03);
+}
+
+.mimick-queue-pill {
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.78em;
+    font-weight: 600;
+    transition: background-color 220ms ease, color 220ms ease;
+}
+
+.mimick-queue-pill.is-active {
+    background-color: alpha(#3b82f6, 0.18);
+    color: #3b82f6;
+}
+
+.mimick-queue-pill.is-waiting {
+    background-color: alpha(#f5a524, 0.20);
+    color: #d97706;
+}
+
+.mimick-queue-pill.is-failed {
+    background-color: alpha(#e05a5a, 0.20);
+    color: #e05a5a;
+}
+
+.mimick-queue-pill.is-paused {
+    background-color: alpha(@card_fg_color, 0.12);
+    color: alpha(@card_fg_color, 0.72);
+}
+
+.mimick-queue-pill.is-idle {
+    background-color: alpha(@card_fg_color, 0.07);
+    color: alpha(@card_fg_color, 0.58);
+}
+
+.mimick-queue-dot {
+    border-radius: 999px;
+}
+
+.mimick-queue-dot-active {
+    background-color: #3b82f6;
+}
+
+.mimick-queue-dot-waiting {
+    background-color: #f5a524;
+}
+
+.mimick-queue-dot-failed {
+    background-color: #e05a5a;
+}
+
+.mimick-queue-dot-delayed {
+    background-color: #8b5cf6;
+}
+
+.mimick-queue-dot-done {
+    background-color: alpha(@card_fg_color, 0.42);
+}
+
+.mimick-queue-metric {
+    opacity: 0.85;
+}
+
+button.mimick-live-toggle:checked {
+    background-color: alpha(#3b82f6, 0.16);
+    color: #3b82f6;
+}
+

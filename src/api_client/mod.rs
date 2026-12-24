@@ -15,10 +15,18 @@ use tokio::sync::{Mutex, Semaphore};
 
 mod account;
 pub use account::{Account, ApiKey, Session};
+mod admin;
+pub use admin::users::{AdminUser, AdminUserCreate};
+pub use admin::{
+    DatabaseBackup, ExternalLibrary, IntegritySummary, LibraryDraft, MaintenanceStatus, QueueInfo,
+    ServerStorage,
+};
 mod activities;
 pub use activities::{Activity, ActivityKind, ActivityStatistics, NewActivity};
 mod albums;
 pub use albums::{AlbumStatistics, BulkIdResult, BulkOutcome, SeveralAdded};
+mod asset_files;
+pub use asset_files::{AssetFile, AssetFileType};
 mod asset_jobs;
 pub use asset_jobs::AssetJob;
 mod download;
@@ -56,6 +64,11 @@ mod people;
 pub use people::PersonUpdate;
 mod search;
 pub use search::TakenRange;
+mod shared_people;
+pub use shared_people::{
+    ClusterGroupRequest, OptionalApi, PeopleShareDirection, PersonUserAccess, PersonUserRevoke,
+    PersonUserRole,
+};
 mod sharing;
 pub use sharing::AlbumRole;
 mod stacks;
@@ -71,8 +84,13 @@ mod timeline;
 pub use timeline::BucketScope;
 mod trash;
 mod upload;
+mod workflows;
 pub(super) use models::SearchResponse;
 pub use models::*;
+pub use workflows::{
+    PluginMethod, PluginTemplate, Workflow, WorkflowDraft, WorkflowLogEntry, WorkflowLogs,
+    WorkflowStep, WorkflowTriggerInfo,
+};
 mod upload_helpers;
 pub(crate) use upload_helpers::local_timezone_name;
 
@@ -179,6 +197,10 @@ pub struct ImmichApiClient {
     last_successful_check: Mutex<Option<Instant>>,
     /// Flag indicating whether the album list has been successfully fetched in this session.
     albums_fetched: Mutex<bool>,
+    /// Parsed Immich server `(major, minor)` version for API capability checks (e.g. Search v2).
+    pub(super) server_version: RwLock<Option<(u32, u32)>>,
+    /// Bounded cache of opaque Search v2 cursors keyed by request signature and target page.
+    pub(super) search_cursors: Mutex<HashMap<String, String>>,
     /// Semaphore guarding maximum concurrent thumbnail downloads.
     thumbnail_semaphore: Arc<Semaphore>,
     preview_semaphore: Arc<Semaphore>,
@@ -227,6 +249,8 @@ impl ImmichApiClient {
             connection_check_lock: Mutex::new(()),
             last_successful_check: Mutex::new(None),
             albums_fetched: Mutex::new(false),
+            server_version: RwLock::new(None),
+            search_cursors: Mutex::new(HashMap::new()),
             thumbnail_semaphore: Arc::new(Semaphore::new(THUMBNAIL_DOWNLOADS)),
             preview_semaphore: Arc::new(Semaphore::new(PREVIEW_DOWNLOADS)),
         }
@@ -366,6 +390,8 @@ impl ImmichApiClient {
         }
 
         *self.active_connection.write() = None;
+        *self.server_version.write() = None;
+        self.search_cursors.lock().await.clear();
         self.refresh_album_cache().await;
         self.clear_issue().await;
     }

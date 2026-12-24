@@ -14,6 +14,12 @@ pub struct Account {
     /// Empty when there's no profile picture.
     #[serde(default, deserialize_with = "super::null_as_empty")]
     pub profile_image_path: String,
+    /// Shared people cluster group ID (Immich v3.2+).
+    #[serde(default)]
+    pub cluster_group_id: Option<String>,
+    /// Whether this account has administrator privileges.
+    #[serde(default)]
+    pub is_admin: bool,
 }
 
 /// A browser or app signed in to the account, from `GET /api/sessions`.

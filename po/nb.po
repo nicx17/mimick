@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 22:21+0530\n"
+"POT-Creation-Date: 2026-12-24 22:58+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -125,8 +125,8 @@ msgid "Immich could not accept {subject}"
 msgstr "Immich kunne ikke godta {subject}"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
-#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:263
-#: src/library/source_header/enrichment.rs:261
+#: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
+#: src/library/people_view.rs:263 src/library/source_header/enrichment.rs:261
 msgid "Unnamed"
 msgstr "Uten navn"
 
@@ -180,7 +180,7 @@ msgid "Check network quality and server responsiveness, then retry."
 msgstr ""
 "Sjekk nettverkskvaliteten og tjenerens responstid, og prøv deretter igjen."
 
-#: src/api_client/errors.rs:126 src/api_client/mod.rs:436
+#: src/api_client/errors.rs:126 src/api_client/mod.rs:462
 msgid "Could not reach the Immich server"
 msgstr "Kunne ikke nå Immich-tjeneren"
 
@@ -243,11 +243,11 @@ msgstr "Forespørselen om bibliotekstatistikk mislyktes før den ble fullført"
 msgid "The server version request failed before completion"
 msgstr "Forespørselen om tjenerversjon mislyktes før den ble fullført"
 
-#: src/api_client/mod.rs:541
+#: src/api_client/mod.rs:567
 msgid "No active connection"
 msgstr "Ingen aktiv tilkobling"
 
-#: src/api_client/search.rs:342
+#: src/api_client/search.rs:349
 msgid "Immich can't count by file name or deleted photos"
 msgstr "Immich kan ikke telle etter filnavn eller slettede bilder"
 
@@ -260,7 +260,7 @@ msgstr "Immich returnerte ikke etiketten \"{value}\""
 msgid "Renaming tags needs a newer version of Immich."
 msgstr "Omdøping av etiketter krever en nyere versjon av Immich."
 
-#: src/api_client/timeline.rs:209
+#: src/api_client/timeline.rs:213 src/api_client/timeline.rs:267
 #, rust-format
 msgid "Invalid month {month}"
 msgstr "Ugyldig måned {month}"
@@ -421,7 +421,7 @@ msgstr "Installert {version} den {date}"
 msgid "Immich Server"
 msgstr "Immich-tjener"
 
-#: src/library/about_dialog.rs:214
+#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:37
 msgid "Version History"
 msgstr "Versjonshistorikk"
 
@@ -442,7 +442,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:333
+#: src/library/account.rs:35 src/library/window_layout.rs:334
 msgid "Account"
 msgstr "Konto"
 
@@ -455,13 +455,13 @@ msgstr ""
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
-#: src/library/album_delete.rs:123 src/library/album_link.rs:187
-#: src/library/album_wiring.rs:35 src/library/asset_edit.rs:253
-#: src/library/bulk_date.rs:316 src/library/dialogs.rs:40
-#: src/library/dialogs.rs:85 src/library/dialogs.rs:110
-#: src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:493
-#: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:380
+#: src/library/admin.rs:107 src/library/album_delete.rs:123
+#: src/library/album_link.rs:187 src/library/album_wiring.rs:35
+#: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
+#: src/library/dialogs.rs:40 src/library/dialogs.rs:85
+#: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
+#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:348
+#: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:388
 #: src/library/tags_view.rs:334 src/library/trash_view.rs:262
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:120
@@ -583,8 +583,10 @@ msgstr "Opprett API-nøkkel"
 msgid "The secret is shown once after creation."
 msgstr "Hemmeligheten vises kun én gang etter opprettelse."
 
-#: src/library/account/keys.rs:99 src/library/album_picker.rs:433
+#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:312
+#: src/library/admin/user_editor.rs:109 src/library/album_picker.rs:433
 #: src/library/album_wiring.rs:36 src/library/tags_view.rs:253
+#: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "Opprett"
 
@@ -613,8 +615,9 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:152 src/library/content_state.rs:370
-#: src/library/server_stats_dialog.rs:27 src/library/shortcuts_dialog.rs:179
+#: src/library/account/keys.rs:152 src/library/admin.rs:89
+#: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
+#: src/library/shortcuts_dialog.rs:179
 msgid "Close"
 msgstr "Lukk"
 
@@ -711,9 +714,12 @@ msgid "Anything signing in with it stops working. This can't be undone."
 msgstr "Alt som logger inn med den slutter å fungere. Dette kan ikke angres."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:334
+#: src/library/admin/backups.rs:120 src/library/admin/libraries.rs:140
+#: src/library/admin/users.rs:239 src/library/album_activity/feed.rs:245
+#: src/library/duplicates_view.rs:334 src/library/lightbox/files.rs:166
 #: src/library/memories_view.rs:240 src/library/shared_links_view.rs:361
 #: src/library/tags_view.rs:184 src/library/tags_view.rs:305
+#: src/library/workflows_view.rs:297
 msgid "Delete"
 msgstr "Slett"
 
@@ -735,7 +741,7 @@ msgid "Features"
 msgstr "Funksjoner"
 
 #: src/library/account/preferences.rs:62 src/library/account/preferences.rs:101
-#: src/library/navigation.rs:211 src/library/sidebar/rows.rs:54
+#: src/library/navigation.rs:212 src/library/sidebar/rows.rs:55
 msgid "Memories"
 msgstr "Minner"
 
@@ -756,14 +762,14 @@ msgid "Show Tags in the library"
 msgstr "Vis etiketter i biblioteket"
 
 #: src/library/account/preferences.rs:64 src/library/asset_tags.rs:51
-#: src/library/navigation.rs:205 src/library/search_filters.rs:87
-#: src/library/sidebar/rows.rs:114
+#: src/library/navigation.rs:206 src/library/search_filters.rs:87
+#: src/library/sidebar/rows.rs:115
 msgid "Tags"
 msgstr "Etiketter"
 
 #: src/library/account/preferences.rs:65 src/library/folders_view.rs:115
-#: src/library/navigation.rs:206 src/library/shortcuts_dialog.rs:262
-#: src/library/sidebar/rows.rs:120
+#: src/library/navigation.rs:207 src/library/shortcuts_dialog.rs:262
+#: src/library/sidebar/rows.rs:121
 msgid "Folders"
 msgstr "Mapper"
 
@@ -799,8 +805,8 @@ msgstr "Nyeste først"
 msgid "Oldest First"
 msgstr "Eldste først"
 
-#: src/library/account/preferences.rs:83 src/library/navigation.rs:203
-#: src/library/sidebar/rows.rs:96
+#: src/library/account/preferences.rs:83 src/library/navigation.rs:204
+#: src/library/sidebar/rows.rs:97
 msgid "Shared Links"
 msgstr "Delte lenker"
 
@@ -810,8 +816,8 @@ msgstr "Vis delte lenker i biblioteket"
 
 #: src/library/account/preferences.rs:86 src/library/bottom_nav.rs:14
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
-#: src/library/navigation.rs:204 src/library/search_filters.rs:86
-#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:78
+#: src/library/navigation.rs:205 src/library/search_filters.rs:86
+#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:79
 msgid "People"
 msgstr "Personer"
 
@@ -851,19 +857,21 @@ msgstr "Visningsnavn"
 msgid "Profile"
 msgstr "Profil"
 
-#: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
+#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:310
+#: src/library/admin/user_editor.rs:107 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:466
-#: src/library/people_view.rs:498 src/library/shared_link_dialog.rs:215
-#: src/library/tags_view.rs:335
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:472
+#: src/library/people_view/bulk.rs:353 src/library/shared_link_dialog.rs:215
+#: src/library/tags_view.rs:335 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "Lagre"
 
-#: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:465 src/library/people_view/bulk.rs:182
-#: src/library/person_picker.rs:163
+#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:169
+#: src/library/admin/user_editor.rs:62 src/library/controls/sort.rs:61
+#: src/library/people_view.rs:471 src/library/people_view/bulk.rs:196
+#: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "Navn"
 
@@ -884,7 +892,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich viser initialene dine i stedet."
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view.rs:495
+#: src/library/people_view/bulk.rs:350
 msgid "Remove"
 msgstr "Fjern"
 
@@ -953,7 +961,7 @@ msgstr "Ny lenke…"
 msgid "Add to Existing Link…"
 msgstr "Legg til i eksisterende lenke…"
 
-#: src/library/actions.rs:270 src/library/people_view/bulk.rs:86
+#: src/library/actions.rs:270 src/library/people_view/bulk.rs:95
 #: src/library/utilities.rs:194
 #, rust-format
 msgid "{n} selected"
@@ -1048,6 +1056,521 @@ msgstr "Immich avviste forespørselen: {err}"
 msgid "Move to trash"
 msgstr "Flytt til papirkurven"
 
+#: src/library/admin.rs:48 src/library/window_layout.rs:336
+msgid "Server Management"
+msgstr "Serveradministrasjon"
+
+#: src/library/admin.rs:79
+#, rust-format
+msgid "{err} — requires the “{permission}” permission."
+msgstr "{err} — krever tillatelsen «{permission}»."
+
+#: src/library/admin/backups.rs:20
+msgid "Backups"
+msgstr "Sikkerhetskopier"
+
+#: src/library/admin/backups.rs:24
+msgid "Back Up Now"
+msgstr "Sikkerhetskopier nå"
+
+#: src/library/admin/backups.rs:29
+msgid "Database Backups"
+msgstr "Databasesikkerhetskopier"
+
+#: src/library/admin/backups.rs:34 src/library/admin/libraries.rs:38
+#: src/library/admin/overview.rs:45 src/library/admin/queues.rs:78
+#: src/library/admin/users.rs:47 src/library/album_activity/feed.rs:260
+#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
+msgid "Loading…"
+msgstr "Laster inn…"
+
+#: src/library/admin/backups.rs:42
+msgid "Database backup queued"
+msgstr "Sikkerhetskopi lagt i kø"
+
+#: src/library/admin/backups.rs:45
+msgid "Could Not Start Backup"
+msgstr "Kunne ikke starte sikkerhetskopi"
+
+#: src/library/admin/backups.rs:62
+msgid "No database backups found."
+msgstr "Ingen sikkerhetskopier funnet."
+
+#: src/library/admin/backups.rs:91
+msgid "Download backup"
+msgstr "Last ned sikkerhetskopi"
+
+#: src/library/admin/backups.rs:99
+msgid "Delete backup"
+msgstr "Slett sikkerhetskopi"
+
+#: src/library/admin/backups.rs:118 src/library/admin/libraries.rs:138
+#: src/library/admin/users.rs:237 src/library/lightbox/files.rs:164
+#: src/library/workflows_view.rs:295
+#, rust-format
+msgid "Delete {name}?"
+msgstr "Slette {name}?"
+
+#: src/library/admin/backups.rs:119
+msgid "This database backup will be permanently removed."
+msgstr "Denne sikkerhetskopien blir permanent fjernet."
+
+#: src/library/admin/backups.rs:128
+msgid "Could Not Delete Backup"
+msgstr "Kunne ikke slette sikkerhetskopi"
+
+#: src/library/admin/backups.rs:141
+msgid "Save Database Backup"
+msgstr "Lagre databasesikkerhetskopi"
+
+#: src/library/admin/backups.rs:158
+msgid "Backup saved"
+msgstr "Sikkerhetskopi lagret"
+
+#: src/library/admin/backups.rs:160
+msgid "Could Not Save Backup"
+msgstr "Kunne ikke lagre sikkerhetskopi"
+
+#: src/library/admin/backups.rs:163
+msgid "Could Not Download Backup"
+msgstr "Kunne ikke laste ned sikkerhetskopi"
+
+#: src/library/admin/libraries.rs:22
+msgid "Libraries"
+msgstr "Biblioteker"
+
+#: src/library/admin/libraries.rs:27
+msgid "New external library"
+msgstr "Nytt eksternt bibliotek"
+
+#: src/library/admin/libraries.rs:33
+msgid "External Libraries"
+msgstr "Eksterne biblioteker"
+
+#: src/library/admin/libraries.rs:54
+msgid "No external libraries configured."
+msgstr "Ingen eksterne biblioteker konfigurert."
+
+#: src/library/admin/libraries.rs:72 src/library/content_state.rs:24
+#, rust-format
+msgid "{n} asset"
+msgid_plural "{n} assets"
+msgstr[0] "{n} element"
+msgstr[1] "{n} elementer"
+
+#: src/library/admin/libraries.rs:86
+msgid "Scan"
+msgstr "Skann"
+
+#: src/library/admin/libraries.rs:96
+msgid "Library scan started"
+msgstr "Bibliotekskann startet"
+
+#: src/library/admin/libraries.rs:97
+msgid "Could Not Scan Library"
+msgstr "Kunne ikke skanne bibliotek"
+
+#: src/library/admin/libraries.rs:114
+msgid "Library actions"
+msgstr "Bibliotekhandlinger"
+
+#: src/library/admin/libraries.rs:124 src/library/admin/users.rs:204
+#: src/library/shared_links_view.rs:215 src/library/workflows_view.rs:249
+msgid "Edit…"
+msgstr "Rediger…"
+
+#: src/library/admin/libraries.rs:128 src/library/admin/users.rs:209
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
+#: src/library/tags_view.rs:213 src/library/workflows_view.rs:261
+msgid "Delete…"
+msgstr "Slett…"
+
+#: src/library/admin/libraries.rs:139
+msgid "Files on disk are kept; Immich removes the library entry."
+msgstr "Filer på disk beholdes; Immich fjerner oppføringen."
+
+#: src/library/admin/libraries.rs:149
+msgid "Could Not Delete Library"
+msgstr "Kunne ikke slette bibliotek"
+
+#: src/library/admin/libraries.rs:193
+msgid "Invalid Library"
+msgstr "Ugyldig bibliotek"
+
+#: src/library/admin/libraries.rs:194
+msgid "Enter a library name."
+msgstr "Skriv inn et biblioteknavn."
+
+#: src/library/admin/libraries.rs:229 src/library/admin/libraries.rs:242
+msgid "Could Not Save Library"
+msgstr "Kunne ikke lagre bibliotek"
+
+#: src/library/admin/libraries.rs:230
+msgid "Could not determine current user ID."
+msgstr "Kunne ikke finne gjeldende bruker-ID."
+
+#: src/library/admin/libraries.rs:279
+msgid "Import Paths"
+msgstr "Importstier"
+
+#: src/library/admin/libraries.rs:280
+msgid "One path per line."
+msgstr "Én sti per linje."
+
+#: src/library/admin/libraries.rs:284
+msgid "Exclusion Patterns"
+msgstr "Utelukkelsesmønstre"
+
+#: src/library/admin/libraries.rs:285
+msgid "One glob pattern per line."
+msgstr "Ett glob-mønster per linje."
+
+#: src/library/admin/libraries.rs:323
+msgid "Edit Library"
+msgstr "Rediger bibliotek"
+
+#: src/library/admin/libraries.rs:325
+msgid "New Library"
+msgstr "Nytt bibliotek"
+
+#: src/library/admin/overview.rs:17
+msgid "Overview"
+msgstr "Oversikt"
+
+#: src/library/admin/overview.rs:22 src/library/server_stats_dialog.rs:104
+#: src/settings_window/library.rs:202
+msgid "Storage"
+msgstr "Lagringsplass"
+
+#: src/library/admin/overview.rs:27
+msgid "Integrity Report"
+msgstr "Integritetsrapport"
+
+#: src/library/admin/overview.rs:32
+msgid "Maintenance"
+msgstr "Vedlikehold"
+
+#: src/library/admin/overview.rs:79
+#, rust-format
+msgid "{used} of {total}"
+msgstr "{used} av {total}"
+
+#: src/library/admin/overview.rs:83
+#, rust-format
+msgid "{free} available ({pct}%)"
+msgstr "{free} ledig ({pct}%)"
+
+#: src/library/admin/overview.rs:107
+msgid "Missing files"
+msgstr "Manglende filer"
+
+#: src/library/admin/overview.rs:108
+msgid "Untracked files"
+msgstr "Usporede filer"
+
+#: src/library/admin/overview.rs:109
+msgid "Checksum mismatches"
+msgstr "Kontrollsumfeil"
+
+#: src/library/admin/overview.rs:129
+msgid "Maintenance mode active"
+msgstr "Vedlikeholdsmodus aktiv"
+
+#: src/library/admin/overview.rs:131
+msgid "Running normally"
+msgstr "Kjører normalt"
+
+#: src/library/admin/overview.rs:156
+msgid "No version history recorded."
+msgstr "Ingen versjonshistorikk registrert."
+
+#: src/library/admin/queues.rs:23
+msgid "Backup Database"
+msgstr "Sikkerhetskopier database"
+
+#: src/library/admin/queues.rs:24
+msgid "Create Memories"
+msgstr "Lag minner"
+
+#: src/library/admin/queues.rs:25
+msgid "Clean Up People"
+msgstr "Rydd opp personer"
+
+#: src/library/admin/queues.rs:26
+msgid "Clean Up Tags"
+msgstr "Rydd opp etiketter"
+
+#: src/library/admin/queues.rs:27
+msgid "Clean Up Users"
+msgstr "Rydd opp brukere"
+
+#: src/library/admin/queues.rs:28
+msgid "Check Missing Files"
+msgstr "Sjekk manglende filer"
+
+#: src/library/admin/queues.rs:31
+msgid "Check Untracked Files"
+msgstr "Sjekk usporede filer"
+
+#: src/library/admin/queues.rs:33
+msgid "Check Checksums"
+msgstr "Sjekk kontrollsummer"
+
+#: src/library/admin/queues.rs:71
+msgid "Queues"
+msgstr "Køer"
+
+#: src/library/admin/queues.rs:84
+msgid "Background Queues"
+msgstr "Bakgrunnskøer"
+
+#: src/library/admin/queues.rs:85
+msgid "Live throughput sampled every 2 seconds."
+msgstr "Direkte gjennomstrømning målt hvert 2. sekund."
+
+#: src/library/admin/queues.rs:113 src/library/lightbox/live.rs:16
+msgid "Live"
+msgstr "Live"
+
+#: src/library/admin/queues.rs:115
+msgid "Auto-refresh queue waveforms"
+msgstr "Oppdater køkurver automatisk"
+
+#: src/library/admin/queues.rs:121
+msgid "Refresh queues"
+msgstr "Oppdater køer"
+
+#: src/library/admin/queues.rs:183
+msgid "No queues returned."
+msgstr "Ingen køer returnert."
+
+#: src/library/admin/queues.rs:279
+msgid "Run queue"
+msgstr "Kjør kø"
+
+#: src/library/admin/queues.rs:291
+msgid "Could Not Update Queue"
+msgstr "Kunne ikke oppdatere kø"
+
+#: src/library/admin/queues.rs:378
+#, rust-format
+msgid "Active {n}"
+msgstr "Aktive {n}"
+
+#: src/library/admin/queues.rs:382
+#, rust-format
+msgid "Waiting {n}"
+msgstr "Venter {n}"
+
+#: src/library/admin/queues.rs:386
+#, rust-format
+msgid "Failed {n}"
+msgstr "Feilet {n}"
+
+#: src/library/admin/queues.rs:390
+#, rust-format
+msgid "Delayed {n}"
+msgstr "Forsinket {n}"
+
+#: src/library/admin/queues.rs:394
+#, rust-format
+msgid "Done {n}"
+msgstr "Ferdig {n}"
+
+#: src/library/admin/queues.rs:407 src/settings_window/status_poll.rs:210
+msgid "Paused"
+msgstr "Satt på pause"
+
+#: src/library/admin/queues.rs:409
+msgid "Active"
+msgstr "Aktiv"
+
+#: src/library/admin/queues.rs:411
+msgid "Failed"
+msgstr "Feilet"
+
+#: src/library/admin/queues.rs:413
+msgid "Waiting"
+msgstr "Venter"
+
+#: src/library/admin/queues.rs:415
+msgid "Idle"
+msgstr "Inaktiv"
+
+#: src/library/admin/queues.rs:481
+msgid "Queue actions"
+msgstr "Køhandlinger"
+
+#: src/library/admin/queues.rs:490
+msgid "Empty Waiting Jobs"
+msgstr "Tøm ventende jobber"
+
+#: src/library/admin/queues.rs:491
+msgid "Clear Failed Jobs"
+msgstr "Tøm feilede jobber"
+
+#: src/library/admin/queues.rs:503
+#, rust-format
+msgid "Clear queue {name}?"
+msgstr "Tømme kø {name}?"
+
+#: src/library/admin/queues.rs:505
+msgid "This removes waiting and failed jobs in this queue."
+msgstr "Dette fjerner ventende og feilede jobber i køen."
+
+#: src/library/admin/queues.rs:507
+msgid "This removes waiting jobs in this queue."
+msgstr "Dette fjerner ventende jobber i køen."
+
+#: src/library/admin/queues.rs:509 src/library/lightbox/rating.rs:28
+#: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
+#: src/settings_window/library.rs:236 src/settings_window/queue_inspector.rs:43
+msgid "Clear"
+msgstr "Tøm"
+
+#: src/library/admin/queues.rs:521
+msgid "Could Not Clear Queue"
+msgstr "Kunne ikke tømme kø"
+
+#: src/library/admin/queues.rs:541
+msgid "Manual Jobs"
+msgstr "Manuelle jobber"
+
+#: src/library/admin/queues.rs:542
+msgid "Trigger maintenance and integrity jobs immediately."
+msgstr "Start vedlikeholds- og integritetsjobber nå."
+
+#: src/library/admin/queues.rs:546
+msgid "Run"
+msgstr "Kjør"
+
+#: src/library/admin/queues.rs:556
+msgid "Job queued"
+msgstr "Jobb lagt i kø"
+
+#: src/library/admin/queues.rs:557
+msgid "Could Not Start Job"
+msgstr "Kunne ikke starte jobb"
+
+#: src/library/admin/user_editor.rs:66
+msgid "Email"
+msgstr "E-post"
+
+#: src/library/admin/user_editor.rs:71
+msgid "New password (optional)"
+msgstr "Nytt passord (valgfritt)"
+
+#: src/library/admin/user_editor.rs:73 src/library/shared_link_dialog.rs:126
+msgid "Password (optional)"
+msgstr "Passord (valgfritt)"
+
+#: src/library/admin/user_editor.rs:77
+msgid "Storage quota in GiB (empty = unlimited)"
+msgstr "Lagringskvote i GiB (tom = ubegrenset)"
+
+#: src/library/admin/user_editor.rs:81
+msgid "Storage label (optional)"
+msgstr "Lagringsetikett (valgfritt)"
+
+#: src/library/admin/user_editor.rs:89
+msgid "Administrator"
+msgstr "Administrator"
+
+#: src/library/admin/user_editor.rs:93
+msgid "Require password change"
+msgstr "Krev passordbytte"
+
+#: src/library/admin/user_editor.rs:120
+msgid "Edit User"
+msgstr "Rediger bruker"
+
+#: src/library/admin/user_editor.rs:122
+msgid "New User"
+msgstr "Ny bruker"
+
+#: src/library/admin/user_editor.rs:138
+msgid "Quota must be a number in GiB."
+msgstr "Kvoten må være et tall i GiB."
+
+#: src/library/admin/user_editor.rs:140
+msgid "Quota must be zero or positive."
+msgstr "Kvoten må være null eller positiv."
+
+#: src/library/admin/user_editor.rs:161
+msgid "Invalid User"
+msgstr "Ugyldig bruker"
+
+#: src/library/admin/user_editor.rs:162
+msgid "Enter both a name and an email address."
+msgstr "Skriv inn både navn og e-postadresse."
+
+#: src/library/admin/user_editor.rs:169
+msgid "Invalid Quota"
+msgstr "Ugyldig kvote"
+
+#: src/library/admin/user_editor.rs:222
+msgid "Could Not Save User"
+msgstr "Kunne ikke lagre bruker"
+
+#: src/library/admin/users.rs:35 src/library/admin/users.rs:41
+msgid "Users"
+msgstr "Brukere"
+
+#: src/library/admin/users.rs:68
+msgid "Search users"
+msgstr "Søk i brukere"
+
+#: src/library/admin/users.rs:73
+msgid "Show deleted users"
+msgstr "Vis slettede brukere"
+
+#: src/library/admin/users.rs:78
+msgid "New user"
+msgstr "Ny bruker"
+
+#: src/library/admin/users.rs:138
+msgid "No matching users."
+msgstr "Ingen treff."
+
+#: src/library/admin/users.rs:157 src/library/people_share_dialog.rs:79
+#: src/library/people_share_dialog.rs:328
+msgid "Admin"
+msgstr "Administrator"
+
+#: src/library/admin/users.rs:160
+msgid "Deleted"
+msgstr "Slettet"
+
+#: src/library/admin/users.rs:185
+msgid "User actions"
+msgstr "Brukerhandlinger"
+
+#: src/library/admin/users.rs:193 src/library/context_menu/manage.rs:355
+msgid "Restore"
+msgstr "Gjenopprett"
+
+#: src/library/admin/users.rs:198
+msgid "Delete Permanently…"
+msgstr "Slett permanent…"
+
+#: src/library/admin/users.rs:222
+msgid "Could Not Restore User"
+msgstr "Kunne ikke gjenopprette bruker"
+
+#: src/library/admin/users.rs:231
+msgid "This permanently deletes the user and their assets."
+msgstr "Dette sletter brukeren og mediene permanent."
+
+#: src/library/admin/users.rs:233
+msgid ""
+"This schedules the user for deletion. You can restore them before cleanup "
+"runs."
+msgstr "Planlegger sletting. Kan gjenopprettes før opprydding."
+
+#: src/library/admin/users.rs:246
+msgid "Could Not Delete User"
+msgstr "Kunne ikke slette bruker"
+
 #: src/library/album_activity.rs:60
 #, rust-format
 msgid "{n} like"
@@ -1106,11 +1629,6 @@ msgstr "Kunne ikke publisere kommentaren"
 #: src/library/album_activity/feed.rs:202
 msgid "Couldn't delete"
 msgstr "Kunne ikke slette"
-
-#: src/library/album_activity/feed.rs:260 src/library/content_state.rs:213
-#: src/library/server_stats_dialog.rs:42
-msgid "Loading…"
-msgstr "Laster inn…"
 
 #: src/library/album_assets.rs:79
 #, rust-format
@@ -1357,11 +1875,11 @@ msgstr "Koblet mappe"
 msgid "Unlink"
 msgstr "Fjern kobling"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:493
+#: src/library/album_link.rs:54 src/library/window_layout.rs:498
 msgid "No local folder linked"
 msgstr "Ingen lokal mappe er koblet"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:495
+#: src/library/album_link.rs:56 src/library/window_layout.rs:500
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Slipp filer i den koblede mappen for å synkronisere dette albumet"
 
@@ -1564,7 +2082,8 @@ msgstr "Ingen matchende albumer"
 msgid "Shared with"
 msgstr "Delt med"
 
-#: src/library/album_share_dialog.rs:40 src/library/sharing_view.rs:271
+#: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:90
+#: src/library/sharing_view.rs:279
 msgid "Find people by name or email"
 msgstr "Finn personer etter navn eller e-postadresse"
 
@@ -1601,7 +2120,7 @@ msgstr "Stopp deling med denne personen"
 msgid "Could Not Remove Person"
 msgstr "Kunne ikke fjerne person"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:368
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:376
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "Legg til"
@@ -1630,7 +2149,8 @@ msgstr "Velg et navn for det nye albumet."
 msgid "Could not load albums: {err}"
 msgstr "Kunne ikke laste inn albumer: {err}"
 
-#: src/library/albums_view.rs:60
+#: src/library/albums_view.rs:60 src/library/people_view.rs:388
+#: src/library/people_view/bulk.rs:42
 msgid "Share…"
 msgstr "Del…"
 
@@ -1713,6 +2233,7 @@ msgid "Grid view"
 msgstr "Rutenettvisning"
 
 #: src/library/albums_view/controls.rs:183 src/library/memories_view.rs:31
+#: src/library/workflows_view/logs.rs:17
 msgid "All"
 msgstr "Alle"
 
@@ -1746,7 +2267,7 @@ msgid "Unarchive"
 msgstr "Fjern fra arkiv"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:145
-#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:126
+#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:127
 #: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "Arkiver"
@@ -1793,6 +2314,7 @@ msgstr "Favoritt"
 
 #: src/library/asset_edit.rs:192 src/library/bulk_more.rs:154
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:107
+#: src/library/workflows_view/editor.rs:124
 msgid "Description"
 msgstr "Beskrivelse"
 
@@ -1896,25 +2418,25 @@ msgstr "Opprett «{query}»"
 
 #: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
-#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:277
+#: src/library/sidebar/rows.rs:43 src/library/source_header.rs:277
 #: src/library/utilities/controls.rs:29
 msgid "Photos"
 msgstr "Bilder"
 
 #: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
-#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:311
+#: src/library/sidebar/rows.rs:67 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "Utforsk"
 
-#: src/library/bottom_nav.rs:12 src/library/navigation.rs:178
+#: src/library/bottom_nav.rs:12 src/library/navigation.rs:179
 #: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:261
-#: src/library/sidebar/rows.rs:72
+#: src/library/sidebar/rows.rs:73
 msgid "Map"
 msgstr "Kart"
 
-#: src/library/bottom_nav.rs:13 src/library/navigation.rs:201
+#: src/library/bottom_nav.rs:13 src/library/navigation.rs:202
 #: src/library/search_filters.rs:88 src/library/shortcuts_dialog.rs:64
-#: src/library/sidebar/rows.rs:84
+#: src/library/sidebar/rows.rs:85
 msgid "Albums"
 msgstr "Albumer"
 
@@ -2215,13 +2737,6 @@ msgstr "Innlimt bilde lastet opp"
 msgid "Couldn't paste the image"
 msgstr "Kunne ikke lime inn bildet"
 
-#: src/library/content_state.rs:24
-#, rust-format
-msgid "{n} asset"
-msgid_plural "{n} assets"
-msgstr[0] "{n} element"
-msgstr[1] "{n} elementer"
-
 #: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
 #: src/library/memories.rs:134 src/library/memories_view.rs:203
@@ -2343,7 +2858,7 @@ msgstr "Detaljer"
 msgid "Add to Share Link…"
 msgstr "Legg til i delelenke…"
 
-#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:434
+#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:438
 msgid "Add to Album…"
 msgstr "Legg til i album…"
 
@@ -2355,7 +2870,7 @@ msgstr "Bruk som albumomslag"
 msgid "Remove from Album"
 msgstr "Fjern fra album"
 
-#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:432
+#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:436
 msgid "Edit Info…"
 msgstr "Rediger informasjon…"
 
@@ -2395,11 +2910,6 @@ msgstr "Angi plassering…"
 msgid "Move to Trash"
 msgstr "Flytt til papirkurven"
 
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
-#: src/library/tags_view.rs:213
-msgid "Delete…"
-msgstr "Slett…"
-
 #: src/library/context_menu/manage.rs:303 src/library/people_view.rs:367
 msgid "Remove from Favorites"
 msgstr "Fjern fra favoritter"
@@ -2407,10 +2917,6 @@ msgstr "Fjern fra favoritter"
 #: src/library/context_menu/manage.rs:305 src/library/people_view.rs:369
 msgid "Add to Favorites"
 msgstr "Legg til i favoritter"
-
-#: src/library/context_menu/manage.rs:355
-msgid "Restore"
-msgstr "Gjenopprett"
 
 #: src/library/context_menu/manage.rs:365 src/library/trash_view.rs:207
 msgid "Delete Permanently"
@@ -2421,7 +2927,7 @@ msgid "Photo Actions"
 msgstr "Bildehandlinger"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:361
+#: src/library/window_layout.rs:366
 msgid "Newest"
 msgstr "Nyeste"
 
@@ -2446,11 +2952,11 @@ msgstr "Standard"
 msgid "Oldest"
 msgstr "Eldste"
 
-#: src/library/controls/sort.rs:68 src/library/window_layout.rs:362
+#: src/library/controls/sort.rs:68 src/library/window_layout.rs:367
 msgid "Filename"
 msgstr "Filnavn"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:363
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:368
 msgid "File Type"
 msgstr "Filtype"
 
@@ -2594,8 +3100,10 @@ msgstr "Kunne ikke laste inn duplikater"
 
 #: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
 #: src/library/memories_view.rs:128 src/library/people_view.rs:154
-#: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:96
-#: src/library/sharing_view.rs:181 src/library/tags_view.rs:76
+#: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:104
+#: src/library/sharing_view.rs:189 src/library/tags_view.rs:76
+#: src/library/workflows_view.rs:138 src/library/workflows_view.rs:222
+#: src/library/workflows_view.rs:310 src/library/workflows_view/editor.rs:387
 #, rust-format
 msgid ""
 "{err}\n"
@@ -2656,7 +3164,7 @@ msgid "Keep"
 msgstr "Behold"
 
 #: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:314
+#: src/library/sidebar/rows.rs:133 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "Flytt til papirkurv"
 
@@ -2665,7 +3173,7 @@ msgstr "Flytt til papirkurv"
 msgid "{size}, largest"
 msgstr "{size}, størst"
 
-#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:48
+#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:49
 #: src/library/source_header.rs:310
 msgid "Recently Added"
 msgstr "Nylig lagt til"
@@ -2885,7 +3393,7 @@ msgid "Shared by {owner}"
 msgstr "Delt av {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:330 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:331 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Varsler"
 
@@ -2975,12 +3483,12 @@ msgstr "Koordinater"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:291
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:290
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:296
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:295
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3117,7 +3625,7 @@ msgstr "Tilbakestill alt"
 msgid "Revert to Original…"
 msgstr "Tilbakestill til original…"
 
-#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:294
+#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:295
 msgid "Edit Photo"
 msgstr "Rediger bilde"
 
@@ -3245,11 +3753,80 @@ msgstr "Immich godtok ikke endringen"
 msgid "Unknown Person"
 msgstr "Ukjent person"
 
-#: src/library/lightbox/interaction.rs:226 src/library/lightbox/widgets.rs:343
+#: src/library/lightbox/files.rs:25
+#: src/settings_window/watch_folders/rules_dialog.rs:252
+msgid "Files"
+msgstr "Filer"
+
+#: src/library/lightbox/files.rs:83
+msgid "Fullsize"
+msgstr "Full størrelse"
+
+#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:110
+msgid "Preview"
+msgstr "Forhåndsvisning"
+
+#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:109
+msgid "Thumbnail"
+msgstr "Miniatyrbilde"
+
+#: src/library/lightbox/files.rs:86
+msgid "Sidecar"
+msgstr "Sidecar-fil"
+
+#: src/library/lightbox/files.rs:87
+msgid "Encoded Video"
+msgstr "Kodet video"
+
+#: src/library/lightbox/files.rs:94
+msgid "Edited"
+msgstr "Redigert"
+
+#: src/library/lightbox/files.rs:97
+msgid "Progressive"
+msgstr "Progressiv"
+
+#: src/library/lightbox/files.rs:100
+msgid "Transparent"
+msgstr "Gjennomsiktig"
+
+#: src/library/lightbox/files.rs:108
+msgid "Download file"
+msgstr "Last ned fil"
+
+#: src/library/lightbox/files.rs:119
+msgid "Save Asset File"
+msgstr "Lagre mediefil"
+
+#: src/library/lightbox/files.rs:136
+msgid "File saved"
+msgstr "Fil lagret"
+
+#: src/library/lightbox/files.rs:138
+msgid "Could Not Save File"
+msgstr "Kunne ikke lagre fil"
+
+#: src/library/lightbox/files.rs:141
+msgid "Could Not Download File"
+msgstr "Kunne ikke laste ned fil"
+
+#: src/library/lightbox/files.rs:154
+msgid "Delete file"
+msgstr "Slett fil"
+
+#: src/library/lightbox/files.rs:165
+msgid "This removes the generated or sidecar file from Immich."
+msgstr "Dette fjerner den genererte eller sidecar-filen fra Immich."
+
+#: src/library/lightbox/files.rs:173
+msgid "Could Not Delete File"
+msgstr "Kunne ikke slette fil"
+
+#: src/library/lightbox/interaction.rs:226 src/library/lightbox/widgets.rs:344
 msgid "Raw"
 msgstr "Raw"
 
-#: src/library/lightbox/interaction.rs:228 src/library/lightbox/widgets.rs:345
+#: src/library/lightbox/interaction.rs:228 src/library/lightbox/widgets.rs:346
 msgid "Prev"
 msgstr "Forrige"
 
@@ -3273,10 +3850,6 @@ msgstr "Bare på Immich"
 #, rust-format
 msgid "Created: {date}"
 msgstr "Opprettet: {date}"
-
-#: src/library/lightbox/live.rs:16
-msgid "Live"
-msgstr "Live"
 
 #: src/library/lightbox/live.rs:19
 msgid "Play motion (Space)"
@@ -3327,7 +3900,7 @@ msgstr "Kopier all tekst"
 msgid "Hide recognized text (T)"
 msgstr "Skjul gjenkjent tekst (T)"
 
-#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:352
+#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:353
 msgid "Show recognized text (T)"
 msgstr "Vis gjenkjent tekst (T)"
 
@@ -3373,12 +3946,6 @@ msgid_plural "{n} months"
 msgstr[0] "{n} måned"
 msgstr[1] "{n} måneder"
 
-#: src/library/lightbox/rating.rs:28 src/library/search_filters/choices.rs:134
-#: src/library/search_view.rs:162 src/settings_window/library.rs:237
-#: src/settings_window/queue_inspector.rs:43
-msgid "Clear"
-msgstr "Tøm"
-
 #: src/library/lightbox/rating.rs:33
 msgid "Rating"
 msgstr "Vurdering"
@@ -3388,11 +3955,11 @@ msgstr "Vurdering"
 msgid "Pause (Space)"
 msgstr "Pause (Mellomrom)"
 
-#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:150
+#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:151
 msgid "Previous (Left)"
 msgstr "Forrige (Venstre)"
 
-#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:151
+#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:152
 msgid "Next (Right)"
 msgstr "Neste (Høyre)"
 
@@ -3514,59 +4081,59 @@ msgstr[1] "Stablet {n} bilder"
 msgid "The video file is no longer on disk."
 msgstr "Videofilen finnes ikke lenger på disken."
 
-#: src/library/lightbox/widgets.rs:142
+#: src/library/lightbox/widgets.rs:143
 msgid "Back to library"
 msgstr "Tilbake til biblioteket"
 
-#: src/library/lightbox/widgets.rs:154
+#: src/library/lightbox/widgets.rs:155
 msgid "Toggle details (I)"
 msgstr "Vis/skjul detaljer (I)"
 
-#: src/library/lightbox/widgets.rs:161
+#: src/library/lightbox/widgets.rs:162
 msgid "More (Shift+F10)"
 msgstr "Mer (Skift+F10)"
 
-#: src/library/lightbox/widgets.rs:242
+#: src/library/lightbox/widgets.rs:243
 msgid "Preview unavailable"
 msgstr "Forhåndsvisning er ikke tilgjengelig"
 
-#: src/library/lightbox/widgets.rs:252
+#: src/library/lightbox/widgets.rs:253
 msgid "Open in external app"
 msgstr "Åpne i ekstern app"
 
-#: src/library/lightbox/widgets.rs:286
+#: src/library/lightbox/widgets.rs:287
 msgid "Play video (Space)"
 msgstr "Spill av video (Mellomrom)"
 
-#: src/library/lightbox/widgets.rs:297
+#: src/library/lightbox/widgets.rs:298
 msgid "Download asset"
 msgstr "Last ned element"
 
-#: src/library/lightbox/widgets.rs:298
+#: src/library/lightbox/widgets.rs:299
 msgid "Open with…"
 msgstr "Åpne med…"
 
-#: src/library/lightbox/widgets.rs:299
+#: src/library/lightbox/widgets.rs:300
 msgid "Move to trash (Delete)"
 msgstr "Flytt til papirkurven (Delete)"
 
-#: src/library/lightbox/widgets.rs:347
+#: src/library/lightbox/widgets.rs:348
 msgid "Toggle preview vs original full-resolution image"
 msgstr "Veksle mellom forhåndsvisning og originalbilde i full oppløsning"
 
-#: src/library/lightbox/widgets.rs:359
+#: src/library/lightbox/widgets.rs:360
 msgid "Zoom out (Ctrl+-)"
 msgstr "Zoom ut (Ctrl+-)"
 
-#: src/library/lightbox/widgets.rs:360
+#: src/library/lightbox/widgets.rs:361
 msgid "Zoom in (Ctrl++)"
 msgstr "Zoom inn (Ctrl++)"
 
-#: src/library/lightbox/widgets.rs:363
+#: src/library/lightbox/widgets.rs:364
 msgid "Reset zoom (Ctrl+0)"
 msgstr "Tilbakestill zoom (Ctrl+0)"
 
-#: src/library/lightbox/widgets.rs:452
+#: src/library/lightbox/widgets.rs:456
 msgid "Loading details…"
 msgstr "Laster inn detaljer…"
 
@@ -3985,43 +4552,117 @@ msgstr "Kunne ikke oppdatere minne"
 msgid "Couldn't delete memory"
 msgstr "Kunne ikke slette minne"
 
-#: src/library/mod.rs:414
+#: src/library/mod.rs:420
 msgid "Drop files to upload"
 msgstr "Slipp filer for å laste opp"
 
-#: src/library/navigation.rs:202 src/library/sidebar/rows.rs:90
+#: src/library/navigation.rs:203 src/library/sidebar/rows.rs:91
 msgid "Shared Albums"
 msgstr "Delte albumer"
 
-#: src/library/navigation.rs:207 src/library/shortcuts_dialog.rs:65
-#: src/library/sidebar/rows.rs:102
+#: src/library/navigation.rs:208 src/library/shortcuts_dialog.rs:65
+#: src/library/sidebar/rows.rs:103
 msgid "Sharing"
 msgstr "Deling"
 
-#: src/library/navigation.rs:208 src/library/search_panel.rs:77
+#: src/library/navigation.rs:209 src/library/search_panel.rs:77
 #: src/library/search_view.rs:166 src/library/shortcuts_dialog.rs:33
-#: src/library/sidebar/rows.rs:60
+#: src/library/sidebar/rows.rs:61
 msgid "Search"
 msgstr "Søk"
 
-#: src/library/navigation.rs:210 src/library/sidebar/rows.rs:138
+#: src/library/navigation.rs:211 src/library/sidebar/rows.rs:139
 msgid "Duplicates"
 msgstr "Duplikater"
 
-#: src/library/people_view.rs:119
+#: src/library/navigation.rs:213 src/library/sidebar/rows.rs:163
+#: src/library/workflows_view.rs:41
+msgid "Workflows"
+msgstr "Arbeidsflyter"
+
+#: src/library/people_share_dialog.rs:60
+#, rust-format
+msgid "Share {name}"
+msgstr "Del {name}"
+
+#: src/library/people_share_dialog.rs:64
+#, rust-format
+msgid "Share {n} Person"
+msgid_plural "Share {n} People"
+msgstr[0] "Del {n} person"
+msgstr[1] "Del {n} personer"
+
+#: src/library/people_share_dialog.rs:75
+msgid "Access"
+msgstr "Tilgang"
+
+#: src/library/people_share_dialog.rs:77 src/library/people_share_dialog.rs:326
+msgid "Read"
+msgstr "Lese"
+
+#: src/library/people_share_dialog.rs:78 src/library/people_share_dialog.rs:327
+msgid "Write"
+msgstr "Skrive"
+
+#: src/library/people_share_dialog.rs:86
+msgid "Currently Shared With"
+msgstr "Deles nå med"
+
+#: src/library/people_share_dialog.rs:93
+#: src/library/sharing_view/people_sharing.rs:397
+msgid "Loading users…"
+msgstr "Laster brukere…"
+
+#: src/library/people_share_dialog.rs:156 src/library/sharing_view.rs:389
+msgid "Share"
+msgstr "Del"
+
+#: src/library/people_share_dialog.rs:203
+msgid "Sharing people requires Immich v4 or newer."
+msgstr "Deling av personer krever Immich v4 eller nyere."
+
+#: src/library/people_share_dialog.rs:231
+#: src/library/sharing_view/people_sharing.rs:159
+msgid "Revoke access"
+msgstr "Tilbakekall tilgang"
+
+#: src/library/people_share_dialog.rs:247
+#: src/library/sharing_view/people_sharing.rs:174
+msgid "Could Not Revoke Access"
+msgstr "Kunne ikke tilbakekalle tilgang"
+
+#: src/library/people_share_dialog.rs:266
+msgid "No other users found. Listing users needs the 'user.read' permission."
+msgstr ""
+"Ingen andre brukere funnet. Å liste brukere krever 'user.read'-tillatelsen."
+
+#: src/library/people_share_dialog.rs:268 src/library/people_view.rs:188
+#: src/library/sharing_view.rs:331
+msgid "No one matches your search."
+msgstr "Ingen passer til søket ditt."
+
+#: src/library/people_share_dialog.rs:317
+msgid "People shared"
+msgstr "Personer delt"
+
+#: src/library/people_share_dialog.rs:319
+msgid "Could Not Share People"
+msgstr "Kunne ikke dele personer"
+
+#: src/library/people_view.rs:118
 msgid "Hide hidden people"
 msgstr "Skjul skjulte personer"
 
-#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:155
+#: src/library/people_view.rs:120 src/library/people_view/bulk.rs:169
 msgid "Show hidden people"
 msgstr "Vis skjulte personer"
 
-#: src/library/people_view.rs:135 src/library/people_view/bulk.rs:121
+#: src/library/people_view.rs:134 src/library/people_view/bulk.rs:135
 msgid "Hide unnamed people"
 msgstr "Skjul navnløse personer"
 
-#: src/library/people_view.rs:137 src/library/people_view/bulk.rs:111
-#: src/library/people_view/bulk.rs:123
+#: src/library/people_view.rs:136 src/library/people_view/bulk.rs:125
+#: src/library/people_view/bulk.rs:137
 msgid "Show unnamed people"
 msgstr "Vis navnløse personer"
 
@@ -4041,19 +4682,15 @@ msgstr "Personer vises her når Immich har gjenkjent ansikter i bildene dine."
 msgid "No Matches"
 msgstr "Ingen treff"
 
-#: src/library/people_view.rs:188 src/library/sharing_view.rs:323
-msgid "No one matches your search."
-msgstr "Ingen passer til søket ditt."
-
 #: src/library/people_view.rs:357
 msgid "Add Name…"
 msgstr "Legg til navn…"
 
-#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:44
+#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:51
 msgid "Unhide"
 msgstr "Gjør synlig"
 
-#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:40
+#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:47
 msgid "Hide"
 msgstr "Skjul"
 
@@ -4065,55 +4702,55 @@ msgstr "Angi fødselsdag…"
 msgid "Merge People…"
 msgstr "Slå sammen personer…"
 
-#: src/library/people_view.rs:412
+#: src/library/people_view.rs:418
 msgid "Could Not Update Person"
 msgstr "Kunne ikke oppdatere person"
 
-#: src/library/people_view.rs:459
+#: src/library/people_view.rs:465
 msgid "Add Name"
 msgstr "Legg til navn"
 
-#: src/library/people_view.rs:461
+#: src/library/people_view.rs:467
 msgid "Rename Person"
 msgstr "Endre navn på person"
 
-#: src/library/people_view.rs:463
+#: src/library/people_view.rs:469
 msgid "This name is used in search and on the People page."
 msgstr "Dette navnet brukes i søk og på Personer-siden."
 
-#: src/library/people_view.rs:486
-msgid "Set Birthday"
-msgstr "Angi fødselsdag"
-
-#: src/library/people_view.rs:488
-#, rust-format
-msgid "Immich shows {name}'s age on photos."
-msgstr "Immich viser alderen til {name} på bilder."
-
-#: src/library/people_view/bulk.rs:49 src/library/window_layout/bulk_bar.rs:256
+#: src/library/people_view/bulk.rs:56 src/library/window_layout/bulk_bar.rs:256
 msgid "Clear selection"
 msgstr "Tøm utvalg"
 
-#: src/library/people_view/bulk.rs:148 src/library/person_merge_dialog.rs:67
+#: src/library/people_view/bulk.rs:162 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "Søk etter personer"
 
-#: src/library/people_view/bulk.rs:159
+#: src/library/people_view/bulk.rs:173
 msgid "Select people"
 msgstr "Velg personer"
 
-#: src/library/people_view/bulk.rs:182 src/library/shortcuts_dialog.rs:61
-#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:312
+#: src/library/people_view/bulk.rs:196 src/library/shortcuts_dialog.rs:61
+#: src/library/sidebar/rows.rs:109 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "Favoritter"
 
-#: src/library/people_view/bulk.rs:185
+#: src/library/people_view/bulk.rs:199
 msgid "Sort people"
 msgstr "Sorter personer"
 
-#: src/library/people_view/bulk.rs:279
+#: src/library/people_view/bulk.rs:317
 msgid "Could Not Update People"
 msgstr "Kunne ikke oppdatere personer"
+
+#: src/library/people_view/bulk.rs:341
+msgid "Set Birthday"
+msgstr "Angi fødselsdag"
+
+#: src/library/people_view/bulk.rs:343
+#, rust-format
+msgid "Immich shows {name}'s age on photos."
+msgstr "Immich viser alderen til {name} på bilder."
 
 #: src/library/person_merge_dialog.rs:47 src/library/person_merge_dialog.rs:157
 msgid "Merge"
@@ -4481,10 +5118,6 @@ msgstr "Tjenerstatistikk"
 msgid "Videos"
 msgstr "Videoer"
 
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
-msgid "Storage"
-msgstr "Lagringsplass"
-
 #: src/library/server_stats_dialog.rs:113
 msgid "By user"
 msgstr "Etter bruker"
@@ -4560,10 +5193,6 @@ msgstr "Utløper"
 #: src/library/shared_link_dialog.rs:124
 msgid "Password (leave empty to keep)"
 msgstr "Passord (la stå tomt for å beholde)"
-
-#: src/library/shared_link_dialog.rs:126
-msgid "Password (optional)"
-msgstr "Passord (valgfritt)"
 
 #: src/library/shared_link_dialog.rs:130
 msgid "Allow downloads"
@@ -4732,10 +5361,6 @@ msgstr "Kunne ikke laste inn delte lenker"
 msgid "Photos…"
 msgstr "Bilder…"
 
-#: src/library/shared_links_view.rs:215
-msgid "Edit…"
-msgstr "Rediger…"
-
 #: src/library/shared_links_view.rs:311
 msgid "Show QR code"
 msgstr "Vis QR-kode"
@@ -4770,7 +5395,7 @@ msgid "Never expires"
 msgstr "Utløper aldri"
 
 #: src/library/shared_links_view.rs:414 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:414
+#: src/library/window_layout.rs:419
 msgid "Upload"
 msgstr "Last opp"
 
@@ -4782,23 +5407,23 @@ msgstr "EXIF"
 msgid "Password"
 msgstr "Passord"
 
-#: src/library/sharing_view.rs:29
+#: src/library/sharing_view.rs:32
 msgid "Add partner"
 msgstr "Legg til partner"
 
-#: src/library/sharing_view.rs:34
+#: src/library/sharing_view.rs:37
 msgid "You Share With"
 msgstr "Du deler med"
 
-#: src/library/sharing_view.rs:35
+#: src/library/sharing_view.rs:38
 msgid "Partners can see all your photos and videos."
 msgstr "Partnere kan se alle bildene og videoene dine."
 
-#: src/library/sharing_view.rs:39
+#: src/library/sharing_view.rs:42
 msgid "Sharing With You"
 msgstr "Deler med deg"
 
-#: src/library/sharing_view.rs:41
+#: src/library/sharing_view.rs:44
 msgid ""
 "People who added you as a partner. Switch one on to see their photos in "
 "Photos."
@@ -4806,67 +5431,67 @@ msgstr ""
 "Personer som har lagt deg til som partner. Slå på en for å se bildene deres "
 "i Bilder."
 
-#: src/library/sharing_view.rs:94
+#: src/library/sharing_view.rs:102
 msgid "Could Not Load Partners"
 msgstr "Kunne ikke laste inn partnere"
 
-#: src/library/sharing_view.rs:117
+#: src/library/sharing_view.rs:125
 msgid "Use + to share your library with someone."
 msgstr "Bruk + for å dele biblioteket ditt med noen."
 
-#: src/library/sharing_view.rs:127
+#: src/library/sharing_view.rs:135
 msgid "No one is sharing with you."
 msgstr "Ingen deler med deg."
 
-#: src/library/sharing_view.rs:169
+#: src/library/sharing_view.rs:177
 msgid "Show in Photos"
 msgstr "Vis i Bilder"
 
-#: src/library/sharing_view.rs:179
+#: src/library/sharing_view.rs:187
 msgid "Could Not Change Partner"
 msgstr "Kunne ikke endre partner"
 
-#: src/library/sharing_view.rs:203
+#: src/library/sharing_view.rs:211
 msgid "Stop sharing"
 msgstr "Stopp deling"
 
-#: src/library/sharing_view.rs:214
+#: src/library/sharing_view.rs:222
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "Stoppe deling med {name}?"
 
-#: src/library/sharing_view.rs:217
+#: src/library/sharing_view.rs:225
 msgid "They'll no longer see your photos and videos."
 msgstr "De vil ikke lenger se bildene og videoene dine."
 
-#: src/library/sharing_view.rs:218
+#: src/library/sharing_view.rs:226
 msgid "Stop Sharing"
 msgstr "Stopp deling"
 
-#: src/library/sharing_view.rs:222
+#: src/library/sharing_view.rs:230
 msgid "Could Not Remove Partner"
 msgstr "Kunne ikke fjerne partner"
 
-#: src/library/sharing_view.rs:279
+#: src/library/sharing_view.rs:287
 msgid "Loading people…"
 msgstr "Laster inn personer…"
 
-#: src/library/sharing_view.rs:321
+#: src/library/sharing_view.rs:329
 msgid "No other people found. Listing people needs the 'user.read' permission."
 msgstr ""
 "Ingen andre personer ble funnet. Å vise personer krever tillatelsen "
 "'user.read'."
 
-#: src/library/sharing_view.rs:354
+#: src/library/sharing_view.rs:362
 msgid "Add Partner"
 msgstr "Legg til partner"
 
-#: src/library/sharing_view.rs:377
+#: src/library/sharing_view.rs:385
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "Dele biblioteket ditt med {name}?"
 
-#: src/library/sharing_view.rs:378
+#: src/library/sharing_view.rs:386
 msgid ""
 "They'll be able to see all your photos and videos. You can stop sharing at "
 "any time."
@@ -4874,13 +5499,120 @@ msgstr ""
 "De vil kunne se alle bildene og videoene dine. Du kan stoppe delingen når "
 "som helst."
 
-#: src/library/sharing_view.rs:381
-msgid "Share"
-msgstr "Del"
-
-#: src/library/sharing_view.rs:388
+#: src/library/sharing_view.rs:396
 msgid "Could Not Add Partner"
 msgstr "Kunne ikke legge til partner"
+
+#: src/library/sharing_view/people_sharing.rs:33
+msgid "Shared People"
+msgstr "Delte personer"
+
+#: src/library/sharing_view/people_sharing.rs:34
+msgid "People shared between you and other users."
+msgstr "Personer som deles mellom deg og andre brukere."
+
+#: src/library/sharing_view/people_sharing.rs:39
+msgid "Invite user to group"
+msgstr "Inviter bruker til gruppe"
+
+#: src/library/sharing_view/people_sharing.rs:44
+msgid "People Group"
+msgstr "Persongruppe"
+
+#: src/library/sharing_view/people_sharing.rs:46
+msgid "Users who share face recognition clustering with you."
+msgstr "Brukere som deler ansiktsgjenkjenningsgruppering med deg."
+
+#: src/library/sharing_view/people_sharing.rs:138
+#, rust-format
+msgid "Shared with {name}"
+msgstr "Delt med {name}"
+
+#: src/library/sharing_view/people_sharing.rs:148
+#, rust-format
+msgid "Shared by {name}"
+msgstr "Delt av {name}"
+
+#: src/library/sharing_view/people_sharing.rs:248
+msgid "Group Invitation"
+msgstr "Gruppeinvitasjon"
+
+#: src/library/sharing_view/people_sharing.rs:253
+msgid "Accept"
+msgstr "Godta"
+
+#: src/library/sharing_view/people_sharing.rs:258
+msgid "Decline"
+msgstr "Avslå"
+
+#: src/library/sharing_view/people_sharing.rs:268
+msgid "Could Not Join Group"
+msgstr "Kunne ikke bli med i gruppe"
+
+#: src/library/sharing_view/people_sharing.rs:278
+msgid "Could Not Decline Invitation"
+msgstr "Kunne ikke avslå invitasjon"
+
+#: src/library/sharing_view/people_sharing.rs:292
+msgid "Pending Invitation"
+msgstr "Ventende invitasjon"
+
+#: src/library/sharing_view/people_sharing.rs:298
+msgid "Cancel invitation"
+msgstr "Avbryt invitasjon"
+
+#: src/library/sharing_view/people_sharing.rs:308
+msgid "Could Not Cancel Invitation"
+msgstr "Kunne ikke avbryte invitasjon"
+
+#: src/library/sharing_view/people_sharing.rs:322
+msgid "Regenerate People"
+msgstr "Regenerer personer"
+
+#: src/library/sharing_view/people_sharing.rs:331
+msgid "People regeneration queued"
+msgstr "Regenerering av personer lagt i kø"
+
+#: src/library/sharing_view/people_sharing.rs:333
+msgid "Could Not Regenerate People"
+msgstr "Kunne ikke regenerere personer"
+
+#: src/library/sharing_view/people_sharing.rs:348
+#: src/library/sharing_view/people_sharing.rs:358
+msgid "Leave Group"
+msgstr "Forlat gruppe"
+
+#: src/library/sharing_view/people_sharing.rs:356
+msgid "Leave People Group?"
+msgstr "Forlate persongruppen?"
+
+#: src/library/sharing_view/people_sharing.rs:357
+msgid "You will move into a new face clustering group of your own."
+msgstr "Du flyttes til en ny egen gruppe for ansiktsgruppering."
+
+#: src/library/sharing_view/people_sharing.rs:365
+msgid "Could Not Leave Group"
+msgstr "Kunne ikke forlate gruppe"
+
+#: src/library/sharing_view/people_sharing.rs:420
+msgid "Invite to People Group"
+msgstr "Inviter til persongruppe"
+
+#: src/library/sharing_view/people_sharing.rs:428
+msgid "Could not load users."
+msgstr "Kunne ikke laste brukere."
+
+#: src/library/sharing_view/people_sharing.rs:433
+msgid "No users available to invite."
+msgstr "Ingen brukere tilgjengelige å invitere."
+
+#: src/library/sharing_view/people_sharing.rs:449
+msgid "Invite"
+msgstr "Inviter"
+
+#: src/library/sharing_view/people_sharing.rs:477
+msgid "Could Not Send Invitation"
+msgstr "Kunne ikke sende invitasjon"
 
 #: src/library/shortcuts_dialog.rs:29
 msgid "Show keyboard shortcuts"
@@ -4894,7 +5626,7 @@ msgstr "Åpne Innstillinger"
 msgid "Toggle sidebar"
 msgstr "Vis/skjul sidepanel"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:329
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:330
 msgid "Refresh"
 msgstr "Oppdater"
 
@@ -5278,107 +6010,111 @@ msgstr "Bla gjennom"
 msgid "Utilities"
 msgstr "Verktøy"
 
-#: src/library/sidebar/rows.rs:43
+#: src/library/sidebar/rows.rs:44
 msgid "Timeline of every photo and video"
 msgstr "Tidslinje for alle bilder og videoer"
 
-#: src/library/sidebar/rows.rs:49
+#: src/library/sidebar/rows.rs:50
 msgid "Ordered by when they were added"
 msgstr "Sortert etter når de ble lagt til"
 
-#: src/library/sidebar/rows.rs:55
+#: src/library/sidebar/rows.rs:56
 msgid "On this day and saved memories"
 msgstr "På denne dagen og lagrede minner"
 
-#: src/library/sidebar/rows.rs:61
+#: src/library/sidebar/rows.rs:62
 msgid "Find photos, videos, and text"
 msgstr "Finn bilder, videoer og tekst"
 
-#: src/library/sidebar/rows.rs:67
+#: src/library/sidebar/rows.rs:68
 msgid "People, places, and things"
 msgstr "Personer, steder og ting"
 
-#: src/library/sidebar/rows.rs:73
+#: src/library/sidebar/rows.rs:74
 msgid "Photos by where they were taken"
 msgstr "Bilder etter hvor de ble tatt"
 
-#: src/library/sidebar/rows.rs:79
+#: src/library/sidebar/rows.rs:80
 msgid "Faces Immich has recognized"
 msgstr "Ansikter Immich har gjenkjent"
 
-#: src/library/sidebar/rows.rs:85
+#: src/library/sidebar/rows.rs:86
 msgid "Recent, owned, and shared"
 msgstr "Nylige, egne og delte"
 
-#: src/library/sidebar/rows.rs:91
+#: src/library/sidebar/rows.rs:92
 msgid "Shared with you and by you"
 msgstr "Delt med deg og av deg"
 
-#: src/library/sidebar/rows.rs:97
+#: src/library/sidebar/rows.rs:98
 msgid "Public links you've created"
 msgstr "Offentlige lenker du har opprettet"
 
-#: src/library/sidebar/rows.rs:103
+#: src/library/sidebar/rows.rs:104
 msgid "Partners who share libraries"
 msgstr "Partnere som deler biblioteker"
 
-#: src/library/sidebar/rows.rs:109
+#: src/library/sidebar/rows.rs:110
 msgid "Photos and videos you've marked"
 msgstr "Bilder og videoer du har merket"
 
-#: src/library/sidebar/rows.rs:115
+#: src/library/sidebar/rows.rs:116
 msgid "Browse and organize tags"
 msgstr "Bla gjennom og organiser etiketter"
 
-#: src/library/sidebar/rows.rs:121
+#: src/library/sidebar/rows.rs:122
 msgid "Browse by folder on the server"
 msgstr "Bla gjennom etter mappe på tjeneren"
 
-#: src/library/sidebar/rows.rs:127
+#: src/library/sidebar/rows.rs:128
 msgid "Hidden from Photos"
 msgstr "Skjult fra Bilder"
 
-#: src/library/sidebar/rows.rs:133
+#: src/library/sidebar/rows.rs:134
 msgid "Restore or permanently delete"
 msgstr "Gjenopprett eller slett permanent"
 
-#: src/library/sidebar/rows.rs:139
+#: src/library/sidebar/rows.rs:140
 msgid "Photos Immich found more than once"
 msgstr "Bilder Immich fant mer enn én gang"
 
-#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:145 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "Store filer"
 
-#: src/library/sidebar/rows.rs:145
+#: src/library/sidebar/rows.rs:146
 msgid "The photos and videos taking the most space"
 msgstr "Bildene og videoene som tar mest plass"
 
-#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:151 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "Mangler plassering"
 
-#: src/library/sidebar/rows.rs:151
+#: src/library/sidebar/rows.rs:152
 msgid "Photos and videos without a place"
 msgstr "Bilder og videoer uten sted"
 
-#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:301
+#: src/library/sidebar/rows.rs:157 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "Uvanlige datoer"
 
-#: src/library/sidebar/rows.rs:157
+#: src/library/sidebar/rows.rs:158
 msgid "Dated in the future, or too long ago"
 msgstr "Datert i fremtiden eller for lenge siden"
+
+#: src/library/sidebar/rows.rs:164
+msgid "Automate actions on photos and videos"
+msgstr "Automatiser handlinger på bilder og videoer"
 
 #: src/library/source_header.rs:77
 msgid "Play Slideshow"
 msgstr "Start lysbildefremvisning"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:450
+#: src/library/source_header.rs:173 src/library/window_layout.rs:455
 msgid "Library data unavailable"
 msgstr "Bibliotekdata er ikke tilgjengelig"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:451
+#: src/library/source_header.rs:174 src/library/window_layout.rs:456
 msgid "Could not load library assets"
 msgstr "Kunne ikke laste inn bibliotekelementer"
 
@@ -5461,7 +6197,7 @@ msgid "Upload to album"
 msgstr "Last opp til album"
 
 #: src/library/source_loading.rs:55 src/library/upload_picker.rs:32
-#: src/library/window_layout.rs:423
+#: src/library/window_layout.rs:428
 msgid "Upload to library"
 msgstr "Last opp til bibliotek"
 
@@ -6000,7 +6736,7 @@ msgstr "GStreamer GTK 4-videomottakeren (gst-plugin-gtk4) er ikke installert."
 msgid "Audio"
 msgstr "Lyd"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:142
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:141
 msgid "Off"
 msgstr "Av"
 
@@ -6012,81 +6748,81 @@ msgstr "Undertekster"
 msgid "Mimick Library"
 msgstr "Mimick-bibliotek"
 
-#: src/library/window_layout.rs:281
+#: src/library/window_layout.rs:282
 msgid "Toggle sidebar (F9)"
 msgstr "Vis/skjul sidepanel (F9)"
 
-#: src/library/window_layout.rs:285
+#: src/library/window_layout.rs:286
 msgid "Back (Alt+Left)"
 msgstr "Tilbake (Alt+Venstre)"
 
-#: src/library/window_layout.rs:290
+#: src/library/window_layout.rs:291
 msgid "Menu"
 msgstr "Meny"
 
-#: src/library/window_layout.rs:298
+#: src/library/window_layout.rs:299
 msgid "Search (Ctrl+K)"
 msgstr "Søk (Ctrl+K)"
 
-#: src/library/window_layout.rs:304
+#: src/library/window_layout.rs:305
 msgid "Select assets (Esc to exit)"
 msgstr "Velg elementer (Esc for å avslutte)"
 
-#: src/library/window_layout.rs:334 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:339 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Køinspektør"
 
-#: src/library/window_layout.rs:337 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:73
 msgid "Settings"
 msgstr "Innstillinger"
 
-#: src/library/window_layout.rs:338
+#: src/library/window_layout.rs:343
 msgid "Keyboard Shortcuts"
 msgstr "Tastatursnarveier"
 
-#: src/library/window_layout.rs:339 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:344 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Om Mimick"
 
-#: src/library/window_layout.rs:394
+#: src/library/window_layout.rs:399
 msgid "Remote"
 msgstr "Ekstern"
 
-#: src/library/window_layout.rs:395
+#: src/library/window_layout.rs:400
 msgid "Local"
 msgstr "Lokal"
 
-#: src/library/window_layout.rs:396
+#: src/library/window_layout.rs:401
 msgid "Unified"
 msgstr "Felles"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:404
 msgid "Asset source"
 msgstr "Elementkilde"
 
-#: src/library/window_layout.rs:416
+#: src/library/window_layout.rs:421
 msgid "Paste from Clipboard"
 msgstr "Lim inn fra utklippstavlen"
 
-#: src/library/window_layout.rs:424
+#: src/library/window_layout.rs:429
 msgid "More ways to upload"
 msgstr "Flere måter å laste opp på"
 
-#: src/library/window_layout.rs:445
+#: src/library/window_layout.rs:450
 msgid "Nothing to show"
 msgstr "Ingenting å vise"
 
-#: src/library/window_layout.rs:446
+#: src/library/window_layout.rs:451
 msgid "No assets match the current view"
 msgstr "Ingen elementer samsvarer med gjeldende visning"
 
-#: src/library/window_layout.rs:501
+#: src/library/window_layout.rs:506
 #: src/settings_window/watch_folders/rules_dialog.rs:238
 msgid "Sync"
 msgstr "Synkroniser"
 
-#: src/library/window_layout.rs:507
+#: src/library/window_layout.rs:512
 msgid "Link"
 msgstr "Lenke"
 
@@ -6137,6 +6873,195 @@ msgstr "Del valgte"
 #: src/library/window_layout/responsive.rs:173
 msgid "Sync…"
 msgstr "Synkroniser…"
+
+#: src/library/workflows_view.rs:36
+msgid "New workflow"
+msgstr "Ny arbeidsflyt"
+
+#: src/library/workflows_view.rs:43
+msgid "Automate actions when photos are created or updated."
+msgstr "Automatiser handlinger når bilder opprettes eller oppdateres."
+
+#: src/library/workflows_view.rs:136
+msgid "Could Not Load Workflows"
+msgstr "Kunne ikke laste arbeidsflyter"
+
+#: src/library/workflows_view.rs:149
+msgid "No Workflows"
+msgstr "Ingen arbeidsflyter"
+
+#: src/library/workflows_view.rs:151
+msgid "Use + to create a workflow."
+msgstr "Bruk + for å opprette en arbeidsflyt."
+
+#: src/library/workflows_view.rs:173
+#, rust-format
+msgid "{n} step"
+msgid_plural "{n} steps"
+msgstr[0] "{n} trinn"
+msgstr[1] "{n} trinn"
+
+#: src/library/workflows_view.rs:187 src/library/workflows_view.rs:291
+#: src/library/workflows_view/logs.rs:82
+msgid "Untitled Workflow"
+msgstr "Arbeidsflyt uten navn"
+
+#: src/library/workflows_view.rs:204
+msgid "Enable workflow"
+msgstr "Aktiver arbeidsflyt"
+
+#: src/library/workflows_view.rs:220
+msgid "Could Not Update Workflow"
+msgstr "Kunne ikke oppdatere arbeidsflyt"
+
+#: src/library/workflows_view.rs:237
+msgid "Workflow options"
+msgstr "Arbeidsflytalternativer"
+
+#: src/library/workflows_view.rs:253
+msgid "View Logs…"
+msgstr "Vis logger…"
+
+#: src/library/workflows_view.rs:257
+msgid "Copy Share JSON"
+msgstr "Kopier delings-JSON"
+
+#: src/library/workflows_view.rs:279
+msgid "Workflow JSON copied"
+msgstr "Arbeidsflyt-JSON kopiert"
+
+#: src/library/workflows_view.rs:281
+msgid "Could Not Export Workflow"
+msgstr "Kunne ikke eksportere arbeidsflyt"
+
+#: src/library/workflows_view.rs:296
+msgid "This workflow will stop running and be removed."
+msgstr "Denne arbeidsflyten stopper og fjernes."
+
+#: src/library/workflows_view.rs:308
+msgid "Could Not Delete Workflow"
+msgstr "Kunne ikke slette arbeidsflyt"
+
+#: src/library/workflows_view/editor.rs:136
+msgid "Trigger"
+msgstr "Utløser"
+
+#: src/library/workflows_view/editor.rs:141
+msgid "Enabled"
+msgstr "Aktivert"
+
+#: src/library/workflows_view/editor.rs:145
+msgid "Log runs"
+msgstr "Loggfør kjøringer"
+
+#: src/library/workflows_view/editor.rs:146
+msgid "Available on Immich v4 and newer"
+msgstr "Tilgjengelig i Immich v4 og nyere"
+
+#: src/library/workflows_view/editor.rs:155
+msgid "Add step"
+msgstr "Legg til trinn"
+
+#: src/library/workflows_view/editor.rs:160
+msgid "Steps"
+msgstr "Trinn"
+
+#: src/library/workflows_view/editor.rs:161
+msgid "Plugin method and optional JSON object config."
+msgstr "Programtilleggsmetode og valgfri JSON-objektkonfigurasjon."
+
+#: src/library/workflows_view/editor.rs:210
+msgid "Edit Workflow"
+msgstr "Rediger arbeidsflyt"
+
+#: src/library/workflows_view/editor.rs:212
+msgid "New Workflow"
+msgstr "Ny arbeidsflyt"
+
+#: src/library/workflows_view/editor.rs:227
+msgid "Blank workflow"
+msgstr "Tom arbeidsflyt"
+
+#: src/library/workflows_view/editor.rs:231
+msgid "Template"
+msgstr "Mal"
+
+#: src/library/workflows_view/editor.rs:317
+#, rust-format
+msgid "Step {n} needs a plugin method key."
+msgstr "Trinn {n} trenger en nøkkel for programtilleggsmetode."
+
+#: src/library/workflows_view/editor.rs:325
+#, rust-format
+msgid "Step {n} config is invalid: {err}"
+msgstr "Konfigurasjon for trinn {n} er ugyldig: {err}"
+
+#: src/library/workflows_view/editor.rs:354
+msgid "Invalid Workflow"
+msgstr "Ugyldig arbeidsflyt"
+
+#: src/library/workflows_view/editor.rs:385
+msgid "Could Not Save Workflow"
+msgstr "Kunne ikke lagre arbeidsflyt"
+
+#: src/library/workflows_view/logs.rs:18
+msgid "Completed"
+msgstr "Fullført"
+
+#: src/library/workflows_view/logs.rs:19
+msgid "Halted"
+msgstr "Stoppet"
+
+#: src/library/workflows_view/logs.rs:20
+msgid "Error"
+msgstr "Feil"
+
+#: src/library/workflows_view/logs.rs:30 src/library/workflows_view/logs.rs:107
+msgid "Loading logs…"
+msgstr "Laster logger…"
+
+#: src/library/workflows_view/logs.rs:84
+#, rust-format
+msgid "Logs — {name}"
+msgstr "Logger — {name}"
+
+#: src/library/workflows_view/logs.rs:118
+msgid "No workflow runs recorded yet."
+msgstr "Ingen kjøringer registrert ennå."
+
+#: src/library/workflows_view/logs.rs:127
+msgid "Workflow logs require Immich v4 or newer."
+msgstr "Arbeidsflytlogger krever Immich v4 eller nyere."
+
+#: src/library/workflows_view/logs.rs:131
+#, rust-format
+msgid "Could not load logs: {err}"
+msgstr "Kunne ikke laste logger: {err}"
+
+#: src/library/workflows_view/logs.rs:150
+#, rust-format
+msgid "Step {index}: {method}"
+msgstr "Trinn {index}: {method}"
+
+#: src/library/workflows_view/step_row.rs:36
+msgid "Plugin method key"
+msgstr "Nøkkel for programtilleggsmetode"
+
+#: src/library/workflows_view/step_row.rs:42
+msgid "Enable step"
+msgstr "Aktiver trinn"
+
+#: src/library/workflows_view/step_row.rs:70
+msgid "Remove step"
+msgstr "Fjern trinn"
+
+#: src/library/workflows_view/step_row.rs:89
+msgid "Choose method…"
+msgstr "Velg metode…"
+
+#: src/library/workflows_view/step_row.rs:141
+msgid "Step config must be a JSON object or empty."
+msgstr "Trinnkonfigurasjon må være et JSON-objekt eller tom."
 
 #: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:481
 msgid "Paused by user"
@@ -6541,14 +7466,6 @@ msgstr "Skarpere miniatyrbilder bruker mer minne."
 msgid "Automatic"
 msgstr "Automatisk"
 
-#: src/settings_window/library.rs:109
-msgid "Thumbnail"
-msgstr "Miniatyrbilde"
-
-#: src/settings_window/library.rs:110
-msgid "Preview"
-msgstr "Forhåndsvisning"
-
 #: src/settings_window/library.rs:111
 msgid "Full Size"
 msgstr "Full størrelse"
@@ -6562,47 +7479,47 @@ msgid "Preview and Full Size thumbnails use far less memory."
 msgstr ""
 "Forhåndsvisninger og miniatyrbilder i full størrelse bruker mye mindre minne."
 
-#: src/settings_window/library.rs:135
+#: src/settings_window/library.rs:134
 msgid "Date Headings"
 msgstr "Datooverskrifter"
 
-#: src/settings_window/library.rs:137
+#: src/settings_window/library.rs:136
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr "Datoer mellom bilder i Bilder, albumer og andre tidslinjer."
 
-#: src/settings_window/library.rs:140
+#: src/settings_window/library.rs:139
 msgid "By Day"
 msgstr "Etter dag"
 
-#: src/settings_window/library.rs:141
+#: src/settings_window/library.rs:140
 msgid "By Month"
 msgstr "Etter måned"
 
-#: src/settings_window/library.rs:152
+#: src/settings_window/library.rs:151
 msgid "Grid Appearance"
 msgstr "Rutenettutseende"
 
-#: src/settings_window/library.rs:154
+#: src/settings_window/library.rs:153
 msgid "Border Width"
 msgstr "Kantbredde"
 
-#: src/settings_window/library.rs:155
+#: src/settings_window/library.rs:154
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "Mellomrom mellom bilder, i piksler. 0 for ingen."
 
-#: src/settings_window/library.rs:161
+#: src/settings_window/library.rs:160
 msgid "Border Color"
 msgstr "Kantfarge"
 
-#: src/settings_window/library.rs:176
+#: src/settings_window/library.rs:175
 msgid "RAW Files"
 msgstr "RAW-filer"
 
-#: src/settings_window/library.rs:178
+#: src/settings_window/library.rs:177
 msgid "Full RAW Decoding"
 msgstr "Full RAW-dekoding"
 
-#: src/settings_window/library.rs:180
+#: src/settings_window/library.rs:179
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -6610,52 +7527,52 @@ msgstr ""
 "Bruker sensordataene, ikke den innebygde forhåndsvisningen, med alle fargene "
 "kameraet tok opp. Tregere, og bruker mer minne."
 
-#: src/settings_window/library.rs:185
+#: src/settings_window/library.rs:184
 msgid "Keep Decoded RAW Files"
 msgstr "Behold dekodede RAW-filer"
 
-#: src/settings_window/library.rs:186
+#: src/settings_window/library.rs:185
 msgid "Reopen instantly, using disk space."
 msgstr "Åpne på nytt umiddelbart, men bruker diskplass."
 
-#: src/settings_window/library.rs:205
+#: src/settings_window/library.rs:204
 msgid "Cache Limit (MB)"
 msgstr "Hurtigbuffergrense (MB)"
 
-#: src/settings_window/library.rs:206
+#: src/settings_window/library.rs:205
 msgid "Trimmed when Mimick starts."
 msgstr "Beskjæres når Mimick starter."
 
-#: src/settings_window/library.rs:213
+#: src/settings_window/library.rs:212
 msgid "Memory Limit (MB)"
 msgstr "Minnegrense (MB)"
 
-#: src/settings_window/library.rs:214
+#: src/settings_window/library.rs:213
 msgid "At most half your RAM."
 msgstr "Høyst halvparten av minnet (RAM)."
 
-#: src/settings_window/library.rs:241
+#: src/settings_window/library.rs:240
 msgid "Clear Cache"
 msgstr "Tøm hurtigbuffer"
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:242
 msgid "Free the space now. Thumbnails reload as you browse."
 msgstr "Frigjør plassen nå. Miniatyrbilder lastes inn på nytt mens du blar."
 
-#: src/settings_window/library.rs:256
+#: src/settings_window/library.rs:255
 msgid "Download Folder"
 msgstr "Nedlastingsmappe"
 
-#: src/settings_window/library.rs:257 src/settings_window/library.rs:266
+#: src/settings_window/library.rs:256 src/settings_window/library.rs:265
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "Spør hver gang"
 
-#: src/settings_window/library.rs:261
+#: src/settings_window/library.rs:260
 msgid "Change…"
 msgstr "Endre…"
 
-#: src/settings_window/library.rs:280
+#: src/settings_window/library.rs:279
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "Bruker {used} av {limit}"
@@ -6848,10 +7765,6 @@ msgstr "Ikke satt opp ennå"
 msgid "Connect Mimick to your Immich server to start."
 msgstr "Koble Mimick til Immich-tjeneren din for å starte."
 
-#: src/settings_window/status_poll.rs:210
-msgid "Paused"
-msgstr "Satt på pause"
-
 #: src/settings_window/status_poll.rs:228
 msgid "Can't Reach Immich"
 msgstr "Kan ikke nå Immich"
@@ -6977,10 +7890,6 @@ msgstr "Ikke tilgjengelig for bibliotekopplastinger."
 #: src/settings_window/watch_folders/rules_dialog.rs:245
 msgid "Deletions"
 msgstr "Slettinger"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:252
-msgid "Files"
-msgstr "Filer"
 
 #: src/settings_window/watch_folders/rules_dialog.rs:280
 msgid "Delete from Immich Too"
@@ -7280,6 +8189,12 @@ msgstr "Innstillinger – Tjenertilkobling og overvåkede mapper"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Statusside med oversikt over synkroniseringstilstand"
+
+#, rust-format
+#~ msgid ""
+#~ "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+#~ msgstr ""
+#~ "Aktive {active} · Venter {waiting} · Feilet {failed} · Forsinket {delayed}"
 
 #~ msgid "Make new keys in Immich's web app."
 #~ msgstr "Opprett nye nøkler i Immichs nettapp."

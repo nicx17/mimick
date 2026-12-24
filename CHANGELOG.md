@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added **Unlink Live Photo** (photo menu) and **Link as Live Photo** (selection bar **More actions** for a selected photo + video pair).
 - Added a dedicated **Memories** sidebar page (**All** / **Saved**, save/unsave, and delete).
 - Added a windowed thumbnail film strip beneath the lightbox photo (`#16`), **Stack RAW+JPEG Pairs…** in owned album menus, and an in-album **Search** button in album headers.
+- Added a **Workflows** page under **Utilities** (`GET`/`POST`/`PATCH`/`PUT`/`DELETE /api/workflows`, plugin methods/templates from `/api/plugins`, share JSON export, and Immich `v4.0.0+` run logs).
+- Added **Shared People** (`GET`/`PUT`/`DELETE /api/people/users`, Immich `v4.0.0+`) on the **People** page (single and bulk **Share…**) and **Sharing** page, plus **People Groups** (cluster group members, invitations, leave, and regenerate people on Immich `v3.2+`).
+- Added a **Files** section in the lightbox details pane (`GET /api/asset-files`, Immich `v4.0.0+`) to inspect, download, and delete generated/sidecar files (never `fullsize`).
+- Migrated metadata, smart-filtered, OCR, album, missing-location, and statistics searches to Immich `v3.2+` Search v2 (`filter`, `cursor`/`nextCursor`, and `orderBy`), falling back to legacy flat filters on Immich `v3.0`–`v3.1`.
+- Added an admin-only **Server Management** dialog in the main menu (enabled when `Account.is_admin` is true) with **Overview** (storage, integrity summary, maintenance status, version history), **Queues** (live animated waveform cards, auto-refresh toggle, status pills, pause/resume, empty/clear failed, manual jobs), **Libraries** (list, scan, create, edit, delete), **Backups** (list, trigger, download, delete), and **Users** (search, create, edit, quota, admin toggle, soft/permanent delete, restore).
 
 ## [9.15.4] - 2026-12-19
 

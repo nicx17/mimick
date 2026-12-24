@@ -641,4 +641,7 @@ pub(crate) struct SearchAssetSection {
     /// presence — has_more is computed as `next_page.is_some()`.
     #[serde(rename = "nextPage", default)]
     pub(crate) next_page: Option<String>,
+    /// Opaque cursor for the next page (Immich v3.2+).
+    #[serde(rename = "nextCursor", default)]
+    pub(crate) next_cursor: Option<String>,
 }

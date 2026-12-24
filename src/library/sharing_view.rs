@@ -14,10 +14,13 @@ use super::context_menu::show_alert_dialog;
 use super::dialogs::confirm;
 use super::state::LibrarySource;
 
+mod people_sharing;
+
 pub(super) struct SharingView {
     pub root: gtk::ScrolledWindow,
     shared_by: libadwaita::PreferencesGroup,
     shared_with: libadwaita::PreferencesGroup,
+    people_sharing: people_sharing::PeopleSharingSection,
     add: gtk::Button,
     rows: RefCell<Vec<(libadwaita::PreferencesGroup, gtk::Widget)>>,
     partners: RefCell<Vec<Partner>>,
@@ -49,8 +52,10 @@ pub(super) fn build_sharing_view() -> SharingView {
         .margin_start(12)
         .margin_end(12)
         .build();
+    let people_sharing = people_sharing::build();
     content.append(&shared_by);
     content.append(&shared_with);
+    content.append(&people_sharing.root);
     let clamp = libadwaita::Clamp::builder()
         .maximum_size(820)
         .child(&content)
@@ -64,6 +69,7 @@ pub(super) fn build_sharing_view() -> SharingView {
         root,
         shared_by,
         shared_with,
+        people_sharing,
         add,
         rows: RefCell::default(),
         partners: RefCell::default(),
@@ -75,6 +81,7 @@ pub(super) fn connect_sharing_view(ui: Rc<LibraryWindowUi>) {
     ui.sharing
         .add
         .connect_clicked(move |_| present_add_dialog(&ui_add));
+    people_sharing::connect(ui);
 }
 
 pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
@@ -83,6 +90,7 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
 }
 
 fn reload(ui: Rc<LibraryWindowUi>) {
+    people_sharing::reload(&ui);
     glib::MainContext::default().spawn_local(async move {
         let api = &ui.ctx.api_client;
         let shared_by = api.fetch_partners(PartnerDirection::SharedBy).await;

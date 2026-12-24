@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 22:21+0530\n"
+"POT-Creation-Date: 2026-12-24 22:58+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hindi\n"
@@ -124,8 +124,8 @@ msgid "Immich could not accept {subject}"
 msgstr "Immich {subject} को स्वीकार नहीं कर सका"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
-#: src/library/explore_view/tiles.rs:138 src/library/people_view.rs:263
-#: src/library/source_header/enrichment.rs:261
+#: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
+#: src/library/people_view.rs:263 src/library/source_header/enrichment.rs:261
 msgid "Unnamed"
 msgstr "अनाम"
 
@@ -178,7 +178,7 @@ msgstr "Immich अनुरोध का समय समाप्त (टाइ
 msgid "Check network quality and server responsiveness, then retry."
 msgstr "नेटवर्क गुणवत्ता और सर्वर प्रतिक्रिया की जाँच करें, फिर पुनः प्रयास करें।"
 
-#: src/api_client/errors.rs:126 src/api_client/mod.rs:436
+#: src/api_client/errors.rs:126 src/api_client/mod.rs:462
 msgid "Could not reach the Immich server"
 msgstr "Immich सर्वर तक नहीं पहुँचा जा सका"
 
@@ -238,11 +238,11 @@ msgstr "लाइब्रेरी आँकड़े अनुरोध पू
 msgid "The server version request failed before completion"
 msgstr "सर्वर संस्करण अनुरोध पूरा होने से पहले ही विफल हो गया"
 
-#: src/api_client/mod.rs:541
+#: src/api_client/mod.rs:567
 msgid "No active connection"
 msgstr "कोई सक्रिय कनेक्शन नहीं है"
 
-#: src/api_client/search.rs:342
+#: src/api_client/search.rs:349
 msgid "Immich can't count by file name or deleted photos"
 msgstr "Immich फ़ाइल नाम या हटाई गई तस्वीरों के अनुसार गणना नहीं कर सकता"
 
@@ -255,7 +255,7 @@ msgstr "Immich ने टैग \"{value}\" वापस नहीं किय�
 msgid "Renaming tags needs a newer version of Immich."
 msgstr "टैग का नाम बदलने के लिए Immich के नए संस्करण की आवश्यकता है।"
 
-#: src/api_client/timeline.rs:209
+#: src/api_client/timeline.rs:213 src/api_client/timeline.rs:267
 #, rust-format
 msgid "Invalid month {month}"
 msgstr "अमान्य महीना {month}"
@@ -414,7 +414,7 @@ msgstr "{date} को {version} स्थापित किया गया"
 msgid "Immich Server"
 msgstr "Immich सर्वर"
 
-#: src/library/about_dialog.rs:214
+#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:37
 msgid "Version History"
 msgstr "संस्करण इतिहास"
 
@@ -434,7 +434,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:333
+#: src/library/account.rs:35 src/library/window_layout.rs:334
 msgid "Account"
 msgstr "खाता"
 
@@ -446,13 +446,13 @@ msgstr ""
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
-#: src/library/album_delete.rs:123 src/library/album_link.rs:187
-#: src/library/album_wiring.rs:35 src/library/asset_edit.rs:253
-#: src/library/bulk_date.rs:316 src/library/dialogs.rs:40
-#: src/library/dialogs.rs:85 src/library/dialogs.rs:110
-#: src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view.rs:493
-#: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:380
+#: src/library/admin.rs:107 src/library/album_delete.rs:123
+#: src/library/album_link.rs:187 src/library/album_wiring.rs:35
+#: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
+#: src/library/dialogs.rs:40 src/library/dialogs.rs:85
+#: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
+#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:348
+#: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:388
 #: src/library/tags_view.rs:334 src/library/trash_view.rs:262
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:120
@@ -575,8 +575,10 @@ msgstr "API कुंजी बनाएँ"
 msgid "The secret is shown once after creation."
 msgstr "बनाने के बाद सीक्रेट केवल एक बार दिखाया जाता है।"
 
-#: src/library/account/keys.rs:99 src/library/album_picker.rs:433
+#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:312
+#: src/library/admin/user_editor.rs:109 src/library/album_picker.rs:433
 #: src/library/album_wiring.rs:36 src/library/tags_view.rs:253
+#: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "बनाएँ"
 
@@ -605,8 +607,9 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:152 src/library/content_state.rs:370
-#: src/library/server_stats_dialog.rs:27 src/library/shortcuts_dialog.rs:179
+#: src/library/account/keys.rs:152 src/library/admin.rs:89
+#: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
+#: src/library/shortcuts_dialog.rs:179
 msgid "Close"
 msgstr "बंद करें"
 
@@ -705,9 +708,12 @@ msgstr ""
 "सकता।"
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:334
+#: src/library/admin/backups.rs:120 src/library/admin/libraries.rs:140
+#: src/library/admin/users.rs:239 src/library/album_activity/feed.rs:245
+#: src/library/duplicates_view.rs:334 src/library/lightbox/files.rs:166
 #: src/library/memories_view.rs:240 src/library/shared_links_view.rs:361
 #: src/library/tags_view.rs:184 src/library/tags_view.rs:305
+#: src/library/workflows_view.rs:297
 msgid "Delete"
 msgstr "हटाएँ"
 
@@ -729,7 +735,7 @@ msgid "Features"
 msgstr "सुविधाएँ"
 
 #: src/library/account/preferences.rs:62 src/library/account/preferences.rs:101
-#: src/library/navigation.rs:211 src/library/sidebar/rows.rs:54
+#: src/library/navigation.rs:212 src/library/sidebar/rows.rs:55
 msgid "Memories"
 msgstr "यादें"
 
@@ -750,14 +756,14 @@ msgid "Show Tags in the library"
 msgstr "लाइब्रेरी में टैग दिखाएँ"
 
 #: src/library/account/preferences.rs:64 src/library/asset_tags.rs:51
-#: src/library/navigation.rs:205 src/library/search_filters.rs:87
-#: src/library/sidebar/rows.rs:114
+#: src/library/navigation.rs:206 src/library/search_filters.rs:87
+#: src/library/sidebar/rows.rs:115
 msgid "Tags"
 msgstr "टैग"
 
 #: src/library/account/preferences.rs:65 src/library/folders_view.rs:115
-#: src/library/navigation.rs:206 src/library/shortcuts_dialog.rs:262
-#: src/library/sidebar/rows.rs:120
+#: src/library/navigation.rs:207 src/library/shortcuts_dialog.rs:262
+#: src/library/sidebar/rows.rs:121
 msgid "Folders"
 msgstr "फ़ोल्डर"
 
@@ -793,8 +799,8 @@ msgstr "नवीनतम पहले"
 msgid "Oldest First"
 msgstr "सबसे पुराने पहले"
 
-#: src/library/account/preferences.rs:83 src/library/navigation.rs:203
-#: src/library/sidebar/rows.rs:96
+#: src/library/account/preferences.rs:83 src/library/navigation.rs:204
+#: src/library/sidebar/rows.rs:97
 msgid "Shared Links"
 msgstr "साझा लिंक"
 
@@ -804,8 +810,8 @@ msgstr "लाइब्रेरी में साझा लिंक दि�
 
 #: src/library/account/preferences.rs:86 src/library/bottom_nav.rs:14
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
-#: src/library/navigation.rs:204 src/library/search_filters.rs:86
-#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:78
+#: src/library/navigation.rs:205 src/library/search_filters.rs:86
+#: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:79
 msgid "People"
 msgstr "लोग"
 
@@ -845,19 +851,21 @@ msgstr "प्रदर्शित नाम"
 msgid "Profile"
 msgstr "प्रोफ़ाइल"
 
-#: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
+#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:310
+#: src/library/admin/user_editor.rs:107 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:466
-#: src/library/people_view.rs:498 src/library/shared_link_dialog.rs:215
-#: src/library/tags_view.rs:335
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:472
+#: src/library/people_view/bulk.rs:353 src/library/shared_link_dialog.rs:215
+#: src/library/tags_view.rs:335 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "सहेजें"
 
-#: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:465 src/library/people_view/bulk.rs:182
-#: src/library/person_picker.rs:163
+#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:169
+#: src/library/admin/user_editor.rs:62 src/library/controls/sort.rs:61
+#: src/library/people_view.rs:471 src/library/people_view/bulk.rs:196
+#: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "नाम"
 
@@ -878,7 +886,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich इसके स्थान पर आपके आद्याक्षर दिखाएगा।"
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view.rs:495
+#: src/library/people_view/bulk.rs:350
 msgid "Remove"
 msgstr "हटाएँ"
 
@@ -948,7 +956,7 @@ msgstr "नया लिंक…"
 msgid "Add to Existing Link…"
 msgstr "मौजूदा लिंक में जोड़ें…"
 
-#: src/library/actions.rs:270 src/library/people_view/bulk.rs:86
+#: src/library/actions.rs:270 src/library/people_view/bulk.rs:95
 #: src/library/utilities.rs:194
 #, rust-format
 msgid "{n} selected"
@@ -1040,6 +1048,521 @@ msgstr "Immich ने अनुरोध अस्वीकार कर दि�
 msgid "Move to trash"
 msgstr "ट्रैश में भेजें"
 
+#: src/library/admin.rs:48 src/library/window_layout.rs:336
+msgid "Server Management"
+msgstr "सर्वर प्रबंधन"
+
+#: src/library/admin.rs:79
+#, rust-format
+msgid "{err} — requires the “{permission}” permission."
+msgstr "{err} — इसके लिए “{permission}” अनुमति आवश्यक है।"
+
+#: src/library/admin/backups.rs:20
+msgid "Backups"
+msgstr "बैकअप"
+
+#: src/library/admin/backups.rs:24
+msgid "Back Up Now"
+msgstr "अभी बैकअप लें"
+
+#: src/library/admin/backups.rs:29
+msgid "Database Backups"
+msgstr "डेटाबेस बैकअप"
+
+#: src/library/admin/backups.rs:34 src/library/admin/libraries.rs:38
+#: src/library/admin/overview.rs:45 src/library/admin/queues.rs:78
+#: src/library/admin/users.rs:47 src/library/album_activity/feed.rs:260
+#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
+msgid "Loading…"
+msgstr "लोड हो रहा है…"
+
+#: src/library/admin/backups.rs:42
+msgid "Database backup queued"
+msgstr "डेटाबेस बैकअप कतार में जोड़ा गया"
+
+#: src/library/admin/backups.rs:45
+msgid "Could Not Start Backup"
+msgstr "बैकअप शुरू नहीं हो सका"
+
+#: src/library/admin/backups.rs:62
+msgid "No database backups found."
+msgstr "कोई डेटाबेस बैकअप नहीं मिला।"
+
+#: src/library/admin/backups.rs:91
+msgid "Download backup"
+msgstr "बैकअप डाउनलोड करें"
+
+#: src/library/admin/backups.rs:99
+msgid "Delete backup"
+msgstr "बैकअप हटाएँ"
+
+#: src/library/admin/backups.rs:118 src/library/admin/libraries.rs:138
+#: src/library/admin/users.rs:237 src/library/lightbox/files.rs:164
+#: src/library/workflows_view.rs:295
+#, rust-format
+msgid "Delete {name}?"
+msgstr "{name} हटाएँ?"
+
+#: src/library/admin/backups.rs:119
+msgid "This database backup will be permanently removed."
+msgstr "यह डेटाबेस बैकअप स्थायी रूप से हटा दिया जाएगा।"
+
+#: src/library/admin/backups.rs:128
+msgid "Could Not Delete Backup"
+msgstr "बैकअप हटाया नहीं जा सका"
+
+#: src/library/admin/backups.rs:141
+msgid "Save Database Backup"
+msgstr "डेटाबेस बैकअप सहेजें"
+
+#: src/library/admin/backups.rs:158
+msgid "Backup saved"
+msgstr "बैकअप सहेजा गया"
+
+#: src/library/admin/backups.rs:160
+msgid "Could Not Save Backup"
+msgstr "बैकअप सहेजा नहीं जा सका"
+
+#: src/library/admin/backups.rs:163
+msgid "Could Not Download Backup"
+msgstr "बैकअप डाउनलोड नहीं हो सका"
+
+#: src/library/admin/libraries.rs:22
+msgid "Libraries"
+msgstr "लाइब्रेरी"
+
+#: src/library/admin/libraries.rs:27
+msgid "New external library"
+msgstr "नई बाहरी लाइब्रेरी"
+
+#: src/library/admin/libraries.rs:33
+msgid "External Libraries"
+msgstr "बाहरी लाइब्रेरी"
+
+#: src/library/admin/libraries.rs:54
+msgid "No external libraries configured."
+msgstr "कोई बाहरी लाइब्रेरी कॉन्फ़िगर नहीं है।"
+
+#: src/library/admin/libraries.rs:72 src/library/content_state.rs:24
+#, rust-format
+msgid "{n} asset"
+msgid_plural "{n} assets"
+msgstr[0] "{n} एसेट"
+msgstr[1] "{n} एसेट"
+
+#: src/library/admin/libraries.rs:86
+msgid "Scan"
+msgstr "स्कैन करें"
+
+#: src/library/admin/libraries.rs:96
+msgid "Library scan started"
+msgstr "लाइब्रेरी स्कैन शुरू हुआ"
+
+#: src/library/admin/libraries.rs:97
+msgid "Could Not Scan Library"
+msgstr "लाइब्रेरी स्कैन नहीं हो सकी"
+
+#: src/library/admin/libraries.rs:114
+msgid "Library actions"
+msgstr "लाइब्रेरी क्रियाएँ"
+
+#: src/library/admin/libraries.rs:124 src/library/admin/users.rs:204
+#: src/library/shared_links_view.rs:215 src/library/workflows_view.rs:249
+msgid "Edit…"
+msgstr "संपादित करें…"
+
+#: src/library/admin/libraries.rs:128 src/library/admin/users.rs:209
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
+#: src/library/tags_view.rs:213 src/library/workflows_view.rs:261
+msgid "Delete…"
+msgstr "हटाएँ…"
+
+#: src/library/admin/libraries.rs:139
+msgid "Files on disk are kept; Immich removes the library entry."
+msgstr "डिस्क की फ़ाइलें सुरक्षित रहती हैं; Immich केवल प्रविष्टि हटाता है।"
+
+#: src/library/admin/libraries.rs:149
+msgid "Could Not Delete Library"
+msgstr "लाइब्रेरी हटाई नहीं जा सकी"
+
+#: src/library/admin/libraries.rs:193
+msgid "Invalid Library"
+msgstr "अमान्य लाइब्रेरी"
+
+#: src/library/admin/libraries.rs:194
+msgid "Enter a library name."
+msgstr "लाइब्रेरी का नाम दर्ज करें।"
+
+#: src/library/admin/libraries.rs:229 src/library/admin/libraries.rs:242
+msgid "Could Not Save Library"
+msgstr "लाइब्रेरी सहेजी नहीं जा सकी"
+
+#: src/library/admin/libraries.rs:230
+msgid "Could not determine current user ID."
+msgstr "वर्तमान उपयोगकर्ता आईडी निर्धारित नहीं हो सकी।"
+
+#: src/library/admin/libraries.rs:279
+msgid "Import Paths"
+msgstr "आयात पथ"
+
+#: src/library/admin/libraries.rs:280
+msgid "One path per line."
+msgstr "प्रति पंक्ति एक पथ।"
+
+#: src/library/admin/libraries.rs:284
+msgid "Exclusion Patterns"
+msgstr "बहिष्करण पैटर्न"
+
+#: src/library/admin/libraries.rs:285
+msgid "One glob pattern per line."
+msgstr "प्रति पंक्ति एक ग्लोब पैटर्न।"
+
+#: src/library/admin/libraries.rs:323
+msgid "Edit Library"
+msgstr "लाइब्रेरी संपादित करें"
+
+#: src/library/admin/libraries.rs:325
+msgid "New Library"
+msgstr "नई लाइब्रेरी"
+
+#: src/library/admin/overview.rs:17
+msgid "Overview"
+msgstr "अवलोकन"
+
+#: src/library/admin/overview.rs:22 src/library/server_stats_dialog.rs:104
+#: src/settings_window/library.rs:202
+msgid "Storage"
+msgstr "संग्रहण"
+
+#: src/library/admin/overview.rs:27
+msgid "Integrity Report"
+msgstr "अखंडता रिपोर्ट"
+
+#: src/library/admin/overview.rs:32
+msgid "Maintenance"
+msgstr "रखरखाव"
+
+#: src/library/admin/overview.rs:79
+#, rust-format
+msgid "{used} of {total}"
+msgstr "{total} में से {used}"
+
+#: src/library/admin/overview.rs:83
+#, rust-format
+msgid "{free} available ({pct}%)"
+msgstr "{free} उपलब्ध ({pct}%)"
+
+#: src/library/admin/overview.rs:107
+msgid "Missing files"
+msgstr "गुम फ़ाइलें"
+
+#: src/library/admin/overview.rs:108
+msgid "Untracked files"
+msgstr "अनट्रैक्ड फ़ाइलें"
+
+#: src/library/admin/overview.rs:109
+msgid "Checksum mismatches"
+msgstr "चेकसम बेमेल"
+
+#: src/library/admin/overview.rs:129
+msgid "Maintenance mode active"
+msgstr "रखरखाव मोड सक्रिय है"
+
+#: src/library/admin/overview.rs:131
+msgid "Running normally"
+msgstr "सामान्य रूप से चल रहा है"
+
+#: src/library/admin/overview.rs:156
+msgid "No version history recorded."
+msgstr "कोई संस्करण इतिहास दर्ज नहीं है।"
+
+#: src/library/admin/queues.rs:23
+msgid "Backup Database"
+msgstr "डेटाबेस बैकअप लें"
+
+#: src/library/admin/queues.rs:24
+msgid "Create Memories"
+msgstr "यादें बनाएँ"
+
+#: src/library/admin/queues.rs:25
+msgid "Clean Up People"
+msgstr "लोग साफ़ करें"
+
+#: src/library/admin/queues.rs:26
+msgid "Clean Up Tags"
+msgstr "टैग साफ़ करें"
+
+#: src/library/admin/queues.rs:27
+msgid "Clean Up Users"
+msgstr "उपयोगकर्ता साफ़ करें"
+
+#: src/library/admin/queues.rs:28
+msgid "Check Missing Files"
+msgstr "गुम फ़ाइलें जाँचें"
+
+#: src/library/admin/queues.rs:31
+msgid "Check Untracked Files"
+msgstr "अनट्रैक्ड फ़ाइलें जाँचें"
+
+#: src/library/admin/queues.rs:33
+msgid "Check Checksums"
+msgstr "चेकसम जाँचें"
+
+#: src/library/admin/queues.rs:71
+msgid "Queues"
+msgstr "कतारें"
+
+#: src/library/admin/queues.rs:84
+msgid "Background Queues"
+msgstr "पृष्ठभूमि कतारें"
+
+#: src/library/admin/queues.rs:85
+msgid "Live throughput sampled every 2 seconds."
+msgstr "हर 2 सेकंड में लाइव गतिविधि मापी जाती है।"
+
+#: src/library/admin/queues.rs:113 src/library/lightbox/live.rs:16
+msgid "Live"
+msgstr "लाइव"
+
+#: src/library/admin/queues.rs:115
+msgid "Auto-refresh queue waveforms"
+msgstr "कतार ग्राफ़ स्वतः ताज़ा करें"
+
+#: src/library/admin/queues.rs:121
+msgid "Refresh queues"
+msgstr "कतारें ताज़ा करें"
+
+#: src/library/admin/queues.rs:183
+msgid "No queues returned."
+msgstr "कोई कतार प्राप्त नहीं हुई।"
+
+#: src/library/admin/queues.rs:279
+msgid "Run queue"
+msgstr "कतार चलाएँ"
+
+#: src/library/admin/queues.rs:291
+msgid "Could Not Update Queue"
+msgstr "कतार अपडेट नहीं हो सकी"
+
+#: src/library/admin/queues.rs:378
+#, rust-format
+msgid "Active {n}"
+msgstr "सक्रिय {n}"
+
+#: src/library/admin/queues.rs:382
+#, rust-format
+msgid "Waiting {n}"
+msgstr "प्रतीक्षारत {n}"
+
+#: src/library/admin/queues.rs:386
+#, rust-format
+msgid "Failed {n}"
+msgstr "विफल {n}"
+
+#: src/library/admin/queues.rs:390
+#, rust-format
+msgid "Delayed {n}"
+msgstr "विलंबित {n}"
+
+#: src/library/admin/queues.rs:394
+#, rust-format
+msgid "Done {n}"
+msgstr "पूर्ण {n}"
+
+#: src/library/admin/queues.rs:407 src/settings_window/status_poll.rs:210
+msgid "Paused"
+msgstr "रोका गया"
+
+#: src/library/admin/queues.rs:409
+msgid "Active"
+msgstr "सक्रिय"
+
+#: src/library/admin/queues.rs:411
+msgid "Failed"
+msgstr "विफल"
+
+#: src/library/admin/queues.rs:413
+msgid "Waiting"
+msgstr "प्रतीक्षारत"
+
+#: src/library/admin/queues.rs:415
+msgid "Idle"
+msgstr "निष्क्रिय"
+
+#: src/library/admin/queues.rs:481
+msgid "Queue actions"
+msgstr "कतार क्रियाएँ"
+
+#: src/library/admin/queues.rs:490
+msgid "Empty Waiting Jobs"
+msgstr "प्रतीक्षारत कार्य खाली करें"
+
+#: src/library/admin/queues.rs:491
+msgid "Clear Failed Jobs"
+msgstr "विफल कार्य साफ़ करें"
+
+#: src/library/admin/queues.rs:503
+#, rust-format
+msgid "Clear queue {name}?"
+msgstr "{name} कतार खाली करें?"
+
+#: src/library/admin/queues.rs:505
+msgid "This removes waiting and failed jobs in this queue."
+msgstr "इससे प्रतीक्षारत और विफल कार्य हट जाएँगे।"
+
+#: src/library/admin/queues.rs:507
+msgid "This removes waiting jobs in this queue."
+msgstr "इससे प्रतीक्षारत कार्य हट जाएँगे।"
+
+#: src/library/admin/queues.rs:509 src/library/lightbox/rating.rs:28
+#: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
+#: src/settings_window/library.rs:236 src/settings_window/queue_inspector.rs:43
+msgid "Clear"
+msgstr "साफ़ करें"
+
+#: src/library/admin/queues.rs:521
+msgid "Could Not Clear Queue"
+msgstr "कतार खाली नहीं की जा सकी"
+
+#: src/library/admin/queues.rs:541
+msgid "Manual Jobs"
+msgstr "मैनुअल कार्य"
+
+#: src/library/admin/queues.rs:542
+msgid "Trigger maintenance and integrity jobs immediately."
+msgstr "रखरखाव और अखंडता कार्य तुरंत चलाएँ।"
+
+#: src/library/admin/queues.rs:546
+msgid "Run"
+msgstr "चलाएँ"
+
+#: src/library/admin/queues.rs:556
+msgid "Job queued"
+msgstr "कार्य कतार में जोड़ा गया"
+
+#: src/library/admin/queues.rs:557
+msgid "Could Not Start Job"
+msgstr "कार्य शुरू नहीं हो सका"
+
+#: src/library/admin/user_editor.rs:66
+msgid "Email"
+msgstr "ईमेल"
+
+#: src/library/admin/user_editor.rs:71
+msgid "New password (optional)"
+msgstr "नया पासवर्ड (वैकल्पिक)"
+
+#: src/library/admin/user_editor.rs:73 src/library/shared_link_dialog.rs:126
+msgid "Password (optional)"
+msgstr "पासवर्ड (वैकल्पिक)"
+
+#: src/library/admin/user_editor.rs:77
+msgid "Storage quota in GiB (empty = unlimited)"
+msgstr "GiB में स्टोरेज कोटा (खाली = असीमित)"
+
+#: src/library/admin/user_editor.rs:81
+msgid "Storage label (optional)"
+msgstr "स्टोरेज लेबल (वैकल्पिक)"
+
+#: src/library/admin/user_editor.rs:89
+msgid "Administrator"
+msgstr "व्यवस्थापक"
+
+#: src/library/admin/user_editor.rs:93
+msgid "Require password change"
+msgstr "पासवर्ड परिवर्तन आवश्यक करें"
+
+#: src/library/admin/user_editor.rs:120
+msgid "Edit User"
+msgstr "उपयोगकर्ता संपादित करें"
+
+#: src/library/admin/user_editor.rs:122
+msgid "New User"
+msgstr "नया उपयोगकर्ता"
+
+#: src/library/admin/user_editor.rs:138
+msgid "Quota must be a number in GiB."
+msgstr "कोटा GiB में एक संख्या होना चाहिए।"
+
+#: src/library/admin/user_editor.rs:140
+msgid "Quota must be zero or positive."
+msgstr "कोटा शून्य या धनात्मक होना चाहिए।"
+
+#: src/library/admin/user_editor.rs:161
+msgid "Invalid User"
+msgstr "अमान्य उपयोगकर्ता"
+
+#: src/library/admin/user_editor.rs:162
+msgid "Enter both a name and an email address."
+msgstr "नाम और ईमेल पता दोनों दर्ज करें।"
+
+#: src/library/admin/user_editor.rs:169
+msgid "Invalid Quota"
+msgstr "अमान्य कोटा"
+
+#: src/library/admin/user_editor.rs:222
+msgid "Could Not Save User"
+msgstr "उपयोगकर्ता सहेजा नहीं जा सका"
+
+#: src/library/admin/users.rs:35 src/library/admin/users.rs:41
+msgid "Users"
+msgstr "उपयोगकर्ता"
+
+#: src/library/admin/users.rs:68
+msgid "Search users"
+msgstr "उपयोगकर्ता खोजें"
+
+#: src/library/admin/users.rs:73
+msgid "Show deleted users"
+msgstr "हटाए गए उपयोगकर्ता दिखाएँ"
+
+#: src/library/admin/users.rs:78
+msgid "New user"
+msgstr "नया उपयोगकर्ता"
+
+#: src/library/admin/users.rs:138
+msgid "No matching users."
+msgstr "कोई मिलान करने वाला उपयोगकर्ता नहीं।"
+
+#: src/library/admin/users.rs:157 src/library/people_share_dialog.rs:79
+#: src/library/people_share_dialog.rs:328
+msgid "Admin"
+msgstr "व्यवस्थापक"
+
+#: src/library/admin/users.rs:160
+msgid "Deleted"
+msgstr "हटाया गया"
+
+#: src/library/admin/users.rs:185
+msgid "User actions"
+msgstr "उपयोगकर्ता क्रियाएँ"
+
+#: src/library/admin/users.rs:193 src/library/context_menu/manage.rs:355
+msgid "Restore"
+msgstr "पुनर्स्थापित करें"
+
+#: src/library/admin/users.rs:198
+msgid "Delete Permanently…"
+msgstr "स्थायी रूप से हटाएँ…"
+
+#: src/library/admin/users.rs:222
+msgid "Could Not Restore User"
+msgstr "उपयोगकर्ता पुनर्स्थापित नहीं हो सका"
+
+#: src/library/admin/users.rs:231
+msgid "This permanently deletes the user and their assets."
+msgstr "यह उपयोगकर्ता और उनकी मीडिया को स्थायी रूप से हटा देगा।"
+
+#: src/library/admin/users.rs:233
+msgid ""
+"This schedules the user for deletion. You can restore them before cleanup "
+"runs."
+msgstr "यह हटाने के लिए शेड्यूल करता है। क्लीनअप से पहले पुनर्स्थापित कर सकते हैं।"
+
+#: src/library/admin/users.rs:246
+msgid "Could Not Delete User"
+msgstr "उपयोगकर्ता हटाया नहीं जा सका"
+
 #: src/library/album_activity.rs:60
 #, rust-format
 msgid "{n} like"
@@ -1098,11 +1621,6 @@ msgstr "टिप्पणी पोस्ट नहीं की जा सक�
 #: src/library/album_activity/feed.rs:202
 msgid "Couldn't delete"
 msgstr "हटाया नहीं जा सका"
-
-#: src/library/album_activity/feed.rs:260 src/library/content_state.rs:213
-#: src/library/server_stats_dialog.rs:42
-msgid "Loading…"
-msgstr "लोड हो रहा है…"
 
 #: src/library/album_assets.rs:79
 #, rust-format
@@ -1348,11 +1866,11 @@ msgstr "लिंक किया गया फ़ोल्डर"
 msgid "Unlink"
 msgstr "अनलिंक करें"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:493
+#: src/library/album_link.rs:54 src/library/window_layout.rs:498
 msgid "No local folder linked"
 msgstr "कोई स्थानीय फ़ोल्डर लिंक नहीं है"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:495
+#: src/library/album_link.rs:56 src/library/window_layout.rs:500
 msgid "Drop files in the linked folder to sync this album"
 msgstr "इस एल्बम को सिंक करने के लिए लिंक किए गए फ़ोल्डर में फ़ाइलें डालें"
 
@@ -1552,7 +2070,8 @@ msgstr "कोई मेल खाते एल्बम नहीं"
 msgid "Shared with"
 msgstr "इनके साथ साझा किया गया"
 
-#: src/library/album_share_dialog.rs:40 src/library/sharing_view.rs:271
+#: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:90
+#: src/library/sharing_view.rs:279
 msgid "Find people by name or email"
 msgstr "नाम या ईमेल द्वारा लोगों को खोजें"
 
@@ -1589,7 +2108,7 @@ msgstr "इस व्यक्ति के साथ साझा करना 
 msgid "Could Not Remove Person"
 msgstr "व्यक्ति को हटाया नहीं जा सका"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:368
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:376
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "जोड़ें"
@@ -1618,7 +2137,8 @@ msgstr "नए एल्बम के लिए एक नाम चुनें
 msgid "Could not load albums: {err}"
 msgstr "एल्बम लोड नहीं किए जा सके: {err}"
 
-#: src/library/albums_view.rs:60
+#: src/library/albums_view.rs:60 src/library/people_view.rs:388
+#: src/library/people_view/bulk.rs:42
 msgid "Share…"
 msgstr "साझा करें…"
 
@@ -1701,6 +2221,7 @@ msgid "Grid view"
 msgstr "ग्रिड दृश्य"
 
 #: src/library/albums_view/controls.rs:183 src/library/memories_view.rs:31
+#: src/library/workflows_view/logs.rs:17
 msgid "All"
 msgstr "सभी"
 
@@ -1735,7 +2256,7 @@ msgid "Unarchive"
 msgstr "पुरालेख से निकालें"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:145
-#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:126
+#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:127
 #: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "पुरालेख में रखें"
@@ -1782,6 +2303,7 @@ msgstr "पसंदीदा"
 
 #: src/library/asset_edit.rs:192 src/library/bulk_more.rs:154
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:107
+#: src/library/workflows_view/editor.rs:124
 msgid "Description"
 msgstr "विवरण"
 
@@ -1885,25 +2407,25 @@ msgstr "“{query}” बनाएँ"
 
 #: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
-#: src/library/sidebar/rows.rs:42 src/library/source_header.rs:277
+#: src/library/sidebar/rows.rs:43 src/library/source_header.rs:277
 #: src/library/utilities/controls.rs:29
 msgid "Photos"
 msgstr "फ़ोटो"
 
 #: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
-#: src/library/sidebar/rows.rs:66 src/library/source_header.rs:311
+#: src/library/sidebar/rows.rs:67 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "अन्वेषण"
 
-#: src/library/bottom_nav.rs:12 src/library/navigation.rs:178
+#: src/library/bottom_nav.rs:12 src/library/navigation.rs:179
 #: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:261
-#: src/library/sidebar/rows.rs:72
+#: src/library/sidebar/rows.rs:73
 msgid "Map"
 msgstr "मानचित्र"
 
-#: src/library/bottom_nav.rs:13 src/library/navigation.rs:201
+#: src/library/bottom_nav.rs:13 src/library/navigation.rs:202
 #: src/library/search_filters.rs:88 src/library/shortcuts_dialog.rs:64
-#: src/library/sidebar/rows.rs:84
+#: src/library/sidebar/rows.rs:85
 msgid "Albums"
 msgstr "एल्बम"
 
@@ -2201,13 +2723,6 @@ msgstr "पेस्ट की गई छवि अपलोड हो गई"
 msgid "Couldn't paste the image"
 msgstr "छवि चिपकाई नहीं जा सकी"
 
-#: src/library/content_state.rs:24
-#, rust-format
-msgid "{n} asset"
-msgid_plural "{n} assets"
-msgstr[0] "{n} एसेट"
-msgstr[1] "{n} एसेट"
-
 #: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
 #: src/library/memories.rs:134 src/library/memories_view.rs:203
@@ -2328,7 +2843,7 @@ msgstr "विवरण"
 msgid "Add to Share Link…"
 msgstr "शेयर लिंक में जोड़ें…"
 
-#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:434
+#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:438
 msgid "Add to Album…"
 msgstr "एल्बम में जोड़ें…"
 
@@ -2340,7 +2855,7 @@ msgstr "एल्बम कवर के रूप में सेट करे
 msgid "Remove from Album"
 msgstr "एल्बम से हटाएँ"
 
-#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:432
+#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:436
 msgid "Edit Info…"
 msgstr "जानकारी संपादित करें…"
 
@@ -2380,11 +2895,6 @@ msgstr "स्थान सेट करें…"
 msgid "Move to Trash"
 msgstr "ट्रैश में भेजें"
 
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
-#: src/library/tags_view.rs:213
-msgid "Delete…"
-msgstr "हटाएँ…"
-
 #: src/library/context_menu/manage.rs:303 src/library/people_view.rs:367
 msgid "Remove from Favorites"
 msgstr "पसंदीदा से हटाएँ"
@@ -2392,10 +2902,6 @@ msgstr "पसंदीदा से हटाएँ"
 #: src/library/context_menu/manage.rs:305 src/library/people_view.rs:369
 msgid "Add to Favorites"
 msgstr "पसंदीदा में जोड़ें"
-
-#: src/library/context_menu/manage.rs:355
-msgid "Restore"
-msgstr "पुनर्स्थापित करें"
 
 #: src/library/context_menu/manage.rs:365 src/library/trash_view.rs:207
 msgid "Delete Permanently"
@@ -2406,7 +2912,7 @@ msgid "Photo Actions"
 msgstr "फ़ोटो क्रियाएँ"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:361
+#: src/library/window_layout.rs:366
 msgid "Newest"
 msgstr "नवीनतम"
 
@@ -2431,11 +2937,11 @@ msgstr "डिफ़ॉल्ट"
 msgid "Oldest"
 msgstr "सबसे पुराना"
 
-#: src/library/controls/sort.rs:68 src/library/window_layout.rs:362
+#: src/library/controls/sort.rs:68 src/library/window_layout.rs:367
 msgid "Filename"
 msgstr "फ़ाइल नाम"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:363
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:368
 msgid "File Type"
 msgstr "फ़ाइल प्रकार"
 
@@ -2579,8 +3085,10 @@ msgstr "डुप्लिकेट लोड नहीं किए जा स�
 
 #: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
 #: src/library/memories_view.rs:128 src/library/people_view.rs:154
-#: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:96
-#: src/library/sharing_view.rs:181 src/library/tags_view.rs:76
+#: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:104
+#: src/library/sharing_view.rs:189 src/library/tags_view.rs:76
+#: src/library/workflows_view.rs:138 src/library/workflows_view.rs:222
+#: src/library/workflows_view.rs:310 src/library/workflows_view/editor.rs:387
 #, rust-format
 msgid ""
 "{err}\n"
@@ -2641,7 +3149,7 @@ msgid "Keep"
 msgstr "रखें"
 
 #: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:132 src/library/source_header.rs:314
+#: src/library/sidebar/rows.rs:133 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "ट्रैश करें"
 
@@ -2650,7 +3158,7 @@ msgstr "ट्रैश करें"
 msgid "{size}, largest"
 msgstr "{size}, सबसे बड़ा"
 
-#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:48
+#: src/library/explore_view.rs:146 src/library/sidebar/rows.rs:49
 #: src/library/source_header.rs:310
 msgid "Recently Added"
 msgstr "हाल ही में जोड़ा गया"
@@ -2870,7 +3378,7 @@ msgid "Shared by {owner}"
 msgstr "{owner} द्वारा साझा किया गया"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:330 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:331 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "सूचनाएं"
 
@@ -2960,12 +3468,12 @@ msgstr "निर्देशांक"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:291
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:290
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:296
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:295
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3102,7 +3610,7 @@ msgstr "सभी रीसेट करें"
 msgid "Revert to Original…"
 msgstr "मूल स्थिति में वापस लाएँ…"
 
-#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:294
+#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:295
 msgid "Edit Photo"
 msgstr "फ़ोटो संपादित करें"
 
@@ -3230,11 +3738,80 @@ msgstr "Immich ने बदलाव स्वीकार नहीं कि�
 msgid "Unknown Person"
 msgstr "अज्ञात व्यक्ति"
 
-#: src/library/lightbox/interaction.rs:226 src/library/lightbox/widgets.rs:343
+#: src/library/lightbox/files.rs:25
+#: src/settings_window/watch_folders/rules_dialog.rs:252
+msgid "Files"
+msgstr "फ़ाइलें"
+
+#: src/library/lightbox/files.rs:83
+msgid "Fullsize"
+msgstr "पूर्ण आकार"
+
+#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:110
+msgid "Preview"
+msgstr "पूर्वावलोकन"
+
+#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:109
+msgid "Thumbnail"
+msgstr "थंबनेल"
+
+#: src/library/lightbox/files.rs:86
+msgid "Sidecar"
+msgstr "साइडकार फ़ाइल"
+
+#: src/library/lightbox/files.rs:87
+msgid "Encoded Video"
+msgstr "एनकोडेड वीडियो"
+
+#: src/library/lightbox/files.rs:94
+msgid "Edited"
+msgstr "संपादित"
+
+#: src/library/lightbox/files.rs:97
+msgid "Progressive"
+msgstr "प्रोग्रेसिव"
+
+#: src/library/lightbox/files.rs:100
+msgid "Transparent"
+msgstr "पारदर्शी"
+
+#: src/library/lightbox/files.rs:108
+msgid "Download file"
+msgstr "फ़ाइल डाउनलोड करें"
+
+#: src/library/lightbox/files.rs:119
+msgid "Save Asset File"
+msgstr "मीडिया फ़ाइल सहेजें"
+
+#: src/library/lightbox/files.rs:136
+msgid "File saved"
+msgstr "फ़ाइल सहेजी गई"
+
+#: src/library/lightbox/files.rs:138
+msgid "Could Not Save File"
+msgstr "फ़ाइल सहेजी नहीं जा सकी"
+
+#: src/library/lightbox/files.rs:141
+msgid "Could Not Download File"
+msgstr "फ़ाइल डाउनलोड नहीं हो सकी"
+
+#: src/library/lightbox/files.rs:154
+msgid "Delete file"
+msgstr "फ़ाइल हटाएँ"
+
+#: src/library/lightbox/files.rs:165
+msgid "This removes the generated or sidecar file from Immich."
+msgstr "यह Immich से जेनरेट की गई या साइडकार फ़ाइल हटा देगा।"
+
+#: src/library/lightbox/files.rs:173
+msgid "Could Not Delete File"
+msgstr "फ़ाइल हटाई नहीं जा सकी"
+
+#: src/library/lightbox/interaction.rs:226 src/library/lightbox/widgets.rs:344
 msgid "Raw"
 msgstr "रॉ"
 
-#: src/library/lightbox/interaction.rs:228 src/library/lightbox/widgets.rs:345
+#: src/library/lightbox/interaction.rs:228 src/library/lightbox/widgets.rs:346
 msgid "Prev"
 msgstr "पिछला"
 
@@ -3258,10 +3835,6 @@ msgstr "केवल Immich पर"
 #, rust-format
 msgid "Created: {date}"
 msgstr "निर्मित: {date}"
-
-#: src/library/lightbox/live.rs:16
-msgid "Live"
-msgstr "लाइव"
 
 #: src/library/lightbox/live.rs:19
 msgid "Play motion (Space)"
@@ -3312,7 +3885,7 @@ msgstr "सभी टेक्स्ट कॉपी करें"
 msgid "Hide recognized text (T)"
 msgstr "पहचाना गया टेक्स्ट छिपाएँ (T)"
 
-#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:352
+#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:353
 msgid "Show recognized text (T)"
 msgstr "पहचाना गया टेक्स्ट दिखाएँ (T)"
 
@@ -3358,12 +3931,6 @@ msgid_plural "{n} months"
 msgstr[0] "{n} महीना"
 msgstr[1] "{n} महीने"
 
-#: src/library/lightbox/rating.rs:28 src/library/search_filters/choices.rs:134
-#: src/library/search_view.rs:162 src/settings_window/library.rs:237
-#: src/settings_window/queue_inspector.rs:43
-msgid "Clear"
-msgstr "साफ़ करें"
-
 #: src/library/lightbox/rating.rs:33
 msgid "Rating"
 msgstr "रेटिंग"
@@ -3373,11 +3940,11 @@ msgstr "रेटिंग"
 msgid "Pause (Space)"
 msgstr "रोकें (Space)"
 
-#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:150
+#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:151
 msgid "Previous (Left)"
 msgstr "पिछला (Left)"
 
-#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:151
+#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:152
 msgid "Next (Right)"
 msgstr "अगला (Right)"
 
@@ -3499,59 +4066,59 @@ msgstr[1] "{n} फ़ोटो स्टैक की गईं"
 msgid "The video file is no longer on disk."
 msgstr "वीडियो फ़ाइल अब डिस्क पर मौजूद नहीं है।"
 
-#: src/library/lightbox/widgets.rs:142
+#: src/library/lightbox/widgets.rs:143
 msgid "Back to library"
 msgstr "लाइब्रेरी पर वापस जाएँ"
 
-#: src/library/lightbox/widgets.rs:154
+#: src/library/lightbox/widgets.rs:155
 msgid "Toggle details (I)"
 msgstr "विवरण टॉगल करें (I)"
 
-#: src/library/lightbox/widgets.rs:161
+#: src/library/lightbox/widgets.rs:162
 msgid "More (Shift+F10)"
 msgstr "अधिक (Shift+F10)"
 
-#: src/library/lightbox/widgets.rs:242
+#: src/library/lightbox/widgets.rs:243
 msgid "Preview unavailable"
 msgstr "पूर्वावलोकन अनुपलब्ध है"
 
-#: src/library/lightbox/widgets.rs:252
+#: src/library/lightbox/widgets.rs:253
 msgid "Open in external app"
 msgstr "बाहरी ऐप में खोलें"
 
-#: src/library/lightbox/widgets.rs:286
+#: src/library/lightbox/widgets.rs:287
 msgid "Play video (Space)"
 msgstr "वीडियो चलाएँ (Space)"
 
-#: src/library/lightbox/widgets.rs:297
+#: src/library/lightbox/widgets.rs:298
 msgid "Download asset"
 msgstr "एसेट डाउनलोड करें"
 
-#: src/library/lightbox/widgets.rs:298
+#: src/library/lightbox/widgets.rs:299
 msgid "Open with…"
 msgstr "इसके साथ खोलें…"
 
-#: src/library/lightbox/widgets.rs:299
+#: src/library/lightbox/widgets.rs:300
 msgid "Move to trash (Delete)"
 msgstr "ट्रैश में भेजें (Delete)"
 
-#: src/library/lightbox/widgets.rs:347
+#: src/library/lightbox/widgets.rs:348
 msgid "Toggle preview vs original full-resolution image"
 msgstr "पूर्वावलोकन बनाम मूल पूर्ण-रिज़ॉल्यूशन छवि टॉगल करें"
 
-#: src/library/lightbox/widgets.rs:359
+#: src/library/lightbox/widgets.rs:360
 msgid "Zoom out (Ctrl+-)"
 msgstr "ज़ूम आउट (Ctrl+-)"
 
-#: src/library/lightbox/widgets.rs:360
+#: src/library/lightbox/widgets.rs:361
 msgid "Zoom in (Ctrl++)"
 msgstr "ज़ूम इन (Ctrl++)"
 
-#: src/library/lightbox/widgets.rs:363
+#: src/library/lightbox/widgets.rs:364
 msgid "Reset zoom (Ctrl+0)"
 msgstr "ज़ूम रीसेट करें (Ctrl+0)"
 
-#: src/library/lightbox/widgets.rs:452
+#: src/library/lightbox/widgets.rs:456
 msgid "Loading details…"
 msgstr "विवरण लोड हो रहा है…"
 
@@ -3970,43 +4537,116 @@ msgstr "याद अपडेट नहीं हो सकी"
 msgid "Couldn't delete memory"
 msgstr "याद हटाई नहीं जा सकी"
 
-#: src/library/mod.rs:414
+#: src/library/mod.rs:420
 msgid "Drop files to upload"
 msgstr "अपलोड करने के लिए फ़ाइलें यहाँ छोड़ें"
 
-#: src/library/navigation.rs:202 src/library/sidebar/rows.rs:90
+#: src/library/navigation.rs:203 src/library/sidebar/rows.rs:91
 msgid "Shared Albums"
 msgstr "साझा एल्बम"
 
-#: src/library/navigation.rs:207 src/library/shortcuts_dialog.rs:65
-#: src/library/sidebar/rows.rs:102
+#: src/library/navigation.rs:208 src/library/shortcuts_dialog.rs:65
+#: src/library/sidebar/rows.rs:103
 msgid "Sharing"
 msgstr "साझाकरण"
 
-#: src/library/navigation.rs:208 src/library/search_panel.rs:77
+#: src/library/navigation.rs:209 src/library/search_panel.rs:77
 #: src/library/search_view.rs:166 src/library/shortcuts_dialog.rs:33
-#: src/library/sidebar/rows.rs:60
+#: src/library/sidebar/rows.rs:61
 msgid "Search"
 msgstr "खोजें"
 
-#: src/library/navigation.rs:210 src/library/sidebar/rows.rs:138
+#: src/library/navigation.rs:211 src/library/sidebar/rows.rs:139
 msgid "Duplicates"
 msgstr "डुप्लिकेट"
 
-#: src/library/people_view.rs:119
+#: src/library/navigation.rs:213 src/library/sidebar/rows.rs:163
+#: src/library/workflows_view.rs:41
+msgid "Workflows"
+msgstr "वर्कफ़्लो"
+
+#: src/library/people_share_dialog.rs:60
+#, rust-format
+msgid "Share {name}"
+msgstr "{name} साझा करें"
+
+#: src/library/people_share_dialog.rs:64
+#, rust-format
+msgid "Share {n} Person"
+msgid_plural "Share {n} People"
+msgstr[0] "{n} व्यक्ति साझा करें"
+msgstr[1] "{n} व्यक्ति साझा करें"
+
+#: src/library/people_share_dialog.rs:75
+msgid "Access"
+msgstr "पहुँच"
+
+#: src/library/people_share_dialog.rs:77 src/library/people_share_dialog.rs:326
+msgid "Read"
+msgstr "पढ़ें"
+
+#: src/library/people_share_dialog.rs:78 src/library/people_share_dialog.rs:327
+msgid "Write"
+msgstr "लिखें"
+
+#: src/library/people_share_dialog.rs:86
+msgid "Currently Shared With"
+msgstr "वर्तमान में साझा किया गया"
+
+#: src/library/people_share_dialog.rs:93
+#: src/library/sharing_view/people_sharing.rs:397
+msgid "Loading users…"
+msgstr "उपयोगकर्ता लोड हो रहे हैं…"
+
+#: src/library/people_share_dialog.rs:156 src/library/sharing_view.rs:389
+msgid "Share"
+msgstr "साझा करें"
+
+#: src/library/people_share_dialog.rs:203
+msgid "Sharing people requires Immich v4 or newer."
+msgstr "लोगों को साझा करने के लिए Immich v4 या नया आवश्यक है।"
+
+#: src/library/people_share_dialog.rs:231
+#: src/library/sharing_view/people_sharing.rs:159
+msgid "Revoke access"
+msgstr "पहुँच रद्द करें"
+
+#: src/library/people_share_dialog.rs:247
+#: src/library/sharing_view/people_sharing.rs:174
+msgid "Could Not Revoke Access"
+msgstr "पहुँच रद्द नहीं की जा सकी"
+
+#: src/library/people_share_dialog.rs:266
+msgid "No other users found. Listing users needs the 'user.read' permission."
+msgstr "कोई अन्य उपयोगकर्ता नहीं मिला। सूची के लिए 'user.read' अनुमति चाहिए।"
+
+#: src/library/people_share_dialog.rs:268 src/library/people_view.rs:188
+#: src/library/sharing_view.rs:331
+msgid "No one matches your search."
+msgstr "आपकी खोज से कोई मेल नहीं खाता।"
+
+#: src/library/people_share_dialog.rs:317
+msgid "People shared"
+msgstr "लोग साझा किए गए"
+
+#: src/library/people_share_dialog.rs:319
+msgid "Could Not Share People"
+msgstr "लोग साझा नहीं किए जा सके"
+
+#: src/library/people_view.rs:118
 msgid "Hide hidden people"
 msgstr "छिपे हुए लोग छिपाएँ"
 
-#: src/library/people_view.rs:121 src/library/people_view/bulk.rs:155
+#: src/library/people_view.rs:120 src/library/people_view/bulk.rs:169
 msgid "Show hidden people"
 msgstr "छिपे हुए लोग दिखाएँ"
 
-#: src/library/people_view.rs:135 src/library/people_view/bulk.rs:121
+#: src/library/people_view.rs:134 src/library/people_view/bulk.rs:135
 msgid "Hide unnamed people"
 msgstr "बिना नाम वाले लोग छिपाएँ"
 
-#: src/library/people_view.rs:137 src/library/people_view/bulk.rs:111
-#: src/library/people_view/bulk.rs:123
+#: src/library/people_view.rs:136 src/library/people_view/bulk.rs:125
+#: src/library/people_view/bulk.rs:137
 msgid "Show unnamed people"
 msgstr "बिना नाम वाले लोग दिखाएँ"
 
@@ -4026,19 +4666,15 @@ msgstr "जब Immich आपकी फ़ोटो में चेहरों 
 msgid "No Matches"
 msgstr "कोई मेल नहीं मिला"
 
-#: src/library/people_view.rs:188 src/library/sharing_view.rs:323
-msgid "No one matches your search."
-msgstr "आपकी खोज से कोई मेल नहीं खाता।"
-
 #: src/library/people_view.rs:357
 msgid "Add Name…"
 msgstr "नाम जोड़ें…"
 
-#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:44
+#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:51
 msgid "Unhide"
 msgstr "अनहाइड करें"
 
-#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:40
+#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:47
 msgid "Hide"
 msgstr "छिपाएँ"
 
@@ -4050,55 +4686,55 @@ msgstr "जन्मदिन सेट करें…"
 msgid "Merge People…"
 msgstr "लोगों को मिलाएँ…"
 
-#: src/library/people_view.rs:412
+#: src/library/people_view.rs:418
 msgid "Could Not Update Person"
 msgstr "व्यक्ति को अपडेट नहीं किया जा सका"
 
-#: src/library/people_view.rs:459
+#: src/library/people_view.rs:465
 msgid "Add Name"
 msgstr "नाम जोड़ें"
 
-#: src/library/people_view.rs:461
+#: src/library/people_view.rs:467
 msgid "Rename Person"
 msgstr "व्यक्ति का नाम बदलें"
 
-#: src/library/people_view.rs:463
+#: src/library/people_view.rs:469
 msgid "This name is used in search and on the People page."
 msgstr "इस नाम का उपयोग खोज में और 'लोग' पृष्ठ पर किया जाता है।"
 
-#: src/library/people_view.rs:486
-msgid "Set Birthday"
-msgstr "जन्मदिन सेट करें"
-
-#: src/library/people_view.rs:488
-#, rust-format
-msgid "Immich shows {name}'s age on photos."
-msgstr "Immich फ़ोटो पर {name} की उम्र दिखाता है।"
-
-#: src/library/people_view/bulk.rs:49 src/library/window_layout/bulk_bar.rs:256
+#: src/library/people_view/bulk.rs:56 src/library/window_layout/bulk_bar.rs:256
 msgid "Clear selection"
 msgstr "चयन साफ़ करें"
 
-#: src/library/people_view/bulk.rs:148 src/library/person_merge_dialog.rs:67
+#: src/library/people_view/bulk.rs:162 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "लोगों को खोजें"
 
-#: src/library/people_view/bulk.rs:159
+#: src/library/people_view/bulk.rs:173
 msgid "Select people"
 msgstr "लोग चुनें"
 
-#: src/library/people_view/bulk.rs:182 src/library/shortcuts_dialog.rs:61
-#: src/library/sidebar/rows.rs:108 src/library/source_header.rs:312
+#: src/library/people_view/bulk.rs:196 src/library/shortcuts_dialog.rs:61
+#: src/library/sidebar/rows.rs:109 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "पसंदीदा"
 
-#: src/library/people_view/bulk.rs:185
+#: src/library/people_view/bulk.rs:199
 msgid "Sort people"
 msgstr "लोगों को क्रमबद्ध करें"
 
-#: src/library/people_view/bulk.rs:279
+#: src/library/people_view/bulk.rs:317
 msgid "Could Not Update People"
 msgstr "लोगों को अपडेट नहीं किया जा सका"
+
+#: src/library/people_view/bulk.rs:341
+msgid "Set Birthday"
+msgstr "जन्मदिन सेट करें"
+
+#: src/library/people_view/bulk.rs:343
+#, rust-format
+msgid "Immich shows {name}'s age on photos."
+msgstr "Immich फ़ोटो पर {name} की उम्र दिखाता है।"
 
 #: src/library/person_merge_dialog.rs:47 src/library/person_merge_dialog.rs:157
 msgid "Merge"
@@ -4466,10 +5102,6 @@ msgstr "सर्वर आँकड़े"
 msgid "Videos"
 msgstr "वीडियो"
 
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
-msgid "Storage"
-msgstr "संग्रहण"
-
 #: src/library/server_stats_dialog.rs:113
 msgid "By user"
 msgstr "उपयोगकर्ता अनुसार"
@@ -4544,10 +5176,6 @@ msgstr "समाप्ति"
 #: src/library/shared_link_dialog.rs:124
 msgid "Password (leave empty to keep)"
 msgstr "पासवर्ड (वर्तमान रखने के लिए खाली छोड़ें)"
-
-#: src/library/shared_link_dialog.rs:126
-msgid "Password (optional)"
-msgstr "पासवर्ड (वैकल्पिक)"
 
 #: src/library/shared_link_dialog.rs:130
 msgid "Allow downloads"
@@ -4714,10 +5342,6 @@ msgstr "साझा लिंक लोड नहीं किए जा सक
 msgid "Photos…"
 msgstr "फ़ोटो…"
 
-#: src/library/shared_links_view.rs:215
-msgid "Edit…"
-msgstr "संपादित करें…"
-
 #: src/library/shared_links_view.rs:311
 msgid "Show QR code"
 msgstr "QR कोड दिखाएँ"
@@ -4753,7 +5377,7 @@ msgid "Never expires"
 msgstr "कभी समाप्त नहीं होता"
 
 #: src/library/shared_links_view.rs:414 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:414
+#: src/library/window_layout.rs:419
 msgid "Upload"
 msgstr "अपलोड"
 
@@ -4765,23 +5389,23 @@ msgstr "Exif"
 msgid "Password"
 msgstr "पासवर्ड"
 
-#: src/library/sharing_view.rs:29
+#: src/library/sharing_view.rs:32
 msgid "Add partner"
 msgstr "पार्टनर जोड़ें"
 
-#: src/library/sharing_view.rs:34
+#: src/library/sharing_view.rs:37
 msgid "You Share With"
 msgstr "आप इनके साथ साझा करते हैं"
 
-#: src/library/sharing_view.rs:35
+#: src/library/sharing_view.rs:38
 msgid "Partners can see all your photos and videos."
 msgstr "पार्टनर आपकी सभी फ़ोटो और वीडियो देख सकते हैं।"
 
-#: src/library/sharing_view.rs:39
+#: src/library/sharing_view.rs:42
 msgid "Sharing With You"
 msgstr "आपके साथ साझा कर रहे हैं"
 
-#: src/library/sharing_view.rs:41
+#: src/library/sharing_view.rs:44
 msgid ""
 "People who added you as a partner. Switch one on to see their photos in "
 "Photos."
@@ -4789,79 +5413,186 @@ msgstr ""
 "वे लोग जिन्होंने आपको पार्टनर के रूप में जोड़ा है। 'फ़ोटो' में उनकी फ़ोटो देखने के लिए एक चालू "
 "करें।"
 
-#: src/library/sharing_view.rs:94
+#: src/library/sharing_view.rs:102
 msgid "Could Not Load Partners"
 msgstr "पार्टनर लोड नहीं किए जा सके"
 
-#: src/library/sharing_view.rs:117
+#: src/library/sharing_view.rs:125
 msgid "Use + to share your library with someone."
 msgstr "किसी के साथ अपनी लाइब्रेरी साझा करने के लिए + का उपयोग करें।"
 
-#: src/library/sharing_view.rs:127
+#: src/library/sharing_view.rs:135
 msgid "No one is sharing with you."
 msgstr "कोई भी आपके साथ साझा नहीं कर रहा है।"
 
-#: src/library/sharing_view.rs:169
+#: src/library/sharing_view.rs:177
 msgid "Show in Photos"
 msgstr "फ़ोटो में दिखाएँ"
 
-#: src/library/sharing_view.rs:179
+#: src/library/sharing_view.rs:187
 msgid "Could Not Change Partner"
 msgstr "पार्टनर बदला नहीं जा सका"
 
-#: src/library/sharing_view.rs:203
+#: src/library/sharing_view.rs:211
 msgid "Stop sharing"
 msgstr "साझा करना बंद करें"
 
-#: src/library/sharing_view.rs:214
+#: src/library/sharing_view.rs:222
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "{name} के साथ साझा करना बंद करें?"
 
-#: src/library/sharing_view.rs:217
+#: src/library/sharing_view.rs:225
 msgid "They'll no longer see your photos and videos."
 msgstr "वे अब आपकी फ़ोटो और वीडियो नहीं देख पाएंगे।"
 
-#: src/library/sharing_view.rs:218
+#: src/library/sharing_view.rs:226
 msgid "Stop Sharing"
 msgstr "साझा करना बंद करें"
 
-#: src/library/sharing_view.rs:222
+#: src/library/sharing_view.rs:230
 msgid "Could Not Remove Partner"
 msgstr "पार्टनर हटाया नहीं जा सका"
 
-#: src/library/sharing_view.rs:279
+#: src/library/sharing_view.rs:287
 msgid "Loading people…"
 msgstr "लोग लोड हो रहे हैं…"
 
-#: src/library/sharing_view.rs:321
+#: src/library/sharing_view.rs:329
 msgid "No other people found. Listing people needs the 'user.read' permission."
 msgstr ""
 "कोई अन्य लोग नहीं मिले। लोगों को सूचीबद्ध करने के लिए 'user.read' अनुमति आवश्यक है।"
 
-#: src/library/sharing_view.rs:354
+#: src/library/sharing_view.rs:362
 msgid "Add Partner"
 msgstr "पार्टनर जोड़ें"
 
-#: src/library/sharing_view.rs:377
+#: src/library/sharing_view.rs:385
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "{name} के साथ अपनी लाइब्रेरी साझा करें?"
 
-#: src/library/sharing_view.rs:378
+#: src/library/sharing_view.rs:386
 msgid ""
 "They'll be able to see all your photos and videos. You can stop sharing at "
 "any time."
 msgstr ""
 "वे आपकी सभी फ़ोटो और वीडियो देख सकेंगे। आप किसी भी समय साझा करना बंद कर सकते हैं।"
 
-#: src/library/sharing_view.rs:381
-msgid "Share"
-msgstr "साझा करें"
-
-#: src/library/sharing_view.rs:388
+#: src/library/sharing_view.rs:396
 msgid "Could Not Add Partner"
 msgstr "पार्टनर जोड़ा नहीं जा सका"
+
+#: src/library/sharing_view/people_sharing.rs:33
+msgid "Shared People"
+msgstr "साझा किए गए लोग"
+
+#: src/library/sharing_view/people_sharing.rs:34
+msgid "People shared between you and other users."
+msgstr "आपके और अन्य उपयोगकर्ताओं के बीच साझा किए गए लोग।"
+
+#: src/library/sharing_view/people_sharing.rs:39
+msgid "Invite user to group"
+msgstr "उपयोगकर्ता को समूह में आमंत्रित करें"
+
+#: src/library/sharing_view/people_sharing.rs:44
+msgid "People Group"
+msgstr "लोगों का समूह"
+
+#: src/library/sharing_view/people_sharing.rs:46
+msgid "Users who share face recognition clustering with you."
+msgstr "उपयोगकर्ता जो आपके साथ चेहरा पहचान क्लस्टरिंग साझा करते हैं।"
+
+#: src/library/sharing_view/people_sharing.rs:138
+#, rust-format
+msgid "Shared with {name}"
+msgstr "{name} के साथ साझा किया गया"
+
+#: src/library/sharing_view/people_sharing.rs:148
+#, rust-format
+msgid "Shared by {name}"
+msgstr "{name} द्वारा साझा किया गया"
+
+#: src/library/sharing_view/people_sharing.rs:248
+msgid "Group Invitation"
+msgstr "समूह आमंत्रण"
+
+#: src/library/sharing_view/people_sharing.rs:253
+msgid "Accept"
+msgstr "स्वीकार करें"
+
+#: src/library/sharing_view/people_sharing.rs:258
+msgid "Decline"
+msgstr "अस्वीकार करें"
+
+#: src/library/sharing_view/people_sharing.rs:268
+msgid "Could Not Join Group"
+msgstr "समूह में शामिल नहीं हो सके"
+
+#: src/library/sharing_view/people_sharing.rs:278
+msgid "Could Not Decline Invitation"
+msgstr "आमंत्रण अस्वीकार नहीं किया जा सका"
+
+#: src/library/sharing_view/people_sharing.rs:292
+msgid "Pending Invitation"
+msgstr "लंबित आमंत्रण"
+
+#: src/library/sharing_view/people_sharing.rs:298
+msgid "Cancel invitation"
+msgstr "आमंत्रण रद्द करें"
+
+#: src/library/sharing_view/people_sharing.rs:308
+msgid "Could Not Cancel Invitation"
+msgstr "आमंत्रण रद्द नहीं किया जा सका"
+
+#: src/library/sharing_view/people_sharing.rs:322
+msgid "Regenerate People"
+msgstr "लोग फिर से बनाएँ"
+
+#: src/library/sharing_view/people_sharing.rs:331
+msgid "People regeneration queued"
+msgstr "लोगों को फिर से बनाना कतार में है"
+
+#: src/library/sharing_view/people_sharing.rs:333
+msgid "Could Not Regenerate People"
+msgstr "लोग फिर से नहीं बनाए जा सके"
+
+#: src/library/sharing_view/people_sharing.rs:348
+#: src/library/sharing_view/people_sharing.rs:358
+msgid "Leave Group"
+msgstr "समूह छोड़ें"
+
+#: src/library/sharing_view/people_sharing.rs:356
+msgid "Leave People Group?"
+msgstr "लोगों का समूह छोड़ें?"
+
+#: src/library/sharing_view/people_sharing.rs:357
+msgid "You will move into a new face clustering group of your own."
+msgstr "आप अपने एक नए चेहरा क्लस्टरिंग समूह में चले जाएँगे।"
+
+#: src/library/sharing_view/people_sharing.rs:365
+msgid "Could Not Leave Group"
+msgstr "समूह छोड़ा नहीं जा सका"
+
+#: src/library/sharing_view/people_sharing.rs:420
+msgid "Invite to People Group"
+msgstr "लोगों के समूह में आमंत्रित करें"
+
+#: src/library/sharing_view/people_sharing.rs:428
+msgid "Could not load users."
+msgstr "उपयोगकर्ता लोड नहीं हो सके।"
+
+#: src/library/sharing_view/people_sharing.rs:433
+msgid "No users available to invite."
+msgstr "आमंत्रित करने के लिए कोई उपयोगकर्ता नहीं है।"
+
+#: src/library/sharing_view/people_sharing.rs:449
+msgid "Invite"
+msgstr "आमंत्रित करें"
+
+#: src/library/sharing_view/people_sharing.rs:477
+msgid "Could Not Send Invitation"
+msgstr "आमंत्रण भेजा नहीं जा सका"
 
 #: src/library/shortcuts_dialog.rs:29
 msgid "Show keyboard shortcuts"
@@ -4875,7 +5606,7 @@ msgstr "सेटिंग्स खोलें"
 msgid "Toggle sidebar"
 msgstr "साइडबार टॉगल करें"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:329
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:330
 msgid "Refresh"
 msgstr "रीफ़्रेश करें"
 
@@ -5256,107 +5987,111 @@ msgstr "ब्राउज़ करें"
 msgid "Utilities"
 msgstr "उपयोगिताएँ"
 
-#: src/library/sidebar/rows.rs:43
+#: src/library/sidebar/rows.rs:44
 msgid "Timeline of every photo and video"
 msgstr "प्रत्येक तस्वीर और वीडियो की टाइमलाइन"
 
-#: src/library/sidebar/rows.rs:49
+#: src/library/sidebar/rows.rs:50
 msgid "Ordered by when they were added"
 msgstr "जोड़ने के समय के अनुसार क्रमबद्ध"
 
-#: src/library/sidebar/rows.rs:55
+#: src/library/sidebar/rows.rs:56
 msgid "On this day and saved memories"
 msgstr "आज के दिन और सहेजी गई यादें"
 
-#: src/library/sidebar/rows.rs:61
+#: src/library/sidebar/rows.rs:62
 msgid "Find photos, videos, and text"
 msgstr "तस्वीरें, वीडियो और पाठ ढूँढें"
 
-#: src/library/sidebar/rows.rs:67
+#: src/library/sidebar/rows.rs:68
 msgid "People, places, and things"
 msgstr "लोग, स्थान और चीज़ें"
 
-#: src/library/sidebar/rows.rs:73
+#: src/library/sidebar/rows.rs:74
 msgid "Photos by where they were taken"
 msgstr "स्थान के आधार पर तस्वीरें"
 
-#: src/library/sidebar/rows.rs:79
+#: src/library/sidebar/rows.rs:80
 msgid "Faces Immich has recognized"
 msgstr "Immich द्वारा पहचाने गए चेहरे"
 
-#: src/library/sidebar/rows.rs:85
+#: src/library/sidebar/rows.rs:86
 msgid "Recent, owned, and shared"
 msgstr "हाल की, अपनी और साझा की गई"
 
-#: src/library/sidebar/rows.rs:91
+#: src/library/sidebar/rows.rs:92
 msgid "Shared with you and by you"
 msgstr "आपके साथ और आपके द्वारा साझा की गई"
 
-#: src/library/sidebar/rows.rs:97
+#: src/library/sidebar/rows.rs:98
 msgid "Public links you've created"
 msgstr "आपके द्वारा बनाए गए सार्वजनिक लिंक"
 
-#: src/library/sidebar/rows.rs:103
+#: src/library/sidebar/rows.rs:104
 msgid "Partners who share libraries"
 msgstr "लाइब्रेरी साझा करने वाले पार्टनर"
 
-#: src/library/sidebar/rows.rs:109
+#: src/library/sidebar/rows.rs:110
 msgid "Photos and videos you've marked"
 msgstr "तस्वीरें और वीडियो जिन्हें आपने चिह्नित किया है"
 
-#: src/library/sidebar/rows.rs:115
+#: src/library/sidebar/rows.rs:116
 msgid "Browse and organize tags"
 msgstr "टैग ब्राउज़ और व्यवस्थित करें"
 
-#: src/library/sidebar/rows.rs:121
+#: src/library/sidebar/rows.rs:122
 msgid "Browse by folder on the server"
 msgstr "सर्वर पर फ़ोल्डर के अनुसार ब्राउज़ करें"
 
-#: src/library/sidebar/rows.rs:127
+#: src/library/sidebar/rows.rs:128
 msgid "Hidden from Photos"
 msgstr "तस्वीरों से छिपा हुआ"
 
-#: src/library/sidebar/rows.rs:133
+#: src/library/sidebar/rows.rs:134
 msgid "Restore or permanently delete"
 msgstr "पुनर्स्थापित करें या स्थायी रूप से हटाएँ"
 
-#: src/library/sidebar/rows.rs:139
+#: src/library/sidebar/rows.rs:140
 msgid "Photos Immich found more than once"
 msgstr "तस्वीरें जो Immich को एक से अधिक बार मिलीं"
 
-#: src/library/sidebar/rows.rs:144 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:145 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "बड़ी फ़ाइलें"
 
-#: src/library/sidebar/rows.rs:145
+#: src/library/sidebar/rows.rs:146
 msgid "The photos and videos taking the most space"
 msgstr "सबसे अधिक जगह लेने वाली तस्वीरें और वीडियो"
 
-#: src/library/sidebar/rows.rs:150 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:151 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "स्थान मौजूद नहीं"
 
-#: src/library/sidebar/rows.rs:151
+#: src/library/sidebar/rows.rs:152
 msgid "Photos and videos without a place"
 msgstr "स्थान के बिना तस्वीरें और वीडियो"
 
-#: src/library/sidebar/rows.rs:156 src/library/source_header.rs:301
+#: src/library/sidebar/rows.rs:157 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "असामान्य तारीखें"
 
-#: src/library/sidebar/rows.rs:157
+#: src/library/sidebar/rows.rs:158
 msgid "Dated in the future, or too long ago"
 msgstr "भविष्य की तारीख या बहुत पहले की तारीख"
+
+#: src/library/sidebar/rows.rs:164
+msgid "Automate actions on photos and videos"
+msgstr "फ़ोटो और वीडियो पर क्रियाएँ स्वचालित करें"
 
 #: src/library/source_header.rs:77
 msgid "Play Slideshow"
 msgstr "स्लाइडशो चलाएँ"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:450
+#: src/library/source_header.rs:173 src/library/window_layout.rs:455
 msgid "Library data unavailable"
 msgstr "लाइब्रेरी डेटा अनुपलब्ध"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:451
+#: src/library/source_header.rs:174 src/library/window_layout.rs:456
 msgid "Could not load library assets"
 msgstr "लाइब्रेरी एसेट लोड नहीं किए जा सके"
 
@@ -5439,7 +6174,7 @@ msgid "Upload to album"
 msgstr "एल्बम में अपलोड करें"
 
 #: src/library/source_loading.rs:55 src/library/upload_picker.rs:32
-#: src/library/window_layout.rs:423
+#: src/library/window_layout.rs:428
 msgid "Upload to library"
 msgstr "लाइब्रेरी में अपलोड करें"
 
@@ -5969,7 +6704,7 @@ msgstr "GStreamer GTK 4 वीडियो सिंक (gst-plugin-gtk4) इं
 msgid "Audio"
 msgstr "ऑडियो"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:142
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:141
 msgid "Off"
 msgstr "बंद"
 
@@ -5981,81 +6716,81 @@ msgstr "उपशीर्षक"
 msgid "Mimick Library"
 msgstr "Mimick लाइब्रेरी"
 
-#: src/library/window_layout.rs:281
+#: src/library/window_layout.rs:282
 msgid "Toggle sidebar (F9)"
 msgstr "साइडबार टॉगल करें (F9)"
 
-#: src/library/window_layout.rs:285
+#: src/library/window_layout.rs:286
 msgid "Back (Alt+Left)"
 msgstr "पीछे (Alt+Left)"
 
-#: src/library/window_layout.rs:290
+#: src/library/window_layout.rs:291
 msgid "Menu"
 msgstr "मेनू"
 
-#: src/library/window_layout.rs:298
+#: src/library/window_layout.rs:299
 msgid "Search (Ctrl+K)"
 msgstr "खोजें (Ctrl+K)"
 
-#: src/library/window_layout.rs:304
+#: src/library/window_layout.rs:305
 msgid "Select assets (Esc to exit)"
 msgstr "एसेट चुनें (बाहर निकलने के लिए Esc)"
 
-#: src/library/window_layout.rs:334 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:339 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "कतार निरीक्षक"
 
-#: src/library/window_layout.rs:337 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:73
 msgid "Settings"
 msgstr "सेटिंग्स"
 
-#: src/library/window_layout.rs:338
+#: src/library/window_layout.rs:343
 msgid "Keyboard Shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
 
-#: src/library/window_layout.rs:339 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:344 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Mimick के बारे में"
 
-#: src/library/window_layout.rs:394
+#: src/library/window_layout.rs:399
 msgid "Remote"
 msgstr "रिमोट"
 
-#: src/library/window_layout.rs:395
+#: src/library/window_layout.rs:400
 msgid "Local"
 msgstr "स्थानीय"
 
-#: src/library/window_layout.rs:396
+#: src/library/window_layout.rs:401
 msgid "Unified"
 msgstr "एकीकृत"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:404
 msgid "Asset source"
 msgstr "एसेट स्रोत"
 
-#: src/library/window_layout.rs:416
+#: src/library/window_layout.rs:421
 msgid "Paste from Clipboard"
 msgstr "क्लिपबोर्ड से चिपकाएँ"
 
-#: src/library/window_layout.rs:424
+#: src/library/window_layout.rs:429
 msgid "More ways to upload"
 msgstr "अपलोड करने के अन्य तरीके"
 
-#: src/library/window_layout.rs:445
+#: src/library/window_layout.rs:450
 msgid "Nothing to show"
 msgstr "दिखाने के लिए कुछ नहीं है"
 
-#: src/library/window_layout.rs:446
+#: src/library/window_layout.rs:451
 msgid "No assets match the current view"
 msgstr "वर्तमान दृश्य से कोई भी एसेट मेल नहीं खाता"
 
-#: src/library/window_layout.rs:501
+#: src/library/window_layout.rs:506
 #: src/settings_window/watch_folders/rules_dialog.rs:238
 msgid "Sync"
 msgstr "सिंक"
 
-#: src/library/window_layout.rs:507
+#: src/library/window_layout.rs:512
 msgid "Link"
 msgstr "लिंक"
 
@@ -6106,6 +6841,195 @@ msgstr "चयनित साझा करें"
 #: src/library/window_layout/responsive.rs:173
 msgid "Sync…"
 msgstr "सिंक…"
+
+#: src/library/workflows_view.rs:36
+msgid "New workflow"
+msgstr "नया वर्कफ़्लो"
+
+#: src/library/workflows_view.rs:43
+msgid "Automate actions when photos are created or updated."
+msgstr "फ़ोटो बनने या अपडेट होने पर क्रियाएँ स्वचालित करें।"
+
+#: src/library/workflows_view.rs:136
+msgid "Could Not Load Workflows"
+msgstr "वर्कफ़्लो लोड नहीं हो सके"
+
+#: src/library/workflows_view.rs:149
+msgid "No Workflows"
+msgstr "कोई वर्कफ़्लो नहीं"
+
+#: src/library/workflows_view.rs:151
+msgid "Use + to create a workflow."
+msgstr "वर्कफ़्लो बनाने के लिए + का उपयोग करें।"
+
+#: src/library/workflows_view.rs:173
+#, rust-format
+msgid "{n} step"
+msgid_plural "{n} steps"
+msgstr[0] "{n} चरण"
+msgstr[1] "{n} चरण"
+
+#: src/library/workflows_view.rs:187 src/library/workflows_view.rs:291
+#: src/library/workflows_view/logs.rs:82
+msgid "Untitled Workflow"
+msgstr "बेनाम वर्कफ़्लो"
+
+#: src/library/workflows_view.rs:204
+msgid "Enable workflow"
+msgstr "वर्कफ़्लो सक्षम करें"
+
+#: src/library/workflows_view.rs:220
+msgid "Could Not Update Workflow"
+msgstr "वर्कफ़्लो अपडेट नहीं हो सका"
+
+#: src/library/workflows_view.rs:237
+msgid "Workflow options"
+msgstr "वर्कफ़्लो विकल्प"
+
+#: src/library/workflows_view.rs:253
+msgid "View Logs…"
+msgstr "लॉग देखें…"
+
+#: src/library/workflows_view.rs:257
+msgid "Copy Share JSON"
+msgstr "शेयर JSON कॉपी करें"
+
+#: src/library/workflows_view.rs:279
+msgid "Workflow JSON copied"
+msgstr "वर्कफ़्लो JSON कॉपी किया गया"
+
+#: src/library/workflows_view.rs:281
+msgid "Could Not Export Workflow"
+msgstr "वर्कफ़्लो निर्यात नहीं किया जा सका"
+
+#: src/library/workflows_view.rs:296
+msgid "This workflow will stop running and be removed."
+msgstr "यह वर्कफ़्लो चलना बंद कर देगा और हटा दिया जाएगा।"
+
+#: src/library/workflows_view.rs:308
+msgid "Could Not Delete Workflow"
+msgstr "वर्कफ़्लो हटाया नहीं जा सका"
+
+#: src/library/workflows_view/editor.rs:136
+msgid "Trigger"
+msgstr "ट्रिगर"
+
+#: src/library/workflows_view/editor.rs:141
+msgid "Enabled"
+msgstr "सक्षम"
+
+#: src/library/workflows_view/editor.rs:145
+msgid "Log runs"
+msgstr "रन लॉग करें"
+
+#: src/library/workflows_view/editor.rs:146
+msgid "Available on Immich v4 and newer"
+msgstr "Immich v4 और नए पर उपलब्ध"
+
+#: src/library/workflows_view/editor.rs:155
+msgid "Add step"
+msgstr "चरण जोड़ें"
+
+#: src/library/workflows_view/editor.rs:160
+msgid "Steps"
+msgstr "चरण"
+
+#: src/library/workflows_view/editor.rs:161
+msgid "Plugin method and optional JSON object config."
+msgstr "प्लगइन विधि और वैकल्पिक JSON ऑब्जेक्ट कॉन्फ़िगरेशन।"
+
+#: src/library/workflows_view/editor.rs:210
+msgid "Edit Workflow"
+msgstr "वर्कफ़्लो संपादित करें"
+
+#: src/library/workflows_view/editor.rs:212
+msgid "New Workflow"
+msgstr "नया वर्कफ़्लो"
+
+#: src/library/workflows_view/editor.rs:227
+msgid "Blank workflow"
+msgstr "खाली वर्कफ़्लो"
+
+#: src/library/workflows_view/editor.rs:231
+msgid "Template"
+msgstr "टेम्पलेट"
+
+#: src/library/workflows_view/editor.rs:317
+#, rust-format
+msgid "Step {n} needs a plugin method key."
+msgstr "चरण {n} के लिए प्लगइन विधि कुंजी आवश्यक है।"
+
+#: src/library/workflows_view/editor.rs:325
+#, rust-format
+msgid "Step {n} config is invalid: {err}"
+msgstr "चरण {n} कॉन्फ़िगरेशन अमान्य है: {err}"
+
+#: src/library/workflows_view/editor.rs:354
+msgid "Invalid Workflow"
+msgstr "अमान्य वर्कफ़्लो"
+
+#: src/library/workflows_view/editor.rs:385
+msgid "Could Not Save Workflow"
+msgstr "वर्कफ़्लो सहेजा नहीं जा सका"
+
+#: src/library/workflows_view/logs.rs:18
+msgid "Completed"
+msgstr "पूर्ण"
+
+#: src/library/workflows_view/logs.rs:19
+msgid "Halted"
+msgstr "रोका गया"
+
+#: src/library/workflows_view/logs.rs:20
+msgid "Error"
+msgstr "त्रुटि"
+
+#: src/library/workflows_view/logs.rs:30 src/library/workflows_view/logs.rs:107
+msgid "Loading logs…"
+msgstr "लॉग लोड हो रहे हैं…"
+
+#: src/library/workflows_view/logs.rs:84
+#, rust-format
+msgid "Logs — {name}"
+msgstr "लॉग — {name}"
+
+#: src/library/workflows_view/logs.rs:118
+msgid "No workflow runs recorded yet."
+msgstr "अभी तक कोई वर्कफ़्लो रन रिकॉर्ड नहीं हुआ है।"
+
+#: src/library/workflows_view/logs.rs:127
+msgid "Workflow logs require Immich v4 or newer."
+msgstr "वर्कफ़्लो लॉग के लिए Immich v4 या नया आवश्यक है।"
+
+#: src/library/workflows_view/logs.rs:131
+#, rust-format
+msgid "Could not load logs: {err}"
+msgstr "लॉग लोड नहीं हो सके: {err}"
+
+#: src/library/workflows_view/logs.rs:150
+#, rust-format
+msgid "Step {index}: {method}"
+msgstr "चरण {index}: {method}"
+
+#: src/library/workflows_view/step_row.rs:36
+msgid "Plugin method key"
+msgstr "प्लगइन विधि कुंजी"
+
+#: src/library/workflows_view/step_row.rs:42
+msgid "Enable step"
+msgstr "चरण सक्षम करें"
+
+#: src/library/workflows_view/step_row.rs:70
+msgid "Remove step"
+msgstr "चरण हटाएँ"
+
+#: src/library/workflows_view/step_row.rs:89
+msgid "Choose method…"
+msgstr "विधि चुनें…"
+
+#: src/library/workflows_view/step_row.rs:141
+msgid "Step config must be a JSON object or empty."
+msgstr "चरण कॉन्फ़िगरेशन JSON ऑब्जेक्ट या खाली होना चाहिए।"
 
 #: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:481
 msgid "Paused by user"
@@ -6507,14 +7431,6 @@ msgstr "अधिक स्पष्ट थंबनेल अधिक मे�
 msgid "Automatic"
 msgstr "स्वचालित"
 
-#: src/settings_window/library.rs:109
-msgid "Thumbnail"
-msgstr "थंबनेल"
-
-#: src/settings_window/library.rs:110
-msgid "Preview"
-msgstr "पूर्वावलोकन"
-
 #: src/settings_window/library.rs:111
 msgid "Full Size"
 msgstr "पूर्ण आकार"
@@ -6527,47 +7443,47 @@ msgstr "थंबनेल को टाइल्स में फ़िट क�
 msgid "Preview and Full Size thumbnails use far less memory."
 msgstr "पूर्वावलोकन और पूर्ण आकार के थंबनेल काफ़ी कम मेमोरी का उपयोग करते हैं।"
 
-#: src/settings_window/library.rs:135
+#: src/settings_window/library.rs:134
 msgid "Date Headings"
 msgstr "तारीख शीर्षक"
 
-#: src/settings_window/library.rs:137
+#: src/settings_window/library.rs:136
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr "तस्वीरों, एल्बमों और अन्य टाइमलाइनों में तस्वीरों के बीच तारीखें।"
 
-#: src/settings_window/library.rs:140
+#: src/settings_window/library.rs:139
 msgid "By Day"
 msgstr "दिन के अनुसार"
 
-#: src/settings_window/library.rs:141
+#: src/settings_window/library.rs:140
 msgid "By Month"
 msgstr "महीने के अनुसार"
 
-#: src/settings_window/library.rs:152
+#: src/settings_window/library.rs:151
 msgid "Grid Appearance"
 msgstr "ग्रिड रूप-रंग"
 
-#: src/settings_window/library.rs:154
+#: src/settings_window/library.rs:153
 msgid "Border Width"
 msgstr "किनारे की चौड़ाई"
 
-#: src/settings_window/library.rs:155
+#: src/settings_window/library.rs:154
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "तस्वीरों के बीच का अंतर, पिक्सेल में। किसी अंतर के लिए 0 नहीं।"
 
-#: src/settings_window/library.rs:161
+#: src/settings_window/library.rs:160
 msgid "Border Color"
 msgstr "किनारे का रंग"
 
-#: src/settings_window/library.rs:176
+#: src/settings_window/library.rs:175
 msgid "RAW Files"
 msgstr "RAW फ़ाइलें"
 
-#: src/settings_window/library.rs:178
+#: src/settings_window/library.rs:177
 msgid "Full RAW Decoding"
 msgstr "पूर्ण RAW डिकोडिंग"
 
-#: src/settings_window/library.rs:180
+#: src/settings_window/library.rs:179
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -6575,52 +7491,52 @@ msgstr ""
 "कैमरे द्वारा रिकॉर्ड किए गए प्रत्येक रंग के साथ सेंसर डेटा का उपयोग करता है, एम्बेडेड "
 "पूर्वावलोकन का नहीं। धीमा है, और अधिक मेमोरी का उपयोग करता है।"
 
-#: src/settings_window/library.rs:185
+#: src/settings_window/library.rs:184
 msgid "Keep Decoded RAW Files"
 msgstr "डिकोड की गई RAW फ़ाइलें रखें"
 
-#: src/settings_window/library.rs:186
+#: src/settings_window/library.rs:185
 msgid "Reopen instantly, using disk space."
 msgstr "डिस्क स्थान का उपयोग करके तुरंत फिर से खोलें।"
 
-#: src/settings_window/library.rs:205
+#: src/settings_window/library.rs:204
 msgid "Cache Limit (MB)"
 msgstr "कैश सीमा (MB)"
 
-#: src/settings_window/library.rs:206
+#: src/settings_window/library.rs:205
 msgid "Trimmed when Mimick starts."
 msgstr "Mimick शुरू होने पर छाँटा जाता है।"
 
-#: src/settings_window/library.rs:213
+#: src/settings_window/library.rs:212
 msgid "Memory Limit (MB)"
 msgstr "मेमोरी सीमा (MB)"
 
-#: src/settings_window/library.rs:214
+#: src/settings_window/library.rs:213
 msgid "At most half your RAM."
 msgstr "आपकी रैम का अधिकतम आधा।"
 
-#: src/settings_window/library.rs:241
+#: src/settings_window/library.rs:240
 msgid "Clear Cache"
 msgstr "कैश साफ़ करें"
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:242
 msgid "Free the space now. Thumbnails reload as you browse."
 msgstr "अभी स्थान खाली करें। जैसे-जैसे आप ब्राउज़ करते हैं थंबनेल पुनः लोड होते हैं।"
 
-#: src/settings_window/library.rs:256
+#: src/settings_window/library.rs:255
 msgid "Download Folder"
 msgstr "डाउनलोड फ़ोल्डर"
 
-#: src/settings_window/library.rs:257 src/settings_window/library.rs:266
+#: src/settings_window/library.rs:256 src/settings_window/library.rs:265
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "हर बार पूछें"
 
-#: src/settings_window/library.rs:261
+#: src/settings_window/library.rs:260
 msgid "Change…"
 msgstr "बदलें…"
 
-#: src/settings_window/library.rs:280
+#: src/settings_window/library.rs:279
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "{limit} में से {used} का उपयोग किया जा रहा है"
@@ -6813,10 +7729,6 @@ msgstr "अभी तक सेट अप नहीं किया गया"
 msgid "Connect Mimick to your Immich server to start."
 msgstr "शुरू करने के लिए Mimick को अपने Immich सर्वर से कनेक्ट करें।"
 
-#: src/settings_window/status_poll.rs:210
-msgid "Paused"
-msgstr "रोका गया"
-
 #: src/settings_window/status_poll.rs:228
 msgid "Can't Reach Immich"
 msgstr "Immich तक नहीं पहुँचा जा सकता"
@@ -6942,10 +7854,6 @@ msgstr "लाइब्रेरी अपलोड के लिए उपल�
 #: src/settings_window/watch_folders/rules_dialog.rs:245
 msgid "Deletions"
 msgstr "विलोपन"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:252
-msgid "Files"
-msgstr "फ़ाइलें"
 
 #: src/settings_window/watch_folders/rules_dialog.rs:280
 msgid "Delete from Immich Too"
@@ -7240,6 +8148,12 @@ msgstr "सेटिंग्स - सर्वर कनेक्शन और 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "सिंक स्थिति डैशबोर्ड के साथ स्थिति पृष्ठ"
+
+#, rust-format
+#~ msgid ""
+#~ "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+#~ msgstr ""
+#~ "सक्रिय {active} · प्रतीक्षारत {waiting} · विफल {failed} · विलंबित {delayed}"
 
 #~ msgid "Make new keys in Immich's web app."
 #~ msgstr "Immich के वेब ऐप में नई कुंजियाँ बनाएँ।"

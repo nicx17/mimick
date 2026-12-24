@@ -20,6 +20,7 @@ mod details;
 mod edit;
 mod face_people;
 mod faces;
+mod files;
 mod film_strip;
 mod fullscreen;
 mod interaction;
@@ -34,6 +35,7 @@ mod stack;
 mod strip;
 mod video;
 mod widgets;
+pub(super) use details::format_datetime_display;
 #[cfg(test)]
 use details::{edited_original_cache_path, original_preview_cache_path};
 pub(super) use widgets::{

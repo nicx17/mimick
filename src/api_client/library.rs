@@ -146,22 +146,30 @@ impl ImmichApiClient {
         size: u32,
         order: Option<SortOrder>,
     ) -> Result<(Vec<LibraryAsset>, bool), String> {
-        let mut body = serde_json::json!({
+        let mut legacy = serde_json::json!({
             "albumIds": [album_id],
             "page": page,
             "size": size.max(1),
         });
         if let Some(order) = order
-            && let Some(obj) = body.as_object_mut()
+            && let Some(obj) = legacy.as_object_mut()
         {
             obj.insert(
                 "order".into(),
                 serde_json::to_value(order).unwrap_or(serde_json::Value::Null),
             );
         }
-        self.fetch_search_assets(
+        let filters = super::MetadataSearchFilters {
+            album_ids: Some(vec![album_id.to_string()]),
+            order,
+            ..Default::default()
+        };
+        let v2_base = super::search::v2::metadata_v2_body(&filters, size);
+        self.fetch_search_paged(
             "/api/search/metadata",
-            body,
+            v2_base,
+            legacy,
+            page,
             RequestContext::AssetList,
             Some(album_id),
         )

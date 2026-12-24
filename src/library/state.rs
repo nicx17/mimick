@@ -155,6 +155,7 @@ pub enum LibraryPage {
     Map { album: Option<MapAlbum> },
     Duplicates,
     Memories,
+    Workflows,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
