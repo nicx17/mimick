@@ -11,7 +11,7 @@ use super::{LibraryWindowUi, navigation};
 
 /// Remote/Local/Unified dropdown.
 pub fn connect_source_controls(ui: &Rc<LibraryWindowUi>) {
-    ui.source_mode.connect_selected_notify(clone!(
+    ui.controls.source_mode.connect_selected_notify(clone!(
         #[strong]
         ui,
         move |dropdown| {
@@ -28,8 +28,8 @@ pub fn connect_source_controls(ui: &Rc<LibraryWindowUi>) {
 /// something once the album has a linked folder.
 pub fn show_linked_controls(ui: &LibraryWindowUi, linked: bool) {
     ui.album_link.sync_button.set_visible(linked);
-    ui.source_revealer.set_visible(linked);
-    ui.source_revealer.set_reveal_child(linked);
+    ui.controls.source_revealer.set_visible(linked);
+    ui.controls.source_revealer.set_reveal_child(linked);
 }
 
 /// The album being browsed, if any, as `(id, name)`.

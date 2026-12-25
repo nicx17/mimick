@@ -94,6 +94,10 @@ mod imp {
         /// Original file size in bytes from Immich; 0 when unknown.
         #[property(get, set)]
         file_size: Cell<u64>,
+
+        /// True when Immich reports an external-library asset as offline.
+        #[property(get, set)]
+        is_offline: Cell<bool>,
     }
 
     #[glib::object_subclass]

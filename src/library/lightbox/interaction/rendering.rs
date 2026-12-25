@@ -53,6 +53,7 @@ impl Lightbox {
         self.start_picture_load(&info);
         // After the load bumps `load_gen`, or the stack arrives looking stale and is dropped.
         self.sync_stack();
+        self.sync_film_strip();
         self.fill_neighbours();
         self.details.loading.set_visible(true);
         if info.is_local() && !info.is_video() {
@@ -111,6 +112,7 @@ impl Lightbox {
         self.details.people.clear();
         self.details.tags.clear();
         self.details.albums.clear();
+        self.details.files.clear();
         self.details.activity.clear();
     }
 

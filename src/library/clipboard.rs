@@ -158,7 +158,7 @@ fn copy_references(ui: &LibraryWindowUi, items: &[AssetObject]) {
 
 fn paste(ui: &Rc<LibraryWindowUi>) {
     // The Upload button shows exactly where new photos can go.
-    if !ui.upload_button.get_visible() {
+    if !ui.controls.upload_button.get_visible() {
         toast(ui, &gettext("Paste in Photos or albums"));
         return;
     }

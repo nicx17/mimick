@@ -15,6 +15,7 @@ fn asset(id: &str, filename: &str) -> LibraryAsset {
         is_favorite: false,
         visibility: String::new(),
         is_edited: false,
+        is_offline: false,
         owner_id: String::new(),
         local_date_time: None,
         live_photo_video_id: None,

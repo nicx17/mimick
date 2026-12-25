@@ -47,6 +47,7 @@ impl Lightbox {
             !asset_id.starts_with(LOCAL_ID_PREFIX) && !trash_view::is_trash_active(&self.ui);
         if on_server {
             self.load_albums(pos, asset_id.clone());
+            self.load_files(pos, asset_id.clone(), mine);
             self.show_activity(&asset_id);
         }
         let lb = self.clone();
@@ -136,6 +137,23 @@ impl Lightbox {
             if let Ok(albums) = result {
                 lb.details.albums.show(&lb.ui, &albums);
             }
+        });
+    }
+
+    fn load_files(self: &Rc<Self>, pos: u32, asset_id: String, mine: bool) {
+        let lb = self.clone();
+        glib::MainContext::default().spawn_local(async move {
+            let Ok(Some(files)) = lb.ui.ctx.api_client.fetch_asset_files(&asset_id).await else {
+                return;
+            };
+            if lb.pos.get() != pos {
+                return;
+            }
+            let lb_reload = lb.clone();
+            let on_deleted = Rc::new(move |_id: String| {
+                lb_reload.load_files(pos, asset_id.clone(), mine);
+            });
+            lb.details.files.show(&lb.ui, &files, mine, on_deleted);
         });
     }
 }

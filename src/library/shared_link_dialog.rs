@@ -67,6 +67,7 @@ pub(super) enum LinkDialogMode {
 /// The dialog's editable rows.
 struct LinkForm {
     description: libadwaita::EntryRow,
+    slug: libadwaita::EntryRow,
     expiry: libadwaita::ComboRow,
     password: libadwaita::PasswordEntryRow,
     allow_download: libadwaita::SwitchRow,
@@ -91,6 +92,22 @@ fn targets_album(mode: &LinkDialogMode) -> bool {
     }
 }
 
+fn entry_row(title: &str, text: Option<&str>) -> libadwaita::EntryRow {
+    libadwaita::EntryRow::builder()
+        .title(title)
+        .text(text.unwrap_or_default())
+        .build()
+}
+
+fn password_row(has_password: bool) -> libadwaita::PasswordEntryRow {
+    let title = if has_password {
+        gettext("Password (leave empty to keep)")
+    } else {
+        gettext("Password (optional)")
+    };
+    libadwaita::PasswordEntryRow::builder().title(title).build()
+}
+
 impl LinkForm {
     fn new(mode: &LinkDialogMode) -> Self {
         let existing = match mode {
@@ -98,29 +115,22 @@ impl LinkForm {
             LinkDialogMode::Create(_) => None,
         };
         let current_expiry = existing.and_then(|l| l.expires_at.clone());
-        let is_album = targets_album(mode);
         let labels = expiry_labels(current_expiry.as_deref());
         let label_refs: Vec<&str> = labels.iter().map(String::as_str).collect();
         let form = Self {
-            description: libadwaita::EntryRow::builder()
-                .title(gettext("Description"))
-                .text(
-                    existing
-                        .and_then(|l| l.description.clone())
-                        .unwrap_or_default(),
-                )
-                .build(),
+            description: entry_row(
+                &gettext("Description"),
+                existing.and_then(|l| l.description.as_deref()),
+            ),
+            slug: entry_row(
+                &gettext("Custom URL slug (optional)"),
+                existing.and_then(|l| l.slug.as_deref()),
+            ),
             expiry: libadwaita::ComboRow::builder()
                 .title(gettext("Expires"))
                 .model(&gtk::StringList::new(&label_refs))
                 .build(),
-            password: libadwaita::PasswordEntryRow::builder()
-                .title(if existing.is_some_and(|l| l.password.is_some()) {
-                    gettext("Password (leave empty to keep)")
-                } else {
-                    gettext("Password (optional)")
-                })
-                .build(),
+            password: password_row(existing.is_some_and(|l| l.password.is_some())),
             allow_download: switch(
                 &gettext("Allow downloads"),
                 &gettext("Visitors can download originals"),
@@ -139,13 +149,14 @@ impl LinkForm {
             current_expiry,
         };
         // Uploading only makes sense into an album.
-        form.allow_upload.set_visible(is_album);
+        form.allow_upload.set_visible(targets_album(mode));
         form
     }
 
     fn group(&self) -> libadwaita::PreferencesGroup {
         let group = libadwaita::PreferencesGroup::new();
         group.add(&self.description);
+        group.add(&self.slug);
         group.add(&self.expiry);
         group.add(&self.password);
         group.add(&self.allow_download);
@@ -157,6 +168,7 @@ impl LinkForm {
     fn options(&self) -> SharedLinkOptions {
         SharedLinkOptions {
             description: self.description.text().trim().to_string(),
+            slug: normalize_slug(&self.slug.text()),
             password: self.password.text().to_string(),
             expires_at: expiry_for_choice(
                 self.expiry.selected(),
@@ -168,6 +180,12 @@ impl LinkForm {
             show_metadata: self.show_metadata.is_active(),
         }
     }
+}
+
+/// Trim whitespace and surrounding slashes so `/s/{slug}` stays clean.
+fn normalize_slug(raw: &str) -> Option<String> {
+    let trimmed = raw.trim().trim_matches('/').trim();
+    (!trimmed.is_empty()).then(|| trimmed.to_string())
 }
 
 /// Open the create/edit dialog. `on_saved` runs after Immich accepts the change.
@@ -312,5 +330,12 @@ mod tests {
     fn format_expiry_falls_back_to_raw_text() {
         assert_eq!(format_expiry("soon"), "soon");
         assert!(format_expiry("2026-10-09T12:00:00Z").contains("Oct 2026"));
+    }
+
+    #[test]
+    fn normalize_slug_trims_slashes_and_blanks() {
+        assert_eq!(normalize_slug("  /trips/  ").as_deref(), Some("trips"));
+        assert_eq!(normalize_slug("   "), None);
+        assert_eq!(normalize_slug("/"), None);
     }
 }

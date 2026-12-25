@@ -34,10 +34,30 @@ impl imp::MasonryCanvas {
         if bytes == 0 {
             return;
         }
+        self.paint_bottom_pill(snapshot, &glib::format_size(bytes), it, row, 0.0);
+    }
+
+    pub(super) fn paint_offline_pill(
+        &self,
+        snapshot: &gtk::Snapshot,
+        it: &LaidItem,
+        row: &LaidRow,
+        above_size_pill: bool,
+    ) {
+        let lift = if above_size_pill { 1.0 } else { 0.0 };
+        self.paint_bottom_pill(snapshot, &gettextrs::gettext("Offline"), it, row, lift);
+    }
+
+    fn paint_bottom_pill(
+        &self,
+        snapshot: &gtk::Snapshot,
+        text_label: &str,
+        it: &LaidItem,
+        row: &LaidRow,
+        stack_slot: f32,
+    ) {
         let size = (row.h * 0.12).clamp(14.0, 20.0);
-        let layout = self
-            .obj()
-            .create_pango_layout(Some(&glib::format_size(bytes)));
+        let layout = self.obj().create_pango_layout(Some(text_label));
         let mut font = pango::FontDescription::new();
         font.set_weight(pango::Weight::Bold);
         font.set_absolute_size(f64::from(size * 0.72) * f64::from(pango::SCALE));
@@ -46,12 +66,8 @@ impl imp::MasonryCanvas {
         let (pad, margin) = (size * 0.4, (size * 0.4).max(6.0));
         let height = size + pad * 0.5;
         let width = (text.width() as f32 + pad * 2.0).min(it.w - margin * 2.0);
-        let pill = Rect::new(
-            it.x + margin,
-            row.y + row.h - margin - height,
-            width,
-            height,
-        );
+        let y = row.y + row.h - margin - height - stack_slot * (height + 4.0);
+        let pill = Rect::new(it.x + margin, y, width, height);
         let radius = Size::new(height * 0.5, height * 0.5);
         snapshot.push_rounded_clip(&RoundedRect::new(pill, radius, radius, radius, radius));
         snapshot.append_color(&gdk4::RGBA::new(0.0, 0.0, 0.0, 0.6), &pill);

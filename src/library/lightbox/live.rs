@@ -140,3 +140,42 @@ impl Lightbox {
         }
     }
 }
+
+/// Unlink the motion clip from an owned live photo.
+pub(in crate::library) fn unlink_live_photo(ui: &Rc<crate::library::LibraryWindowUi>, id: String) {
+    let ui = ui.clone();
+    glib::MainContext::default().spawn_local(async move {
+        match ui.ctx.api_client.set_live_photo_video(&id, None).await {
+            Ok(()) => {
+                ui.toasts
+                    .add_toast(libadwaita::Toast::new(&gettext("Live photo unlinked")));
+                crate::library::refresh_library_after_mutation(ui, true);
+            }
+            Err(err) => show_error_toast(&ui, &gettext("Couldn't unlink live photo"), &err),
+        }
+    });
+}
+
+/// Link an image asset and a video asset as a live/motion photo pair.
+pub(in crate::library) fn link_live_photo(
+    ui: &Rc<crate::library::LibraryWindowUi>,
+    image_id: String,
+    video_id: String,
+) {
+    let ui = ui.clone();
+    glib::MainContext::default().spawn_local(async move {
+        match ui
+            .ctx
+            .api_client
+            .set_live_photo_video(&image_id, Some(&video_id))
+            .await
+        {
+            Ok(()) => {
+                ui.toasts
+                    .add_toast(libadwaita::Toast::new(&gettext("Linked as live photo")));
+                crate::library::refresh_library_after_mutation(ui, true);
+            }
+            Err(err) => show_error_toast(&ui, &gettext("Couldn't link live photo"), &err),
+        }
+    });
+}

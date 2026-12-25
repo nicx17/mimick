@@ -672,6 +672,51 @@ button.mimick-stack-thumb.mimick-stack-current {
     outline-offset: -2px;
 }
 
+/* ── Film Strip ────────────────────────────────────────────────── */
+
+.mimick-film-strip {
+    padding: 2px 4px;
+}
+
+button.mimick-film-thumb {
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 8px;
+    opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    button.mimick-film-thumb {
+        transform: scale(0.92);
+        transition: opacity 200ms cubic-bezier(0.2, 0.0, 0.0, 1.0),
+                    transform 220ms cubic-bezier(0.2, 0.0, 0.0, 1.0);
+    }
+
+    button.mimick-film-thumb:hover {
+        transform: scale(0.98);
+    }
+
+    button.mimick-film-thumb.mimick-film-current {
+        transform: scale(1.0);
+    }
+}
+
+button.mimick-film-thumb:hover {
+    opacity: 0.9;
+}
+
+button.mimick-film-thumb.mimick-film-current {
+    opacity: 1;
+}
+
+.mimick-film-indicator {
+    border-radius: 8px;
+    outline: 2px solid @accent_color;
+    outline-offset: -2px;
+    box-shadow: 0 1px 4px alpha(@accent_color, 0.35);
+}
+
 /* ── Duplicates ────────────────────────────────────────────────── */
 
 button.mimick-duplicate-card {
@@ -912,7 +957,10 @@ button.mimick-minimap {
     .mimick-pressable:active,
     .mimick-cell:active,
     .mimick-explore-tile:active,
-    .mimick-person-avatar:active {
+    .mimick-person-avatar:active,
+    button.mimick-film-thumb,
+    button.mimick-film-thumb:hover,
+    button.mimick-film-thumb.mimick-film-current {
         transform: none;
     }
 }
@@ -970,5 +1018,102 @@ row.mimick-unread .title {
 
 .mimick-heat-4 {
     background-color: @accent_bg_color;
+}
+
+/* ── Server Management (Resources-inspired monitor & dashboard) ─── */
+
+.mimick-admin-tabs {
+    padding: 4px 8px;
+}
+
+.mimick-admin-kpi {
+    padding: 14px 16px;
+    border-radius: 12px;
+}
+
+.mimick-admin-bar trough,
+.mimick-admin-bar progress {
+    min-height: 7px;
+    border-radius: 999px;
+}
+
+.mimick-queue-card {
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: opacity 200ms ease, background-color 200ms ease;
+}
+
+.mimick-queue-hero {
+    padding: 14px 16px;
+}
+
+.mimick-queue-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.76em;
+    font-weight: 600;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+.mimick-queue-pill.is-active {
+    background-color: alpha(#3584e4, 0.16);
+    color: #3584e4;
+}
+
+.mimick-queue-pill.is-waiting {
+    background-color: alpha(#e5a50a, 0.18);
+    color: #c68600;
+}
+
+.mimick-queue-pill.is-failed {
+    background-color: alpha(#e01b24, 0.16);
+    color: #e01b24;
+}
+
+.mimick-queue-pill.is-paused {
+    background-color: alpha(@card_fg_color, 0.12);
+    color: alpha(@card_fg_color, 0.72);
+}
+
+.mimick-queue-pill.is-idle {
+    background-color: alpha(@card_fg_color, 0.06);
+    color: alpha(@card_fg_color, 0.56);
+}
+
+.mimick-queue-dot {
+    border-radius: 999px;
+}
+
+.mimick-queue-dot-active {
+    background-color: #3584e4;
+}
+
+.mimick-queue-dot-waiting {
+    background-color: #e5a50a;
+}
+
+.mimick-queue-dot-failed {
+    background-color: #e01b24;
+}
+
+.mimick-queue-dot-delayed {
+    background-color: #8b5cf6;
+}
+
+button.mimick-live-toggle:checked {
+    background-color: alpha(#3584e4, 0.16);
+    color: #3584e4;
+}
+
+.mimick-queue-actions {
+    margin-top: 2px;
+}
+
+button.mimick-queue-btn {
+    min-height: 28px;
+    padding: 2px 10px;
+    font-size: 0.85em;
+    font-weight: 600;
+    border-radius: 7px;
 }
 

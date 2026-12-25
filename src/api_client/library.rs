@@ -146,22 +146,30 @@ impl ImmichApiClient {
         size: u32,
         order: Option<SortOrder>,
     ) -> Result<(Vec<LibraryAsset>, bool), String> {
-        let mut body = serde_json::json!({
+        let mut legacy = serde_json::json!({
             "albumIds": [album_id],
             "page": page,
             "size": size.max(1),
         });
         if let Some(order) = order
-            && let Some(obj) = body.as_object_mut()
+            && let Some(obj) = legacy.as_object_mut()
         {
             obj.insert(
                 "order".into(),
                 serde_json::to_value(order).unwrap_or(serde_json::Value::Null),
             );
         }
-        self.fetch_search_assets(
+        let filters = super::MetadataSearchFilters {
+            album_ids: Some(vec![album_id.to_string()]),
+            order,
+            ..Default::default()
+        };
+        let v2_base = super::search::v2::metadata_v2_body(&filters, size);
+        self.fetch_search_paged(
             "/api/search/metadata",
-            body,
+            v2_base,
+            legacy,
+            page,
             RequestContext::AssetList,
             Some(album_id),
         )
@@ -360,6 +368,18 @@ impl ImmichApiClient {
         self.send_patch_or_put(&path, body).await.map(|_| ())
     }
 
+    /// Set or clear the rating on many assets in one request.
+    pub async fn set_assets_rating(
+        &self,
+        ids: &[String],
+        rating: Option<u8>,
+    ) -> Result<(), String> {
+        let body = serde_json::json!({ "ids": ids, "rating": rating });
+        self.send_patch_or_put("/api/assets", body)
+            .await
+            .map(|_| ())
+    }
+
     /// Favorite or unfavorite many assets in one request.
     pub async fn set_assets_favorite(&self, ids: &[String], favorite: bool) -> Result<(), String> {
         let body = serde_json::json!({ "ids": ids, "isFavorite": favorite });
@@ -430,6 +450,17 @@ impl ImmichApiClient {
             Ok(resp) => Err(format!("HTTP {}", resp.status())),
             Err(err) => Err(err.to_string()),
         }
+    }
+
+    /// Link or unlink a live/motion photo's video clip (`PATCH /api/assets/{id}` or `PUT` on v3).
+    pub async fn set_live_photo_video(
+        &self,
+        asset_id: &str,
+        video_id: Option<&str>,
+    ) -> Result<(), String> {
+        let body = serde_json::json!({ "livePhotoVideoId": video_id });
+        let path = format!("/api/assets/{asset_id}");
+        self.send_patch_or_put(&path, body).await.map(|_| ())
     }
 }
 

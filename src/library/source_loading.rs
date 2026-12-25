@@ -48,10 +48,12 @@ pub(super) fn apply_source_ui_state(ui: &LibraryWindowUi, source: &LibrarySource
     archive::sync_bulk_button(&ui.bulk.archive, source);
 
     if in_album {
-        ui.upload_button
+        ui.controls
+            .upload_button
             .set_tooltip_text(Some(&gettext("Upload to album")));
     } else {
-        ui.upload_button
+        ui.controls
+            .upload_button
             .set_tooltip_text(Some(&gettext("Upload to library")));
     }
 
@@ -64,9 +66,9 @@ pub(super) fn apply_source_ui_state(ui: &LibraryWindowUi, source: &LibrarySource
     } else {
         0
     };
-    if ui.source_mode.selected() != target {
+    if ui.controls.source_mode.selected() != target {
         ui.interaction.source_mode_suppressed.set(true);
-        ui.source_mode.set_selected(target);
+        ui.controls.source_mode.set_selected(target);
         ui.interaction.source_mode_suppressed.set(false);
     }
 
@@ -302,7 +304,7 @@ pub(super) fn remote_filters(
     order: Option<SortOrder>,
 ) -> Option<MetadataSearchFilters> {
     let base = match source {
-        LibrarySource::AllAssets => MetadataSearchFilters {
+        LibrarySource::AllAssets | LibrarySource::RecentlyAdded => MetadataSearchFilters {
             visibility: Some("timeline".to_string()),
             ..MetadataSearchFilters::default()
         },

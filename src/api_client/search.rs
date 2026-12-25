@@ -8,6 +8,7 @@ use gettextrs::gettext;
 use std::time::Duration;
 
 mod server_info;
+pub(super) mod v2;
 
 use super::errors::{RequestContext, classify_http_issue, classify_network_issue};
 use super::{
@@ -217,8 +218,8 @@ impl ImmichApiClient {
         page: u32,
         size: u32,
     ) -> Result<(Vec<LibraryAsset>, bool), String> {
-        let mut body = serde_json::to_value(filters).map_err(|e| e.to_string())?;
-        if let Some(obj) = body.as_object_mut() {
+        let mut legacy = serde_json::to_value(filters).map_err(|e| e.to_string())?;
+        if let Some(obj) = legacy.as_object_mut() {
             obj.insert("query".into(), serde_json::json!(query));
             obj.insert("page".into(), serde_json::json!(page));
             obj.insert("size".into(), serde_json::json!(size.max(1)));
@@ -226,9 +227,12 @@ impl ImmichApiClient {
             obj.remove("originalFileName");
             obj.remove("description");
         }
-        self.fetch_search_assets(
+        let v2_base = v2::smart_v2_body(query, filters, size);
+        self.fetch_search_paged(
             "/api/search/smart",
-            body,
+            v2_base,
+            legacy,
+            page,
             RequestContext::SmartSearch,
             Some(query),
         )
@@ -243,26 +247,13 @@ impl ImmichApiClient {
         size: u32,
         order: Option<SortOrder>,
     ) -> Result<(Vec<LibraryAsset>, bool), String> {
-        let mut body = serde_json::json!({
-            "ocr": query,
-            "page": page,
-            "size": size.max(1),
-        });
-        if let Some(order) = order
-            && let Some(obj) = body.as_object_mut()
-        {
-            obj.insert(
-                "order".into(),
-                serde_json::to_value(order).unwrap_or(serde_json::Value::Null),
-            );
-        }
-        self.fetch_search_assets(
-            "/api/search/metadata",
-            body,
-            RequestContext::MetadataSearch,
-            Some(query),
-        )
-        .await
+        let filters = MetadataSearchFilters {
+            ocr: Some(query.to_string()),
+            order,
+            ..Default::default()
+        };
+        self.search_metadata_with_filters(&filters, page, size)
+            .await
     }
 
     /// Photos and videos with no place, which Immich files under no city.
@@ -274,17 +265,26 @@ impl ImmichApiClient {
         order: Option<SortOrder>,
         taken: &TakenRange,
     ) -> Result<(Vec<LibraryAsset>, bool), String> {
-        let mut body = missing_location_body(taken);
-        if let Some(obj) = body.as_object_mut() {
+        let mut legacy = v2::missing_location_legacy_body(taken);
+        if let Some(obj) = legacy.as_object_mut() {
             obj.insert("page".into(), serde_json::json!(page));
             obj.insert("size".into(), serde_json::json!(size.max(1)));
             if let Some(order) = order {
                 obj.insert("order".into(), serde_json::json!(order));
             }
         }
-        self.fetch_search_assets(
+        let mut v2_base = v2::missing_location_v2_body(taken);
+        if let Some(obj) = v2_base.as_object_mut() {
+            obj.insert("size".into(), serde_json::json!(size.max(1)));
+            if let Some(order) = order {
+                obj.insert("orderBy".into(), v2::order_by(order));
+            }
+        }
+        self.fetch_search_paged(
             "/api/search/metadata",
-            body,
+            v2_base,
+            legacy,
+            page,
             RequestContext::MetadataSearch,
             None,
         )
@@ -293,7 +293,11 @@ impl ImmichApiClient {
 
     /// How many photos Missing Location lists: the same filter, counted by `/search/statistics`.
     pub async fn count_missing_location(&self, taken: &TakenRange) -> Result<u64, String> {
-        let body = missing_location_body(taken);
+        let body = if self.supports_search_v2().await {
+            v2::missing_location_v2_body(taken)
+        } else {
+            v2::missing_location_legacy_body(taken)
+        };
         let resp = self
             .send_json(reqwest::Method::POST, "/api/search/statistics", Some(body))
             .await?;
@@ -311,7 +315,7 @@ impl ImmichApiClient {
     ) -> Result<Vec<LibraryAsset>, String> {
         let path = format!(
             "/api/search/large-assets?{}",
-            large_assets_query(size, min_bytes, asset_type)
+            v2::large_assets_query(size, min_bytes, asset_type)
         );
         self.send_json(reqwest::Method::POST, &path, None)
             .await?
@@ -338,10 +342,14 @@ impl ImmichApiClient {
     }
 
     pub async fn search_statistics(&self, filters: &MetadataSearchFilters) -> Result<u64, String> {
-        if !statistics_can_count(filters) {
-            return Err(gettext("Immich can't count by file name or deleted photos"));
-        }
-        let body = serde_json::to_value(filters).map_err(|err| err.to_string())?;
+        let body = if self.supports_search_v2().await {
+            serde_json::json!({ "filter": v2::filters_to_v2(filters) })
+        } else {
+            if !v2::statistics_can_count(filters) {
+                return Err(gettext("Immich can't count by file name or deleted photos"));
+            }
+            serde_json::to_value(filters).map_err(|err| err.to_string())?
+        };
         let resp = self
             .send_json(reqwest::Method::POST, "/api/search/statistics", Some(body))
             .await?;
@@ -356,15 +364,18 @@ impl ImmichApiClient {
         page: u32,
         size: u32,
     ) -> Result<(Vec<LibraryAsset>, bool), String> {
-        let mut body = serde_json::to_value(filters).map_err(|err| err.to_string())?;
-        if let Some(obj) = body.as_object_mut() {
+        let mut legacy = serde_json::to_value(filters).map_err(|err| err.to_string())?;
+        if let Some(obj) = legacy.as_object_mut() {
             obj.insert("page".into(), serde_json::json!(page));
             obj.insert("size".into(), serde_json::json!(size.max(1)));
         }
+        let v2_base = v2::metadata_v2_body(filters, size);
         let label = filters.original_file_name.as_deref().unwrap_or("");
-        self.fetch_search_assets(
+        self.fetch_search_paged(
             "/api/search/metadata",
-            body,
+            v2_base,
+            legacy,
+            page,
             RequestContext::MetadataSearch,
             Some(label),
         )
@@ -379,6 +390,20 @@ impl ImmichApiClient {
         context: RequestContext,
         subject: Option<&str>,
     ) -> Result<(Vec<LibraryAsset>, bool), String> {
+        let response = self
+            .fetch_search_response(endpoint, body, context, subject)
+            .await?;
+        let has_more = response.assets.next_cursor.is_some() || response.assets.next_page.is_some();
+        Ok((response.assets.items, has_more))
+    }
+
+    pub(super) async fn fetch_search_response(
+        &self,
+        endpoint: &str,
+        body: serde_json::Value,
+        context: RequestContext,
+        subject: Option<&str>,
+    ) -> Result<SearchResponse, String> {
         let base_url = self.require_active_url().await?;
         let url = format!("{}{}", base_url, endpoint);
 
@@ -397,8 +422,7 @@ impl ImmichApiClient {
                     .await
                     .map_err(|err| err.to_string())?;
                 self.clear_issue().await;
-                let has_more = response.assets.next_page.is_some();
-                Ok((response.assets.items, has_more))
+                Ok(response)
             }
             Ok(resp) => {
                 self.set_issue(classify_http_issue(
@@ -425,31 +449,6 @@ pub struct TakenRange {
     pub before: Option<String>,
 }
 
-fn missing_location_body(taken: &TakenRange) -> serde_json::Value {
-    let mut body = serde_json::json!({ "city": null, "visibility": "timeline" });
-    if let Some(obj) = body.as_object_mut() {
-        if let Some(after) = &taken.after {
-            obj.insert("takenAfter".into(), serde_json::json!(after));
-        }
-        if let Some(before) = &taken.before {
-            obj.insert("takenBefore".into(), serde_json::json!(before));
-        }
-    }
-    body
-}
-
-fn large_assets_query(size: u32, min_bytes: u64, asset_type: Option<&str>) -> String {
-    let mut query = url::form_urlencoded::Serializer::new(String::new());
-    query.append_pair("size", &size.max(1).to_string());
-    if min_bytes > 0 {
-        query.append_pair("minFileSize", &min_bytes.to_string());
-    }
-    if let Some(asset_type) = asset_type {
-        query.append_pair("type", asset_type);
-    }
-    query.finish()
-}
-
 #[derive(serde::Deserialize)]
 struct CityAsset {
     id: String,
@@ -461,10 +460,6 @@ struct CityAsset {
 struct CityExif {
     #[serde(default)]
     city: Option<String>,
-}
-
-fn statistics_can_count(filters: &MetadataSearchFilters) -> bool {
-    filters.original_file_name.is_none() && filters.with_deleted != Some(true)
 }
 
 fn places_from_cities(assets: Vec<CityAsset>) -> Vec<PlaceItem> {
@@ -488,16 +483,16 @@ mod tests {
 
     #[test]
     fn large_files_send_only_the_filters_in_use() {
-        assert_eq!(large_assets_query(250, 0, None), "size=250");
+        assert_eq!(v2::large_assets_query(250, 0, None), "size=250");
         assert_eq!(
-            large_assets_query(250, 100, Some("VIDEO")),
+            v2::large_assets_query(250, 100, Some("VIDEO")),
             "size=250&minFileSize=100&type=VIDEO"
         );
     }
 
     #[test]
     fn missing_location_adds_dates_only_when_set() {
-        let open = missing_location_body(&TakenRange::default());
+        let open = v2::missing_location_legacy_body(&TakenRange::default());
         assert_eq!(
             open,
             serde_json::json!({"city": null, "visibility": "timeline"})
@@ -507,22 +502,22 @@ mod tests {
             before: None,
         };
         assert_eq!(
-            missing_location_body(&after)["takenAfter"],
+            v2::missing_location_legacy_body(&after)["takenAfter"],
             "2024-01-01T00:00:00.000Z"
         );
     }
 
     #[test]
     fn statistics_skip_filters_immich_cannot_count() {
-        assert!(statistics_can_count(&MetadataSearchFilters {
+        assert!(v2::statistics_can_count(&MetadataSearchFilters {
             city: Some("Kyoto".into()),
             ..MetadataSearchFilters::default()
         }));
-        assert!(!statistics_can_count(&MetadataSearchFilters {
+        assert!(!v2::statistics_can_count(&MetadataSearchFilters {
             original_file_name: Some("IMG".into()),
             ..MetadataSearchFilters::default()
         }));
-        assert!(!statistics_can_count(&MetadataSearchFilters {
+        assert!(!v2::statistics_can_count(&MetadataSearchFilters {
             with_deleted: Some(true),
             ..MetadataSearchFilters::default()
         }));

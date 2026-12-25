@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added **Edit Tags…** to the selection bar's **More actions** menu, with Immich `v4.0.0` `POST /api/tags/assets/search` tri-state pre-checking (`All` / `Some` / `None`) and `PUT`/`DELETE /api/tags/assets` bulk apply (plus Add/Remove fallback on `v3.x`).
+- Added **Set Rating…** to the selection bar's **More actions** menu to rate or clear ratings across selected owned photos (`PATCH`/`PUT /api/assets`).
+- Added a **Preferences** page in **Account** to edit Immich user preferences (`memories`, `memories.duration`, `ratings`, `tags`, `folders`, `sharedLinks`, `people`, and `download.includeEmbeddedVideos`) via `PATCH`/`PUT /api/users/me/preferences`, refreshing sidebar visibility immediately.
+- Added an **Offline** badge on external-library assets reported offline (`isOffline`), and skipped offline files with a clear toast when downloading.
+- Added a **Recently Added** timeline in the sidebar ordered by date added (`GET /api/timeline/buckets?orderBy=createdAt`, supported on Immich `v3.0.0+` and `v4.0.0`).
+- Added sort order (**Favorites** / **Name**) and multi-select bulk **Hide** / **Unhide** (`PUT /api/people`) on the **People** page.
+- Added **Albums** page parity: **All / Owned / Shared** filter toggle, sort by **Last updated** and **Recent photo** plus ascending/descending toggle, **Group by year** with **Expand all** / **Collapse all**, **List view** toggle, and Immich `v4.0.0+` **Pin / Unpin Album** (`isPinned`).
+- Added an optional **Custom URL slug** (`/s/{slug}`) field when creating or editing shared links.
+- Added a **Show/Hide unnamed people** toggle on the **People** page (synced with Explore) and **Set as Person Cover** (`featureFaceAssetId`) in a person's photo menu.
+- Added **Offline only**, **Transcoded only**, and **Sort order** filters to **Search**.
+- Added display name editing on **Account → Profile**, **New Key…** creation (`POST /api/api-keys`) on **Account → API Keys**, and extra preferences (**Folders in Web Sidebar**, **Default Album Order**, and `v4.0.0+` **Recently Added in Web Sidebar**) on **Account → Preferences**.
+- Added **Unlink Live Photo** (photo menu) and **Link as Live Photo** (selection bar **More actions** for a selected photo + video pair).
+- Added a dedicated **Memories** sidebar page (**All** / **Saved**, save/unsave, and delete).
+- Added a windowed thumbnail film strip beneath the lightbox photo (`#16`), **Stack RAW+JPEG Pairs…** in owned album menus, and an in-album **Search** button in album headers.
+- Added a **Workflows** page under **Utilities** (`GET`/`POST`/`PATCH`/`PUT`/`DELETE /api/workflows`, plugin methods/templates from `/api/plugins`, share JSON export, and Immich `v4.0.0+` run logs).
+- Added **Shared People** (`GET`/`PUT`/`DELETE /api/people/users`, Immich `v4.0.0+`) on the **People** page (single and bulk **Share…**) and **Sharing** page, plus **People Groups** (cluster group members, invitations, leave, and regenerate people on Immich `v3.2+`).
+- Added a **Files** section in the lightbox details pane (`GET /api/asset-files`, Immich `v4.0.0+`) to inspect, download, and delete generated/sidecar files (never `fullsize`).
+- Migrated metadata, smart-filtered, OCR, album, missing-location, and statistics searches to Immich `v3.2+` Search v2 (`filter`, `cursor`/`nextCursor`, and `orderBy`), falling back to legacy flat filters on Immich `v3.0`–`v3.1`.
+- Added an admin-only **Server Management** page under **Utilities** (and in the main menu, enabled when `Account.is_admin` is true) with tabbed **Overview** (storage, library totals, version check, runtime stack, feature flags, per-user usage, integrity report inspector, and test email), **Queues** (Resources-inspired scrolling grid graphs, aggregate system activity hero chart, visible Pause/Resume, Missing/All/Start, Empty, and Clear Failed buttons on each card, manual jobs), **Libraries** (list, scan, create, edit, delete), **Backups** (list, trigger, download, delete), and **Users** (search, create, edit, quota, admin toggle, soft/permanent delete, restore).
+
 ## [9.15.4] - 2026-12-19
 
 ### Added

@@ -45,11 +45,12 @@ pub(super) struct HeaderParts {
 
 /// Source and sort/upload controls above the grid.
 pub(super) struct ControlsParts {
-    root: gtk::Box,
-    source_mode: gtk::DropDown,
-    source_revealer: gtk::Revealer,
-    sort_mode: gtk::DropDown,
-    upload_button: libadwaita::SplitButton,
+    pub(super) root: gtk::Box,
+    pub(super) source_mode: gtk::DropDown,
+    pub(super) source_revealer: gtk::Revealer,
+    pub(super) sort_mode: gtk::DropDown,
+    /// Its menu holds Paste; shown wherever new photos can go.
+    pub(super) upload_button: libadwaita::SplitButton,
     upload_content: libadwaita::ButtonContent,
 }
 
@@ -216,7 +217,6 @@ impl LibraryWindowUi {
         parts: WindowParts,
     ) -> Self {
         let (header, content) = (parts.header, parts.content);
-        let controls = content.controls;
         Self {
             ctx,
             app: app.clone(),
@@ -233,6 +233,9 @@ impl LibraryWindowUi {
             folders: content.pages.folders,
             sharing: content.pages.sharing,
             duplicates: content.pages.duplicates,
+            memories_page: content.pages.memories_page,
+            workflows: content.pages.workflows,
+            admin: content.pages.admin,
             map: content.map,
             header: content.header,
             memories: content.memories,
@@ -244,11 +247,7 @@ impl LibraryWindowUi {
             transfer: content.transfer,
             search_view: content.search_view,
             filters_split: content.filters_split,
-            sort_mode: controls.sort_mode,
-            source_mode: controls.source_mode,
-            source_revealer: controls.source_revealer,
-            upload_button: controls.upload_button,
-            controls_row: controls.root,
+            controls: content.controls,
             back_button: header.back_button,
             search_button: header.search_button,
             bell: header.bell,
@@ -330,6 +329,10 @@ fn main_menu() -> gtk::gio::Menu {
     menu.append_section(None, &library);
     let account = gtk::gio::Menu::new();
     account.append(Some(&gettext("Account")), Some("win.account"));
+    account.append(
+        Some(&gettext("Server Management")),
+        Some("win.server-admin"),
+    );
     account.append(Some(&gettext("Queue Inspector")), Some("win.queue"));
     menu.append_section(None, &account);
     let app = gtk::gio::Menu::new();

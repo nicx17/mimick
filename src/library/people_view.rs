@@ -4,9 +4,10 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use gtk::prelude::*;
-use libadwaita::prelude::*;
 
 use crate::api_client::{Person, PersonUpdate};
+
+mod bulk;
 
 use super::LibraryWindowUi;
 use super::context_menu::show_alert_dialog;
@@ -20,6 +21,10 @@ pub(super) struct PeopleView {
     pub root: gtk::Box,
     search: gtk::SearchEntry,
     show_hidden: gtk::ToggleButton,
+    show_unnamed: gtk::ToggleButton,
+    select_toggle: gtk::ToggleButton,
+    sort: gtk::DropDown,
+    bulk: bulk::BulkState,
     grid: gtk::FlowBox,
     empty: libadwaita::StatusPage,
     pub people: RefCell<Vec<Person>>,
@@ -28,7 +33,9 @@ pub(super) struct PeopleView {
 }
 
 pub(super) fn build_people_view() -> PeopleView {
-    let (toolbar, search, show_hidden) = build_toolbar();
+    let show_unnamed = bulk::unnamed_toggle();
+    let (toolbar, search, show_hidden, select_toggle, sort) = build_toolbar(&show_unnamed);
+    let bulk = bulk::BulkState::new();
     let grid = gtk::FlowBox::builder()
         .selection_mode(gtk::SelectionMode::None)
         .homogeneous(true)
@@ -51,11 +58,16 @@ pub(super) fn build_people_view() -> PeopleView {
         .orientation(gtk::Orientation::Vertical)
         .build();
     root.append(&toolbar);
+    root.append(&bulk.bar);
     root.append(&scrolled(&grid, &empty));
     PeopleView {
         root,
         search,
         show_hidden,
+        show_unnamed,
+        select_toggle,
+        sort,
+        bulk,
         grid,
         empty,
         people: RefCell::default(),
@@ -63,25 +75,16 @@ pub(super) fn build_people_view() -> PeopleView {
     }
 }
 
-fn build_toolbar() -> (gtk::Box, gtk::SearchEntry, gtk::ToggleButton) {
-    let search = gtk::SearchEntry::builder()
-        .placeholder_text(gettext("Search people"))
-        .hexpand(true)
-        .build();
-    let show_hidden = gtk::ToggleButton::builder()
-        .icon_name("view-reveal-symbolic")
-        .tooltip_text(gettext("Show hidden people"))
-        .build();
-    let toolbar = gtk::Box::builder()
-        .orientation(gtk::Orientation::Horizontal)
-        .spacing(8)
-        .margin_top(12)
-        .margin_start(12)
-        .margin_end(12)
-        .build();
-    toolbar.append(&search);
-    toolbar.append(&show_hidden);
-    (toolbar, search, show_hidden)
+fn build_toolbar(
+    show_unnamed: &gtk::ToggleButton,
+) -> (
+    libadwaita::WrapBox,
+    gtk::SearchEntry,
+    gtk::ToggleButton,
+    gtk::ToggleButton,
+    gtk::DropDown,
+) {
+    bulk::build_toolbar(show_unnamed)
 }
 
 fn scrolled(grid: &gtk::FlowBox, empty: &libadwaita::StatusPage) -> gtk::ScrolledWindow {
@@ -118,10 +121,22 @@ pub(super) fn connect_people_view(ui: Rc<LibraryWindowUi>) {
         }));
         render(&ui_hidden);
     });
+    bulk::connect(&ui, &ui.people.select_toggle, &ui.people.sort);
+    bulk::connect_unnamed(&ui, &ui.people.show_unnamed);
 }
 
 pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
+    let show_unnamed = ui.ctx.config.read().data.show_unnamed_faces;
+    ui.people.show_unnamed.set_active(show_unnamed);
+    ui.people
+        .show_unnamed
+        .set_tooltip_text(Some(&if show_unnamed {
+            gettext("Hide unnamed people")
+        } else {
+            gettext("Show unnamed people")
+        }));
     ui.content_stack.set_visible_child_name("people");
+    ui.people.bulk.sync_v4(super::album_edit::is_immich_v4(ui));
     reload(ui.clone());
 }
 
@@ -152,7 +167,13 @@ fn render(ui: &Rc<LibraryWindowUi>) {
     let query = view.search.text().to_lowercase();
     let mut people = view.people.borrow().clone();
     people.extend(view.found.borrow().iter().cloned());
-    let shown = visible_people(&people, &query, view.show_hidden.is_active());
+    let mut shown = visible_people(
+        &people,
+        &query,
+        view.show_hidden.is_active(),
+        view.show_unnamed.is_active(),
+    );
+    bulk::sort_people(&mut shown, view.bulk.sort.get());
     for person in &shown {
         view.grid.append(&person_tile(ui, person));
     }
@@ -203,10 +224,16 @@ fn search_server(ui: &Rc<LibraryWindowUi>) {
     });
 }
 
-fn visible_people<'a>(people: &'a [Person], query: &str, show_hidden: bool) -> Vec<&'a Person> {
+fn visible_people<'a>(
+    people: &'a [Person],
+    query: &str,
+    show_hidden: bool,
+    show_unnamed: bool,
+) -> Vec<&'a Person> {
     let mut shown: Vec<&Person> = people
         .iter()
         .filter(|person| show_hidden || !person.is_hidden)
+        .filter(|person| show_unnamed || !person.name.trim().is_empty())
         .filter(|person| query.is_empty() || person.name.to_lowercase().contains(query))
         .collect();
     shown.sort_by_key(|person| !person.is_favorite);
@@ -273,6 +300,11 @@ fn person_tile(ui: &Rc<LibraryWindowUi>, person: &Person) -> gtk::Overlay {
         display_name(person).to_string(),
     );
     open.connect_clicked(move |_| {
+        if ui_open.people.bulk.active.get() {
+            ui_open.people.bulk.toggle_id(&id);
+            render(&ui_open);
+            return;
+        }
         super::navigation::navigate_source(
             &ui_open,
             LibrarySource::Person {
@@ -282,7 +314,12 @@ fn person_tile(ui: &Rc<LibraryWindowUi>, person: &Person) -> gtk::Overlay {
         );
     });
     let tile = gtk::Overlay::builder().child(&open).build();
-    tile.add_overlay(&menu_button(ui, person));
+    if ui.people.bulk.active.get() {
+        let selected = ui.people.bulk.selected.borrow().contains(&person.id);
+        tile.add_overlay(&bulk::selection_badge(selected));
+    } else {
+        tile.add_overlay(&menu_button(ui, person));
+    }
     tile
 }
 
@@ -331,12 +368,12 @@ pub(super) fn person_menu_items(
     } else {
         gettext("Add to Favorites")
     };
-    vec![
+    let mut items = vec![
         menu_item(ui, person, rename_label, rename),
         menu_item(ui, person, favorite_label, |ui, person| {
             set_favorite(ui, person, !person.is_favorite);
         }),
-        menu_item(ui, person, gettext("Set Birthday…"), edit_birthday),
+        menu_item(ui, person, gettext("Set Birthday…"), bulk::edit_birthday),
         menu_item(ui, person, hide_label, |ui, person| {
             set_hidden(ui, person, !person.is_hidden);
         }),
@@ -346,7 +383,13 @@ pub(super) fn person_menu_items(
             gettext("Merge People…"),
             super::person_merge_dialog::present,
         ),
-    ]
+    ];
+    if super::album_edit::is_immich_v4(ui) {
+        items.push(menu_item(ui, person, gettext("Share…"), |ui, person| {
+            super::people_share_dialog::present(ui, vec![person.clone()])
+        }));
+    }
+    items
 }
 
 /// A menu entry that runs `action` on its own copy of `ui` and `person`.
@@ -438,58 +481,7 @@ fn rename(ui: &Rc<LibraryWindowUi>, person: &Person) {
     );
 }
 
-fn edit_birthday(ui: &Rc<LibraryWindowUi>, person: &Person) {
-    let calendar = gtk::Calendar::builder().halign(gtk::Align::Center).build();
-    if let Some((year, month, day)) = person.birth_date.as_deref().and_then(parse_date) {
-        calendar.set_year(year);
-        calendar.set_month(month - 1);
-        calendar.set_day(day);
-    }
-    let dialog = libadwaita::AlertDialog::builder()
-        .heading(gettext("Set Birthday"))
-        .body(fill(
-            gettext("Immich shows {name}'s age on photos."),
-            &[("name", &display_name(person))],
-        ))
-        .extra_child(&calendar)
-        .build();
-    dialog.add_response("cancel", &gettext("Cancel"));
-    if person.birth_date.is_some() {
-        dialog.add_response("clear", &gettext("Remove"));
-        dialog.set_response_appearance("clear", libadwaita::ResponseAppearance::Destructive);
-    }
-    dialog.add_response("save", &gettext("Save"));
-    dialog.set_response_appearance("save", libadwaita::ResponseAppearance::Suggested);
-    dialog.set_default_response(Some("save"));
-    dialog.set_close_response("cancel");
-    let (ui_save, person_id) = (ui.clone(), person.id.clone());
-    dialog.connect_response(None, move |_, response| {
-        let birth_date = match response {
-            "save" => Some(format!(
-                "{:04}-{:02}-{:02}",
-                calendar.year(),
-                calendar.month() + 1,
-                calendar.day()
-            )),
-            "clear" => None,
-            _ => return,
-        };
-        let update = PersonUpdate {
-            birth_date: Some(birth_date),
-            ..PersonUpdate::default()
-        };
-        save(&ui_save, &person_id, update);
-    });
-    dialog.present(Some(&ui.window));
-}
-
-fn parse_date(date: &str) -> Option<(i32, i32, i32)> {
-    let mut parts = date.get(..10)?.split('-');
-    let year = parts.next()?.parse().ok()?;
-    let month = parts.next()?.parse().ok()?;
-    let day = parts.next()?.parse().ok()?;
-    Some((year, month, day))
-}
-
+#[cfg(test)]
+use bulk::parse_date;
 #[cfg(test)]
 mod tests;

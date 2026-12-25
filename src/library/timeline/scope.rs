@@ -64,6 +64,7 @@ fn bucket_scope(source: &LibrarySource, order: SortOrder) -> Option<BucketScope>
     let newest = order == SortOrder::Desc;
     match source {
         LibrarySource::AllAssets => newest.then(BucketScope::photos),
+        LibrarySource::RecentlyAdded => Some(BucketScope::recently_added(order)),
         LibrarySource::Partner { id, .. } => newest.then(|| BucketScope::partner(id)),
         other => id_scope(other)
             .or_else(|| flag_scope(other))
@@ -111,10 +112,10 @@ fn flag_scope(source: &LibrarySource) -> Option<BucketScope> {
     Some(scope)
 }
 
-/// The search that finds one month's photos; a partner's come from their bucket instead.
+/// The search that finds one month's photos; partners' and Recently Added come from their bucket.
 fn month_filters(source: &LibrarySource) -> Option<MetadataSearchFilters> {
     match source {
-        LibrarySource::Partner { .. } => None,
+        LibrarySource::Partner { .. } | LibrarySource::RecentlyAdded => None,
         LibrarySource::Album { id, .. } => Some(MetadataSearchFilters {
             album_ids: Some(vec![id.clone()]),
             ..MetadataSearchFilters::default()
@@ -184,6 +185,12 @@ pub(super) async fn fetch(
             scope,
             filters: Some(filters),
         } => api.fetch_month_assets(scope, filters, key).await,
+        Plan::Months {
+            scope,
+            filters: None,
+        } if scope.order_by == Some("createdAt") => {
+            api.fetch_created_month_assets(scope, key).await
+        }
         Plan::Months {
             scope,
             filters: None,

@@ -16,7 +16,7 @@ use libadwaita::prelude::*;
 
 use crate::api_client::{LibraryFeatures, MetadataSearchFilters, Tag};
 use crate::library::search_filters::{
-    Choice, FilterWidgets, FlagsGroup, build_camera_group, build_date_group, build_flags_group,
+    Choice, FilterWidgets, build_camera_group, build_date_group, build_flags_group,
     build_location_group, build_picks_group, build_text_group,
 };
 use crate::library::search_panel::{active_filter_count, build_side_panel, filters_label};
@@ -182,16 +182,7 @@ fn build_action_row() -> ActionRow {
 /// The filter rows, and a column holding all their groups.
 fn build_filter_panel() -> (FilterWidgets, gtk::Box) {
     let (text_group, filename_row, description_row, ocr_row) = build_text_group();
-    let FlagsGroup {
-        group: flags_group,
-        type_row,
-        favorite: fav,
-        motion,
-        not_in_album: not_album,
-        deleted,
-        visibility: vis,
-        rating,
-    } = build_flags_group();
+    let flags = build_flags_group();
     let (date_group, taken_after, taken_before, created_after, created_before) = build_date_group();
     let (camera_group, camera) = build_camera_group();
     let (loc_group, place) = build_location_group();
@@ -200,7 +191,7 @@ fn build_filter_panel() -> (FilterWidgets, gtk::Box) {
     let filter_box = stack_groups(&[
         &text_group,
         &picks_group,
-        &flags_group,
+        &flags.group,
         &date_group,
         &camera_group,
         &loc_group,
@@ -210,13 +201,16 @@ fn build_filter_panel() -> (FilterWidgets, gtk::Box) {
         filename_row,
         description_row,
         ocr_row,
-        type_row,
-        favorite_row: fav,
-        motion_row: motion,
-        not_in_album_row: not_album,
-        with_deleted_row: deleted,
-        visibility_row: vis,
-        rating_row: rating,
+        type_row: flags.type_row,
+        favorite_row: flags.favorite,
+        motion_row: flags.motion,
+        not_in_album_row: flags.not_in_album,
+        with_deleted_row: flags.deleted,
+        offline_row: flags.offline,
+        encoded_row: flags.encoded,
+        visibility_row: flags.visibility,
+        rating_row: flags.rating,
+        order_row: flags.order,
         taken_after_row: taken_after,
         taken_before_row: taken_before,
         created_after_row: created_after,
@@ -389,10 +383,17 @@ pub fn collect_filters(view: &SearchViewParts) -> MetadataSearchFilters {
         is_motion: opt_true(view.filters.motion_row.is_active()),
         is_not_in_album: opt_true(view.filters.not_in_album_row.is_active()),
         with_deleted: opt_true(view.filters.with_deleted_row.is_active()),
+        is_offline: opt_true(view.filters.offline_row.is_active()),
+        is_encoded: opt_true(view.filters.encoded_row.is_active()),
         visibility: picked(&VISIBILITIES, &view.filters.visibility_row),
         tag_ids: view.filters.picks.tags.ids(),
         // The rows read Any, then 1+ to 5, so the position is the rating.
         rating: Some(view.filters.rating_row.selected()).filter(|stars| (1..=5).contains(stars)),
+        order: match view.filters.order_row.selected() {
+            1 => Some(crate::api_client::SortOrder::Desc),
+            2 => Some(crate::api_client::SortOrder::Asc),
+            _ => None,
+        },
         ..Default::default()
     }
 }
@@ -418,8 +419,11 @@ pub fn clear_filter_rows(view: &SearchViewParts) {
     view.filters.motion_row.set_active(false);
     view.filters.not_in_album_row.set_active(false);
     view.filters.with_deleted_row.set_active(false);
+    view.filters.offline_row.set_active(false);
+    view.filters.encoded_row.set_active(false);
     view.filters.visibility_row.set_selected(0);
     view.filters.rating_row.set_selected(0);
+    view.filters.order_row.set_selected(0);
     view.filters.taken_after_row.set_text("");
     view.filters.taken_before_row.set_text("");
     view.filters.created_after_row.set_text("");
@@ -461,6 +465,12 @@ pub fn set_available_tags(view: &SearchViewParts, tags: &[Tag]) {
 /// Pick only `tag_id` under Tags, if it is listed.
 pub fn select_tag(view: &SearchViewParts, tag_id: &str) {
     view.filters.picks.tags.choose_only(tag_id);
+}
+
+/// Pick only `album_id` under Albums, if it is listed.
+pub fn select_album(view: &SearchViewParts, album_id: &str) {
+    view.filters.picks.albums.choose_only(album_id);
+    refresh_filter_count(view);
 }
 
 /// Convert a non-empty trimmed string to `Some`, otherwise `None`.

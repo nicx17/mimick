@@ -75,6 +75,10 @@ pub(super) fn refresh_albums_view(ui: Rc<LibraryWindowUi>) {
         match ui.ctx.api_client.fetch_library_albums().await {
             Ok(albums) => {
                 let on_click = album_click_handler(ui.clone());
+                super::albums_view::set_pin_supported(
+                    &ui.albums,
+                    super::album_edit::is_immich_v4(&ui),
+                );
                 populate_albums(&ui.albums, ui.ctx.clone(), albums, on_click);
                 super::albums_view::refresh_stats(&ui.albums, ui.ctx.clone());
                 if on_albums_page(&ui) {

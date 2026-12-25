@@ -41,6 +41,8 @@ mod bottom_nav;
 mod bulk_date;
 mod bulk_more;
 mod bulk_overflow;
+mod bulk_rating;
+mod bulk_tags;
 pub mod explore_view;
 mod favorites;
 pub mod local_exif;
@@ -56,6 +58,7 @@ mod thumbnail_loader;
 mod about_dialog;
 mod account;
 mod actions;
+mod admin;
 mod album_activity;
 mod album_assets;
 mod album_delete;
@@ -85,8 +88,10 @@ mod inbox;
 mod lightbox;
 mod map;
 mod memories;
+mod memories_view;
 mod nav_history;
 mod navigation;
+mod people_share_dialog;
 mod people_view;
 mod person_merge_dialog;
 mod person_picker;
@@ -121,6 +126,7 @@ mod shared_links_view;
 mod sharing_view;
 mod shortcuts_dialog;
 mod source_header;
+mod stack_pairs;
 pub mod staging_view;
 mod tags_view;
 mod trash_view;
@@ -130,6 +136,7 @@ mod upload_stack;
 mod utilities;
 mod video_player;
 mod window_layout;
+mod workflows_view;
 use search_wiring::{connect_lightweight_filters, connect_search_view};
 
 const PAGE_SIZE: u32 = 50;
@@ -195,6 +202,9 @@ struct LibraryWindowUi {
     folders: folders_view::FoldersView,
     sharing: sharing_view::SharingView,
     duplicates: duplicates_view::DuplicatesView,
+    memories_page: memories_view::MemoriesView,
+    workflows: workflows_view::WorkflowsView,
+    admin: admin::AdminView,
     map: map::MapView,
     header: source_header::SourceHeader,
     memories: memories::MemoriesRow,
@@ -205,12 +215,7 @@ struct LibraryWindowUi {
     transfer: window_layout::TransferParts,
     search_view: SearchViewParts,
     filters_split: libadwaita::OverlaySplitView,
-    sort_mode: gtk::DropDown,
-    source_mode: gtk::DropDown,
-    source_revealer: gtk::Revealer,
-    /// Its menu holds Paste; shown wherever new photos can go.
-    upload_button: libadwaita::SplitButton,
-    controls_row: gtk::Box,
+    controls: window_layout::ControlsParts,
     back_button: gtk::Button,
     /// Header search on phones, which have no other one-tap way in; hidden when search is off.
     search_button: gtk::Button,
@@ -288,6 +293,8 @@ fn connect_window_controls(ui: &Rc<LibraryWindowUi>) {
     folders_view::connect_folders_view(ui);
     sharing_view::connect_sharing_view(ui.clone());
     duplicates_view::connect_duplicates_view(ui.clone());
+    memories_view::connect_memories_view(ui);
+    workflows_view::connect_workflows_view(ui.clone());
     shared_links_view::connect_shared_links_view(ui.clone());
     map::connect_map_view(ui);
     timeline::connect(ui);
@@ -355,6 +362,7 @@ fn connect_menus(ui: Rc<LibraryWindowUi>) {
     albums_view::set_share_handler(
         &ui.albums,
         Rc::new(move |album, action| match action {
+            albums_view::AlbumAction::TogglePin => album_edit::toggle_pin(&ui_for_share, &album),
             albums_view::AlbumAction::Share => {
                 album_share_dialog::present(ui_for_share.clone(), album)
             }
@@ -384,6 +392,7 @@ fn bootstrap_window(ui: Rc<LibraryWindowUi>) {
     fetch_current_user(ui.clone());
     connect_albums_create(ui.clone());
     account::connect(&ui);
+    admin::connect(&ui);
     let timers = vec![
         spawn_server_ping_loop(ui.clone()),
         spawn_transfer_poll_loop(ui.clone()),
@@ -501,7 +510,12 @@ fn spawn_transfer_poll_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
 /// Fetch current logged-in API user ID and store it in app context.
 fn fetch_current_user(ui: Rc<LibraryWindowUi>) {
     glib::MainContext::default().spawn_local(async move {
-        ensure_current_user_id(&ui.ctx).await;
+        if let Ok(account) = ui.ctx.api_client.fetch_account().await {
+            *ui.ctx.current_user_id.lock() = Some(account.id);
+            admin::set_enabled(&ui, account.is_admin);
+        } else {
+            ensure_current_user_id(&ui.ctx).await;
+        }
     });
 }
 

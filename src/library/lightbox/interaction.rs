@@ -49,6 +49,7 @@ impl Lightbox {
             motion: RefCell::new(None),
             member: RefCell::new(None),
             stack: layers.stack,
+            film_strip: layers.film_strip,
             faces: super::faces::PhotoFaces::default(),
             face_mode: layers.face_mode,
             edit_mode: layers.edit_mode,

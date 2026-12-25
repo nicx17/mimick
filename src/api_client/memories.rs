@@ -18,6 +18,8 @@ pub struct Memory {
     pub assets: Vec<LibraryAsset>,
     #[serde(default)]
     pub seen_at: Option<String>,
+    #[serde(default)]
+    pub is_saved: bool,
     pub memory_at: String,
 }
 
@@ -76,6 +78,49 @@ impl ImmichApiClient {
         self.send_patch_or_put(&format!("/api/memories/{id}"), body)
             .await
             .map(|_| ())
+    }
+
+    /// All memories (or only saved ones when `saved_only == Some(true)`), newest first.
+    pub async fn fetch_all_memories(
+        &self,
+        saved_only: Option<bool>,
+    ) -> Result<Vec<Memory>, String> {
+        let mut ser = url::form_urlencoded::Serializer::new(String::new());
+        if let Some(saved) = saved_only {
+            ser.append_pair("isSaved", if saved { "true" } else { "false" });
+        }
+        ser.append_pair("order", "desc");
+        ser.append_pair("size", "100");
+        let query = ser.finish();
+        let resp = self
+            .send_json(
+                reqwest::Method::GET,
+                &format!("/api/memories?{query}"),
+                None,
+            )
+            .await?;
+        let memories: Vec<Memory> = resp.json().await.map_err(|err| err.to_string())?;
+        Ok(memories
+            .into_iter()
+            .filter(|memory| !memory.assets.is_empty())
+            .collect())
+    }
+
+    pub async fn set_memory_saved(&self, id: &str, saved: bool) -> Result<(), String> {
+        let body = serde_json::json!({ "isSaved": saved });
+        self.send_patch_or_put(&format!("/api/memories/{id}"), body)
+            .await
+            .map(|_| ())
+    }
+
+    pub async fn delete_memory(&self, id: &str) -> Result<(), String> {
+        self.send_json(
+            reqwest::Method::DELETE,
+            &format!("/api/memories/{id}"),
+            None,
+        )
+        .await
+        .map(|_| ())
     }
 
     pub async fn remove_memory_assets(&self, id: &str, asset_ids: &[String]) -> Result<(), String> {

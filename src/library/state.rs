@@ -112,6 +112,8 @@ pub enum LibrarySource {
     UnusualDates {
         which: OddDates,
     },
+    /// Timeline grouped and ordered by date added to Immich (`orderBy=createdAt`).
+    RecentlyAdded,
 }
 
 /// Shared asset IDs; debug output shows only the count.
@@ -152,6 +154,9 @@ pub enum LibraryPage {
     Search,
     Map { album: Option<MapAlbum> },
     Duplicates,
+    Memories,
+    Workflows,
+    ServerAdmin,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

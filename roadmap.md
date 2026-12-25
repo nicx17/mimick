@@ -145,6 +145,8 @@ Finished on `main` and coming in the next release (see the Unreleased section of
 
 Nothing merged yet since 9.15.4.
 
+*(On branch `feat/web-parity-updates`: bulk tagging & rating, Account Preferences/Profile/API Keys, offline asset badge & download guard, Recently Added timeline, People bulk hide/unhide/sort/unnamed/cover, Albums filter/sort/year-group/list/pin, shared-link custom slug, Search offline/transcoded/order filters & v2 `filter`/`cursor`, Live Photo link/unlink, dedicated Memories page, lightbox film strip, RAW+JPEG pair stacking, in-album search, Workflows page, Shared People & People Groups, lightbox Asset Files inspector, and admin Server Management page with live queue graphs, integrity inspector, version check, feature flags, runtime versions, and test email.)*
+
 ---
 
 ## Planned

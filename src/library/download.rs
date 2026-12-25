@@ -131,7 +131,23 @@ pub(super) fn open_with_chooser(window: &impl IsA<gtk::Window>, path: &Path) {
     );
 }
 
+fn is_asset_offline(ui: &LibraryWindowUi, asset_id: &str) -> bool {
+    let model = &ui.grid.model;
+    (0..model.n_items()).any(|i| {
+        model
+            .item(i)
+            .and_downcast::<super::asset_object::AssetObject>()
+            .is_some_and(|obj| obj.id() == asset_id && obj.is_offline())
+    })
+}
+
 pub(super) fn start_download(ui: Rc<LibraryWindowUi>, asset_id: String, filename: String) {
+    if is_asset_offline(&ui, &asset_id) {
+        ui.toasts.add_toast(libadwaita::Toast::new(&gettext(
+            "This file is offline on the Immich server.",
+        )));
+        return;
+    }
     begin_download_session(&ui.ctx, filename.clone());
     glib::MainContext::default().spawn_local(clone!(
         #[strong]
@@ -171,55 +187,82 @@ enum ConflictAction {
 }
 
 pub(super) fn start_download_group(ui: Rc<LibraryWindowUi>, downloads: Vec<(String, String)>) {
+    let online = filter_online_downloads(&ui, downloads);
+    if online.is_empty() {
+        return;
+    }
     begin_download_session(
         &ui.ctx,
         fill(
-            ngettext("{n} item", "{n} items", plural_n(downloads.len())),
-            &[("n", &downloads.len().to_string())],
+            ngettext("{n} item", "{n} items", plural_n(online.len())),
+            &[("n", &online.len().to_string())],
         ),
     );
     glib::MainContext::default().spawn_local(clone!(
         #[strong]
         ui,
-        async move {
-            let Some(target_dir) = ensure_download_target(&ui).await else {
-                return;
-            };
-
-            let mut succeeded: u32 = 0;
-            let mut failed: u32 = 0;
-            let mut skipped: u32 = 0;
-            let mut conflict_policy: Option<ConflictAction> = None;
-
-            for (asset_id, filename) in &downloads {
-                let safe_name =
-                    crate::sanitize::safe_filename(filename).unwrap_or_else(|| asset_id.clone());
-                let mut output_path = target_dir.join(&safe_name);
-
-                if output_path.exists() {
-                    match resolve_conflict(&ui, &safe_name, &mut conflict_policy).await {
-                        ConflictAction::Skip => {
-                            skipped += 1;
-                            continue;
-                        }
-                        ConflictAction::Overwrite => {}
-                        ConflictAction::Rename => {
-                            output_path = unique_path(&target_dir, &safe_name);
-                        }
-                    }
-                }
-
-                match do_download(&ui, asset_id, &output_path).await {
-                    Ok(()) => succeeded += 1,
-                    Err(_) => failed += 1,
-                }
-            }
-
-            ui.grid.selection.unselect_all();
-            ui.select_toggle.set_active(false);
-            show_batch_summary(&ui, succeeded, failed, skipped, &target_dir);
-        }
+        async move { run_download_batch(ui, online).await }
     ));
+}
+
+fn filter_online_downloads(
+    ui: &LibraryWindowUi,
+    downloads: Vec<(String, String)>,
+) -> Vec<(String, String)> {
+    let total = downloads.len();
+    let online: Vec<(String, String)> = downloads
+        .into_iter()
+        .filter(|(id, _)| !is_asset_offline(ui, id))
+        .collect();
+    if online.is_empty() {
+        ui.toasts.add_toast(libadwaita::Toast::new(&gettext(
+            "Selected files are offline on the Immich server.",
+        )));
+        return online;
+    }
+    let skipped = total - online.len();
+    if skipped > 0 {
+        let msg = fill(
+            ngettext(
+                "Skipped {n} offline file",
+                "Skipped {n} offline files",
+                plural_n(skipped),
+            ),
+            &[("n", &skipped.to_string())],
+        );
+        ui.toasts.add_toast(libadwaita::Toast::new(&msg));
+    }
+    online
+}
+
+async fn run_download_batch(ui: Rc<LibraryWindowUi>, downloads: Vec<(String, String)>) {
+    let Some(target_dir) = ensure_download_target(&ui).await else {
+        return;
+    };
+    let (mut succeeded, mut failed, mut skipped) = (0_u32, 0_u32, 0_u32);
+    let mut conflict_policy: Option<ConflictAction> = None;
+    for (asset_id, filename) in &downloads {
+        let safe_name =
+            crate::sanitize::safe_filename(filename).unwrap_or_else(|| asset_id.clone());
+        let mut output_path = target_dir.join(&safe_name);
+        if output_path.exists() {
+            match resolve_conflict(&ui, &safe_name, &mut conflict_policy).await {
+                ConflictAction::Skip => {
+                    skipped += 1;
+                    continue;
+                }
+                ConflictAction::Overwrite => {}
+                ConflictAction::Rename => output_path = unique_path(&target_dir, &safe_name),
+            }
+        }
+        match do_download(&ui, asset_id, &output_path).await {
+            Ok(()) => succeeded += 1,
+            Err(_) => failed += 1,
+        }
+    }
+    ui.grid.selection.unselect_all();
+    ui.select_toggle.set_active(false);
+    show_batch_summary(&ui, succeeded, failed, skipped, &target_dir);
 }
 
 async fn resolve_conflict(

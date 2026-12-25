@@ -360,7 +360,7 @@ When generating an API Key in the Immich Web UI (Account Settings → API Keys),
 | Show a partner's photos in Photos | `partner.update` |
 | Rename albums, edit descriptions, set covers, and change album options | `album.update` |
 | Likes and comments on shared albums | `activity.read`, `activity.statistics`; liking and commenting also need `activity.create`, and deleting `activity.delete` |
-| Memories above Photos | `memory.read`; marking a memory seen needs `memory.update`, and removing photos from one `memoryAsset.delete` |
+| Memories above Photos and Memories page | `memory.read`; marking a memory seen or saved needs `memory.update`, deleting needs `memory.delete`, and removing photos from one `memoryAsset.delete` |
 | Stacks (view, make, change cover, unstack) | `stack.read`; changing stacks also needs `stack.create`, `stack.update`, and `stack.delete`. **Keep This, Trash Others** also needs `asset.delete`, and **Upload and Create Stack** `asset.upload` |
 | Edit Photo (crop, rotate, flip, revert) | `asset.edit.get`, `asset.edit.create`, `asset.edit.delete` |
 | Edit Photo saved as a copy (Straighten, Adjust, Filters, Redact) | `asset.download`, `asset.upload`, `stack.create`, `album.read`, `albumAsset.create` |
@@ -375,13 +375,18 @@ When generating an API Key in the Immich Web UI (Account Settings → API Keys),
 | Camera and place lists in search filters | `asset.read` |
 | People search on the People page | `person.read` |
 | Shared link photos and QR codes | `sharedLink.read`; adding or taking out photos needs `sharedLink.update` |
-| Account → Profile (picture) | `user.read`, `userProfileImage.read`; changing or removing it needs `userProfileImage.update` or `userProfileImage.delete` |
+| Account → Profile (picture and name) | `user.read`, `userProfileImage.read`; changing the name needs `user.update`, and changing or removing the picture `userProfileImage.update` or `userProfileImage.delete` |
 | Account → Devices | `session.read`; signing one out needs `session.delete` |
-| Account → API Keys | `apiKey.read`, `apiKey.delete`; **Rotate** needs `apiKey.rotate` (Immich 3.2 or newer) |
+| Account → API Keys | `apiKey.read`, `apiKey.delete`; creating a key needs `apiKey.create`, and **Rotate** needs `apiKey.rotate` (Immich 3.2 or newer) |
 | Notifications inbox | `notification.read`; marking read needs `notification.update`, and dismissing `notification.delete` |
 | Calendar on Explore | `user.read` |
 | Counts and details in view headers | `asset.statistics`, `album.read`, `person.statistics` |
 | Hide pages for features turned off in your account | `userPreference.read` (without it, every page stays visible) |
+| Account → Preferences (edit feature toggles, memory duration, downloads) | `userPreference.read`, `userPreference.update` |
+| Workflows page (list, create, edit, delete, share, run logs on v4+) | `workflow.read`; creating, editing, and deleting also need `workflow.create`, `workflow.update`, and `workflow.delete` |
+| Shared People (v4+) and People Groups (v3.2+) | `person.read`, `person.update`, `user.read`, `clusterGroup.read`, `clusterGroup.leave`, `clusterGroup.admin`, `clusterGroupRequest.read`, `clusterGroupRequest.create`, `clusterGroupRequest.delete` |
+| Asset Files in lightbox details (v4+) | `assetFile.read`; downloading needs `assetFile.download`, and deleting `assetFile.delete` |
+| Server Management page under Utilities (admin only: Overview, Queues, Libraries, Backups, Users) | `server.storage`, `server.statistics`, `server.about`, `server.versionCheck`, `maintenance`, `notification.create`, `queue.read`, `queue.update`, `queueJob.delete`, `job.create`, `library.read`, `library.create`, `library.update`, `library.delete`, `databaseBackup.read`, `databaseBackup.download`, `databaseBackup.delete`, `adminUser.read`, `adminUser.create`, `adminUser.update`, `adminUser.delete` |
 | **Sync Method** set to **Full** or **Download Only** (folder rules) | `asset.read`, `asset.download` |
 | **Delete from Immich Too** (folder rules toggle) | `asset.delete` and `albumAsset.delete` (the latter is used when the same asset is referenced by another watch folder, so we just unlink instead of trashing) |
 | **Delete from This Folder Too** (folder rules toggle) | No additional remote permissions — the album listing is already covered by `album.read`, the trash happens locally |

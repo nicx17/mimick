@@ -28,7 +28,7 @@ pub(super) struct SourceHeader {
     leading: gtk::Box,
     facts: gtk::Label,
     description: gtk::Label,
-    actions: gtk::Box,
+    actions: libadwaita::WrapBox,
     status_error: gtk::Label,
     count: RefCell<Option<String>>,
     details: RefCell<Vec<String>>,
@@ -45,7 +45,7 @@ struct HeaderTop {
     root: gtk::Box,
     leading: gtk::Box,
     facts: gtk::Label,
-    actions: gtk::Box,
+    actions: libadwaita::WrapBox,
 }
 
 pub(super) fn build_source_header() -> SourceHeader {
@@ -148,8 +148,9 @@ fn build_header_top() -> HeaderTop {
         .valign(gtk::Align::Center)
         .build();
     text.append(&facts);
-    let actions = gtk::Box::builder()
-        .spacing(6)
+    let actions = libadwaita::WrapBox::builder()
+        .child_spacing(6)
+        .line_spacing(6)
         .valign(gtk::Align::Center)
         .build();
     let title_row = gtk::Box::builder().spacing(12).build();
@@ -229,7 +230,7 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>, source: &LibrarySource) {
     }
     // Before the ⋯ menu, which comes once the album's details load.
     if super::controls::current_album(ui).is_some() {
-        header.actions.append(&ui.source_revealer);
+        header.actions.append(&ui.controls.source_revealer);
     }
     let (leading, title) = basics(ui, source);
     set_leading(ui, leading);
@@ -306,6 +307,7 @@ fn utility_title(source: &LibrarySource) -> Option<String> {
 fn library_title(source: &LibrarySource) -> Option<String> {
     let title = match source {
         LibrarySource::LocalAll => gettext("On This Computer"),
+        LibrarySource::RecentlyAdded => gettext("Recently Added"),
         LibrarySource::Explore => gettext("Explore"),
         LibrarySource::Favorites => gettext("Favorites"),
         LibrarySource::Archive => gettext("Archive"),

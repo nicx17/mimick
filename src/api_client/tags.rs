@@ -14,6 +14,15 @@ struct BulkIdResult {
     error: Option<String>,
 }
 
+/// Tag membership returned by Immich v4.0.0+ `POST /api/tags/assets/search`.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TagAssetMembership {
+    pub tag_id: String,
+    #[serde(default)]
+    pub asset_ids: Vec<String>,
+}
+
 /// Fail on the first rejected asset. "duplicate" (already tagged) and "not_found"
 /// on untag (already removed) leave the asset in the requested state, so they count as success.
 fn check_bulk_results(results: &[BulkIdResult]) -> Result<(), String> {
@@ -106,28 +115,97 @@ impl ImmichApiClient {
 
     /// Apply a tag to an asset.
     pub async fn tag_asset(&self, tag_id: &str, asset_id: &str) -> Result<(), String> {
-        self.change_tag_assets(reqwest::Method::PUT, tag_id, asset_id)
+        self.tag_assets(tag_id, std::slice::from_ref(&asset_id.to_string()))
             .await
     }
 
     /// Remove a tag from an asset.
     pub async fn untag_asset(&self, tag_id: &str, asset_id: &str) -> Result<(), String> {
-        self.change_tag_assets(reqwest::Method::DELETE, tag_id, asset_id)
+        self.untag_assets(tag_id, std::slice::from_ref(&asset_id.to_string()))
             .await
+    }
+
+    /// Apply a tag to multiple assets in one request.
+    pub async fn tag_assets(&self, tag_id: &str, asset_ids: &[String]) -> Result<(), String> {
+        self.change_tag_assets(reqwest::Method::PUT, tag_id, asset_ids)
+            .await
+    }
+
+    /// Remove a tag from multiple assets in one request.
+    pub async fn untag_assets(&self, tag_id: &str, asset_ids: &[String]) -> Result<(), String> {
+        self.change_tag_assets(reqwest::Method::DELETE, tag_id, asset_ids)
+            .await
+    }
+
+    /// Fetch tag memberships for `asset_ids` (`POST /api/tags/assets/search`, Immich v4.0.0+).
+    /// Returns `Ok(None)` when an older server answers 404/405.
+    pub async fn fetch_tags_for_assets(
+        &self,
+        asset_ids: &[String],
+    ) -> Result<Option<Vec<TagAssetMembership>>, String> {
+        let body = serde_json::json!({ "assetIds": asset_ids });
+        match self
+            .send_json(reqwest::Method::POST, "/api/tags/assets/search", Some(body))
+            .await
+        {
+            Ok(resp) => resp.json().await.map(Some).map_err(|err| err.to_string()),
+            Err(err) if super::is_method_fallback_status(&err) => Ok(None),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Apply multiple tags to multiple assets in one request (`PUT /api/tags/assets`).
+    pub async fn bulk_tag_assets(
+        &self,
+        tag_ids: &[String],
+        asset_ids: &[String],
+    ) -> Result<(), String> {
+        if tag_ids.is_empty() || asset_ids.is_empty() {
+            return Ok(());
+        }
+        let body = serde_json::json!({ "tagIds": tag_ids, "assetIds": asset_ids });
+        self.send_json(reqwest::Method::PUT, "/api/tags/assets", Some(body))
+            .await
+            .map(|_| ())
+    }
+
+    /// Remove multiple tags from multiple assets (`DELETE /api/tags/assets`, Immich v4.0.0+),
+    /// falling back to per-tag `DELETE /api/tags/{id}/assets` on older servers.
+    pub async fn bulk_untag_assets(
+        &self,
+        tag_ids: &[String],
+        asset_ids: &[String],
+    ) -> Result<(), String> {
+        if tag_ids.is_empty() || asset_ids.is_empty() {
+            return Ok(());
+        }
+        let body = serde_json::json!({ "tagIds": tag_ids, "assetIds": asset_ids });
+        match self
+            .send_json(reqwest::Method::DELETE, "/api/tags/assets", Some(body))
+            .await
+        {
+            Err(err) if super::is_method_fallback_status(&err) => {
+                for tag_id in tag_ids {
+                    self.untag_assets(tag_id, asset_ids).await?;
+                }
+                Ok(())
+            }
+            result => result.map(|_| ()),
+        }
     }
 
     async fn change_tag_assets(
         &self,
         method: reqwest::Method,
         tag_id: &str,
-        asset_id: &str,
+        asset_ids: &[String],
     ) -> Result<(), String> {
         let base_url = self.require_active_url().await?;
         let url = format!("{}/api/tags/{}/assets", base_url, tag_id);
         let resp = self
             .authorized_request(method, &url)
             .header("Accept", "application/json")
-            .json(&serde_json::json!({ "ids": [asset_id] }))
+            .json(&serde_json::json!({ "ids": asset_ids }))
             .timeout(Duration::from_secs(15))
             .send()
             .await
@@ -184,5 +262,16 @@ mod tests {
         .unwrap();
         assert_eq!(tag.value, "Trips/2024");
         assert_eq!(tag.name, "2024");
+    }
+
+    #[test]
+    fn tag_asset_membership_deserializes() {
+        let m: TagAssetMembership = serde_json::from_value(serde_json::json!({
+            "tagId": "t1",
+            "assetIds": ["a1", "a2"]
+        }))
+        .unwrap();
+        assert_eq!(m.tag_id, "t1");
+        assert_eq!(m.asset_ids, vec!["a1", "a2"]);
     }
 }

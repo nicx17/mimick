@@ -123,6 +123,9 @@ pub struct ConfigData {
     /// When true, lightbox loads original full-resolution image instead of preview.
     #[serde(default)]
     pub library_preview_full_resolution: bool,
+    /// Show the thumbnail film strip below the photo in the lightbox.
+    #[serde(default = "default_true")]
+    pub library_film_strip: bool,
     /// Grid thumbnail quality: "auto", "thumbnail", "preview". Defaults to auto.
     #[serde(default = "default_grid_quality")]
     pub library_grid_quality: String,

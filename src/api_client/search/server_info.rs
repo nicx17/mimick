@@ -6,6 +6,7 @@ use super::super::errors::{RequestContext, classify_http_issue, classify_network
 use super::super::{
     ImmichApiClient, ServerAbout, ServerStatistics, ServerStats, VersionHistoryEntry,
 };
+use super::v2::{is_search_v2_version, parse_major_minor};
 
 impl ImmichApiClient {
     /// Retrieve total images, videos, and overall asset count statistics from the server.
@@ -51,8 +52,36 @@ impl ImmichApiClient {
 
     /// Retrieve detailed Immich server system information (e.g. version).
     pub async fn fetch_server_about(&self) -> Result<ServerAbout, String> {
-        self.fetch_server_info("/api/server/about", RequestContext::ServerAbout)
+        let about: ServerAbout = self
+            .fetch_server_info("/api/server/about", RequestContext::ServerAbout)
+            .await?;
+        if let Some(version) = parse_major_minor(&about.version) {
+            *self.server_version.write() = Some(version);
+        }
+        Ok(about)
+    }
+
+    /// Detect whether the server supports Immich v3.2+ Search v2 (`filter` + `cursor`).
+    /// Falls back to `false` when the version cannot be determined so older servers never drop filters.
+    pub(super) async fn supports_search_v2(&self) -> bool {
+        if let Some(ver) = *self.server_version.read() {
+            return is_search_v2_version(ver);
+        }
+        #[derive(serde::Deserialize)]
+        struct VersionDto {
+            major: u32,
+            minor: u32,
+        }
+        if let Ok(resp) = self
+            .send_json(reqwest::Method::GET, "/api/server/version", None)
             .await
+            && let Ok(ver) = resp.json::<VersionDto>().await
+        {
+            let pair = (ver.major, ver.minor);
+            *self.server_version.write() = Some(pair);
+            return is_search_v2_version(pair);
+        }
+        false
     }
 
     async fn fetch_server_info<T>(

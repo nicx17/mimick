@@ -8,6 +8,8 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
         gettext_noop("Library"),
         &[
             "photos",
+            "recently-added",
+            "memories",
             "explore",
             "map",
             "people",
@@ -28,6 +30,8 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
             "large-files",
             "missing-location",
             "unusual-dates",
+            "workflows",
+            "server-admin",
         ],
     ),
 ];
@@ -35,12 +39,24 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
 /// Fixed sidebar destinations: title, subtitle, icon, and the key the sidebar handler matches.
 pub(super) type FixedRow = (&'static str, &'static str, &'static str, &'static str);
 
-pub(super) const FIXED_ROWS: [FixedRow; 18] = [
+pub(super) const FIXED_ROWS: [FixedRow; 22] = [
     fixed_row(
         gettext_noop("Photos"),
         gettext_noop("Timeline of every photo and video"),
         "image-x-generic-symbolic",
         "photos",
+    ),
+    fixed_row(
+        gettext_noop("Recently Added"),
+        gettext_noop("Ordered by when they were added"),
+        "document-open-recent-symbolic",
+        "recently-added",
+    ),
+    fixed_row(
+        gettext_noop("Memories"),
+        gettext_noop("On this day and saved memories"),
+        "x-office-calendar-symbolic",
+        "memories",
     ),
     fixed_row(
         gettext_noop("Search"),
@@ -143,6 +159,18 @@ pub(super) const FIXED_ROWS: [FixedRow; 18] = [
         gettext_noop("Dated in the future, or too long ago"),
         "x-office-calendar-symbolic",
         "unusual-dates",
+    ),
+    fixed_row(
+        gettext_noop("Workflows"),
+        gettext_noop("Automate actions on photos and videos"),
+        "preferences-system-symbolic",
+        "workflows",
+    ),
+    fixed_row(
+        gettext_noop("Server Management"),
+        gettext_noop("Storage, queues, libraries, backups, and users"),
+        "network-server-symbolic",
+        "server-admin",
     ),
 ];
 

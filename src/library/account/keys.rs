@@ -35,9 +35,20 @@ pub(super) fn page(
         .description(gettext("The key Mimick signs in to Immich with."))
         .build();
     mine.add(&lists.mine);
+    let new_btn = gtk::Button::builder()
+        .child(
+            &libadwaita::ButtonContent::builder()
+                .icon_name("list-add-symbolic")
+                .label(gettext("New Key…"))
+                .build(),
+        )
+        .valign(gtk::Align::Center)
+        .css_classes(["flat"])
+        .build();
     let others = libadwaita::PreferencesGroup::builder()
         .title(gettext("Other Keys"))
-        .description(gettext("Make new keys in Immich's web app."))
+        .description(gettext("Keys for other apps and scripts."))
+        .header_suffix(&new_btn)
         .build();
     others.add(&lists.others);
     let page = libadwaita::PreferencesPage::builder()
@@ -46,8 +57,109 @@ pub(super) fn page(
         .build();
     page.add(&mine);
     page.add(&others);
+    let (ui_new, dialog_new, lists_new) = (ui.clone(), dialog.clone(), lists.clone());
+    new_btn.connect_clicked(move |_| prompt_new_key(&ui_new, &dialog_new, &lists_new));
     load(ui, dialog, &lists);
     page
+}
+
+const READ_ONLY_PERMISSIONS: &[&str] = &[
+    "asset.read",
+    "asset.view",
+    "asset.download",
+    "album.read",
+    "person.read",
+    "tag.read",
+    "user.read",
+];
+
+fn prompt_new_key(ui: &Rc<LibraryWindowUi>, dialog: &libadwaita::PreferencesDialog, lists: &Lists) {
+    let name_entry = libadwaita::EntryRow::builder()
+        .title(gettext("Key name"))
+        .build();
+    let scope = libadwaita::ComboRow::builder()
+        .title(gettext("Permissions"))
+        .model(&gtk::StringList::new(&[
+            &gettext("All permissions"),
+            &gettext("Read-only library"),
+        ]))
+        .build();
+    let list = gtk::ListBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .css_classes(["boxed-list"])
+        .build();
+    list.append(&name_entry);
+    list.append(&scope);
+    let alert = libadwaita::AlertDialog::builder()
+        .heading(gettext("Create API Key"))
+        .body(gettext("The secret is shown once after creation."))
+        .extra_child(&list)
+        .build();
+    alert.add_response("cancel", &gettext("Cancel"));
+    alert.add_response("create", &gettext("Create"));
+    alert.set_response_appearance("create", libadwaita::ResponseAppearance::Suggested);
+    alert.set_default_response(Some("create"));
+    alert.set_close_response("cancel");
+    let (ui, dialog_ref, lists) = (ui.clone(), dialog.clone(), lists.clone());
+    alert.connect_response(Some("create"), move |_, _| {
+        let name = name_entry.text().trim().to_string();
+        let perms: &[&str] = if scope.selected() == 1 {
+            READ_ONLY_PERMISSIONS
+        } else {
+            &["all"]
+        };
+        create_new_key(&ui, &dialog_ref, &lists, name, perms);
+    });
+    alert.present(Some(dialog));
+}
+
+fn create_new_key(
+    ui: &Rc<LibraryWindowUi>,
+    dialog: &libadwaita::PreferencesDialog,
+    lists: &Lists,
+    name: String,
+    permissions: &'static [&'static str],
+) {
+    let (ui, dialog, lists) = (ui.clone(), dialog.clone(), lists.clone());
+    glib::MainContext::default().spawn_local(async move {
+        match ui.ctx.api_client.create_api_key(&name, permissions).await {
+            Ok(created) => {
+                show_created_secret(&dialog, &created.name, &created.secret);
+                load(&ui, &dialog, &lists);
+            }
+            Err(err) => dialog.add_toast(libadwaita::Toast::new(&fill(
+                gettext("Couldn't create key: {err}"),
+                &[("err", &err)],
+            ))),
+        }
+    });
+}
+
+fn show_created_secret(dialog: &libadwaita::PreferencesDialog, name: &str, secret: &str) {
+    let title = if name.trim().is_empty() {
+        gettext("API Key Created")
+    } else {
+        fill(gettext("Created “{name}”"), &[("name", name)])
+    };
+    let alert = libadwaita::AlertDialog::builder()
+        .heading(title)
+        .body(fill(
+            gettext("Copy this secret now — Immich won't show it again:\n\n{secret}"),
+            &[("secret", secret)],
+        ))
+        .body_use_markup(false)
+        .build();
+    alert.add_response("close", &gettext("Close"));
+    alert.add_response("copy", &gettext("Copy Secret"));
+    alert.set_response_appearance("copy", libadwaita::ResponseAppearance::Suggested);
+    alert.set_default_response(Some("copy"));
+    let secret = secret.to_string();
+    alert.connect_response(Some("copy"), move |_, _| {
+        if let Some(display) = gdk4::Display::default() {
+            display.clipboard().set_text(&secret);
+        }
+    });
+    alert.present(Some(dialog));
 }
 
 fn load(ui: &Rc<LibraryWindowUi>, dialog: &libadwaita::PreferencesDialog, lists: &Lists) {

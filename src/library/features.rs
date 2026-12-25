@@ -36,6 +36,7 @@ fn apply(ui: &LibraryWindowUi, features: LibraryFeatures) -> bool {
         ("shared-links", features.shared_links),
         ("map", features.map),
         ("duplicates", features.duplicates),
+        ("memories", features.memories),
         ("missing-location", features.places),
     ];
     for (key, visible) in rows {
@@ -44,6 +45,8 @@ fn apply(ui: &LibraryWindowUi, features: LibraryFeatures) -> bool {
     super::bottom_nav::set_button_visible(&ui.bottom_nav, "people", features.people);
     super::bottom_nav::set_button_visible(&ui.bottom_nav, "map", features.map);
     ui.search_button.set_visible(features.search);
+    ui.bulk.tags.set_sensitive(features.tags);
+    ui.bulk.rating.set_sensitive(features.ratings);
     super::search_view::set_available_modes(&ui.search_view, features.smart_search, features.ocr);
     super::search_view::set_filter_features(&ui.search_view, &features);
     let sections = ExploreSections {
@@ -82,7 +85,9 @@ pub(super) fn is_available(features: &LibraryFeatures, location: &Location) -> b
             | LibrarySource::Similar { .. },
         ) => features.smart_search,
         Location::Source(LibrarySource::OcrSearch { .. }) => features.ocr,
-        Location::Source(LibrarySource::Memory { .. }) => features.memories,
+        Location::Source(LibrarySource::Memory { .. }) | Location::Page(LibraryPage::Memories) => {
+            features.memories
+        }
         Location::Source(LibrarySource::MapArea { .. })
         | Location::Page(LibraryPage::Map { .. }) => features.map,
         _ => true,

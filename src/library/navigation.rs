@@ -110,6 +110,9 @@ fn show(ui: &Rc<LibraryWindowUi>, location: &Location) {
     if !search_form {
         ui.search_view.filters_toggle.set_active(false);
     }
+    if !matches!(location, Location::Page(LibraryPage::ServerAdmin)) {
+        super::admin::on_leave(ui);
+    }
     match location {
         Location::Source(source) => {
             super::controls::sync_album_order(ui, source);
@@ -167,6 +170,9 @@ fn show_page(ui: &Rc<LibraryWindowUi>, page: &LibraryPage) {
         }
         LibraryPage::Map { .. } => {}
         LibraryPage::Duplicates => super::duplicates_view::show(ui),
+        LibraryPage::Memories => super::memories_view::show(ui),
+        LibraryPage::Workflows => super::workflows_view::show(ui),
+        LibraryPage::ServerAdmin => super::admin::show(ui),
     }
 }
 
@@ -207,6 +213,9 @@ fn page_title(page: &LibraryPage) -> String {
         LibraryPage::Search => gettext("Search"),
         LibraryPage::Map { album } => map_title(album.as_ref()),
         LibraryPage::Duplicates => gettext("Duplicates"),
+        LibraryPage::Memories => gettext("Memories"),
+        LibraryPage::Workflows => gettext("Workflows"),
+        LibraryPage::ServerAdmin => gettext("Server Management"),
     }
 }
 
@@ -223,7 +232,7 @@ pub(super) fn sync_controls(ui: &LibraryWindowUi, location: &Location) {
         Location::Page(LibraryPage::Albums { .. }) => true,
         Location::Page(_) => false,
     };
-    ui.sort_mode.set_visible(sort);
+    ui.controls.sort_mode.set_visible(sort);
     super::utilities::sync(ui, location);
     if matches!(location, Location::Page(_)) {
         ui.header.slideshow.set_visible(false);
@@ -245,16 +254,17 @@ pub(super) fn sync_upload_button(ui: &LibraryWindowUi) {
         ) => super::album_assets::can_remove_here(ui),
         _ => false,
     };
-    ui.upload_button.set_visible(shown);
+    ui.controls.upload_button.set_visible(shown);
     sync_controls_row(ui);
 }
 
 /// The row above the grid shows only while it holds something, and never beside the map.
 pub(super) fn sync_controls_row(ui: &LibraryWindowUi) {
-    let used = ui.sort_mode.get_visible()
-        || ui.upload_button.get_visible()
+    let used = ui.controls.sort_mode.get_visible()
+        || ui.controls.upload_button.get_visible()
         || ui.header.slideshow.get_visible();
-    ui.controls_row
+    ui.controls
+        .root
         .set_visible(used && !super::map::hides_controls(ui));
 }
 
@@ -334,6 +344,9 @@ fn page_key(page: &LibraryPage) -> &'static str {
         LibraryPage::Search => "search",
         LibraryPage::Map { .. } => "map",
         LibraryPage::Duplicates => "duplicates",
+        LibraryPage::Memories => "memories",
+        LibraryPage::Workflows => "workflows",
+        LibraryPage::ServerAdmin => "server-admin",
     }
 }
 
@@ -346,6 +359,7 @@ fn source_target(source: &LibrarySource) -> SidebarTarget {
         | LibrarySource::Unified
         | LibrarySource::LocalAll
         | LibrarySource::Memory { .. } => "photos",
+        LibrarySource::RecentlyAdded => "recently-added",
         LibrarySource::Explore | LibrarySource::Place { .. } | LibrarySource::Thing { .. } => {
             "explore"
         }
@@ -375,8 +389,12 @@ fn source_target(source: &LibrarySource) -> SidebarTarget {
 type KeyLocation = (&'static str, fn() -> Location);
 
 /// Sidebar keys and where each one goes; a table, so adding a page doesn't grow a `match`.
-const KEY_LOCATIONS: [KeyLocation; 18] = [
+const KEY_LOCATIONS: [KeyLocation; 22] = [
     ("photos", || Location::Source(LibrarySource::AllAssets)),
+    ("recently-added", || {
+        Location::Source(LibrarySource::RecentlyAdded)
+    }),
+    ("memories", || Location::Page(LibraryPage::Memories)),
     ("explore", || Location::Source(LibrarySource::Explore)),
     ("map", || Location::Page(LibraryPage::Map { album: None })),
     ("favorites", || Location::Source(LibrarySource::Favorites)),
@@ -412,6 +430,8 @@ const KEY_LOCATIONS: [KeyLocation; 18] = [
             which: OddDates::default(),
         })
     }),
+    ("workflows", || Location::Page(LibraryPage::Workflows)),
+    ("server-admin", || Location::Page(LibraryPage::ServerAdmin)),
 ];
 
 pub(super) fn location_for_key(key: &str) -> Option<Location> {
@@ -425,8 +445,10 @@ pub(super) fn location_for_key(key: &str) -> Option<Location> {
 mod tests {
     use super::*;
 
-    const KEYS: [&str; 18] = [
+    const KEYS: [&str; 22] = [
         "photos",
+        "recently-added",
+        "memories",
         "explore",
         "map",
         "favorites",
@@ -444,6 +466,8 @@ mod tests {
         "large-files",
         "missing-location",
         "unusual-dates",
+        "workflows",
+        "server-admin",
     ];
 
     #[test]

@@ -16,6 +16,7 @@ pub(super) struct Layers {
     pub(super) live_button: gtk::ToggleButton,
     pub(super) panorama: std::rc::Rc<super::super::panorama::Panorama>,
     pub(super) stack: super::super::stack::StackStrip,
+    pub(super) film_strip: super::super::film_strip::FilmStrip,
     pub(super) face_mode: super::super::faces::FaceMode,
     pub(super) edit_mode: super::super::edit::EditMode,
     pub(super) slideshow: super::super::slideshow::Slideshow,
@@ -48,6 +49,7 @@ pub(super) fn build_layers(picture: &PictureArea) -> Layers {
         live_button,
         panorama,
         stack: super::super::stack::StackStrip::new(),
+        film_strip: super::super::film_strip::FilmStrip::new(),
         face_mode,
         edit_mode: super::super::edit::EditMode::new(),
         slideshow,
@@ -95,6 +97,7 @@ pub(super) fn lay_out(
     let details = build_details_pane();
     let viewer = build_viewer(picture, &actions);
     viewer.insert_child_after(&layers.stack.root, Some(&picture.overlay));
+    viewer.insert_child_after(&layers.film_strip.root, Some(&layers.stack.root));
     viewer.append(&layers.edit_mode.panel);
     let body = build_split_view(ui, &viewer, &details, &header.details_btn);
     header.toolbar.set_content(Some(&body));

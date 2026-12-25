@@ -54,6 +54,8 @@ pub struct SharedLinkAsset {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SharedLinkOptions {
     pub description: String,
+    /// Optional custom path (`/s/{slug}`). `None` clears it on edit.
+    pub slug: Option<String>,
     /// New password; empty keeps no password (create) or the current one (edit).
     pub password: String,
     /// RFC3339 expiry, or `None` for a link that never expires.
@@ -83,18 +85,20 @@ fn create_body(target: &SharedLinkTarget, options: &SharedLinkOptions) -> serde_
             body["assetIds"] = asset_ids.clone().into();
         }
     }
+    if let Some(slug) = options.slug.as_deref().filter(|s| !s.is_empty()) {
+        body["slug"] = slug.into();
+    }
     if let Some(expires_at) = &options.expires_at {
         body["expiresAt"] = expires_at.clone().into();
     }
     body
 }
 
-/// Body for `PATCH /api/shared-links/{id}`; `null` clears the expiry.
-/// Immich clears the slug when it's left out, so the current one is always sent.
-fn edit_body(options: &SharedLinkOptions, slug: Option<&str>) -> serde_json::Value {
+/// Body for `PATCH /api/shared-links/{id}`; `null` clears the expiry or slug.
+fn edit_body(options: &SharedLinkOptions) -> serde_json::Value {
     let mut body = options_body(options);
     body["expiresAt"] = options.expires_at.clone().into();
-    body["slug"] = slug.into();
+    body["slug"] = options.slug.as_deref().filter(|s| !s.is_empty()).into();
     body
 }
 
@@ -149,7 +153,7 @@ impl ImmichApiClient {
         options: &SharedLinkOptions,
     ) -> Result<SharedLink, String> {
         let path = format!("/api/shared-links/{}", link.id);
-        let body = edit_body(options, link.slug.as_deref());
+        let body = edit_body(options);
         let resp = self
             .send_json(reqwest::Method::PATCH, &path, Some(body))
             .await?;
@@ -241,6 +245,7 @@ mod tests {
     fn options() -> SharedLinkOptions {
         SharedLinkOptions {
             description: "Trip".into(),
+            slug: None,
             password: String::new(),
             expires_at: None,
             allow_download: true,
@@ -287,17 +292,25 @@ mod tests {
 
     #[test]
     fn edit_body_clears_expiry_with_null() {
-        let body = edit_body(&options(), None);
+        let body = edit_body(&options());
         assert_eq!(body.get("expiresAt"), Some(&serde_json::Value::Null));
         assert!(body.get("changeExpiryTime").is_none());
         assert_eq!(body["allowDownload"], true);
     }
 
     #[test]
-    fn edit_body_keeps_the_slug() {
-        assert_eq!(edit_body(&options(), Some("trips"))["slug"], "trips");
+    fn edit_body_keeps_or_clears_the_slug() {
+        let with_slug = SharedLinkOptions {
+            slug: Some("trips".into()),
+            ..options()
+        };
+        assert_eq!(edit_body(&with_slug)["slug"], "trips");
         assert_eq!(
-            edit_body(&options(), None).get("slug"),
+            create_body(&SharedLinkTarget::Album("a1".into()), &with_slug)["slug"],
+            "trips"
+        );
+        assert_eq!(
+            edit_body(&options()).get("slug"),
             Some(&serde_json::Value::Null)
         );
     }

@@ -381,7 +381,7 @@ fn format_bytes(n: u64) -> String {
 /// 2024-01-15T14:25:15.000Z. We parse the UTC value and convert it to the
 /// system's local timezone so the displayed time matches what the camera
 /// originally recorded. Falls back to the raw string if parsing fails.
-pub(super) fn format_datetime_display(iso: &str) -> String {
+pub(crate) fn format_datetime_display(iso: &str) -> String {
     use chrono::{DateTime, Local, Utc};
     // Try offset-aware parse first (handles +05:30, Z, etc.)
     if let Ok(dt) = DateTime::parse_from_rfc3339(iso) {

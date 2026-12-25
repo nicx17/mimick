@@ -39,6 +39,9 @@ pub struct LibraryAlbum {
     pub is_activity_enabled: bool,
     #[serde(rename = "hasSharedLink", default)]
     pub has_shared_link: bool,
+    /// Immich v4+: whether the album is pinned to the top of the list.
+    #[serde(rename = "isPinned", default)]
+    pub is_pinned: bool,
 }
 
 impl LibraryAlbum {
@@ -138,6 +141,9 @@ pub struct LibraryAsset {
     /// Whether the asset was cropped or rotated in Immich.
     #[serde(rename = "isEdited", default)]
     pub is_edited: bool,
+    /// Whether an external-library file is currently offline on the server.
+    #[serde(rename = "isOffline", default)]
+    pub is_offline: bool,
     /// The owner's user id; only the owner can edit an asset's info or location.
     #[serde(rename = "ownerId", default)]
     pub owner_id: String,
@@ -581,6 +587,8 @@ pub struct AlbumUpdate {
     pub order: Option<SortOrder>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub is_activity_enabled: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub is_pinned: Option<bool>,
 }
 
 /// Editable asset fields for `PATCH /api/assets/{id}` (Immich v4+) or `PUT` (v3); `None` fields are left unchanged.
@@ -633,4 +641,7 @@ pub(crate) struct SearchAssetSection {
     /// presence — has_more is computed as `next_page.is_some()`.
     #[serde(rename = "nextPage", default)]
     pub(crate) next_page: Option<String>,
+    /// Opaque cursor for the next page (Immich v3.2+).
+    #[serde(rename = "nextCursor", default)]
+    pub(crate) next_cursor: Option<String>,
 }

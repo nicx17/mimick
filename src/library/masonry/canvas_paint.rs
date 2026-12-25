@@ -236,8 +236,12 @@ impl MasonryCanvas {
             if asset.is_favorite() {
                 self.paint_favorite_badge(snapshot, it.x + it.w, row.y + row.h, row.h);
             }
-            if self.show_sizes.get() {
+            let show_size_pill = self.show_sizes.get() && asset.file_size() > 0;
+            if show_size_pill {
                 self.paint_size_pill(snapshot, asset, it, row);
+            }
+            if asset.is_offline() {
+                self.paint_offline_pill(snapshot, it, row, show_size_pill);
             }
             let live = !asset.live_video_id().is_empty();
             let stacked = asset.stack_count() > 1;
