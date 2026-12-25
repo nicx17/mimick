@@ -1,6 +1,6 @@
 //! Albums landing page with Recent / Owned / Shared sections, list view, and year grouping.
 
-use crate::i18n::{fill, gettext_noop, plural_n};
+use crate::i18n::{fill, plural_n};
 use gettextrs::{gettext, ngettext};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -11,13 +11,16 @@ use gtk::prelude::*;
 use crate::api_client::LibraryAlbum;
 use crate::app_context::AppContext;
 
-use super::context_menu::{Menu, connect_context_menu, menu_key};
-
 mod controls;
 mod list;
+mod menu;
 mod stats;
 mod tile;
 pub use controls::{AlbumsFilter, AlbumsSort};
+pub(super) use menu::attach_menu_to_widget;
+use menu::tile_actions;
+#[cfg(test)]
+use menu::{OWN_ALBUM_ACTIONS, SHARED_ALBUM_ACTIONS};
 pub(super) use stats::refresh_stats;
 pub(super) use tile::spawn_thumbnail;
 
@@ -34,45 +37,6 @@ pub enum AlbumAction {
     Download,
     Delete,
 }
-
-const ACTION_ICONS: [(AlbumAction, &str); 8] = [
-    (AlbumAction::TogglePin, "view-pin-symbolic"),
-    (AlbumAction::Share, "mimick-share-symbolic"),
-    (AlbumAction::CreateLink, "insert-link-symbolic"),
-    (AlbumAction::Rename, "document-edit-symbolic"),
-    (AlbumAction::EditDescription, "format-justify-left-symbolic"),
-    (AlbumAction::Leave, "system-log-out-symbolic"),
-    (AlbumAction::Download, "mimick-download-symbolic"),
-    (AlbumAction::Delete, "user-trash-symbolic"),
-];
-
-impl AlbumAction {
-    fn icon(self) -> &'static str {
-        ACTION_ICONS
-            .iter()
-            .find(|(action, _)| *action == self)
-            .map_or("view-more-symbolic", |(_, icon)| icon)
-    }
-}
-
-const OWN_ALBUM_ACTIONS: &[(&str, AlbumAction)] = &[
-    (gettext_noop("Pin Album"), AlbumAction::TogglePin),
-    (gettext_noop("Share…"), AlbumAction::Share),
-    (gettext_noop("Create Share Link…"), AlbumAction::CreateLink),
-    (gettext_noop("Rename…"), AlbumAction::Rename),
-    (
-        gettext_noop("Edit Description…"),
-        AlbumAction::EditDescription,
-    ),
-    (gettext_noop("Download"), AlbumAction::Download),
-    (gettext_noop("Delete Album…"), AlbumAction::Delete),
-];
-
-const SHARED_ALBUM_ACTIONS: &[(&str, AlbumAction)] = &[
-    (gettext_noop("Pin Album"), AlbumAction::TogglePin),
-    (gettext_noop("Download"), AlbumAction::Download),
-    (gettext_noop("Leave Album…"), AlbumAction::Leave),
-];
 
 type TileMenu = (AlbumShare, Vec<(&'static str, AlbumAction)>);
 
@@ -486,71 +450,6 @@ fn show_empty_state(state: &RenderState, visible: bool, user_unknown: bool) {
     state.empty.set_title(title);
     state.empty.set_description(Some(description));
     state.empty.set_visible(visible);
-}
-
-fn tile_actions(
-    album: &LibraryAlbum,
-    current_user: &str,
-    pin_supported: bool,
-) -> Option<Vec<(&'static str, AlbumAction)>> {
-    let base = if current_user.is_empty() {
-        return None;
-    } else if album.owner_id() == current_user {
-        OWN_ALBUM_ACTIONS
-    } else {
-        SHARED_ALBUM_ACTIONS
-    };
-    Some(
-        base.iter()
-            .copied()
-            .filter(|(_, action)| pin_supported || *action != AlbumAction::TogglePin)
-            .collect(),
-    )
-}
-
-pub(super) fn attach_menu_to_widget(
-    widget: &impl IsA<gtk::Widget>,
-    album: &LibraryAlbum,
-    share: AlbumShare,
-    actions: Vec<(&'static str, AlbumAction)>,
-) {
-    let (weak, album) = (widget.downgrade(), album.clone());
-    let open = Rc::new(move |x, y| {
-        if let Some(w) = weak.upgrade() {
-            show_tile_menu(w.upcast_ref(), &album, &share, &actions, x, y);
-        }
-    });
-    let on_secondary = open.clone();
-    connect_context_menu(widget, move |x, y| on_secondary(x, y));
-    let weak = widget.downgrade();
-    widget.add_controller(menu_key(move || {
-        if let Some(w) = weak.upgrade() {
-            open(f64::from(w.width()) / 2.0, f64::from(w.height()) / 2.0);
-        }
-    }));
-}
-
-fn show_tile_menu(
-    widget: &gtk::Widget,
-    album: &LibraryAlbum,
-    share: &AlbumShare,
-    actions: &[(&'static str, AlbumAction)],
-    x: f64,
-    y: f64,
-) {
-    let menu = Menu::new(widget, x, y);
-    for &(raw_label, action) in actions {
-        let destructive = matches!(action, AlbumAction::Delete | AlbumAction::Leave);
-        let label = match action {
-            AlbumAction::TogglePin => list::menu_label(album, action),
-            _ => gettext(raw_label),
-        };
-        let (share, album) = (share.clone(), album.clone());
-        menu.add_with_icon(action.icon(), &label, destructive, move || {
-            share(album.clone(), action)
-        });
-    }
-    menu.popup();
 }
 
 #[cfg(test)]
