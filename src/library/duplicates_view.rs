@@ -6,6 +6,7 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 
 use super::LibraryWindowUi;
@@ -165,25 +166,38 @@ fn review_layout(parts: &ReviewParts<'_>) -> gtk::Box {
 
 pub(super) fn connect_duplicates_view(ui: Rc<LibraryWindowUi>) {
     let view = &ui.duplicates;
-    let ui_prev = ui.clone();
-    view.prev.connect_clicked(move |_| step(&ui_prev, false));
-    let ui_next = ui.clone();
-    view.next.connect_clicked(move |_| step(&ui_next, true));
-    let ui_dismiss = ui.clone();
-    view.dismiss
-        .connect_clicked(move |_| dismiss_current(&ui_dismiss));
-    let ui_resolve = ui.clone();
-    view.resolve
-        .connect_clicked(move |_| confirm_resolve(&ui_resolve));
+    view.prev.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| step(&ui, false)
+    ));
+    view.next.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| step(&ui, true)
+    ));
+    view.dismiss.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| dismiss_current(&ui)
+    ));
+    view.resolve.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| confirm_resolve(&ui)
+    ));
     // Phone and desktop layouts differ, so the group is laid out again across the 600 px line.
-    let ui_layout = ui.clone();
-    ui.split.connect_collapsed_notify(move |_| {
-        let page = ui_layout.content_stack.visible_child_name();
-        let review = ui_layout.duplicates.root.visible_child_name();
-        if page.as_deref() == Some("duplicates") && review.as_deref() == Some("review") {
-            render(&ui_layout);
+    ui.split.connect_collapsed_notify(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let page = ui.content_stack.visible_child_name();
+            let review = ui.duplicates.root.visible_child_name();
+            if page.as_deref() == Some("duplicates") && review.as_deref() == Some("review") {
+                render(&ui);
+            }
         }
-    });
+    ));
 }
 
 pub(super) fn show(ui: &Rc<LibraryWindowUi>) {

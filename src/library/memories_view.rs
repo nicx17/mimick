@@ -6,6 +6,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use chrono::Datelike;
+use glib::clone;
 use gtk::prelude::*;
 
 use crate::api_client::Memory;
@@ -97,20 +98,26 @@ fn build_filter_bar() -> (gtk::Box, gtk::ToggleButton, gtk::ToggleButton) {
 }
 
 pub(super) fn connect_memories_view(ui: &Rc<LibraryWindowUi>) {
-    let ui_all = ui.clone();
-    ui.memories_page.filter_all.connect_toggled(move |btn| {
-        if btn.is_active() {
-            ui_all.memories_page.saved_only.set(false);
-            reload(ui_all.clone());
+    ui.memories_page.filter_all.connect_toggled(clone!(
+        #[weak]
+        ui,
+        move |btn| {
+            if btn.is_active() {
+                ui.memories_page.saved_only.set(false);
+                reload(ui.clone());
+            }
         }
-    });
-    let ui_saved = ui.clone();
-    ui.memories_page.filter_saved.connect_toggled(move |btn| {
-        if btn.is_active() {
-            ui_saved.memories_page.saved_only.set(true);
-            reload(ui_saved.clone());
+    ));
+    ui.memories_page.filter_saved.connect_toggled(clone!(
+        #[weak]
+        ui,
+        move |btn| {
+            if btn.is_active() {
+                ui.memories_page.saved_only.set(true);
+                reload(ui.clone());
+            }
         }
-    });
+    ));
 }
 
 pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
@@ -180,8 +187,12 @@ fn memory_card(ui: &Rc<LibraryWindowUi>, memory: &Memory, this_year: i32) -> gtk
         .tooltip_text(&title)
         .css_classes(["flat"])
         .build();
-    let (ui_open, mem_open) = (ui.clone(), memory.clone());
-    open.connect_clicked(move |_| super::memories::open_memory(&ui_open, mem_open.clone()));
+    let mem_open = memory.clone();
+    open.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| super::memories::open_memory(&ui, mem_open.clone())
+    ));
     card.append(&open);
     card.append(&card_footer(ui, memory, &title));
     card
@@ -236,8 +247,12 @@ fn save_memory_button(ui: &Rc<LibraryWindowUi>, memory: &Memory) -> gtk::Button 
         .css_classes(["flat", "circular"])
         .valign(gtk::Align::Center)
         .build();
-    let (ui_save, id, next) = (ui.clone(), memory.id.clone(), !memory.is_saved);
-    save_btn.connect_clicked(move |_| toggle_saved(ui_save.clone(), id.clone(), next));
+    let (id, next) = (memory.id.clone(), !memory.is_saved);
+    save_btn.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| toggle_saved(ui.clone(), id.clone(), next)
+    ));
     save_btn
 }
 
@@ -248,18 +263,22 @@ fn delete_memory_button(ui: &Rc<LibraryWindowUi>, memory: &Memory, title: &str) 
         .css_classes(["flat", "circular"])
         .valign(gtk::Align::Center)
         .build();
-    let (ui_del, id, label) = (ui.clone(), memory.id.clone(), title.to_string());
-    del_btn.connect_clicked(move |_| {
-        let ui_rm = ui_del.clone();
-        let id = id.clone();
-        confirm(
-            &ui_del,
-            &fill(gettext("Delete “{title}”?"), &[("title", &label)]),
-            &gettext("Your photos stay in your library."),
-            &gettext("Delete"),
-            move || delete_memory(ui_rm.clone(), id.clone()),
-        );
-    });
+    let (id, label) = (memory.id.clone(), title.to_string());
+    del_btn.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let ui_rm = ui.clone();
+            let id = id.clone();
+            confirm(
+                &ui,
+                &fill(gettext("Delete “{title}”?"), &[("title", &label)]),
+                &gettext("Your photos stay in your library."),
+                &gettext("Delete"),
+                move || delete_memory(ui_rm.clone(), id.clone()),
+            );
+        }
+    ));
     del_btn
 }
 

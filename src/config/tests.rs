@@ -97,7 +97,7 @@ fn grid_fit_and_memory_limit_defaults() {
     saved.as_object_mut().unwrap().remove("cache_memory_cap_mb");
     let data: ConfigData = serde_json::from_value(saved).unwrap();
     assert!(data.library_grid_fit_tiles);
-    assert_eq!(data.cache_memory_cap_mb, 2048);
+    assert_eq!(data.cache_memory_cap_mb, 512);
 }
 
 #[test]

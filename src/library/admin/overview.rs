@@ -1,9 +1,10 @@
 //! Server Management → Overview: Resources-inspired KPI dashboard, features, quotas, and history.
 
 use std::collections::BTreeMap;
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 use gettextrs::{gettext, ngettext};
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -19,7 +20,7 @@ use super::{boxed_list, error_row, format_bytes, integrity_dialog, note_row, sho
 
 pub(super) struct OverviewTab {
     pub(super) root: gtk::ScrolledWindow,
-    ui: Rc<LibraryWindowUi>,
+    ui: Weak<LibraryWindowUi>,
     kpi_grid: gtk::FlowBox,
     features_box: libadwaita::WrapBox,
     usage_list: gtk::ListBox,
@@ -30,7 +31,9 @@ pub(super) struct OverviewTab {
 
 impl OverviewTab {
     pub(super) fn reload(&self) {
-        let ui = self.ui.clone();
+        let Some(ui) = self.ui.upgrade() else {
+            return;
+        };
         let (kpi, feat, usage, integ, runtime, history) = (
             self.kpi_grid.clone(),
             self.features_box.clone(),
@@ -91,7 +94,7 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> OverviewTab {
             &runtime_list,
             &history_list,
         ),
-        ui: ui.clone(),
+        ui: Rc::downgrade(ui),
         kpi_grid,
         features_box,
         usage_list,
@@ -121,8 +124,11 @@ fn build_layout(
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let ui_mail = ui.clone();
-    test_email.connect_clicked(move |_| send_test_email(ui_mail.clone()));
+    test_email.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| send_test_email(ui.clone())
+    ));
 
     let integ_group = titled_group(&gettext("Integrity Report"), integrity_list);
     integ_group.set_header_suffix(Some(&test_email));
@@ -345,8 +351,12 @@ fn integrity_row(
             .valign(gtk::Align::Center)
             .css_classes(["flat"])
             .build();
-        let (ui_i, title_i) = (ui.clone(), title.to_string());
-        inspect.connect_clicked(move |_| integrity_dialog::present(&ui_i, kind, &title_i));
+        let title_i = title.to_string();
+        inspect.connect_clicked(clone!(
+            #[weak]
+            ui,
+            move |_| integrity_dialog::present(&ui, kind, &title_i)
+        ));
         row.add_suffix(&inspect);
     }
     row

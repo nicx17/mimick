@@ -65,12 +65,12 @@ pub(super) fn refresh_album_link_row(ui: &LibraryWindowUi, source: &LibrarySourc
 
 pub(super) fn connect_album_link_row(ui: Rc<LibraryWindowUi>, _listbox: gtk::ListBox) {
     ui.album_link.link_button.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| handle_album_link_click(ui.clone())
     ));
     ui.album_link.sync_button.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| handle_album_sync_click(ui.clone())
     ));

@@ -1,8 +1,9 @@
 //! Server Management → Database Backups tab: list, trigger, download, and delete.
 
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 use gettextrs::gettext;
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -14,13 +15,15 @@ use super::{boxed_list, confirm, format_bytes, note_row, show_error, single_grou
 
 pub(super) struct BackupsTab {
     pub(super) root: gtk::ScrolledWindow,
-    ui: Rc<LibraryWindowUi>,
+    ui: Weak<LibraryWindowUi>,
     list: gtk::ListBox,
 }
 
 impl BackupsTab {
     pub(super) fn reload(&self) {
-        reload(self.ui.clone(), self.list.clone());
+        if let Some(ui) = self.ui.upgrade() {
+            reload(ui, self.list.clone());
+        }
     }
 }
 
@@ -37,23 +40,27 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> BackupsTab {
     group.add(&list);
     let root = single_group_tab(&group);
     list.append(&note_row(&gettext("Loading…")));
-    let (ui_c, list_c) = (ui.clone(), list.clone());
-    create.connect_clicked(move |_| {
-        let (ui, list) = (ui_c.clone(), list_c.clone());
-        glib::MainContext::default().spawn_local(async move {
-            match ui.ctx.api_client.create_manual_job("backup-database").await {
-                Ok(()) => {
-                    ui.toasts
-                        .add_toast(libadwaita::Toast::new(&gettext("Database backup queued")));
-                    reload(ui, list);
+    let list_c = list.clone();
+    create.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let (ui, list) = (ui.clone(), list_c.clone());
+            glib::MainContext::default().spawn_local(async move {
+                match ui.ctx.api_client.create_manual_job("backup-database").await {
+                    Ok(()) => {
+                        ui.toasts
+                            .add_toast(libadwaita::Toast::new(&gettext("Database backup queued")));
+                        reload(ui, list);
+                    }
+                    Err(err) => show_error(&ui.window, &gettext("Could Not Start Backup"), &err),
                 }
-                Err(err) => show_error(&ui.window, &gettext("Could Not Start Backup"), &err),
-            }
-        });
-    });
+            });
+        }
+    ));
     BackupsTab {
         root,
-        ui: ui.clone(),
+        ui: Rc::downgrade(ui),
         list,
     }
 }
@@ -99,8 +106,12 @@ fn backup_row(
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui_dl, name_dl) = (ui.clone(), backup.filename.clone());
-    dl.connect_clicked(move |_| save_backup(ui_dl.clone(), name_dl.clone()));
+    let name_dl = backup.filename.clone();
+    dl.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| save_backup(ui.clone(), name_dl.clone())
+    ));
     row.add_suffix(&dl);
     row.add_suffix(&delete_backup_button(ui, list, &backup.filename));
     row
@@ -117,28 +128,32 @@ fn delete_backup_button(
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui_del, list_del, name_del) = (ui.clone(), list.clone(), filename.to_string());
-    del.connect_clicked(move |_| {
-        let (ui_c, list_c, name) = (ui_del.clone(), list_del.clone(), name_del.clone());
-        confirm(
-            &ui_del.window,
-            &fill(gettext("Delete {name}?"), &[("name", &name_del)]),
-            &gettext("This database backup will be permanently removed."),
-            &gettext("Delete"),
-            true,
-            move || {
-                let (ui, list, name) = (ui_c.clone(), list_c.clone(), name.clone());
-                glib::MainContext::default().spawn_local(async move {
-                    match ui.ctx.api_client.delete_database_backups(&[name]).await {
-                        Ok(()) => reload(ui, list),
-                        Err(err) => {
-                            show_error(&ui.window, &gettext("Could Not Delete Backup"), &err)
+    let (list_del, name_del) = (list.clone(), filename.to_string());
+    del.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let (ui_c, list_c, name) = (ui.clone(), list_del.clone(), name_del.clone());
+            confirm(
+                &ui.window,
+                &fill(gettext("Delete {name}?"), &[("name", &name_del)]),
+                &gettext("This database backup will be permanently removed."),
+                &gettext("Delete"),
+                true,
+                move || {
+                    let (ui, list, name) = (ui_c.clone(), list_c.clone(), name.clone());
+                    glib::MainContext::default().spawn_local(async move {
+                        match ui.ctx.api_client.delete_database_backups(&[name]).await {
+                            Ok(()) => reload(ui, list),
+                            Err(err) => {
+                                show_error(&ui.window, &gettext("Could Not Delete Backup"), &err)
+                            }
                         }
-                    }
-                });
-            },
-        );
-    });
+                    });
+                },
+            );
+        }
+    ));
     del
 }
 

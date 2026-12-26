@@ -1,8 +1,9 @@
 //! Server Management → External Libraries tab: list, scan, create, edit, and delete.
 
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 use gettextrs::{gettext, ngettext};
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -18,13 +19,15 @@ use super::{
 
 pub(super) struct LibrariesTab {
     pub(super) root: gtk::ScrolledWindow,
-    ui: Rc<LibraryWindowUi>,
+    ui: Weak<LibraryWindowUi>,
     list: gtk::ListBox,
 }
 
 impl LibrariesTab {
     pub(super) fn reload(&self) {
-        reload(self.ui.clone(), self.list.clone());
+        if let Some(ui) = self.ui.upgrade() {
+            reload(ui, self.list.clone());
+        }
     }
 }
 
@@ -43,11 +46,15 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> LibrariesTab {
     group.add(&list);
     let root = single_group_tab(&group);
     list.append(&note_row(&gettext("Loading…")));
-    let (ui_add, list_add) = (ui.clone(), list.clone());
-    add.connect_clicked(move |_| present_editor(&ui_add, &list_add, None));
+    let list_add = list.clone();
+    add.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| present_editor(&ui, &list_add, None)
+    ));
     LibrariesTab {
         root,
-        ui: ui.clone(),
+        ui: Rc::downgrade(ui),
         list,
     }
 }
@@ -95,18 +102,22 @@ fn library_row(
         .label(gettext("Scan"))
         .valign(gtk::Align::Center)
         .build();
-    let (ui_s, id_s) = (ui.clone(), lib.id.clone());
-    scan.connect_clicked(move |_| {
-        let (ui, id) = (ui_s.clone(), id_s.clone());
-        glib::MainContext::default().spawn_local(async move {
-            match ui.ctx.api_client.scan_library(&id).await {
-                Ok(()) => ui
-                    .toasts
-                    .add_toast(libadwaita::Toast::new(&gettext("Library scan started"))),
-                Err(err) => show_error(&ui.window, &gettext("Could Not Scan Library"), &err),
-            }
-        });
-    });
+    let id_s = lib.id.clone();
+    scan.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let (ui, id) = (ui.clone(), id_s.clone());
+            glib::MainContext::default().spawn_local(async move {
+                match ui.ctx.api_client.scan_library(&id).await {
+                    Ok(()) => ui
+                        .toasts
+                        .add_toast(libadwaita::Toast::new(&gettext("Library scan started"))),
+                    Err(err) => show_error(&ui.window, &gettext("Could Not Scan Library"), &err),
+                }
+            });
+        }
+    ));
     row.add_suffix(&scan);
     row.add_suffix(&library_menu(ui, list, lib));
     row
@@ -123,44 +134,50 @@ fn library_menu(
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui_e, list_e, lib_e) = (ui.clone(), list.clone(), lib.clone());
-    let (ui_d, list_d, lib_d) = (ui.clone(), list.clone(), lib.clone());
+    let (weak_e, list_e, lib_e) = (Rc::downgrade(ui), list.clone(), lib.clone());
+    let (weak_d, list_d, lib_d) = (Rc::downgrade(ui), list.clone(), lib.clone());
     popover_menu(
         &btn,
         vec![
             (
                 gettext("Edit…"),
-                Box::new(move || present_editor(&ui_e, &list_e, Some(&lib_e))),
+                Box::new(move || {
+                    if let Some(ui_e) = weak_e.upgrade() {
+                        present_editor(&ui_e, &list_e, Some(&lib_e));
+                    }
+                }),
             ),
             (
                 gettext("Delete…"),
                 Box::new(move || {
-                    let (ui_c, list_c, id) = (ui_d.clone(), list_d.clone(), lib_d.id.clone());
-                    confirm(
-                        &ui_d.window,
-                        &fill(gettext("Delete {name}?"), &[("name", &lib_d.name)]),
-                        &gettext("Files on disk are kept; Immich removes the library entry."),
-                        &gettext("Delete"),
-                        true,
-                        move || {
-                            let (ui, list, id) = (ui_c.clone(), list_c.clone(), id.clone());
-                            glib::MainContext::default().spawn_local(async move {
-                                match ui.ctx.api_client.delete_library(&id).await {
-                                    Ok(()) => reload(ui, list),
-                                    Err(err) => show_error(
-                                        &ui.window,
-                                        &gettext("Could Not Delete Library"),
-                                        &err,
-                                    ),
-                                }
-                            });
-                        },
-                    );
+                    if let Some(ui_d) = weak_d.upgrade() {
+                        confirm_delete_library(&ui_d, &list_d, &lib_d);
+                    }
                 }),
             ),
         ],
     );
     btn
+}
+
+fn confirm_delete_library(ui: &Rc<LibraryWindowUi>, list: &gtk::ListBox, lib: &ExternalLibrary) {
+    let (ui_c, list_c, id) = (ui.clone(), list.clone(), lib.id.clone());
+    confirm(
+        &ui.window,
+        &fill(gettext("Delete {name}?"), &[("name", &lib.name)]),
+        &gettext("Files on disk are kept; Immich removes the library entry."),
+        &gettext("Delete"),
+        true,
+        move || {
+            let (ui, list, id) = (ui_c.clone(), list_c.clone(), id.clone());
+            glib::MainContext::default().spawn_local(async move {
+                match ui.ctx.api_client.delete_library(&id).await {
+                    Ok(()) => reload(ui, list),
+                    Err(err) => show_error(&ui.window, &gettext("Could Not Delete Library"), &err),
+                }
+            });
+        },
+    );
 }
 
 fn present_editor(

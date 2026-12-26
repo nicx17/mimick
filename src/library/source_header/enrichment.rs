@@ -66,12 +66,16 @@ fn enrich_map_area(ui: &Rc<LibraryWindowUi>, count: usize) {
     *ui.header.count.borrow_mut() = Some(count_label(count as u64));
     render_facts(&ui.header);
     ui.header.actions.append(&full_grid_toggle(ui));
-    let ui_close = ui.clone();
+    let weak_close = Rc::downgrade(ui);
     add_action(
         &ui.header,
         "window-close-symbolic",
         &gettext("Back to the map"),
-        move || super::super::navigation::close_map_area(&ui_close),
+        move || {
+            if let Some(ui_close) = weak_close.upgrade() {
+                super::super::navigation::close_map_area(&ui_close);
+            }
+        },
     );
 }
 
@@ -84,9 +88,11 @@ fn full_grid_toggle(ui: &Rc<LibraryWindowUi>) -> gtk::ToggleButton {
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let ui = ui.clone();
+    let weak = Rc::downgrade(ui);
     toggle.connect_toggled(move |toggle| {
-        crate::library::map::set_photos_full(&ui, toggle.is_active());
+        if let Some(ui) = weak.upgrade() {
+            crate::library::map::set_photos_full(&ui, toggle.is_active());
+        }
     });
     toggle
 }
@@ -148,9 +154,16 @@ fn show_album(ui: &Rc<LibraryWindowUi>, album: LibraryAlbum, me: &str) {
     }
     let mut items = album_menu(ui, &album, me);
     if ui.features.get().map {
-        let (ui_map, id, name) = (ui.clone(), album.id.clone(), album.album_name.clone());
-        let show_map: Box<dyn Fn()> =
-            Box::new(move || crate::library::map::show_album(&ui_map, id.clone(), name.clone()));
+        let (weak_map, id, name) = (
+            Rc::downgrade(ui),
+            album.id.clone(),
+            album.album_name.clone(),
+        );
+        let show_map: Box<dyn Fn()> = Box::new(move || {
+            if let Some(ui_map) = weak_map.upgrade() {
+                crate::library::map::show_album(&ui_map, id.clone(), name.clone());
+            }
+        });
         items.insert(0, (gettext("Show on Map"), show_map));
     }
     if !items.is_empty() {
@@ -164,53 +177,70 @@ fn add_album_actions(ui: &Rc<LibraryWindowUi>, album: &LibraryAlbum, me: &str) {
     let header = &ui.header;
     add_album_search_action(ui, &album.id);
     if owns_album(album, me) {
-        let (ui_share, share_album) = (ui.clone(), album.clone());
+        let (weak_share, share_album) = (Rc::downgrade(ui), album.clone());
         add_action(
             header,
             "mimick-share-symbolic",
             &gettext("Share album"),
             move || {
-                super::super::album_share_dialog::present(ui_share.clone(), share_album.clone())
+                if let Some(ui_share) = weak_share.upgrade() {
+                    super::super::album_share_dialog::present(ui_share, share_album.clone());
+                }
             },
         );
     }
-    let (ui_zip, zip_id, zip_name) = (ui.clone(), album.id.clone(), album.album_name.clone());
+    let (weak_zip, zip_id, zip_name) = (
+        Rc::downgrade(ui),
+        album.id.clone(),
+        album.album_name.clone(),
+    );
     add_action(
         header,
         "mimick-download-symbolic",
         &gettext("Download album"),
         move || {
-            super::super::album_download::download_album(
-                ui_zip.clone(),
-                zip_id.clone(),
-                zip_name.clone(),
-            )
+            if let Some(ui_zip) = weak_zip.upgrade() {
+                super::super::album_download::download_album(
+                    ui_zip,
+                    zip_id.clone(),
+                    zip_name.clone(),
+                );
+            }
         },
     );
-    let (ui_link, album_id) = (ui.clone(), album.id.clone());
+    add_album_link_action(ui, &album.id);
+}
+
+fn add_album_link_action(ui: &Rc<LibraryWindowUi>, album_id: &str) {
+    let (weak_link, album_id) = (Rc::downgrade(ui), album_id.to_string());
     add_action(
-        header,
+        &ui.header,
         "insert-link-symbolic",
         &gettext("Create share link"),
         move || {
-            super::super::shared_link_dialog::present(
-                ui_link.clone(),
-                super::super::shared_link_dialog::LinkDialogMode::Create(SharedLinkTarget::Album(
-                    album_id.clone(),
-                )),
-                Rc::new(|| {}),
-            )
+            if let Some(ui_link) = weak_link.upgrade() {
+                super::super::shared_link_dialog::present(
+                    ui_link,
+                    super::super::shared_link_dialog::LinkDialogMode::Create(
+                        SharedLinkTarget::Album(album_id.clone()),
+                    ),
+                    Rc::new(|| {}),
+                );
+            }
         },
     );
 }
 
 fn add_album_search_action(ui: &Rc<LibraryWindowUi>, album_id: &str) {
-    let (ui_search, search_id) = (ui.clone(), album_id.to_string());
+    let (weak_search, search_id) = (Rc::downgrade(ui), album_id.to_string());
     add_action(
         &ui.header,
         "system-search-symbolic",
         &gettext("Search in album"),
         move || {
+            let Some(ui_search) = weak_search.upgrade() else {
+                return;
+            };
             let filters = MetadataSearchFilters {
                 album_ids: Some(vec![search_id.clone()]),
                 ..MetadataSearchFilters::default()
@@ -238,9 +268,12 @@ fn album_menu(
     if me.is_empty() {
         return Vec::new();
     }
-    let (ui_leave, leave_album) = (ui.clone(), album.clone());
-    let leave: Box<dyn Fn()> =
-        Box::new(move || super::super::album_assets::confirm_leave(&ui_leave, leave_album.clone()));
+    let (weak_leave, leave_album) = (Rc::downgrade(ui), album.clone());
+    let leave: Box<dyn Fn()> = Box::new(move || {
+        if let Some(ui_leave) = weak_leave.upgrade() {
+            super::super::album_assets::confirm_leave(&ui_leave, leave_album.clone());
+        }
+    });
     vec![(gettext("Leave Album…"), leave)]
 }
 
@@ -297,12 +330,16 @@ fn add_favorite_toggle(ui: &Rc<LibraryWindowUi>, person: &crate::api_client::Per
     } else {
         gettext("Add to favorites")
     };
-    let (ui_toggle, person) = (ui.clone(), person.clone());
+    let (weak_toggle, person) = (Rc::downgrade(ui), person.clone());
     add_action(
         &ui.header,
         super::super::favorites::heart_icon(favorite),
         tooltip,
-        move || super::super::people_view::set_favorite(&ui_toggle, &person, !favorite),
+        move || {
+            if let Some(ui_toggle) = weak_toggle.upgrade() {
+                super::super::people_view::set_favorite(&ui_toggle, &person, !favorite);
+            }
+        },
     );
 }
 

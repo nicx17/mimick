@@ -24,6 +24,9 @@ struct FormWidgets {
 }
 
 pub(super) fn present(state: &UsersState, existing: Option<&AdminUser>) {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
     let form = build_form(existing);
     let group = libadwaita::PreferencesGroup::new();
     group.add(&form.name);
@@ -54,7 +57,7 @@ pub(super) fn present(state: &UsersState, existing: Option<&AdminUser>) {
     );
     let form_save = form.clone();
     save.connect_clicked(move |_| submit(&state_save, &dlg_close, edit_id.as_deref(), &form_save));
-    dialog.present(Some(&state.ui.window));
+    dialog.present(Some(&ui.window));
 }
 
 fn build_form(existing: Option<&AdminUser>) -> FormWidgets {
@@ -120,12 +123,15 @@ fn non_empty(raw: &str) -> Option<String> {
     (!trimmed.is_empty()).then(|| trimmed.to_string())
 }
 
-fn read_form(state: &UsersState, form: &FormWidgets) -> Option<AdminUserCreate> {
+fn read_form(
+    window: &libadwaita::ApplicationWindow,
+    form: &FormWidgets,
+) -> Option<AdminUserCreate> {
     let name = form.name.text().trim().to_string();
     let email = form.email.text().trim().to_string();
     if email.is_empty() || name.is_empty() {
         show_error(
-            &state.ui.window,
+            window,
             &gettext("Invalid User"),
             &gettext("Enter both a name and an email address."),
         );
@@ -134,7 +140,7 @@ fn read_form(state: &UsersState, form: &FormWidgets) -> Option<AdminUserCreate> 
     let quota_size_in_bytes = match parse_quota_bytes(&form.quota_gib.text()) {
         Ok(q) => q,
         Err(msg) => {
-            show_error(&state.ui.window, &gettext("Invalid Quota"), &msg);
+            show_error(window, &gettext("Invalid Quota"), &msg);
             return None;
         }
     };
@@ -181,12 +187,15 @@ fn submit(
     edit_id: Option<&str>,
     form: &FormWidgets,
 ) {
-    let Some(draft) = read_form(state, form) else {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
+    let Some(draft) = read_form(&ui.window, form) else {
         return;
     };
     let (state, editor, edit_id) = (state.clone(), editor.clone(), edit_id.map(str::to_string));
     glib::MainContext::default().spawn_local(async move {
-        let api = &state.ui.ctx.api_client;
+        let api = &ui.ctx.api_client;
         let res = match edit_id {
             Some(id) => api.update_admin_user(&id, user_update_body(&draft)).await,
             None => api.create_admin_user(&draft).await,
@@ -196,7 +205,7 @@ fn submit(
                 editor.close();
                 super::reload(&state);
             }
-            Err(err) => show_error(&state.ui.window, &gettext("Could Not Save User"), &err),
+            Err(err) => show_error(&ui.window, &gettext("Could Not Save User"), &err),
         }
     });
 }

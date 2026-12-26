@@ -212,7 +212,7 @@ fn build_storage_group(
         .title(gettext("Memory Limit (MB)"))
         .subtitle(gettext("At most half your RAM."))
         .adjustment(&gtk::Adjustment::new(
-            2048.0, 256.0, 16384.0, 256.0, 1024.0, 0.0,
+            512.0, 256.0, 16384.0, 256.0, 1024.0, 0.0,
         ))
         .build();
     storage.add(&memory_cache_row);

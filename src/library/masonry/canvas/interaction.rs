@@ -94,6 +94,23 @@ impl MasonryCanvas {
         *self.imp().select_mode_changer.borrow_mut() = Some(Rc::new(f));
     }
 
+    pub fn clear_for_close(&self) {
+        let imp = self.imp();
+        if let Some(id) = imp.settle.borrow_mut().take() {
+            id.remove();
+        }
+        *imp.activate_handler.borrow_mut() = None;
+        *imp.context_menu_handler.borrow_mut() = None;
+        *imp.select_mode_changer.borrow_mut() = None;
+        *imp.month_request_handler.borrow_mut() = None;
+        *imp.timeline.borrow_mut() = None;
+        imp.section_cache.borrow_mut().clear();
+        imp.rows.borrow_mut().clear();
+        imp.headings.borrow_mut().clear();
+        imp.sections.borrow_mut().clear();
+        imp.reveals.borrow_mut().clear();
+    }
+
     fn hit_test(&self, x: f64, y: f64) -> Option<u32> {
         let rows = self.imp().rows.borrow();
         let r = row_at_y(&rows, y as f32)?;

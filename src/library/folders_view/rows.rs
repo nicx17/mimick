@@ -6,6 +6,7 @@ use gettextrs::{gettext, ngettext};
 use std::cell::Cell;
 use std::rc::Rc;
 
+use glib::clone;
 use libadwaita::prelude::*;
 
 use super::super::LibraryWindowUi;
@@ -38,8 +39,12 @@ pub(super) fn photos_row(ui: &Rc<LibraryWindowUi>, path: &str) -> libadwaita::Ac
         .build();
     row.add_prefix(&gtk::Image::from_icon_name("image-x-generic-symbolic"));
     row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
-    let (ui, path) = (ui.clone(), path.to_string());
-    row.connect_activated(move |_| open_photos(&ui, &path));
+    let path = path.to_string();
+    row.connect_activated(clone!(
+        #[weak]
+        ui,
+        move |_| open_photos(&ui, &path)
+    ));
     row
 }
 
@@ -52,8 +57,12 @@ fn leaf_row(ui: &Rc<LibraryWindowUi>, path: &str) -> libadwaita::ActionRow {
         .tooltip_text(gettext("Show photos"))
         .build();
     row.add_prefix(&gtk::Image::from_icon_name("folder-symbolic"));
-    let (ui, path) = (ui.clone(), path.to_string());
-    row.connect_activated(move |_| open_photos(&ui, &path));
+    let path = path.to_string();
+    row.connect_activated(clone!(
+        #[weak]
+        ui,
+        move |_| open_photos(&ui, &path)
+    ));
     row
 }
 
@@ -73,17 +82,25 @@ fn expander_row(ui: &Rc<LibraryWindowUi>, path: &str, children: usize) -> libadw
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui_open, path_open) = (ui.clone(), path.to_string());
-    open.connect_clicked(move |_| open_path(&ui_open, Some(path_open.clone())));
+    let path_open = path.to_string();
+    open.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| open_path(&ui, Some(path_open.clone()))
+    ));
     row.add_suffix(&open);
     // Filled on first expand, so a large library costs nothing until it's browsed.
     let filled = Cell::new(false);
-    let (ui, path) = (ui.clone(), path.to_string());
-    row.connect_expanded_notify(move |row| {
-        if row.is_expanded() && !filled.replace(true) {
-            fill_children(&ui, row, &path);
+    let path = path.to_string();
+    row.connect_expanded_notify(clone!(
+        #[weak]
+        ui,
+        move |row| {
+            if row.is_expanded() && !filled.replace(true) {
+                fill_children(&ui, row, &path);
+            }
         }
-    });
+    ));
     row
 }
 
@@ -104,9 +121,9 @@ fn fill_children(ui: &Rc<LibraryWindowUi>, row: &libadwaita::ExpanderRow, path: 
 /// Shift+F10. The click is claimed so a folder inside an expanded one opens only its menu.
 fn connect_menu(ui: &Rc<LibraryWindowUi>, row: &gtk::Widget, path: &str) {
     let open = {
-        let (ui, row, path) = (ui.clone(), row.downgrade(), path.to_string());
+        let (weak_ui, row, path) = (Rc::downgrade(ui), row.downgrade(), path.to_string());
         Rc::new(move |x: f64, y: f64| {
-            if let Some(row) = row.upgrade() {
+            if let (Some(ui), Some(row)) = (weak_ui.upgrade(), row.upgrade()) {
                 show_menu(&ui, &row, &path, (x, y));
             }
         })

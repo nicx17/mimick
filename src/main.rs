@@ -94,8 +94,42 @@ struct UiFlags {
     wake: Arc<tokio::sync::Notify>,
 }
 
-#[tokio::main]
-async fn main() {
+/// Cap glibc malloc arenas before spawning threads so idle workers don't pin heap slabs.
+#[cfg(target_env = "gnu")]
+fn limit_glibc_arenas() {
+    const M_ARENA_MAX: i32 = -8;
+    unsafe extern "C" {
+        safe fn mallopt(param: i32, value: i32) -> i32;
+    }
+    let _ = mallopt(M_ARENA_MAX, 2);
+}
+
+#[cfg(not(target_env = "gnu"))]
+fn limit_glibc_arenas() {}
+
+fn runtime_worker_threads() -> usize {
+    std::thread::available_parallelism().map_or(2, |n| n.get().clamp(2, 4))
+}
+
+/// Blocking pool scales up to match thumbnail decoding bursts (`SMALL_LOAD_MAX = 16`),
+/// then winds idle threads back down after `thread_keep_alive`.
+fn runtime_blocking_threads() -> usize {
+    std::thread::available_parallelism().map_or(8, |n| n.get().clamp(8, 24))
+}
+
+fn main() {
+    limit_glibc_arenas();
+    let runtime = tokio::runtime::Builder::new_multi_thread()
+        .worker_threads(runtime_worker_threads())
+        .max_blocking_threads(runtime_blocking_threads())
+        .thread_keep_alive(std::time::Duration::from_secs(10))
+        .enable_all()
+        .build()
+        .expect("Failed to build Tokio runtime");
+    runtime.block_on(async_main());
+}
+
+async fn async_main() {
     let logger = init_logging();
     logging::keep_handle(&logger);
     i18n::init();

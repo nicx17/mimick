@@ -14,23 +14,30 @@ pub(super) fn connect_drop_target(ui: Rc<LibraryWindowUi>) {
         gtk::gdk::DragAction::COPY,
     );
 
-    let ui_enter = ui.clone();
+    let weak_enter = Rc::downgrade(&ui);
     drop_target.connect_enter(move |target, _x, _y| {
         // Reject internal drags (from our own DragSource).
         if target.current_drop().is_some_and(|d| d.drag().is_some()) {
             return gtk::gdk::DragAction::empty();
         }
-        ui_enter.drop_overlay.set_reveal_child(true);
+        if let Some(ui_enter) = weak_enter.upgrade() {
+            ui_enter.drop_overlay.set_reveal_child(true);
+        }
         gtk::gdk::DragAction::COPY
     });
 
-    let ui_leave = ui.clone();
+    let weak_leave = Rc::downgrade(&ui);
     drop_target.connect_leave(move |_target| {
-        ui_leave.drop_overlay.set_reveal_child(false);
+        if let Some(ui_leave) = weak_leave.upgrade() {
+            ui_leave.drop_overlay.set_reveal_child(false);
+        }
     });
 
-    let ui_drop = ui.clone();
+    let weak_drop = Rc::downgrade(&ui);
     drop_target.connect_drop(move |target, value, _x, _y| {
+        let Some(ui_drop) = weak_drop.upgrade() else {
+            return false;
+        };
         ui_drop.drop_overlay.set_reveal_child(false);
 
         // Reject internal drags.

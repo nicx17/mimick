@@ -109,12 +109,16 @@ fn render(ui: &Rc<LibraryWindowUi>) {
         .clone()
         .filter(|path| folders.contains(path));
     *view.path.borrow_mut() = path.clone();
-    let ui_crumb = ui.clone();
+    let weak_crumb = Rc::downgrade(ui);
     render_breadcrumbs(
         &view.page,
         &gettext("Folders"),
         path.as_deref(),
-        Rc::new(move |target| open_path(&ui_crumb, target)),
+        Rc::new(move |target| {
+            if let Some(ui) = weak_crumb.upgrade() {
+                open_path(&ui, target);
+            }
+        }),
     );
     path_bar::sync(ui);
 

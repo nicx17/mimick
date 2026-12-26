@@ -41,7 +41,7 @@ Switch from All Files to New Files Only once your initial sync is complete. Star
 
 ## Thumbnail Memory Cache
 
-**Setting:** Settings → Storage → Memory Limit (MB) (default 2048)
+**Setting:** Settings → Storage → Memory Limit (MB) (default 512)
 
 The library view keeps decoded thumbnails and lightbox pictures in memory so scrolling back and stepping between photos is instant. The cache grows up to the limit, but never past half of your RAM, so phones stay usable. Changes apply right away. When it's full, the images you looked at longest ago are dropped first. Images also stay in the on-disk cache (**Cache Limit (MB)** in Settings → Storage), so a dropped image reloads from disk instead of the server.
 

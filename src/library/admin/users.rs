@@ -1,7 +1,7 @@
 //! Server Management → Users tab: search, create, edit, delete/force-delete, and restore.
 
 use std::cell::RefCell;
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 use gettextrs::gettext;
 use gtk::prelude::*;
@@ -19,7 +19,7 @@ mod editor;
 
 #[derive(Clone)]
 pub(super) struct UsersState {
-    pub(super) ui: Rc<LibraryWindowUi>,
+    pub(super) ui: Weak<LibraryWindowUi>,
     pub(super) list: gtk::ListBox,
     search: gtk::SearchEntry,
     show_deleted: gtk::ToggleButton,
@@ -49,7 +49,7 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> UsersTab {
     let root = single_group_tab(&group);
     list.append(&note_row(&gettext("Loading…")));
     let state = UsersState {
-        ui: ui.clone(),
+        ui: Rc::downgrade(ui),
         list,
         search,
         show_deleted,
@@ -101,16 +101,13 @@ fn wire(state: &UsersState, add: &gtk::Button) {
 }
 
 pub(super) fn reload(state: &UsersState) {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
     let state = state.clone();
     let with_deleted = state.show_deleted.is_active();
     glib::MainContext::default().spawn_local(async move {
-        match state
-            .ui
-            .ctx
-            .api_client
-            .fetch_admin_users(with_deleted)
-            .await
-        {
+        match ui.ctx.api_client.fetch_admin_users(with_deleted).await {
             Ok(users) => {
                 *state.users.borrow_mut() = users;
                 render(&state);
@@ -216,16 +213,22 @@ fn user_menu(state: &UsersState, user: &AdminUser) -> gtk::MenuButton {
 }
 
 fn restore_user(state: &UsersState, id: &str) {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
     let (state, id) = (state.clone(), id.to_string());
     glib::MainContext::default().spawn_local(async move {
-        match state.ui.ctx.api_client.restore_admin_user(&id).await {
+        match ui.ctx.api_client.restore_admin_user(&id).await {
             Ok(_) => reload(&state),
-            Err(err) => show_error(&state.ui.window, &gettext("Could Not Restore User"), &err),
+            Err(err) => show_error(&ui.window, &gettext("Could Not Restore User"), &err),
         }
     });
 }
 
 fn confirm_delete(state: &UsersState, user: &AdminUser, force: bool) {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
     let (s_del, id) = (state.clone(), user.id.clone());
     let name = user_display(user).to_string();
     let body = if force {
@@ -234,19 +237,20 @@ fn confirm_delete(state: &UsersState, user: &AdminUser, force: bool) {
         gettext("This schedules the user for deletion. You can restore them before cleanup runs.")
     };
     confirm(
-        &state.ui.window,
+        &ui.window,
         &fill(gettext("Delete {name}?"), &[("name", &name)]),
         &body,
         &gettext("Delete"),
         true,
         move || {
+            let Some(ui) = s_del.ui.upgrade() else {
+                return;
+            };
             let (state, id) = (s_del.clone(), id.clone());
             glib::MainContext::default().spawn_local(async move {
-                match state.ui.ctx.api_client.delete_admin_user(&id, force).await {
+                match ui.ctx.api_client.delete_admin_user(&id, force).await {
                     Ok(()) => reload(&state),
-                    Err(err) => {
-                        show_error(&state.ui.window, &gettext("Could Not Delete User"), &err)
-                    }
+                    Err(err) => show_error(&ui.window, &gettext("Could Not Delete User"), &err),
                 }
             });
         },

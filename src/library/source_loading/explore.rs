@@ -63,9 +63,11 @@ pub(in crate::library) fn unwrap_or_report_permission<T: Default>(
 pub(in crate::library) fn load_explore_people(ui: Rc<LibraryWindowUi>) {
     glib::MainContext::default().spawn_local(async move {
         let people = unwrap_or_report_permission(&ui, ui.ctx.api_client.fetch_people(false).await);
-        let click_ui = ui.clone();
+        let weak = Rc::downgrade(&ui);
         explore_view::populate_people(&ui.explore, ui.ctx.clone(), people, move |id, name| {
-            navigation::navigate_source(&click_ui, LibrarySource::Person { id, name });
+            if let Some(click_ui) = weak.upgrade() {
+                navigation::navigate_source(&click_ui, LibrarySource::Person { id, name });
+            }
         });
     });
 }
@@ -73,13 +75,15 @@ pub(in crate::library) fn load_explore_people(ui: Rc<LibraryWindowUi>) {
 pub(in crate::library) fn load_explore_places(ui: Rc<LibraryWindowUi>) {
     glib::MainContext::default().spawn_local(async move {
         let places = unwrap_or_report_permission(&ui, ui.ctx.api_client.fetch_all_places().await);
-        let click_ui = ui.clone();
+        let weak = Rc::downgrade(&ui);
         explore_view::populate_places(
             &ui.explore,
             ui.ctx.clone(),
             places,
             move |_kind, value, _asset_id| {
-                navigation::navigate_source(&click_ui, LibrarySource::Place { city: value });
+                if let Some(click_ui) = weak.upgrade() {
+                    navigation::navigate_source(&click_ui, LibrarySource::Place { city: value });
+                }
             },
         );
     });
@@ -88,14 +92,17 @@ pub(in crate::library) fn load_explore_places(ui: Rc<LibraryWindowUi>) {
 pub(in crate::library) fn load_explore_sections(ui: Rc<LibraryWindowUi>) {
     glib::MainContext::default().spawn_local(async move {
         let sections = unwrap_or_report_permission(&ui, ui.ctx.api_client.fetch_explore().await);
-        let click_ui = ui.clone();
+        let weak = Rc::downgrade(&ui);
         explore_view::populate_explore(
             &ui.explore,
             ui.ctx.clone(),
             sections,
             move |kind, value, asset_id| {
+                let Some(click_ui) = weak.upgrade() else {
+                    return;
+                };
                 if kind == "recent" {
-                    open_asset_in_lightbox(click_ui.clone(), asset_id);
+                    open_asset_in_lightbox(click_ui, asset_id);
                     return;
                 }
                 let source = if kind == "place" {

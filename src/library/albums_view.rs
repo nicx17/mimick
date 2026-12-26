@@ -227,6 +227,17 @@ pub fn set_share_handler(parts: &AlbumsViewParts, share: AlbumShare) {
     *parts.cached_share.borrow_mut() = Some(share);
 }
 
+pub fn clear(parts: &AlbumsViewParts) {
+    *parts.cached_share.borrow_mut() = None;
+    *parts.cached_click.borrow_mut() = None;
+    *parts.cached_ctx.borrow_mut() = None;
+    parts.cached_albums.borrow_mut().clear();
+    parts.controls.expanded_years.borrow_mut().clear();
+    while let Some(child) = parts.sections_box.first_child() {
+        parts.sections_box.remove(&child);
+    }
+}
+
 fn shared_by_you(owned: Vec<&LibraryAlbum>) -> Vec<&LibraryAlbum> {
     owned.into_iter().filter(|a| a.is_shared()).collect()
 }

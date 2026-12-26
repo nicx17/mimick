@@ -7,6 +7,7 @@ pub(super) mod filters;
 use gettextrs::{gettext, ngettext};
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 
 use super::LibraryWindowUi;
@@ -138,15 +139,18 @@ fn main_button(ui: &Rc<LibraryWindowUi>, utility: Utility) -> Option<gtk::Widget
         .valign(gtk::Align::Center)
         .css_classes(["suggested-action"])
         .build();
-    let ui = ui.clone();
-    button.connect_clicked(move |_| {
-        if ui.grid.selection.selection().size() > 0 {
-            ui.bulk.task.emit_clicked();
-            return;
+    button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            if ui.grid.selection.selection().size() > 0 {
+                ui.bulk.task.emit_clicked();
+                return;
+            }
+            ui.select_toggle.set_active(true);
+            ui.toasts.add_toast(libadwaita::Toast::new(&hint));
         }
-        ui.select_toggle.set_active(true);
-        ui.toasts.add_toast(libadwaita::Toast::new(&hint));
-    });
+    ));
     Some(button.upcast())
 }
 

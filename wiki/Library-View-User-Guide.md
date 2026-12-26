@@ -703,7 +703,7 @@ These options are in the **Library**, **Grid Appearance**, **RAW Files**, and **
 | **Full RAW Decoding**       | Off     | Decode high-resolution sensor data instead of using fast embedded camera previews (slower).                                            |
 | **Keep Decoded RAW Files**  | Off     | Store demosaiced RAW images on disk so re-opens are instant. Only applicable when Full RAW Decoding is enabled.                        |
 | **Cache Limit (MB)**        | 2000    | Disk space for thumbnails, previews, and videos, trimmed when Mimick starts. The row shows how much is in use; **Clear Cache** frees it now. |
-| **Memory Limit (MB)**       | 2048    | RAM for decoded thumbnails and lightbox pictures, never more than half your RAM. Applies right away. |
+| **Memory Limit (MB)**       | 512     | RAM for decoded thumbnails and lightbox pictures, never more than half your RAM. Applies right away. |
 | **Download Folder**         | Ask each time | Without one, each download asks for a folder and offers to keep it as the default (**Always**) or use it **Just Once**. **Change…** picks one here. |
 
 See [Performance Tuning](Performance-Tuning) for guidance on choosing values for these settings.

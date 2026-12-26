@@ -7,6 +7,7 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use chrono::{DateTime, Utc};
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -75,15 +76,18 @@ pub(super) fn build_shared_links_view() -> SharedLinksView {
 }
 
 pub(super) fn connect_shared_links_view(ui: Rc<LibraryWindowUi>) {
-    let ui_edit = ui.clone();
-    ui.shared_links.list.connect_row_activated(move |_, row| {
-        let link = usize::try_from(row.index())
-            .ok()
-            .and_then(|index| ui_edit.shared_links.links.borrow().get(index).cloned());
-        if let Some(link) = link {
-            edit(&ui_edit, link);
+    ui.shared_links.list.connect_row_activated(clone!(
+        #[weak]
+        ui,
+        move |_, row| {
+            let link = usize::try_from(row.index())
+                .ok()
+                .and_then(|index| ui.shared_links.links.borrow().get(index).cloned());
+            if let Some(link) = link {
+                edit(&ui, link);
+            }
         }
-    });
+    ));
 }
 
 /// Show the Shared Links page and (re)load its links.
@@ -151,15 +155,15 @@ fn link_row(ui: &Rc<LibraryWindowUi>, link: &SharedLink) -> gtk::ListBoxRow {
 /// Right-click, long-press, and the Menu key open the same menu as the ⋯ button.
 fn connect_row_menu(ui: &Rc<LibraryWindowUi>, link: &SharedLink, row: &gtk::ListBoxRow) {
     // Weak: the row owns these controllers, and a strong handle would keep it alive forever.
-    let (ui_menu, link_menu, row_menu) = (ui.clone(), link.clone(), row.downgrade());
+    let (ui_menu, link_menu, row_menu) = (Rc::downgrade(ui), link.clone(), row.downgrade());
     connect_context_menu(row, move |x, y| {
-        if let Some(row) = row_menu.upgrade() {
-            link_menu_at(&ui_menu, &link_menu, &row, x, y).popup();
+        if let (Some(ui), Some(row)) = (ui_menu.upgrade(), row_menu.upgrade()) {
+            link_menu_at(&ui, &link_menu, &row, x, y).popup();
         }
     });
-    let (ui, link, row_key) = (ui.clone(), link.clone(), row.downgrade());
+    let (ui_key, link, row_key) = (Rc::downgrade(ui), link.clone(), row.downgrade());
     row.add_controller(menu_key(move || {
-        if let Some(row) = row_key.upgrade() {
+        if let (Some(ui), Some(row)) = (ui_key.upgrade(), row_key.upgrade()) {
             let (x, y) = (f64::from(row.width()) / 2.0, f64::from(row.height()) / 2.0);
             link_menu_at(&ui, &link, &row, x, y).popup();
         }
@@ -170,11 +174,15 @@ fn connect_row_menu(ui: &Rc<LibraryWindowUi>, link: &SharedLink, row: &gtk::List
 /// room for the link's name.
 fn more_button(ui: &Rc<LibraryWindowUi>, link: &SharedLink) -> gtk::Button {
     let button = icon_button("view-more-symbolic", &gettext("More"));
-    let (ui, link) = (ui.clone(), link.clone());
-    button.connect_clicked(move |button| {
-        let (x, y) = (f64::from(button.width()) / 2.0, f64::from(button.height()));
-        link_menu_at(&ui, &link, button, x, y).popup();
-    });
+    let link = link.clone();
+    button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |button| {
+            let (x, y) = (f64::from(button.width()) / 2.0, f64::from(button.height()));
+            link_menu_at(&ui, &link, button, x, y).popup();
+        }
+    ));
     button
 }
 
@@ -309,23 +317,31 @@ fn row_buttons(buttons: &[gtk::Button]) -> gtk::Box {
 
 fn qr_button(ui: &Rc<LibraryWindowUi>, link: &SharedLink) -> gtk::Button {
     let button = icon_button("mimick-qr-code-symbolic", &gettext("Show QR code"));
-    let (ui, link) = (ui.clone(), link.clone());
-    button.connect_clicked(move |_| super::shared_link_qr::present(&ui, &link));
+    let link = link.clone();
+    button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| super::shared_link_qr::present(&ui, &link)
+    ));
     button
 }
 
 fn copy_button(ui: &Rc<LibraryWindowUi>, link: &SharedLink) -> gtk::Button {
     let button = icon_button(COPY_ICON, &gettext("Copy link"));
-    let (ui, link) = (ui.clone(), link.clone());
-    button.connect_clicked(move |button| {
-        let (ui, link, button) = (ui.clone(), link.clone(), button.clone());
-        glib::MainContext::default().spawn_local(async move {
-            match copy_to_clipboard(&ui, &link).await {
-                Ok(_) => show_copied(&button),
-                Err(err) => show_error_toast(&ui, &gettext("Couldn't copy the link"), &err),
-            }
-        });
-    });
+    let link = link.clone();
+    button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |button| {
+            let (ui, link, button) = (ui.clone(), link.clone(), button.clone());
+            glib::MainContext::default().spawn_local(async move {
+                match copy_to_clipboard(&ui, &link).await {
+                    Ok(_) => show_copied(&button),
+                    Err(err) => show_error_toast(&ui, &gettext("Couldn't copy the link"), &err),
+                }
+            });
+        }
+    ));
     button
 }
 

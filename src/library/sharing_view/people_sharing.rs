@@ -4,6 +4,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use gettextrs::gettext;
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -66,11 +67,11 @@ pub(super) fn build() -> PeopleSharingSection {
 }
 
 pub(super) fn connect(ui: Rc<LibraryWindowUi>) {
-    let ui_invite = ui.clone();
-    ui.sharing
-        .people_sharing
-        .invite_btn
-        .connect_clicked(move |_| present_invite_dialog(&ui_invite));
+    ui.sharing.people_sharing.invite_btn.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| present_invite_dialog(&ui)
+    ));
 }
 
 pub(super) fn reload(ui: &Rc<LibraryWindowUi>) {
@@ -160,21 +161,24 @@ fn revoke_button(ui: &Rc<LibraryWindowUi>, entry: &PersonUserAccess) -> gtk::But
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let ui = ui.clone();
     let revoke = PersonUserRevoke {
         person_id: entry.person_id.clone(),
         shared_with_id: entry.shared_with_id.clone(),
         shared_by_id: Some(entry.shared_by_id.clone()),
     };
-    btn.connect_clicked(move |_| {
-        let (ui, revoke) = (ui.clone(), revoke.clone());
-        glib::MainContext::default().spawn_local(async move {
-            match ui.ctx.api_client.delete_people_users(&[revoke]).await {
-                Ok(()) => load_shared_people(&ui).await,
-                Err(err) => show_alert_dialog(&ui, &gettext("Could Not Revoke Access"), &err),
-            }
-        });
-    });
+    btn.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let (ui, revoke) = (ui.clone(), revoke.clone());
+            glib::MainContext::default().spawn_local(async move {
+                match ui.ctx.api_client.delete_people_users(&[revoke]).await {
+                    Ok(()) => load_shared_people(&ui).await,
+                    Err(err) => show_alert_dialog(&ui, &gettext("Could Not Revoke Access"), &err),
+                }
+            });
+        }
+    ));
     btn
 }
 
@@ -249,39 +253,62 @@ fn incoming_request_row(
         .subtitle(&req.cluster_group_id)
         .use_markup(false)
         .build();
-    let accept = gtk::Button::builder()
-        .label(gettext("Accept"))
-        .valign(gtk::Align::Center)
-        .css_classes(["suggested-action"])
-        .build();
-    let decline = gtk::Button::builder()
-        .label(gettext("Decline"))
-        .valign(gtk::Align::Center)
-        .css_classes(["flat"])
-        .build();
-    let (ui_a, id_a) = (ui.clone(), req.id.clone());
-    accept.connect_clicked(move |_| {
-        let (ui, id) = (ui_a.clone(), id_a.clone());
-        glib::MainContext::default().spawn_local(async move {
-            match ui.ctx.api_client.accept_cluster_group_request(&id).await {
-                Ok(()) => load_cluster_group(&ui).await,
-                Err(err) => show_alert_dialog(&ui, &gettext("Could Not Join Group"), &err),
-            }
-        });
-    });
-    let (ui_d, id_d) = (ui.clone(), req.id.clone());
-    decline.connect_clicked(move |_| {
-        let (ui, id) = (ui_d.clone(), id_d.clone());
-        glib::MainContext::default().spawn_local(async move {
-            match ui.ctx.api_client.decline_cluster_group_request(&id).await {
-                Ok(()) => load_cluster_group(&ui).await,
-                Err(err) => show_alert_dialog(&ui, &gettext("Could Not Decline Invitation"), &err),
-            }
-        });
-    });
-    row.add_suffix(&accept);
-    row.add_suffix(&decline);
+    row.add_suffix(&request_reply_button(
+        ui,
+        &req.id,
+        &gettext("Accept"),
+        "suggested-action",
+        true,
+    ));
+    row.add_suffix(&request_reply_button(
+        ui,
+        &req.id,
+        &gettext("Decline"),
+        "flat",
+        false,
+    ));
     row
+}
+
+fn request_reply_button(
+    ui: &Rc<LibraryWindowUi>,
+    req_id: &str,
+    label: &str,
+    css: &str,
+    accept: bool,
+) -> gtk::Button {
+    let button = gtk::Button::builder()
+        .label(label)
+        .valign(gtk::Align::Center)
+        .css_classes([css])
+        .build();
+    let id = req_id.to_string();
+    button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let (ui, id) = (ui.clone(), id.clone());
+            glib::MainContext::default().spawn_local(async move {
+                let api = &ui.ctx.api_client;
+                let (result, err_title) = if accept {
+                    (
+                        api.accept_cluster_group_request(&id).await,
+                        gettext("Could Not Join Group"),
+                    )
+                } else {
+                    (
+                        api.decline_cluster_group_request(&id).await,
+                        gettext("Could Not Decline Invitation"),
+                    )
+                };
+                match result {
+                    Ok(()) => load_cluster_group(&ui).await,
+                    Err(err) => show_alert_dialog(&ui, &err_title, &err),
+                }
+            });
+        }
+    ));
+    button
 }
 
 fn outgoing_request_row(
@@ -299,16 +326,22 @@ fn outgoing_request_row(
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui, id) = (ui.clone(), req.id.clone());
-    cancel.connect_clicked(move |_| {
-        let (ui, id) = (ui.clone(), id.clone());
-        glib::MainContext::default().spawn_local(async move {
-            match ui.ctx.api_client.decline_cluster_group_request(&id).await {
-                Ok(()) => load_cluster_group(&ui).await,
-                Err(err) => show_alert_dialog(&ui, &gettext("Could Not Cancel Invitation"), &err),
-            }
-        });
-    });
+    let id = req.id.clone();
+    cancel.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let (ui, id) = (ui.clone(), id.clone());
+            glib::MainContext::default().spawn_local(async move {
+                match ui.ctx.api_client.decline_cluster_group_request(&id).await {
+                    Ok(()) => load_cluster_group(&ui).await,
+                    Err(err) => {
+                        show_alert_dialog(&ui, &gettext("Could Not Cancel Invitation"), &err)
+                    }
+                }
+            });
+        }
+    ));
     row.add_suffix(&cancel);
     row
 }
@@ -322,18 +355,24 @@ fn cluster_actions_row(
         .label(gettext("Regenerate People"))
         .css_classes(["flat"])
         .build();
-    let (ui_r, id_r) = (ui.clone(), group_id.to_string());
-    regen.connect_clicked(move |_| {
-        let (ui, id) = (ui_r.clone(), id_r.clone());
-        glib::MainContext::default().spawn_local(async move {
-            match ui.ctx.api_client.regenerate_cluster_group_people(&id).await {
-                Ok(()) => ui.toasts.add_toast(libadwaita::Toast::new(&gettext(
-                    "People regeneration queued",
-                ))),
-                Err(err) => show_alert_dialog(&ui, &gettext("Could Not Regenerate People"), &err),
-            }
-        });
-    });
+    let id_r = group_id.to_string();
+    regen.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let (ui, id) = (ui.clone(), id_r.clone());
+            glib::MainContext::default().spawn_local(async move {
+                match ui.ctx.api_client.regenerate_cluster_group_people(&id).await {
+                    Ok(()) => ui.toasts.add_toast(libadwaita::Toast::new(&gettext(
+                        "People regeneration queued",
+                    ))),
+                    Err(err) => {
+                        show_alert_dialog(&ui, &gettext("Could Not Regenerate People"), &err)
+                    }
+                }
+            });
+        }
+    ));
     let wrap = libadwaita::WrapBox::builder()
         .child_spacing(6)
         .line_spacing(6)
@@ -357,25 +396,31 @@ fn leave_group_button(ui: &Rc<LibraryWindowUi>, group_id: &str) -> gtk::Button {
         .label(gettext("Leave Group"))
         .css_classes(["flat", "destructive-action"])
         .build();
-    let (ui_l, id_l) = (ui.clone(), group_id.to_string());
-    leave.connect_clicked(move |_| {
-        let (ui_confirm, id) = (ui_l.clone(), id_l.clone());
-        confirm(
-            &ui_l,
-            &gettext("Leave People Group?"),
-            &gettext("You will move into a new face clustering group of your own."),
-            &gettext("Leave Group"),
-            move || {
-                let (ui, id) = (ui_confirm.clone(), id.clone());
-                glib::MainContext::default().spawn_local(async move {
-                    match ui.ctx.api_client.leave_cluster_group(&id).await {
-                        Ok(()) => load_cluster_group(&ui).await,
-                        Err(err) => show_alert_dialog(&ui, &gettext("Could Not Leave Group"), &err),
-                    }
-                });
-            },
-        );
-    });
+    let id_l = group_id.to_string();
+    leave.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let (ui_confirm, id) = (ui.clone(), id_l.clone());
+            confirm(
+                &ui,
+                &gettext("Leave People Group?"),
+                &gettext("You will move into a new face clustering group of your own."),
+                &gettext("Leave Group"),
+                move || {
+                    let (ui, id) = (ui_confirm.clone(), id.clone());
+                    glib::MainContext::default().spawn_local(async move {
+                        match ui.ctx.api_client.leave_cluster_group(&id).await {
+                            Ok(()) => load_cluster_group(&ui).await,
+                            Err(err) => {
+                                show_alert_dialog(&ui, &gettext("Could Not Leave Group"), &err)
+                            }
+                        }
+                    });
+                },
+            );
+        }
+    ));
     leave
 }
 

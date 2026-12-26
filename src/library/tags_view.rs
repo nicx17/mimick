@@ -3,6 +3,7 @@ use gettextrs::{gettext, ngettext};
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -49,10 +50,11 @@ pub(super) fn build_tags_view() -> TagsView {
 }
 
 pub(super) fn connect_tags_view(ui: Rc<LibraryWindowUi>) {
-    let ui_new = ui.clone();
-    ui.tags
-        .new_tag
-        .connect_clicked(move |_| create_tag(&ui_new));
+    ui.tags.new_tag.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| create_tag(&ui)
+    ));
 }
 
 pub(super) fn show(ui: &Rc<LibraryWindowUi>, path: Option<String>) {
@@ -94,12 +96,16 @@ fn render(ui: &Rc<LibraryWindowUi>) {
         .clone()
         .filter(|path| tags.iter().any(|tag| &tag.value == path));
     *view.path.borrow_mut() = path.clone();
-    let ui_crumb = ui.clone();
+    let weak_crumb = Rc::downgrade(ui);
     render_breadcrumbs(
         &view.page,
         &gettext("All Tags"),
         path.as_deref(),
-        Rc::new(move |target| open_path(&ui_crumb, target)),
+        Rc::new(move |target| {
+            if let Some(ui) = weak_crumb.upgrade() {
+                open_path(&ui, target);
+            }
+        }),
     );
 
     view.page.list.remove_all();
@@ -149,30 +155,42 @@ fn tag_row(ui: &Rc<LibraryWindowUi>, tag: &Tag, children: usize) -> libadwaita::
         row.add_suffix(&button);
     }
     if children > 0 {
-        let browse = gtk::Button::builder()
-            .icon_name("go-next-symbolic")
-            .tooltip_text(fill(
-                gettext("Open {name}"),
-                &[("name", &tag.name.to_string())],
-            ))
-            .valign(gtk::Align::Center)
-            .css_classes(["flat"])
-            .build();
-        let (ui_browse, value) = (ui.clone(), tag.value.clone());
-        browse.connect_clicked(move |_| open_path(&ui_browse, Some(value.clone())));
-        row.add_suffix(&browse);
+        row.add_suffix(&browse_button(ui, tag));
     }
-    let (ui_open, id, value) = (ui.clone(), tag.id.clone(), tag.value.clone());
-    row.connect_activated(move |_| {
-        super::navigation::navigate_source(
-            &ui_open,
-            LibrarySource::Tag {
-                id: id.clone(),
-                name: value.clone(),
-            },
-        );
-    });
+    let (id, value) = (tag.id.clone(), tag.value.clone());
+    row.connect_activated(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            super::navigation::navigate_source(
+                &ui,
+                LibrarySource::Tag {
+                    id: id.clone(),
+                    name: value.clone(),
+                },
+            );
+        }
+    ));
     row
+}
+
+fn browse_button(ui: &Rc<LibraryWindowUi>, tag: &Tag) -> gtk::Button {
+    let browse = gtk::Button::builder()
+        .icon_name("go-next-symbolic")
+        .tooltip_text(fill(
+            gettext("Open {name}"),
+            &[("name", &tag.name.to_string())],
+        ))
+        .valign(gtk::Align::Center)
+        .css_classes(["flat"])
+        .build();
+    let value = tag.value.clone();
+    browse.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| open_path(&ui, Some(value.clone()))
+    ));
+    browse
 }
 
 /// Rename, Change Color, and Delete as buttons on the row, one tap away like a link's QR code.
@@ -190,8 +208,12 @@ fn row_actions(ui: &Rc<LibraryWindowUi>, tag: &Tag) -> [gtk::Button; 3] {
             .valign(gtk::Align::Center)
             .css_classes(["flat"])
             .build();
-        let (ui, tag) = (ui.clone(), tag.clone());
-        button.connect_clicked(move |_| action(&ui, &tag));
+        let tag = tag.clone();
+        button.connect_clicked(clone!(
+            #[weak]
+            ui,
+            move |_| action(&ui, &tag)
+        ));
         button
     })
 }

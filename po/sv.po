@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 03:14+0530\n"
+"POT-Creation-Date: 2026-12-26 11:15+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Swedish\n"
@@ -126,7 +126,7 @@ msgstr "Immich kunde inte ta emot {subject}"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:263 src/library/source_header/enrichment.rs:261
+#: src/library/people_view.rs:263 src/library/source_header/enrichment.rs:265
 msgid "Unnamed"
 msgstr "Namnlös"
 
@@ -180,7 +180,7 @@ msgid "Check network quality and server responsiveness, then retry."
 msgstr ""
 "Kontrollera nätverkskvalitet och serverns svarstid och försök sedan igen."
 
-#: src/api_client/errors.rs:126 src/api_client/mod.rs:462
+#: src/api_client/errors.rs:126 src/api_client/mod.rs:482
 msgid "Could not reach the Immich server"
 msgstr "Kunde inte nå Immich-servern"
 
@@ -243,7 +243,7 @@ msgstr "Begäran om biblioteksstatistik misslyckades innan den slutfördes"
 msgid "The server version request failed before completion"
 msgstr "Begäran om serverversion misslyckades innan den slutfördes"
 
-#: src/api_client/mod.rs:567
+#: src/api_client/mod.rs:587
 msgid "No active connection"
 msgstr "Ingen aktiv anslutning"
 
@@ -419,11 +419,11 @@ msgid "Installed {version} on {date}"
 msgstr "Installerade {version} den {date}"
 
 #: src/library/about_dialog.rs:135 src/library/about_dialog.rs:150
-#: src/library/admin/overview.rs:291
+#: src/library/admin/overview.rs:267
 msgid "Immich Server"
 msgstr "Immich-server"
 
-#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:139
+#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:132
 msgid "Version History"
 msgstr "Versionshistorik"
 
@@ -444,7 +444,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:335
+#: src/library/account.rs:35 src/library/window_layout.rs:331
 msgid "Account"
 msgstr "Konto"
 
@@ -456,12 +456,12 @@ msgstr ""
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
-#: src/library/admin.rs:250 src/library/album_delete.rs:123
+#: src/library/admin.rs:312 src/library/album_delete.rs:123
 #: src/library/album_link.rs:187 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:348
+#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:354
 #: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:388
 #: src/library/tags_view.rs:334 src/library/trash_view.rs:262
 #: src/settings_window/connectivity.rs:334
@@ -584,8 +584,8 @@ msgstr "Skapa API-nyckel"
 msgid "The secret is shown once after creation."
 msgstr "Hemligheten visas bara en gång efter skapandet."
 
-#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:322
-#: src/library/admin/user_editor.rs:109 src/library/album_picker.rs:433
+#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:181
+#: src/library/admin/user_editor.rs:47 src/library/album_picker.rs:433
 #: src/library/album_wiring.rs:36 src/library/tags_view.rs:253
 #: src/library/workflows_view/editor.rs:198
 msgid "Create"
@@ -616,7 +616,7 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:152 src/library/admin.rs:232
+#: src/library/account/keys.rs:152 src/library/admin.rs:294
 #: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
 #: src/library/shortcuts_dialog.rs:179
 msgid "Close"
@@ -715,10 +715,10 @@ msgid "Anything signing in with it stops working. This can't be undone."
 msgstr "Allt som loggar in med den slutar att fungera. Detta kan inte ångras."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/admin/backups.rs:133 src/library/admin/libraries.rs:157
-#: src/library/admin/users.rs:256 src/library/album_activity/feed.rs:245
+#: src/library/admin/backups.rs:127 src/library/admin/libraries.rs:143
+#: src/library/admin/users.rs:240 src/library/album_activity/feed.rs:245
 #: src/library/duplicates_view.rs:334 src/library/lightbox/files.rs:166
-#: src/library/memories_view.rs:240 src/library/shared_links_view.rs:361
+#: src/library/memories_view.rs:259 src/library/shared_links_view.rs:361
 #: src/library/tags_view.rs:184 src/library/tags_view.rs:305
 #: src/library/workflows_view.rs:297
 msgid "Delete"
@@ -733,120 +733,120 @@ msgstr "Kunde inte ta bort nyckeln: {err}"
 msgid "Preferences"
 msgstr "Inställningar"
 
-#: src/library/account/preferences.rs:56
-msgid "Loading preferences…"
-msgstr "Läser in inställningar…"
+#: src/library/account/preferences.rs:68
+msgid "Default Album Order"
+msgstr "Standardordning för album"
 
-#: src/library/account/preferences.rs:59
+#: src/library/account/preferences.rs:70 src/library/album_options.rs:50
+msgid "Newest First"
+msgstr "Nyaste först"
+
+#: src/library/account/preferences.rs:71 src/library/album_options.rs:51
+msgid "Oldest First"
+msgstr "Äldsta först"
+
+#: src/library/account/preferences.rs:77
 msgid "Features"
 msgstr "Funktioner"
 
-#: src/library/account/preferences.rs:62 src/library/account/preferences.rs:101
+#: src/library/account/preferences.rs:78 src/library/account/preferences.rs:132
 #: src/library/navigation.rs:216 src/library/sidebar/rows.rs:56
 msgid "Memories"
 msgstr "Minnen"
 
-#: src/library/account/preferences.rs:62
+#: src/library/account/preferences.rs:78
 msgid "Show “On this day” cards"
 msgstr "Visa kort för ”Denna dag”"
 
-#: src/library/account/preferences.rs:63
+#: src/library/account/preferences.rs:79
 msgid "Ratings"
 msgstr "Betyg"
 
-#: src/library/account/preferences.rs:63
+#: src/library/account/preferences.rs:79
 msgid "Show star ratings on photos"
 msgstr "Visa stjärnbetyg på foton"
 
-#: src/library/account/preferences.rs:64
+#: src/library/account/preferences.rs:80
 msgid "Show Tags in the library"
 msgstr "Visa taggar i biblioteket"
 
-#: src/library/account/preferences.rs:64 src/library/asset_tags.rs:51
+#: src/library/account/preferences.rs:80 src/library/asset_tags.rs:51
 #: src/library/navigation.rs:210 src/library/search_filters.rs:87
 #: src/library/sidebar/rows.rs:116
 msgid "Tags"
 msgstr "Taggar"
 
-#: src/library/account/preferences.rs:65 src/library/folders_view.rs:115
+#: src/library/account/preferences.rs:81 src/library/folders_view.rs:115
 #: src/library/navigation.rs:211 src/library/shortcuts_dialog.rs:262
 #: src/library/sidebar/rows.rs:122
 msgid "Folders"
 msgstr "Mappar"
 
-#: src/library/account/preferences.rs:65
+#: src/library/account/preferences.rs:81
 msgid "Show Folders in the library"
 msgstr "Visa mappar i biblioteket"
 
-#: src/library/account/preferences.rs:67
+#: src/library/account/preferences.rs:83
 msgid "Folders in Web Sidebar"
 msgstr "Mappar i webbsidopanel"
 
-#: src/library/account/preferences.rs:68
+#: src/library/account/preferences.rs:84
 msgid "Show Folders in Immich's web sidebar"
 msgstr "Visa mappar i Immichs webbsidopanel"
 
-#: src/library/account/preferences.rs:71
+#: src/library/account/preferences.rs:87
 msgid "Recently Added in Web Sidebar"
 msgstr "Senast tillagda i webbsidopanel"
 
-#: src/library/account/preferences.rs:72
+#: src/library/account/preferences.rs:88
 msgid "Show Recently Added in Immich's web sidebar"
 msgstr "Visa Senast tillagda i Immichs webbsidopanel"
 
-#: src/library/account/preferences.rs:76
-msgid "Default Album Order"
-msgstr "Standardordning för album"
-
-#: src/library/account/preferences.rs:78 src/library/album_options.rs:50
-msgid "Newest First"
-msgstr "Nyaste först"
-
-#: src/library/account/preferences.rs:79 src/library/album_options.rs:51
-msgid "Oldest First"
-msgstr "Äldsta först"
-
-#: src/library/account/preferences.rs:83 src/library/navigation.rs:208
+#: src/library/account/preferences.rs:93 src/library/navigation.rs:208
 #: src/library/sidebar/rows.rs:98
 msgid "Shared Links"
 msgstr "Delade länkar"
 
-#: src/library/account/preferences.rs:84
+#: src/library/account/preferences.rs:94
 msgid "Show Shared Links in the library"
 msgstr "Visa delade länkar i biblioteket"
 
-#: src/library/account/preferences.rs:86 src/library/bottom_nav.rs:14
+#: src/library/account/preferences.rs:96 src/library/bottom_nav.rs:14
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
 #: src/library/navigation.rs:209 src/library/search_filters.rs:86
 #: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:80
 msgid "People"
 msgstr "Personer"
 
-#: src/library/account/preferences.rs:86
+#: src/library/account/preferences.rs:96
 msgid "Show People in the library"
 msgstr "Visa personer i biblioteket"
 
-#: src/library/account/preferences.rs:105
+#: src/library/account/preferences.rs:134
 msgid "Duration (seconds)"
 msgstr "Varaktighet (sekunder)"
 
-#: src/library/account/preferences.rs:106
+#: src/library/account/preferences.rs:135
 msgid "How long each memory photo stays on screen"
 msgstr "Hur länge varje minnesfoto visas"
 
-#: src/library/account/preferences.rs:109
+#: src/library/account/preferences.rs:141
 msgid "Downloads"
 msgstr "Hämtningar"
 
-#: src/library/account/preferences.rs:113
+#: src/library/account/preferences.rs:143
 msgid "Include Embedded Videos"
 msgstr "Inkludera inbäddade videor"
 
-#: src/library/account/preferences.rs:114
+#: src/library/account/preferences.rs:144
 msgid "Include motion photo clips in album zip downloads"
 msgstr "Inkludera rörliga fotoklipp i zip-hämtningar av album"
 
-#: src/library/account/preferences.rs:296
+#: src/library/account/preferences.rs:153
+msgid "Loading preferences…"
+msgstr "Läser in inställningar…"
+
+#: src/library/account/preferences.rs:337
 msgid "Couldn't save preferences"
 msgstr "Kunde inte spara inställningar"
 
@@ -858,20 +858,20 @@ msgstr "Visningsnamn"
 msgid "Profile"
 msgstr "Profil"
 
-#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:320
-#: src/library/admin/user_editor.rs:107 src/library/asset_edit.rs:255
+#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:179
+#: src/library/admin/user_editor.rs:45 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
 #: src/library/map/location_dialog.rs:76 src/library/people_view.rs:472
-#: src/library/people_view/bulk.rs:353 src/library/shared_link_dialog.rs:215
+#: src/library/people_view/bulk.rs:359 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:335 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "Spara"
 
-#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:186
-#: src/library/admin/user_editor.rs:62 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:471 src/library/people_view/bulk.rs:196
+#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:172
+#: src/library/admin/user_editor.rs:67 src/library/controls/sort.rs:61
+#: src/library/people_view.rs:471 src/library/people_view/bulk.rs:202
 #: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "Namn"
@@ -893,7 +893,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich visar dina initialer istället."
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view/bulk.rs:350
+#: src/library/people_view/bulk.rs:356
 msgid "Remove"
 msgstr "Ta bort"
 
@@ -963,7 +963,7 @@ msgstr "Ny länk…"
 msgid "Add to Existing Link…"
 msgstr "Lägg till i befintlig länk…"
 
-#: src/library/actions.rs:270 src/library/people_view/bulk.rs:95
+#: src/library/actions.rs:270 src/library/people_view/bulk.rs:101
 #: src/library/utilities.rs:194
 #, rust-format
 msgid "{n} selected"
@@ -1057,27 +1057,27 @@ msgstr "Immich avvisade begäran: {err}"
 msgid "Move to trash"
 msgstr "Flytta till papperskorgen"
 
-#: src/library/admin.rs:126
+#: src/library/admin.rs:131
 msgid "Overview"
 msgstr "Översikt"
 
-#: src/library/admin.rs:134 src/library/admin/queues.rs:91
+#: src/library/admin.rs:139 src/library/admin/queues.rs:91
 msgid "Queues"
 msgstr "Köer"
 
-#: src/library/admin.rs:142
+#: src/library/admin.rs:147
 msgid "Libraries"
 msgstr "Bibliotek"
 
-#: src/library/admin.rs:150
+#: src/library/admin.rs:155
 msgid "Backups"
 msgstr "Säkerhetskopior"
 
-#: src/library/admin.rs:158 src/library/admin/users.rs:44
+#: src/library/admin.rs:163 src/library/admin/users.rs:44
 msgid "Users"
 msgstr "Användare"
 
-#: src/library/admin.rs:222
+#: src/library/admin.rs:284
 #, rust-format
 msgid "{err} — requires the “{permission}” permission."
 msgstr "{err} — kräver behörigheten ”{permission}”."
@@ -1090,62 +1090,62 @@ msgstr "Säkerhetskopiera nu"
 msgid "Database Backups"
 msgstr "Databassäkerhetskopior"
 
-#: src/library/admin/backups.rs:55 src/library/admin/integrity_dialog.rs:16
-#: src/library/admin/libraries.rs:59 src/library/admin/overview.rs:81
-#: src/library/admin/queues.rs:72 src/library/admin/users.rs:66
+#: src/library/admin/backups.rs:39 src/library/admin/integrity_dialog.rs:16
+#: src/library/admin/libraries.rs:45 src/library/admin/overview.rs:81
+#: src/library/admin/queues.rs:72 src/library/admin/users.rs:50
 #: src/library/album_activity/feed.rs:260 src/library/content_state.rs:213
 #: src/library/server_stats_dialog.rs:42
 msgid "Loading…"
 msgstr "Läser in…"
 
-#: src/library/admin/backups.rs:63
+#: src/library/admin/backups.rs:47
 msgid "Database backup queued"
 msgstr "Databassäkerhetskopia köad"
 
-#: src/library/admin/backups.rs:66
+#: src/library/admin/backups.rs:50
 msgid "Could Not Start Backup"
 msgstr "Kunde inte starta säkerhetskopia"
 
-#: src/library/admin/backups.rs:86
+#: src/library/admin/backups.rs:70
 msgid "No database backups found."
 msgstr "Inga säkerhetskopior hittades."
 
-#: src/library/admin/backups.rs:114
+#: src/library/admin/backups.rs:98
 msgid "Download backup"
 msgstr "Hämta säkerhetskopia"
 
-#: src/library/admin/backups.rs:122
+#: src/library/admin/backups.rs:116
 msgid "Delete backup"
 msgstr "Ta bort säkerhetskopia"
 
-#: src/library/admin/backups.rs:131 src/library/admin/libraries.rs:155
-#: src/library/admin/users.rs:254 src/library/lightbox/files.rs:164
+#: src/library/admin/backups.rs:125 src/library/admin/libraries.rs:141
+#: src/library/admin/users.rs:238 src/library/lightbox/files.rs:164
 #: src/library/workflows_view.rs:295
 #, rust-format
 msgid "Delete {name}?"
 msgstr "Ta bort {name}?"
 
-#: src/library/admin/backups.rs:132
+#: src/library/admin/backups.rs:126
 msgid "This database backup will be permanently removed."
 msgstr "Denna säkerhetskopia tas bort permanent."
 
-#: src/library/admin/backups.rs:141
+#: src/library/admin/backups.rs:135
 msgid "Could Not Delete Backup"
 msgstr "Kunde inte ta bort säkerhetskopia"
 
-#: src/library/admin/backups.rs:155
+#: src/library/admin/backups.rs:147
 msgid "Save Database Backup"
 msgstr "Spara databassäkerhetskopia"
 
-#: src/library/admin/backups.rs:172
+#: src/library/admin/backups.rs:164
 msgid "Backup saved"
 msgstr "Säkerhetskopia sparad"
 
-#: src/library/admin/backups.rs:175
+#: src/library/admin/backups.rs:167
 msgid "Could Not Save Backup"
 msgstr "Kunde inte spara säkerhetskopia"
 
-#: src/library/admin/backups.rs:179
+#: src/library/admin/backups.rs:171
 msgid "Could Not Download Backup"
 msgstr "Kunde inte hämta säkerhetskopia"
 
@@ -1170,146 +1170,146 @@ msgstr "Ta bort post"
 msgid "Could Not Remove Entry"
 msgstr "Kunde inte ta bort post"
 
-#: src/library/admin/libraries.rs:32
+#: src/library/admin/libraries.rs:34
 msgid "New external library"
 msgstr "Nytt externt bibliotek"
 
-#: src/library/admin/libraries.rs:38
+#: src/library/admin/libraries.rs:40
 msgid "External Libraries"
 msgstr "Externa bibliotek"
 
-#: src/library/admin/libraries.rs:78
+#: src/library/admin/libraries.rs:64
 msgid "No external libraries configured."
 msgstr "Inga externa bibliotek konfigurerade."
 
-#: src/library/admin/libraries.rs:95 src/library/content_state.rs:24
+#: src/library/admin/libraries.rs:81 src/library/content_state.rs:24
 #, rust-format
 msgid "{n} asset"
 msgid_plural "{n} assets"
 msgstr[0] "{n} medium"
 msgstr[1] "{n} medier"
 
-#: src/library/admin/libraries.rs:109
+#: src/library/admin/libraries.rs:95
 msgid "Scan"
 msgstr "Skanna"
 
-#: src/library/admin/libraries.rs:119
+#: src/library/admin/libraries.rs:105
 msgid "Library scan started"
 msgstr "Biblioteksskanning startad"
 
-#: src/library/admin/libraries.rs:120
+#: src/library/admin/libraries.rs:106
 msgid "Could Not Scan Library"
 msgstr "Kunde inte skanna bibliotek"
 
-#: src/library/admin/libraries.rs:136
+#: src/library/admin/libraries.rs:122
 msgid "Library actions"
 msgstr "Biblioteksåtgärder"
 
-#: src/library/admin/libraries.rs:146 src/library/admin/users.rs:221
+#: src/library/admin/libraries.rs:132 src/library/admin/users.rs:205
 #: src/library/shared_links_view.rs:215 src/library/workflows_view.rs:249
 msgid "Edit…"
 msgstr "Redigera…"
 
-#: src/library/admin/libraries.rs:150 src/library/admin/users.rs:226
+#: src/library/admin/libraries.rs:136 src/library/admin/users.rs:210
 #: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
 #: src/library/tags_view.rs:213 src/library/workflows_view.rs:261
 msgid "Delete…"
 msgstr "Ta bort…"
 
-#: src/library/admin/libraries.rs:156
+#: src/library/admin/libraries.rs:142
 msgid "Files on disk are kept; Immich removes the library entry."
 msgstr "Filer på disk behålls; Immich tar bort posten."
 
-#: src/library/admin/libraries.rs:166
+#: src/library/admin/libraries.rs:152
 msgid "Could Not Delete Library"
 msgstr "Kunde inte ta bort bibliotek"
 
-#: src/library/admin/libraries.rs:205
-msgid "Invalid Library"
-msgstr "Ogiltigt bibliotek"
-
-#: src/library/admin/libraries.rs:206
-msgid "Enter a library name."
-msgstr "Ange ett biblioteksnamn."
-
-#: src/library/admin/libraries.rs:239 src/library/admin/libraries.rs:252
-msgid "Could Not Save Library"
-msgstr "Kunde inte spara bibliotek"
-
-#: src/library/admin/libraries.rs:240
-msgid "Could not determine current user ID."
-msgstr "Kunde inte hämta aktuellt användar-ID."
-
-#: src/library/admin/libraries.rs:289
-msgid "Import Paths"
-msgstr "Importsökvägar"
-
-#: src/library/admin/libraries.rs:290
-msgid "One path per line."
-msgstr "En sökväg per rad."
-
-#: src/library/admin/libraries.rs:294
-msgid "Exclusion Patterns"
-msgstr "Uteslutningsmönster"
-
-#: src/library/admin/libraries.rs:295
-msgid "One glob pattern per line."
-msgstr "Ett glob-mönster per rad."
-
-#: src/library/admin/libraries.rs:333
+#: src/library/admin/libraries.rs:179
 msgid "Edit Library"
 msgstr "Redigera bibliotek"
 
-#: src/library/admin/libraries.rs:335
+#: src/library/admin/libraries.rs:181
 msgid "New Library"
 msgstr "Nytt bibliotek"
 
-#: src/library/admin/overview.rs:114
+#: src/library/admin/libraries.rs:196
+msgid "Invalid Library"
+msgstr "Ogiltigt bibliotek"
+
+#: src/library/admin/libraries.rs:197
+msgid "Enter a library name."
+msgstr "Ange ett biblioteksnamn."
+
+#: src/library/admin/libraries.rs:230 src/library/admin/libraries.rs:243
+msgid "Could Not Save Library"
+msgstr "Kunde inte spara bibliotek"
+
+#: src/library/admin/libraries.rs:231
+msgid "Could not determine current user ID."
+msgstr "Kunde inte hämta aktuellt användar-ID."
+
+#: src/library/admin/libraries.rs:280
+msgid "Import Paths"
+msgstr "Importsökvägar"
+
+#: src/library/admin/libraries.rs:281
+msgid "One path per line."
+msgstr "En sökväg per rad."
+
+#: src/library/admin/libraries.rs:285
+msgid "Exclusion Patterns"
+msgstr "Uteslutningsmönster"
+
+#: src/library/admin/libraries.rs:286
+msgid "One glob pattern per line."
+msgstr "Ett glob-mönster per rad."
+
+#: src/library/admin/overview.rs:120
 msgid "Send Test Email"
 msgstr "Skicka test-e-post"
 
-#: src/library/admin/overview.rs:122
+#: src/library/admin/overview.rs:127
 msgid "Integrity Report"
 msgstr "Integritetsrapport"
 
-#: src/library/admin/overview.rs:127
+#: src/library/admin/overview.rs:129
 msgid "Storage by User"
 msgstr "Lagring per användare"
 
-#: src/library/admin/overview.rs:131
+#: src/library/admin/overview.rs:130
 msgid "Server Features"
 msgstr "Serverfunktioner"
 
-#: src/library/admin/overview.rs:135
+#: src/library/admin/overview.rs:131
 msgid "Server Runtime"
 msgstr "Serverkörtid"
 
-#: src/library/admin/overview.rs:173
+#: src/library/admin/overview.rs:149
 msgid "Test email sent"
 msgstr "Test-e-post skickad"
 
-#: src/library/admin/overview.rs:174
+#: src/library/admin/overview.rs:150
 msgid "Could Not Send Test Email"
 msgstr "Kunde inte skicka test-e-post"
 
-#: src/library/admin/overview.rs:231 src/library/admin/overview.rs:250
+#: src/library/admin/overview.rs:207 src/library/admin/overview.rs:226
 #: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:202
 msgid "Storage"
 msgstr "Lagring"
 
-#: src/library/admin/overview.rs:234
+#: src/library/admin/overview.rs:210
 #, rust-format
 msgid "{used} of {total} · {free} free"
 msgstr "{used} av {total} · {free} ledigt"
 
-#: src/library/admin/overview.rs:257 src/library/admin/overview.rs:271
+#: src/library/admin/overview.rs:233 src/library/admin/overview.rs:247
 msgid "Library Totals"
 msgstr "Bibliotek totalt"
 
-#: src/library/admin/overview.rs:262 src/library/content_state.rs:119
+#: src/library/admin/overview.rs:238 src/library/content_state.rs:119
 #: src/library/explore_view/calendar.rs:43 src/library/header_format.rs:177
 #: src/library/map/markers.rs:125 src/library/memories.rs:134
-#: src/library/memories_view.rs:203 src/library/server_stats_dialog.rs:227
+#: src/library/memories_view.rs:214 src/library/server_stats_dialog.rs:227
 #: src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
@@ -1317,7 +1317,7 @@ msgid_plural "{n} photos"
 msgstr[0] "{n} foto"
 msgstr[1] "{n} foton"
 
-#: src/library/admin/overview.rs:266 src/library/content_state.rs:123
+#: src/library/admin/overview.rs:242 src/library/content_state.rs:123
 #: src/library/server_stats_dialog.rs:231 src/library/source_header.rs:273
 #, rust-format
 msgid "{n} video"
@@ -1325,62 +1325,62 @@ msgid_plural "{n} videos"
 msgstr[0] "{n} video"
 msgstr[1] "{n} videor"
 
-#: src/library/admin/overview.rs:283
+#: src/library/admin/overview.rs:259
 #, rust-format
 msgid "Update available: {version}"
 msgstr "Uppdatering tillgänglig: {version}"
 
-#: src/library/admin/overview.rs:286 src/settings_window/status_poll.rs:289
+#: src/library/admin/overview.rs:262 src/settings_window/status_poll.rs:289
 #: src/settings_window/status_poll.rs:295
 msgid "Up to date"
 msgstr "Uppdaterad"
 
-#: src/library/admin/overview.rs:287 src/library/admin/overview.rs:289
+#: src/library/admin/overview.rs:263 src/library/admin/overview.rs:265
 msgid "Version check unavailable"
 msgstr "Versionskontroll otillgänglig"
 
-#: src/library/admin/overview.rs:298 src/library/admin/queue_card.rs:85
+#: src/library/admin/overview.rs:274 src/library/admin/queue_card.rs:85
 #: src/library/admin/queue_card.rs:385
 msgid "Active"
 msgstr "Aktiv"
 
-#: src/library/admin/overview.rs:300
+#: src/library/admin/overview.rs:276
 msgid "Healthy"
 msgstr "Frisk"
 
-#: src/library/admin/overview.rs:303
+#: src/library/admin/overview.rs:279
 msgid "Running normally"
 msgstr "Kör normalt"
 
-#: src/library/admin/overview.rs:310 src/library/admin/overview.rs:312
+#: src/library/admin/overview.rs:286 src/library/admin/overview.rs:288
 msgid "Maintenance"
 msgstr "Underhåll"
 
-#: src/library/admin/overview.rs:325
+#: src/library/admin/overview.rs:306
 msgid "Missing files"
 msgstr "Saknade filer"
 
-#: src/library/admin/overview.rs:328
+#: src/library/admin/overview.rs:309
 msgid "Untracked files"
 msgstr "Ospårade filer"
 
-#: src/library/admin/overview.rs:333
+#: src/library/admin/overview.rs:314
 msgid "Checksum mismatches"
 msgstr "Kontrollsummafel"
 
-#: src/library/admin/overview.rs:353
+#: src/library/admin/overview.rs:344
 msgid "Inspect…"
 msgstr "Granska…"
 
-#: src/library/admin/overview.rs:400
+#: src/library/admin/overview.rs:385
 msgid "No user usage data."
 msgstr "Ingen användningsdata."
 
-#: src/library/admin/overview.rs:427
+#: src/library/admin/overview.rs:412
 msgid "Runtime versions unavailable."
 msgstr "Körtidsversioner otillgängliga."
 
-#: src/library/admin/overview.rs:453
+#: src/library/admin/overview.rs:438
 msgid "No version history recorded."
 msgstr "Ingen versionshistorik registrerad."
 
@@ -1422,8 +1422,8 @@ msgstr "Saknade"
 msgid "Queue unprocessed items"
 msgstr "Köa obearbetade objekt"
 
-#: src/library/admin/queue_card.rs:263 src/library/albums_view/controls.rs:183
-#: src/library/memories_view.rs:31 src/library/workflows_view/logs.rs:17
+#: src/library/admin/queue_card.rs:263 src/library/albums_view/controls.rs:196
+#: src/library/memories_view.rs:77 src/library/workflows_view/logs.rs:18
 msgid "All"
 msgstr "Alla"
 
@@ -1518,190 +1518,190 @@ msgstr "Systemaktivitet"
 msgid "Live throughput sampled every 2 seconds."
 msgstr "Realtidsflöde mätt varannan sekund."
 
-#: src/library/admin/queues.rs:132 src/library/lightbox/live.rs:16
+#: src/library/admin/queues.rs:118 src/library/lightbox/live.rs:16
 msgid "Live"
 msgstr "Live"
 
-#: src/library/admin/queues.rs:134
+#: src/library/admin/queues.rs:120
 msgid "Auto-refresh queue waveforms"
 msgstr "Uppdatera kökurvor automatiskt"
 
-#: src/library/admin/queues.rs:140
+#: src/library/admin/queues.rs:126
 msgid "Refresh queues"
 msgstr "Uppdatera köer"
 
-#: src/library/admin/queues.rs:196
+#: src/library/admin/queues.rs:182
 msgid "No queues returned."
 msgstr "Inga köer returnerades."
 
-#: src/library/admin/queues.rs:247
+#: src/library/admin/queues.rs:233
 msgid "Could Not Update Queue"
 msgstr "Kunde inte uppdatera kö"
 
-#: src/library/admin/queues.rs:258
+#: src/library/admin/queues.rs:244
 #, rust-format
 msgid "Run all {name} jobs?"
 msgstr "Kör alla {name}-jobb?"
 
-#: src/library/admin/queues.rs:259
+#: src/library/admin/queues.rs:245
 msgid "This re-processes every item in this queue and may take a long time."
 msgstr "Detta bearbetar varje objekt i denna kö igen och kan ta lång tid."
 
-#: src/library/admin/queues.rs:260 src/library/admin/queues.rs:322
+#: src/library/admin/queues.rs:246 src/library/admin/queues.rs:308
 msgid "Run"
 msgstr "Kör"
 
-#: src/library/admin/queues.rs:276 src/library/admin/queues.rs:332
+#: src/library/admin/queues.rs:262 src/library/admin/queues.rs:318
 msgid "Job queued"
 msgstr "Jobb köat"
 
-#: src/library/admin/queues.rs:277 src/library/admin/queues.rs:333
+#: src/library/admin/queues.rs:263 src/library/admin/queues.rs:319
 msgid "Could Not Start Job"
 msgstr "Kunde inte starta jobb"
 
-#: src/library/admin/queues.rs:287
+#: src/library/admin/queues.rs:273
 #, rust-format
 msgid "Clear queue {name}?"
 msgstr "Tömma kö {name}?"
 
-#: src/library/admin/queues.rs:289
+#: src/library/admin/queues.rs:275
 msgid "This removes waiting and failed jobs in this queue."
 msgstr "Tar bort väntande och misslyckade jobb i kön."
 
-#: src/library/admin/queues.rs:291
+#: src/library/admin/queues.rs:277
 msgid "This removes waiting jobs in this queue."
 msgstr "Tar bort väntande jobb i kön."
 
-#: src/library/admin/queues.rs:293 src/library/lightbox/rating.rs:28
+#: src/library/admin/queues.rs:279 src/library/lightbox/rating.rs:28
 #: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
 #: src/settings_window/library.rs:236 src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "Rensa"
 
-#: src/library/admin/queues.rs:305
+#: src/library/admin/queues.rs:291
 msgid "Could Not Clear Queue"
 msgstr "Kunde inte tömma kö"
 
-#: src/library/admin/queues.rs:315
+#: src/library/admin/queues.rs:301
 msgid "Manual Jobs"
 msgstr "Manuella jobb"
 
-#: src/library/admin/queues.rs:317
+#: src/library/admin/queues.rs:303
 msgid "Trigger maintenance and integrity jobs immediately."
 msgstr "Starta underhålls- och integritetsjobb direkt."
 
-#: src/library/admin/user_editor.rs:66
-msgid "Email"
-msgstr "E-post"
-
-#: src/library/admin/user_editor.rs:71
-msgid "New password (optional)"
-msgstr "Nytt lösenord (valfritt)"
-
-#: src/library/admin/user_editor.rs:73 src/library/shared_link_dialog.rs:126
-msgid "Password (optional)"
-msgstr "Lösenord (valfritt)"
-
-#: src/library/admin/user_editor.rs:77
-msgid "Storage quota in GiB (empty = unlimited)"
-msgstr "Lagringskvot i GiB (tom = obegränsad)"
-
-#: src/library/admin/user_editor.rs:81
-msgid "Storage label (optional)"
-msgstr "Lagringsetikett (valfritt)"
-
-#: src/library/admin/user_editor.rs:89
-msgid "Administrator"
-msgstr "Administratör"
-
-#: src/library/admin/user_editor.rs:93
-msgid "Require password change"
-msgstr "Kräv lösenordsbyte"
-
-#: src/library/admin/user_editor.rs:120
+#: src/library/admin/user_editor.rs:45
 msgid "Edit User"
 msgstr "Redigera användare"
 
-#: src/library/admin/user_editor.rs:122
+#: src/library/admin/user_editor.rs:47
 msgid "New User"
 msgstr "Ny användare"
 
-#: src/library/admin/user_editor.rs:138
+#: src/library/admin/user_editor.rs:71
+msgid "Email"
+msgstr "E-post"
+
+#: src/library/admin/user_editor.rs:76
+msgid "New password (optional)"
+msgstr "Nytt lösenord (valfritt)"
+
+#: src/library/admin/user_editor.rs:78 src/library/shared_link_dialog.rs:106
+msgid "Password (optional)"
+msgstr "Lösenord (valfritt)"
+
+#: src/library/admin/user_editor.rs:82
+msgid "Storage quota in GiB (empty = unlimited)"
+msgstr "Lagringskvot i GiB (tom = obegränsad)"
+
+#: src/library/admin/user_editor.rs:86
+msgid "Storage label (optional)"
+msgstr "Lagringsetikett (valfritt)"
+
+#: src/library/admin/user_editor.rs:94
+msgid "Administrator"
+msgstr "Administratör"
+
+#: src/library/admin/user_editor.rs:98
+msgid "Require password change"
+msgstr "Kräv lösenordsbyte"
+
+#: src/library/admin/user_editor.rs:111
 msgid "Quota must be a number in GiB."
 msgstr "Kvoten måste vara ett tal i GiB."
 
-#: src/library/admin/user_editor.rs:140
+#: src/library/admin/user_editor.rs:113
 msgid "Quota must be zero or positive."
 msgstr "Kvoten måste vara noll eller positiv."
 
-#: src/library/admin/user_editor.rs:161
+#: src/library/admin/user_editor.rs:129
 msgid "Invalid User"
 msgstr "Ogiltig användare"
 
-#: src/library/admin/user_editor.rs:162
+#: src/library/admin/user_editor.rs:130
 msgid "Enter both a name and an email address."
 msgstr "Ange både namn och e-postadress."
 
-#: src/library/admin/user_editor.rs:169
+#: src/library/admin/user_editor.rs:137
 msgid "Invalid Quota"
 msgstr "Ogiltig kvot"
 
-#: src/library/admin/user_editor.rs:222
+#: src/library/admin/user_editor.rs:199
 msgid "Could Not Save User"
 msgstr "Kunde inte spara användare"
 
-#: src/library/admin/users.rs:85
+#: src/library/admin/users.rs:69
 msgid "Search users"
 msgstr "Sök användare"
 
-#: src/library/admin/users.rs:90
+#: src/library/admin/users.rs:74
 msgid "Show deleted users"
 msgstr "Visa borttagna användare"
 
-#: src/library/admin/users.rs:95
+#: src/library/admin/users.rs:79
 msgid "New user"
 msgstr "Ny användare"
 
-#: src/library/admin/users.rs:155
+#: src/library/admin/users.rs:139
 msgid "No matching users."
 msgstr "Inga matchande användare."
 
-#: src/library/admin/users.rs:174 src/library/people_share_dialog.rs:79
-#: src/library/people_share_dialog.rs:328
+#: src/library/admin/users.rs:158 src/library/people_share_dialog.rs:79
+#: src/library/people_share_dialog.rs:333
 msgid "Admin"
 msgstr "Admin"
 
-#: src/library/admin/users.rs:177
+#: src/library/admin/users.rs:161
 msgid "Deleted"
 msgstr "Borttagen"
 
-#: src/library/admin/users.rs:202
+#: src/library/admin/users.rs:186
 msgid "User actions"
 msgstr "Användaråtgärder"
 
-#: src/library/admin/users.rs:210 src/library/context_menu/manage.rs:355
+#: src/library/admin/users.rs:194 src/library/context_menu/manage.rs:355
 msgid "Restore"
 msgstr "Återställ"
 
-#: src/library/admin/users.rs:215
+#: src/library/admin/users.rs:199
 msgid "Delete Permanently…"
 msgstr "Ta bort permanent…"
 
-#: src/library/admin/users.rs:239
+#: src/library/admin/users.rs:223
 msgid "Could Not Restore User"
 msgstr "Kunde inte återställa användare"
 
-#: src/library/admin/users.rs:248
+#: src/library/admin/users.rs:232
 msgid "This permanently deletes the user and their assets."
 msgstr "Tar bort användaren och dennes media permanent."
 
-#: src/library/admin/users.rs:250
+#: src/library/admin/users.rs:234
 msgid ""
 "This schedules the user for deletion. You can restore them before cleanup "
 "runs."
 msgstr "Schemalägger borttagning. Kan återställas före rensning."
 
-#: src/library/admin/users.rs:264
+#: src/library/admin/users.rs:248
 msgid "Could Not Delete User"
 msgstr "Kunde inte ta bort användare"
 
@@ -1936,7 +1936,7 @@ msgid_plural "Saved {count} zip files"
 msgstr[0] "Sparade {count} zip-fil"
 msgstr[1] "Sparade {count} zip-filer"
 
-#: src/library/album_download.rs:111 src/library/download.rs:327
+#: src/library/album_download.rs:111 src/library/download.rs:330
 msgid "Open Folder"
 msgstr "Öppna mapp"
 
@@ -1948,12 +1948,12 @@ msgstr "Album fastnålat"
 msgid "Album unpinned"
 msgstr "Album lossat"
 
-#: src/library/album_edit.rs:70 src/library/albums_view.rs:62
+#: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:29
 #: src/library/people_view.rs:359 src/library/tags_view.rs:205
 msgid "Rename…"
 msgstr "Byt namn…"
 
-#: src/library/album_edit.rs:74 src/library/albums_view.rs:64
+#: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:31
 #: src/library/window_layout/bulk_bar.rs:238
 msgid "Edit Description…"
 msgstr "Redigera beskrivning…"
@@ -1966,7 +1966,7 @@ msgstr "Alternativ…"
 msgid "Stack RAW+JPEG Pairs…"
 msgstr "Stapla RAW+JPEG-par…"
 
-#: src/library/album_edit.rs:86 src/library/albums_view.rs:68
+#: src/library/album_edit.rs:86 src/library/albums_view/menu.rs:35
 msgid "Delete Album…"
 msgstr "Ta bort album…"
 
@@ -1974,8 +1974,8 @@ msgstr "Ta bort album…"
 msgid "Unpin Album"
 msgstr "Lossa album"
 
-#: src/library/album_edit.rs:95 src/library/albums_view.rs:59
-#: src/library/albums_view.rs:72 src/library/albums_view/list.rs:185
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:185
+#: src/library/albums_view/menu.rs:26 src/library/albums_view/menu.rs:39
 msgid "Pin Album"
 msgstr "Fäst album"
 
@@ -1992,7 +1992,7 @@ msgstr "Mappar som är länkade till detta album förblir länkade."
 msgid "Album name"
 msgstr "Albumnamn"
 
-#: src/library/album_edit.rs:114 src/library/download.rs:397
+#: src/library/album_edit.rs:114 src/library/download.rs:400
 #: src/library/tags_view.rs:182 src/library/tags_view.rs:277
 msgid "Rename"
 msgstr "Byt namn"
@@ -2009,11 +2009,11 @@ msgstr "Länkad mapp"
 msgid "Unlink"
 msgstr "Koppla från"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:499
+#: src/library/album_link.rs:54 src/library/window_layout.rs:495
 msgid "No local folder linked"
 msgstr "Ingen lokal mapp länkad"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:501
+#: src/library/album_link.rs:56 src/library/window_layout.rs:497
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Släpp filer i den länkade mappen för att synkronisera detta album"
 
@@ -2157,7 +2157,7 @@ msgstr "Kunde inte skapa album"
 msgid "Immich didn't return the new album."
 msgstr "Immich returnerade inte det nya albumet."
 
-#: src/library/album_picker.rs:260 src/library/albums_view.rs:202
+#: src/library/album_picker.rs:260 src/library/albums_view.rs:189
 msgid "Filter albums"
 msgstr "Filtrera album"
 
@@ -2216,7 +2216,7 @@ msgstr "Inga matchande album"
 msgid "Shared with"
 msgstr "Delat med"
 
-#: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:90
+#: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:95
 #: src/library/sharing_view.rs:279
 msgid "Find people by name or email"
 msgstr "Hitta personer efter namn eller e-postadress"
@@ -2270,7 +2270,7 @@ msgid_plural "{n} album items"
 msgstr[0] "{n} albumobjekt"
 msgstr[1] "{n} albumobjekt"
 
-#: src/library/album_wiring.rs:27 src/library/albums_view.rs:198
+#: src/library/album_wiring.rs:27 src/library/albums_view.rs:185
 msgid "Create album"
 msgstr "Skapa album"
 
@@ -2278,99 +2278,80 @@ msgstr "Skapa album"
 msgid "Choose a name for the new album."
 msgstr "Välj ett namn för det nya albumet."
 
-#: src/library/album_wiring.rs:92 src/library/source_loading.rs:96
+#: src/library/album_wiring.rs:92 src/library/source_loading.rs:98
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr "Kunde inte läsa in album: {err}"
 
-#: src/library/albums_view.rs:60 src/library/people_view.rs:388
-#: src/library/people_view/bulk.rs:42
-msgid "Share…"
-msgstr "Dela…"
-
-#: src/library/albums_view.rs:61 src/library/context_menu/manage.rs:60
-msgid "Create Share Link…"
-msgstr "Skapa delningslänk…"
-
-#: src/library/albums_view.rs:67 src/library/albums_view.rs:73
-#: src/library/context_menu.rs:139 src/library/shared_links_view.rs:415
-#: src/library/shortcuts_dialog.rs:139
-msgid "Download"
-msgstr "Ladda ner"
-
-#: src/library/albums_view.rs:74 src/library/source_header/enrichment.rs:240
-msgid "Leave Album…"
-msgstr "Lämna album…"
-
-#: src/library/albums_view.rs:373
+#: src/library/albums_view.rs:379
 msgid "Shared by you"
 msgstr "Delade av dig"
 
-#: src/library/albums_view.rs:375
+#: src/library/albums_view.rs:381
 msgid "Your albums"
 msgstr "Dina album"
 
-#: src/library/albums_view.rs:378
+#: src/library/albums_view.rs:384
 msgid "Recent"
 msgstr "Senaste"
 
-#: src/library/albums_view.rs:380 src/library/albums_view/list.rs:155
+#: src/library/albums_view.rs:386 src/library/albums_view/list.rs:155
 msgid "Shared with you"
 msgstr "Delade med dig"
 
-#: src/library/albums_view.rs:412
+#: src/library/albums_view.rs:418
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} album"
 msgstr[1] "{n} album"
 
-#: src/library/albums_view.rs:446
+#: src/library/albums_view.rs:452
 msgid "Couldn't Tell Which Albums Are Yours"
 msgstr "Kunde inte avgöra vilka album som är dina"
 
-#: src/library/albums_view.rs:447
+#: src/library/albums_view.rs:453
 msgid "Your API key needs the 'user.read' permission."
 msgstr "Din API-nyckel behöver behörigheten 'user.read'."
 
-#: src/library/albums_view.rs:451
+#: src/library/albums_view.rs:457
 msgid "No Shared Albums"
 msgstr "Inga delade album"
 
-#: src/library/albums_view.rs:452
+#: src/library/albums_view.rs:458
 msgid "Share one of your albums, or ask someone to share one with you."
 msgstr "Dela ett av dina album eller be någon att dela ett med dig."
 
-#: src/library/albums_view/controls.rs:56
+#: src/library/albums_view/controls.rs:71
 msgid "Reverse sort order"
 msgstr "Omvänd sorteringsordning"
 
-#: src/library/albums_view/controls.rs:60
+#: src/library/albums_view/controls.rs:73
 msgid "Group by year"
 msgstr "Gruppera efter år"
 
-#: src/library/albums_view/controls.rs:64
-#: src/library/albums_view/controls.rs:141
+#: src/library/albums_view/controls.rs:74
+#: src/library/albums_view/controls.rs:152
 msgid "List view"
 msgstr "Listvy"
 
-#: src/library/albums_view/controls.rs:67
+#: src/library/albums_view/controls.rs:75
 msgid "Expand all"
 msgstr "Expandera alla"
 
-#: src/library/albums_view/controls.rs:72
+#: src/library/albums_view/controls.rs:76
 msgid "Collapse all"
 msgstr "Fäll ihop alla"
 
-#: src/library/albums_view/controls.rs:139
+#: src/library/albums_view/controls.rs:150
 msgid "Grid view"
 msgstr "Rutnätsvy"
 
-#: src/library/albums_view/controls.rs:187 src/library/albums_view/list.rs:144
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:144
 msgid "Owned"
 msgstr "Egna"
 
-#: src/library/albums_view/controls.rs:191 src/library/albums_view/list.rs:142
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:142
 msgid "Shared"
 msgstr "Delade"
 
@@ -2379,12 +2360,32 @@ msgid "Pinned"
 msgstr "Fastnålat"
 
 #: src/library/albums_view/list.rs:128 src/library/albums_view/tile.rs:73
-#: src/library/download.rs:217 src/library/header_format.rs:34
+#: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} objekt"
 msgstr[1] "{n} objekt"
+
+#: src/library/albums_view/menu.rs:27 src/library/people_view.rs:388
+#: src/library/people_view/bulk.rs:68
+msgid "Share…"
+msgstr "Dela…"
+
+#: src/library/albums_view/menu.rs:28 src/library/context_menu/manage.rs:60
+msgid "Create Share Link…"
+msgstr "Skapa delningslänk…"
+
+#: src/library/albums_view/menu.rs:34 src/library/albums_view/menu.rs:40
+#: src/library/context_menu.rs:139 src/library/shared_links_view.rs:415
+#: src/library/shortcuts_dialog.rs:139
+msgid "Download"
+msgstr "Ladda ner"
+
+#: src/library/albums_view/menu.rs:41
+#: src/library/source_header/enrichment.rs:244
+msgid "Leave Album…"
+msgstr "Lämna album…"
 
 #: src/library/albums_view/stats.rs:40
 #, rust-format
@@ -2395,7 +2396,7 @@ msgstr "{owned} egna · {shared} delade · {not_shared} inte delade"
 msgid "Unarchive"
 msgstr "Avarkivera"
 
-#: src/library/archive.rs:26 src/library/search_filters.rs:145
+#: src/library/archive.rs:26 src/library/search_filters.rs:141
 #: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:128
 #: src/library/source_header.rs:313
 msgid "Archive"
@@ -2442,7 +2443,7 @@ msgid "Favorite"
 msgstr "Favorit"
 
 #: src/library/asset_edit.rs:192 src/library/bulk_more.rs:154
-#: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:107
+#: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
 msgstr "Beskrivning"
@@ -2510,7 +2511,7 @@ msgstr "Kunde inte uppdatera"
 msgid "Immich didn't start the job: {err}"
 msgstr "Immich startade inte jobbet: {err}"
 
-#: src/library/asset_tags.rs:46 src/library/bulk_tags.rs:253
+#: src/library/asset_tags.rs:46 src/library/bulk_tags.rs:262
 msgid "Add tag"
 msgstr "Lägg till tagg"
 
@@ -2532,7 +2533,7 @@ msgstr "Ta bort ”{value}”"
 msgid "Couldn't remove the tag"
 msgstr "Kunde inte ta bort taggen"
 
-#: src/library/asset_tags.rs:219 src/library/bulk_tags.rs:299
+#: src/library/asset_tags.rs:219 src/library/bulk_tags.rs:308
 msgid "Couldn't add the tag"
 msgstr "Kunde inte lägga till taggen"
 
@@ -2755,54 +2756,54 @@ msgstr[1] "Tagga {n} foton"
 msgid "Loading tags…"
 msgstr "Läser in taggar…"
 
-#: src/library/bulk_tags.rs:195
+#: src/library/bulk_tags.rs:204
 msgid "No tags yet. Type a name to create one."
 msgstr "Inga taggar ännu. Skriv ett namn för att skapa en."
 
-#: src/library/bulk_tags.rs:197
+#: src/library/bulk_tags.rs:206
 msgid "Check tags to add or uncheck to remove, then click Apply."
 msgstr ""
 "Markera taggar för att lägga till eller avmarkera för att ta bort och klicka "
 "på Tillämpa."
 
-#: src/library/bulk_tags.rs:199
+#: src/library/bulk_tags.rs:208
 msgid "Use Add or Remove on each tag."
 msgstr "Använd Lägg till eller Ta bort på varje tagg."
 
-#: src/library/bulk_tags.rs:205
+#: src/library/bulk_tags.rs:214
 #, rust-format
 msgid "Create “{tag}”"
 msgstr "Skapa ”{tag}”"
 
-#: src/library/bulk_tags.rs:254
+#: src/library/bulk_tags.rs:263
 msgid "Remove tag"
 msgstr "Ta bort tagg"
 
-#: src/library/bulk_tags.rs:295
+#: src/library/bulk_tags.rs:304
 msgid "Couldn't create tag"
 msgstr "Kunde inte skapa tagg"
 
-#: src/library/bulk_tags.rs:303
+#: src/library/bulk_tags.rs:312
 #, rust-format
 msgid "Added tag “{tag}”"
 msgstr "Lade till taggen ”{tag}”"
 
-#: src/library/bulk_tags.rs:321 src/library/bulk_tags.rs:343
-#: src/library/bulk_tags.rs:347
+#: src/library/bulk_tags.rs:330 src/library/bulk_tags.rs:352
+#: src/library/bulk_tags.rs:356
 msgid "Couldn't update tags"
 msgstr "Kunde inte uppdatera taggar"
 
-#: src/library/bulk_tags.rs:328
+#: src/library/bulk_tags.rs:337
 #, rust-format
 msgid "Added “{tag}” to selected photos"
 msgstr "Lade till ”{tag}” på valda foton"
 
-#: src/library/bulk_tags.rs:330
+#: src/library/bulk_tags.rs:339
 #, rust-format
 msgid "Removed “{tag}” from selected photos"
 msgstr "Tog bort ”{tag}” från valda foton"
 
-#: src/library/bulk_tags.rs:352
+#: src/library/bulk_tags.rs:361
 #, rust-format
 msgid "Updated tags on {n} photo"
 msgid_plural "Updated tags on {n} photos"
@@ -3038,7 +3039,7 @@ msgid "Photo Actions"
 msgstr "Fotoåtgärder"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:367
+#: src/library/window_layout.rs:363
 msgid "Newest"
 msgstr "Nyaste"
 
@@ -3054,7 +3055,7 @@ msgstr "Senaste foto"
 msgid "Most assets"
 msgstr "Flest medier"
 
-#: src/library/controls/sort.rs:64 src/library/search_filters.rs:157
+#: src/library/controls/sort.rs:64 src/library/search_filters.rs:153
 #: src/library/theme/palettes.rs:54 src/library/theme/palettes.rs:82
 msgid "Default"
 msgstr "Standard"
@@ -3063,11 +3064,11 @@ msgstr "Standard"
 msgid "Oldest"
 msgstr "Äldsta"
 
-#: src/library/controls/sort.rs:68 src/library/window_layout.rs:368
+#: src/library/controls/sort.rs:68 src/library/window_layout.rs:364
 msgid "Filename"
 msgstr "Filnamn"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:369
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:365
 msgid "File Type"
 msgstr "Filtyp"
 
@@ -3088,84 +3089,84 @@ msgstr "Sparade {safe_name}"
 msgid "Download failed"
 msgstr "Nedladdning misslyckades"
 
-#: src/library/download.rs:197
+#: src/library/download.rs:219
 msgid "Selected files are offline on the Immich server."
 msgstr "De valda filerna är offline på Immich-servern."
 
-#: src/library/download.rs:205
+#: src/library/download.rs:227
 #, rust-format
 msgid "Skipped {n} offline file"
 msgid_plural "Skipped {n} offline files"
 msgstr[0] "Hoppade över {n} offlinefil"
 msgstr[1] "Hoppade över {n} offlinefiler"
 
-#: src/library/download.rs:298
+#: src/library/download.rs:301
 msgid "Nothing downloaded"
 msgstr "Inget laddades ner"
 
-#: src/library/download.rs:301
+#: src/library/download.rs:304
 #, rust-format
 msgid "Downloaded {items}"
 msgstr "Laddade ner {items}"
 
-#: src/library/download.rs:310
+#: src/library/download.rs:313
 #, rust-format
 msgid "{n} skipped"
 msgid_plural "{n} skipped"
 msgstr[0] "{n} överhoppad"
 msgstr[1] "{n} överhoppade"
 
-#: src/library/download.rs:316
+#: src/library/download.rs:319
 #, rust-format
 msgid "{n} failed"
 msgid_plural "{n} failed"
 msgstr[0] "{n} misslyckades"
 msgstr[1] "{n} misslyckades"
 
-#: src/library/download.rs:361 src/library/download.rs:386
+#: src/library/download.rs:364 src/library/download.rs:389
 msgid "File already exists"
 msgstr "Filen finns redan"
 
-#: src/library/download.rs:363
+#: src/library/download.rs:366
 #, rust-format
 msgid "\"{name}\" already exists. Overwrite?"
 msgstr "”{name}” finns redan. Skriv över?"
 
-#: src/library/download.rs:367 src/library/download.rs:396
+#: src/library/download.rs:370 src/library/download.rs:399
 msgid "Skip"
 msgstr "Hoppa över"
 
-#: src/library/download.rs:368 src/library/download.rs:398
+#: src/library/download.rs:371 src/library/download.rs:401
 msgid "Overwrite"
 msgstr "Skriv över"
 
-#: src/library/download.rs:388
+#: src/library/download.rs:391
 #, rust-format
 msgid "\"{name}\" already exists in the download folder."
 msgstr "”{name}” finns redan i hämtningsmappen."
 
-#: src/library/download.rs:393
+#: src/library/download.rs:396
 msgid "Apply to all remaining conflicts"
 msgstr "Tillämpa på alla återstående konflikter"
 
-#: src/library/download.rs:449 src/settings_window/wiring/folder_wiring.rs:38
+#: src/library/download.rs:452 src/settings_window/wiring/folder_wiring.rs:38
 msgid "Choose Download Folder"
 msgstr "Välj hämtningsmapp"
 
-#: src/library/download.rs:463
+#: src/library/download.rs:466
 msgid "Save as default?"
 msgstr "Spara som standard?"
 
-#: src/library/download.rs:465
+#: src/library/download.rs:468
 #, rust-format
 msgid "Always download to {path}?"
 msgstr "Ladda alltid ner till {path}?"
 
-#: src/library/download.rs:469
+#: src/library/download.rs:472
 msgid "Just Once"
 msgstr "Bara en gång"
 
-#: src/library/download.rs:470
+#: src/library/download.rs:473
 msgid "Always"
 msgstr "Alltid"
 
@@ -3210,7 +3211,7 @@ msgid "Could Not Load Duplicates"
 msgstr "Kunde inte läsa in duplikat"
 
 #: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:128 src/library/people_view.rs:154
+#: src/library/memories_view.rs:133 src/library/people_view.rs:154
 #: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:104
 #: src/library/sharing_view.rs:189 src/library/tags_view.rs:76
 #: src/library/workflows_view.rs:138 src/library/workflows_view.rs:222
@@ -3364,9 +3365,9 @@ msgstr "Mindre"
 #: src/library/explore_view/calendar.rs:336
 #: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:343
 #: src/library/shared_links_view.rs:172
-#: src/library/source_header/enrichment.rs:246
-#: src/library/source_header/enrichment.rs:275
-#: src/library/source_header/enrichment.rs:330
+#: src/library/source_header/enrichment.rs:250
+#: src/library/source_header/enrichment.rs:279
+#: src/library/source_header/enrichment.rs:334
 msgid "More"
 msgstr "Mer"
 
@@ -3497,7 +3498,7 @@ msgid "Shared by {owner}"
 msgstr "Delat av {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:332 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:328 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Aviseringar"
 
@@ -3546,7 +3547,7 @@ msgstr "Förekommer i"
 msgid "Open “{album_name}”"
 msgstr "Öppna ”{album_name}”"
 
-#: src/library/lightbox/details.rs:156 src/library/search_filters.rs:226
+#: src/library/lightbox/details.rs:156 src/library/search_filters.rs:233
 msgid "Camera"
 msgstr "Kamera"
 
@@ -3570,7 +3571,7 @@ msgstr "Dimensioner"
 msgid "Size"
 msgstr "Storlek"
 
-#: src/library/lightbox/details.rs:245 src/library/search_filters.rs:241
+#: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
 msgid "Location"
 msgstr "Plats"
 
@@ -4115,66 +4116,66 @@ msgstr "Övergång"
 msgid "Stack Actions"
 msgstr "Stapelåtgärder"
 
-#: src/library/lightbox/stack.rs:274
+#: src/library/lightbox/stack.rs:293
 msgid "Set as Stack Cover"
 msgstr "Ange som stapelomslag"
 
-#: src/library/lightbox/stack.rs:281
+#: src/library/lightbox/stack.rs:300
 msgid "Remove from Stack"
 msgstr "Ta bort från stapel"
 
-#: src/library/lightbox/stack.rs:289 src/library/lightbox/stack.rs:466
+#: src/library/lightbox/stack.rs:308 src/library/lightbox/stack.rs:485
 msgid "Unstack"
 msgstr "Dela upp stapel"
 
-#: src/library/lightbox/stack.rs:300
+#: src/library/lightbox/stack.rs:319
 msgid "Keep This, Trash Others"
 msgstr "Behåll detta, släng andra"
 
-#: src/library/lightbox/stack.rs:302
+#: src/library/lightbox/stack.rs:321
 msgid "Keep This, Delete Others"
 msgstr "Behåll detta, ta bort andra"
 
-#: src/library/lightbox/stack.rs:349 src/library/lightbox/stack.rs:389
-#: src/library/lightbox/stack.rs:477
+#: src/library/lightbox/stack.rs:368 src/library/lightbox/stack.rs:408
+#: src/library/lightbox/stack.rs:496
 msgid "Couldn't change the stack"
 msgstr "Kunde inte ändra stapeln"
 
-#: src/library/lightbox/stack.rs:404
+#: src/library/lightbox/stack.rs:423
 msgid "Stack cover changed"
 msgstr "Stapelomslag ändrat"
 
-#: src/library/lightbox/stack.rs:409
+#: src/library/lightbox/stack.rs:428
 msgid "Removed from the stack"
 msgstr "Borttagen från stapeln"
 
-#: src/library/lightbox/stack.rs:413 src/library/lightbox/stack.rs:474
+#: src/library/lightbox/stack.rs:432 src/library/lightbox/stack.rs:493
 msgid "Unstacked"
 msgstr "Stapel uppdelad"
 
-#: src/library/lightbox/stack.rs:425
+#: src/library/lightbox/stack.rs:444
 #, rust-format
 msgid "Trashed {n} other photo"
 msgid_plural "Trashed {n} other photos"
 msgstr[0] "Slängde {n} annat foto"
 msgstr[1] "Slängde {n} andra foton"
 
-#: src/library/lightbox/stack.rs:431
+#: src/library/lightbox/stack.rs:450
 #, rust-format
 msgid "Deleted {n} other photo"
 msgid_plural "Deleted {n} other photos"
 msgstr[0] "Tog bort {n} annat foto"
 msgstr[1] "Tog bort {n} andra foton"
 
-#: src/library/lightbox/stack.rs:502 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:122
 msgid "Couldn't stack the photos"
 msgstr "Kunde inte stapla fotona"
 
-#: src/library/lightbox/stack.rs:511
+#: src/library/lightbox/stack.rs:530
 msgid "Stacked, see the timeline"
 msgstr "Staplade, se tidslinjen"
 
-#: src/library/lightbox/stack.rs:514
+#: src/library/lightbox/stack.rs:533
 #, rust-format
 msgid "Stacked {n} photo"
 msgid_plural "Stacked {n} photos"
@@ -4557,7 +4558,7 @@ msgstr "Kartområde"
 msgid "HTTP 403"
 msgstr "HTTP 403"
 
-#: src/library/masonry/canvas/interaction.rs:272
+#: src/library/masonry/canvas/interaction.rs:289
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -4604,60 +4605,60 @@ msgstr "Borttagen från detta minne"
 msgid "Couldn't change the memory"
 msgstr "Kunde inte ändra minnet"
 
-#: src/library/memories_view.rs:35
+#: src/library/memories_view.rs:81
 msgid "Saved"
 msgstr "Sparade"
 
-#: src/library/memories_view.rs:126
+#: src/library/memories_view.rs:131
 msgid "Could Not Load Memories"
 msgstr "Kunde inte läsa in minnen"
 
-#: src/library/memories_view.rs:148
+#: src/library/memories_view.rs:153
 msgid "No Saved Memories"
 msgstr "Inga sparade minnen"
 
-#: src/library/memories_view.rs:149
+#: src/library/memories_view.rs:154
 msgid "Save a memory to keep it easy to revisit."
 msgstr "Spara ett minne för att enkelt se det igen."
 
-#: src/library/memories_view.rs:153
+#: src/library/memories_view.rs:158
 msgid "No Memories"
 msgstr "Inga minnen"
 
-#: src/library/memories_view.rs:154
+#: src/library/memories_view.rs:159
 msgid "Memories appear here once Immich generates them."
 msgstr "Minnen visas här när Immich skapar dem."
 
-#: src/library/memories_view.rs:217
+#: src/library/memories_view.rs:232
 msgid "Unsave memory"
 msgstr "Ta bort sparat minne"
 
-#: src/library/memories_view.rs:219
+#: src/library/memories_view.rs:234
 msgid "Save memory"
 msgstr "Spara minne"
 
-#: src/library/memories_view.rs:228
+#: src/library/memories_view.rs:247
 msgid "Delete memory"
 msgstr "Ta bort minne"
 
-#: src/library/memories_view.rs:238
+#: src/library/memories_view.rs:257
 #, rust-format
 msgid "Delete “{title}”?"
 msgstr "Ta bort ”{title}”?"
 
-#: src/library/memories_view.rs:239
+#: src/library/memories_view.rs:258
 msgid "Your photos stay in your library."
 msgstr "Dina foton finns kvar i biblioteket."
 
-#: src/library/memories_view.rs:253
+#: src/library/memories_view.rs:269
 msgid "Couldn't update memory"
 msgstr "Kunde inte uppdatera minne"
 
-#: src/library/memories_view.rs:263
+#: src/library/memories_view.rs:279
 msgid "Couldn't delete memory"
 msgstr "Kunde inte ta bort minne"
 
-#: src/library/mod.rs:421
+#: src/library/mod.rs:440
 msgid "Drop files to upload"
 msgstr "Släpp filer för att ladda upp"
 
@@ -4686,7 +4687,7 @@ msgid "Workflows"
 msgstr "Arbetsflöden"
 
 #: src/library/navigation.rs:218 src/library/sidebar/rows.rs:170
-#: src/library/window_layout.rs:337
+#: src/library/window_layout.rs:333
 msgid "Server Management"
 msgstr "Serverhantering"
 
@@ -4706,57 +4707,57 @@ msgstr[1] "Dela {n} personer"
 msgid "Access"
 msgstr "Åtkomst"
 
-#: src/library/people_share_dialog.rs:77 src/library/people_share_dialog.rs:326
+#: src/library/people_share_dialog.rs:77 src/library/people_share_dialog.rs:331
 msgid "Read"
 msgstr "Läsa"
 
-#: src/library/people_share_dialog.rs:78 src/library/people_share_dialog.rs:327
+#: src/library/people_share_dialog.rs:78 src/library/people_share_dialog.rs:332
 msgid "Write"
 msgstr "Skriva"
 
-#: src/library/people_share_dialog.rs:86
+#: src/library/people_share_dialog.rs:91
 msgid "Currently Shared With"
 msgstr "Delas för närvarande med"
 
-#: src/library/people_share_dialog.rs:93
-#: src/library/sharing_view/people_sharing.rs:397
+#: src/library/people_share_dialog.rs:98
+#: src/library/sharing_view/people_sharing.rs:398
 msgid "Loading users…"
 msgstr "Läser in användare…"
 
-#: src/library/people_share_dialog.rs:156 src/library/sharing_view.rs:389
+#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:389
 msgid "Share"
 msgstr "Dela"
 
-#: src/library/people_share_dialog.rs:203
+#: src/library/people_share_dialog.rs:208
 msgid "Sharing people requires Immich v4 or newer."
 msgstr "Att dela personer kräver Immich v4 eller nyare."
 
-#: src/library/people_share_dialog.rs:231
+#: src/library/people_share_dialog.rs:236
 #: src/library/sharing_view/people_sharing.rs:159
 msgid "Revoke access"
 msgstr "Återkalla åtkomst"
 
-#: src/library/people_share_dialog.rs:247
+#: src/library/people_share_dialog.rs:252
 #: src/library/sharing_view/people_sharing.rs:174
 msgid "Could Not Revoke Access"
 msgstr "Kunde inte återkalla åtkomst"
 
-#: src/library/people_share_dialog.rs:266
+#: src/library/people_share_dialog.rs:271
 msgid "No other users found. Listing users needs the 'user.read' permission."
 msgstr ""
 "Inga andra användare hittades. Att lista användare kräver behörigheten "
 "'user.read'."
 
-#: src/library/people_share_dialog.rs:268 src/library/people_view.rs:188
+#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:188
 #: src/library/sharing_view.rs:331
 msgid "No one matches your search."
 msgstr "Ingen matchar din sökning."
 
-#: src/library/people_share_dialog.rs:317
+#: src/library/people_share_dialog.rs:322
 msgid "People shared"
 msgstr "Personer delade"
 
-#: src/library/people_share_dialog.rs:319
+#: src/library/people_share_dialog.rs:324
 msgid "Could Not Share People"
 msgstr "Kunde inte dela personer"
 
@@ -4764,16 +4765,16 @@ msgstr "Kunde inte dela personer"
 msgid "Hide hidden people"
 msgstr "Dölj dolda personer"
 
-#: src/library/people_view.rs:120 src/library/people_view/bulk.rs:169
+#: src/library/people_view.rs:120 src/library/people_view/bulk.rs:175
 msgid "Show hidden people"
 msgstr "Visa dolda personer"
 
-#: src/library/people_view.rs:134 src/library/people_view/bulk.rs:135
+#: src/library/people_view.rs:134 src/library/people_view/bulk.rs:141
 msgid "Hide unnamed people"
 msgstr "Dölj namnlösa personer"
 
-#: src/library/people_view.rs:136 src/library/people_view/bulk.rs:125
-#: src/library/people_view/bulk.rs:137
+#: src/library/people_view.rs:136 src/library/people_view/bulk.rs:131
+#: src/library/people_view/bulk.rs:143
 msgid "Show unnamed people"
 msgstr "Visa namnlösa personer"
 
@@ -4798,11 +4799,11 @@ msgstr "Inga träffar"
 msgid "Add Name…"
 msgstr "Lägg till namn…"
 
-#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:51
+#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:71
 msgid "Unhide"
 msgstr "Visa"
 
-#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:47
+#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:70
 msgid "Hide"
 msgstr "Dölj"
 
@@ -4830,36 +4831,36 @@ msgstr "Byt namn på person"
 msgid "This name is used in search and on the People page."
 msgstr "Detta namn används i sökningen och på sidan Personer."
 
-#: src/library/people_view/bulk.rs:56 src/library/window_layout/bulk_bar.rs:256
+#: src/library/people_view/bulk.rs:74 src/library/window_layout/bulk_bar.rs:256
 msgid "Clear selection"
 msgstr "Rensa markering"
 
-#: src/library/people_view/bulk.rs:162 src/library/person_merge_dialog.rs:67
+#: src/library/people_view/bulk.rs:168 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "Sök personer"
 
-#: src/library/people_view/bulk.rs:173
+#: src/library/people_view/bulk.rs:179
 msgid "Select people"
 msgstr "Välj personer"
 
-#: src/library/people_view/bulk.rs:196 src/library/shortcuts_dialog.rs:61
+#: src/library/people_view/bulk.rs:202 src/library/shortcuts_dialog.rs:61
 #: src/library/sidebar/rows.rs:110 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "Favoriter"
 
-#: src/library/people_view/bulk.rs:199
+#: src/library/people_view/bulk.rs:205
 msgid "Sort people"
 msgstr "Sortera personer"
 
-#: src/library/people_view/bulk.rs:317
+#: src/library/people_view/bulk.rs:323
 msgid "Could Not Update People"
 msgstr "Kunde inte uppdatera personer"
 
-#: src/library/people_view/bulk.rs:341
+#: src/library/people_view/bulk.rs:347
 msgid "Set Birthday"
 msgstr "Ange födelsedag"
 
-#: src/library/people_view/bulk.rs:343
+#: src/library/people_view/bulk.rs:349
 #, rust-format
 msgid "Immich shows {name}'s age on photos."
 msgstr "Immich visar {name}s ålder på foton."
@@ -5042,126 +5043,126 @@ msgid "Anyone"
 msgstr "Vem som helst"
 
 #: src/library/search_filters.rs:87 src/library/search_filters.rs:88
-#: src/library/search_filters.rs:129 src/library/search_filters.rs:143
-#: src/library/search_filters.rs:152 src/library/search_filters/suggest.rs:22
+#: src/library/search_filters.rs:131 src/library/search_filters.rs:139
+#: src/library/search_filters.rs:148 src/library/search_filters/suggest.rs:22
 #: src/library/search_filters/suggest.rs:47
 msgid "Any"
 msgstr "Vilken som helst"
 
-#: src/library/search_filters.rs:124
-msgid "Type and flags"
-msgstr "Typ och flaggor"
-
-#: src/library/search_filters.rs:127
+#: src/library/search_filters.rs:129
 msgid "Asset type"
 msgstr "Medietyp"
 
-#: src/library/search_filters.rs:130
+#: src/library/search_filters.rs:132
 msgid "Image only"
 msgstr "Endast bilder"
 
-#: src/library/search_filters.rs:131
+#: src/library/search_filters.rs:133
 msgid "Video only"
 msgstr "Endast videor"
 
-#: src/library/search_filters.rs:134
-msgid "Favourites only"
-msgstr "Endast favoriter"
-
-#: src/library/search_filters.rs:135
-msgid "Motion photos only"
-msgstr "Endast rörelsefoton"
-
-#: src/library/search_filters.rs:136
-msgid "Not in any album"
-msgstr "Inte i något album"
-
 #: src/library/search_filters.rs:137
-msgid "Include deleted"
-msgstr "Inkludera borttagna"
-
-#: src/library/search_filters.rs:138
-msgid "Offline only"
-msgstr "Endast offline"
-
-#: src/library/search_filters.rs:139
-msgid "Transcoded only"
-msgstr "Endast omkodade"
-
-#: src/library/search_filters.rs:141
 msgid "Visibility"
 msgstr "Synlighet"
 
-#: src/library/search_filters.rs:144 src/library/shortcuts_dialog.rs:260
+#: src/library/search_filters.rs:140 src/library/shortcuts_dialog.rs:260
 msgid "Timeline"
 msgstr "Tidslinje"
 
-#: src/library/search_filters.rs:146
-#: src/library/source_header/enrichment.rs:270
+#: src/library/search_filters.rs:142
+#: src/library/source_header/enrichment.rs:274
 msgid "Hidden"
 msgstr "Dold"
 
-#: src/library/search_filters.rs:147
+#: src/library/search_filters.rs:143
 msgid "Locked"
 msgstr "Låst"
 
-#: src/library/search_filters.rs:151
+#: src/library/search_filters.rs:147
 msgid "Minimum rating"
 msgstr "Lägsta betyg"
 
-#: src/library/search_filters.rs:155
+#: src/library/search_filters.rs:151
 msgid "Sort order"
 msgstr "Sorteringsordning"
 
-#: src/library/search_filters.rs:158
+#: src/library/search_filters.rs:154
 msgid "Newest first"
 msgstr "Nyaste först"
 
-#: src/library/search_filters.rs:159
+#: src/library/search_filters.rs:155
 msgid "Oldest first"
 msgstr "Äldsta först"
 
-#: src/library/search_filters.rs:195
+#: src/library/search_filters.rs:163
+msgid "Type and flags"
+msgstr "Typ och flaggor"
+
+#: src/library/search_filters.rs:166
+msgid "Favourites only"
+msgstr "Endast favoriter"
+
+#: src/library/search_filters.rs:167
+msgid "Motion photos only"
+msgstr "Endast rörelsefoton"
+
+#: src/library/search_filters.rs:168
+msgid "Not in any album"
+msgstr "Inte i något album"
+
+#: src/library/search_filters.rs:169
+msgid "Include deleted"
+msgstr "Inkludera borttagna"
+
+#: src/library/search_filters.rs:170
+msgid "Offline only"
+msgstr "Endast offline"
+
+#: src/library/search_filters.rs:171
+msgid "Transcoded only"
+msgstr "Endast omkodade"
+
+#: src/library/search_filters.rs:202
 msgid "Date range"
 msgstr "Datumintervall"
 
-#: src/library/search_filters.rs:199
+#: src/library/search_filters.rs:206
 msgid "Taken after"
 msgstr "Taget efter"
 
-#: src/library/search_filters.rs:202
+#: src/library/search_filters.rs:209
 msgid "Taken before"
 msgstr "Taget före"
 
-#: src/library/search_filters.rs:205
+#: src/library/search_filters.rs:212
 msgid "Created after"
 msgstr "Skapad efter"
 
-#: src/library/search_filters.rs:208
+#: src/library/search_filters.rs:215
 msgid "Created before"
 msgstr "Skapad före"
 
-#: src/library/search_filters.rs:229
+#: src/library/search_filters.rs:236
 msgid "Make"
 msgstr "Tillverkare"
 
-#: src/library/search_filters.rs:230
+#: src/library/search_filters.rs:237
 msgid "Model"
 msgstr "Modell"
 
-#: src/library/search_filters.rs:231
+#: src/library/search_filters.rs:238
 msgid "Lens model"
 msgstr "Objektivmodell"
 
-#: src/library/search_filters.rs:244
+#: src/library/search_filters.rs:251
 msgid "Country"
 msgstr "Land"
 
-#: src/library/search_filters.rs:245
+#: src/library/search_filters.rs:252
 msgid "State / region"
 msgstr "Delstat/region"
 
-#: src/library/search_filters.rs:246
+#: src/library/search_filters.rs:253
 msgid "City"
 msgstr "Stad"
 
@@ -5197,7 +5198,7 @@ msgstr ""
 "Filnamn: matchar mot filnamn.\n"
 "OCR: matchar text i bilder."
 
-#: src/library/search_view.rs:123 src/library/search_view.rs:321
+#: src/library/search_view.rs:123 src/library/search_view.rs:309
 msgid "Describe what you're looking for…"
 msgstr "Beskriv vad du letar efter…"
 
@@ -5205,11 +5206,11 @@ msgstr "Beskriv vad du letar efter…"
 msgid "Show search filters"
 msgstr "Visa sökfilter"
 
-#: src/library/search_view.rs:319
+#: src/library/search_view.rs:307
 msgid "Search filenames"
 msgstr "Sök filnamn"
 
-#: src/library/search_view.rs:320
+#: src/library/search_view.rs:308
 msgid "Find words shown inside images"
 msgstr "Hitta ord som visas i bilder"
 
@@ -5294,59 +5295,59 @@ msgstr "Behåll aktuell ({date})"
 msgid "%-d %b %Y, %H:%M"
 msgstr "%-d %b %Y, %H:%M"
 
-#: src/library/shared_link_dialog.rs:115
-msgid "Custom URL slug (optional)"
-msgstr "Anpassad URL-slug (valfritt)"
-
-#: src/library/shared_link_dialog.rs:119
-msgid "Expires"
-msgstr "Upphör"
-
-#: src/library/shared_link_dialog.rs:124
+#: src/library/shared_link_dialog.rs:104
 msgid "Password (leave empty to keep)"
 msgstr "Lösenord (lämna tomt för att behålla)"
 
+#: src/library/shared_link_dialog.rs:126
+msgid "Custom URL slug (optional)"
+msgstr "Anpassad URL-slug (valfritt)"
+
 #: src/library/shared_link_dialog.rs:130
+msgid "Expires"
+msgstr "Upphör"
+
+#: src/library/shared_link_dialog.rs:135
 msgid "Allow downloads"
 msgstr "Tillåt nedladdningar"
 
-#: src/library/shared_link_dialog.rs:131
+#: src/library/shared_link_dialog.rs:136
 msgid "Visitors can download originals"
 msgstr "Besökare kan ladda ner original"
 
-#: src/library/shared_link_dialog.rs:135
+#: src/library/shared_link_dialog.rs:140
 msgid "Allow uploads"
 msgstr "Tillåt uppladdningar"
 
-#: src/library/shared_link_dialog.rs:136
+#: src/library/shared_link_dialog.rs:141
 msgid "Visitors can add photos to the album"
 msgstr "Besökare kan lägga till foton i albumet"
 
-#: src/library/shared_link_dialog.rs:140
+#: src/library/shared_link_dialog.rs:145
 msgid "Show metadata"
 msgstr "Visa metadata"
 
-#: src/library/shared_link_dialog.rs:141
+#: src/library/shared_link_dialog.rs:146
 msgid "Visitors can see EXIF details and location"
 msgstr "Besökare kan se EXIF-detaljer och plats"
 
-#: src/library/shared_link_dialog.rs:190
+#: src/library/shared_link_dialog.rs:195
 msgid "Create Share Link"
 msgstr "Skapa delningslänk"
 
-#: src/library/shared_link_dialog.rs:191
+#: src/library/shared_link_dialog.rs:196
 msgid "Edit Share Link"
 msgstr "Redigera delningslänk"
 
-#: src/library/shared_link_dialog.rs:250
+#: src/library/shared_link_dialog.rs:255
 msgid "Share link created and copied"
 msgstr "Delningslänk skapad och kopierad"
 
-#: src/library/shared_link_dialog.rs:256
+#: src/library/shared_link_dialog.rs:261
 msgid "Could Not Save Share Link"
 msgstr "Kunde inte spara delningslänk"
 
-#: src/library/shared_link_dialog.rs:266 src/library/shared_link_photos.rs:343
+#: src/library/shared_link_dialog.rs:271 src/library/shared_link_photos.rs:343
 #: src/library/shared_links_view.rs:325
 msgid "Couldn't copy the link"
 msgstr "Kunde inte kopiera länken"
@@ -5507,7 +5508,7 @@ msgid "Never expires"
 msgstr "Upphör aldrig"
 
 #: src/library/shared_links_view.rs:414 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:420
+#: src/library/window_layout.rs:416
 msgid "Upload"
 msgstr "Ladda upp"
 
@@ -5689,40 +5690,40 @@ msgstr "Återskapning av personer köad"
 msgid "Could Not Regenerate People"
 msgstr "Kunde inte återskapa personer"
 
-#: src/library/sharing_view/people_sharing.rs:348
-#: src/library/sharing_view/people_sharing.rs:358
+#: src/library/sharing_view/people_sharing.rs:357
+#: src/library/sharing_view/people_sharing.rs:367
 msgid "Leave Group"
 msgstr "Lämna grupp"
 
-#: src/library/sharing_view/people_sharing.rs:356
+#: src/library/sharing_view/people_sharing.rs:365
 msgid "Leave People Group?"
 msgstr "Lämna persongruppen?"
 
-#: src/library/sharing_view/people_sharing.rs:357
+#: src/library/sharing_view/people_sharing.rs:366
 msgid "You will move into a new face clustering group of your own."
 msgstr "Du flyttas till en egen ny grupp för ansiktsklustring."
 
-#: src/library/sharing_view/people_sharing.rs:365
+#: src/library/sharing_view/people_sharing.rs:373
 msgid "Could Not Leave Group"
 msgstr "Kunde inte lämna gruppen"
 
-#: src/library/sharing_view/people_sharing.rs:420
+#: src/library/sharing_view/people_sharing.rs:395
 msgid "Invite to People Group"
 msgstr "Bjud in till persongrupp"
 
-#: src/library/sharing_view/people_sharing.rs:428
+#: src/library/sharing_view/people_sharing.rs:404
 msgid "Could not load users."
 msgstr "Kunde inte läsa in användare."
 
-#: src/library/sharing_view/people_sharing.rs:433
+#: src/library/sharing_view/people_sharing.rs:409
 msgid "No users available to invite."
 msgstr "Inga användare tillgängliga att bjuda in."
 
-#: src/library/sharing_view/people_sharing.rs:449
+#: src/library/sharing_view/people_sharing.rs:425
 msgid "Invite"
 msgstr "Bjud in"
 
-#: src/library/sharing_view/people_sharing.rs:477
+#: src/library/sharing_view/people_sharing.rs:453
 msgid "Could Not Send Invitation"
 msgstr "Kunde inte skicka inbjudan"
 
@@ -5738,7 +5739,7 @@ msgstr "Öppna Inställningar"
 msgid "Toggle sidebar"
 msgstr "Växla sidopanel"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:331
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:327
 msgid "Refresh"
 msgstr "Uppdatera"
 
@@ -6228,11 +6229,11 @@ msgstr "Lagring, köer, bibliotek, säkerhetskopior och användare"
 msgid "Play Slideshow"
 msgstr "Starta bildspel"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:456
+#: src/library/source_header.rs:173 src/library/window_layout.rs:452
 msgid "Library data unavailable"
 msgstr "Biblioteksdata inte tillgänglig"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:457
+#: src/library/source_header.rs:174 src/library/window_layout.rs:453
 msgid "Could not load library assets"
 msgstr "Kunde inte läsa in biblioteksmedier"
 
@@ -6281,45 +6282,45 @@ msgstr "Fullständigt rutnät"
 msgid "Show on Map"
 msgstr "Visa på karta"
 
-#: src/library/source_header/enrichment.rs:169
-msgid "Search in album"
-msgstr "Sök i album"
-
-#: src/library/source_header/enrichment.rs:189
+#: src/library/source_header/enrichment.rs:171
 msgid "Share album"
 msgstr "Dela album"
 
-#: src/library/source_header/enrichment.rs:199
+#: src/library/source_header/enrichment.rs:181
 msgid "Download album"
 msgstr "Ladda ner album"
 
-#: src/library/source_header/enrichment.rs:212
+#: src/library/source_header/enrichment.rs:194
 msgid "Create share link"
 msgstr "Skapa delningslänk"
 
-#: src/library/source_header/enrichment.rs:292
+#: src/library/source_header/enrichment.rs:212
+msgid "Search in album"
+msgstr "Sök i album"
+
+#: src/library/source_header/enrichment.rs:296
 msgid "Remove from favorites"
 msgstr "Ta bort från favoriter"
 
-#: src/library/source_header/enrichment.rs:294
+#: src/library/source_header/enrichment.rs:298
 msgid "Add to favorites"
 msgstr "Lägg till i favoriter"
 
-#: src/library/source_header/enrichment.rs:309
+#: src/library/source_header/enrichment.rs:313
 #, rust-format
 msgid "In {path}"
 msgstr "I {path}"
 
-#: src/library/source_loading.rs:52 src/library/upload_picker.rs:30
+#: src/library/source_loading.rs:53 src/library/upload_picker.rs:30
 msgid "Upload to album"
 msgstr "Ladda upp till album"
 
-#: src/library/source_loading.rs:55 src/library/upload_picker.rs:32
-#: src/library/window_layout.rs:429
+#: src/library/source_loading.rs:57 src/library/upload_picker.rs:32
+#: src/library/window_layout.rs:425
 msgid "Upload to library"
 msgstr "Ladda upp till bibliotek"
 
-#: src/library/source_loading.rs:414
+#: src/library/source_loading.rs:416
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "Kunde inte läsa in biblioteksmedier: {err}"
@@ -6561,10 +6562,6 @@ msgstr "Mocka"
 #: src/library/thumbnail_cache.rs:68 src/library/thumbnail_cache.rs:69
 msgid "Thumbnail load cancelled"
 msgstr "Inläsning av miniatyrbild avbruten"
-
-#: src/library/thumbnail_cache.rs:576
-msgid "MemTotal:"
-msgstr "MemTotal:"
 
 #: src/library/thumbnail_cache/decode.rs:122
 msgid "Failed to scale video thumbnail"
@@ -6852,85 +6849,85 @@ msgstr "Av"
 msgid "Subtitles"
 msgstr "Undertexter"
 
-#: src/library/window_layout.rs:106
+#: src/library/window_layout.rs:107
 msgid "Mimick Library"
 msgstr "Mimick-bibliotek"
 
-#: src/library/window_layout.rs:283
+#: src/library/window_layout.rs:279
 msgid "Toggle sidebar (F9)"
 msgstr "Växla sidopanel (F9)"
 
-#: src/library/window_layout.rs:287
+#: src/library/window_layout.rs:283
 msgid "Back (Alt+Left)"
 msgstr "Bakåt (Alt+Vänster)"
 
-#: src/library/window_layout.rs:292
+#: src/library/window_layout.rs:288
 msgid "Menu"
 msgstr "Meny"
 
-#: src/library/window_layout.rs:300
+#: src/library/window_layout.rs:296
 msgid "Search (Ctrl+K)"
 msgstr "Sök (Ctrl+K)"
 
-#: src/library/window_layout.rs:306
+#: src/library/window_layout.rs:302
 msgid "Select assets (Esc to exit)"
 msgstr "Markera medier (Esc för att avsluta)"
 
-#: src/library/window_layout.rs:340 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:336 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Kögranskare"
 
-#: src/library/window_layout.rs:343 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:339 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:73
 msgid "Settings"
 msgstr "Inställningar"
 
-#: src/library/window_layout.rs:344
+#: src/library/window_layout.rs:340
 msgid "Keyboard Shortcuts"
 msgstr "Tangentbordsgenvägar"
 
-#: src/library/window_layout.rs:345 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:341 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Om Mimick"
 
-#: src/library/window_layout.rs:400
+#: src/library/window_layout.rs:396
 msgid "Remote"
 msgstr "Fjärr"
 
-#: src/library/window_layout.rs:401
+#: src/library/window_layout.rs:397
 msgid "Local"
 msgstr "Lokal"
 
-#: src/library/window_layout.rs:402
+#: src/library/window_layout.rs:398
 msgid "Unified"
 msgstr "Sammanfogad"
 
-#: src/library/window_layout.rs:405
+#: src/library/window_layout.rs:401
 msgid "Asset source"
 msgstr "Mediekälla"
 
-#: src/library/window_layout.rs:422
+#: src/library/window_layout.rs:418
 msgid "Paste from Clipboard"
 msgstr "Klistra in från urklipp"
 
-#: src/library/window_layout.rs:430
+#: src/library/window_layout.rs:426
 msgid "More ways to upload"
 msgstr "Fler sätt att ladda upp"
 
-#: src/library/window_layout.rs:451
+#: src/library/window_layout.rs:447
 msgid "Nothing to show"
 msgstr "Inget att visa"
 
-#: src/library/window_layout.rs:452
+#: src/library/window_layout.rs:448
 msgid "No assets match the current view"
 msgstr "Inga medier matchar den aktuella vyn"
 
-#: src/library/window_layout.rs:507
+#: src/library/window_layout.rs:503
 #: src/settings_window/watch_folders/rules_dialog.rs:238
 msgid "Sync"
 msgstr "Synkronisera"
 
-#: src/library/window_layout.rs:513
+#: src/library/window_layout.rs:509
 msgid "Link"
 msgstr "Länka"
 
@@ -7010,7 +7007,7 @@ msgstr[0] "{n} steg"
 msgstr[1] "{n} steg"
 
 #: src/library/workflows_view.rs:187 src/library/workflows_view.rs:291
-#: src/library/workflows_view/logs.rs:82
+#: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "Namnlöst arbetsflöde"
 
@@ -7112,41 +7109,41 @@ msgstr "Ogiltigt arbetsflöde"
 msgid "Could Not Save Workflow"
 msgstr "Kunde inte spara arbetsflödet"
 
-#: src/library/workflows_view/logs.rs:18
+#: src/library/workflows_view/logs.rs:19
 msgid "Completed"
 msgstr "Slutförd"
 
-#: src/library/workflows_view/logs.rs:19
+#: src/library/workflows_view/logs.rs:20
 msgid "Halted"
 msgstr "Stoppad"
 
-#: src/library/workflows_view/logs.rs:20
+#: src/library/workflows_view/logs.rs:21
 msgid "Error"
 msgstr "Fel"
 
-#: src/library/workflows_view/logs.rs:30 src/library/workflows_view/logs.rs:107
-msgid "Loading logs…"
-msgstr "Läser in loggar…"
-
-#: src/library/workflows_view/logs.rs:84
+#: src/library/workflows_view/logs.rs:33
 #, rust-format
 msgid "Logs — {name}"
 msgstr "Loggar — {name}"
 
-#: src/library/workflows_view/logs.rs:118
+#: src/library/workflows_view/logs.rs:36 src/library/workflows_view/logs.rs:77
+msgid "Loading logs…"
+msgstr "Läser in loggar…"
+
+#: src/library/workflows_view/logs.rs:88
 msgid "No workflow runs recorded yet."
 msgstr "Inga körningar registrerade ännu."
 
-#: src/library/workflows_view/logs.rs:127
+#: src/library/workflows_view/logs.rs:97
 msgid "Workflow logs require Immich v4 or newer."
 msgstr "Arbetsflödesloggar kräver Immich v4 eller nyare."
 
-#: src/library/workflows_view/logs.rs:131
+#: src/library/workflows_view/logs.rs:101
 #, rust-format
 msgid "Could not load logs: {err}"
 msgstr "Kunde inte läsa in loggar: {err}"
 
-#: src/library/workflows_view/logs.rs:150
+#: src/library/workflows_view/logs.rs:120
 #, rust-format
 msgid "Step {index}: {method}"
 msgstr "Steg {index}: {method}"
@@ -8280,6 +8277,9 @@ msgstr "Inställningar – Serveranslutning och bevakade mappar"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Statussida med översikt över synkroniseringshälsa"
+
+#~ msgid "MemTotal:"
+#~ msgstr "MemTotal:"
 
 #~ msgid "Run queue"
 #~ msgstr "Kör kö"

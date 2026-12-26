@@ -99,32 +99,7 @@ fn show(ui: &Rc<LibraryWindowUi>, memories: Vec<Memory>) {
 
 fn card(ui: &Rc<LibraryWindowUi>, memory: &Memory, this_year: i32) -> gtk::Button {
     let title = memory_title(memory, this_year);
-    let picture = gtk::Picture::builder()
-        .content_fit(gtk::ContentFit::Cover)
-        .width_request(CARD_WIDTH)
-        .height_request(CARD_HEIGHT)
-        .build();
-    if let Some(cover) = memory.assets.first() {
-        super::thumbnail_loader::load_into_picture(
-            ui.ctx.clone(),
-            cover.id.clone(),
-            picture.clone(),
-            true,
-        );
-    }
-    let caption = gtk::Label::builder()
-        .label(&title)
-        .xalign(0.0)
-        .valign(gtk::Align::End)
-        .wrap(true)
-        .wrap_mode(gtk::pango::WrapMode::WordChar)
-        .css_classes(["mimick-memory-caption"])
-        .build();
-    let overlay = gtk::Overlay::builder()
-        .child(&picture)
-        .overflow(gtk::Overflow::Hidden)
-        .build();
-    overlay.add_overlay(&caption);
+    let overlay = card_overlay(ui, memory, &title);
     let count = memory.assets.len();
     let button = gtk::Button::builder()
         .child(&overlay)
@@ -140,12 +115,44 @@ fn card(ui: &Rc<LibraryWindowUi>, memory: &Memory, this_year: i32) -> gtk::Butto
     if memory.seen_at.is_some() {
         button.add_css_class("mimick-memory-seen");
     }
-    let (ui, id) = (ui.clone(), memory.id.clone());
+    let (weak, id) = (Rc::downgrade(ui), memory.id.clone());
     button.connect_clicked(move |button| {
-        button.add_css_class("mimick-memory-seen");
-        open(&ui, &id);
+        if let Some(ui) = weak.upgrade() {
+            button.add_css_class("mimick-memory-seen");
+            open(&ui, &id);
+        }
     });
     button
+}
+
+fn card_overlay(ui: &LibraryWindowUi, memory: &Memory, title: &str) -> gtk::Overlay {
+    let picture = gtk::Picture::builder()
+        .content_fit(gtk::ContentFit::Cover)
+        .width_request(CARD_WIDTH)
+        .height_request(CARD_HEIGHT)
+        .build();
+    if let Some(cover) = memory.assets.first() {
+        super::thumbnail_loader::load_into_picture(
+            ui.ctx.clone(),
+            cover.id.clone(),
+            picture.clone(),
+            true,
+        );
+    }
+    let caption = gtk::Label::builder()
+        .label(title)
+        .xalign(0.0)
+        .valign(gtk::Align::End)
+        .wrap(true)
+        .wrap_mode(gtk::pango::WrapMode::WordChar)
+        .css_classes(["mimick-memory-caption"])
+        .build();
+    let overlay = gtk::Overlay::builder()
+        .child(&picture)
+        .overflow(gtk::Overflow::Hidden)
+        .build();
+    overlay.add_overlay(&caption);
+    overlay
 }
 
 /// "1 year ago", "Ana's birthday", or the year for anything else.

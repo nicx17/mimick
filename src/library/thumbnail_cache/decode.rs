@@ -299,12 +299,16 @@ pub(super) fn target_dim_for_bucket(size: ThumbnailSize) -> i32 {
 }
 
 /// Asynchronously decode image bytes into a scaled texture.
+/// JPEG, WebP, and PNG decode in-process to avoid `glycin-image-rs` IPC overhead and RAM spikes.
 pub(super) async fn decode_to_scaled_texture(
     bytes: Vec<u8>,
     max_dim: i32,
 ) -> Result<Texture, String> {
     tokio::task::spawn_blocking(move || -> Result<Texture, String> {
-        // Immich makes previews of wide-gamut photos in Display P3, with the profile attached.
+        let max_edge = u32::try_from(max_dim).ok().filter(|&n| n > 0);
+        if let Some(texture) = decode_fast_in_process(&bytes, max_edge) {
+            return Ok(texture);
+        }
         let icc = color::icc_profile(&bytes);
         let stream = gtk::gio::MemoryInputStream::from_bytes(&Bytes::from_owned(bytes));
         let pixbuf = gtk::gdk_pixbuf::Pixbuf::from_stream_at_scale(
@@ -324,6 +328,19 @@ pub(super) async fn decode_to_scaled_texture(
     })
     .await
     .map_err(|err| err.to_string())?
+}
+
+fn decode_fast_in_process(bytes: &[u8], max_edge: Option<u32>) -> Option<Texture> {
+    if bytes.starts_with(&[0xFF, 0xD8, 0xFF]) {
+        return crate::library::texture_decode::decode_jpeg_bytes(bytes, max_edge);
+    }
+    if bytes.len() >= 12 && &bytes[..4] == b"RIFF" && &bytes[8..12] == b"WEBP" {
+        return crate::library::texture_decode::decode_webp_bytes(bytes, max_edge);
+    }
+    if bytes.starts_with(&[0x89, b'P', b'N', b'G']) {
+        return crate::library::texture_decode::decode_png_bytes(bytes, max_edge);
+    }
+    None
 }
 
 pub(super) fn check_cancelled(is_cancelled: &dyn Fn() -> bool) -> Result<(), String> {
@@ -399,6 +416,19 @@ mod tests {
     fn opaque_thumbnails_are_written_as_jpeg() {
         let encoded = encode_jpeg_bytes(&[200; 2 * 2 * 3], 2, 2).unwrap();
         assert_eq!(&encoded[..3], &[0xFF, 0xD8, 0xFF]);
+    }
+
+    #[test]
+    fn fast_in_process_decodes_jpeg_and_png_without_glycin() {
+        let jpeg = encode_jpeg_bytes(&[120; 8 * 4 * 3], 8, 4).unwrap();
+        let tex = decode_fast_in_process(&jpeg, Some(4)).unwrap();
+        assert_eq!(tex.width(), 4);
+        assert_eq!(tex.height(), 2);
+
+        let png = encode_png_bytes(&[90; 6 * 4 * 3], 6, 4, false).unwrap();
+        let tex = decode_fast_in_process(&png, Some(3)).unwrap();
+        assert_eq!(tex.width(), 3);
+        assert_eq!(tex.height(), 2);
     }
 
     #[test]

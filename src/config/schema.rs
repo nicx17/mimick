@@ -263,7 +263,7 @@ fn default_cache_disk_cap_mb() -> u32 {
 }
 
 fn default_cache_memory_cap_mb() -> u32 {
-    2048
+    512
 }
 
 fn default_grid_border_color() -> String {

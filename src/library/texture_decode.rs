@@ -1217,15 +1217,17 @@ fn decode_jpeg(path: &std::path::Path, max_edge: Option<u32>) -> Option<gdk4::Te
             return None;
         }
     };
-    let orient = read_jpeg_exif_orientation(&bytes).filter(|&o| o != 1);
-    let icc = color::icc_profile(&bytes);
-    let image = match decompress_jpeg(&bytes, max_edge) {
-        Ok(image) => image,
-        Err(err) => {
-            log::debug!("turbojpeg decode failed for {}: {}", path.display(), err);
-            return None;
-        }
-    };
+    decode_jpeg_bytes(&bytes, max_edge).or_else(|| {
+        log::debug!("turbojpeg decode failed for {}", path.display());
+        None
+    })
+}
+
+/// Decode JPEG bytes in-process with turbojpeg DCT scaling, EXIF orientation, and ICC colour.
+pub(super) fn decode_jpeg_bytes(bytes: &[u8], max_edge: Option<u32>) -> Option<gdk4::Texture> {
+    let orient = read_jpeg_exif_orientation(bytes).filter(|&o| o != 1);
+    let icc = color::icc_profile(bytes);
+    let image = decompress_jpeg(bytes, max_edge).ok()?;
     let width: i32 = image.width.try_into().ok()?;
     let height: i32 = image.height.try_into().ok()?;
     let oversized = max_edge.is_some_and(|edge| fitted_size(width, height, edge).is_some());
@@ -1300,18 +1302,70 @@ fn decode_webp_texture(path: &std::path::Path) -> Option<gdk4::Texture> {
             return None;
         }
     };
-    let decoder = webp::Decoder::new(&bytes);
-    let image = match decoder.decode() {
-        Some(image) => image,
-        None => {
-            log::debug!("libwebp decode failed for {}", path.display());
-            return None;
-        }
-    };
+    decode_webp_bytes(&bytes, None).or_else(|| {
+        log::debug!("libwebp decode failed for {}", path.display());
+        None
+    })
+}
+
+/// Decode WebP bytes in-process with libwebp, optional scaling, and ICC colour.
+pub(super) fn decode_webp_bytes(bytes: &[u8], max_edge: Option<u32>) -> Option<gdk4::Texture> {
+    let image = webp::Decoder::new(bytes).decode()?;
     let layout = webp_layout(&image)?;
-    let icc = color::icc_profile(&bytes);
-    let pixels = glib::Bytes::from_owned(image.to_vec());
-    Some(color::texture(pixels, &layout, icc.as_deref()))
+    let icc = color::icc_profile(bytes);
+    let raw = image.to_vec();
+    Some(finish_raw_texture(raw, layout, icc.as_deref(), max_edge))
+}
+
+/// Decode PNG bytes in-process via `image`, avoiding `glycin-image-rs` IPC overhead.
+pub(super) fn decode_png_bytes(bytes: &[u8], max_edge: Option<u32>) -> Option<gdk4::Texture> {
+    let decoded = image::load_from_memory_with_format(bytes, image::ImageFormat::Png).ok()?;
+    let icc = color::icc_profile(bytes);
+    let has_alpha = decoded.color().has_alpha();
+    let (pixels, format, bpp) = if has_alpha {
+        (
+            decoded.to_rgba8().into_raw(),
+            gdk4::MemoryFormat::R8g8b8a8,
+            4,
+        )
+    } else {
+        (decoded.to_rgb8().into_raw(), gdk4::MemoryFormat::R8g8b8, 3)
+    };
+    let layout = color::Layout {
+        width: i32::try_from(decoded.width()).ok()?,
+        height: i32::try_from(decoded.height()).ok()?,
+        stride: usize::try_from(decoded.width()).ok()?.checked_mul(bpp)?,
+        format,
+    };
+    Some(finish_raw_texture(pixels, layout, icc.as_deref(), max_edge))
+}
+
+fn finish_raw_texture(
+    pixels: Vec<u8>,
+    layout: color::Layout,
+    icc: Option<&[u8]>,
+    max_edge: Option<u32>,
+) -> gdk4::Texture {
+    let oversized =
+        max_edge.is_some_and(|edge| fitted_size(layout.width, layout.height, edge).is_some());
+    if !oversized {
+        return color::texture(glib::Bytes::from_owned(pixels), &layout, icc);
+    }
+    let has_alpha = layout.format == gdk4::MemoryFormat::R8g8b8a8;
+    let pixbuf = gtk::gdk_pixbuf::Pixbuf::from_mut_slice(
+        pixels,
+        gtk::gdk_pixbuf::Colorspace::Rgb,
+        has_alpha,
+        8,
+        layout.width,
+        layout.height,
+        layout.stride as i32,
+    );
+    let fitted = fit_pixbuf(pixbuf, max_edge.unwrap_or(u32::MAX));
+    pixbuf_texture(&fitted, icc).unwrap_or_else(|| {
+        let fallback_layout = color::pixbuf_layout(&fitted);
+        color::texture(fitted.read_pixel_bytes(), &fallback_layout, icc)
+    })
 }
 
 fn webp_layout(image: &webp::WebPImage) -> Option<color::Layout> {
