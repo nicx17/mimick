@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:44+0530\n"
+"POT-Creation-Date: 2026-12-27 01:07+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Japanese\n"
@@ -49,26 +49,30 @@ msgstr "アルバムの取得に失敗しました"
 msgid "Cannot fetch albums to verify existence"
 msgstr "存在を確認するためのアルバム一覧を取得できません"
 
+#: src/api_client/connectivity.rs:50 src/api_client/errors.rs:133
+msgid "Could not reach the Immich server"
+msgstr "Immich サーバーに接続できませんでした"
+
+#: src/api_client/connectivity.rs:158 src/library/masonry/canvas.rs:537
+msgid "Offline Mode is enabled"
+msgstr "オフラインモードが有効です"
+
+#: src/api_client/connectivity.rs:162 src/library/masonry/canvas.rs:537
+msgid "No active connection"
+msgstr "アクティブな接続がありません"
+
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid ""
-"The server responded with HTTP {status}. Check the server logs and retry "
-"after confirming the current configuration."
-msgstr ""
-"サーバーが HTTP {status} を返しました。サーバーのログを確認し、現在の設定を確"
-"認した後に再試行してください。"
+msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
+msgstr "サーバーが HTTP {status} を返しました。サーバーのログを確認し、現在の設定を確認した後に再試行してください。"
 
 #: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich が API キーを拒否しました"
 
 #: src/api_client/errors.rs:50
-msgid ""
-"Update the API key in Settings and confirm it still has the required Asset "
-"and Album permissions (see README for the full list)."
-msgstr ""
-"設定で API キーを更新し、必要なアセットおよびアルバムの権限がまだあることを確"
-"認してください (一覧は README を参照してください)。"
+msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
+msgstr "設定で API キーを更新し、必要なアセットおよびアルバムの権限がまだあることを確認してください (一覧は README を参照してください)。"
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -76,44 +80,31 @@ msgstr "アルバムの参照が有効ではなくなりました"
 
 #: src/api_client/errors.rs:60
 msgid "Refresh the album list or choose a different album before retrying."
-msgstr ""
-"アルバム一覧を更新するか、別のアルバムを選択してから再試行してください。"
+msgstr "アルバム一覧を更新するか、別のアルバムを選択してから再試行してください。"
 
 #: src/api_client/errors.rs:64 src/api_client/upload.rs:443
 msgid "Immich rejected a file as too large"
 msgstr "Immich がファイルサイズ超過のため拒否しました"
 
 #: src/api_client/errors.rs:66
-msgid ""
-"Reduce the file size, raise the server upload limit, or skip oversized files "
-"with folder rules."
-msgstr ""
-"ファイルサイズを小さくするか、サーバーのアップロード制限を引き上げるか、フォ"
-"ルダーのルールでサイズ超過のファイルをスキップしてください。"
+msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
+msgstr "ファイルサイズを小さくするか、サーバーのアップロード制限を引き上げるか、フォルダーのルールでサイズ超過のファイルをスキップしてください。"
 
 #: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich のレート制限によりリクエストが制限されました"
 
 #: src/api_client/errors.rs:72
-msgid ""
-"Wait a moment and retry. If this happens often, lower upload concurrency or "
-"check reverse proxy limits."
-msgstr ""
-"しばらく待ってから再試行してください。頻繁に発生する場合は、並行アップロード"
-"数を減らすか、リバースプロキシの制限を確認してください。"
+msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
+msgstr "しばらく待ってから再試行してください。頻繁に発生する場合は、並行アップロード数を減らすか、リバースプロキシの制限を確認してください。"
 
 #: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich は一時的に利用できません"
 
 #: src/api_client/errors.rs:78
-msgid ""
-"Wait a moment and retry. If it keeps happening, inspect the server and "
-"reverse proxy logs."
-msgstr ""
-"しばらく待ってから再試行してください。問題が解決しない場合は、サーバーおよび"
-"リバースプロキシのログを確認してください。"
+msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
+msgstr "しばらく待ってから再試行してください。問題が解決しない場合は、サーバーおよびリバースプロキシのログを確認してください。"
 
 #: src/api_client/errors.rs:94
 msgid "the upload"
@@ -179,24 +170,13 @@ msgstr "Immich へのリクエストがタイムアウトしました"
 msgid "Check network quality and server responsiveness, then retry."
 msgstr "ネットワークの状態とサーバーの応答性を確認し、再試行してください。"
 
-#: src/api_client/errors.rs:133 src/api_client/mod.rs:503
-msgid "Could not reach the Immich server"
-msgstr "Immich サーバーに接続できませんでした"
-
 #: src/api_client/errors.rs:135
-msgid ""
-"Check the configured URLs, your network connection, and whether the server "
-"is online."
-msgstr ""
-"設定された URL、ネットワーク接続、およびサーバーがオンラインであるかを確認し"
-"てください。"
+msgid "Check the configured URLs, your network connection, and whether the server is online."
+msgstr "設定された URL、ネットワーク接続、およびサーバーがオンラインであるかを確認してください。"
 
 #: src/api_client/errors.rs:143
-msgid ""
-"Retry the request after checking network connectivity and server health."
-msgstr ""
-"ネットワークの接続状況とサーバーの状態を確認した後、リクエストを再試行してく"
-"ださい。"
+msgid "Retry the request after checking network connectivity and server health."
+msgstr "ネットワークの接続状況とサーバーの状態を確認した後、リクエストを再試行してください。"
 
 #: src/api_client/errors.rs:153
 msgid "The upload request failed before completion"
@@ -242,15 +222,6 @@ msgstr "ライブラリ統計情報のリクエストが完了前に失敗しま
 msgid "The server version request failed before completion"
 msgstr "サーバーバージョンリクエストが完了前に失敗しました"
 
-#: src/api_client/mod.rs:611 src/library/masonry/canvas.rs:537
-#, fuzzy
-msgid "Offline Mode is enabled"
-msgstr "オフラインのみ"
-
-#: src/api_client/mod.rs:615 src/library/masonry/canvas.rs:537
-msgid "No active connection"
-msgstr "アクティブな接続がありません"
-
 #: src/api_client/search.rs:339
 msgid "Immich can't count by file name or deleted photos"
 msgstr "Immich はファイル名または削除された写真でカウントできません"
@@ -278,67 +249,40 @@ msgid "Mimick could not read a queued file"
 msgstr "Mimick はキュー内のファイルを読み込めませんでした"
 
 #: src/api_client/upload.rs:308
-msgid ""
-"Check that the watched folder still exists and that the file was not moved "
-"or deleted before upload."
-msgstr ""
-"監視フォルダーがまだ存在すること、およびアップロード前にファイルが移動または"
-"削除されていないことを確認してください。"
+msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
+msgstr "監視フォルダーがまだ存在すること、およびアップロード前にファイルが移動または削除されていないことを確認してください。"
 
 #: src/api_client/upload.rs:310
-msgid ""
-"Verify folder permissions and make sure the file is still accessible to the "
-"app."
-msgstr ""
-"フォルダーの権限を確認し、アプリからファイルに引き続きアクセスできることを確"
-"認してください。"
+msgid "Verify folder permissions and make sure the file is still accessible to the app."
+msgstr "フォルダーの権限を確認し、アプリからファイルに引き続きアクセスできることを確認してください。"
 
 #: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick はキュー内のファイルを開くことができませんでした"
 
 #: src/api_client/upload.rs:326
-msgid ""
-"The file may be locked, deleted, or outside the app's allowed folder access."
-msgstr ""
-"ファイルがロックされているか、削除されているか、アプリの許可されたフォルダー"
-"アクセスの範囲外にある可能性があります。"
+msgid "The file may be locked, deleted, or outside the app's allowed folder access."
+msgstr "ファイルがロックされているか、削除されているか、アプリの許可されたフォルダーアクセスの範囲外にある可能性があります。"
 
 #: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "アクティブなサーバー接続がありません"
 
 #: src/api_client/upload.rs:341
-msgid ""
-"Test the server connection in Settings and confirm at least one Immich URL "
-"is reachable."
-msgstr ""
-"設定でサーバー接続をテストし、少なくとも 1 つの Immich URL に到達できることを"
-"確認してください。"
+msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
+msgstr "設定でサーバー接続をテストし、少なくとも 1 つの Immich URL に到達できることを確認してください。"
 
 #: src/api_client/upload.rs:445
-msgid ""
-"Reduce the file size, raise the server's upload limits, or use a folder rule "
-"to skip oversized files."
-msgstr ""
-"ファイルサイズを小さくするか、サーバーのアップロード制限を引き上げるか、フォ"
-"ルダーのルールを使用してサイズ超過のファイルをスキップしてください。"
+msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
+msgstr "ファイルサイズを小さくするか、サーバーのアップロード制限を引き上げるか、フォルダーのルールを使用してサイズ超過のファイルをスキップしてください。"
 
 #: src/api_client/upload.rs:464
-msgid ""
-"Wait a moment and retry. If it keeps happening, check the server logs and "
-"reverse proxy."
-msgstr ""
-"しばらく待ってから再試行してください。問題が解決しない場合は、サーバーログお"
-"よびリバースプロキシを確認してください。"
+msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
+msgstr "しばらく待ってから再試行してください。問題が解決しない場合は、サーバーログおよびリバースプロキシを確認してください。"
 
 #: src/autostart.rs:50
-msgid ""
-"Reason for requesting background access: Mimick must run in the background "
-"to automatically sync media to Immich."
-msgstr ""
-"バックグラウンドアクセスを要求する理由: Mimick がメディアを Immich に自動同期"
-"するにはバックグラウンドで実行する必要があります。"
+msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
+msgstr "バックグラウンドアクセスを要求する理由: Mimick がメディアを Immich に自動同期するにはバックグラウンドで実行する必要があります。"
 
 #: src/autostart.rs:58
 #, rust-format
@@ -438,8 +382,7 @@ msgstr "サーバーの詳細を利用できません"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' "
-"permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
 "\n"
 "{err}"
 msgstr ""
@@ -454,8 +397,7 @@ msgstr "アカウント"
 #: src/library/account.rs:68
 #, rust-format
 msgid "Couldn't load this. Your API key needs the “{permission}” permission."
-msgstr ""
-"これを読み込めませんでした。API キーには「{permission}」権限が必要です。"
+msgstr "これを読み込めませんでした。API キーには「{permission}」権限が必要です。"
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
@@ -464,11 +406,11 @@ msgstr ""
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:160 src/library/people_view/bulk.rs:371
-#: src/library/shared_links_view.rs:381 src/library/sharing_view.rs:405
-#: src/library/tags_view.rs:369 src/library/trash_view.rs:263
-#: src/settings_window/connectivity.rs:334
-#: src/settings_window/watch_folders/rules_dialog.rs:145
+#: src/library/map/location_dialog_widgets.rs:19
+#: src/library/people_view/bulk.rs:371 src/library/shared_links_view.rs:381
+#: src/library/sharing_view.rs:405 src/library/tags_view.rs:369
+#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:334
+#: src/settings_window/watch_folders/rules_dialog.rs:143
 #: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
 msgstr "キャンセル"
@@ -494,12 +436,8 @@ msgid "Signed-in Devices"
 msgstr "ログイン中のデバイス"
 
 #: src/library/account/devices.rs:22
-msgid ""
-"Browsers and apps signed in to your account. Mimick uses an API key, so it "
-"isn't listed."
-msgstr ""
-"アカウントにログインしているブラウザーとアプリ。Mimick は API キーを使用して"
-"いるため、ここには表示されません。"
+msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
+msgstr "アカウントにログインしているブラウザーとアプリ。Mimick は API キーを使用しているため、ここには表示されません。"
 
 #: src/library/account/devices.rs:28
 msgid "Devices"
@@ -621,7 +559,7 @@ msgstr ""
 
 #: src/library/account/keys.rs:152 src/library/admin.rs:217
 #: src/library/content_state.rs:374 src/library/server_stats_dialog.rs:27
-#: src/library/shortcuts_dialog.rs:189
+#: src/library/shortcuts_dialog.rs:189 src/library/staging_view/layout.rs:172
 msgid "Close"
 msgstr "閉じる"
 
@@ -661,12 +599,8 @@ msgid "Get a new secret for this key?"
 msgstr "このキーの新しいシークレットを取得しますか?"
 
 #: src/library/account/keys.rs:269
-msgid ""
-"Mimick saves the new secret and keeps working. Anything else using this key "
-"stops working until you give it the new secret."
-msgstr ""
-"Mimick は新しいシークレットを保存して動作を継続します。このキーを使用している"
-"他のすべてのものは、新しいシークレットを提供するまで動作しなくなります。"
+msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
+msgstr "Mimick は新しいシークレットを保存して動作を継続します。このキーを使用している他のすべてのものは、新しいシークレットを提供するまで動作しなくなります。"
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -688,13 +622,11 @@ msgstr "新しいシークレットをコピー"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
-"it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
-"Mimick は現在これを使用していますが、保存できませんでした ({err})。保持される"
-"ように「設定」に貼り付けてください:\n"
+"Mimick は現在これを使用していますが、保存できませんでした ({err})。保持されるように「設定」に貼り付けてください:\n"
 "\n"
 "{secret}"
 
@@ -714,9 +646,7 @@ msgstr "このキーを削除しますか?"
 
 #: src/library/account/keys.rs:336
 msgid "Anything signing in with it stops working. This can't be undone."
-msgstr ""
-"このキーでログインしているものはすべて動作しなくなります。この操作は取り消せ"
-"ません。"
+msgstr "このキーでログインしているものはすべて動作しなくなります。この操作は取り消せません。"
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
@@ -863,11 +793,11 @@ msgstr "プロフィール"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:517
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
-#: src/settings_window/watch_folders/rules_dialog.rs:147
+#: src/settings_window/watch_folders/rules_dialog.rs:145
 msgid "Save"
 msgstr "保存"
 
@@ -915,9 +845,7 @@ msgstr "アカウントを読み込めませんでした: {err}"
 
 #: src/library/account/profile.rs:195
 msgid "To use one of your photos, choose Set as Profile Picture in its menu."
-msgstr ""
-"写真の 1 つを使用するには、そのメニューから「プロフィール写真に設定」を選択し"
-"てください。"
+msgstr "写真の 1 つを使用するには、そのメニューから「プロフィール写真に設定」を選択してください。"
 
 #: src/library/account/profile.rs:206
 msgid "Images"
@@ -983,20 +911,12 @@ msgid "Not Your Photos"
 msgstr "あなたの写真ではありません"
 
 #: src/library/actions.rs:345
-msgid ""
-"Only the owner can change where a photo was taken, and the selected photos "
-"belong to other people."
-msgstr ""
-"写真の撮影場所を変更できるのは所有者のみです。選択した写真は他の人のもので"
-"す。"
+msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
+msgstr "写真の撮影場所を変更できるのは所有者のみです。選択した写真は他の人のものです。"
 
 #: src/library/actions.rs:368
-msgid ""
-"Only the owner can change when a photo was taken, and the selected photos "
-"belong to other people."
-msgstr ""
-"写真の撮影日時を変更できるのは所有者のみです。選択した写真は他の人のもので"
-"す。"
+msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
+msgstr "写真の撮影日時を変更できるのは所有者のみです。選択した写真は他の人のものです。"
 
 #: src/library/actions/trash.rs:60
 #, rust-format
@@ -1210,8 +1130,7 @@ msgstr "遅延"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid ""
-"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
 msgstr "実行中 {active} · 待機 {waiting} · 失敗 {failed} · 遅延 {delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
@@ -1356,8 +1275,7 @@ msgstr "すべての {name} ジョブを実行しますか？"
 
 #: src/library/admin/queues.rs:281
 msgid "This re-processes every item in this queue and may take a long time."
-msgstr ""
-"このキュー内のすべての項目を再処理するため、長い時間がかかる場合があります。"
+msgstr "このキュー内のすべての項目を再処理するため、長い時間がかかる場合があります。"
 
 #: src/library/admin/queues.rs:282 src/library/admin/queues.rs:346
 msgid "Run"
@@ -1499,8 +1417,7 @@ msgid "Leave “{album_name}”?"
 msgstr "「{album_name}」から退出しますか?"
 
 #: src/library/album_assets.rs:200
-msgid ""
-"You'll stop seeing its photos unless the owner shares it with you again."
+msgid "You'll stop seeing its photos unless the owner shares it with you again."
 msgstr "所有者が再度共有しない限り、その写真は表示されなくなります。"
 
 #: src/library/album_assets.rs:201
@@ -1518,12 +1435,8 @@ msgstr "アルバムから退出できませんでした"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid ""
-"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
-"they don't create it again."
-msgstr ""
-"Mimick はまだアップロード中です。再度作成されないよう、アップロードが完了して"
-"から「{album_name}」を削除してください。"
+msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
+msgstr "Mimick はまだアップロード中です。再度作成されないよう、アップロードが完了してから「{album_name}」を削除してください。"
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1534,13 +1447,8 @@ msgid "Close Settings First"
 msgstr "先に設定を閉じてください"
 
 #: src/library/album_delete.rs:36
-msgid ""
-"Deleting this album changes your watch folders, and saving the open Settings "
-"window would undo that. Close Settings, then delete the album."
-msgstr ""
-"このアルバムを削除すると監視フォルダーが変更されますが、開いている「設定」"
-"ウィンドウを保存するとそれが元に戻ってしまいます。「設定」を閉じてからアルバ"
-"ムを削除してください。"
+msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
+msgstr "このアルバムを削除すると監視フォルダーが変更されますが、開いている「設定」ウィンドウを保存するとそれが元に戻ってしまいます。「設定」を閉じてからアルバムを削除してください。"
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1582,12 +1490,8 @@ msgid "Stop watching these folders"
 msgstr "これらのフォルダーの監視を停止する"
 
 #: src/library/album_delete.rs:169
-msgid ""
-"So the album doesn't come back, photos in these folders go to your library "
-"instead of an album named after the folder:"
-msgstr ""
-"アルバムが再作成されないように、これらのフォルダー内の写真はフォルダー名のア"
-"ルバムではなくライブラリに保存されます:"
+msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
+msgstr "アルバムが再作成されないように、これらのフォルダー内の写真はフォルダー名のアルバムではなくライブラリに保存されます:"
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1599,7 +1503,6 @@ msgid "Deleted “{album_name}”"
 msgstr "「{album_name}」を削除しました"
 
 #: src/library/album_download.rs:20 src/library/controls.rs:387
-#: src/library/staging_view.rs:158
 msgid "Album"
 msgstr "アルバム"
 
@@ -1710,18 +1613,15 @@ msgstr "リンクされているローカルフォルダーはありません"
 
 #: src/library/album_link.rs:54 src/library/window_layout.rs:503
 msgid "Drop files in the linked folder to sync this album"
-msgstr ""
-"このアルバムを同期するには、リンクされたフォルダーにファイルをドロップしてく"
-"ださい"
+msgstr "このアルバムを同期するには、リンクされたフォルダーにファイルをドロップしてください"
 
 #: src/library/album_link.rs:58 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
 msgstr "フォルダーをリンク…"
 
 #: src/library/album_link.rs:88
-#, fuzzy
 msgid "Device location"
-msgstr "位置情報を設定"
+msgstr "デバイスの位置情報"
 
 #: src/library/album_link.rs:264
 msgid "Sync album"
@@ -1761,13 +1661,9 @@ msgstr[0] "{n} 件のローカル項目をゴミ箱に移動"
 
 #: src/library/album_link.rs:372
 #, rust-format
-msgid ""
-"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural ""
-"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
-msgstr[0] ""
-"すでに同期されています。({n} 件のリモート項目はチェックサムがないため一致でき"
-"ませんでした。)"
+msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgstr[0] "すでに同期されています。({n} 件のリモート項目はチェックサムがないため一致できませんでした。)"
 
 #: src/library/album_link.rs:379
 msgid "Already in sync."
@@ -1777,10 +1673,9 @@ msgstr "すでに同期されています。"
 #, rust-format
 msgid "{n} remote item couldn't be matched (missing checksum)."
 msgid_plural "{n} remote items couldn't be matched (missing checksum)."
-msgstr[0] ""
-"{n} 件のリモート項目が一致しませんでした (チェックサムがありません)。"
+msgstr[0] "{n} 件のリモート項目が一致しませんでした (チェックサムがありません)。"
 
-#: src/library/album_link.rs:510
+#: src/library/album_link/actions.rs:125
 #, rust-format
 msgid "Link folder for album '{album_name}'"
 msgstr "アルバム '{album_name}' のリンク先フォルダー"
@@ -1969,7 +1864,7 @@ msgstr "アルバムを作成"
 msgid "Choose a name for the new album."
 msgstr "新しいアルバムの名前を入力してください。"
 
-#: src/library/album_wiring.rs:94 src/library/source_loading.rs:94
+#: src/library/album_wiring.rs:94 src/library/source_loading.rs:90
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr "アルバムを読み込めませんでした: {err}"
@@ -2061,7 +1956,7 @@ msgstr[0] "{n} 件の項目"
 #: src/library/albums_view/menu.rs:145
 #: src/library/source_header/enrichment.rs:223
 msgid "Make Available Offline"
-msgstr ""
+msgstr "オフラインで利用可能にする"
 
 #: src/library/albums_view/menu.rs:32 src/library/people_view.rs:426
 #: src/library/people_view/bulk.rs:69
@@ -2085,9 +1980,8 @@ msgstr "アルバムから退出…"
 
 #: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
 #: src/library/source_header/enrichment.rs:221
-#, fuzzy
 msgid "Remove Offline Copy"
-msgstr "オフラインのみ"
+msgstr "オフラインコピーを削除"
 
 #: src/library/albums_view/stats.rs:40
 #, rust-format
@@ -2128,7 +2022,7 @@ msgstr "選択項目をアーカイブ解除"
 msgid "Archive selected"
 msgstr "選択項目をアーカイブ"
 
-#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:61
+#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:59
 msgid "Could Not Load Info"
 msgstr "情報を読み込めませんでした"
 
@@ -2158,7 +2052,7 @@ msgstr "情報を編集"
 msgid "Could Not Save Info"
 msgstr "情報を保存できませんでした"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:214
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:185
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich が更新を拒否しました: {err}"
@@ -2457,9 +2351,7 @@ msgstr "タグはまだありません。名前を入力して作成してくだ
 
 #: src/library/bulk_tags.rs:206
 msgid "Check tags to add or uncheck to remove, then click Apply."
-msgstr ""
-"追加するタグをチェック、削除するタグのチェックを外して適用をクリックしてくだ"
-"さい。"
+msgstr "追加するタグをチェック、削除するタグのチェックを外して適用をクリックしてください。"
 
 #: src/library/bulk_tags.rs:208
 msgid "Use Add or Remove on each tag."
@@ -2512,13 +2404,8 @@ msgstr[0] "{n} 枚の写真をコピーしました"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid ""
-"Pasting into an album here adds all {count}. Only {local} are on this "
-"computer, so other apps such as Files paste those; use Download for the rest."
-msgstr ""
-"ここにあるアルバムに貼り付けると {count} 件すべてが追加されます。このコン"
-"ピューター上にあるのは {local} 件のみであるため、「ファイル」などの他のアプリ"
-"ではそれらのみが貼り付けられます。残りは「ダウンロード」を使用してください。"
+msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
+msgstr "ここにあるアルバムに貼り付けると {count} 件すべてが追加されます。このコンピューター上にあるのは {local} 件のみであるため、「ファイル」などの他のアプリではそれらのみが貼り付けられます。残りは「ダウンロード」を使用してください。"
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2580,9 +2467,8 @@ msgstr "バージョン情報を利用できません"
 
 #: src/library/content_state.rs:138 src/library/window_layout.rs:332
 #: src/offline_cache/mod.rs:113
-#, fuzzy
 msgid "Offline Mode"
-msgstr "オフラインのみ"
+msgstr "オフラインモード"
 
 #: src/library/content_state.rs:143 src/settings_window/status_poll.rs:181
 #: src/settings_window/wiring/connectivity_wiring.rs:34
@@ -2621,14 +2507,8 @@ msgid "Missing API Permissions"
 msgstr "API 権限が不足しています"
 
 #: src/library/content_state.rs:372
-msgid ""
-"Your API key is missing permissions required for the Library view. Please "
-"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
-"'person.read' enabled."
-msgstr ""
-"API キーにライブラリビューに必要な権限がありません。キーに "
-"'asset.read'、'asset.view'、'asset.download'、および 'person.read' が有効に"
-"なっていることを確認してください。"
+msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
+msgstr "API キーにライブラリビューに必要な権限がありません。キーに 'asset.read'、'asset.view'、'asset.download'、および 'person.read' が有効になっていることを確認してください。"
 
 #: src/library/context_menu.rs:152
 msgid "Copy Image"
@@ -2918,12 +2798,8 @@ msgid "No Duplicates"
 msgstr "重複はありません"
 
 #: src/library/duplicates_view.rs:99
-msgid ""
-"Immich hasn't found any duplicate photos. It looks for them when its "
-"duplicate detection job runs."
-msgstr ""
-"Immich は重複した写真を見つけていません。重複検出ジョブの実行時に検索されま"
-"す。"
+msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
+msgstr "Immich は重複した写真を見つけていません。重複検出ジョブの実行時に検索されます。"
 
 #: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
@@ -2958,9 +2834,7 @@ msgstr[0] "{n} 枚の写真を完全に削除しますか?"
 
 #: src/library/duplicates_view.rs:357
 msgid "Trash is turned off on this server, so this can't be undone."
-msgstr ""
-"このサーバーではゴミ箱が無効になっているため、この操作を取り消すことはできま"
-"せん。"
+msgstr "このサーバーではゴミ箱が無効になっているため、この操作を取り消すことはできません。"
 
 #: src/library/duplicates_view.rs:376
 #, rust-format
@@ -3129,8 +3003,7 @@ msgid "Export Options"
 msgstr "書き出しオプション"
 
 #: src/library/export_dialog.rs:94
-msgid ""
-"GPS location, camera info, and EXIF metadata are stripped automatically."
+msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
 msgstr "GPS位置情報、カメラ情報、EXIFメタデータは自動的に削除されます。"
 
 #: src/library/export_dialog.rs:97
@@ -3426,11 +3299,14 @@ msgid "Size"
 msgstr "サイズ"
 
 #: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
-#: src/settings_window/watch_folders/rules_dialog.rs:219
+#: src/library/staging_view/actions.rs:102
+#: src/library/staging_view/layout.rs:201
+#: src/settings_window/watch_folders/location_rows.rs:71
 msgid "Location"
 msgstr "位置情報"
 
-#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:607
+#: src/library/lightbox/details.rs:252
+#: src/library/map/location_dialog_widgets.rs:103
 msgid "Place"
 msgstr "場所"
 
@@ -3536,9 +3412,7 @@ msgstr "強度"
 
 #: src/library/lightbox/edit/pages.rs:125
 msgid "Drag over what to hide. Tap a box to move, resize, or change it."
-msgstr ""
-"隠したい部分をドラッグします。枠をタップして移動、サイズ変更、または変更でき"
-"ます。"
+msgstr "隠したい部分をドラッグします。枠をタップして移動、サイズ変更、または変更できます。"
 
 #: src/library/lightbox/edit/pages.rs:135
 msgid "Hide Faces"
@@ -3594,12 +3468,8 @@ msgid "Keep Original Details"
 msgstr "元の詳細情報を保持"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid ""
-"A saved copy keeps the original's camera details, date, place, caption, "
-"rating, and albums. Off, the copy is a new photo of its own."
-msgstr ""
-"保存されたコピーは、元のカメラ情報、日時、場所、キャプション、評価、およびア"
-"ルバム情報を保持します。オフの場合、コピーは独立した新しい写真になります。"
+msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
+msgstr "保存されたコピーは、元のカメラ情報、日時、場所、キャプション、評価、およびアルバム情報を保持します。オフの場合、コピーは独立した新しい写真になります。"
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -3607,8 +3477,7 @@ msgstr "元の写真とスタック"
 
 #: src/library/lightbox/edit/panel.rs:177
 msgid "A saved copy becomes the cover of a stack, with the original under it."
-msgstr ""
-"保存されたコピーがスタックのカバーになり、元の写真はその下に配置されます。"
+msgstr "保存されたコピーがスタックのカバーになり、元の写真はその下に配置されます。"
 
 #: src/library/lightbox/edit/saving.rs:73
 msgid "Revert to the Original?"
@@ -3680,8 +3549,7 @@ msgstr "顔を読み込めませんでした"
 
 #: src/library/lightbox/faces.rs:227
 msgid "No faces yet. Drag around one to tag it."
-msgstr ""
-"まだ顔がありません。タグ付けするには顔を囲むようにドラッグしてください。"
+msgstr "まだ顔がありません。タグ付けするには顔を囲むようにドラッグしてください。"
 
 #: src/library/lightbox/faces.rs:298
 msgid "Choose Person…"
@@ -3712,7 +3580,7 @@ msgid "Unknown Person"
 msgstr "不明な人物"
 
 #: src/library/lightbox/files.rs:25
-#: src/settings_window/watch_folders/rules_dialog.rs:416
+#: src/settings_window/watch_folders/rules_dialog.rs:288
 msgid "Files"
 msgstr "ファイル"
 
@@ -3720,7 +3588,8 @@ msgstr "ファイル"
 msgid "Fullsize"
 msgstr "フルサイズ"
 
-#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:108
+#: src/library/lightbox/files.rs:84 src/library/staging_view/actions.rs:332
+#: src/settings_window/library.rs:108
 msgid "Preview"
 msgstr "プレビュー"
 
@@ -4068,7 +3937,7 @@ msgstr "その他 (Shift+F10)"
 msgid "Preview unavailable"
 msgstr "プレビューを利用できません"
 
-#: src/library/lightbox/widgets.rs:255
+#: src/library/lightbox/widgets.rs:255 src/library/staging_view/preview.rs:55
 msgid "Open in external app"
 msgstr "外部アプリで開く"
 
@@ -4185,52 +4054,48 @@ msgstr "位置情報サービスが無効な位置を返しました。"
 
 #: src/library/map/locate.rs:63
 #, rust-format
-msgid ""
-"Location services are unavailable ({err}). Check that they are turned on."
-msgstr ""
-"位置情報サービスを利用できません ({err})。有効になっているか確認してくださ"
-"い。"
+msgid "Location services are unavailable ({err}). Check that they are turned on."
+msgstr "位置情報サービスを利用できません ({err})。有効になっているか確認してください。"
 
-#: src/library/map/location_dialog.rs:132
+#: src/library/map/location_dialog.rs:130
 msgid "Choose"
-msgstr ""
+msgstr "選択"
 
-#: src/library/map/location_dialog.rs:165
-#: src/library/map/location_dialog.rs:174
-msgid "Set Location"
-msgstr "位置情報を設定"
-
-#: src/library/map/location_dialog.rs:212
+#: src/library/map/location_dialog.rs:183
 msgid "Could Not Set Location"
 msgstr "位置情報を設定できませんでした"
 
-#: src/library/map/location_dialog.rs:253 src/library/map/search.rs:34
+#: src/library/map/location_dialog.rs:224 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "場所を検索"
 
-#: src/library/map/location_dialog.rs:344
+#: src/library/map/location_dialog.rs:315
 msgid "Looking up…"
 msgstr "検索中…"
 
-#: src/library/map/location_dialog.rs:366
+#: src/library/map/location_dialog.rs:337
 msgid "No place name here"
 msgstr "ここには地名がありません"
 
-#: src/library/map/location_dialog.rs:370
+#: src/library/map/location_dialog.rs:341
 msgid "Place name unavailable"
 msgstr "地名を利用できません"
 
-#: src/library/map/location_dialog.rs:585
+#: src/library/map/location_dialog_widgets.rs:24
+#: src/library/map/location_dialog_widgets.rs:33
+msgid "Set Location"
+msgstr "位置情報を設定"
+
+#: src/library/map/location_dialog_widgets.rs:81
 msgid "Latitude, Longitude"
 msgstr "緯度、経度"
 
-#: src/library/map/location_dialog.rs:589
-#, fuzzy
+#: src/library/map/location_dialog_widgets.rs:85
 msgid "Use current location"
-msgstr "位置情報を設定"
+msgstr "現在地を使用"
 
-#: src/library/map/location_dialog.rs:595
+#: src/library/map/location_dialog_widgets.rs:91
 msgid "Paste coordinates"
 msgstr "座標を貼り付け"
 
@@ -4434,18 +4299,15 @@ msgid "HTTP 403"
 msgstr "HTTP 403"
 
 #: src/library/masonry/canvas/interaction.rs:292
+#: src/library/staging_view/model_helpers.rs:120
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} 件のファイル"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid ""
-"Your API key is missing permissions required to view thumbnails. Please "
-"ensure the key has 'asset.view' enabled."
-msgstr ""
-"API キーにサムネイルを表示するために必要な権限がありません。キーで "
-"'asset.view' が有効になっていることを確認してください。"
+msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
+msgstr "API キーにサムネイルを表示するために必要な権限がありません。キーで 'asset.view' が有効になっていることを確認してください。"
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4562,7 +4424,7 @@ msgstr "サーバー管理"
 
 #: src/library/offline_ui.rs:18
 msgid "Offline — showing cached library"
-msgstr ""
+msgstr "オフライン — キャッシュされたライブラリを表示中"
 
 #: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
@@ -4570,76 +4432,71 @@ msgid "Retry"
 msgstr "再試行"
 
 #: src/library/offline_ui.rs:85
-#, fuzzy
 msgid "Still unable to reach the Immich server"
-msgstr "Immich サーバーに接続できませんでした"
+msgstr "まだ Immich サーバーに接続できません"
 
 #: src/library/offline_ui.rs:143
 msgid "Offline Mode — showing cached library"
-msgstr ""
+msgstr "オフラインモード — キャッシュされたライブラリを表示中"
 
 #: src/library/offline_ui.rs:145
 msgid "Offline Mode — disk caching is off"
-msgstr ""
+msgstr "オフラインモード — ディスクキャッシュはオフです"
 
 #: src/library/offline_ui.rs:147
-#, fuzzy
 msgid "Go Online"
-msgstr "オフライン"
+msgstr "オンラインにする"
 
 #: src/library/offline_ui.rs:150
 msgid "Server unreachable — showing cached library"
-msgstr ""
+msgstr "サーバーに接続できません — キャッシュされたライブラリを表示中"
 
 #: src/library/offline_ui.rs:152
 msgid "Server unreachable — disk caching is off"
-msgstr ""
+msgstr "サーバーに接続できません — ディスクキャッシュはオフです"
 
 #: src/library/offline_ui.rs:202
 #, rust-format
 msgid "Removed offline copy of '{name}'"
-msgstr ""
+msgstr "「{name}」のオフラインコピーを削除しました"
 
 #: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
-msgstr ""
+msgstr "アルバムをオフラインで保存するには、設定で「ファイルをディスクにキャッシュ」を有効にしてください"
 
 #: src/library/offline_ui.rs:215
 msgid "Connect to the server to make this album available offline"
-msgstr ""
+msgstr "このアルバムをオフラインで利用可能にするにはサーバーに接続してください"
 
 #: src/library/offline_ui.rs:222
-#, fuzzy, rust-format
+#, rust-format
 msgid "Downloading '{name}' for offline use…"
-msgstr "{n} 個のファイルをアップロード中…"
+msgstr "「{name}」をオフライン用にダウンロード中…"
 
 #: src/library/offline_ui.rs:237
-#, fuzzy, rust-format
+#, rust-format
 msgid "Downloading offline ({done}/{total})…"
-msgstr "{total} 件中 {done} 件をアップロード中"
+msgstr "オフライン用にダウンロード中 ({done}/{total})…"
 
 #: src/library/offline_ui.rs:240
 msgid "Downloading for offline use…"
-msgstr ""
+msgstr "オフライン用にダウンロード中…"
 
 #: src/library/offline_ui.rs:241
 msgid "Available offline"
-msgstr ""
+msgstr "オフラインで利用可能"
 
 #: src/library/offline_ui.rs:242
-#, fuzzy
 msgid "Offline sync incomplete"
-msgstr "同期が完了しました"
+msgstr "オフライン同期が未完了です"
 
 #: src/library/offline_ui.rs:250
 msgid "Unavailable Offline"
-msgstr ""
+msgstr "オフラインでは利用不可"
 
 #: src/library/offline_ui.rs:252
-#, fuzzy
-msgid ""
-"Connect to the Immich server or turn off Offline Mode to view this page."
-msgstr "アルバムを更新する前に Immich サーバーに再接続してください。"
+msgid "Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr "このページを表示するには、Immich サーバーに接続するかオフラインモードをオフにしてください。"
 
 #: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
@@ -4710,8 +4567,7 @@ msgstr "アクセスを取り消せませんでした"
 
 #: src/library/people_share_dialog.rs:271
 msgid "No other users found. Listing users needs the 'user.read' permission."
-msgstr ""
-"他のユーザーが見つかりません。一覧取得には 'user.read' 権限が必要です。"
+msgstr "他のユーザーが見つかりません。一覧取得には 'user.read' 権限が必要です。"
 
 #: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
 #: src/library/sharing_view.rs:348
@@ -4835,12 +4691,8 @@ msgstr "統合"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid ""
-"Pick the people who are really {name}. Their faces move to {name} and "
-"they're removed. This can't be undone."
-msgstr ""
-"実際に {name} である人物を選択してください。その顔写真は {name} に移動され、"
-"元の人物は削除されます。この操作は元に戻せません。"
+msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
+msgstr "実際に {name} である人物を選択してください。その顔写真は {name} に移動され、元の人物は削除されます。この操作は元に戻せません。"
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -5280,8 +5132,7 @@ msgstr "選択するためにすべての写真を読み込み中…"
 
 #: src/library/select_all.rs:48
 msgid "Some photos couldn't be loaded, so not all are selected"
-msgstr ""
-"一部の写真を読み込めなかったため、すべてが選択されているわけではありません"
+msgstr "一部の写真を読み込めなかったため、すべてが選択されているわけではありません"
 
 #: src/library/server_stats_dialog.rs:23
 msgid "Server statistics"
@@ -5305,13 +5156,8 @@ msgid "Server-wide statistics require administrator access."
 msgstr "サーバー全体の統計情報を表示するには管理者権限が必要です。"
 
 #: src/library/server_stats_dialog.rs:163
-msgid ""
-"Your API key must include the 'server.about', 'server.versionCheck', "
-"'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr ""
-"統計情報を表示するには、API キーに "
-"'server.about'、'server.versionCheck'、'server.statistics'、および "
-"'asset.statistics' の権限が含まれている必要があります。"
+msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr "統計情報を表示するには、API キーに 'server.about'、'server.versionCheck'、'server.statistics'、および 'asset.statistics' の権限が含まれている必要があります。"
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5422,12 +5268,8 @@ msgid "Photos in Link"
 msgstr "リンク内の写真"
 
 #: src/library/shared_link_photos.rs:77
-msgid ""
-"Tap photos to take them out. To add some, select them in your library and "
-"choose Add to Share Link."
-msgstr ""
-"写真をタップして除外します。写真を追加するには、ライブラリで写真を選択し、"
-"「共有リンクに追加」を選択してください。"
+msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
+msgstr "写真をタップして除外します。写真を追加するには、ライブラリで写真を選択し、「共有リンクに追加」を選択してください。"
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5435,6 +5277,7 @@ msgid "Couldn't load the photos: {err}"
 msgstr "写真を読み込めませんでした: {err}"
 
 #: src/library/shared_link_photos.rs:154
+#: src/library/staging_view/actions.rs:361
 msgid "Select"
 msgstr "選択"
 
@@ -5466,12 +5309,8 @@ msgid "No Links to Add To"
 msgstr "追加先のリンクがありません"
 
 #: src/library/shared_link_photos.rs:320
-msgid ""
-"Albums' links always show the whole album. Make a link for some photos with "
-"Create Share Link first."
-msgstr ""
-"アルバムのリンクには常にアルバム全体が表示されます。一部の写真のリンクを作成"
-"するには、まず「共有リンクを作成」を使用してください。"
+msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
+msgstr "アルバムのリンクには常にアルバム全体が表示されます。一部の写真のリンクを作成するには、まず「共有リンクを作成」を使用してください。"
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5522,9 +5361,7 @@ msgid "No Shared Links"
 msgstr "共有リンクがありません"
 
 #: src/library/shared_links_view.rs:47
-msgid ""
-"Create one from an album's or a photo's right-click menu, or from a "
-"selection."
+msgid "Create one from an album's or a photo's right-click menu, or from a selection."
 msgstr "アルバムや写真の右クリックメニュー、または選択項目から作成できます。"
 
 #: src/library/shared_links_view.rs:112
@@ -5553,9 +5390,7 @@ msgstr "このリンクを削除しますか？"
 
 #: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
-msgstr ""
-"このリンクを使用しているすべての人がアクセスできなくなります。この操作は元に"
-"戻せません。"
+msgstr "このリンクを使用しているすべての人がアクセスできなくなります。この操作は元に戻せません。"
 
 #: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
@@ -5574,7 +5409,8 @@ msgstr "有効期限: {date}"
 msgid "Never expires"
 msgstr "無期限"
 
-#: src/library/shared_links_view.rs:435 src/library/staging_view.rs:153
+#: src/library/shared_links_view.rs:435 src/library/staging_view/layout.rs:276
+#: src/library/staging_view/model_helpers.rs:159
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "アップロード"
@@ -5604,12 +5440,8 @@ msgid "Sharing With You"
 msgstr "あなたに共有中"
 
 #: src/library/sharing_view.rs:45
-msgid ""
-"People who added you as a partner. Switch one on to see their photos in "
-"Photos."
-msgstr ""
-"あなたをパートナーとして追加したユーザーです。有効にすると「写真」でそのユー"
-"ザーの写真を表示できます。"
+msgid "People who added you as a partner. Switch one on to see their photos in Photos."
+msgstr "あなたをパートナーとして追加したユーザーです。有効にすると「写真」でそのユーザーの写真を表示できます。"
 
 #: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
@@ -5658,9 +5490,7 @@ msgstr "人物を読み込み中…"
 
 #: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
-msgstr ""
-"他のユーザーが見つかりません。ユーザー一覧を表示するには 'user.read' 権限が必"
-"要です。"
+msgstr "他のユーザーが見つかりません。ユーザー一覧を表示するには 'user.read' 権限が必要です。"
 
 #: src/library/sharing_view.rs:379
 msgid "Add Partner"
@@ -5672,12 +5502,8 @@ msgid "Share your library with {name}?"
 msgstr "ライブラリを {name} と共有しますか？"
 
 #: src/library/sharing_view.rs:403
-msgid ""
-"They'll be able to see all your photos and videos. You can stop sharing at "
-"any time."
-msgstr ""
-"相手はあなたのすべての写真と動画を見ることができるようになります。共有はいつ"
-"でも停止できます。"
+msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
+msgstr "相手はあなたのすべての写真と動画を見ることができるようになります。共有はいつでも停止できます。"
 
 #: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
@@ -5886,7 +5712,8 @@ msgstr "選択項目をゴミ箱に移動"
 msgid "Deletes permanently in the Trash view"
 msgstr "「ゴミ箱」ビューでは完全に削除"
 
-#: src/library/shortcuts_dialog.rs:96 src/library/staging_view.rs:203
+#: src/library/shortcuts_dialog.rs:96 src/library/staging_view/actions.rs:69
+#: src/library/staging_view/layout.rs:67
 msgid "Select all"
 msgstr "すべて選択"
 
@@ -5899,10 +5726,8 @@ msgid "Select a whole day"
 msgstr "1日分をすべて選択"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid ""
-"The focused photo's day or month; or tap its date heading while selecting"
-msgstr ""
-"フォーカスされた写真の日付または月。または選択中にその日付の見出しをタップ"
+msgid "The focused photo's day or month; or tap its date heading while selecting"
+msgstr "フォーカスされた写真の日付または月。または選択中にその日付の見出しをタップ"
 
 #: src/library/shortcuts_dialog.rs:106
 msgid "Copy selection"
@@ -5990,9 +5815,7 @@ msgstr "認識されたすべてのテキストを選択"
 
 #: src/library/shortcuts_dialog.rs:153
 msgid "Drag across text to select it; Ctrl-click adds or removes a box"
-msgstr ""
-"テキスト上をドラッグして選択します。Ctrl を押しながらクリックすると枠を追加ま"
-"たは除外できます"
+msgstr "テキスト上をドラッグして選択します。Ctrl を押しながらクリックすると枠を追加または除外できます"
 
 #: src/library/shortcuts_dialog.rs:156
 msgid "Copy recognized text"
@@ -6192,8 +6015,10 @@ msgstr "すべてのアルバム"
 msgid "Show recent albums"
 msgstr "最近のアルバムを表示"
 
-#: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:96 src/tray_icon.rs:191
+#: src/library/sidebar/rows.rs:8 src/library/staging_view/actions.rs:88
+#: src/library/staging_view/layout.rs:195
+#: src/library/window_layout/responsive.rs:83 src/settings_window/library.rs:96
+#: src/tray_icon.rs:191
 msgid "Library"
 msgstr "ライブラリ"
 
@@ -6399,25 +6224,24 @@ msgstr "お気に入りに追加"
 msgid "In {path}"
 msgstr "{path} 内"
 
-#: src/library/source_loading.rs:51 src/library/upload_picker.rs:35
+#: src/library/source_loading.rs:47 src/library/upload_picker.rs:35
 msgid "Upload to album"
 msgstr "アルバムにアップロード"
 
-#: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
+#: src/library/source_loading.rs:49 src/library/upload_picker.rs:37
 #: src/library/window_layout.rs:431
 msgid "Upload to library"
 msgstr "ライブラリにアップロード"
 
-#: src/library/source_loading.rs:248
+#: src/library/source_loading.rs:244
 msgid "Search is unavailable while offline."
-msgstr ""
+msgstr "オフライン中は検索を利用できません。"
 
-#: src/library/source_loading.rs:274
-msgid ""
-"Not available offline. Open while online or make album available offline."
-msgstr ""
+#: src/library/source_loading.rs:270
+msgid "Not available offline. Open while online or make album available offline."
+msgstr "オフラインでは利用できません。オンライン時に開くか、アルバムをオフラインで利用可能にしてください。"
 
-#: src/library/source_loading.rs:514
+#: src/library/source_loading/pages.rs:95
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "ライブラリアセットを読み込めませんでした: {err}"
@@ -6450,37 +6274,51 @@ msgid "Stacked {n} pair"
 msgid_plural "Stacked {n} pairs"
 msgstr[0] "{n} 組のペアをスタックしました"
 
-#: src/library/staging_view.rs:45
-msgid "Mimick - Upload"
-msgstr "Mimick - アップロード"
+#: src/library/staging_view.rs:64 src/library/staging_view/layout.rs:51
+msgid "Upload to Immich"
+msgstr "Immich にアップロード"
 
-#: src/library/staging_view.rs:154
-msgid "Upload selected files to library"
-msgstr "選択したファイルをライブラリにアップロード"
-
-#: src/library/staging_view.rs:159
-msgid "Upload selected files to an album"
-msgstr "選択したファイルをアルバムにアップロード"
-
-#: src/library/staging_view.rs:164
-msgid "Select all / Deselect all"
-msgstr "すべて選択 / すべて選択解除"
-
-#: src/library/staging_view.rs:209
+#: src/library/staging_view/actions.rs:67
 msgid "Deselect all"
 msgstr "すべて選択解除"
 
-#: src/library/staging_view.rs:230
-#, rust-format
-msgid "{n} file staged"
-msgid_plural "{n} files staged"
-msgstr[0] "{n} 件のファイルがステージングされています"
+#: src/library/staging_view/actions.rs:143
+msgid "No supported media files to add"
+msgstr "追加できる対応メディアファイルがありません"
 
-#: src/library/staging_view.rs:236
+#: src/library/staging_view/actions.rs:145
+msgid "Already staged for upload"
+msgstr "すでにアップロード待ちに追加されています"
+
+#: src/library/staging_view/actions.rs:149
 #, rust-format
-msgid "{selected} of {n} selected"
-msgid_plural "{selected} of {n} selected"
-msgstr[0] "{n} 件中 {selected} 件を選択中"
+msgid "Added {n} file ({skipped} unsupported skipped)"
+msgid_plural "Added {n} files ({skipped} unsupported skipped)"
+msgstr[0] "{n} 件のファイルを追加しました (非対応の {skipped} 件をスキップ)"
+
+#: src/library/staging_view/actions.rs:166
+msgid "Add Files to Upload"
+msgstr "アップロードするファイルを追加"
+
+#: src/library/staging_view/actions.rs:221
+msgid "Choose Destination Album"
+msgstr "アップロード先のアルバムを選択"
+
+#: src/library/staging_view/actions.rs:237
+msgid "Optional location for staged uploads"
+msgstr "待機中アップロードの任意の位置情報"
+
+#: src/library/staging_view/actions.rs:343
+msgid "Open in External App"
+msgstr "外部アプリで開く"
+
+#: src/library/staging_view/actions.rs:350
+msgid "Remove from Upload"
+msgstr "アップロードから削除"
+
+#: src/library/staging_view/actions.rs:359
+msgid "Deselect"
+msgstr "選択解除"
 
 #: src/library/staging_view/album_picker.rs:28
 msgid "Upload to Album"
@@ -6493,11 +6331,8 @@ msgstr "アップロードをキューに追加しました"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural ""
-"{n} files queued for upload. Progress is visible in the queue inspector."
-msgstr[0] ""
-"{n} 件のファイルをアップロードキューに追加しました。進行状況はキューインスペ"
-"クターで確認できます。"
+msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
+msgstr[0] "{n} 件のファイルをアップロードキューに追加しました。進行状況はキューインスペクターで確認できます。"
 
 #: src/library/staging_view/album_picker.rs:62
 msgid "Upload Failed"
@@ -6507,9 +6342,7 @@ msgstr "アップロードに失敗しました"
 #, rust-format
 msgid "{n} file failed to enqueue. Check the logs for details."
 msgid_plural "All {n} files failed to enqueue. Check the logs for details."
-msgstr[0] ""
-"{n} 件のファイルをキューに追加できませんでした。詳細はログを確認してくださ"
-"い。"
+msgstr[0] "{n} 件のファイルをキューに追加できませんでした。詳細はログを確認してください。"
 
 #: src/library/staging_view/album_picker.rs:74
 msgid "Upload Partially Queued"
@@ -6519,9 +6352,157 @@ msgstr "一部のアップロードをキューに追加しました"
 #, rust-format
 msgid "{n} file queued, {skipped} skipped (hash or path errors)."
 msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
-msgstr[0] ""
-"{n} 件のファイルをキューに追加しました ({skipped} 件はハッシュまたはパスのエ"
-"ラーのためスキップ)。"
+msgstr[0] "{n} 件のファイルをキューに追加しました ({skipped} 件はハッシュまたはパスのエラーのためスキップ)。"
+
+#: src/library/staging_view/layout.rs:59 src/library/staging_view/layout.rs:151
+msgid "Add Files…"
+msgstr "ファイルを追加…"
+
+#: src/library/staging_view/layout.rs:63
+msgid "Select files"
+msgstr "ファイルを選択"
+
+#: src/library/staging_view/layout.rs:72
+msgid "Remove selected from upload"
+msgstr "選択項目をアップロードから削除"
+
+#: src/library/staging_view/layout.rs:104
+msgid "Server offline — uploads will queue until reconnected"
+msgstr "サーバーはオフラインです — 再接続されるまでアップロードはキューで待機します"
+
+#: src/library/staging_view/layout.rs:157
+msgid "No Files Staged"
+msgstr "ファイルが追加されていません"
+
+#: src/library/staging_view/layout.rs:159
+msgid "Drop photos or videos here, or choose files to upload."
+msgstr "ここに写真や動画をドロップするか、アップロードするファイルを選択してください。"
+
+#: src/library/staging_view/layout.rs:168
+msgid "Add More Files…"
+msgstr "さらにファイルを追加…"
+
+#: src/library/staging_view/layout.rs:185
+msgid "Uploads Queued"
+msgstr "アップロードをキューに追加しました"
+
+#: src/library/staging_view/layout.rs:186
+msgid "Progress is visible in the queue inspector."
+msgstr "進行状況はキューインスペクターで確認できます。"
+
+#: src/library/staging_view/layout.rs:196
+msgid "Choose destination album"
+msgstr "アップロード先のアルバムを選択"
+
+#: src/library/staging_view/layout.rs:197
+msgid "Upload to Library (no album)"
+msgstr "ライブラリにアップロード (アルバムなし)"
+
+#: src/library/staging_view/layout.rs:202
+msgid "Tag staged uploads with a specific location"
+msgstr "待機中のアップロードに指定の位置情報を付ける"
+
+#: src/library/staging_view/layout.rs:203
+msgid "Clear upload location"
+msgstr "アップロードの位置情報をクリア"
+
+#: src/library/staging_view/model_helpers.rs:116
+msgid "No files staged"
+msgstr "ファイルが追加されていません"
+
+#: src/library/staging_view/model_helpers.rs:125
+#, rust-format
+msgid "{selected} of {n} selected"
+msgstr "{n} 件中 {selected} 件を選択中"
+
+#: src/library/staging_view/model_helpers.rs:142
+msgid "Queuing…"
+msgstr "キューに追加中…"
+
+#: src/library/staging_view/model_helpers.rs:147
+#, rust-format
+msgid "Upload {n} Selected"
+msgid_plural "Upload {n} Selected"
+msgstr[0] "選択した {n} 件をアップロード"
+
+#: src/library/staging_view/model_helpers.rs:155
+#, rust-format
+msgid "Upload {n} File"
+msgid_plural "Upload {n} Files"
+msgstr[0] "{n} 件のファイルをアップロード"
+
+#: src/library/staging_view/model_helpers.rs:180
+#, rust-format
+msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
+msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
+msgstr[0] "{n} 件のファイルを「{album}」へのアップロードキューに追加しました。進行状況はキューインスペクターで確認できます。"
+
+#: src/library/staging_view/model_helpers.rs:188
+#, rust-format
+msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
+msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
+msgstr[0] "{n} 件のファイルをライブラリへのアップロードキューに追加しました。進行状況はキューインスペクターで確認できます。"
+
+#: src/library/staging_view/model_helpers.rs:198
+#, rust-format
+msgid "{skipped} file skipped."
+msgid_plural "{skipped} files skipped."
+msgstr[0] "{skipped} 件のファイルをスキップしました。"
+
+#: src/library/staging_view/model_helpers.rs:212
+msgid "Could not queue selected files for upload"
+msgstr "選択したファイルをアップロードキューに追加できませんでした"
+
+#: src/library/staging_view/model_helpers.rs:217
+#, rust-format
+msgid "Queued {n} file for “{album}”"
+msgid_plural "Queued {n} files for “{album}”"
+msgstr[0] "「{album}」用に {n} 件のファイルをキューに追加しました"
+
+#: src/library/staging_view/model_helpers.rs:225
+#, rust-format
+msgid "Queued {n} file for upload"
+msgid_plural "Queued {n} files for upload"
+msgstr[0] "{n} 件のファイルをアップロードキューに追加しました"
+
+#: src/library/staging_view/model_helpers.rs:233
+#, rust-format
+msgid "Queued {n} file ({skipped} skipped)"
+msgid_plural "Queued {n} files ({skipped} skipped)"
+msgstr[0] "{n} 件のファイルをキューに追加しました ({skipped} 件スキップ)"
+
+#: src/library/staging_view/preview.rs:51
+msgid "Select for upload"
+msgstr "アップロード対象に選択"
+
+#: src/library/staging_view/preview.rs:59
+msgid "Remove from upload"
+msgstr "アップロードから削除"
+
+#: src/library/staging_view/preview.rs:116
+msgid "Open in External Player"
+msgstr "外部プレーヤーで開く"
+
+#: src/library/staging_view/preview.rs:122
+msgid "Video File"
+msgstr "動画ファイル"
+
+#: src/library/staging_view/preview.rs:127
+msgid "Preview Unavailable"
+msgstr "プレビューを利用できません"
+
+#: src/library/staging_view/preview.rs:141
+msgid "Previous file"
+msgstr "前のファイル"
+
+#: src/library/staging_view/preview.rs:145
+msgid "Next file"
+msgstr "次のファイル"
+
+#: src/library/staging_view/preview.rs:271
+#, rust-format
+msgid "{pos} of {total} · {size}"
+msgstr "{pos} / {total} · {size}"
 
 #: src/library/tags_view.rs:39 src/library/tags_view.rs:284
 msgid "New Tag"
@@ -6540,11 +6521,8 @@ msgid "No Tags"
 msgstr "タグがありません"
 
 #: src/library/tags_view.rs:122
-msgid ""
-"Create a tag with New Tag, or tag photos from the lightbox details pane."
-msgstr ""
-"「新規タグ」でタグを作成するか、ライトボックスの詳細ペインから写真にタグを付"
-"けます。"
+msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgstr "「新規タグ」でタグを作成するか、ライトボックスの詳細ペインから写真にタグを付けます。"
 
 #: src/library/tags_view.rs:125
 msgid "No Tags Inside"
@@ -6718,20 +6696,15 @@ msgstr "この写真は「写真」タイムラインにありません"
 
 #: src/library/timeline/scope.rs:169
 msgid "No cached timeline available offline"
-msgstr ""
+msgstr "オフラインで利用できるキャッシュ済みタイムラインがありません"
 
 #: src/library/timeline/scope.rs:285
-#, fuzzy
 msgid "No cached photos for this month"
-msgstr "このエリアに写真はありません"
+msgstr "今月のキャッシュ済み写真がありません"
 
 #: src/library/trash_view.rs:36
-msgid ""
-"Immich permanently deletes trashed items after its retention period (30 days "
-"by default)."
-msgstr ""
-"Immich は保持期間 (デフォルトでは 30 日間) を過ぎたゴミ箱の項目を完全に削除し"
-"ます。"
+msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
+msgstr "Immich は保持期間 (デフォルトでは 30 日間) を過ぎたゴミ箱の項目を完全に削除します。"
 
 #: src/library/trash_view.rs:67
 msgid "Restore All"
@@ -6759,8 +6732,7 @@ msgstr "この項目を完全に削除しますか？"
 
 #: src/library/trash_view.rs:189
 msgid "This can't be undone. Local copies in your watch folders are kept."
-msgstr ""
-"この操作は取り消せません。監視フォルダー内のローカルコピーは保持されます。"
+msgstr "この操作は取り消せません。監視フォルダー内のローカルコピーは保持されます。"
 
 #: src/library/trash_view.rs:218
 msgid "Could Not Delete"
@@ -6771,11 +6743,8 @@ msgid "Empty the trash?"
 msgstr "ゴミ箱を空にしますか？"
 
 #: src/library/trash_view.rs:238
-msgid ""
-"Everything in the Immich trash is deleted permanently. This can't be undone."
-msgstr ""
-"Immich のゴミ箱内のすべての項目が完全に削除されます。この操作は取り消せませ"
-"ん。"
+msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
+msgstr "Immich のゴミ箱内のすべての項目が完全に削除されます。この操作は取り消せません。"
 
 #: src/library/trash_view.rs:244
 msgid "Could Not Empty Trash"
@@ -6959,8 +6928,7 @@ msgstr "音量"
 
 #: src/library/video_player/pipeline.rs:51
 msgid "The GStreamer GTK 4 video sink (gst-plugin-gtk4) is not installed."
-msgstr ""
-"GStreamer GTK 4 動画シンク (gst-plugin-gtk4) がインストールされていません。"
+msgstr "GStreamer GTK 4 動画シンク (gst-plugin-gtk4) がインストールされていません。"
 
 #: src/library/video_player/tracks.rs:34
 msgid "Audio"
@@ -7049,10 +7017,10 @@ msgstr "現在の表示に一致するアセットはありません"
 
 #: src/library/window_layout.rs:510
 msgid "Folder rules & upload location"
-msgstr ""
+msgstr "フォルダーのルールとアップロード位置情報"
 
 #: src/library/window_layout.rs:516
-#: src/settings_window/watch_folders/rules_dialog.rs:401
+#: src/settings_window/watch_folders/rules_dialog.rs:273
 msgid "Sync"
 msgstr "同期"
 
@@ -7321,12 +7289,8 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick: 接続が切断されました"
 
 #: src/notifications.rs:57
-msgid ""
-"Could not reach the Immich server. Uploads will resume automatically when "
-"connectivity is restored."
-msgstr ""
-"Immich サーバーに到達できませんでした。接続が復旧するとアップロードは自動的に"
-"再開されます。"
+msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
+msgstr "Immich サーバーに到達できませんでした。接続が復旧するとアップロードは自動的に再開されます。"
 
 #: src/queue_manager.rs:268
 #, rust-format
@@ -7364,10 +7328,8 @@ msgid "Upload failed for {path}"
 msgstr "{path} のアップロードに失敗しました"
 
 #: src/queue_manager/progress.rs:274
-msgid ""
-"Review the latest server and permission settings, then retry the failed item."
-msgstr ""
-"最新のサーバー設定と権限設定を確認し、失敗したアイテムを再試行してください。"
+msgid "Review the latest server and permission settings, then retry the failed item."
+msgstr "最新のサーバー設定と権限設定を確認し、失敗したアイテムを再試行してください。"
 
 #: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
@@ -7391,20 +7353,15 @@ msgid "Detailed Logs"
 msgstr "詳細ログ"
 
 #: src/settings_window/actions_ui.rs:23
-msgid ""
-"Record more while you reproduce a problem, then export. The log grows faster."
-msgstr ""
-"問題を再現する間により多くの情報を記録し、その後エクスポートします。ログのサ"
-"イズが急速に増加します。"
+msgid "Record more while you reproduce a problem, then export. The log grows faster."
+msgstr "問題を再現する間により多くの情報を記録し、その後エクスポートします。ログのサイズが急速に増加します。"
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
 msgstr "診断情報をエクスポート"
 
 #: src/settings_window/actions_ui.rs:34
-msgid ""
-"For bug reports: settings, status, and the end of the log, with private "
-"details removed."
+msgid "For bug reports: settings, status, and the end of the log, with private details removed."
 msgstr "バグ報告用: 個人情報を除外した設定、状態、およびログの末尾。"
 
 #: src/settings_window/appearance.rs:22
@@ -7484,12 +7441,12 @@ msgid "Higher is faster but uses more bandwidth."
 msgstr "値を大きくすると高速になりますが、より多くの帯域幅を使用します。"
 
 #: src/settings_window/behavior.rs:65
-#: src/settings_window/watch_folders/rules_dialog.rs:476
+#: src/settings_window/watch_folders/rules_dialog.rs:344
 msgid "Upload XMP Sidecars"
 msgstr "XMP サイドカーをアップロード"
 
 #: src/settings_window/behavior.rs:66
-#: src/settings_window/watch_folders/rules_dialog.rs:477
+#: src/settings_window/watch_folders/rules_dialog.rs:345
 msgid "Send .xmp edit files along with their photos."
 msgstr "写真と一緒に .xmp 編集ファイルを送信します。"
 
@@ -7558,7 +7515,7 @@ msgid "New Files Only"
 msgstr "新しいファイルのみ"
 
 #: src/settings_window/behavior.rs:190
-#: src/settings_window/watch_folders/rules_dialog.rs:356
+#: src/settings_window/watch_folders/rules_dialog.rs:228
 msgid "When Mimick Starts, Check"
 msgstr "Mimick 起動時の確認対象"
 
@@ -7700,9 +7657,7 @@ msgstr "サムネイルをタイルに合わせる"
 
 #: src/settings_window/library.rs:116
 msgid "Preview and Full Size thumbnails use far less memory."
-msgstr ""
-"「プレビュー」や「フルサイズ」のサムネイルは、はるかに少ないメモリしか消費し"
-"ません。"
+msgstr "「プレビュー」や「フルサイズ」のサムネイルは、はるかに少ないメモリしか消費しません。"
 
 #: src/settings_window/library.rs:132
 msgid "Date Headings"
@@ -7745,12 +7700,8 @@ msgid "Full RAW Decoding"
 msgstr "完全な RAW デコード"
 
 #: src/settings_window/library.rs:177
-msgid ""
-"Uses the sensor data, not the embedded preview, with every colour the camera "
-"recorded. Slower, and uses more memory."
-msgstr ""
-"埋め込みプレビューではなく、カメラが記録したすべての色を含むセンサーデータを"
-"使用します。処理が遅くなり、より多くのメモリを使用します。"
+msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
+msgstr "埋め込みプレビューではなく、カメラが記録したすべての色を含むセンサーデータを使用します。処理が遅くなり、より多くのメモリを使用します。"
 
 #: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
@@ -7765,12 +7716,8 @@ msgid "Cache Files on Disk"
 msgstr "ファイルをディスクにキャッシュ"
 
 #: src/settings_window/library.rs:207
-msgid ""
-"Save thumbnails, previews, and local metadata. Turn off to load directly "
-"from the server."
-msgstr ""
-"サムネイル、プレビュー、ローカルのメタデータを保存します。オフにするとサー"
-"バーから直接読み込みます。"
+msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
+msgstr "サムネイル、プレビュー、ローカルのメタデータを保存します。オフにするとサーバーから直接読み込みます。"
 
 #: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
@@ -7794,16 +7741,15 @@ msgstr "キャッシュを消去"
 
 #: src/settings_window/library.rs:254
 msgid "Free cached thumbnails and metadata. Offline albums are kept."
-msgstr ""
+msgstr "キャッシュされたサムネイルとメタデータを解放します。オフラインアルバムは保持されます。"
 
 #: src/settings_window/library.rs:270
-#, fuzzy
 msgid "Offline Albums"
-msgstr "アルバムをピン留め"
+msgstr "オフラインアルバム"
 
 #: src/settings_window/library.rs:271 src/settings_window/library.rs:307
 msgid "No offline albums saved"
-msgstr ""
+msgstr "保存されたオフラインアルバムはありません"
 
 #: src/settings_window/library.rs:283
 msgid "Download Folder"
@@ -7819,9 +7765,9 @@ msgid "Change…"
 msgstr "変更…"
 
 #: src/settings_window/library.rs:314
-#, fuzzy, rust-format
+#, rust-format
 msgid "Using {used} across {albums}"
-msgstr "{limit} 中 {used} を使用中"
+msgstr "{albums} で {used} を使用中"
 
 #: src/settings_window/library.rs:325
 #, rust-format
@@ -7839,36 +7785,30 @@ msgstr "ライブラリ (アルバムなし)"
 #: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key "
-"was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"設定は保存されましたが、システムのキーリングが利用できないため、API キーは "
-"{path} に保存されました。\n"
+"設定は保存されましたが、システムのキーリングが利用できないため、API キーは {path} に保存されました。\n"
 "\n"
-"このファイルはあなたのユーザーアカウントからのみ読み取り可能ですが、暗号化さ"
-"れていません。\n"
+"このファイルはあなたのユーザーアカウントからのみ読み取り可能ですが、暗号化されていません。\n"
 "\n"
 "詳細: {url}"
 
 #: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy "
-"headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"設定は保存されましたが、システムのキーリングが利用できないため、カスタムプロ"
-"キシヘッダーは {path} に保存されました。\n"
+"設定は保存されましたが、システムのキーリングが利用できないため、カスタムプロキシヘッダーは {path} に保存されました。\n"
 "\n"
-"このファイルはあなたのユーザーアカウントからのみ読み取り可能ですが、暗号化さ"
-"れていません。\n"
+"このファイルはあなたのユーザーアカウントからのみ読み取り可能ですが、暗号化されていません。\n"
 "\n"
 "詳細: {url}"
 
@@ -8042,15 +7982,15 @@ msgstr[0] "{n} 件がアップロード待機中"
 msgid "last upload {when}"
 msgstr "最終アップロード: {when}"
 
-#: src/settings_window/watch_folders.rs:127
+#: src/settings_window/watch_folders.rs:128
 msgid "Upload Target"
 msgstr "アップロード先"
 
-#: src/settings_window/watch_folders.rs:160
+#: src/settings_window/watch_folders.rs:161
 msgid "Select a library or album upload target"
 msgstr "アップロード先としてライブラリまたはアルバムを選択"
 
-#: src/settings_window/watch_folders.rs:196
+#: src/settings_window/watch_folders.rs:197
 msgid "Remove Folder"
 msgstr "フォルダーを削除"
 
@@ -8071,140 +8011,131 @@ msgstr "フォルダーごとにアルバムを動的に作成"
 msgid "Select Upload Target"
 msgstr "アップロード先を選択"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:35
+#: src/settings_window/watch_folders/location_rows.rs:34
+msgid "Upload Location"
+msgstr "アップロードの位置情報"
+
+#: src/settings_window/watch_folders/location_rows.rs:37
+msgid "Disabled"
+msgstr "無効"
+
+#: src/settings_window/watch_folders/location_rows.rs:38
+msgid "Current Device Location"
+msgstr "現在のデバイスの位置情報"
+
+#: src/settings_window/watch_folders/location_rows.rs:39
+#: src/settings_window/watch_folders/location_rows.rs:48
+msgid "Specific Location"
+msgstr "特定の位置情報"
+
+#: src/settings_window/watch_folders/location_rows.rs:44
+msgid "Choose…"
+msgstr "選択…"
+
+#: src/settings_window/watch_folders/location_rows.rs:54
+msgid "Overwrite Existing Location"
+msgstr "既存の位置情報を上書き"
+
+#: src/settings_window/watch_folders/location_rows.rs:55
+msgid "Replace GPS coordinates even when a photo already has a location."
+msgstr "写真にすでに位置情報がある場合でも GPS 座標を置き換えます。"
+
+#: src/settings_window/watch_folders/location_rows.rs:184
+msgid "Tag newly added files with this device's location."
+msgstr "新しく追加されたファイルにこのデバイスの位置情報を付けます。"
+
+#: src/settings_window/watch_folders/location_rows.rs:185
+msgid "Tag uploads from this folder with a chosen location."
+msgstr "このフォルダーからのアップロードに選択した位置情報を付けます。"
+
+#: src/settings_window/watch_folders/location_rows.rs:186
+msgid "Do not automatically tag location for this folder."
+msgstr "このフォルダーには位置情報を自動で付けません。"
+
+#: src/settings_window/watch_folders/location_rows.rs:193
+msgid "Choose a location on the map"
+msgstr "地図上で場所を選択"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:33
 msgid "Rules"
 msgstr "ルール"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:36
+#: src/settings_window/watch_folders/rules_dialog.rs:34
 msgid "Edit folder rules"
 msgstr "フォルダーのルールを編集"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:39
-#: src/settings_window/watch_folders/rules_dialog.rs:108
+#: src/settings_window/watch_folders/rules_dialog.rs:37
+#: src/settings_window/watch_folders/rules_dialog.rs:106
 msgid "Folder Rules"
 msgstr "フォルダーのルール"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:182
-#, fuzzy
-msgid "Upload Location"
-msgstr "位置情報を追加"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:185
-#, fuzzy
-msgid "Disabled"
-msgstr "有効"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:186
-#, fuzzy
-msgid "Current Device Location"
-msgstr "位置情報を設定"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:187
-#: src/settings_window/watch_folders/rules_dialog.rs:196
-#, fuzzy
-msgid "Specific Location"
-msgstr "位置情報を設定"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:192
-#, fuzzy
-msgid "Choose…"
-msgstr "人物を選択…"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:202
-#, fuzzy
-msgid "Overwrite Existing Location"
-msgstr "位置情報なし"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:203
-msgid "Replace GPS coordinates even when a photo already has a location."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:334
+#: src/settings_window/watch_folders/rules_dialog.rs:206
 msgid "Uploads new photos and downloads new album photos."
 msgstr "新しい写真をアップロードし、アルバムの新しい写真をダウンロードします。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:346
+#: src/settings_window/watch_folders/rules_dialog.rs:218
 msgid "Sync Method"
 msgstr "同期方法"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:349
+#: src/settings_window/watch_folders/rules_dialog.rs:221
 msgid "Full Sync"
 msgstr "完全同期"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:350
+#: src/settings_window/watch_folders/rules_dialog.rs:222
 msgid "Upload Only"
 msgstr "アップロードのみ"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:351
+#: src/settings_window/watch_folders/rules_dialog.rs:223
 msgid "Download Only"
 msgstr "ダウンロードのみ"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:357
+#: src/settings_window/watch_folders/rules_dialog.rs:229
 msgid "Which files in this folder are checked at startup."
 msgstr "起動時にこのフォルダー内のどのファイルを確認するか。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:383
+#: src/settings_window/watch_folders/rules_dialog.rs:255
 msgid "Library uploads can only upload from this folder."
-msgstr ""
-"ライブラリへのアップロードでは、このフォルダーからのアップロードのみ可能で"
-"す。"
+msgstr "ライブラリへのアップロードでは、このフォルダーからのアップロードのみ可能です。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:387
+#: src/settings_window/watch_folders/rules_dialog.rs:259
 msgid "Not available for library uploads."
 msgstr "ライブラリへのアップロードでは利用できません。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:409
+#: src/settings_window/watch_folders/rules_dialog.rs:281
 msgid "Deletions"
 msgstr "削除"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:452
+#: src/settings_window/watch_folders/rules_dialog.rs:320
 msgid "Delete from Immich Too"
 msgstr "Immich からも削除する"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:453
+#: src/settings_window/watch_folders/rules_dialog.rs:321
 msgid "Moves the Immich copy to the Immich trash."
 msgstr "Immich 側のコピーを Immich のゴミ箱に移動します。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:459
+#: src/settings_window/watch_folders/rules_dialog.rs:327
 msgid "Delete from This Folder Too"
 msgstr "このフォルダーからも削除する"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:460
+#: src/settings_window/watch_folders/rules_dialog.rs:328
 msgid "Waiting on a Flatpak trash portal fix."
 msgstr "Flatpak ゴミ箱ポータルの修正を待機中。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:470
+#: src/settings_window/watch_folders/rules_dialog.rs:338
 msgid "Skip Hidden Files"
 msgstr "隠しファイルをスキップ"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:471
+#: src/settings_window/watch_folders/rules_dialog.rs:339
 msgid "Names starting with a dot, like .thumbnails"
 msgstr ".thumbnails など、ドットで始まる名前のファイル"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:493
+#: src/settings_window/watch_folders/rules_dialog.rs:361
 msgid "Largest File in MB (empty for no limit)"
 msgstr "最大ファイルサイズ (MB) (無制限の場合は空欄)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:497
+#: src/settings_window/watch_folders/rules_dialog.rs:365
 msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
 msgstr "指定の種類のみ (例: jpg, png, mp4、すべて許可する場合は空欄)"
-
-#: src/settings_window/watch_folders/rules_dialog.rs:566
-msgid "Tag newly added files with this device's location."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:567
-msgid "Tag uploads from this folder with a chosen location."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:568
-msgid "Do not automatically tag location for this folder."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:575
-#, fuzzy
-msgid "Choose a location on the map"
-msgstr "写真に対するすべてのアクションの表示/非表示を切り替え"
 
 #: src/settings_window/wiring.rs:65
 msgid "Status"
@@ -8239,22 +8170,16 @@ msgid "2. Add an API key"
 msgstr "2. API キーの追加"
 
 #: src/settings_window/wiring.rs:168
-msgid ""
-"In Immich: Account Settings → API Keys. The guide lists the permissions."
-msgstr ""
-"Immich で アカウント設定 → API キー を開きます。必要な権限についてはガイドを"
-"参照してください。"
+msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgstr "Immich で アカウント設定 → API キー を開きます。必要な権限についてはガイドを参照してください。"
 
 #: src/settings_window/wiring.rs:171
 msgid "3. Save and Connect"
 msgstr "3. 保存して接続"
 
 #: src/settings_window/wiring.rs:173
-msgid ""
-"Your library opens next. To back up a folder too, add it under Watch Folders."
-msgstr ""
-"次にライブラリが開きます。フォルダーもバックアップする場合は、「監視フォル"
-"ダー」に追加してください。"
+msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
+msgstr "次にライブラリが開きます。フォルダーもバックアップする場合は、「監視フォルダー」に追加してください。"
 
 #: src/settings_window/wiring.rs:193
 msgid "Guide"
@@ -8336,23 +8261,19 @@ msgstr "監視フォルダーを選択"
 
 #: src/settings_window/wiring/library_wiring.rs:69
 msgid "Turn on Cache Files on Disk to save albums offline"
-msgstr ""
+msgstr "アルバムをオフラインで保存するには「ファイルをディスクにキャッシュ」をオンにしてください"
 
 #: src/settings_window/wiring/library_wiring.rs:86
-#, fuzzy
 msgid "Clear Offline Albums?"
-msgstr "アルバム内を検索"
+msgstr "オフラインアルバムを消去しますか？"
 
 #: src/settings_window/wiring/library_wiring.rs:88
-msgid ""
-"Removes all locally saved offline album copies from cache storage. Your "
-"photos on Immich are not affected."
-msgstr ""
+msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
+msgstr "キャッシュストレージからローカルに保存されたオフラインアルバムのコピーをすべて削除します。Immich 上の写真には影響しません。"
 
 #: src/settings_window/wiring/library_wiring.rs:108
-#, fuzzy
 msgid "Could Not Clear Offline Albums"
-msgstr "アルバムを作成できませんでした"
+msgstr "オフラインアルバムを消去できませんでした"
 
 #: src/settings_window/wiring/library_wiring.rs:150
 msgid "Could Not Clear Cache"
@@ -8422,11 +8343,8 @@ msgid "Unofficial Immich desktop client and auto-sync agent"
 msgstr "非公式の Immich デスクトップクライアントおよび自動同期エージェント"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid ""
-"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
-msgstr ""
-"写真;フォト;画像;動画;ビデオ;同期;バックアップ;アップロード;Immich;ギャラ"
-"リー;セルフホスト;"
+msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgstr "写真;フォト;画像;動画;ビデオ;同期;バックアップ;アップロード;Immich;ギャラリー;セルフホスト;"
 
 #: setup/dev.nicx.mimick.desktop:24
 msgid "Upload with Mimick"
@@ -8437,62 +8355,32 @@ msgid "Back up and browse your photos"
 msgstr "写真のバックアップと閲覧"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid ""
-"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
-"monitors your folders in the background and automatically syncs photos and "
-"videos to your server."
-msgstr ""
-"Mimick はセルフホストの Immich サーバー向けネイティブ Linux デスクトップクラ"
-"イアントです。バックグラウンドでフォルダーを監視し、写真や動画をサーバーに自"
-"動同期します。"
+msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
+msgstr "Mimick はセルフホストの Immich サーバー向けネイティブ Linux デスクトップクライアントです。バックグラウンドでフォルダーを監視し、写真や動画をサーバーに自動同期します。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid ""
-"Per-folder sync methods: upload only, download only, or full bidirectional "
-"sync with optional deletion mirroring."
-msgstr ""
-"フォルダーごとの同期方法: アップロードのみ、ダウンロードのみ、または削除のミ"
-"ラーリング (任意) を備えた完全双方向同期。"
+msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
+msgstr "フォルダーごとの同期方法: アップロードのみ、ダウンロードのみ、または削除のミラーリング (任意) を備えた完全双方向同期。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid ""
-"Built-in Library View for browsing your timeline, managing albums, and "
-"searching with Smart Search, OCR, and metadata filters."
-msgstr ""
-"タイムラインの閲覧、アルバムの管理、スマート検索・OCR・メタデータフィルターに"
-"よる検索が可能な内蔵ライブラリビュー。"
+msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
+msgstr "タイムラインの閲覧、アルバムの管理、スマート検索・OCR・メタデータフィルターによる検索が可能な内蔵ライブラリビュー。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid ""
-"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
-"reliable transfers."
-msgstr ""
-"確実な転送を実現する SHA-1 重複排除、並列アップロードワーカー、オフライン再試"
-"行キュー。"
+msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
+msgstr "確実な転送を実現する SHA-1 重複排除、並列アップロードワーカー、オフライン再試行キュー。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid ""
-"Environment-aware: automatically pauses on battery or metered connections. "
-"Configurable quiet hours and per-folder rules."
-msgstr ""
-"環境認識: バッテリー駆動時や従量制課金接続時に自動で一時停止。設定可能なサイ"
-"レント時間帯とフォルダーごとのルール。"
+msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
+msgstr "環境認識: バッテリー駆動時や従量制課金接続時に自動で一時停止。設定可能なサイレント時間帯とフォルダーごとのルール。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid ""
-"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
-"sandbox support."
-msgstr ""
-"GTK4 と Libadwaita を使用して Rust で構築。システムトレイ統合と Flatpak サン"
-"ドボックスに対応。"
+msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
+msgstr "GTK4 と Libadwaita を使用して Rust で構築。システムトレイ統合と Flatpak サンドボックスに対応。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid ""
-"Mimick is a community-developed client and is not affiliated with or "
-"endorsed by the Immich project."
-msgstr ""
-"Mimick はコミュニティによって開発されたクライアントであり、Immich プロジェク"
-"トとは提携しておらず、承認も受けていません。"
+msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
+msgstr "Mimick はコミュニティによって開発されたクライアントであり、Immich プロジェクトとは提携しておらず、承認も受けていません。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8526,13 +8414,21 @@ msgstr "設定 - サーバー接続と監視フォルダー"
 msgid "Status page with sync health dashboard"
 msgstr "同期健全性ダッシュボードを備えた状態ページ"
 
+#~ msgid "Mimick - Upload"
+#~ msgstr "Mimick - アップロード"
+
+#~ msgid "Upload selected files to an album"
+#~ msgstr "選択したファイルをアルバムにアップロード"
+
+#~ msgid "Select all / Deselect all"
+#~ msgstr "すべて選択 / すべて選択解除"
+
 #, fuzzy
 #~ msgid "Auto-tag Upload Location"
 #~ msgstr "位置情報を追加"
 
 #~ msgid "Free the space now. Thumbnails reload as you browse."
-#~ msgstr ""
-#~ "今すぐ空き容量を確保します。サムネイルは閲覧時に再読み込みされます。"
+#~ msgstr "今すぐ空き容量を確保します。サムネイルは閲覧時に再読み込みされます。"
 
 #~ msgid "Copy"
 #~ msgstr "コピー"
@@ -8732,9 +8628,7 @@ msgstr "同期健全性ダッシュボードを備えた状態ページ"
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "ユーザーとメディアを完全に削除します。"
 
-#~ msgid ""
-#~ "This schedules the user for deletion. You can restore them before cleanup "
-#~ "runs."
+#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
 #~ msgstr "削除を予定します。クリーンアップ実行前なら復元できます。"
 
 #~ msgid "Could Not Delete User"

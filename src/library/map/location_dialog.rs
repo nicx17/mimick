@@ -16,6 +16,9 @@ use crate::library::LibraryWindowUi;
 use crate::library::context_menu::show_alert_dialog;
 
 use super::coords::GeoPoint;
+use super::location_dialog_widgets::{
+    coords_list, coords_row, dialog_shell, picker_map, place_row, results_list,
+};
 use super::place_search::{
     self, Found, FoundPlace, MIN_QUERY_CHARS, PlaceSearch, SEARCH_DELAY_MS, SearchFooter,
 };
@@ -23,11 +26,6 @@ use super::styles::{MapAppearance, MapStyle};
 use super::tiles::Tiles;
 
 const PLACE_ZOOM: f64 = 12.0;
-const WORLD_ZOOM: f64 = 2.0;
-const WORLD_CENTRE: (f64, f64) = (20.0, 0.0);
-const MIN_MAP_HEIGHT: i32 = 200;
-const DIALOG_HEIGHT: i32 = 640;
-const MAX_RESULTS_HEIGHT: i32 = 220;
 /// Wait for typing in the coordinates to pause before naming the place.
 const GEOCODE_DELAY: Duration = Duration::from_millis(400);
 
@@ -154,33 +152,6 @@ pub fn pick_location(
         }
     });
     dialog.present(Some(parent));
-}
-
-fn dialog_shell(subtitle: &str, content: &gtk::Box, save: &gtk::Button) -> libadwaita::Dialog {
-    let cancel = gtk::Button::builder().label(gettext("Cancel")).build();
-    let header = libadwaita::HeaderBar::builder()
-        .show_start_title_buttons(false)
-        .show_end_title_buttons(false)
-        .title_widget(&libadwaita::WindowTitle::new(
-            &gettext("Set Location"),
-            subtitle,
-        ))
-        .build();
-    header.pack_start(&cancel);
-    header.pack_end(save);
-    let toolbar = libadwaita::ToolbarView::builder().content(content).build();
-    toolbar.add_top_bar(&header);
-    let dialog = libadwaita::Dialog::builder()
-        .title(gettext("Set Location"))
-        .content_width(560)
-        .content_height(DIALOG_HEIGHT)
-        .child(&toolbar)
-        .build();
-    let dialog_ref = dialog.clone();
-    cancel.connect_clicked(move |_| {
-        dialog_ref.close();
-    });
-    dialog
 }
 
 struct SaveRequest {
@@ -544,79 +515,4 @@ impl Picker {
             self.set_point(point, Origin::Place);
         }
     }
-}
-
-/// Search results, scrolling once there are more than fit above the map.
-fn results_list() -> (gtk::ListBox, gtk::ScrolledWindow) {
-    let list = gtk::ListBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .css_classes(["boxed-list"])
-        .build();
-    let scroller = gtk::ScrolledWindow::builder()
-        .child(&list)
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .propagate_natural_height(true)
-        .max_content_height(MAX_RESULTS_HEIGHT)
-        .visible(false)
-        .build();
-    (list, scroller)
-}
-
-/// The map fills the dialog's spare height, down to a minimum on small screens.
-fn picker_map() -> (shumate::SimpleMap, shumate::MarkerLayer) {
-    let map = shumate::SimpleMap::builder()
-        .height_request(MIN_MAP_HEIGHT)
-        .vexpand(true)
-        .overflow(gtk::Overflow::Hidden)
-        .css_classes(["mimick-location-map"])
-        .build();
-    let viewport = map.viewport().expect("SimpleMap creates its viewport");
-    viewport.set_zoom_level(WORLD_ZOOM);
-    if let Some(inner) = map.map() {
-        inner.center_on(WORLD_CENTRE.0, WORLD_CENTRE.1);
-    }
-    let layer = shumate::MarkerLayer::new(&viewport);
-    map.add_overlay_layer(&layer);
-    (map, layer)
-}
-
-fn coords_row() -> (libadwaita::EntryRow, gtk::Button, gtk::Button) {
-    let coords = libadwaita::EntryRow::builder()
-        .title(gettext("Latitude, Longitude"))
-        .build();
-    let locate = gtk::Button::builder()
-        .icon_name("find-location-symbolic")
-        .tooltip_text(gettext("Use current location"))
-        .valign(gtk::Align::Center)
-        .css_classes(["flat"])
-        .build();
-    let paste = gtk::Button::builder()
-        .icon_name("edit-paste-symbolic")
-        .tooltip_text(gettext("Paste coordinates"))
-        .valign(gtk::Align::Center)
-        .css_classes(["flat"])
-        .build();
-    coords.add_suffix(&locate);
-    coords.add_suffix(&paste);
-    (coords, locate, paste)
-}
-
-/// Shows the subtitle as the row's main text, like a property.
-fn place_row() -> libadwaita::ActionRow {
-    libadwaita::ActionRow::builder()
-        .title(gettext("Place"))
-        .subtitle_selectable(true)
-        .css_classes(["property"])
-        .visible(false)
-        .build()
-}
-
-fn coords_list(coords: &libadwaita::EntryRow, place: &libadwaita::ActionRow) -> gtk::ListBox {
-    let list = gtk::ListBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .css_classes(["boxed-list"])
-        .build();
-    list.append(coords);
-    list.append(place);
-    list
 }

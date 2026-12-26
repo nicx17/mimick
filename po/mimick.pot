@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:44+0530\n"
+"POT-Creation-Date: 2026-12-27 01:07+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,6 +48,18 @@ msgstr ""
 
 #: src/api_client/albums.rs:261 src/api_client/albums.rs:289
 msgid "Cannot fetch albums to verify existence"
+msgstr ""
+
+#: src/api_client/connectivity.rs:50 src/api_client/errors.rs:133
+msgid "Could not reach the Immich server"
+msgstr ""
+
+#: src/api_client/connectivity.rs:158 src/library/masonry/canvas.rs:537
+msgid "Offline Mode is enabled"
+msgstr ""
+
+#: src/api_client/connectivity.rs:162 src/library/masonry/canvas.rs:537
+msgid "No active connection"
 msgstr ""
 
 #: src/api_client/errors.rs:39
@@ -169,10 +181,6 @@ msgstr ""
 msgid "Check network quality and server responsiveness, then retry."
 msgstr ""
 
-#: src/api_client/errors.rs:133 src/api_client/mod.rs:503
-msgid "Could not reach the Immich server"
-msgstr ""
-
 #: src/api_client/errors.rs:135
 msgid ""
 "Check the configured URLs, your network connection, and whether the server "
@@ -226,14 +234,6 @@ msgstr ""
 
 #: src/api_client/errors.rs:174
 msgid "The server version request failed before completion"
-msgstr ""
-
-#: src/api_client/mod.rs:611 src/library/masonry/canvas.rs:537
-msgid "Offline Mode is enabled"
-msgstr ""
-
-#: src/api_client/mod.rs:615 src/library/masonry/canvas.rs:537
-msgid "No active connection"
 msgstr ""
 
 #: src/api_client/search.rs:339
@@ -431,11 +431,11 @@ msgstr ""
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:160 src/library/people_view/bulk.rs:371
-#: src/library/shared_links_view.rs:381 src/library/sharing_view.rs:405
-#: src/library/tags_view.rs:369 src/library/trash_view.rs:263
-#: src/settings_window/connectivity.rs:334
-#: src/settings_window/watch_folders/rules_dialog.rs:145
+#: src/library/map/location_dialog_widgets.rs:19
+#: src/library/people_view/bulk.rs:371 src/library/shared_links_view.rs:381
+#: src/library/sharing_view.rs:405 src/library/tags_view.rs:369
+#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:334
+#: src/settings_window/watch_folders/rules_dialog.rs:143
 #: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
 msgstr ""
@@ -583,7 +583,7 @@ msgstr ""
 
 #: src/library/account/keys.rs:152 src/library/admin.rs:217
 #: src/library/content_state.rs:374 src/library/server_stats_dialog.rs:27
-#: src/library/shortcuts_dialog.rs:189
+#: src/library/shortcuts_dialog.rs:189 src/library/staging_view/layout.rs:172
 msgid "Close"
 msgstr ""
 
@@ -818,11 +818,11 @@ msgstr ""
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:517
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
-#: src/settings_window/watch_folders/rules_dialog.rs:147
+#: src/settings_window/watch_folders/rules_dialog.rs:145
 msgid "Save"
 msgstr ""
 
@@ -1551,7 +1551,6 @@ msgid "Deleted “{album_name}”"
 msgstr ""
 
 #: src/library/album_download.rs:20 src/library/controls.rs:387
-#: src/library/staging_view.rs:158
 msgid "Album"
 msgstr ""
 
@@ -1733,7 +1732,7 @@ msgid_plural "{n} remote items couldn't be matched (missing checksum)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/album_link.rs:510
+#: src/library/album_link/actions.rs:125
 #, rust-format
 msgid "Link folder for album '{album_name}'"
 msgstr ""
@@ -1926,7 +1925,7 @@ msgstr ""
 msgid "Choose a name for the new album."
 msgstr ""
 
-#: src/library/album_wiring.rs:94 src/library/source_loading.rs:94
+#: src/library/album_wiring.rs:94 src/library/source_loading.rs:90
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr ""
@@ -2086,7 +2085,7 @@ msgstr ""
 msgid "Archive selected"
 msgstr ""
 
-#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:61
+#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:59
 msgid "Could Not Load Info"
 msgstr ""
 
@@ -2116,7 +2115,7 @@ msgstr ""
 msgid "Could Not Save Info"
 msgstr ""
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:214
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:185
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr ""
@@ -3397,11 +3396,14 @@ msgid "Size"
 msgstr ""
 
 #: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
-#: src/settings_window/watch_folders/rules_dialog.rs:219
+#: src/library/staging_view/actions.rs:102
+#: src/library/staging_view/layout.rs:201
+#: src/settings_window/watch_folders/location_rows.rs:71
 msgid "Location"
 msgstr ""
 
-#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:607
+#: src/library/lightbox/details.rs:252
+#: src/library/map/location_dialog_widgets.rs:103
 msgid "Place"
 msgstr ""
 
@@ -3677,7 +3679,7 @@ msgid "Unknown Person"
 msgstr ""
 
 #: src/library/lightbox/files.rs:25
-#: src/settings_window/watch_folders/rules_dialog.rs:416
+#: src/settings_window/watch_folders/rules_dialog.rs:288
 msgid "Files"
 msgstr ""
 
@@ -3685,7 +3687,8 @@ msgstr ""
 msgid "Fullsize"
 msgstr ""
 
-#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:108
+#: src/library/lightbox/files.rs:84 src/library/staging_view/actions.rs:332
+#: src/settings_window/library.rs:108
 msgid "Preview"
 msgstr ""
 
@@ -4037,7 +4040,7 @@ msgstr ""
 msgid "Preview unavailable"
 msgstr ""
 
-#: src/library/lightbox/widgets.rs:255
+#: src/library/lightbox/widgets.rs:255 src/library/staging_view/preview.rs:55
 msgid "Open in external app"
 msgstr ""
 
@@ -4158,45 +4161,45 @@ msgid ""
 "Location services are unavailable ({err}). Check that they are turned on."
 msgstr ""
 
-#: src/library/map/location_dialog.rs:132
+#: src/library/map/location_dialog.rs:130
 msgid "Choose"
 msgstr ""
 
-#: src/library/map/location_dialog.rs:165
-#: src/library/map/location_dialog.rs:174
-msgid "Set Location"
-msgstr ""
-
-#: src/library/map/location_dialog.rs:212
+#: src/library/map/location_dialog.rs:183
 msgid "Could Not Set Location"
 msgstr ""
 
-#: src/library/map/location_dialog.rs:253 src/library/map/search.rs:34
+#: src/library/map/location_dialog.rs:224 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr ""
 
-#: src/library/map/location_dialog.rs:344
+#: src/library/map/location_dialog.rs:315
 msgid "Looking up…"
 msgstr ""
 
-#: src/library/map/location_dialog.rs:366
+#: src/library/map/location_dialog.rs:337
 msgid "No place name here"
 msgstr ""
 
-#: src/library/map/location_dialog.rs:370
+#: src/library/map/location_dialog.rs:341
 msgid "Place name unavailable"
 msgstr ""
 
-#: src/library/map/location_dialog.rs:585
+#: src/library/map/location_dialog_widgets.rs:24
+#: src/library/map/location_dialog_widgets.rs:33
+msgid "Set Location"
+msgstr ""
+
+#: src/library/map/location_dialog_widgets.rs:81
 msgid "Latitude, Longitude"
 msgstr ""
 
-#: src/library/map/location_dialog.rs:589
+#: src/library/map/location_dialog_widgets.rs:85
 msgid "Use current location"
 msgstr ""
 
-#: src/library/map/location_dialog.rs:595
+#: src/library/map/location_dialog_widgets.rs:91
 msgid "Paste coordinates"
 msgstr ""
 
@@ -4401,6 +4404,7 @@ msgid "HTTP 403"
 msgstr ""
 
 #: src/library/masonry/canvas/interaction.rs:292
+#: src/library/staging_view/model_helpers.rs:120
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -5387,6 +5391,7 @@ msgid "Couldn't load the photos: {err}"
 msgstr ""
 
 #: src/library/shared_link_photos.rs:154
+#: src/library/staging_view/actions.rs:361
 msgid "Select"
 msgstr ""
 
@@ -5524,7 +5529,8 @@ msgstr ""
 msgid "Never expires"
 msgstr ""
 
-#: src/library/shared_links_view.rs:435 src/library/staging_view.rs:153
+#: src/library/shared_links_view.rs:435 src/library/staging_view/layout.rs:276
+#: src/library/staging_view/model_helpers.rs:159
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr ""
@@ -5830,7 +5836,8 @@ msgstr ""
 msgid "Deletes permanently in the Trash view"
 msgstr ""
 
-#: src/library/shortcuts_dialog.rs:96 src/library/staging_view.rs:203
+#: src/library/shortcuts_dialog.rs:96 src/library/staging_view/actions.rs:69
+#: src/library/staging_view/layout.rs:67
 msgid "Select all"
 msgstr ""
 
@@ -6133,8 +6140,10 @@ msgstr ""
 msgid "Show recent albums"
 msgstr ""
 
-#: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:96 src/tray_icon.rs:191
+#: src/library/sidebar/rows.rs:8 src/library/staging_view/actions.rs:88
+#: src/library/staging_view/layout.rs:195
+#: src/library/window_layout/responsive.rs:83 src/settings_window/library.rs:96
+#: src/tray_icon.rs:191
 msgid "Library"
 msgstr ""
 
@@ -6340,25 +6349,25 @@ msgstr ""
 msgid "In {path}"
 msgstr ""
 
-#: src/library/source_loading.rs:51 src/library/upload_picker.rs:35
+#: src/library/source_loading.rs:47 src/library/upload_picker.rs:35
 msgid "Upload to album"
 msgstr ""
 
-#: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
+#: src/library/source_loading.rs:49 src/library/upload_picker.rs:37
 #: src/library/window_layout.rs:431
 msgid "Upload to library"
 msgstr ""
 
-#: src/library/source_loading.rs:248
+#: src/library/source_loading.rs:244
 msgid "Search is unavailable while offline."
 msgstr ""
 
-#: src/library/source_loading.rs:274
+#: src/library/source_loading.rs:270
 msgid ""
 "Not available offline. Open while online or make album available offline."
 msgstr ""
 
-#: src/library/source_loading.rs:514
+#: src/library/source_loading/pages.rs:95
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr ""
@@ -6393,39 +6402,52 @@ msgid_plural "Stacked {n} pairs"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/staging_view.rs:45
-msgid "Mimick - Upload"
+#: src/library/staging_view.rs:64 src/library/staging_view/layout.rs:51
+msgid "Upload to Immich"
 msgstr ""
 
-#: src/library/staging_view.rs:154
-msgid "Upload selected files to library"
-msgstr ""
-
-#: src/library/staging_view.rs:159
-msgid "Upload selected files to an album"
-msgstr ""
-
-#: src/library/staging_view.rs:164
-msgid "Select all / Deselect all"
-msgstr ""
-
-#: src/library/staging_view.rs:209
+#: src/library/staging_view/actions.rs:67
 msgid "Deselect all"
 msgstr ""
 
-#: src/library/staging_view.rs:230
+#: src/library/staging_view/actions.rs:143
+msgid "No supported media files to add"
+msgstr ""
+
+#: src/library/staging_view/actions.rs:145
+msgid "Already staged for upload"
+msgstr ""
+
+#: src/library/staging_view/actions.rs:149
 #, rust-format
-msgid "{n} file staged"
-msgid_plural "{n} files staged"
+msgid "Added {n} file ({skipped} unsupported skipped)"
+msgid_plural "Added {n} files ({skipped} unsupported skipped)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/staging_view.rs:236
-#, rust-format
-msgid "{selected} of {n} selected"
-msgid_plural "{selected} of {n} selected"
-msgstr[0] ""
-msgstr[1] ""
+#: src/library/staging_view/actions.rs:166
+msgid "Add Files to Upload"
+msgstr ""
+
+#: src/library/staging_view/actions.rs:221
+msgid "Choose Destination Album"
+msgstr ""
+
+#: src/library/staging_view/actions.rs:237
+msgid "Optional location for staged uploads"
+msgstr ""
+
+#: src/library/staging_view/actions.rs:343
+msgid "Open in External App"
+msgstr ""
+
+#: src/library/staging_view/actions.rs:350
+msgid "Remove from Upload"
+msgstr ""
+
+#: src/library/staging_view/actions.rs:359
+msgid "Deselect"
+msgstr ""
 
 #: src/library/staging_view/album_picker.rs:28
 msgid "Upload to Album"
@@ -6464,6 +6486,172 @@ msgid "{n} file queued, {skipped} skipped (hash or path errors)."
 msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/library/staging_view/layout.rs:59 src/library/staging_view/layout.rs:151
+msgid "Add Files…"
+msgstr ""
+
+#: src/library/staging_view/layout.rs:63
+msgid "Select files"
+msgstr ""
+
+#: src/library/staging_view/layout.rs:72
+msgid "Remove selected from upload"
+msgstr ""
+
+#: src/library/staging_view/layout.rs:104
+msgid "Server offline — uploads will queue until reconnected"
+msgstr ""
+
+#: src/library/staging_view/layout.rs:157
+msgid "No Files Staged"
+msgstr ""
+
+#: src/library/staging_view/layout.rs:159
+msgid "Drop photos or videos here, or choose files to upload."
+msgstr ""
+
+#: src/library/staging_view/layout.rs:168
+msgid "Add More Files…"
+msgstr ""
+
+#: src/library/staging_view/layout.rs:185
+msgid "Uploads Queued"
+msgstr ""
+
+#: src/library/staging_view/layout.rs:186
+msgid "Progress is visible in the queue inspector."
+msgstr ""
+
+#: src/library/staging_view/layout.rs:196
+msgid "Choose destination album"
+msgstr ""
+
+#: src/library/staging_view/layout.rs:197
+msgid "Upload to Library (no album)"
+msgstr ""
+
+#: src/library/staging_view/layout.rs:202
+msgid "Tag staged uploads with a specific location"
+msgstr ""
+
+#: src/library/staging_view/layout.rs:203
+msgid "Clear upload location"
+msgstr ""
+
+#: src/library/staging_view/model_helpers.rs:116
+msgid "No files staged"
+msgstr ""
+
+#: src/library/staging_view/model_helpers.rs:125
+#, rust-format
+msgid "{selected} of {n} selected"
+msgstr ""
+
+#: src/library/staging_view/model_helpers.rs:142
+msgid "Queuing…"
+msgstr ""
+
+#: src/library/staging_view/model_helpers.rs:147
+#, rust-format
+msgid "Upload {n} Selected"
+msgid_plural "Upload {n} Selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/library/staging_view/model_helpers.rs:155
+#, rust-format
+msgid "Upload {n} File"
+msgid_plural "Upload {n} Files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/library/staging_view/model_helpers.rs:180
+#, rust-format
+msgid ""
+"{n} file queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/library/staging_view/model_helpers.rs:188
+#, rust-format
+msgid ""
+"{n} file queued for upload to your library. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to your library. Progress is visible in the "
+"queue inspector."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/library/staging_view/model_helpers.rs:198
+#, rust-format
+msgid "{skipped} file skipped."
+msgid_plural "{skipped} files skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/library/staging_view/model_helpers.rs:212
+msgid "Could not queue selected files for upload"
+msgstr ""
+
+#: src/library/staging_view/model_helpers.rs:217
+#, rust-format
+msgid "Queued {n} file for “{album}”"
+msgid_plural "Queued {n} files for “{album}”"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/library/staging_view/model_helpers.rs:225
+#, rust-format
+msgid "Queued {n} file for upload"
+msgid_plural "Queued {n} files for upload"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/library/staging_view/model_helpers.rs:233
+#, rust-format
+msgid "Queued {n} file ({skipped} skipped)"
+msgid_plural "Queued {n} files ({skipped} skipped)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/library/staging_view/preview.rs:51
+msgid "Select for upload"
+msgstr ""
+
+#: src/library/staging_view/preview.rs:59
+msgid "Remove from upload"
+msgstr ""
+
+#: src/library/staging_view/preview.rs:116
+msgid "Open in External Player"
+msgstr ""
+
+#: src/library/staging_view/preview.rs:122
+msgid "Video File"
+msgstr ""
+
+#: src/library/staging_view/preview.rs:127
+msgid "Preview Unavailable"
+msgstr ""
+
+#: src/library/staging_view/preview.rs:141
+msgid "Previous file"
+msgstr ""
+
+#: src/library/staging_view/preview.rs:145
+msgid "Next file"
+msgstr ""
+
+#: src/library/staging_view/preview.rs:271
+#, rust-format
+msgid "{pos} of {total} · {size}"
+msgstr ""
 
 #: src/library/tags_view.rs:39 src/library/tags_view.rs:284
 msgid "New Tag"
@@ -6987,7 +7175,7 @@ msgid "Folder rules & upload location"
 msgstr ""
 
 #: src/library/window_layout.rs:516
-#: src/settings_window/watch_folders/rules_dialog.rs:401
+#: src/settings_window/watch_folders/rules_dialog.rs:273
 msgid "Sync"
 msgstr ""
 
@@ -7417,12 +7605,12 @@ msgid "Higher is faster but uses more bandwidth."
 msgstr ""
 
 #: src/settings_window/behavior.rs:65
-#: src/settings_window/watch_folders/rules_dialog.rs:476
+#: src/settings_window/watch_folders/rules_dialog.rs:344
 msgid "Upload XMP Sidecars"
 msgstr ""
 
 #: src/settings_window/behavior.rs:66
-#: src/settings_window/watch_folders/rules_dialog.rs:477
+#: src/settings_window/watch_folders/rules_dialog.rs:345
 msgid "Send .xmp edit files along with their photos."
 msgstr ""
 
@@ -7491,7 +7679,7 @@ msgid "New Files Only"
 msgstr ""
 
 #: src/settings_window/behavior.rs:190
-#: src/settings_window/watch_folders/rules_dialog.rs:356
+#: src/settings_window/watch_folders/rules_dialog.rs:228
 msgid "When Mimick Starts, Check"
 msgstr ""
 
@@ -7959,15 +8147,15 @@ msgstr[1] ""
 msgid "last upload {when}"
 msgstr ""
 
-#: src/settings_window/watch_folders.rs:127
+#: src/settings_window/watch_folders.rs:128
 msgid "Upload Target"
 msgstr ""
 
-#: src/settings_window/watch_folders.rs:160
+#: src/settings_window/watch_folders.rs:161
 msgid "Select a library or album upload target"
 msgstr ""
 
-#: src/settings_window/watch_folders.rs:196
+#: src/settings_window/watch_folders.rs:197
 msgid "Remove Folder"
 msgstr ""
 
@@ -7988,130 +8176,130 @@ msgstr ""
 msgid "Select Upload Target"
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:35
-msgid "Rules"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:36
-msgid "Edit folder rules"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:39
-#: src/settings_window/watch_folders/rules_dialog.rs:108
-msgid "Folder Rules"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:182
+#: src/settings_window/watch_folders/location_rows.rs:34
 msgid "Upload Location"
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:185
+#: src/settings_window/watch_folders/location_rows.rs:37
 msgid "Disabled"
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:186
+#: src/settings_window/watch_folders/location_rows.rs:38
 msgid "Current Device Location"
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:187
-#: src/settings_window/watch_folders/rules_dialog.rs:196
+#: src/settings_window/watch_folders/location_rows.rs:39
+#: src/settings_window/watch_folders/location_rows.rs:48
 msgid "Specific Location"
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:192
+#: src/settings_window/watch_folders/location_rows.rs:44
 msgid "Choose…"
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:202
+#: src/settings_window/watch_folders/location_rows.rs:54
 msgid "Overwrite Existing Location"
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:203
+#: src/settings_window/watch_folders/location_rows.rs:55
 msgid "Replace GPS coordinates even when a photo already has a location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:334
-msgid "Uploads new photos and downloads new album photos."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:346
-msgid "Sync Method"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:349
-msgid "Full Sync"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:350
-msgid "Upload Only"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:351
-msgid "Download Only"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:357
-msgid "Which files in this folder are checked at startup."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:383
-msgid "Library uploads can only upload from this folder."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:387
-msgid "Not available for library uploads."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:409
-msgid "Deletions"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:452
-msgid "Delete from Immich Too"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:453
-msgid "Moves the Immich copy to the Immich trash."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:459
-msgid "Delete from This Folder Too"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:460
-msgid "Waiting on a Flatpak trash portal fix."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:470
-msgid "Skip Hidden Files"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:471
-msgid "Names starting with a dot, like .thumbnails"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:493
-msgid "Largest File in MB (empty for no limit)"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:497
-msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:566
+#: src/settings_window/watch_folders/location_rows.rs:184
 msgid "Tag newly added files with this device's location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:567
+#: src/settings_window/watch_folders/location_rows.rs:185
 msgid "Tag uploads from this folder with a chosen location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:568
+#: src/settings_window/watch_folders/location_rows.rs:186
 msgid "Do not automatically tag location for this folder."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:575
+#: src/settings_window/watch_folders/location_rows.rs:193
 msgid "Choose a location on the map"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:33
+msgid "Rules"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:34
+msgid "Edit folder rules"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:37
+#: src/settings_window/watch_folders/rules_dialog.rs:106
+msgid "Folder Rules"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:206
+msgid "Uploads new photos and downloads new album photos."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:218
+msgid "Sync Method"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:221
+msgid "Full Sync"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:222
+msgid "Upload Only"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:223
+msgid "Download Only"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:229
+msgid "Which files in this folder are checked at startup."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:255
+msgid "Library uploads can only upload from this folder."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:259
+msgid "Not available for library uploads."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:281
+msgid "Deletions"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:320
+msgid "Delete from Immich Too"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:321
+msgid "Moves the Immich copy to the Immich trash."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:327
+msgid "Delete from This Folder Too"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:328
+msgid "Waiting on a Flatpak trash portal fix."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:338
+msgid "Skip Hidden Files"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:339
+msgid "Names starting with a dot, like .thumbnails"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:361
+msgid "Largest File in MB (empty for no limit)"
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:365
+msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
 msgstr ""
 
 #: src/settings_window/wiring.rs:65

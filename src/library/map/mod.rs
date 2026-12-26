@@ -8,6 +8,7 @@ mod coords;
 mod layout;
 mod locate;
 mod location_dialog;
+mod location_dialog_widgets;
 mod markers;
 mod minimap;
 mod nearby;

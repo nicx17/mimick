@@ -98,7 +98,7 @@ pub fn load_all_manifests(root: &Path) -> Vec<PinnedAlbumManifest> {
     let mut out = Vec::new();
     for entry in entries.flatten() {
         let path = entry.path();
-        if path.extension().and_then(|e| e.to_str()) != Some("json") {
+        if path.extension().and_then(std::ffi::OsStr::to_str) != Some("json") {
             continue;
         }
         if let Ok(bytes) = std::fs::read(&path)
@@ -149,7 +149,7 @@ fn prune_dir_unreferenced(dir: &Path, kept: &HashSet<String>, extract: fn(&str) 
     };
     for entry in entries.flatten() {
         let path = entry.path();
-        let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+        let Some(name) = path.file_name().and_then(std::ffi::OsStr::to_str) else {
             continue;
         };
         if let Some(id) = extract(name)
@@ -274,7 +274,7 @@ fn sanitize_id(id: &str) -> String {
 fn sanitized_extension(filename: &str) -> String {
     Path::new(filename)
         .extension()
-        .and_then(|e| e.to_str())
+        .and_then(std::ffi::OsStr::to_str)
         .map(|ext| {
             ext.chars()
                 .filter(char::is_ascii_alphanumeric)

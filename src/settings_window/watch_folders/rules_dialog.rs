@@ -10,12 +10,10 @@ use gtk::{Box, Button, Orientation, ScrolledWindow};
 use libadwaita as adw;
 
 use crate::app_context::AppContext;
-use crate::config::{
-    FixedLocation, FolderLocationMode, FolderRules, FolderSyncMethod, StartupCatchupMode,
-};
-use crate::library::{GeoPoint, pick_location};
+use crate::config::{FolderLocationMode, FolderRules, FolderSyncMethod, StartupCatchupMode};
 use crate::watch_path_display::display_watch_path;
 
+use super::location_rows::LocationRows;
 use super::{parent_window, suffix_row};
 
 /// What the rules dialog edits for one folder row.
@@ -166,143 +164,12 @@ struct RulesForm {
     location: LocationRows,
 }
 
-/// Location-tagging rows grouped together so `RulesForm` stays compact.
-struct LocationRows {
-    mode: adw::ComboRow,
-    fixed_row: adw::ActionRow,
-    choose_btn: Button,
-    overwrite: adw::SwitchRow,
-    fixed_location: Rc<RefCell<Option<FixedLocation>>>,
-}
-
-impl LocationRows {
-    fn new(current: &FolderRules) -> Self {
-        let mode_idx = location_mode_index(current.location_mode);
-        let mode = combo_row(
-            &gettext("Upload Location"),
-            &location_mode_description(mode_idx),
-            &[
-                &gettext("Disabled"),
-                &gettext("Current Device Location"),
-                &gettext("Specific Location"),
-            ],
-            mode_idx,
-        );
-        let choose_btn = Button::builder()
-            .label(gettext("Choose…"))
-            .valign(gtk::Align::Center)
-            .build();
-        let fixed_row = adw::ActionRow::builder()
-            .title(gettext("Specific Location"))
-            .subtitle(fixed_location_subtitle(current.fixed_location.as_ref()))
-            .subtitle_lines(2)
-            .build();
-        fixed_row.add_suffix(&choose_btn);
-        let overwrite = switch_row(
-            &gettext("Overwrite Existing Location"),
-            &gettext("Replace GPS coordinates even when a photo already has a location."),
-            2,
-            current.overwrite_existing_location,
-        );
-        overwrite.set_title_lines(1);
-        Self {
-            mode,
-            fixed_row,
-            choose_btn,
-            overwrite,
-            fixed_location: Rc::new(RefCell::new(current.fixed_location.clone())),
-        }
-    }
-
-    fn append_to(&self, content: &Box) {
-        let group = adw::PreferencesGroup::builder()
-            .title(gettext("Location"))
-            .build();
-        group.add(&self.mode);
-        group.add(&self.fixed_row);
-        group.add(&self.overwrite);
-        content.append(&group);
-    }
-
-    fn connect(
-        &self,
-        dialog: &adw::Window,
-        ctx: &Arc<AppContext>,
-        folder_path: &str,
-        save_btn: &Button,
-    ) {
-        self.sync_visibility(save_btn);
-        let (fixed_row, overwrite, fixed_loc, save) = (
-            self.fixed_row.clone(),
-            self.overwrite.clone(),
-            self.fixed_location.clone(),
-            save_btn.clone(),
-        );
-        self.mode.connect_selected_notify(move |row| {
-            let idx = row.selected();
-            row.set_subtitle(&location_mode_description(idx));
-            fixed_row.set_visible(idx == 2);
-            overwrite.set_visible(idx != 0);
-            save.set_sensitive(idx != 2 || fixed_loc.borrow().is_some());
-        });
-        self.connect_choose_button(dialog, ctx, folder_path, save_btn);
-    }
-
-    fn sync_visibility(&self, save_btn: &Button) {
-        let idx = self.mode.selected();
-        self.fixed_row.set_visible(idx == 2);
-        self.overwrite.set_visible(idx != 0);
-        save_btn.set_sensitive(idx != 2 || self.fixed_location.borrow().is_some());
-    }
-
-    fn connect_choose_button(
-        &self,
-        dialog: &adw::Window,
-        ctx: &Arc<AppContext>,
-        folder_path: &str,
-        save_btn: &Button,
-    ) {
-        let (ctx, subtitle) = (ctx.clone(), display_watch_path(folder_path));
-        let (fixed_row, fixed_loc, mode, save) = (
-            self.fixed_row.clone(),
-            self.fixed_location.clone(),
-            self.mode.clone(),
-            save_btn.clone(),
-        );
-        self.choose_btn.connect_clicked(clone!(
-            #[weak]
-            dialog,
-            move |_| {
-                let initial = fixed_loc
-                    .borrow()
-                    .as_ref()
-                    .and_then(|loc| GeoPoint::new(loc.latitude, loc.longitude));
-                let cfg = ctx.config.read().data.clone();
-                let (fixed_row, fixed_loc, mode, save) = (
-                    fixed_row.clone(),
-                    fixed_loc.clone(),
-                    mode.clone(),
-                    save.clone(),
-                );
-                pick_location(
-                    &dialog,
-                    ctx.api_client.clone(),
-                    &cfg,
-                    &subtitle,
-                    initial,
-                    Rc::new(move |point, label| {
-                        let updated = FixedLocation::new(point.lat, point.lon, label);
-                        fixed_row.set_subtitle(&fixed_location_subtitle(updated.as_ref()));
-                        *fixed_loc.borrow_mut() = updated;
-                        save.set_sensitive(mode.selected() != 2 || fixed_loc.borrow().is_some());
-                    }),
-                );
-            }
-        ));
-    }
-}
-
-fn switch_row(title: &str, subtitle: &str, subtitle_lines: i32, active: bool) -> adw::SwitchRow {
+pub(super) fn switch_row(
+    title: &str,
+    subtitle: &str,
+    subtitle_lines: i32,
+    active: bool,
+) -> adw::SwitchRow {
     adw::SwitchRow::builder()
         .title(title)
         .subtitle(subtitle)
@@ -312,7 +179,12 @@ fn switch_row(title: &str, subtitle: &str, subtitle_lines: i32, active: bool) ->
         .build()
 }
 
-fn combo_row(title: &str, subtitle: &str, items: &[&str], selected: u32) -> adw::ComboRow {
+pub(super) fn combo_row(
+    title: &str,
+    subtitle: &str,
+    items: &[&str],
+    selected: u32,
+) -> adw::ComboRow {
     let row = adw::ComboRow::builder()
         .title(title)
         .subtitle(subtitle)
@@ -426,11 +298,7 @@ impl RulesForm {
     /// Rules from the form. Album-to-folder mirroring keeps its stored value while
     /// its switch is forced off.
     fn rules(&self, previous: &FolderRules) -> FolderRules {
-        let fixed_location = self.location.fixed_location.borrow().clone();
-        let location_mode = match location_mode_from_index(self.location.mode.selected()) {
-            FolderLocationMode::Fixed if fixed_location.is_none() => FolderLocationMode::Disabled,
-            other => other,
-        };
+        let (location_mode, fixed_location, overwrite_existing_location) = self.location.values();
         FolderRules {
             ignore_hidden: self.ignore_hidden.is_active(),
             max_file_size_mb: parse_max_size(&self.max_size_entry.text()),
@@ -442,7 +310,7 @@ impl RulesForm {
             include_xmp_sidecar: Some(self.include_xmp.is_active()),
             location_mode,
             fixed_location,
-            overwrite_existing_location: self.location.overwrite.is_active(),
+            overwrite_existing_location,
         }
     }
 }
@@ -543,35 +411,4 @@ pub(super) fn parse_extensions(text: &str) -> Vec<String> {
         .map(|part| part.trim().trim_start_matches('.').to_ascii_lowercase())
         .filter(|part| !part.is_empty())
         .collect()
-}
-
-fn location_mode_index(mode: FolderLocationMode) -> u32 {
-    match mode {
-        FolderLocationMode::Disabled => 0,
-        FolderLocationMode::Device => 1,
-        FolderLocationMode::Fixed => 2,
-    }
-}
-
-fn location_mode_from_index(index: u32) -> FolderLocationMode {
-    match index {
-        1 => FolderLocationMode::Device,
-        2 => FolderLocationMode::Fixed,
-        _ => FolderLocationMode::Disabled,
-    }
-}
-
-fn location_mode_description(index: u32) -> String {
-    match index {
-        1 => gettext("Tag newly added files with this device's location."),
-        2 => gettext("Tag uploads from this folder with a chosen location."),
-        _ => gettext("Do not automatically tag location for this folder."),
-    }
-}
-
-fn fixed_location_subtitle(location: Option<&FixedLocation>) -> String {
-    match location {
-        Some(loc) => loc.display(),
-        None => gettext("Choose a location on the map"),
-    }
 }

@@ -22,6 +22,7 @@ use crate::watch_path_display::{display_watch_path, watch_path_subtitle};
 use super::{FolderRowData, WatchPathEntry, default_album_label, library_album_label};
 
 mod album_picker;
+mod location_rows;
 mod rules_dialog;
 use album_picker::PickerTarget;
 pub(crate) use rules_dialog::{RulesTarget, show_folder_rules_dialog};

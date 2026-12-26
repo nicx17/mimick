@@ -8,13 +8,7 @@ use gtk::prelude::*;
 use crate::api_client::{LibraryAsset, MetadataSearchFilters, SortOrder};
 use crate::library::album_assets;
 use crate::library::album_link::refresh_album_link_row;
-use crate::library::content_state::{
-    linked_entry_path_for_album, local_to_library_asset, merge_album_unified_page,
-    merge_unified_page, reload_sidebar, sync_content_state, update_footer,
-};
-use crate::library::local_source::{
-    enumerate_local, enumerate_local_for_entry, filter_by_filename,
-};
+use crate::library::content_state::{reload_sidebar, update_footer};
 use crate::library::state::{AssetIds, LargeFilesFilter, LibrarySource, Location};
 use crate::library::{
     LARGE_FILES_LIMIT, LibraryWindowUi, MAP_AREA_PAGE_SIZE, PAGE_SIZE, archive, folders_view,
@@ -22,7 +16,9 @@ use crate::library::{
 };
 
 mod explore;
+mod pages;
 pub(super) use explore::load_explore_landing;
+pub(super) use pages::{apply_page_result, fetch_local_page, fetch_unified_page};
 
 pub(super) fn apply_source_ui_state(ui: &LibraryWindowUi, source: &LibrarySource) {
     let is_local = matches!(
@@ -434,114 +430,4 @@ pub(super) fn remote_filters(
         }
     };
     Some(MetadataSearchFilters { order, ..base })
-}
-
-/// Local enumeration is bounded, so local sources return everything as one page.
-pub(super) async fn fetch_local_page(
-    ui: &Rc<LibraryWindowUi>,
-    source: LibrarySource,
-    page: u32,
-    order: Option<SortOrder>,
-) -> PageResult {
-    if page > 1 {
-        return Ok((Vec::new(), false));
-    }
-    let locals = match source {
-        LibrarySource::LocalAll => enumerate_local(ui.ctx.clone()).await,
-        LibrarySource::LocalSearch { query } => {
-            filter_by_filename(enumerate_local(ui.ctx.clone()).await, &query)
-        }
-        LibrarySource::AlbumLocal { name, .. } => match linked_entry_path_for_album(ui, &name) {
-            Some(path) => enumerate_local_for_entry(ui.ctx.clone(), path).await,
-            None => Vec::new(),
-        },
-        other => unreachable!("{other:?} is not a local page source"),
-    };
-    let mut assets: Vec<LibraryAsset> = locals.into_iter().map(local_to_library_asset).collect();
-    if order == Some(SortOrder::Asc) {
-        assets.sort_by(|a, b| a.created_at.cmp(&b.created_at));
-    }
-    Ok((assets, false))
-}
-
-/// Remote assets overlayed with local sync state.
-pub(super) async fn fetch_unified_page(
-    ui: &Rc<LibraryWindowUi>,
-    source: LibrarySource,
-    page: u32,
-    order: Option<SortOrder>,
-) -> PageResult {
-    let api = &ui.ctx.api_client;
-    match source {
-        LibrarySource::Unified => {
-            let remote = api
-                .search_metadata_with_filters(
-                    &remote_filters(&LibrarySource::AllAssets, order).unwrap_or_default(),
-                    page,
-                    PAGE_SIZE,
-                )
-                .await;
-            merge_unified_page(remote, page, ui, None).await
-        }
-        LibrarySource::UnifiedSearch { query } => {
-            let remote = api.search_metadata(&query, page, PAGE_SIZE, order).await;
-            merge_unified_page(remote, page, ui, Some(&query)).await
-        }
-        LibrarySource::AlbumUnified { id, name } => {
-            let remote = api.fetch_album_assets(&id, page, PAGE_SIZE, order).await;
-            merge_album_unified_page(remote, page, ui, &name).await
-        }
-        other => unreachable!("{other:?} is not a unified page source"),
-    }
-}
-
-pub(super) fn apply_page_result(
-    ui: &Rc<LibraryWindowUi>,
-    generation: u64,
-    append: bool,
-    result: PageResult,
-) {
-    let (items, has_more) = match result {
-        Ok(page) => page,
-        Err(err) => {
-            let current = {
-                let mut state = ui.ctx.library_state.lock();
-                state.mark_error(generation, err.clone());
-                state.generation == generation
-            };
-            if current && !append && !navigation::on_page(ui) {
-                let message = fill(
-                    gettext("Could not load library assets: {err}"),
-                    &[("err", &err.to_string())],
-                );
-                source_header::set_status(ui, "error", Some(&message));
-                ui.content_stack.set_visible_child_name("grid");
-            }
-            return;
-        }
-    };
-    {
-        let mut state = ui.ctx.library_state.lock();
-        let applied = if append {
-            state.append_assets_with_more(generation, items, has_more)
-        } else {
-            state.replace_assets_with_more(generation, items, has_more)
-        };
-        if !applied {
-            return;
-        }
-        if append {
-            ui.grid
-                .model
-                .extend(&ui.ctx, &state.assets, &state.sort_mode);
-        } else {
-            ui.grid
-                .model
-                .reset(&ui.ctx, &state.assets, &state.sort_mode);
-        }
-    }
-    // Lock is released before touching GTK widgets so that signal handlers
-    // triggered by the stack transition can safely re-acquire library_state.
-    sync_content_state(ui);
-    reload_sidebar(ui);
 }

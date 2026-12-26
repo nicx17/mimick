@@ -1,37 +1,56 @@
 //! Staging view for files opened via "Open With" or the `--upload` CLI flag.
 //!
-//! Presents externally-provided file paths in a masonry grid with selection
-//! checkboxes and Upload / Upload to Album actions. Reuses the existing
-//! `MasonryCanvas`, `LibraryAssetModel`, `AssetObject`, `ThumbnailCache`,
-//! and `spawn_enqueue` infrastructure.
+//! Presents staged local files in a responsive Libadwaita window with library-like
+//! click-to-preview, toggleable selection mode, file-size badges, album & optional
+//! location pickers, drag-and-drop overlay, and a post-upload completion state.
 
-use crate::i18n::{fill, plural_n};
-use gettextrs::{gettext, ngettext};
-use std::cell::Cell;
+use gettextrs::gettext;
+use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use glib::clone;
 use gtk::prelude::*;
+use libadwaita as adw;
 use libadwaita::prelude::*;
 
 use crate::app_context::AppContext;
-use crate::library::asset_object::AssetObject;
-use crate::library::masonry::build_grid_view;
+use crate::config::FixedLocation;
 use crate::library::style;
-use crate::library::upload_picker;
-use crate::media_kinds;
 
+mod actions;
 mod album_picker;
+mod layout;
+mod model_helpers;
+mod preview;
+
 pub(crate) use album_picker::show_album_picker;
+
+use actions::{
+    append_paths, open_add_files_dialog, pick_destination_album, pick_staging_location,
+    remove_selected, run_upload, show_tile_menu, sync_ui_state, toggle_select_all,
+};
+use layout::{ContentParts, FooterParts, HeaderParts, build_content, build_footer, build_header};
+use preview::present_preview;
+
+struct StagingUi {
+    pub window: adw::ApplicationWindow,
+    pub ctx: Arc<AppContext>,
+    pub header: HeaderParts,
+    pub content: ContentParts,
+    pub footer: FooterParts,
+    pub narrow: Rc<Cell<bool>>,
+    pub target_album: RefCell<Option<(String, String)>>,
+    pub target_location: RefCell<Option<FixedLocation>>,
+    pub uploading: Cell<bool>,
+}
 
 /// Build and present the staging window populated with the given file paths.
 ///
 /// When `auto_upload` is true (the `--upload` Desktop Action), an album
 /// picker dialog is presented immediately after the window opens.
 pub fn build_staging_window(
-    app: &libadwaita::Application,
+    app: &adw::Application,
     ctx: Arc<AppContext>,
     files: Vec<PathBuf>,
     auto_upload: bool,
@@ -40,393 +59,267 @@ pub fn build_staging_window(
     style::ensure_registered();
     crate::library::register_app_icons();
 
-    let window = libadwaita::ApplicationWindow::builder()
+    let window = adw::ApplicationWindow::builder()
         .application(app)
-        .title(gettext("Mimick - Upload"))
+        .title(gettext("Upload to Immich"))
         .name("mimick-staging-window")
-        .default_width(960)
+        .default_width(920)
         .default_height(640)
         .width_request(360)
-        .height_request(400)
+        .height_request(420)
         .build();
 
-    let (upload_btn, upload_album_btn, select_all_btn, grid, status_label) =
-        build_staging_ui(&window, &ctx, &files);
-    setup_narrow_breakpoint(&window, &grid);
-
-    let file_count = grid.model.n_items();
-    let files_rc = Rc::new(files);
-    let selection = grid.selection.clone();
-
-    connect_select_all(&select_all_btn, &selection, &status_label, file_count);
-    connect_selection_tracking(&selection, &status_label);
-    connect_upload_buttons(
-        &upload_btn,
-        &upload_album_btn,
-        &ctx,
-        &selection,
-        &files_rc,
-        &window,
-    );
-
-    connect_staging_drop_target(&window, &grid.model, &status_label);
-    present_staging_window(window, ctx, &files_rc, &selection, auto_upload, startup_id);
+    let ui = build_ui(&window, ctx);
+    connect_all(&ui);
+    append_paths(&ui, files, true);
+    present_window(&ui, auto_upload, startup_id);
 }
 
-fn present_staging_window(
-    window: libadwaita::ApplicationWindow,
-    ctx: Arc<AppContext>,
-    files_rc: &Rc<Vec<PathBuf>>,
-    selection: &gtk::MultiSelection,
-    auto_upload: bool,
-    startup_id: Option<&str>,
-) {
-    if let Some(id) = startup_id {
-        window.set_startup_id(id);
-    }
-    window.present();
-    if auto_upload {
-        let all_paths = files_rc.to_vec();
-        selection.select_all();
-        glib::idle_add_local_once(clone!(
-            #[strong]
-            window,
-            #[strong]
-            ctx,
-            move || show_album_picker(window, ctx, all_paths)
-        ));
-    }
-}
-
-/// Build header, grid, toolbar, status bar and return the interactive widgets.
-fn build_staging_ui(
-    window: &libadwaita::ApplicationWindow,
-    ctx: &Arc<AppContext>,
-    files: &[PathBuf],
-) -> (
-    gtk::Button,
-    gtk::Button,
-    gtk::Button,
-    crate::library::masonry::grid_view::GridViewParts,
-    gtk::Label,
-) {
-    let (header, upload_btn, upload_album_btn, select_all_btn) = build_staging_header();
-    let toolbar = libadwaita::ToolbarView::builder().build();
-    toolbar.add_top_bar(&header);
-
-    let select_toggle = gtk::ToggleButton::builder().active(true).build();
+fn build_ui(window: &adw::ApplicationWindow, ctx: Arc<AppContext>) -> Rc<StagingUi> {
     let narrow = Rc::new(Cell::new(false));
-    let grid = build_grid_view(ctx.clone(), select_toggle.clone(), narrow.clone());
-    grid.canvas.set_select_mode(true);
-    grid.model.reset_with_objects(build_staging_assets(files));
+    let header = build_header();
+    let content = build_content(&ctx, &header.select_toggle, narrow.clone());
+    let footer = build_footer();
 
-    let status_label = gtk::Label::builder()
-        .halign(gtk::Align::Start)
-        .hexpand(true)
-        .margin_start(12)
-        .margin_end(12)
-        .margin_top(4)
-        .margin_bottom(4)
-        .build();
-    status_label.set_text(&status_text(0, grid.model.n_items()));
-
-    toolbar.set_content(Some(&grid.scrolled));
-    toolbar.add_bottom_bar(&status_label);
+    let toolbar = adw::ToolbarView::builder().content(&content.toasts).build();
+    toolbar.add_top_bar(&header.bar);
+    toolbar.add_bottom_bar(&footer.root);
     window.set_content(Some(&toolbar));
 
-    (
-        upload_btn,
-        upload_album_btn,
-        select_all_btn,
-        grid,
-        status_label,
-    )
+    Rc::new(StagingUi {
+        window: window.clone(),
+        ctx,
+        header,
+        content,
+        footer,
+        narrow,
+        target_album: RefCell::new(None),
+        target_location: RefCell::new(None),
+        uploading: Cell::new(false),
+    })
 }
 
-/// Build the staging header bar with upload, album, and select-all buttons.
-fn build_staging_header() -> (libadwaita::HeaderBar, gtk::Button, gtk::Button, gtk::Button) {
-    let header = libadwaita::HeaderBar::builder()
-        .show_start_title_buttons(true)
-        .show_end_title_buttons(true)
-        .build();
-    let upload_btn = gtk::Button::builder()
-        .label(gettext("Upload"))
-        .tooltip_text(gettext("Upload selected files to library"))
-        .css_classes(["suggested-action", "mimick-pressable"])
-        .build();
-    let album_btn = gtk::Button::builder()
-        .label(gettext("Album"))
-        .tooltip_text(gettext("Upload selected files to an album"))
-        .css_classes(["mimick-pressable"])
-        .build();
-    let select_btn = gtk::Button::builder()
-        .icon_name("edit-select-all-symbolic")
-        .tooltip_text(gettext("Select all / Deselect all"))
-        .css_classes(["mimick-pressable"])
-        .build();
-    header.pack_start(&upload_btn);
-    header.pack_start(&album_btn);
-    header.pack_end(&select_btn);
-    (header, upload_btn, album_btn, select_btn)
+fn connect_all(ui: &Rc<StagingUi>) {
+    setup_narrow_breakpoint(ui);
+    connect_header_buttons(ui);
+    connect_footer_buttons(ui);
+    connect_grid_interactions(ui);
+    connect_drop_target(ui);
+    connect_shortcuts(ui);
+    connect_offline_banner(ui);
 }
 
-/// Install a 600sp breakpoint to toggle narrow grid layout.
-fn setup_narrow_breakpoint(
-    window: &libadwaita::ApplicationWindow,
-    grid: &crate::library::masonry::grid_view::GridViewParts,
-) {
-    let bp = libadwaita::Breakpoint::new(
-        libadwaita::BreakpointCondition::parse("max-width: 600sp")
-            .expect("valid breakpoint condition"),
+fn present_window(ui: &Rc<StagingUi>, auto_upload: bool, startup_id: Option<&str>) {
+    if let Some(id) = startup_id {
+        ui.window.set_startup_id(id);
+    }
+    ui.window.present();
+    if auto_upload && ui.content.grid.model.n_items() > 0 {
+        let ui_auto = ui.clone();
+        glib::idle_add_local_once(move || pick_destination_album(&ui_auto));
+    }
+}
+
+/// Adapt grid density and footer orientation at the 600sp narrow breakpoint (360×720 phones).
+fn setup_narrow_breakpoint(ui: &Rc<StagingUi>) {
+    let bp = adw::Breakpoint::new(
+        adw::BreakpointCondition::parse("max-width: 600sp").expect("valid breakpoint condition"),
     );
-    let c1 = grid.canvas.clone();
-    bp.connect_apply(move |_| c1.set_narrow(true));
-    let c2 = grid.canvas.clone();
-    bp.connect_unapply(move |_| c2.set_narrow(false));
-    window.add_breakpoint(bp);
-}
-
-fn connect_select_all(
-    btn: &gtk::Button,
-    selection: &gtk::MultiSelection,
-    status_label: &gtk::Label,
-    file_count: u32,
-) {
-    let sel = selection.clone();
-    let lbl = status_label.clone();
-    let n = file_count;
-    let all_selected = Rc::new(Cell::new(false));
-    btn.connect_clicked(move |btn| {
-        if all_selected.get() {
-            sel.unselect_all();
-            btn.set_icon_name("edit-select-all-symbolic");
-            btn.set_tooltip_text(Some(&gettext("Select all")));
-            all_selected.set(false);
-            lbl.set_text(&status_text(0, n));
-        } else {
-            sel.select_all();
-            btn.set_icon_name("edit-clear-all-symbolic");
-            btn.set_tooltip_text(Some(&gettext("Deselect all")));
-            all_selected.set(true);
-            lbl.set_text(&status_text(n, n));
+    let ui_apply = Rc::downgrade(ui);
+    bp.connect_apply(move |_| {
+        if let Some(ui) = ui_apply.upgrade() {
+            apply_narrow(&ui, true);
         }
     });
-}
-
-fn connect_selection_tracking(selection: &gtk::MultiSelection, status_label: &gtk::Label) {
-    let sel = selection.clone();
-    let lbl = status_label.clone();
-    sel.connect_selection_changed(move |sel, _, _| {
-        let total = sel.n_items();
-        let selected = count_selected(sel);
-        lbl.set_text(&status_text(selected, total));
+    let ui_unapply = Rc::downgrade(ui);
+    bp.connect_unapply(move |_| {
+        if let Some(ui) = ui_unapply.upgrade() {
+            apply_narrow(&ui, false);
+        }
     });
+    ui.window.add_breakpoint(bp);
 }
 
-/// Format the status bar text for selected/total counts.
-fn status_text(selected: u32, total: u32) -> String {
-    if selected == 0 {
-        fill(
-            ngettext("{n} file staged", "{n} files staged", plural_n(total)),
-            &[("n", &total.to_string())],
-        )
+fn apply_narrow(ui: &StagingUi, is_narrow: bool) {
+    ui.narrow.set(is_narrow);
+    ui.content.grid.canvas.set_narrow(is_narrow);
+    let orientation = if is_narrow {
+        gtk::Orientation::Vertical
     } else {
-        fill(
-            ngettext(
-                "{selected} of {n} selected",
-                "{selected} of {n} selected",
-                plural_n(total),
-            ),
-            &[
-                ("selected", &selected.to_string()),
-                ("n", &total.to_string()),
-            ],
-        )
-    }
+        gtk::Orientation::Horizontal
+    };
+    ui.footer.root.set_orientation(orientation);
+    ui.footer.upload_btn.set_hexpand(is_narrow);
 }
 
-/// Wire both upload buttons; they share identical clone setup, differing only in action.
-fn connect_upload_buttons(
-    upload_btn: &gtk::Button,
-    album_btn: &gtk::Button,
-    ctx: &Arc<AppContext>,
-    selection: &gtk::MultiSelection,
-    files_rc: &Rc<Vec<PathBuf>>,
-    window: &libadwaita::ApplicationWindow,
-) {
-    let (sel1, files1, ctx1, win1) = (
-        selection.clone(),
-        files_rc.clone(),
-        ctx.clone(),
-        window.clone(),
-    );
-    upload_btn.connect_clicked(move |_| {
-        let paths = selected_paths(&sel1, &files1);
-        if paths.is_empty() {
-            return;
+fn connect_header_buttons(ui: &Rc<StagingUi>) {
+    let ui_add = ui.clone();
+    ui.header
+        .add_btn
+        .connect_clicked(move |_| open_add_files_dialog(&ui_add));
+    let ui_empty = ui.clone();
+    ui.content
+        .empty_add_btn
+        .connect_clicked(move |_| open_add_files_dialog(&ui_empty));
+    let ui_done_add = ui.clone();
+    ui.content
+        .done_add_btn
+        .connect_clicked(move |_| open_add_files_dialog(&ui_done_add));
+    let win_close = ui.window.clone();
+    ui.content
+        .done_close_btn
+        .connect_clicked(move |_| win_close.close());
+
+    let ui_sel = ui.clone();
+    ui.header.select_toggle.connect_toggled(move |toggle| {
+        if !toggle.is_active() {
+            ui_sel.content.grid.selection.unselect_all();
         }
-        let w = win1.clone();
-        upload_picker::spawn_enqueue_with_callback(
-            ctx1.clone(),
-            None,
-            paths,
-            move |queued, skipped| album_picker::show_upload_result(&w, queued, skipped),
-        );
+        sync_ui_state(&ui_sel);
+    });
+    let ui_all = ui.clone();
+    ui.header
+        .select_all_btn
+        .connect_clicked(move |_| toggle_select_all(&ui_all));
+    let ui_rm = ui.clone();
+    ui.header
+        .remove_btn
+        .connect_clicked(move |_| remove_selected(&ui_rm));
+}
+
+fn connect_footer_buttons(ui: &Rc<StagingUi>) {
+    let ui_alb = ui.clone();
+    ui.footer
+        .album_btn
+        .connect_clicked(move |_| pick_destination_album(&ui_alb));
+    let ui_alb_clr = ui.clone();
+    ui.footer.album_clear_btn.connect_clicked(move |_| {
+        *ui_alb_clr.target_album.borrow_mut() = None;
+        sync_ui_state(&ui_alb_clr);
     });
 
-    let (sel2, files2, ctx2, win2) = (
-        selection.clone(),
-        files_rc.clone(),
-        ctx.clone(),
-        window.clone(),
-    );
-    album_btn.connect_clicked(move |_| {
-        let paths = selected_paths(&sel2, &files2);
-        if paths.is_empty() {
-            return;
-        }
-        show_album_picker(win2.clone(), ctx2.clone(), paths);
+    let ui_loc = ui.clone();
+    ui.footer
+        .location_btn
+        .connect_clicked(move |_| pick_staging_location(&ui_loc));
+    let ui_loc_clr = ui.clone();
+    ui.footer.location_clear_btn.connect_clicked(move |_| {
+        *ui_loc_clr.target_location.borrow_mut() = None;
+        sync_ui_state(&ui_loc_clr);
     });
+
+    let ui_up = ui.clone();
+    ui.footer
+        .upload_btn
+        .connect_clicked(move |_| run_upload(&ui_up));
 }
 
-/// Build `AssetObject` entries from local file paths for the staging grid.
-fn build_staging_assets(files: &[PathBuf]) -> Vec<AssetObject> {
-    files
-        .iter()
-        .filter(|path| media_kinds::is_supported_path(path))
-        .filter_map(|path| {
-            let filename = path.file_name()?.to_string_lossy().to_string();
-            let mime = media_kinds::mime_for_path(path);
-            let kind = media_kinds::asset_kind(mime);
-            let asset_type = match kind {
-                media_kinds::AssetKind::Image => "IMAGE",
-                media_kinds::AssetKind::Video => "VIDEO",
-            };
-            let id = format!("local::{}", path.display());
-            let mtime_str = std::fs::metadata(path)
-                .ok()
-                .and_then(|m| m.modified().ok())
-                .map(systemtime_to_iso)
-                .unwrap_or_default();
+fn connect_grid_interactions(ui: &Rc<StagingUi>) {
+    let ui_sel = ui.clone();
+    ui.content
+        .grid
+        .selection
+        .connect_selection_changed(move |_, _, _| sync_ui_state(&ui_sel));
 
-            Some(AssetObject::new_local(
-                &id,
-                &filename,
-                mime,
-                &mtime_str,
-                asset_type,
-                &path.to_string_lossy(),
-            ))
-        })
-        .collect()
+    let ui_act = ui.clone();
+    ui.content
+        .grid
+        .canvas
+        .set_activate_handler(move |idx| present_preview(&ui_act, idx));
+
+    let ui_ctx = ui.clone();
+    *ui.content.grid.context_menu_handler.borrow_mut() = Some(Box::new(move |idx, x, y| {
+        show_tile_menu(&ui_ctx, idx, x, y)
+    }));
 }
 
-/// Format a `SystemTime` as an ISO 8601 string in the local timezone.
-fn systemtime_to_iso(t: std::time::SystemTime) -> String {
-    use chrono::{DateTime, Local};
-    let dt: DateTime<Local> = t.into();
-    dt.to_rfc3339()
-}
-
-/// Count the number of selected items in a `MultiSelection`.
-fn count_selected(sel: &gtk::MultiSelection) -> u32 {
-    let bs = sel.selection();
-    let mut count = 0u32;
-    let n = bs.size();
-    for i in 0..n {
-        if bs.nth(i as u32) != gtk::INVALID_LIST_POSITION {
-            count += 1;
-        }
-    }
-    // Fallback: iterate all items
-    if count == 0 && n > 0 {
-        count = n as u32;
-    }
-    count
-}
-
-/// Collect file paths for the selected items, or all items if none selected.
-fn selected_paths(sel: &gtk::MultiSelection, files: &[PathBuf]) -> Vec<PathBuf> {
-    let bs = sel.selection();
-    let total = sel.n_items();
-    let mut paths = Vec::new();
-
-    // Collect indices of selected items.
-    let mut selected_indices = Vec::new();
-    let n_ranges = bs.size();
-    if n_ranges > 0 {
-        for i in 0..total {
-            if sel.is_selected(i) {
-                selected_indices.push(i as usize);
-            }
-        }
-    }
-
-    if selected_indices.is_empty() {
-        // Nothing explicitly selected -- upload all.
-        return files
-            .iter()
-            .filter(|p| media_kinds::is_supported_path(p))
-            .cloned()
-            .collect();
-    }
-
-    for idx in selected_indices {
-        if let Some(item) = sel.item(idx as u32).and_downcast::<AssetObject>() {
-            let local_path = item.property::<String>("local-path");
-            if !local_path.is_empty() {
-                paths.push(PathBuf::from(local_path));
-            }
-        }
-    }
-    paths
-}
-
-/// Attach a `DropTarget` to the staging window for appending additional files.
-fn connect_staging_drop_target(
-    window: &libadwaita::ApplicationWindow,
-    model: &crate::library::asset_model::LibraryAssetModel,
-    status_label: &gtk::Label,
-) {
-    use std::collections::HashSet;
+fn connect_drop_target(ui: &Rc<StagingUi>) {
     let drop_target = gtk::DropTarget::new(
         gtk::gdk::FileList::static_type(),
         gtk::gdk::DragAction::COPY,
     );
-    let model = model.clone();
-    let label = status_label.clone();
-    drop_target.connect_drop(move |_target, value, _x, _y| {
+    let overlay_in = ui.content.drop_overlay.clone();
+    drop_target.connect_enter(move |target, _, _| {
+        if target.current_drop().is_some_and(|d| d.drag().is_some()) {
+            return gtk::gdk::DragAction::empty();
+        }
+        overlay_in.set_reveal_child(true);
+        gtk::gdk::DragAction::COPY
+    });
+    let overlay_out = ui.content.drop_overlay.clone();
+    drop_target.connect_leave(move |_| overlay_out.set_reveal_child(false));
+
+    let ui_drop = ui.clone();
+    drop_target.connect_drop(move |target, value, _, _| {
+        ui_drop.content.drop_overlay.set_reveal_child(false);
+        if target.current_drop().is_some_and(|d| d.drag().is_some()) {
+            return false;
+        }
         let Ok(file_list) = value.get::<gtk::gdk::FileList>() else {
             return false;
         };
-        let mut existing: HashSet<String> = HashSet::new();
-        for i in 0..model.n_items() {
-            if let Some(obj) = model.item(i).and_downcast::<AssetObject>() {
-                let lp = obj.property::<String>("local-path");
-                if !lp.is_empty() {
-                    existing.insert(lp);
-                }
-            }
-        }
-        let new_paths: Vec<PathBuf> = file_list
+        let paths: Vec<PathBuf> = file_list
             .files()
             .iter()
             .filter_map(gtk::gio::prelude::FileExt::path)
-            .filter(|p| media_kinds::is_supported_path(p))
-            .filter(|p| !existing.contains(&p.to_string_lossy().to_string()))
             .collect();
-        if !new_paths.is_empty() {
-            model.append_objects(&build_staging_assets(&new_paths));
-            label.set_text(&status_text(0, model.n_items()));
+        if !paths.is_empty() {
+            append_paths(&ui_drop, paths, true);
         }
         true
     });
-    window.add_controller(drop_target);
+    ui.window.add_controller(drop_target);
+}
+
+fn connect_shortcuts(ui: &Rc<StagingUi>) {
+    let keys = gtk::EventControllerKey::new();
+    let ui_keys = ui.clone();
+    keys.connect_key_pressed(move |_, key, _, mods| handle_shortcut(&ui_keys, key, mods));
+    ui.window.add_controller(keys);
+}
+
+fn handle_shortcut(
+    ui: &Rc<StagingUi>,
+    key: gtk::gdk::Key,
+    mods: gtk::gdk::ModifierType,
+) -> glib::Propagation {
+    let ctrl = mods.contains(gtk::gdk::ModifierType::CONTROL_MASK);
+    match key {
+        gtk::gdk::Key::o | gtk::gdk::Key::O if ctrl => open_add_files_dialog(ui),
+        gtk::gdk::Key::a | gtk::gdk::Key::A if ctrl => toggle_select_all(ui),
+        gtk::gdk::Key::Return | gtk::gdk::Key::KP_Enter if ctrl => run_upload(ui),
+        gtk::gdk::Key::Delete | gtk::gdk::Key::BackSpace => remove_selected(ui),
+        gtk::gdk::Key::Escape if ui.header.select_toggle.is_active() => {
+            ui.header.select_toggle.set_active(false);
+        }
+        _ => return glib::Propagation::Proceed,
+    }
+    glib::Propagation::Stop
+}
+
+fn connect_offline_banner(ui: &Rc<StagingUi>) {
+    let mut rx = ui.ctx.offline.subscribe();
+    let banner = ui.content.offline_banner.downgrade();
+    glib::MainContext::default().spawn_local(async move {
+        while rx.changed().await.is_ok() {
+            let Some(banner) = banner.upgrade() else {
+                break;
+            };
+            banner.set_revealed(rx.borrow_and_update().is_offline());
+        }
+    });
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use std::collections::HashSet;
+    use std::path::PathBuf;
+
+    use gtk::prelude::ObjectExt;
+
+    use super::model_helpers::{
+        build_staging_assets, header_subtitle, partition_incoming, upload_button_label,
+    };
 
     #[test]
     fn build_staging_assets_filters_unsupported() {
@@ -437,7 +330,6 @@ mod tests {
             PathBuf::from("/tmp/readme.txt"),
         ];
         let assets = build_staging_assets(&files);
-        // .jpg and .mp4 are supported; .pdf and .txt are not.
         assert_eq!(assets.len(), 2);
         assert_eq!(assets[0].property::<String>("filename"), "photo.jpg");
         assert_eq!(assets[1].property::<String>("filename"), "video.mp4");
@@ -453,5 +345,30 @@ mod tests {
         assert_eq!(assets.len(), 2);
         assert_eq!(assets[0].property::<String>("asset-type"), "IMAGE");
         assert_eq!(assets[1].property::<String>("asset-type"), "VIDEO");
+    }
+
+    #[test]
+    fn partition_incoming_deduplicates_and_counts_unsupported() {
+        let existing: HashSet<String> = ["/tmp/already.jpg".to_string()].into_iter().collect();
+        let incoming = vec![
+            PathBuf::from("/tmp/already.jpg"),
+            PathBuf::from("/tmp/new.jpg"),
+            PathBuf::from("/tmp/new.jpg"),
+            PathBuf::from("/tmp/notes.txt"),
+        ];
+        let (accepted, unsupported, duplicates) = partition_incoming(incoming, &existing);
+        assert_eq!(accepted, vec![PathBuf::from("/tmp/new.jpg")]);
+        assert_eq!(unsupported, 1);
+        assert_eq!(duplicates, 2);
+    }
+
+    #[test]
+    fn subtitle_and_button_labels_reflect_selection_and_state() {
+        assert_eq!(header_subtitle(0, 0, 0), "No files staged");
+        assert_eq!(header_subtitle(0, 3, 0), "3 files");
+        assert_eq!(header_subtitle(2, 5, 0), "2 of 5 selected");
+        assert_eq!(upload_button_label(0, 3, false), "Upload 3 Files");
+        assert_eq!(upload_button_label(2, 5, false), "Upload 2 Selected");
+        assert_eq!(upload_button_label(2, 5, true), "Queuing…");
     }
 }

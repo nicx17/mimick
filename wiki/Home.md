@@ -67,7 +67,7 @@ Mimick is a Linux background app that watches selected folders and syncs photos 
 - Your Immich account: profile picture with cropping and display name editing, editable user preferences, signed-in devices, API keys with Create and Rotate, and a notifications inbox that also reaches the desktop
 - Edit asset info (description, date taken, favorite), favorite, describe, tag, rate, refresh, or change the date and time zone of many photos at once (**Ctrl+A** selects the whole view), rate assets with stars, archive, show an Offline badge on offline external-library files, and move assets to the Immich trash from the library
 - RAW previews and decoding, and every media format Immich supports
-- Drag files in to upload, drag photos out to export, and **Open With Mimick** from your file manager
+- Drag files in to upload, drag photos out to export, and **Open With Mimick** from your file manager into a full upload staging window with local preview, album and optional map location pickers, selection/removal, and file-size badges
 - Works on Linux phones, down to 360 px wide, with a bottom navigation bar
 - Keyboard Shortcuts dialog (**Ctrl+?** or the main menu)
 - Queue inspector with retry actions
