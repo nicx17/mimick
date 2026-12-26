@@ -127,6 +127,10 @@ impl Tiles {
     }
 
     pub fn attach(self: &Rc<Self>, ui: &Rc<LibraryWindowUi>, map: &shumate::SimpleMap) {
+        self.attach_with_api(ui.ctx.api_client.clone(), map);
+    }
+
+    pub fn attach_with_api(self: &Rc<Self>, api: Arc<ImmichApiClient>, map: &shumate::SimpleMap) {
         let mut maps = self.maps.borrow_mut();
         maps.retain(|attached| attached.map.upgrade().is_some());
         if !maps
@@ -144,7 +148,7 @@ impl Tiles {
             Some(_) => self.apply(),
             None => self.reference_placeholder(map),
         }
-        self.ensure_loaded(ui);
+        self.ensure_loaded_with_api(api);
     }
 
     /// libshumate can't position markers without a reference source; this one is never drawn.
@@ -214,12 +218,16 @@ impl Tiles {
     }
 
     fn ensure_loaded(self: &Rc<Self>, ui: &Rc<LibraryWindowUi>) {
+        self.ensure_loaded_with_api(ui.ctx.api_client.clone());
+    }
+
+    fn ensure_loaded_with_api(self: &Rc<Self>, api: Arc<ImmichApiClient>) {
         let style = self.style.get();
         if !self.needs_load() || self.loading.get() == Some(style) {
             return;
         }
         self.loading.set(Some(style));
-        let (tiles, api) = (self.clone(), ui.ctx.api_client.clone());
+        let tiles = self.clone();
         glib::MainContext::default().spawn_local(async move {
             let (sources, reached) = load_sources(&api, style).await;
             if tiles.loading.get() == Some(style) {

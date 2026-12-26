@@ -1,6 +1,89 @@
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
+/// Per-folder automatic upload location tagging mode (disabled by default).
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum FolderLocationMode {
+    /// Do not automatically tag location for uploads from this folder.
+    #[default]
+    Disabled,
+    /// Tag newly added files with the device's current location.
+    Device,
+    /// Tag uploads from this folder with a configured fixed location.
+    Fixed,
+}
+
+/// Specific WGS84 position configured for a watched folder's uploads.
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct FixedLocation {
+    pub latitude: f64,
+    pub longitude: f64,
+    /// Optional reverse-geocoded place label for display.
+    #[serde(default)]
+    pub label: Option<String>,
+}
+
+impl FixedLocation {
+    /// Construct a validated fixed location, returning `None` if coordinates are out of range.
+    pub fn new(latitude: f64, longitude: f64, label: Option<String>) -> Option<Self> {
+        let valid = latitude.is_finite()
+            && longitude.is_finite()
+            && (-90.0..=90.0).contains(&latitude)
+            && (-180.0..=180.0).contains(&longitude);
+        valid.then(|| Self {
+            latitude: normalize_zero(latitude),
+            longitude: normalize_zero(longitude),
+            label: label.filter(|s| !s.trim().is_empty()),
+        })
+    }
+
+    /// True when latitude and longitude are finite and within WGS84 bounds.
+    pub fn is_valid(&self) -> bool {
+        self.latitude.is_finite()
+            && self.longitude.is_finite()
+            && (-90.0..=90.0).contains(&self.latitude)
+            && (-180.0..=180.0).contains(&self.longitude)
+    }
+
+    /// Display text showing the place name when known, or formatted coordinates.
+    pub fn display(&self) -> String {
+        let coords = format!("{:.6}, {:.6}", self.latitude, self.longitude);
+        match self.label.as_deref().filter(|s| !s.trim().is_empty()) {
+            Some(label) => format!("{label} ({coords})"),
+            None => coords,
+        }
+    }
+}
+
+fn normalize_zero(value: f64) -> f64 {
+    if value == 0.0 { 0.0 } else { value }
+}
+
+impl PartialEq for FixedLocation {
+    fn eq(&self, other: &Self) -> bool {
+        normalize_zero(self.latitude).to_bits() == normalize_zero(other.latitude).to_bits()
+            && normalize_zero(self.longitude).to_bits() == normalize_zero(other.longitude).to_bits()
+            && self.label == other.label
+    }
+}
+
+impl Eq for FixedLocation {}
+
+/// Resolved location policy for a watch folder after applying global and scan-type gates.
+#[derive(Debug, Clone, PartialEq)]
+pub enum ResolvedFolderLocation {
+    None,
+    Device {
+        overwrite_existing: bool,
+    },
+    Fixed {
+        latitude: f64,
+        longitude: f64,
+        overwrite_existing: bool,
+    },
+}
+
 /// Defines per-folder filters and guardrails applied before a file is queued for upload.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
 pub struct FolderRules {
@@ -29,6 +112,15 @@ pub struct FolderRules {
     /// `upload_xmp_sidecars` setting; `Some(true/false)` overrides it.
     #[serde(default)]
     pub include_xmp_sidecar: Option<bool>,
+    /// Per-folder upload location override; disabled by default.
+    #[serde(default)]
+    pub location_mode: FolderLocationMode,
+    /// Coordinates used when `location_mode` is `FolderLocationMode::Fixed`.
+    #[serde(default)]
+    pub fixed_location: Option<FixedLocation>,
+    /// When false (default), only tag assets that do not already have GPS coordinates.
+    #[serde(default)]
+    pub overwrite_existing_location: bool,
 }
 
 impl FolderRules {
@@ -95,6 +187,29 @@ impl FolderRules {
     /// caller-supplied global default.
     pub fn xmp_sidecar_enabled(&self, global_default: bool) -> bool {
         self.include_xmp_sidecar.unwrap_or(global_default)
+    }
+
+    /// Resolve automatic location tagging for this folder.
+    ///
+    /// Returns `None` when the folder's location rule is disabled, or when
+    /// `allow_device` is false for a `Device` rule (such as startup catch-up scans).
+    pub fn resolve_location(&self, allow_device: bool) -> ResolvedFolderLocation {
+        let overwrite_existing = self.overwrite_existing_location;
+        match self.location_mode {
+            FolderLocationMode::Disabled => ResolvedFolderLocation::None,
+            FolderLocationMode::Device if allow_device => {
+                ResolvedFolderLocation::Device { overwrite_existing }
+            }
+            FolderLocationMode::Device => ResolvedFolderLocation::None,
+            FolderLocationMode::Fixed => match &self.fixed_location {
+                Some(loc) if loc.is_valid() => ResolvedFolderLocation::Fixed {
+                    latitude: loc.latitude,
+                    longitude: loc.longitude,
+                    overwrite_existing,
+                },
+                _ => ResolvedFolderLocation::None,
+            },
+        }
     }
 }
 
@@ -209,6 +324,17 @@ pub fn watch_entry_for_album<'a>(
     entries
         .iter()
         .find(|entry| entry.album_name() == Some(album_name))
+}
+
+/// Find a configured watch path entry targeting a given album ID or name.
+pub fn watch_entry_for_album_target<'a>(
+    album_id: &str,
+    album_name: &str,
+    entries: &'a [WatchPathEntry],
+) -> Option<&'a WatchPathEntry> {
+    entries
+        .iter()
+        .find(|entry| targets_album(entry, album_id, Some(album_name)))
 }
 
 pub fn rename_album_in_watch_paths(

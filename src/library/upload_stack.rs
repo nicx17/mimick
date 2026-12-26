@@ -79,7 +79,7 @@ async fn upload_and_stack(ui: Rc<LibraryWindowUi>, target: Target, paths: Vec<Pa
     )));
     let api = &ui.ctx.api_client;
     let mut ids = vec![cover_id(api, &target).await];
-    let failed = upload_all(api, &paths, &mut ids).await;
+    let failed = upload_all(&ui.ctx, &paths, &mut ids).await;
     if failed > 0 {
         report_failed(&ui, failed).await;
     }
@@ -89,10 +89,14 @@ async fn upload_and_stack(ui: Rc<LibraryWindowUi>, target: Target, paths: Vec<Pa
 }
 
 /// Uploads each file, adding its id to `ids`; returns how many failed.
-async fn upload_all(api: &ImmichApiClient, paths: &[PathBuf], ids: &mut Vec<String>) -> usize {
+async fn upload_all(
+    ctx: &crate::app_context::AppContext,
+    paths: &[PathBuf],
+    ids: &mut Vec<String>,
+) -> usize {
     let mut failed = 0;
     for path in paths {
-        match upload_one(api, path).await {
+        match upload_one(ctx, path).await {
             Some(id) if !ids.contains(&id) => ids.push(id),
             // The file is this photo, or picked twice: nothing to add.
             Some(_) => {}
@@ -157,9 +161,10 @@ async fn cover_id(api: &ImmichApiClient, target: &Target) -> String {
 }
 
 /// The new photo's id, or the existing one's when Immich already has the file.
-async fn upload_one(api: &ImmichApiClient, path: &Path) -> Option<String> {
-    let path = path.to_str()?.to_string();
-    let hashed = path.clone();
+async fn upload_one(ctx: &crate::app_context::AppContext, path: &Path) -> Option<String> {
+    let api = &ctx.api_client;
+    let path_str = path.to_str()?.to_string();
+    let hashed = path_str.clone();
     let checksum =
         tokio::task::spawn_blocking(move || crate::monitor::compute_sha1_chunked(&hashed))
             .await
@@ -168,7 +173,8 @@ async fn upload_one(api: &ImmichApiClient, path: &Path) -> Option<String> {
     if let Some(existing) = api.find_existing_asset_id(&checksum).await {
         return Some(existing);
     }
-    let sidecar = crate::sidecar::find_sidecar(Path::new(&path));
+    let sidecar = crate::sidecar::find_sidecar(path);
     let sidecar = sidecar.as_deref().and_then(Path::to_str);
-    api.upload_asset(&path, &checksum, sidecar, None).await
+    api.upload_asset(&path_str, &checksum, sidecar, None, None)
+        .await
 }

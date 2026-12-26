@@ -354,6 +354,13 @@ impl ThumbnailCache {
                 .decode_into_memory(bytes, req.max_dim, &req.key, req.tier)
                 .await;
         }
+        if let Some(pinned) = pinned_offline_thumb(req.asset_id, req.size, req.edited)
+            && let Some(bytes) = read_cached_bytes(pinned).await?
+        {
+            return self
+                .decode_into_memory(bytes, req.max_dim, &req.key, req.tier)
+                .await;
+        }
 
         check_cancelled(is_cancelled)?;
         let bytes = self
@@ -461,6 +468,26 @@ impl ThumbnailCache {
 }
 
 /// Construct a cache key string for remote assets; edited renders get their own `-edited` keys.
+fn pinned_offline_thumb(asset_id: &str, size: ThumbnailSize, edited: bool) -> Option<PathBuf> {
+    let root = crate::offline_cache::pinned::active_offline_root()?;
+    let exact = crate::offline_cache::pinned::thumb_path(&root, asset_id, size, edited);
+    if exact.exists() {
+        return Some(exact);
+    }
+    if size != ThumbnailSize::Preview {
+        let fallback = crate::offline_cache::pinned::thumb_path(
+            &root,
+            asset_id,
+            ThumbnailSize::Preview,
+            edited,
+        );
+        if fallback.exists() {
+            return Some(fallback);
+        }
+    }
+    None
+}
+
 fn cache_key(asset_id: &str, size: ThumbnailSize, edited: bool) -> String {
     memory_key(asset_id, size, edited, None)
 }

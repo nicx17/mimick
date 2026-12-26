@@ -5,11 +5,12 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use crate::api_client::ImmichApiClient;
-use crate::config::{FolderSyncMethod, StartupCatchupMode, WatchPathEntry};
+use crate::config::{FolderSyncMethod, ResolvedFolderLocation, StartupCatchupMode, WatchPathEntry};
 use crate::monitor::{compute_sha1_chunked, is_supported_media_path, is_temporary_file};
 use crate::queue_manager::FileTask;
 use crate::state_manager::AppState;
 use crate::sync_index::{ShardedSyncIndex, SyncTarget};
+use crate::upload_location::{UploadLocation, local_file_has_valid_gps};
 use futures_util::stream::{self, StreamExt};
 use parking_lot::Mutex;
 use rayon::prelude::*;
@@ -74,13 +75,14 @@ fn enumerate_entry_candidates(
     }
 
     let catchup_mode = entry.startup_catchup_mode(fallback_catchup_mode);
-    let sidecar_enabled = entry.rules().xmp_sidecar_enabled(global_xmp_enabled);
+    let rules = entry.rules();
     let ctx = ScanContext {
         entry,
         watch_path: &watch_path,
         catchup_mode: &catchup_mode,
         last_sync,
-        sidecar_enabled,
+        sidecar_enabled: rules.xmp_sidecar_enabled(global_xmp_enabled),
+        fixed_location: fixed_location_for_rules(&rules),
         tally,
     };
 
@@ -91,6 +93,21 @@ fn enumerate_entry_candidates(
         scan_candidate_directory(&dir, &ctx, &mut visited_dirs, &mut stack, &mut candidates);
     }
     candidates
+}
+
+fn fixed_location_for_rules(rules: &crate::config::FolderRules) -> Option<UploadLocation> {
+    match rules.resolve_location(false) {
+        ResolvedFolderLocation::Fixed {
+            latitude,
+            longitude,
+            overwrite_existing,
+        } => Some(UploadLocation {
+            latitude,
+            longitude,
+            overwrite_existing,
+        }),
+        _ => None,
+    }
 }
 
 #[derive(Hash, PartialEq, Eq)]
@@ -120,6 +137,7 @@ struct ScanContext<'a> {
     catchup_mode: &'a StartupCatchupMode,
     last_sync: f64,
     sidecar_enabled: bool,
+    fixed_location: Option<UploadLocation>,
     tally: &'a ScanTally,
 }
 
@@ -198,6 +216,7 @@ fn process_candidate_file(
             watch_path: ctx.watch_path.to_string(),
             album_name: effective_album_name(ctx.entry, &path),
             sidecar_enabled: ctx.sidecar_enabled,
+            fixed_location: ctx.fixed_location.clone(),
         });
     }
 }
@@ -242,49 +261,67 @@ fn should_skip_for_catchup(
 
 /// Hash a candidate file and submit it to the upload queue.
 pub(super) async fn hash_to_task(
-    path: String,
-    watch_path: String,
+    candidate: ScanCandidate,
     album_id: Option<String>,
-    album_name: Option<String>,
     reassociate_only: bool,
     checksum: Option<String>,
-    sidecar_enabled: bool,
 ) -> Result<FileTask, ()> {
-    let checksum = if let Some(checksum) = checksum {
-        checksum
-    } else {
-        let path_for_hash = path.clone();
-        match tokio::task::spawn_blocking(move || compute_sha1_chunked(&path_for_hash)).await {
-            Ok(Ok(checksum)) => checksum,
-            Ok(Err(err)) => {
-                log::warn!("Startup scan could not checksum '{}': {}", path, err);
-                return Err(());
-            }
-            Err(err) => {
-                log::warn!("Startup scan checksum task failed for '{}': {}", path, err);
-                return Err(());
-            }
-        }
-    };
-
-    let sidecar_path = if sidecar_enabled {
-        crate::sidecar::find_sidecar(std::path::Path::new(&path))
+    let checksum = resolve_checksum(&candidate.path, checksum).await?;
+    let sidecar_path = if candidate.sidecar_enabled {
+        crate::sidecar::find_sidecar(Path::new(&candidate.path))
             .map(|p| p.to_string_lossy().into_owned())
     } else {
         None
     };
-    let skip_album = album_name.is_none();
+    let upload_location =
+        resolve_startup_location(&candidate.path, reassociate_only, candidate.fixed_location).await;
+    let skip_album = candidate.album_name.is_none();
 
     Ok(FileTask {
-        path,
-        watch_path,
+        path: candidate.path,
+        watch_path: candidate.watch_path,
         checksum,
         album_id,
-        album_name,
+        album_name: candidate.album_name,
         reassociate_only,
         skip_album,
         sidecar_path,
+        upload_location,
     })
+}
+
+async fn resolve_checksum(path: &str, checksum: Option<String>) -> Result<String, ()> {
+    if let Some(checksum) = checksum {
+        return Ok(checksum);
+    }
+    let path_for_hash = path.to_string();
+    match tokio::task::spawn_blocking(move || compute_sha1_chunked(&path_for_hash)).await {
+        Ok(Ok(checksum)) => Ok(checksum),
+        Ok(Err(err)) => {
+            log::warn!("Startup scan could not checksum '{}': {}", path, err);
+            Err(())
+        }
+        Err(err) => {
+            log::warn!("Startup scan checksum task failed for '{}': {}", path, err);
+            Err(())
+        }
+    }
+}
+
+async fn resolve_startup_location(
+    path: &str,
+    reassociate_only: bool,
+    fixed: Option<UploadLocation>,
+) -> Option<UploadLocation> {
+    let loc = if reassociate_only { None } else { fixed }?;
+    if loc.overwrite_existing {
+        return Some(loc);
+    }
+    let path_buf = PathBuf::from(path);
+    let has_gps = tokio::task::spawn_blocking(move || local_file_has_valid_gps(&path_buf))
+        .await
+        .unwrap_or(false);
+    (!has_gps).then_some(loc)
 }
 
 /// Resolve the effective album name for a file using per-folder configuration.

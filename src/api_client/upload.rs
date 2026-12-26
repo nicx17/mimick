@@ -12,10 +12,16 @@ use futures_util::TryStreamExt;
 
 use super::errors::{RequestContext, classify_http_issue, classify_network_issue};
 use super::upload_helpers::{
-    apply_asset_timezone_fixup, file_timestamps, local_timezone_name, mime_for_path,
-    unix_to_utc_iso8601,
+    apply_asset_location_tag, apply_asset_timezone_fixup, file_timestamps, local_timezone_name,
+    mime_for_path, unix_to_utc_iso8601,
 };
 use super::{ApiIssue, ImmichApiClient, TransferProgressCallback};
+use crate::upload_location::UploadLocation;
+
+struct UploadPostActions {
+    desired_time_zone: Option<String>,
+    location: Option<UploadLocation>,
+}
 
 impl ImmichApiClient {
     /// Upload a single local asset to the Immich server with progressive status tracking.
@@ -27,6 +33,7 @@ impl ImmichApiClient {
         file_path: &str,
         checksum: &str,
         sidecar_path: Option<&str>,
+        upload_location: Option<UploadLocation>,
         progress: Option<TransferProgressCallback>,
     ) -> Option<String> {
         let base_url = match self.check_active_url(file_path).await {
@@ -37,15 +44,12 @@ impl ImmichApiClient {
         let (form, filename, file_len, desired_time_zone) = self
             .prepare_upload_form(file_path, checksum, sidecar_path, progress.as_ref())
             .await?;
-        self.execute_upload_request(
-            form,
-            base_url,
-            filename,
-            file_len,
+        let post = UploadPostActions {
             desired_time_zone,
-            progress,
-        )
-        .await
+            location: upload_location,
+        };
+        self.execute_upload_request(form, base_url, filename, file_len, post, progress)
+            .await
     }
 
     async fn prepare_upload_form(
@@ -86,22 +90,15 @@ impl ImmichApiClient {
         resp: reqwest::Response,
         filename: &str,
         file_len: u64,
-        desired_time_zone: &Option<String>,
+        post: UploadPostActions,
         base_url: String,
         progress: Option<&TransferProgressCallback>,
     ) -> Option<String> {
         let status = resp.status().as_u16();
         match status {
             200 | 201 => {
-                self.handle_upload_success(
-                    resp,
-                    filename,
-                    file_len,
-                    desired_time_zone,
-                    base_url,
-                    progress,
-                )
-                .await
+                self.handle_upload_success(resp, filename, file_len, post, base_url, progress)
+                    .await
             }
             409 => {
                 self.handle_upload_duplicate(resp, filename, file_len, progress)
@@ -178,49 +175,44 @@ impl ImmichApiClient {
 
     // --------------- Album Management ---------------
 
-    /// Schedule a background task to fix asset timezones after upload.
-    fn schedule_asset_timezone_fixup(
+    /// Schedule background fixups (timezone and optional auto-location) after a fresh upload.
+    fn schedule_post_upload_fixups(
         &self,
         base_url: String,
         asset_id: String,
-        time_zone: Option<String>,
+        post: UploadPostActions,
     ) {
         let client = self.client.clone();
         let settings = self.settings_snapshot();
+        let is_external = settings.server_route(&base_url).unwrap_or(true);
+        let headers: Vec<(String, String)> = settings
+            .custom_headers
+            .into_iter()
+            .filter(|h| h.scope.matches_route(is_external) && h.is_valid_name())
+            .map(|h| (h.name, h.value))
+            .collect();
+        let api_key = settings.api_key;
 
-        tokio::spawn(async move {
-            let Some(time_zone) = time_zone else {
-                log::warn!(
-                    "Could not determine local timezone for uploaded asset {}; leaving Immich timezone unchanged",
-                    asset_id
-                );
-                return;
-            };
-
-            let is_external = settings.server_route(&base_url).unwrap_or(true);
-            let headers: Vec<(String, String)> = settings
-                .custom_headers
-                .into_iter()
-                .filter(|h| h.scope.matches_route(is_external) && h.is_valid_name())
-                .map(|h| (h.name, h.value))
-                .collect();
-
-            // Immich can rewrite the timeline placement after the initial upload once
-            // the metadata extraction job finishes. Re-apply the intended timezone
-            // after a few short delays so the final stored value matches the source file.
-            for delay_secs in [2_u64, 8, 20] {
-                tokio::time::sleep(Duration::from_secs(delay_secs)).await;
-                apply_asset_timezone_fixup(
-                    &client,
-                    &settings.api_key,
-                    &headers,
-                    &base_url,
-                    &asset_id,
-                    &time_zone,
-                )
-                .await;
-            }
-        });
+        if let Some(location) = post.location {
+            let (c, key, hdrs, url, id) = (
+                client.clone(),
+                api_key.clone(),
+                headers.clone(),
+                base_url.clone(),
+                asset_id.clone(),
+            );
+            tokio::spawn(async move {
+                apply_asset_location_tag(&c, &key, &hdrs, &url, &id, &location).await;
+            });
+        }
+        spawn_timezone_fixup(
+            client,
+            api_key,
+            headers,
+            base_url,
+            asset_id,
+            post.desired_time_zone,
+        );
     }
 
     async fn handle_upload_success(
@@ -228,7 +220,7 @@ impl ImmichApiClient {
         resp: reqwest::Response,
         filename: &str,
         file_len: u64,
-        desired_time_zone: &Option<String>,
+        post: UploadPostActions,
         base_url: String,
         progress: Option<&TransferProgressCallback>,
     ) -> Option<String> {
@@ -238,11 +230,7 @@ impl ImmichApiClient {
             callback(file_len, Some(file_len));
         }
         if let Some(asset_id) = asset_id.as_deref() {
-            self.schedule_asset_timezone_fixup(
-                base_url,
-                asset_id.to_string(),
-                desired_time_zone.clone(),
-            );
+            self.schedule_post_upload_fixups(base_url, asset_id.to_string(), post);
         }
         self.clear_issue().await;
         log::info!("Upload OK: {} => {:?}", filename, asset_id);
@@ -365,7 +353,7 @@ impl ImmichApiClient {
         base_url: String,
         filename: String,
         file_len: u64,
-        desired_time_zone: Option<String>,
+        post: UploadPostActions,
         progress: Option<TransferProgressCallback>,
     ) -> Option<String> {
         let url = format!("{base_url}/api/assets");
@@ -382,7 +370,7 @@ impl ImmichApiClient {
                     resp,
                     &filename,
                     file_len,
-                    &desired_time_zone,
+                    post,
                     base_url,
                     progress.as_ref(),
                 )
@@ -397,6 +385,35 @@ impl ImmichApiClient {
             }
         }
     }
+}
+
+fn spawn_timezone_fixup(
+    client: reqwest::Client,
+    api_key: String,
+    headers: Vec<(String, String)>,
+    base_url: String,
+    asset_id: String,
+    time_zone: Option<String>,
+) {
+    tokio::spawn(async move {
+        let Some(time_zone) = time_zone else {
+            log::warn!(
+                "Could not determine local timezone for uploaded asset {}; leaving Immich timezone unchanged",
+                asset_id
+            );
+            return;
+        };
+        // Immich can rewrite the timeline placement after the initial upload once
+        // the metadata extraction job finishes. Re-apply the intended timezone
+        // after a few short delays so the final stored value matches the source file.
+        for delay_secs in [2_u64, 8, 20] {
+            tokio::time::sleep(Duration::from_secs(delay_secs)).await;
+            apply_asset_timezone_fixup(
+                &client, &api_key, &headers, &base_url, &asset_id, &time_zone,
+            )
+            .await;
+        }
+    });
 }
 
 fn streaming_file_part(

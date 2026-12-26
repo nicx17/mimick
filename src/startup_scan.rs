@@ -40,6 +40,8 @@ struct ScanCandidate {
     album_name: Option<String>,
     /// Whether XMP sidecar attachment is enabled for this candidate.
     sidecar_enabled: bool,
+    /// Fixed location rule for this folder, if enabled (device location is skipped on catch-up).
+    fixed_location: Option<crate::upload_location::UploadLocation>,
 }
 
 /// Scans watch folders at startup and queues new, changed, or retargeted files for upload.
@@ -231,19 +233,11 @@ async fn prepare_candidate(
         Ok(id) => id,
         Err(outcome) => return outcome,
     };
-    hash_to_task(
-        candidate.path,
-        candidate.watch_path,
-        album_id,
-        candidate.album_name,
-        reassociate_only,
-        cached_checksum,
-        candidate.sidecar_enabled,
-    )
-    .await
-    .map_or(CandidateOutcome::Failed, |t| {
-        CandidateOutcome::Prepared(Box::new(t))
-    })
+    hash_to_task(candidate, album_id, reassociate_only, cached_checksum)
+        .await
+        .map_or(CandidateOutcome::Failed, |t| {
+            CandidateOutcome::Prepared(Box::new(t))
+        })
 }
 
 fn cached_sync_target(

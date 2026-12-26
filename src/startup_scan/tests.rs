@@ -2,7 +2,9 @@ use super::{
     ScanCandidate, effective_album_name, enumerate_candidates, hash_to_task, prepare_candidates,
 };
 use crate::api_client::ImmichApiClient;
-use crate::config::{FolderRules, StartupCatchupMode, WatchPathEntry};
+use crate::config::{
+    FixedLocation, FolderLocationMode, FolderRules, StartupCatchupMode, WatchPathEntry,
+};
 use crate::monitor::is_supported_media_path;
 use crate::state_manager::AppState;
 use crate::sync_index::{ShardedSyncIndex, SyncTarget};
@@ -42,13 +44,16 @@ async fn library_only_startup_task_skips_album_association() {
     std::fs::write(&path, b"photo").unwrap();
 
     let task = hash_to_task(
-        path.to_string_lossy().into_owned(),
-        dir.path().to_string_lossy().into_owned(),
-        None,
+        ScanCandidate {
+            path: path.to_string_lossy().into_owned(),
+            watch_path: dir.path().to_string_lossy().into_owned(),
+            album_name: None,
+            sidecar_enabled: false,
+            fixed_location: None,
+        },
         None,
         false,
         Some("checksum".into()),
-        false,
     )
     .await
     .unwrap();
@@ -91,7 +96,59 @@ fn test_candidate(path: &std::path::Path, watch: &str, album: &str) -> ScanCandi
         watch_path: watch.to_string(),
         album_name: Some(album.to_string()),
         sidecar_enabled: false,
+        fixed_location: None,
     }
+}
+
+#[test]
+fn enumerate_candidates_attaches_fixed_location_and_skips_device_mode() {
+    let dir = tempfile::tempdir().unwrap();
+    let fixed_dir = dir.path().join("fixed");
+    let device_dir = dir.path().join("device");
+    std::fs::create_dir_all(&fixed_dir).unwrap();
+    std::fs::create_dir_all(&device_dir).unwrap();
+    std::fs::write(fixed_dir.join("a.jpg"), b"a").unwrap();
+    std::fs::write(device_dir.join("b.jpg"), b"b").unwrap();
+
+    let entries = vec![
+        WatchPathEntry::WithConfig {
+            path: fixed_dir.to_string_lossy().into_owned(),
+            album_id: None,
+            album_name: Some("Studio".into()),
+            rules: FolderRules {
+                location_mode: FolderLocationMode::Fixed,
+                fixed_location: FixedLocation::new(35.6762, 139.6503, Some("Tokyo".into())),
+                ..FolderRules::default()
+            },
+        },
+        WatchPathEntry::WithConfig {
+            path: device_dir.to_string_lossy().into_owned(),
+            album_id: None,
+            album_name: Some("Camera".into()),
+            rules: FolderRules {
+                location_mode: FolderLocationMode::Device,
+                ..FolderRules::default()
+            },
+        },
+    ];
+    let shared_state = Arc::new(Mutex::new(AppState::default()));
+    let (candidates, _, _, _) = enumerate_candidates(
+        &entries,
+        StartupCatchupMode::Full,
+        0.0,
+        &shared_state,
+        false,
+    );
+    let fixed_cand = candidates
+        .iter()
+        .find(|c| c.album_name.as_deref() == Some("Studio"))
+        .unwrap();
+    let device_cand = candidates
+        .iter()
+        .find(|c| c.album_name.as_deref() == Some("Camera"))
+        .unwrap();
+    assert!(fixed_cand.fixed_location.is_some());
+    assert!(device_cand.fixed_location.is_none());
 }
 
 #[tokio::test]

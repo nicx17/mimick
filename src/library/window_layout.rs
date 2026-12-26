@@ -45,6 +45,7 @@ pub(super) struct HeaderParts {
 
 /// Source and sort/upload controls above the grid.
 pub(super) struct ControlsParts {
+    pub(super) offline_banner: libadwaita::Banner,
     pub(super) root: gtk::Box,
     pub(super) source_mode: gtk::DropDown,
     pub(super) source_revealer: gtk::Revealer,
@@ -63,6 +64,7 @@ pub(super) struct TransferParts {
 pub(super) struct AlbumLinkParts {
     pub listbox: gtk::ListBox,
     pub(super) row: libadwaita::ActionRow,
+    pub(super) location_button: gtk::Button,
     pub(super) link_button: gtk::Button,
     pub(super) sync_button: gtk::Button,
 }
@@ -201,6 +203,7 @@ impl ContentParts {
         let column = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .build();
+        column.append(&self.controls.offline_banner);
         column.append(&self.controls.root);
         column.append(&self.search_view.root);
         column.append(&self.filters_split);
@@ -326,6 +329,7 @@ fn main_menu() -> gtk::gio::Menu {
     // Library, then account, then the app's own entries last, as GNOME apps order them.
     let library = gtk::gio::Menu::new();
     library.append(Some(&gettext("Refresh")), Some("win.refresh"));
+    library.append(Some(&gettext("Offline Mode")), Some("win.offline-mode"));
     library.append(Some(&gettext("Notifications")), Some("win.notifications"));
     menu.append_section(None, &library);
     let account = gtk::gio::Menu::new();
@@ -380,6 +384,7 @@ fn build_controls(slideshow: &gtk::Button) -> ControlsParts {
     root.set_margin_start(8);
     root.set_margin_end(8);
     ControlsParts {
+        offline_banner: super::offline_ui::build_banner(),
         root,
         source_mode,
         source_revealer,
@@ -500,6 +505,13 @@ fn build_album_link() -> AlbumLinkParts {
         .title_lines(1)
         .subtitle_lines(2)
         .build();
+    let location_button = gtk::Button::builder()
+        .icon_name("mark-location-symbolic")
+        .tooltip_text(gettext("Folder rules & upload location"))
+        .valign(gtk::Align::Center)
+        .css_classes(vec!["flat".to_string()])
+        .visible(false)
+        .build();
     let sync_button = gtk::Button::builder()
         .label(gettext("Sync"))
         .valign(gtk::Align::Center)
@@ -510,6 +522,7 @@ fn build_album_link() -> AlbumLinkParts {
         .label(gettext("Link"))
         .valign(gtk::Align::Center)
         .build();
+    row.add_suffix(&location_button);
     row.add_suffix(&sync_button);
     row.add_suffix(&link_button);
     let listbox = gtk::ListBox::builder()
@@ -521,6 +534,7 @@ fn build_album_link() -> AlbumLinkParts {
     AlbumLinkParts {
         listbox,
         row,
+        location_button,
         link_button,
         sync_button,
     }

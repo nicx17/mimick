@@ -92,6 +92,9 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
 }
 
 fn reload(ui: Rc<LibraryWindowUi>) {
+    if ui.ctx.offline.is_offline() {
+        return;
+    }
     people_sharing::reload(&ui);
     glib::MainContext::default().spawn_local(async move {
         let api = &ui.ctx.api_client;
@@ -101,13 +104,11 @@ fn reload(ui: Rc<LibraryWindowUi>) {
         );
         match (shared_by, shared_with) {
             (Ok(shared_by), Ok(shared_with)) => render(&ui, shared_by, &shared_with),
-            (Err(err), _) | (_, Err(err)) => show_alert_dialog(
+            (Err(err), _) | (_, Err(err)) => super::offline_ui::show_page_load_error(
                 &ui,
                 &gettext("Could Not Load Partners"),
-                &fill(
-                    gettext("{err}\n\nYour API key needs the '{permission}' permission."),
-                    &[("err", &err.to_string()), ("permission", "partner.read")],
-                ),
+                &err,
+                Some("partner.read"),
             ),
         }
     });

@@ -1,4 +1,3 @@
-use crate::i18n::fill;
 use gettextrs::gettext;
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeSet, HashSet};
@@ -9,7 +8,6 @@ use libadwaita::prelude::*;
 use crate::api_client::{LibraryAsset, SortOrder};
 
 use super::LibraryWindowUi;
-use super::context_menu::show_alert_dialog;
 use super::state::{LibraryPage, LibrarySource, Location};
 use super::tree_page::{
     TreePage, build_tree_page, parent_path, render_breadcrumbs, show_empty_state,
@@ -48,6 +46,9 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>, path: Option<String>) {
 }
 
 fn reload(ui: Rc<LibraryWindowUi>) {
+    if ui.ctx.offline.is_offline() {
+        return;
+    }
     glib::MainContext::default().spawn_local(async move {
         match ui.ctx.api_client.fetch_folder_paths().await {
             Ok(paths) => {
@@ -64,13 +65,11 @@ fn reload(ui: Rc<LibraryWindowUi>) {
                 }
                 render(&ui);
             }
-            Err(err) => show_alert_dialog(
+            Err(err) => super::offline_ui::show_page_load_error(
                 &ui,
                 &gettext("Could Not Load Folders"),
-                &fill(
-                    gettext("{err}\n\nYour API key needs the '{permission}' permission."),
-                    &[("err", &err.to_string()), ("permission", "folder.read")],
-                ),
+                &err,
+                Some("folder.read"),
             ),
         }
     });

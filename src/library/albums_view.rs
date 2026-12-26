@@ -18,9 +18,9 @@ mod stats;
 mod tile;
 pub use controls::{AlbumsFilter, AlbumsSort};
 pub(super) use menu::attach_menu_to_widget;
-use menu::tile_actions;
+use menu::tile_actions_for_state;
 #[cfg(test)]
-use menu::{OWN_ALBUM_ACTIONS, SHARED_ALBUM_ACTIONS};
+use menu::{OWN_ALBUM_ACTIONS, SHARED_ALBUM_ACTIONS, tile_actions};
 pub(super) use stats::refresh_stats;
 pub(super) use tile::spawn_thumbnail;
 
@@ -29,6 +29,7 @@ pub type AlbumClick = Rc<dyn Fn(&str, String)>;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AlbumAction {
     TogglePin,
+    ToggleOffline,
     Share,
     CreateLink,
     Rename,
@@ -337,16 +338,37 @@ fn render_state(state: &RenderState) {
     apply_album_filter(state, &mut recent, &mut owned, &mut shared);
     let share = state.cached_share.borrow().clone();
     let pin_ok = state.pin_supported.get();
+    let offline_mode = ctx.offline.is_offline();
     let menu_for = |album: &LibraryAlbum| {
-        let actions = tile_actions(album, &current_user, pin_ok)?;
+        let pinned = ctx.offline.is_album_pinned(&album.id);
+        let actions = tile_actions_for_state(album, &current_user, pin_ok, offline_mode, pinned)?;
         share.clone().map(|share| (share, actions))
     };
+    render_projected_albums(
+        state,
+        (recent, owned, shared),
+        &ctx,
+        &current_user,
+        &on_click,
+        &menu_for,
+    );
+    state.populated.set(true);
+}
 
+fn render_projected_albums(
+    state: &RenderState,
+    (recent, owned, shared): (Vec<&LibraryAlbum>, Vec<&LibraryAlbum>, Vec<&LibraryAlbum>),
+    ctx: &Arc<AppContext>,
+    current_user: &str,
+    on_click: &AlbumClick,
+    menu_for: &dyn Fn(&LibraryAlbum) -> Option<TileMenu>,
+) {
+    let (sort, asc) = (state.sort_mode.get(), state.controls.ascending.get());
     if state.controls.grouped.get() {
         let mut combined = owned;
         combined.extend(shared);
         controls::sort_albums(&mut combined, sort, asc);
-        render_year_groups(state, &combined, &ctx, &current_user, &on_click, &menu_for);
+        render_year_groups(state, &combined, ctx, current_user, on_click, menu_for);
         show_empty_state(
             state,
             state.shared_only.get() && combined.is_empty(),
@@ -357,14 +379,13 @@ fn render_state(state: &RenderState) {
         render_sections(
             state,
             (&recent, &owned, &shared),
-            &ctx,
-            &current_user,
-            &on_click,
-            &menu_for,
+            ctx,
+            current_user,
+            on_click,
+            menu_for,
         );
         show_empty_state(state, nothing_shared, current_user.is_empty());
     }
-    state.populated.set(true);
 }
 
 fn render_sections(

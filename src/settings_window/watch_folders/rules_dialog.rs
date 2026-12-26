@@ -1,6 +1,7 @@
 use gettextrs::gettext;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use std::sync::Arc;
 
 use adw::prelude::*;
 use glib::clone;
@@ -8,19 +9,22 @@ use gtk::prelude::*;
 use gtk::{Box, Button, Orientation, ScrolledWindow};
 use libadwaita as adw;
 
-use crate::config::{FolderRules, FolderSyncMethod, StartupCatchupMode};
+use crate::app_context::AppContext;
+use crate::config::{FolderLocationMode, FolderRules, FolderSyncMethod, StartupCatchupMode};
 use crate::watch_path_display::display_watch_path;
 
+use super::location_rows::LocationRows;
 use super::{parent_window, suffix_row};
 
 /// What the rules dialog edits for one folder row.
 #[derive(Clone)]
-pub(super) struct RulesTarget {
-    pub(super) folder_path: String,
-    pub(super) fallback_catchup_mode: StartupCatchupMode,
-    pub(super) rules: Rc<RefCell<FolderRules>>,
-    pub(super) uploads_to_library: Rc<Cell<bool>>,
-    pub(super) on_changed: Rc<dyn Fn()>,
+pub(crate) struct RulesTarget {
+    pub(crate) ctx: Arc<AppContext>,
+    pub(crate) folder_path: String,
+    pub(crate) fallback_catchup_mode: StartupCatchupMode,
+    pub(crate) rules: Rc<RefCell<FolderRules>>,
+    pub(crate) uploads_to_library: Rc<Cell<bool>>,
+    pub(crate) on_changed: Rc<dyn Fn()>,
 }
 
 /// "Folder Rules" sub-row whose button opens the rules dialog.
@@ -44,7 +48,10 @@ pub(super) fn add_rules_row(expander_row: &adw::ExpanderRow, target: RulesTarget
     ));
 }
 
-fn show_folder_rules_dialog(parent: &impl gtk::prelude::IsA<gtk::Window>, target: RulesTarget) {
+pub(crate) fn show_folder_rules_dialog(
+    parent: &impl gtk::prelude::IsA<gtk::Window>,
+    target: RulesTarget,
+) {
     let (dialog, content) = rules_dialog_shell(parent, &target.folder_path);
     let current = target.rules.borrow().clone();
     let form = RulesForm::new(
@@ -55,22 +62,38 @@ fn show_folder_rules_dialog(parent: &impl gtk::prelude::IsA<gtk::Window>, target
     form.append_to(&content);
 
     let (cancel_btn, save_btn) = append_save_cancel(&content);
+    form.location
+        .connect(&dialog, &target.ctx, &target.folder_path, &save_btn);
     cancel_btn.connect_clicked(clone!(
         #[weak]
         dialog,
         move |_| dialog.close()
     ));
+    let parent_win = parent.as_ref().clone();
     save_btn.connect_clicked(clone!(
         #[weak]
         dialog,
         move |_| {
             let updated = form.rules(&target.rules.borrow());
+            let enable_device = updated.location_mode == FolderLocationMode::Device;
             *target.rules.borrow_mut() = updated;
             (target.on_changed)();
             dialog.close();
+            if enable_device {
+                prime_device_location(&parent_win, target.ctx.clone());
+            }
         }
     ));
     dialog.present();
+}
+
+fn prime_device_location(window: &gtk::Window, ctx: Arc<AppContext>) {
+    let window = window.clone();
+    glib::MainContext::default().spawn_local(async move {
+        if let Err(err) = ctx.location_provider.prime_with_window(&window).await {
+            log::info!("Device location permission not primed: {}", err);
+        }
+    });
 }
 
 fn rules_dialog_shell(
@@ -138,9 +161,15 @@ struct RulesForm {
     include_xmp: adw::SwitchRow,
     max_size_entry: adw::EntryRow,
     extensions_entry: adw::EntryRow,
+    location: LocationRows,
 }
 
-fn switch_row(title: &str, subtitle: &str, subtitle_lines: i32, active: bool) -> adw::SwitchRow {
+pub(super) fn switch_row(
+    title: &str,
+    subtitle: &str,
+    subtitle_lines: i32,
+    active: bool,
+) -> adw::SwitchRow {
     adw::SwitchRow::builder()
         .title(title)
         .subtitle(subtitle)
@@ -150,7 +179,12 @@ fn switch_row(title: &str, subtitle: &str, subtitle_lines: i32, active: bool) ->
         .build()
 }
 
-fn combo_row(title: &str, subtitle: &str, items: &[&str], selected: u32) -> adw::ComboRow {
+pub(super) fn combo_row(
+    title: &str,
+    subtitle: &str,
+    items: &[&str],
+    selected: u32,
+) -> adw::ComboRow {
     let row = adw::ComboRow::builder()
         .title(title)
         .subtitle(subtitle)
@@ -204,6 +238,7 @@ impl RulesForm {
             include_xmp,
             max_size_entry,
             extensions_entry,
+            location: LocationRows::new(current),
         };
         if uploads_to_library {
             form.restrict_to_library();
@@ -241,6 +276,7 @@ impl RulesForm {
                 self.startup_scan.upcast_ref(),
             ],
         );
+        self.location.append_to(content);
         section(
             &gettext("Deletions"),
             &[
@@ -262,6 +298,7 @@ impl RulesForm {
     /// Rules from the form. Album-to-folder mirroring keeps its stored value while
     /// its switch is forced off.
     fn rules(&self, previous: &FolderRules) -> FolderRules {
+        let (location_mode, fixed_location, overwrite_existing_location) = self.location.values();
         FolderRules {
             ignore_hidden: self.ignore_hidden.is_active(),
             max_file_size_mb: parse_max_size(&self.max_size_entry.text()),
@@ -271,6 +308,9 @@ impl RulesForm {
             delete_folder_to_album: self.delete_folder_to_album.is_active(),
             delete_album_to_folder: previous.delete_album_to_folder,
             include_xmp_sidecar: Some(self.include_xmp.is_active()),
+            location_mode,
+            fixed_location,
+            overwrite_existing_location,
         }
     }
 }

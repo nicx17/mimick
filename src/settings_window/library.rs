@@ -1,6 +1,6 @@
-use crate::i18n::fill;
+use crate::i18n::{fill, plural_n};
 use adw::prelude::*;
-use gettextrs::gettext;
+use gettextrs::{gettext, ngettext};
 use libadwaita as adw;
 
 pub struct LibraryWidgets {
@@ -18,6 +18,8 @@ pub struct LibraryWidgets {
     pub disk_cache_row: adw::SpinRow,
     pub memory_cache_row: adw::SpinRow,
     pub clear_cache_btn: gtk::Button,
+    pub clear_offline_row: adw::ActionRow,
+    pub clear_offline_btn: gtk::Button,
     pub download_folder_row: adw::ActionRow,
     pub download_change_btn: gtk::Button,
     pub download_clear_btn: gtk::Button,
@@ -54,6 +56,8 @@ pub fn build_library_group(settings_page: &adw::PreferencesPage) -> LibraryWidge
         disk_cache_row: st.disk_cache_row,
         memory_cache_row: st.memory_cache_row,
         clear_cache_btn: st.clear_cache_btn,
+        clear_offline_row: st.clear_offline_row,
+        clear_offline_btn: st.clear_offline_btn,
         download_folder_row: st.download_folder_row,
         download_change_btn: st.download_change_btn,
         download_clear_btn: st.download_clear_btn,
@@ -188,6 +192,8 @@ struct StorageWidgets {
     disk_cache_row: adw::SpinRow,
     memory_cache_row: adw::SpinRow,
     clear_cache_btn: gtk::Button,
+    clear_offline_row: adw::ActionRow,
+    clear_offline_btn: gtk::Button,
     download_folder_row: adw::ActionRow,
     download_change_btn: gtk::Button,
     download_clear_btn: gtk::Button,
@@ -219,6 +225,7 @@ fn build_storage_group(settings_page: &adw::PreferencesPage) -> StorageWidgets {
         .build();
     storage.add(&memory_cache_row);
     let clear_cache_btn = clear_cache_row(&storage);
+    let (clear_offline_row, clear_offline_btn) = clear_offline_row(&storage);
     let (download_folder_row, download_change_btn, download_clear_btn) =
         download_folder_row(&storage);
     StorageWidgets {
@@ -227,6 +234,8 @@ fn build_storage_group(settings_page: &adw::PreferencesPage) -> StorageWidgets {
         disk_cache_row,
         memory_cache_row,
         clear_cache_btn,
+        clear_offline_row,
+        clear_offline_btn,
         download_folder_row,
         download_change_btn,
         download_clear_btn,
@@ -242,12 +251,28 @@ fn clear_cache_row(storage: &adw::PreferencesGroup) -> gtk::Button {
     let clear_row = adw::ActionRow::builder()
         .title(gettext("Clear Cache"))
         .subtitle(gettext(
-            "Free the space now. Thumbnails reload as you browse.",
+            "Free cached thumbnails and metadata. Offline albums are kept.",
         ))
         .build();
     clear_row.add_suffix(&clear_cache_btn);
     storage.add(&clear_row);
     clear_cache_btn
+}
+
+/// Separate Clear Offline Albums row inside Storage (stored in cache, kept across Clear Cache).
+fn clear_offline_row(storage: &adw::PreferencesGroup) -> (adw::ActionRow, gtk::Button) {
+    let btn = gtk::Button::builder()
+        .label(gettext("Clear"))
+        .valign(gtk::Align::Center)
+        .sensitive(false)
+        .build();
+    let row = adw::ActionRow::builder()
+        .title(gettext("Offline Albums"))
+        .subtitle(gettext("No offline albums saved"))
+        .build();
+    row.add_suffix(&btn);
+    storage.add(&row);
+    (row, btn)
 }
 
 /// The Download Folder row with its Change… and clear (back to asking) buttons.
@@ -274,6 +299,24 @@ fn download_folder_row(
     download_folder_row.add_suffix(&download_change_btn);
     storage.add(&download_folder_row);
     (download_folder_row, download_change_btn, download_clear_btn)
+}
+
+/// "Using 420 MB across 3 albums" for the Offline Albums row.
+pub(super) fn offline_usage_label(used_bytes: u64, album_count: usize) -> String {
+    if album_count == 0 && used_bytes == 0 {
+        return gettext("No offline albums saved");
+    }
+    let albums = fill(
+        ngettext("{n} album", "{n} albums", plural_n(album_count)),
+        &[("n", &album_count.to_string())],
+    );
+    fill(
+        gettext("Using {used} across {albums}"),
+        &[
+            ("used", &size_text(used_bytes as f64 / (1024.0 * 1024.0))),
+            ("albums", &albums),
+        ],
+    )
 }
 
 /// "Using 1.2 GB of 2.0 GB" for the cache limit row.
@@ -303,7 +346,7 @@ fn size_text(megabytes: f64) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::cache_usage_label;
+    use super::{cache_usage_label, offline_usage_label};
 
     #[test]
     fn cache_usage_reads_naturally() {
@@ -313,5 +356,18 @@ mod tests {
             "Using 1.2 GB of 2.0 GB"
         );
         assert_eq!(cache_usage_label(52_428_800, 500), "Using 50 MB of 500 MB");
+    }
+
+    #[test]
+    fn offline_usage_reads_naturally() {
+        assert_eq!(offline_usage_label(0, 0), "No offline albums saved");
+        assert_eq!(
+            offline_usage_label(52_428_800, 1),
+            "Using 50 MB across 1 album"
+        );
+        assert_eq!(
+            offline_usage_label(1_258_291_200, 3),
+            "Using 1.2 GB across 3 albums"
+        );
     }
 }

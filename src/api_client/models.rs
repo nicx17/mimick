@@ -1,5 +1,5 @@
 /// Detailed Immich library album representation.
-#[derive(Debug, Clone, serde::Deserialize, PartialEq)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize, PartialEq)]
 pub struct LibraryAlbum {
     /// Unique album identifier.
     pub id: String,
@@ -74,7 +74,7 @@ impl LibraryAlbum {
 }
 
 /// A user entry within an album's user list.
-#[derive(Debug, Clone, serde::Deserialize, PartialEq)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize, PartialEq)]
 pub struct AlbumUser {
     /// User details.
     pub user: AlbumUserInfo,
@@ -83,7 +83,7 @@ pub struct AlbumUser {
 }
 
 /// Minimal user identity nested inside an `AlbumUser`.
-#[derive(Debug, Clone, serde::Deserialize, PartialEq)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize, PartialEq)]
 pub struct AlbumUserInfo {
     /// Unique user identifier.
     pub id: String,
@@ -95,7 +95,7 @@ pub struct AlbumUserInfo {
 }
 
 /// A user on the server, as listed by `GET /api/users` (for sharing).
-#[derive(Debug, Clone, serde::Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize, PartialEq, Eq)]
 pub struct UserSummary {
     pub id: String,
     #[serde(default, deserialize_with = "super::null_as_empty")]
@@ -105,7 +105,7 @@ pub struct UserSummary {
 }
 
 /// Detailed Immich library asset representation.
-#[derive(Debug, Clone, serde::Deserialize, PartialEq)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize, PartialEq)]
 pub struct LibraryAsset {
     /// Unique asset identifier on the server.
     pub id: String,
@@ -164,7 +164,7 @@ impl LibraryAsset {
 }
 
 /// A stack's id and size, as Immich reports it on the stack's cover photo.
-#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AssetStack {
     pub id: String,
@@ -401,7 +401,7 @@ pub struct ServerStatistics {
 }
 
 /// A recognized person returned by Immich's facial recognition.
-#[derive(Debug, Clone, serde::Deserialize)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Person {
     /// Unique identifier of the person.
     pub id: String,
@@ -479,7 +479,7 @@ pub struct PlaceItem {
 }
 
 /// Full EXIF metadata schema properties returned by Immich.
-#[derive(Debug, Clone, Default, PartialEq, serde::Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ExifInfo {
     /// Camera manufacturer name.
@@ -544,7 +544,7 @@ pub struct ExifInfo {
 }
 
 /// Asset details metadata payload.
-#[derive(Debug, Clone, serde::Deserialize)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AssetDetails {
     /// Extracted EXIF metadata block.
@@ -564,7 +564,7 @@ pub struct AssetDetails {
 
 /// An Immich tag. `value` is the full path for nested tags (e.g. `Trips/2024`),
 /// while `name` is only the last segment.
-#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Tag {
     pub id: String,
     pub name: String,

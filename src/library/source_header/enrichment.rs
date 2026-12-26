@@ -130,7 +130,7 @@ fn count_matching(ui: &Rc<LibraryWindowUi>, filters: MetadataSearchFilters) {
 
 fn enrich_album(ui: &Rc<LibraryWindowUi>, album_id: String) {
     spawn_for_current(ui, move |ui| async move {
-        let album = ui.ctx.api_client.fetch_album_detail(&album_id).await.ok()?;
+        let album = fetch_or_cached_album_detail(&ui.ctx, &album_id).await?;
         let me = super::super::ensure_current_user_id(&ui.ctx)
             .await
             .unwrap_or_default();
@@ -141,19 +141,50 @@ fn enrich_album(ui: &Rc<LibraryWindowUi>, album_id: String) {
     });
 }
 
+async fn fetch_or_cached_album_detail(
+    ctx: &crate::app_context::AppContext,
+    album_id: &str,
+) -> Option<LibraryAlbum> {
+    if !ctx.offline.is_offline()
+        && let Ok(album) = ctx.api_client.fetch_album_detail(album_id).await
+    {
+        return Some(album);
+    }
+    if let Some(manifest) = ctx.offline.load_pinned_manifest(album_id).await {
+        return Some(manifest.album);
+    }
+    ctx.library_state
+        .lock()
+        .albums
+        .iter()
+        .find(|a| a.id == album_id)
+        .cloned()
+}
+
 fn show_album(ui: &Rc<LibraryWindowUi>, album: LibraryAlbum, me: &str) {
     let header = &ui.header;
+    let offline = ui.ctx.offline.is_offline();
     set_title(ui, &album.album_name);
     *header.count.borrow_mut() = Some(count_label(album.asset_count.into()));
-    set_details(header, album_details(&album, me));
+    let mut details = album_details(&album, me);
+    if let Some(offline_status) = super::super::offline_ui::album_offline_detail(&ui.ctx, &album.id)
+    {
+        details.push(offline_status);
+    }
+    set_details(header, details);
     set_description(header, Some(&album.description));
-    if super::super::album_activity::has_activity(&album) {
+    if !offline && super::super::album_activity::has_activity(&album) {
         header
             .actions
             .append(&super::super::album_activity::header_button(ui, &album));
     }
-    let mut items = album_menu(ui, &album, me);
-    if ui.features.get().map {
+    let mut items = if offline {
+        Vec::new()
+    } else {
+        album_menu(ui, &album, me)
+    };
+    add_album_offline_menu_item(ui, &album, &mut items, offline);
+    if !offline && ui.features.get().map {
         let (weak_map, id, name) = (
             Rc::downgrade(ui),
             album.id.clone(),
@@ -169,7 +200,35 @@ fn show_album(ui: &Rc<LibraryWindowUi>, album: LibraryAlbum, me: &str) {
     if !items.is_empty() {
         add_menu(header, items);
     }
-    add_album_actions(ui, &album, me);
+    if !offline {
+        add_album_actions(ui, &album, me);
+    }
+}
+
+type HeaderMenuItem = (String, Box<dyn Fn()>);
+
+fn add_album_offline_menu_item(
+    ui: &Rc<LibraryWindowUi>,
+    album: &LibraryAlbum,
+    items: &mut Vec<HeaderMenuItem>,
+    offline: bool,
+) {
+    let pinned = ui.ctx.offline.is_album_pinned(&album.id);
+    if offline && !pinned {
+        return;
+    }
+    let label = if pinned {
+        gettext("Remove Offline Copy")
+    } else {
+        gettext("Make Available Offline")
+    };
+    let (weak, album) = (Rc::downgrade(ui), album.clone());
+    let action: Box<dyn Fn()> = Box::new(move || {
+        if let Some(ui) = weak.upgrade() {
+            super::super::offline_ui::toggle_album_offline(&ui, album.clone());
+        }
+    });
+    items.insert(0, (label, action));
 }
 
 /// Share (for the owner), Search, Download, and Create Share Link in the album's header.

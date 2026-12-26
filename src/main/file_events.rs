@@ -55,7 +55,7 @@ async fn queue_ready_file(
     let Some((reassociate_only, task_checksum)) = upload_plan(ctx, &path, &target, checksum) else {
         return;
     };
-
+    let upload_location = resolve_queue_location(ctx, &path, &folder_rules, reassociate_only).await;
     log::info!("Queuing: {} (sha1={})", path, task_checksum);
 
     let _ = ctx
@@ -69,8 +69,27 @@ async fn queue_ready_file(
             reassociate_only,
             skip_album,
             sidecar_path,
+            upload_location,
         })
         .await;
+}
+
+async fn resolve_queue_location(
+    ctx: &AppContext,
+    path: &str,
+    folder_rules: &config::FolderRules,
+    reassociate_only: bool,
+) -> Option<crate::upload_location::UploadLocation> {
+    if reassociate_only {
+        return None;
+    }
+    crate::upload_location::resolve_for_watch_file(
+        ctx,
+        std::path::Path::new(path),
+        folder_rules,
+        true,
+    )
+    .await
 }
 
 /// Album target, watch root, rules, and library-only flag of the folder containing `path`.

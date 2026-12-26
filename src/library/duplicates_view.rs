@@ -207,6 +207,13 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
 
 fn reload(ui: &Rc<LibraryWindowUi>) {
     let view = &ui.duplicates;
+    if ui.ctx.offline.is_offline() {
+        if view.groups.borrow().is_empty() {
+            super::offline_ui::show_offline_status(&view.empty);
+            view.root.set_visible_child_name("empty");
+        }
+        return;
+    }
     if view.groups.borrow().is_empty() {
         view.root.set_visible_child_name("loading");
     }
@@ -221,13 +228,16 @@ fn reload(ui: &Rc<LibraryWindowUi>) {
                 render(&ui);
             }
             Err(err) => {
-                ui.duplicates
-                    .empty
-                    .set_title(&gettext("Could Not Load Duplicates"));
-                ui.duplicates.empty.set_description(Some(&fill(
-                    gettext("{err}\n\nYour API key needs the '{permission}' permission."),
-                    &[("err", &err), ("permission", "duplicate.read")],
-                )));
+                if ui.ctx.offline.is_offline() {
+                    super::offline_ui::show_offline_status(&ui.duplicates.empty);
+                } else {
+                    ui.duplicates
+                        .empty
+                        .set_title(&gettext("Could Not Load Duplicates"));
+                    ui.duplicates.empty.set_description(Some(
+                        &super::offline_ui::format_page_error(&err, Some("duplicate.read")),
+                    ));
+                }
                 ui.duplicates.root.set_visible_child_name("empty");
             }
         }

@@ -59,6 +59,7 @@ fn test_filetask_serialization() {
         reassociate_only: false,
         skip_album: false,
         sidecar_path: None,
+        upload_location: None,
     };
     let js = serde_json::to_string(&task).unwrap();
     assert!(js.contains("sha123"));
@@ -89,6 +90,10 @@ fn test_filetask_skip_album_defaults_false_for_legacy_payloads() {
         task.sidecar_path.is_none(),
         "legacy entries default to no sidecar"
     );
+    assert!(
+        task.upload_location.is_none(),
+        "legacy entries default to no upload location"
+    );
 }
 
 #[test]
@@ -102,10 +107,16 @@ fn test_filetask_skip_album_round_trips() {
         reassociate_only: false,
         skip_album: true,
         sidecar_path: None,
+        upload_location: Some(crate::upload_location::UploadLocation {
+            latitude: 35.6762,
+            longitude: 139.6503,
+            overwrite_existing: false,
+        }),
     };
     let js = serde_json::to_string(&task).unwrap();
     let restored: FileTask = serde_json::from_str(&js).unwrap();
     assert!(restored.skip_album);
+    assert_eq!(restored.upload_location, task.upload_location);
 }
 
 #[test]
@@ -122,6 +133,7 @@ fn test_retry_persistence() {
         reassociate_only: false,
         skip_album: false,
         sidecar_path: None,
+        upload_location: None,
     };
 
     let tasks = vec![task];
@@ -143,6 +155,7 @@ async fn test_add_to_queue_rejects_duplicate_pending_path() {
         reassociate_only: false,
         skip_album: false,
         sidecar_path: None,
+        upload_location: None,
     };
 
     assert!(qm.add_to_queue(task.clone()).await);
@@ -166,6 +179,7 @@ async fn test_retry_failed_path_requeues_and_updates_state() {
         reassociate_only: false,
         skip_album: false,
         sidecar_path: None,
+        upload_location: None,
     };
 
     retry_list.lock().push(task.clone());
@@ -202,6 +216,7 @@ fn test_clear_failed_removes_retry_entries_and_pending_paths() {
         reassociate_only: false,
         skip_album: false,
         sidecar_path: None,
+        upload_location: None,
     };
 
     retry_list.lock().push(task.clone());
