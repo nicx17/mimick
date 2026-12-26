@@ -12,6 +12,7 @@ pub struct BehaviorWidgets {
     pub catchup_row: adw::ComboRow,
     pub concurrency_row: adw::SpinRow,
     pub xmp_sidecar_row: adw::SwitchRow,
+    pub auto_location_row: adw::SwitchRow,
     pub quiet_hours_row: adw::SwitchRow,
     pub quiet_start_row: adw::SpinRow,
     pub quiet_end_row: adw::SpinRow,
@@ -31,6 +32,7 @@ pub fn build_behavior_group(settings_page: &adw::PreferencesPage) -> BehaviorWid
         catchup_row: uploads.catchup,
         concurrency_row: uploads.concurrency,
         xmp_sidecar_row: uploads.xmp_sidecar,
+        auto_location_row: uploads.auto_location,
         quiet_hours_row: uploads.quiet_hours,
         quiet_start_row: uploads.quiet_start,
         quiet_end_row: uploads.quiet_end,
@@ -40,6 +42,7 @@ pub fn build_behavior_group(settings_page: &adw::PreferencesPage) -> BehaviorWid
 struct UploadWidgets {
     concurrency: adw::SpinRow,
     xmp_sidecar: adw::SwitchRow,
+    auto_location: adw::SwitchRow,
     catchup: adw::ComboRow,
     metered: adw::SwitchRow,
     battery: adw::SwitchRow,
@@ -65,6 +68,13 @@ fn build_uploads_group(settings_page: &adw::PreferencesPage) -> UploadWidgets {
         &gettext("Upload XMP Sidecars"),
         &gettext("Send .xmp edit files along with their photos."),
     );
+    let auto_location_row = add_switch(
+        &uploads,
+        &gettext("Auto-tag Upload Location"),
+        &gettext(
+            "Tag manual uploads with this device's location, and enable per-folder location rules.",
+        ),
+    );
     let catchup_row = add_catchup_row(&uploads);
     let metered_row = add_switch(
         &uploads,
@@ -80,6 +90,7 @@ fn build_uploads_group(settings_page: &adw::PreferencesPage) -> UploadWidgets {
     UploadWidgets {
         concurrency: concurrency_row,
         xmp_sidecar: xmp_sidecar_row,
+        auto_location: auto_location_row,
         catchup: catchup_row,
         metered: metered_row,
         battery: battery_row,

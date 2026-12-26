@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:57+0530\n"
+"POT-Creation-Date: 2026-12-26 23:51+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -56,7 +56,7 @@ msgid ""
 "after confirming the current configuration."
 msgstr "服务器返回了 HTTP {status}。请检查服务器日志并在确认当前配置后重试。"
 
-#: src/api_client/errors.rs:48 src/api_client/upload.rs:436
+#: src/api_client/errors.rs:48 src/api_client/upload.rs:444
 msgid "Immich rejected the API key"
 msgstr "Immich 拒绝了该 API 密钥"
 
@@ -76,7 +76,7 @@ msgstr "相册引用已失效"
 msgid "Refresh the album list or choose a different album before retrying."
 msgstr "在重试前请刷新相册列表或选择其他相册。"
 
-#: src/api_client/errors.rs:64 src/api_client/upload.rs:426
+#: src/api_client/errors.rs:64 src/api_client/upload.rs:434
 msgid "Immich rejected a file as too large"
 msgstr "Immich 因文件过大而拒绝了该文件"
 
@@ -96,7 +96,7 @@ msgid ""
 "check reverse proxy limits."
 msgstr "请稍候重试。如果经常出现此情况，请调低并发上传数或检查反向代理限制。"
 
-#: src/api_client/errors.rs:76 src/api_client/upload.rs:445
+#: src/api_client/errors.rs:76 src/api_client/upload.rs:453
 msgid "Immich is temporarily unavailable"
 msgstr "Immich 暂时不可用"
 
@@ -251,52 +251,52 @@ msgstr "重命名标签需要较新版本的 Immich。"
 msgid "Invalid month {month}"
 msgstr "无效的月份 {month}"
 
-#: src/api_client/upload.rs:315
+#: src/api_client/upload.rs:296
 msgid "A queued file is no longer available"
 msgstr "队列中的文件已不可用"
 
-#: src/api_client/upload.rs:317
+#: src/api_client/upload.rs:298
 msgid "Mimick could not read a queued file"
 msgstr "Mimick 无法读取队列中的文件"
 
-#: src/api_client/upload.rs:320
+#: src/api_client/upload.rs:301
 msgid ""
 "Check that the watched folder still exists and that the file was not moved "
 "or deleted before upload."
 msgstr "请检查监控的文件夹是否仍然存在，且文件在上传前未被移动或删除。"
 
-#: src/api_client/upload.rs:322
+#: src/api_client/upload.rs:303
 msgid ""
 "Verify folder permissions and make sure the file is still accessible to the "
 "app."
 msgstr "请验证文件夹权限，并确保应用程序仍可访问该文件。"
 
-#: src/api_client/upload.rs:337
+#: src/api_client/upload.rs:318
 msgid "Mimick could not open a queued file"
 msgstr "Mimick 无法打开队列中的文件"
 
-#: src/api_client/upload.rs:338
+#: src/api_client/upload.rs:319
 msgid ""
 "The file may be locked, deleted, or outside the app's allowed folder access."
 msgstr "该文件可能已被锁定、删除或超出了应用程序允许访问的文件夹范围。"
 
-#: src/api_client/upload.rs:352
+#: src/api_client/upload.rs:333
 msgid "No active server connection"
 msgstr "无活动服务器连接"
 
-#: src/api_client/upload.rs:353
+#: src/api_client/upload.rs:334
 msgid ""
 "Test the server connection in Settings and confirm at least one Immich URL "
 "is reachable."
 msgstr "请在“设置”中测试服务器连接，并确认至少有一个 Immich URL 可连通。"
 
-#: src/api_client/upload.rs:428
+#: src/api_client/upload.rs:436
 msgid ""
 "Reduce the file size, raise the server's upload limits, or use a folder rule "
 "to skip oversized files."
 msgstr "请减小文件大小、调高服务器的上传限制，或使用文件夹规则跳过超大文件。"
 
-#: src/api_client/upload.rs:447
+#: src/api_client/upload.rs:455
 msgid ""
 "Wait a moment and retry. If it keeps happening, check the server logs and "
 "reverse proxy."
@@ -416,7 +416,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:332
+#: src/library/account.rs:35 src/library/window_layout.rs:333
 msgid "Account"
 msgstr "账户"
 
@@ -428,15 +428,15 @@ msgstr "无法加载此项。您的 API 密钥需要“{permission}”权限。"
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
 #: src/library/admin.rs:235 src/library/album_delete.rs:123
-#: src/library/album_link.rs:187 src/library/album_wiring.rs:35
+#: src/library/album_link.rs:274 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:371
+#: src/library/map/location_dialog.rs:156 src/library/people_view/bulk.rs:371
 #: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
 #: src/library/tags_view.rs:368 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
-#: src/settings_window/watch_folders/rules_dialog.rs:120
+#: src/settings_window/watch_folders/rules_dialog.rs:132
 msgid "Cancel"
 msgstr "取消"
 
@@ -664,7 +664,7 @@ msgstr ""
 
 #: src/library/account/keys.rs:311 src/library/context_menu.rs:377
 #: src/library/context_menu.rs:392 src/library/masonry/canvas_helpers.rs:146
-#: src/settings_window/mod.rs:65
+#: src/settings_window/mod.rs:66
 msgid "OK"
 msgstr "确定"
 
@@ -825,11 +825,11 @@ msgstr "个人资料"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:503
+#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:503
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:369 src/library/workflows_view/editor.rs:196
-#: src/settings_window/watch_folders/rules_dialog.rs:122
+#: src/settings_window/watch_folders/rules_dialog.rs:134
 msgid "Save"
 msgstr "保存"
 
@@ -1550,7 +1550,7 @@ msgid "Deleted “{album_name}”"
 msgstr "已删除“{album_name}”"
 
 #: src/library/album_download.rs:20 src/library/controls.rs:387
-#: src/library/staging_view.rs:148
+#: src/library/staging_view.rs:158
 msgid "Album"
 msgstr "相册"
 
@@ -1647,63 +1647,68 @@ msgstr "重命名"
 msgid "Album Description"
 msgstr "相册描述"
 
-#: src/library/album_link.rs:42
+#: src/library/album_link.rs:43
 msgid "Linked folder"
 msgstr "关联文件夹"
 
-#: src/library/album_link.rs:48
+#: src/library/album_link.rs:47
 msgid "Unlink"
 msgstr "取消关联"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:496
+#: src/library/album_link.rs:53 src/library/window_layout.rs:497
 msgid "No local folder linked"
 msgstr "未关联本地文件夹"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:498
+#: src/library/album_link.rs:55 src/library/window_layout.rs:499
 msgid "Drop files in the linked folder to sync this album"
 msgstr "将文件放入关联文件夹以同步此相册"
 
-#: src/library/album_link.rs:60 src/library/window_layout/responsive.rs:178
+#: src/library/album_link.rs:59 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
 msgstr "关联文件夹…"
 
-#: src/library/album_link.rs:184
+#: src/library/album_link.rs:95
+#, fuzzy
+msgid "Device location"
+msgstr "设置位置"
+
+#: src/library/album_link.rs:271
 msgid "Sync album"
 msgstr "同步相册"
 
-#: src/library/album_link.rs:185
+#: src/library/album_link.rs:272
 msgid "Pick which directions to apply."
 msgstr "选择要应用的同步方向。"
 
-#: src/library/album_link.rs:188 src/library/bulk_tags.rs:72
+#: src/library/album_link.rs:275 src/library/bulk_tags.rs:72
 msgid "Apply"
 msgstr "应用"
 
-#: src/library/album_link.rs:200
+#: src/library/album_link.rs:287
 #, rust-format
 msgid "Upload {n} item to album"
 msgid_plural "Upload {n} items to album"
 msgstr[0] "上传 {n} 个项目到相册"
 
-#: src/library/album_link.rs:209
+#: src/library/album_link.rs:296
 #, rust-format
 msgid "Download {n} item to folder"
 msgid_plural "Download {n} items to folder"
 msgstr[0] "下载 {n} 个项目到文件夹"
 
-#: src/library/album_link.rs:218
+#: src/library/album_link.rs:305
 #, rust-format
 msgid "Move {n} album item to trash"
 msgid_plural "Move {n} album items to trash"
 msgstr[0] "将 {n} 个相册项目移至回收站"
 
-#: src/library/album_link.rs:227
+#: src/library/album_link.rs:314
 #, rust-format
 msgid "Move {n} local item to trash"
 msgid_plural "Move {n} local items to trash"
 msgstr[0] "将 {n} 个本地项目移至回收站"
 
-#: src/library/album_link.rs:292
+#: src/library/album_link.rs:379
 #, rust-format
 msgid ""
 "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
@@ -1711,17 +1716,17 @@ msgid_plural ""
 "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
 msgstr[0] "已处于同步状态。（{n} 个远程项目因缺少校验和而无法匹配。）"
 
-#: src/library/album_link.rs:299
+#: src/library/album_link.rs:386
 msgid "Already in sync."
 msgstr "已处于同步状态。"
 
-#: src/library/album_link.rs:307
+#: src/library/album_link.rs:394
 #, rust-format
 msgid "{n} remote item couldn't be matched (missing checksum)."
 msgid_plural "{n} remote items couldn't be matched (missing checksum)."
 msgstr[0] "{n} 个远程项目无法匹配（缺少校验和）。"
 
-#: src/library/album_link.rs:430
+#: src/library/album_link.rs:517
 #, rust-format
 msgid "Link folder for album '{album_name}'"
 msgstr "为相册“{album_name}”关联文件夹"
@@ -1896,7 +1901,7 @@ msgstr "添加"
 msgid "Could Not Share Album"
 msgstr "无法共享相册"
 
-#: src/library/album_sync.rs:85
+#: src/library/album_sync.rs:96
 #, rust-format
 msgid "{n} album item"
 msgid_plural "{n} album items"
@@ -2057,7 +2062,7 @@ msgstr "取消归档所选项"
 msgid "Archive selected"
 msgstr "归档所选项"
 
-#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:59
+#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:61
 msgid "Could Not Load Info"
 msgstr "无法加载信息"
 
@@ -2087,7 +2092,7 @@ msgstr "编辑信息"
 msgid "Could Not Save Info"
 msgstr "无法保存信息"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:167
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:210
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich 拒绝了更新：{err}"
@@ -2679,7 +2684,7 @@ msgid "Photo Actions"
 msgstr "照片操作"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:364
+#: src/library/window_layout.rs:365
 msgid "Newest"
 msgstr "最新"
 
@@ -2705,11 +2710,11 @@ msgid "Oldest"
 msgstr "最旧"
 
 #: src/library/controls/sort.rs:68 src/library/saved_searches.rs:206
-#: src/library/window_layout.rs:365
+#: src/library/window_layout.rs:366
 msgid "Filename"
 msgstr "文件名"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:366
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:367
 msgid "File Type"
 msgstr "文件类型"
 
@@ -3222,7 +3227,7 @@ msgid "Shared by {owner}"
 msgstr "由 {owner} 共享"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:329 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:330 src/settings_window/behavior.rs:127
 msgid "Notifications"
 msgstr "通知"
 
@@ -3357,10 +3362,11 @@ msgid "Size"
 msgstr "大小"
 
 #: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
+#: src/settings_window/watch_folders/rules_dialog.rs:205
 msgid "Location"
 msgstr "位置"
 
-#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:512
+#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:603
 msgid "Place"
 msgstr "地点"
 
@@ -3638,7 +3644,7 @@ msgid "Unknown Person"
 msgstr "未知人物"
 
 #: src/library/lightbox/files.rs:25
-#: src/settings_window/watch_folders/rules_dialog.rs:252
+#: src/settings_window/watch_folders/rules_dialog.rs:407
 msgid "Files"
 msgstr "文件"
 
@@ -3960,7 +3966,7 @@ msgid "Deleted {n} other photo"
 msgid_plural "Deleted {n} other photos"
 msgstr[0] "已删除其他 {n} 张照片"
 
-#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:126
 msgid "Couldn't stack the photos"
 msgstr "无法堆叠照片"
 
@@ -4092,60 +4098,69 @@ msgstr "该区域没有照片"
 msgid "Your location isn't available"
 msgstr "无法获取您的位置"
 
-#: src/library/map/locate.rs:19
+#: src/library/map/locate.rs:23 src/library/map/locate.rs:30
 msgid "The location service did not answer in time."
 msgstr "位置服务未及时响应。"
 
-#: src/library/map/locate.rs:43
+#: src/library/map/locate.rs:50
 #, rust-format
 msgid "Location access was not allowed ({err})."
 msgstr "不允许访问位置（{err}）。"
 
-#: src/library/map/locate.rs:49
+#: src/library/map/locate.rs:56
 msgid "The location service stopped before finding you."
 msgstr "定位服务在找到您的位置前已停止。"
 
-#: src/library/map/locate.rs:51
+#: src/library/map/locate.rs:58
 msgid "The location service returned an invalid position."
 msgstr "定位服务返回了无效位置。"
 
-#: src/library/map/locate.rs:56
+#: src/library/map/locate.rs:63
 #, rust-format
 msgid ""
 "Location services are unavailable ({err}). Check that they are turned on."
 msgstr "定位服务不可用（{err}）。请检查其是否已开启。"
 
-#: src/library/map/location_dialog.rs:118
-#: src/library/map/location_dialog.rs:127
+#: src/library/map/location_dialog.rs:128
+msgid "Choose"
+msgstr ""
+
+#: src/library/map/location_dialog.rs:161
+#: src/library/map/location_dialog.rs:170
 msgid "Set Location"
 msgstr "设置位置"
 
-#: src/library/map/location_dialog.rs:165
+#: src/library/map/location_dialog.rs:208
 msgid "Could Not Set Location"
 msgstr "无法设置位置"
 
-#: src/library/map/location_dialog.rs:204 src/library/map/search.rs:34
+#: src/library/map/location_dialog.rs:249 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "搜索地点"
 
-#: src/library/map/location_dialog.rs:287
+#: src/library/map/location_dialog.rs:340
 msgid "Looking up…"
 msgstr "正在查询…"
 
-#: src/library/map/location_dialog.rs:309
+#: src/library/map/location_dialog.rs:362
 msgid "No place name here"
 msgstr "此处无地名"
 
-#: src/library/map/location_dialog.rs:312
+#: src/library/map/location_dialog.rs:366
 msgid "Place name unavailable"
 msgstr "地名不可用"
 
-#: src/library/map/location_dialog.rs:497
+#: src/library/map/location_dialog.rs:581
 msgid "Latitude, Longitude"
 msgstr "纬度，经度"
 
-#: src/library/map/location_dialog.rs:501
+#: src/library/map/location_dialog.rs:585
+#, fuzzy
+msgid "Use current location"
+msgstr "设置位置"
+
+#: src/library/map/location_dialog.rs:591
 msgid "Paste coordinates"
 msgstr "粘贴坐标"
 
@@ -4262,12 +4277,12 @@ msgid "Photos in albums shared with you"
 msgstr "与您共享的相册中的照片"
 
 #: src/library/map/settings.rs:101 src/library/utilities/controls.rs:108
-#: src/settings_window/behavior.rs:140
+#: src/settings_window/behavior.rs:151
 msgid "From"
 msgstr "从"
 
 #: src/library/map/settings.rs:102 src/library/utilities/controls.rs:109
-#: src/settings_window/behavior.rs:141
+#: src/settings_window/behavior.rs:152
 msgid "Until"
 msgstr "至"
 
@@ -4469,7 +4484,7 @@ msgid "Workflows"
 msgstr "工作流"
 
 #: src/library/navigation.rs:220 src/library/sidebar/rows.rs:176
-#: src/library/window_layout.rs:334
+#: src/library/window_layout.rs:335
 msgid "Server Management"
 msgstr "服务器管理"
 
@@ -5386,8 +5401,8 @@ msgstr "到期时间：{date}"
 msgid "Never expires"
 msgstr "永不过期"
 
-#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:417
+#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:153
+#: src/library/window_layout.rs:418
 msgid "Upload"
 msgstr "上传"
 
@@ -5612,7 +5627,7 @@ msgstr "打开设置"
 msgid "Toggle sidebar"
 msgstr "切换侧边栏"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:328
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:329
 msgid "Refresh"
 msgstr "刷新"
 
@@ -5692,7 +5707,7 @@ msgstr "将所选内容移至回收站"
 msgid "Deletes permanently in the Trash view"
 msgstr "在回收站视图中永久删除"
 
-#: src/library/shortcuts_dialog.rs:96 src/library/staging_view.rs:193
+#: src/library/shortcuts_dialog.rs:96 src/library/staging_view.rs:203
 msgid "Select all"
 msgstr "全选"
 
@@ -6120,11 +6135,11 @@ msgstr "存储、状态与后台队列"
 msgid "Play Slideshow"
 msgstr "放映幻灯片"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:453
+#: src/library/source_header.rs:173 src/library/window_layout.rs:454
 msgid "Library data unavailable"
 msgstr "图库数据不可用"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:454
+#: src/library/source_header.rs:174 src/library/window_layout.rs:455
 msgid "Could not load library assets"
 msgstr "无法加载图库资源"
 
@@ -6207,7 +6222,7 @@ msgid "Upload to album"
 msgstr "上传到相册"
 
 #: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
-#: src/library/window_layout.rs:426
+#: src/library/window_layout.rs:427
 msgid "Upload to library"
 msgstr "上传到图库"
 
@@ -6244,33 +6259,33 @@ msgid "Stacked {n} pair"
 msgid_plural "Stacked {n} pairs"
 msgstr[0] "已堆叠 {n} 组配对"
 
-#: src/library/staging_view.rs:44
+#: src/library/staging_view.rs:45
 msgid "Mimick - Upload"
 msgstr "Mimick - 上传"
 
-#: src/library/staging_view.rs:144
+#: src/library/staging_view.rs:154
 msgid "Upload selected files to library"
 msgstr "将所选文件上传到图库"
 
-#: src/library/staging_view.rs:149
+#: src/library/staging_view.rs:159
 msgid "Upload selected files to an album"
 msgstr "将所选文件上传到相册"
 
-#: src/library/staging_view.rs:154
+#: src/library/staging_view.rs:164
 msgid "Select all / Deselect all"
 msgstr "全选 / 取消全选"
 
-#: src/library/staging_view.rs:199
+#: src/library/staging_view.rs:209
 msgid "Deselect all"
 msgstr "取消全选"
 
-#: src/library/staging_view.rs:220
+#: src/library/staging_view.rs:230
 #, rust-format
 msgid "{n} file staged"
 msgid_plural "{n} files staged"
 msgstr[0] "已暂存 {n} 个文件"
 
-#: src/library/staging_view.rs:226
+#: src/library/staging_view.rs:236
 #, rust-format
 msgid "{selected} of {n} selected"
 msgid_plural "{selected} of {n} selected"
@@ -6565,21 +6580,21 @@ msgstr "上传并添加到堆叠…"
 msgid "Upload and Stack"
 msgstr "上传并堆叠"
 
-#: src/library/upload_stack.rs:107
+#: src/library/upload_stack.rs:111
 msgid "Stack created"
 msgstr "已创建堆叠"
 
-#: src/library/upload_stack.rs:109
+#: src/library/upload_stack.rs:113
 msgid "Added to the stack"
 msgstr "已添加到堆叠"
 
-#: src/library/upload_stack.rs:130
+#: src/library/upload_stack.rs:134
 #, rust-format
 msgid "Couldn't upload {n} file"
 msgid_plural "Couldn't upload {n} files"
 msgstr[0] "无法上传 {n} 个文件"
 
-#: src/library/upload_stack.rs:138
+#: src/library/upload_stack.rs:142
 msgid "Immich didn't accept the upload."
 msgstr "Immich 未接受上传。"
 
@@ -6604,7 +6619,7 @@ msgstr "选择照片，然后添加位置"
 msgid "{size} in all"
 msgstr "共 {size}"
 
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
+#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:193
 msgid "All Files"
 msgstr "所有文件"
 
@@ -6745,85 +6760,89 @@ msgstr "关闭"
 msgid "Subtitles"
 msgstr "字幕"
 
-#: src/library/window_layout.rs:107
+#: src/library/window_layout.rs:108
 msgid "Mimick Library"
 msgstr "Mimick 图库"
 
-#: src/library/window_layout.rs:280
+#: src/library/window_layout.rs:281
 msgid "Toggle sidebar (F9)"
 msgstr "切换侧边栏 (F9)"
 
-#: src/library/window_layout.rs:284
+#: src/library/window_layout.rs:285
 msgid "Back (Alt+Left)"
 msgstr "返回 (Alt+Left)"
 
-#: src/library/window_layout.rs:289
+#: src/library/window_layout.rs:290
 msgid "Menu"
 msgstr "菜单"
 
-#: src/library/window_layout.rs:297
+#: src/library/window_layout.rs:298
 msgid "Search (Ctrl+K)"
 msgstr "搜索 (Ctrl+K)"
 
-#: src/library/window_layout.rs:303
+#: src/library/window_layout.rs:304
 msgid "Select assets (Esc to exit)"
 msgstr "选择资源 (Esc 退出)"
 
-#: src/library/window_layout.rs:337 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:338 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "队列检查器"
 
-#: src/library/window_layout.rs:340 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:341 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:202
 msgid "Settings"
 msgstr "设置"
 
-#: src/library/window_layout.rs:341
+#: src/library/window_layout.rs:342
 msgid "Keyboard Shortcuts"
 msgstr "键盘快捷键"
 
-#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:343 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "关于 Mimick"
 
-#: src/library/window_layout.rs:397
+#: src/library/window_layout.rs:398
 msgid "Remote"
 msgstr "远程"
 
-#: src/library/window_layout.rs:398
+#: src/library/window_layout.rs:399
 msgid "Local"
 msgstr "本地"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:400
 msgid "Unified"
 msgstr "统一"
 
-#: src/library/window_layout.rs:402
+#: src/library/window_layout.rs:403
 msgid "Asset source"
 msgstr "资源来源"
 
-#: src/library/window_layout.rs:419
+#: src/library/window_layout.rs:420
 msgid "Paste from Clipboard"
 msgstr "从剪贴板粘贴"
 
-#: src/library/window_layout.rs:427
+#: src/library/window_layout.rs:428
 msgid "More ways to upload"
 msgstr "更多上传方式"
 
-#: src/library/window_layout.rs:448
+#: src/library/window_layout.rs:449
 msgid "Nothing to show"
 msgstr "暂无内容"
 
-#: src/library/window_layout.rs:449
+#: src/library/window_layout.rs:450
 msgid "No assets match the current view"
 msgstr "没有与当前视图匹配的资源"
 
-#: src/library/window_layout.rs:504
-#: src/settings_window/watch_folders/rules_dialog.rs:238
+#: src/library/window_layout.rs:506
+msgid "Folder rules & upload location"
+msgstr ""
+
+#: src/library/window_layout.rs:512
+#: src/settings_window/watch_folders/rules_dialog.rs:392
 msgid "Sync"
 msgstr "同步"
 
-#: src/library/window_layout.rs:510
+#: src/library/window_layout.rs:518
 msgid "Link"
 msgstr "关联"
 
@@ -7063,7 +7082,7 @@ msgstr "选择方法…"
 msgid "Step config must be a JSON object or empty."
 msgstr "步骤配置必须是 JSON 对象或留空。"
 
-#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:522
+#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:525
 msgid "Paused by user"
 msgstr "用户已暂停"
 
@@ -7093,28 +7112,28 @@ msgid ""
 "connectivity is restored."
 msgstr "无法访问 Immich 服务器。连接恢复后将自动继续上传。"
 
-#: src/queue_manager.rs:265
+#: src/queue_manager.rs:268
 #, rust-format
 msgid "Target album: {name}"
 msgstr "目标相册：{name}"
 
-#: src/queue_manager.rs:363
+#: src/queue_manager.rs:366
 msgid "Removed from retry queue"
 msgstr "已从重试队列中移除"
 
-#: src/queue_manager.rs:376 src/queue_manager.rs:387
+#: src/queue_manager.rs:379 src/queue_manager.rs:390
 msgid "Manual retry"
 msgstr "手动重试"
 
-#: src/queue_manager.rs:525
+#: src/queue_manager.rs:528
 msgid "Deferred on metered network"
 msgstr "已在计费网络下推迟"
 
-#: src/queue_manager.rs:527
+#: src/queue_manager.rs:530
 msgid "Deferred while on battery power"
 msgstr "使用电池电量时已推迟"
 
-#: src/queue_manager.rs:529
+#: src/queue_manager.rs:532
 msgid "Deferred during quiet hours"
 msgstr "在免打扰时段内已推迟"
 
@@ -7181,150 +7200,161 @@ msgstr "浅色主题"
 msgid "Dark Theme"
 msgstr "深色主题"
 
-#: src/settings_window/apply.rs:183
+#: src/settings_window/apply.rs:198
 msgid "Secrets Stored in Files"
 msgstr "机密信息已存储在文件中"
 
-#: src/settings_window/apply.rs:187
+#: src/settings_window/apply.rs:202
 msgid "API Key Stored in a File"
 msgstr "API 密钥已存储在文件中"
 
-#: src/settings_window/apply.rs:191
+#: src/settings_window/apply.rs:206
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "自定义代理请求头已存储在文件中"
 
-#: src/settings_window/apply.rs:199
+#: src/settings_window/apply.rs:214
 msgid "Settings Saved"
 msgstr "设置已保存"
 
-#: src/settings_window/apply.rs:200
+#: src/settings_window/apply.rs:215
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick 已成功保存更新的设置。"
 
-#: src/settings_window/apply.rs:236
+#: src/settings_window/apply.rs:251
 msgid "Startup Permission Needed"
 msgstr "需要开机自启权限"
 
-#: src/settings_window/apply.rs:237
+#: src/settings_window/apply.rs:252
 msgid "Mimick was not allowed to start automatically at login."
 msgstr "Mimick 未获允许在登录时自动启动。"
 
-#: src/settings_window/apply.rs:239
+#: src/settings_window/apply.rs:254
 msgid "Could Not Update Startup Setting"
 msgstr "无法更新自启动设置"
 
-#: src/settings_window/apply.rs:274
+#: src/settings_window/apply.rs:289
 msgid "Could Not Save Settings"
 msgstr "无法保存设置"
 
-#: src/settings_window/apply.rs:275
+#: src/settings_window/apply.rs:290
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick 无法将更新的配置写入磁盘。"
 
-#: src/settings_window/apply.rs:307
+#: src/settings_window/apply.rs:322
 msgid "Could Not Save API Key"
 msgstr "无法保存 API 密钥"
 
-#: src/settings_window/apply.rs:326
+#: src/settings_window/apply.rs:341
 msgid "Could Not Save Custom Headers"
 msgstr "无法保存自定义请求头"
 
-#: src/settings_window/behavior.rs:53
+#: src/settings_window/behavior.rs:56
 msgid "Uploads"
 msgstr "上传"
 
-#: src/settings_window/behavior.rs:54
+#: src/settings_window/behavior.rs:57
 msgid "How and when your watched folders are backed up."
 msgstr "如何以及何时备份监控的文件夹。"
 
-#: src/settings_window/behavior.rs:59
+#: src/settings_window/behavior.rs:62
 msgid "Parallel Uploads"
 msgstr "并发上传数"
 
-#: src/settings_window/behavior.rs:60
+#: src/settings_window/behavior.rs:63
 msgid "Higher is faster but uses more bandwidth."
 msgstr "数值越高速度越快，但会占用更多带宽。"
 
-#: src/settings_window/behavior.rs:65
-#: src/settings_window/watch_folders/rules_dialog.rs:304
+#: src/settings_window/behavior.rs:68
+#: src/settings_window/watch_folders/rules_dialog.rs:467
 msgid "Upload XMP Sidecars"
 msgstr "上传 XMP 附属文件"
 
-#: src/settings_window/behavior.rs:66
-#: src/settings_window/watch_folders/rules_dialog.rs:305
+#: src/settings_window/behavior.rs:69
+#: src/settings_window/watch_folders/rules_dialog.rs:468
 msgid "Send .xmp edit files along with their photos."
 msgstr "随照片一起发送 .xmp 编辑文件。"
 
-#: src/settings_window/behavior.rs:71
+#: src/settings_window/behavior.rs:73
+#, fuzzy
+msgid "Auto-tag Upload Location"
+msgstr "添加位置"
+
+#: src/settings_window/behavior.rs:75
+msgid ""
+"Tag manual uploads with this device's location, and enable per-folder "
+"location rules."
+msgstr ""
+
+#: src/settings_window/behavior.rs:81
 msgid "Pause on Metered Networks"
 msgstr "在计费网络上暂停"
 
-#: src/settings_window/behavior.rs:72
+#: src/settings_window/behavior.rs:82
 msgid "Wait for an unmetered connection, such as home Wi-Fi."
 msgstr "等待非计费网络连接，例如家庭 Wi-Fi。"
 
-#: src/settings_window/behavior.rs:76
+#: src/settings_window/behavior.rs:86
 msgid "Pause on Battery"
 msgstr "使用电池时暂停"
 
-#: src/settings_window/behavior.rs:77
+#: src/settings_window/behavior.rs:87
 msgid "Wait until the computer is plugged in."
 msgstr "等待计算机接通电源。"
 
-#: src/settings_window/behavior.rs:101
+#: src/settings_window/behavior.rs:112
 msgid "App"
 msgstr "应用程序"
 
-#: src/settings_window/behavior.rs:106
+#: src/settings_window/behavior.rs:117
 msgid "Run on Startup"
 msgstr "开机自启"
 
-#: src/settings_window/behavior.rs:107
+#: src/settings_window/behavior.rs:118
 msgid "Start Mimick when you log in."
 msgstr "在您登录时启动 Mimick。"
 
-#: src/settings_window/behavior.rs:111
+#: src/settings_window/behavior.rs:122
 msgid "Background Sync"
 msgstr "后台同步"
 
-#: src/settings_window/behavior.rs:112
+#: src/settings_window/behavior.rs:123
 msgid "Keep watching folders after you close this window."
 msgstr "关闭此窗口后继续监控文件夹。"
 
-#: src/settings_window/behavior.rs:117
+#: src/settings_window/behavior.rs:128
 msgid "Tell me when uploads finish or something goes wrong."
 msgstr "在上传完成或发生错误时通知我。"
 
-#: src/settings_window/behavior.rs:121
+#: src/settings_window/behavior.rs:132
 msgid "Library View"
 msgstr "媒体库视图"
 
-#: src/settings_window/behavior.rs:122
+#: src/settings_window/behavior.rs:133
 msgid "The tray menu updates after a restart."
 msgstr "托盘菜单将在重启后更新。"
 
-#: src/settings_window/behavior.rs:137
+#: src/settings_window/behavior.rs:148
 msgid "Quiet Hours"
 msgstr "免打扰时段"
 
-#: src/settings_window/behavior.rs:138
+#: src/settings_window/behavior.rs:149
 msgid "Don't upload during these hours each day."
 msgstr "每天在这些时间段内不进行上传。"
 
-#: src/settings_window/behavior.rs:183
+#: src/settings_window/behavior.rs:194
 msgid "Changed in the Last 7 Days"
 msgstr "过去 7 天内更改的文件"
 
-#: src/settings_window/behavior.rs:184
+#: src/settings_window/behavior.rs:195
 msgid "New Files Only"
 msgstr "仅新文件"
 
-#: src/settings_window/behavior.rs:190
-#: src/settings_window/watch_folders/rules_dialog.rs:194
+#: src/settings_window/behavior.rs:201
+#: src/settings_window/watch_folders/rules_dialog.rs:347
 msgid "When Mimick Starts, Check"
 msgstr "Mimick 启动时检查"
 
-#: src/settings_window/behavior.rs:191
+#: src/settings_window/behavior.rs:202
 msgid "Folders can choose their own in Folder Rules."
 msgstr "各文件夹可在“文件夹规则”中单独设置。"
 
@@ -7408,11 +7438,11 @@ msgstr "局域网 (LAN) URL"
 msgid "WAN URL"
 msgstr "广域网 (WAN) URL"
 
-#: src/settings_window/form.rs:134
+#: src/settings_window/form.rs:135
 msgid "Invalid Internal URL"
 msgstr "内部 URL 无效"
 
-#: src/settings_window/form.rs:139
+#: src/settings_window/form.rs:140
 msgid "Invalid External URL"
 msgstr "外部 URL 无效"
 
@@ -7572,15 +7602,15 @@ msgstr "更改…"
 msgid "Using {used} of {limit}"
 msgstr "已使用 {used}，共 {limit}"
 
-#: src/settings_window/mod.rs:52
+#: src/settings_window/mod.rs:53
 msgid "Default (Folder Name)"
 msgstr "默认（文件夹名称）"
 
-#: src/settings_window/mod.rs:56
+#: src/settings_window/mod.rs:57
 msgid "Library (No Album)"
 msgstr "媒体库（无相册）"
 
-#: src/settings_window/mod.rs:127
+#: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
 "Settings were saved, but the system keyring is unavailable, so the API key "
@@ -7596,7 +7626,7 @@ msgstr ""
 "\n"
 "详情参见：{url}"
 
-#: src/settings_window/mod.rs:142
+#: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
 "Settings were saved, but the system keyring is unavailable, so custom proxy "
@@ -7612,27 +7642,27 @@ msgstr ""
 "\n"
 "详情参见：{url}"
 
-#: src/settings_window/mod.rs:156
+#: src/settings_window/mod.rs:152
 msgid "No successful sync yet"
 msgstr "尚无成功的同步记录"
 
-#: src/settings_window/mod.rs:166
+#: src/settings_window/mod.rs:162
 msgid "Less than a minute ago"
 msgstr "不到 1 分钟前"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:168
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "{n} 分钟前"
 
-#: src/settings_window/mod.rs:176
+#: src/settings_window/mod.rs:172
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "{n} 小时前"
 
-#: src/settings_window/mod.rs:179
+#: src/settings_window/mod.rs:175
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -7786,15 +7816,15 @@ msgstr[0] "{n} 项等待上传"
 msgid "last upload {when}"
 msgstr "上次上传于 {when}"
 
-#: src/settings_window/watch_folders.rs:123
+#: src/settings_window/watch_folders.rs:127
 msgid "Upload Target"
 msgstr "上传目标"
 
-#: src/settings_window/watch_folders.rs:156
+#: src/settings_window/watch_folders.rs:160
 msgid "Select a library or album upload target"
 msgstr "选择媒体库或相册作为上传目标"
 
-#: src/settings_window/watch_folders.rs:192
+#: src/settings_window/watch_folders.rs:196
 msgid "Remove Folder"
 msgstr "移除文件夹"
 
@@ -7815,86 +7845,144 @@ msgstr "按文件夹动态创建相册"
 msgid "Select Upload Target"
 msgstr "选择上传目标"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:29
+#: src/settings_window/watch_folders/rules_dialog.rs:35
 msgid "Rules"
 msgstr "规则"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:30
+#: src/settings_window/watch_folders/rules_dialog.rs:36
 msgid "Edit folder rules"
 msgstr "编辑文件夹规则"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:33
-#: src/settings_window/watch_folders/rules_dialog.rs:83
+#: src/settings_window/watch_folders/rules_dialog.rs:39
+#: src/settings_window/watch_folders/rules_dialog.rs:95
 msgid "Folder Rules"
 msgstr "文件夹规则"
 
+#: src/settings_window/watch_folders/rules_dialog.rs:169
+#, fuzzy
+msgid "Upload Location"
+msgstr "添加位置"
+
 #: src/settings_window/watch_folders/rules_dialog.rs:172
+#, fuzzy
+msgid "Disabled"
+msgstr "已启用"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:173
+#, fuzzy
+msgid "Current Device Location"
+msgstr "设置位置"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:174
+#: src/settings_window/watch_folders/rules_dialog.rs:183
+#, fuzzy
+msgid "Specific Location"
+msgstr "设置位置"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:179
+#, fuzzy
+msgid "Choose…"
+msgstr "选择人物…"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:189
+#, fuzzy
+msgid "Overwrite Existing Location"
+msgstr "缺少位置"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:190
+msgid "Replace GPS coordinates even when a photo already has a location."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:208
+msgid ""
+"Turn on Auto-tag Upload Location in Settings → Uploads for this rule to take "
+"effect."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:325
 msgid "Uploads new photos and downloads new album photos."
 msgstr "上传新照片并下载相册新照片。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:184
+#: src/settings_window/watch_folders/rules_dialog.rs:337
 msgid "Sync Method"
 msgstr "同步方式"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:187
+#: src/settings_window/watch_folders/rules_dialog.rs:340
 msgid "Full Sync"
 msgstr "完整同步"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:188
+#: src/settings_window/watch_folders/rules_dialog.rs:341
 msgid "Upload Only"
 msgstr "仅上传"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:189
+#: src/settings_window/watch_folders/rules_dialog.rs:342
 msgid "Download Only"
 msgstr "仅下载"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:195
+#: src/settings_window/watch_folders/rules_dialog.rs:348
 msgid "Which files in this folder are checked at startup."
 msgstr "在启动时检查该文件夹中的哪些文件。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:220
+#: src/settings_window/watch_folders/rules_dialog.rs:374
 msgid "Library uploads can only upload from this folder."
 msgstr "媒体库上传只能从该文件夹上传。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:224
+#: src/settings_window/watch_folders/rules_dialog.rs:378
 msgid "Not available for library uploads."
 msgstr "不适用于媒体库上传。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:245
+#: src/settings_window/watch_folders/rules_dialog.rs:400
 msgid "Deletions"
 msgstr "删除操作"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:280
+#: src/settings_window/watch_folders/rules_dialog.rs:443
 msgid "Delete from Immich Too"
 msgstr "同时从 Immich 中删除"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:281
+#: src/settings_window/watch_folders/rules_dialog.rs:444
 msgid "Moves the Immich copy to the Immich trash."
 msgstr "将 Immich 中的副本移至 Immich 回收站。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:287
+#: src/settings_window/watch_folders/rules_dialog.rs:450
 msgid "Delete from This Folder Too"
 msgstr "同时从该文件夹中删除"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:288
+#: src/settings_window/watch_folders/rules_dialog.rs:451
 msgid "Waiting on a Flatpak trash portal fix."
 msgstr "正在等待 Flatpak 回收站门户的修复。"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:298
+#: src/settings_window/watch_folders/rules_dialog.rs:461
 msgid "Skip Hidden Files"
 msgstr "跳过隐藏文件"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:299
+#: src/settings_window/watch_folders/rules_dialog.rs:462
 msgid "Names starting with a dot, like .thumbnails"
 msgstr "以点开头的文件名，例如 .thumbnails"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:321
+#: src/settings_window/watch_folders/rules_dialog.rs:484
 msgid "Largest File in MB (empty for no limit)"
 msgstr "最大文件大小 (MB)（留空表示无限制）"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:325
+#: src/settings_window/watch_folders/rules_dialog.rs:488
 msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
 msgstr "仅限这些类型，例如 jpg, png, mp4（留空表示全部）"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:557
+msgid "Tag newly added files with this device's location."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:558
+msgid "Tag uploads from this folder with a chosen location."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:559
+msgid "Do not automatically tag location for this folder."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:566
+#, fuzzy
+msgid "Choose a location on the map"
+msgstr "显示或隐藏照片的所有操作"
 
 #: src/settings_window/wiring.rs:65
 msgid "Status"
@@ -8016,7 +8104,7 @@ msgstr "展开文件夹以选择其相册和规则。"
 msgid "Add Folder…"
 msgstr "添加文件夹…"
 
-#: src/settings_window/wiring/folder_wiring.rs:152
+#: src/settings_window/wiring/folder_wiring.rs:153
 msgid "Select Watch Folder"
 msgstr "选择监控文件夹"
 
@@ -8024,7 +8112,7 @@ msgstr "选择监控文件夹"
 msgid "Could Not Clear Cache"
 msgstr "无法清除缓存"
 
-#: src/startup_scan/enumeration.rs:136
+#: src/startup_scan/enumeration.rs:160
 msgid "Permission lost or folder missing"
 msgstr "权限丢失或文件夹不存在"
 

@@ -51,6 +51,7 @@ async fn upload_or_reuse_asset(
                 &task.path,
                 &task.checksum,
                 task.sidecar_path.as_deref(),
+                task.upload_location.clone(),
                 Some(progress.clone()),
             )
             .await

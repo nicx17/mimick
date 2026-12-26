@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:57+0530\n"
+"POT-Creation-Date: 2026-12-26 23:51+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Russian\n"
@@ -59,7 +59,7 @@ msgstr ""
 "Сервер ответил ошибкой HTTP {status}. Проверьте журналы сервера и повторите "
 "попытку после проверки текущей конфигурации."
 
-#: src/api_client/errors.rs:48 src/api_client/upload.rs:436
+#: src/api_client/errors.rs:48 src/api_client/upload.rs:444
 msgid "Immich rejected the API key"
 msgstr "Immich отклонил ключ API"
 
@@ -80,7 +80,7 @@ msgid "Refresh the album list or choose a different album before retrying."
 msgstr ""
 "Обновите список альбомов или выберите другой альбом перед повторной попыткой."
 
-#: src/api_client/errors.rs:64 src/api_client/upload.rs:426
+#: src/api_client/errors.rs:64 src/api_client/upload.rs:434
 msgid "Immich rejected a file as too large"
 msgstr "Immich отклонил файл из-за слишком большого размера"
 
@@ -104,7 +104,7 @@ msgstr ""
 "Подождите немного и повторите попытку. Если это происходит часто, уменьшите "
 "количество параллельных загрузок или проверьте ограничения обратного прокси."
 
-#: src/api_client/errors.rs:76 src/api_client/upload.rs:445
+#: src/api_client/errors.rs:76 src/api_client/upload.rs:453
 msgid "Immich is temporarily unavailable"
 msgstr "Immich временно недоступен"
 
@@ -265,15 +265,15 @@ msgstr "Для переименования меток требуется бол
 msgid "Invalid month {month}"
 msgstr "Недопустимый месяц {month}"
 
-#: src/api_client/upload.rs:315
+#: src/api_client/upload.rs:296
 msgid "A queued file is no longer available"
 msgstr "Файл из очереди больше не доступен"
 
-#: src/api_client/upload.rs:317
+#: src/api_client/upload.rs:298
 msgid "Mimick could not read a queued file"
 msgstr "Mimick не удалось прочитать файл из очереди"
 
-#: src/api_client/upload.rs:320
+#: src/api_client/upload.rs:301
 msgid ""
 "Check that the watched folder still exists and that the file was not moved "
 "or deleted before upload."
@@ -281,29 +281,29 @@ msgstr ""
 "Убедитесь, что отслеживаемая папка существует, а файл не был перемещён или "
 "удалён перед загрузкой."
 
-#: src/api_client/upload.rs:322
+#: src/api_client/upload.rs:303
 msgid ""
 "Verify folder permissions and make sure the file is still accessible to the "
 "app."
 msgstr ""
 "Проверьте права доступа к папке и убедитесь, что файл доступен приложению."
 
-#: src/api_client/upload.rs:337
+#: src/api_client/upload.rs:318
 msgid "Mimick could not open a queued file"
 msgstr "Mimick не удалось открыть файл из очереди"
 
-#: src/api_client/upload.rs:338
+#: src/api_client/upload.rs:319
 msgid ""
 "The file may be locked, deleted, or outside the app's allowed folder access."
 msgstr ""
 "Возможно, файл заблокирован, удалён или находится вне разрешённых для "
 "приложения папок."
 
-#: src/api_client/upload.rs:352
+#: src/api_client/upload.rs:333
 msgid "No active server connection"
 msgstr "Нет активного подключения к серверу"
 
-#: src/api_client/upload.rs:353
+#: src/api_client/upload.rs:334
 msgid ""
 "Test the server connection in Settings and confirm at least one Immich URL "
 "is reachable."
@@ -311,7 +311,7 @@ msgstr ""
 "Проверьте подключение к серверу в настройках и убедитесь, что хотя бы один "
 "URL Immich доступен."
 
-#: src/api_client/upload.rs:428
+#: src/api_client/upload.rs:436
 msgid ""
 "Reduce the file size, raise the server's upload limits, or use a folder rule "
 "to skip oversized files."
@@ -319,7 +319,7 @@ msgstr ""
 "Уменьшите размер файла, увеличьте ограничения на загрузку на сервере или "
 "используйте правило папки для пропуска файлов большого размера."
 
-#: src/api_client/upload.rs:447
+#: src/api_client/upload.rs:455
 msgid ""
 "Wait a moment and retry. If it keeps happening, check the server logs and "
 "reverse proxy."
@@ -443,7 +443,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:332
+#: src/library/account.rs:35 src/library/window_layout.rs:333
 msgid "Account"
 msgstr "Учётная запись"
 
@@ -457,15 +457,15 @@ msgstr ""
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
 #: src/library/admin.rs:235 src/library/album_delete.rs:123
-#: src/library/album_link.rs:187 src/library/album_wiring.rs:35
+#: src/library/album_link.rs:274 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:371
+#: src/library/map/location_dialog.rs:156 src/library/people_view/bulk.rs:371
 #: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
 #: src/library/tags_view.rs:368 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
-#: src/settings_window/watch_folders/rules_dialog.rs:120
+#: src/settings_window/watch_folders/rules_dialog.rs:132
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -701,7 +701,7 @@ msgstr ""
 
 #: src/library/account/keys.rs:311 src/library/context_menu.rs:377
 #: src/library/context_menu.rs:392 src/library/masonry/canvas_helpers.rs:146
-#: src/settings_window/mod.rs:65
+#: src/settings_window/mod.rs:66
 msgid "OK"
 msgstr "ОК"
 
@@ -864,11 +864,11 @@ msgstr "Профиль"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:503
+#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:503
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:369 src/library/workflows_view/editor.rs:196
-#: src/settings_window/watch_folders/rules_dialog.rs:122
+#: src/settings_window/watch_folders/rules_dialog.rs:134
 msgid "Save"
 msgstr "Сохранить"
 
@@ -1625,7 +1625,7 @@ msgid "Deleted “{album_name}”"
 msgstr "Удалён альбом «{album_name}»"
 
 #: src/library/album_download.rs:20 src/library/controls.rs:387
-#: src/library/staging_view.rs:148
+#: src/library/staging_view.rs:158
 msgid "Album"
 msgstr "Альбом"
 
@@ -1724,39 +1724,44 @@ msgstr "Переименовать"
 msgid "Album Description"
 msgstr "Описание альбома"
 
-#: src/library/album_link.rs:42
+#: src/library/album_link.rs:43
 msgid "Linked folder"
 msgstr "Связанная папка"
 
-#: src/library/album_link.rs:48
+#: src/library/album_link.rs:47
 msgid "Unlink"
 msgstr "Отвязать"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:496
+#: src/library/album_link.rs:53 src/library/window_layout.rs:497
 msgid "No local folder linked"
 msgstr "Нет связанной локальной папки"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:498
+#: src/library/album_link.rs:55 src/library/window_layout.rs:499
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Перетащите файлы в связанную папку для синхронизации с этим альбомом"
 
-#: src/library/album_link.rs:60 src/library/window_layout/responsive.rs:178
+#: src/library/album_link.rs:59 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
 msgstr "Связать папку…"
 
-#: src/library/album_link.rs:184
+#: src/library/album_link.rs:95
+#, fuzzy
+msgid "Device location"
+msgstr "Указать местоположение"
+
+#: src/library/album_link.rs:271
 msgid "Sync album"
 msgstr "Синхронизировать альбом"
 
-#: src/library/album_link.rs:185
+#: src/library/album_link.rs:272
 msgid "Pick which directions to apply."
 msgstr "Выберите направления синхронизации."
 
-#: src/library/album_link.rs:188 src/library/bulk_tags.rs:72
+#: src/library/album_link.rs:275 src/library/bulk_tags.rs:72
 msgid "Apply"
 msgstr "Применить"
 
-#: src/library/album_link.rs:200
+#: src/library/album_link.rs:287
 #, rust-format
 msgid "Upload {n} item to album"
 msgid_plural "Upload {n} items to album"
@@ -1764,7 +1769,7 @@ msgstr[0] "Загрузить {n} элемент в альбом"
 msgstr[1] "Загрузить {n} элемента в альбом"
 msgstr[2] "Загрузить {n} элементов в альбом"
 
-#: src/library/album_link.rs:209
+#: src/library/album_link.rs:296
 #, rust-format
 msgid "Download {n} item to folder"
 msgid_plural "Download {n} items to folder"
@@ -1772,7 +1777,7 @@ msgstr[0] "Скачать {n} элемент в папку"
 msgstr[1] "Скачать {n} элемента в папку"
 msgstr[2] "Скачать {n} элементов в папку"
 
-#: src/library/album_link.rs:218
+#: src/library/album_link.rs:305
 #, rust-format
 msgid "Move {n} album item to trash"
 msgid_plural "Move {n} album items to trash"
@@ -1780,7 +1785,7 @@ msgstr[0] "Переместить {n} элемент альбома в корз�
 msgstr[1] "Переместить {n} элемента альбома в корзину"
 msgstr[2] "Переместить {n} элементов альбома в корзину"
 
-#: src/library/album_link.rs:227
+#: src/library/album_link.rs:314
 #, rust-format
 msgid "Move {n} local item to trash"
 msgid_plural "Move {n} local items to trash"
@@ -1788,7 +1793,7 @@ msgstr[0] "Переместить {n} локальный элемент в ко�
 msgstr[1] "Переместить {n} локальных элемента в корзину"
 msgstr[2] "Переместить {n} локальных элементов в корзину"
 
-#: src/library/album_link.rs:292
+#: src/library/album_link.rs:379
 #, rust-format
 msgid ""
 "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
@@ -1804,11 +1809,11 @@ msgstr[2] ""
 "Уже синхронизировано. ({n} удалённых элементов не удалось сопоставить — "
 "отсутствует контрольная сумма.)"
 
-#: src/library/album_link.rs:299
+#: src/library/album_link.rs:386
 msgid "Already in sync."
 msgstr "Уже синхронизировано."
 
-#: src/library/album_link.rs:307
+#: src/library/album_link.rs:394
 #, rust-format
 msgid "{n} remote item couldn't be matched (missing checksum)."
 msgid_plural "{n} remote items couldn't be matched (missing checksum)."
@@ -1821,7 +1826,7 @@ msgstr[2] ""
 "{n} удалённых элементов не удалось сопоставить (отсутствует контрольная "
 "сумма)."
 
-#: src/library/album_link.rs:430
+#: src/library/album_link.rs:517
 #, rust-format
 msgid "Link folder for album '{album_name}'"
 msgstr "Связать папку для альбома «{album_name}»"
@@ -2003,7 +2008,7 @@ msgstr "Добавить"
 msgid "Could Not Share Album"
 msgstr "Не удалось поделиться альбомом"
 
-#: src/library/album_sync.rs:85
+#: src/library/album_sync.rs:96
 #, rust-format
 msgid "{n} album item"
 msgid_plural "{n} album items"
@@ -2172,7 +2177,7 @@ msgstr "Разархивировать выбранные"
 msgid "Archive selected"
 msgstr "Архивировать выбранные"
 
-#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:59
+#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:61
 msgid "Could Not Load Info"
 msgstr "Не удалось загрузить сведения"
 
@@ -2202,7 +2207,7 @@ msgstr "Изменить сведения"
 msgid "Could Not Save Info"
 msgstr "Не удалось сохранить сведения"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:167
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:210
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich отклонил обновление: {err}"
@@ -2828,7 +2833,7 @@ msgid "Photo Actions"
 msgstr "Действия с фотографией"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:364
+#: src/library/window_layout.rs:365
 msgid "Newest"
 msgstr "Сначала новые"
 
@@ -2854,11 +2859,11 @@ msgid "Oldest"
 msgstr "Сначала старые"
 
 #: src/library/controls/sort.rs:68 src/library/saved_searches.rs:206
-#: src/library/window_layout.rs:365
+#: src/library/window_layout.rs:366
 msgid "Filename"
 msgstr "Имя файла"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:366
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:367
 msgid "File Type"
 msgstr "Тип файла"
 
@@ -3405,7 +3410,7 @@ msgid "Shared by {owner}"
 msgstr "Предоставил {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:329 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:330 src/settings_window/behavior.rs:127
 msgid "Notifications"
 msgstr "Уведомления"
 
@@ -3540,10 +3545,11 @@ msgid "Size"
 msgstr "Размер"
 
 #: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
+#: src/settings_window/watch_folders/rules_dialog.rs:205
 msgid "Location"
 msgstr "Местоположение"
 
-#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:512
+#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:603
 msgid "Place"
 msgstr "Место"
 
@@ -3825,7 +3831,7 @@ msgid "Unknown Person"
 msgstr "Неизвестный человек"
 
 #: src/library/lightbox/files.rs:25
-#: src/settings_window/watch_folders/rules_dialog.rs:252
+#: src/settings_window/watch_folders/rules_dialog.rs:407
 msgid "Files"
 msgstr "Файлы"
 
@@ -4153,7 +4159,7 @@ msgstr[0] "Удалена {n} другая фотография"
 msgstr[1] "Удалены {n} другие фотографии"
 msgstr[2] "Удалено {n} других фотографий"
 
-#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:126
 msgid "Couldn't stack the photos"
 msgstr "Не удалось объединить фотографии в стопку"
 
@@ -4287,60 +4293,69 @@ msgstr "В этой области нет фотографий"
 msgid "Your location isn't available"
 msgstr "Ваше местоположение недоступно"
 
-#: src/library/map/locate.rs:19
+#: src/library/map/locate.rs:23 src/library/map/locate.rs:30
 msgid "The location service did not answer in time."
 msgstr "Служба геолокации не ответила вовремя."
 
-#: src/library/map/locate.rs:43
+#: src/library/map/locate.rs:50
 #, rust-format
 msgid "Location access was not allowed ({err})."
 msgstr "Доступ к местоположению не разрешён ({err})."
 
-#: src/library/map/locate.rs:49
+#: src/library/map/locate.rs:56
 msgid "The location service stopped before finding you."
 msgstr "Служба геолокации остановлена до определения вашего местоположения."
 
-#: src/library/map/locate.rs:51
+#: src/library/map/locate.rs:58
 msgid "The location service returned an invalid position."
 msgstr "Служба геолокации вернула некорректные координаты."
 
-#: src/library/map/locate.rs:56
+#: src/library/map/locate.rs:63
 #, rust-format
 msgid ""
 "Location services are unavailable ({err}). Check that they are turned on."
 msgstr "Службы геолокации недоступны ({err}). Убедитесь, что они включены."
 
-#: src/library/map/location_dialog.rs:118
-#: src/library/map/location_dialog.rs:127
+#: src/library/map/location_dialog.rs:128
+msgid "Choose"
+msgstr ""
+
+#: src/library/map/location_dialog.rs:161
+#: src/library/map/location_dialog.rs:170
 msgid "Set Location"
 msgstr "Указать местоположение"
 
-#: src/library/map/location_dialog.rs:165
+#: src/library/map/location_dialog.rs:208
 msgid "Could Not Set Location"
 msgstr "Не удалось указать местоположение"
 
-#: src/library/map/location_dialog.rs:204 src/library/map/search.rs:34
+#: src/library/map/location_dialog.rs:249 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "Поиск мест"
 
-#: src/library/map/location_dialog.rs:287
+#: src/library/map/location_dialog.rs:340
 msgid "Looking up…"
 msgstr "Поиск…"
 
-#: src/library/map/location_dialog.rs:309
+#: src/library/map/location_dialog.rs:362
 msgid "No place name here"
 msgstr "Здесь нет названия места"
 
-#: src/library/map/location_dialog.rs:312
+#: src/library/map/location_dialog.rs:366
 msgid "Place name unavailable"
 msgstr "Название места недоступно"
 
-#: src/library/map/location_dialog.rs:497
+#: src/library/map/location_dialog.rs:581
 msgid "Latitude, Longitude"
 msgstr "Широта, долгота"
 
-#: src/library/map/location_dialog.rs:501
+#: src/library/map/location_dialog.rs:585
+#, fuzzy
+msgid "Use current location"
+msgstr "Указать местоположение"
+
+#: src/library/map/location_dialog.rs:591
 msgid "Paste coordinates"
 msgstr "Вставить координаты"
 
@@ -4459,12 +4474,12 @@ msgid "Photos in albums shared with you"
 msgstr "Фотографии в альбомах, к которым вам предоставлен доступ"
 
 #: src/library/map/settings.rs:101 src/library/utilities/controls.rs:108
-#: src/settings_window/behavior.rs:140
+#: src/settings_window/behavior.rs:151
 msgid "From"
 msgstr "С"
 
 #: src/library/map/settings.rs:102 src/library/utilities/controls.rs:109
-#: src/settings_window/behavior.rs:141
+#: src/settings_window/behavior.rs:152
 msgid "Until"
 msgstr "По"
 
@@ -4673,7 +4688,7 @@ msgid "Workflows"
 msgstr "Рабочие процессы"
 
 #: src/library/navigation.rs:220 src/library/sidebar/rows.rs:176
-#: src/library/window_layout.rs:334
+#: src/library/window_layout.rs:335
 msgid "Server Management"
 msgstr "Управление сервером"
 
@@ -5610,8 +5625,8 @@ msgstr "Истекает {date}"
 msgid "Never expires"
 msgstr "Бессрочно"
 
-#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:417
+#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:153
+#: src/library/window_layout.rs:418
 msgid "Upload"
 msgstr "Загрузить"
 
@@ -5842,7 +5857,7 @@ msgstr "Открыть настройки"
 msgid "Toggle sidebar"
 msgstr "Показать/скрыть боковую панель"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:328
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:329
 msgid "Refresh"
 msgstr "Обновить"
 
@@ -5922,7 +5937,7 @@ msgstr "Переместить выбранное в корзину"
 msgid "Deletes permanently in the Trash view"
 msgstr "Удаляет навсегда при просмотре корзины"
 
-#: src/library/shortcuts_dialog.rs:96 src/library/staging_view.rs:193
+#: src/library/shortcuts_dialog.rs:96 src/library/staging_view.rs:203
 msgid "Select all"
 msgstr "Выбрать всё"
 
@@ -6357,11 +6372,11 @@ msgstr "Хранилище, состояние и фоновые очереди"
 msgid "Play Slideshow"
 msgstr "Запустить слайд-шоу"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:453
+#: src/library/source_header.rs:173 src/library/window_layout.rs:454
 msgid "Library data unavailable"
 msgstr "Данные библиотеки недоступны"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:454
+#: src/library/source_header.rs:174 src/library/window_layout.rs:455
 msgid "Could not load library assets"
 msgstr "Не удалось загрузить файлы библиотеки"
 
@@ -6444,7 +6459,7 @@ msgid "Upload to album"
 msgstr "Загрузить в альбом"
 
 #: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
-#: src/library/window_layout.rs:426
+#: src/library/window_layout.rs:427
 msgid "Upload to library"
 msgstr "Загрузить в библиотеку"
 
@@ -6485,27 +6500,27 @@ msgstr[0] "Сгруппирована {n} пара"
 msgstr[1] "Сгруппированы {n} пары"
 msgstr[2] "Сгруппировано {n} пар"
 
-#: src/library/staging_view.rs:44
+#: src/library/staging_view.rs:45
 msgid "Mimick - Upload"
 msgstr "Mimick — Загрузка"
 
-#: src/library/staging_view.rs:144
+#: src/library/staging_view.rs:154
 msgid "Upload selected files to library"
 msgstr "Загрузить выбранные файлы в библиотеку"
 
-#: src/library/staging_view.rs:149
+#: src/library/staging_view.rs:159
 msgid "Upload selected files to an album"
 msgstr "Загрузить выбранные файлы в альбом"
 
-#: src/library/staging_view.rs:154
+#: src/library/staging_view.rs:164
 msgid "Select all / Deselect all"
 msgstr "Выделить всё / Снять выделение"
 
-#: src/library/staging_view.rs:199
+#: src/library/staging_view.rs:209
 msgid "Deselect all"
 msgstr "Снять выделение"
 
-#: src/library/staging_view.rs:220
+#: src/library/staging_view.rs:230
 #, rust-format
 msgid "{n} file staged"
 msgid_plural "{n} files staged"
@@ -6513,7 +6528,7 @@ msgstr[0] "{n} файл подготовлен"
 msgstr[1] "{n} файла подготовлены"
 msgstr[2] "{n} файлов подготовлено"
 
-#: src/library/staging_view.rs:226
+#: src/library/staging_view.rs:236
 #, rust-format
 msgid "{selected} of {n} selected"
 msgid_plural "{selected} of {n} selected"
@@ -6837,15 +6852,15 @@ msgstr "Загрузить и добавить в стопку…"
 msgid "Upload and Stack"
 msgstr "Загрузить и объединить в стопку"
 
-#: src/library/upload_stack.rs:107
+#: src/library/upload_stack.rs:111
 msgid "Stack created"
 msgstr "Стопка создана"
 
-#: src/library/upload_stack.rs:109
+#: src/library/upload_stack.rs:113
 msgid "Added to the stack"
 msgstr "Добавлено в стопку"
 
-#: src/library/upload_stack.rs:130
+#: src/library/upload_stack.rs:134
 #, rust-format
 msgid "Couldn't upload {n} file"
 msgid_plural "Couldn't upload {n} files"
@@ -6853,7 +6868,7 @@ msgstr[0] "Не удалось загрузить {n} файл"
 msgstr[1] "Не удалось загрузить {n} файла"
 msgstr[2] "Не удалось загрузить {n} файлов"
 
-#: src/library/upload_stack.rs:138
+#: src/library/upload_stack.rs:142
 msgid "Immich didn't accept the upload."
 msgstr "Immich отклонил загрузку."
 
@@ -6878,7 +6893,7 @@ msgstr "Выберите фотографии, затем выберите «Д�
 msgid "{size} in all"
 msgstr "Всего: {size}"
 
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
+#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:193
 msgid "All Files"
 msgstr "Все файлы"
 
@@ -7019,85 +7034,89 @@ msgstr "Выкл."
 msgid "Subtitles"
 msgstr "Субтитры"
 
-#: src/library/window_layout.rs:107
+#: src/library/window_layout.rs:108
 msgid "Mimick Library"
 msgstr "Библиотека Mimick"
 
-#: src/library/window_layout.rs:280
+#: src/library/window_layout.rs:281
 msgid "Toggle sidebar (F9)"
 msgstr "Переключить боковую панель (F9)"
 
-#: src/library/window_layout.rs:284
+#: src/library/window_layout.rs:285
 msgid "Back (Alt+Left)"
 msgstr "Назад (Alt+Влево)"
 
-#: src/library/window_layout.rs:289
+#: src/library/window_layout.rs:290
 msgid "Menu"
 msgstr "Меню"
 
-#: src/library/window_layout.rs:297
+#: src/library/window_layout.rs:298
 msgid "Search (Ctrl+K)"
 msgstr "Поиск (Ctrl+K)"
 
-#: src/library/window_layout.rs:303
+#: src/library/window_layout.rs:304
 msgid "Select assets (Esc to exit)"
 msgstr "Выбрать файлы (Esc для выхода)"
 
-#: src/library/window_layout.rs:337 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:338 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Инспектор очереди"
 
-#: src/library/window_layout.rs:340 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:341 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:202
 msgid "Settings"
 msgstr "Настройки"
 
-#: src/library/window_layout.rs:341
+#: src/library/window_layout.rs:342
 msgid "Keyboard Shortcuts"
 msgstr "Комбинации клавиш"
 
-#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:343 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "О приложении Mimick"
 
-#: src/library/window_layout.rs:397
+#: src/library/window_layout.rs:398
 msgid "Remote"
 msgstr "Удалённые"
 
-#: src/library/window_layout.rs:398
+#: src/library/window_layout.rs:399
 msgid "Local"
 msgstr "Локальные"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:400
 msgid "Unified"
 msgstr "Объединённые"
 
-#: src/library/window_layout.rs:402
+#: src/library/window_layout.rs:403
 msgid "Asset source"
 msgstr "Источник файлов"
 
-#: src/library/window_layout.rs:419
+#: src/library/window_layout.rs:420
 msgid "Paste from Clipboard"
 msgstr "Вставить из буфера обмена"
 
-#: src/library/window_layout.rs:427
+#: src/library/window_layout.rs:428
 msgid "More ways to upload"
 msgstr "Другие способы загрузки"
 
-#: src/library/window_layout.rs:448
+#: src/library/window_layout.rs:449
 msgid "Nothing to show"
 msgstr "Нечего отображать"
 
-#: src/library/window_layout.rs:449
+#: src/library/window_layout.rs:450
 msgid "No assets match the current view"
 msgstr "Нет файлов, соответствующих текущему виду"
 
-#: src/library/window_layout.rs:504
-#: src/settings_window/watch_folders/rules_dialog.rs:238
+#: src/library/window_layout.rs:506
+msgid "Folder rules & upload location"
+msgstr ""
+
+#: src/library/window_layout.rs:512
+#: src/settings_window/watch_folders/rules_dialog.rs:392
 msgid "Sync"
 msgstr "Синхронизация"
 
-#: src/library/window_layout.rs:510
+#: src/library/window_layout.rs:518
 msgid "Link"
 msgstr "Ссылка"
 
@@ -7339,7 +7358,7 @@ msgstr "Выбрать метод…"
 msgid "Step config must be a JSON object or empty."
 msgstr "Конфигурация шага должна быть JSON-объектом или пустой."
 
-#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:522
+#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:525
 msgid "Paused by user"
 msgstr "Приостановлено пользователем"
 
@@ -7375,28 +7394,28 @@ msgstr ""
 "Не удалось связаться с сервером Immich. Загрузка возобновится автоматически "
 "при восстановлении подключения."
 
-#: src/queue_manager.rs:265
+#: src/queue_manager.rs:268
 #, rust-format
 msgid "Target album: {name}"
 msgstr "Целевой альбом: {name}"
 
-#: src/queue_manager.rs:363
+#: src/queue_manager.rs:366
 msgid "Removed from retry queue"
 msgstr "Удалено из очереди повторных попыток"
 
-#: src/queue_manager.rs:376 src/queue_manager.rs:387
+#: src/queue_manager.rs:379 src/queue_manager.rs:390
 msgid "Manual retry"
 msgstr "Повторить вручную"
 
-#: src/queue_manager.rs:525
+#: src/queue_manager.rs:528
 msgid "Deferred on metered network"
 msgstr "Отложено в лимитированной сети"
 
-#: src/queue_manager.rs:527
+#: src/queue_manager.rs:530
 msgid "Deferred while on battery power"
 msgstr "Отложено при работе от батареи"
 
-#: src/queue_manager.rs:529
+#: src/queue_manager.rs:532
 msgid "Deferred during quiet hours"
 msgstr "Отложено в часы тишины"
 
@@ -7469,154 +7488,165 @@ msgstr "Светлая тема"
 msgid "Dark Theme"
 msgstr "Тёмная тема"
 
-#: src/settings_window/apply.rs:183
+#: src/settings_window/apply.rs:198
 msgid "Secrets Stored in Files"
 msgstr "Секреты сохранены в файлах"
 
-#: src/settings_window/apply.rs:187
+#: src/settings_window/apply.rs:202
 msgid "API Key Stored in a File"
 msgstr "Ключ API сохранён в файле"
 
-#: src/settings_window/apply.rs:191
+#: src/settings_window/apply.rs:206
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "Пользовательские заголовки прокси сохранены в файле"
 
-#: src/settings_window/apply.rs:199
+#: src/settings_window/apply.rs:214
 msgid "Settings Saved"
 msgstr "Настройки сохранены"
 
-#: src/settings_window/apply.rs:200
+#: src/settings_window/apply.rs:215
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick успешно сохранил обновлённые настройки."
 
-#: src/settings_window/apply.rs:236
+#: src/settings_window/apply.rs:251
 msgid "Startup Permission Needed"
 msgstr "Требуется разрешение на автозапуск"
 
-#: src/settings_window/apply.rs:237
+#: src/settings_window/apply.rs:252
 msgid "Mimick was not allowed to start automatically at login."
 msgstr ""
 "Приложению Mimick не было разрешено запускаться автоматически при входе в "
 "систему."
 
-#: src/settings_window/apply.rs:239
+#: src/settings_window/apply.rs:254
 msgid "Could Not Update Startup Setting"
 msgstr "Не удалось обновить параметр автозапуска"
 
-#: src/settings_window/apply.rs:274
+#: src/settings_window/apply.rs:289
 msgid "Could Not Save Settings"
 msgstr "Не удалось сохранить настройки"
 
-#: src/settings_window/apply.rs:275
+#: src/settings_window/apply.rs:290
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick не удалось записать обновлённую конфигурацию на диск."
 
-#: src/settings_window/apply.rs:307
+#: src/settings_window/apply.rs:322
 msgid "Could Not Save API Key"
 msgstr "Не удалось сохранить ключ API"
 
-#: src/settings_window/apply.rs:326
+#: src/settings_window/apply.rs:341
 msgid "Could Not Save Custom Headers"
 msgstr "Не удалось сохранить пользовательские заголовки"
 
-#: src/settings_window/behavior.rs:53
+#: src/settings_window/behavior.rs:56
 msgid "Uploads"
 msgstr "Загрузки"
 
-#: src/settings_window/behavior.rs:54
+#: src/settings_window/behavior.rs:57
 msgid "How and when your watched folders are backed up."
 msgstr "Как и когда выполняется резервное копирование отслеживаемых папок."
 
-#: src/settings_window/behavior.rs:59
+#: src/settings_window/behavior.rs:62
 msgid "Parallel Uploads"
 msgstr "Параллельные загрузки"
 
-#: src/settings_window/behavior.rs:60
+#: src/settings_window/behavior.rs:63
 msgid "Higher is faster but uses more bandwidth."
 msgstr ""
 "Чем больше значение, тем быстрее загрузка, но расходуется больше пропускной "
 "способности сети."
 
-#: src/settings_window/behavior.rs:65
-#: src/settings_window/watch_folders/rules_dialog.rs:304
+#: src/settings_window/behavior.rs:68
+#: src/settings_window/watch_folders/rules_dialog.rs:467
 msgid "Upload XMP Sidecars"
 msgstr "Загружать сопутствующие файлы XMP"
 
-#: src/settings_window/behavior.rs:66
-#: src/settings_window/watch_folders/rules_dialog.rs:305
+#: src/settings_window/behavior.rs:69
+#: src/settings_window/watch_folders/rules_dialog.rs:468
 msgid "Send .xmp edit files along with their photos."
 msgstr "Отправлять файлы правок .xmp вместе с фотографиями."
 
-#: src/settings_window/behavior.rs:71
+#: src/settings_window/behavior.rs:73
+#, fuzzy
+msgid "Auto-tag Upload Location"
+msgstr "Добавить геопозицию"
+
+#: src/settings_window/behavior.rs:75
+msgid ""
+"Tag manual uploads with this device's location, and enable per-folder "
+"location rules."
+msgstr ""
+
+#: src/settings_window/behavior.rs:81
 msgid "Pause on Metered Networks"
 msgstr "Приостанавливать в лимитированных сетях"
 
-#: src/settings_window/behavior.rs:72
+#: src/settings_window/behavior.rs:82
 msgid "Wait for an unmetered connection, such as home Wi-Fi."
 msgstr "Ожидать безлимитного подключения, например домашнего Wi-Fi."
 
-#: src/settings_window/behavior.rs:76
+#: src/settings_window/behavior.rs:86
 msgid "Pause on Battery"
 msgstr "Приостанавливать при работе от батареи"
 
-#: src/settings_window/behavior.rs:77
+#: src/settings_window/behavior.rs:87
 msgid "Wait until the computer is plugged in."
 msgstr "Ожидать подключения компьютера к электросети."
 
-#: src/settings_window/behavior.rs:101
+#: src/settings_window/behavior.rs:112
 msgid "App"
 msgstr "Приложение"
 
-#: src/settings_window/behavior.rs:106
+#: src/settings_window/behavior.rs:117
 msgid "Run on Startup"
 msgstr "Запускать при входе в систему"
 
-#: src/settings_window/behavior.rs:107
+#: src/settings_window/behavior.rs:118
 msgid "Start Mimick when you log in."
 msgstr "Запускать Mimick автоматически при входе в систему."
 
-#: src/settings_window/behavior.rs:111
+#: src/settings_window/behavior.rs:122
 msgid "Background Sync"
 msgstr "Фоновая синхронизация"
 
-#: src/settings_window/behavior.rs:112
+#: src/settings_window/behavior.rs:123
 msgid "Keep watching folders after you close this window."
 msgstr "Продолжать отслеживание папок после закрытия этого окна."
 
-#: src/settings_window/behavior.rs:117
+#: src/settings_window/behavior.rs:128
 msgid "Tell me when uploads finish or something goes wrong."
 msgstr "Уведомлять, когда загрузка завершится или что-то пойдёт не так."
 
-#: src/settings_window/behavior.rs:121
+#: src/settings_window/behavior.rs:132
 msgid "Library View"
 msgstr "Просмотр библиотеки"
 
-#: src/settings_window/behavior.rs:122
+#: src/settings_window/behavior.rs:133
 msgid "The tray menu updates after a restart."
 msgstr "Меню в области уведомлений обновится после перезапуска."
 
-#: src/settings_window/behavior.rs:137
+#: src/settings_window/behavior.rs:148
 msgid "Quiet Hours"
 msgstr "Часы тишины"
 
-#: src/settings_window/behavior.rs:138
+#: src/settings_window/behavior.rs:149
 msgid "Don't upload during these hours each day."
 msgstr "Не загружать файлы в эти часы каждый день."
 
-#: src/settings_window/behavior.rs:183
+#: src/settings_window/behavior.rs:194
 msgid "Changed in the Last 7 Days"
 msgstr "Изменённые за последние 7 дней"
 
-#: src/settings_window/behavior.rs:184
+#: src/settings_window/behavior.rs:195
 msgid "New Files Only"
 msgstr "Только новые файлы"
 
-#: src/settings_window/behavior.rs:190
-#: src/settings_window/watch_folders/rules_dialog.rs:194
+#: src/settings_window/behavior.rs:201
+#: src/settings_window/watch_folders/rules_dialog.rs:347
 msgid "When Mimick Starts, Check"
 msgstr "При запуске Mimick проверять"
 
-#: src/settings_window/behavior.rs:191
+#: src/settings_window/behavior.rs:202
 msgid "Folders can choose their own in Folder Rules."
 msgstr "Для отдельных папок можно настроить свои правила в правилах папок."
 
@@ -7702,11 +7732,11 @@ msgstr "URL локальной сети (LAN)"
 msgid "WAN URL"
 msgstr "URL внешней сети (WAN)"
 
-#: src/settings_window/form.rs:134
+#: src/settings_window/form.rs:135
 msgid "Invalid Internal URL"
 msgstr "Недопустимый внутренний URL"
 
-#: src/settings_window/form.rs:139
+#: src/settings_window/form.rs:140
 msgid "Invalid External URL"
 msgstr "Недопустимый внешний URL"
 
@@ -7873,15 +7903,15 @@ msgstr "Изменить…"
 msgid "Using {used} of {limit}"
 msgstr "Использовано {used} из {limit}"
 
-#: src/settings_window/mod.rs:52
+#: src/settings_window/mod.rs:53
 msgid "Default (Folder Name)"
 msgstr "По умолчанию (имя папки)"
 
-#: src/settings_window/mod.rs:56
+#: src/settings_window/mod.rs:57
 msgid "Library (No Album)"
 msgstr "Библиотека (без альбома)"
 
-#: src/settings_window/mod.rs:127
+#: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
 "Settings were saved, but the system keyring is unavailable, so the API key "
@@ -7898,7 +7928,7 @@ msgstr ""
 "\n"
 "См.: {url}"
 
-#: src/settings_window/mod.rs:142
+#: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
 "Settings were saved, but the system keyring is unavailable, so custom proxy "
@@ -7915,15 +7945,15 @@ msgstr ""
 "\n"
 "См.: {url}"
 
-#: src/settings_window/mod.rs:156
+#: src/settings_window/mod.rs:152
 msgid "No successful sync yet"
 msgstr "Успешной синхронизации ещё не было"
 
-#: src/settings_window/mod.rs:166
+#: src/settings_window/mod.rs:162
 msgid "Less than a minute ago"
 msgstr "Меньше минуты назад"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:168
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
@@ -7931,7 +7961,7 @@ msgstr[0] "{n} минуту назад"
 msgstr[1] "{n} минуты назад"
 msgstr[2] "{n} минут назад"
 
-#: src/settings_window/mod.rs:176
+#: src/settings_window/mod.rs:172
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
@@ -7939,7 +7969,7 @@ msgstr[0] "{n} час назад"
 msgstr[1] "{n} часа назад"
 msgstr[2] "{n} часов назад"
 
-#: src/settings_window/mod.rs:179
+#: src/settings_window/mod.rs:175
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -8099,15 +8129,15 @@ msgstr[2] "{n} ожидают загрузки"
 msgid "last upload {when}"
 msgstr "последняя загрузка: {when}"
 
-#: src/settings_window/watch_folders.rs:123
+#: src/settings_window/watch_folders.rs:127
 msgid "Upload Target"
 msgstr "Назначение загрузки"
 
-#: src/settings_window/watch_folders.rs:156
+#: src/settings_window/watch_folders.rs:160
 msgid "Select a library or album upload target"
 msgstr "Выберите библиотеку или альбом для загрузки"
 
-#: src/settings_window/watch_folders.rs:192
+#: src/settings_window/watch_folders.rs:196
 msgid "Remove Folder"
 msgstr "Удалить папку"
 
@@ -8128,86 +8158,144 @@ msgstr "Создаёт альбом динамически для каждой �
 msgid "Select Upload Target"
 msgstr "Выберите назначение загрузки"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:29
+#: src/settings_window/watch_folders/rules_dialog.rs:35
 msgid "Rules"
 msgstr "Правила"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:30
+#: src/settings_window/watch_folders/rules_dialog.rs:36
 msgid "Edit folder rules"
 msgstr "Изменить правила папки"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:33
-#: src/settings_window/watch_folders/rules_dialog.rs:83
+#: src/settings_window/watch_folders/rules_dialog.rs:39
+#: src/settings_window/watch_folders/rules_dialog.rs:95
 msgid "Folder Rules"
 msgstr "Правила папки"
 
+#: src/settings_window/watch_folders/rules_dialog.rs:169
+#, fuzzy
+msgid "Upload Location"
+msgstr "Добавить геопозицию"
+
 #: src/settings_window/watch_folders/rules_dialog.rs:172
+#, fuzzy
+msgid "Disabled"
+msgstr "Включено"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:173
+#, fuzzy
+msgid "Current Device Location"
+msgstr "Указать местоположение"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:174
+#: src/settings_window/watch_folders/rules_dialog.rs:183
+#, fuzzy
+msgid "Specific Location"
+msgstr "Указать местоположение"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:179
+#, fuzzy
+msgid "Choose…"
+msgstr "Выбрать человека…"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:189
+#, fuzzy
+msgid "Overwrite Existing Location"
+msgstr "Без геопозиции"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:190
+msgid "Replace GPS coordinates even when a photo already has a location."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:208
+msgid ""
+"Turn on Auto-tag Upload Location in Settings → Uploads for this rule to take "
+"effect."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:325
 msgid "Uploads new photos and downloads new album photos."
 msgstr "Загружает новые фотографии и скачивает новые фотографии из альбома."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:184
+#: src/settings_window/watch_folders/rules_dialog.rs:337
 msgid "Sync Method"
 msgstr "Способ синхронизации"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:187
+#: src/settings_window/watch_folders/rules_dialog.rs:340
 msgid "Full Sync"
 msgstr "Полная синхронизация"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:188
+#: src/settings_window/watch_folders/rules_dialog.rs:341
 msgid "Upload Only"
 msgstr "Только загрузка"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:189
+#: src/settings_window/watch_folders/rules_dialog.rs:342
 msgid "Download Only"
 msgstr "Только скачивание"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:195
+#: src/settings_window/watch_folders/rules_dialog.rs:348
 msgid "Which files in this folder are checked at startup."
 msgstr "Какие файлы в этой папке проверяются при запуске."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:220
+#: src/settings_window/watch_folders/rules_dialog.rs:374
 msgid "Library uploads can only upload from this folder."
 msgstr "При загрузке в библиотеку возможна только загрузка из этой папки."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:224
+#: src/settings_window/watch_folders/rules_dialog.rs:378
 msgid "Not available for library uploads."
 msgstr "Недоступно для загрузок в библиотеку."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:245
+#: src/settings_window/watch_folders/rules_dialog.rs:400
 msgid "Deletions"
 msgstr "Удаления"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:280
+#: src/settings_window/watch_folders/rules_dialog.rs:443
 msgid "Delete from Immich Too"
 msgstr "Удалять также из Immich"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:281
+#: src/settings_window/watch_folders/rules_dialog.rs:444
 msgid "Moves the Immich copy to the Immich trash."
 msgstr "Перемещает копию Immich в корзину Immich."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:287
+#: src/settings_window/watch_folders/rules_dialog.rs:450
 msgid "Delete from This Folder Too"
 msgstr "Удалять также из этой папки"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:288
+#: src/settings_window/watch_folders/rules_dialog.rs:451
 msgid "Waiting on a Flatpak trash portal fix."
 msgstr "Ожидается исправление портала корзины Flatpak."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:298
+#: src/settings_window/watch_folders/rules_dialog.rs:461
 msgid "Skip Hidden Files"
 msgstr "Пропускать скрытые файлы"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:299
+#: src/settings_window/watch_folders/rules_dialog.rs:462
 msgid "Names starting with a dot, like .thumbnails"
 msgstr "Имена, начинающиеся с точки, например .thumbnails"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:321
+#: src/settings_window/watch_folders/rules_dialog.rs:484
 msgid "Largest File in MB (empty for no limit)"
 msgstr "Максимальный размер файла в МБ (пусто — без ограничений)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:325
+#: src/settings_window/watch_folders/rules_dialog.rs:488
 msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
 msgstr "Только эти типы, например jpg, png, mp4 (пусто — для всех)"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:557
+msgid "Tag newly added files with this device's location."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:558
+msgid "Tag uploads from this folder with a chosen location."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:559
+msgid "Do not automatically tag location for this folder."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:566
+#, fuzzy
+msgid "Choose a location on the map"
+msgstr "Показать или скрыть все действия для фотографии"
 
 #: src/settings_window/wiring.rs:65
 msgid "Status"
@@ -8333,7 +8421,7 @@ msgstr "Разверните папку, чтобы выбрать её альб
 msgid "Add Folder…"
 msgstr "Добавить папку…"
 
-#: src/settings_window/wiring/folder_wiring.rs:152
+#: src/settings_window/wiring/folder_wiring.rs:153
 msgid "Select Watch Folder"
 msgstr "Выберите отслеживаемую папку"
 
@@ -8341,7 +8429,7 @@ msgstr "Выберите отслеживаемую папку"
 msgid "Could Not Clear Cache"
 msgstr "Не удалось очистить кэш"
 
-#: src/startup_scan/enumeration.rs:136
+#: src/startup_scan/enumeration.rs:160
 msgid "Permission lost or folder missing"
 msgstr "Утеряны права доступа или папка отсутствует"
 

@@ -102,6 +102,9 @@ pub struct FileTask {
     /// `None` when no companion sidecar exists or sidecar upload is disabled.
     #[serde(default)]
     pub sidecar_path: Option<String>,
+    /// Location captured at enqueue time to apply after a fresh upload.
+    #[serde(default)]
+    pub upload_location: Option<crate::upload_location::UploadLocation>,
 }
 
 pub struct QueueManager {

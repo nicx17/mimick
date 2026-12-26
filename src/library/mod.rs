@@ -86,6 +86,7 @@ mod header_format;
 mod inbox;
 mod lightbox;
 mod map;
+pub(crate) use self::map::{GeoPoint, background_position, current_position, pick_location};
 mod memories;
 mod memories_view;
 mod nav_history;

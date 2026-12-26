@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:57+0530\n"
+"POT-Creation-Date: 2026-12-26 23:51+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Dutch\n"
@@ -59,7 +59,7 @@ msgstr ""
 "De server reageerde met HTTP {status}. Controleer de serverlogboeken en "
 "probeer het opnieuw na het controleren van de huidige configuratie."
 
-#: src/api_client/errors.rs:48 src/api_client/upload.rs:436
+#: src/api_client/errors.rs:48 src/api_client/upload.rs:444
 msgid "Immich rejected the API key"
 msgstr "Immich heeft de API-sleutel geweigerd"
 
@@ -82,7 +82,7 @@ msgstr ""
 "Vernieuw de albumlijst of kies een ander album voordat u het opnieuw "
 "probeert."
 
-#: src/api_client/errors.rs:64 src/api_client/upload.rs:426
+#: src/api_client/errors.rs:64 src/api_client/upload.rs:434
 msgid "Immich rejected a file as too large"
 msgstr "Immich heeft een bestand geweigerd omdat het te groot is"
 
@@ -106,7 +106,7 @@ msgstr ""
 "Wacht even en probeer het opnieuw. Als dit vaak gebeurt, verlaag dan het "
 "aantal gelijktijdige uploads of controleer de limieten van de reverse-proxy."
 
-#: src/api_client/errors.rs:76 src/api_client/upload.rs:445
+#: src/api_client/errors.rs:76 src/api_client/upload.rs:453
 msgid "Immich is temporarily unavailable"
 msgstr "Immich is tijdelijk niet beschikbaar"
 
@@ -270,15 +270,15 @@ msgstr ""
 msgid "Invalid month {month}"
 msgstr "Ongeldige maand {month}"
 
-#: src/api_client/upload.rs:315
+#: src/api_client/upload.rs:296
 msgid "A queued file is no longer available"
 msgstr "Een bestand in de wachtrij is niet langer beschikbaar"
 
-#: src/api_client/upload.rs:317
+#: src/api_client/upload.rs:298
 msgid "Mimick could not read a queued file"
 msgstr "Mimick kon een bestand in de wachtrij niet lezen"
 
-#: src/api_client/upload.rs:320
+#: src/api_client/upload.rs:301
 msgid ""
 "Check that the watched folder still exists and that the file was not moved "
 "or deleted before upload."
@@ -286,7 +286,7 @@ msgstr ""
 "Controleer of de bewaakte map nog bestaat en of het bestand niet is "
 "verplaatst of verwijderd vóór het uploaden."
 
-#: src/api_client/upload.rs:322
+#: src/api_client/upload.rs:303
 msgid ""
 "Verify folder permissions and make sure the file is still accessible to the "
 "app."
@@ -294,22 +294,22 @@ msgstr ""
 "Controleer de maprechten en zorg ervoor dat het bestand nog steeds "
 "toegankelijk is voor de app."
 
-#: src/api_client/upload.rs:337
+#: src/api_client/upload.rs:318
 msgid "Mimick could not open a queued file"
 msgstr "Mimick kon een bestand in de wachtrij niet openen"
 
-#: src/api_client/upload.rs:338
+#: src/api_client/upload.rs:319
 msgid ""
 "The file may be locked, deleted, or outside the app's allowed folder access."
 msgstr ""
 "Het bestand is mogelijk vergrendeld, verwijderd of valt buiten de toegestane "
 "maptoegang van de app."
 
-#: src/api_client/upload.rs:352
+#: src/api_client/upload.rs:333
 msgid "No active server connection"
 msgstr "Geen actieve serververbinding"
 
-#: src/api_client/upload.rs:353
+#: src/api_client/upload.rs:334
 msgid ""
 "Test the server connection in Settings and confirm at least one Immich URL "
 "is reachable."
@@ -317,7 +317,7 @@ msgstr ""
 "Test de serververbinding in Instellingen en controleer of ten minste één "
 "Immich-URL bereikbaar is."
 
-#: src/api_client/upload.rs:428
+#: src/api_client/upload.rs:436
 msgid ""
 "Reduce the file size, raise the server's upload limits, or use a folder rule "
 "to skip oversized files."
@@ -325,7 +325,7 @@ msgstr ""
 "Verklein de bestandsgrootte, verhoog de uploadlimieten van de server of "
 "gebruik een mapregel om te grote bestanden over te slaan."
 
-#: src/api_client/upload.rs:447
+#: src/api_client/upload.rs:455
 msgid ""
 "Wait a moment and retry. If it keeps happening, check the server logs and "
 "reverse proxy."
@@ -449,7 +449,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:332
+#: src/library/account.rs:35 src/library/window_layout.rs:333
 msgid "Account"
 msgstr "Account"
 
@@ -462,15 +462,15 @@ msgstr ""
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
 #: src/library/admin.rs:235 src/library/album_delete.rs:123
-#: src/library/album_link.rs:187 src/library/album_wiring.rs:35
+#: src/library/album_link.rs:274 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:371
+#: src/library/map/location_dialog.rs:156 src/library/people_view/bulk.rs:371
 #: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
 #: src/library/tags_view.rs:368 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
-#: src/settings_window/watch_folders/rules_dialog.rs:120
+#: src/settings_window/watch_folders/rules_dialog.rs:132
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -704,7 +704,7 @@ msgstr ""
 
 #: src/library/account/keys.rs:311 src/library/context_menu.rs:377
 #: src/library/context_menu.rs:392 src/library/masonry/canvas_helpers.rs:146
-#: src/settings_window/mod.rs:65
+#: src/settings_window/mod.rs:66
 msgid "OK"
 msgstr "OK"
 
@@ -867,11 +867,11 @@ msgstr "Profiel"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:503
+#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:503
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:369 src/library/workflows_view/editor.rs:196
-#: src/settings_window/watch_folders/rules_dialog.rs:122
+#: src/settings_window/watch_folders/rules_dialog.rs:134
 msgid "Save"
 msgstr "Opslaan"
 
@@ -1621,7 +1621,7 @@ msgid "Deleted “{album_name}”"
 msgstr "“{album_name}” verwijderd"
 
 #: src/library/album_download.rs:20 src/library/controls.rs:387
-#: src/library/staging_view.rs:148
+#: src/library/staging_view.rs:158
 msgid "Album"
 msgstr "Album"
 
@@ -1719,67 +1719,72 @@ msgstr "Hernoemen"
 msgid "Album Description"
 msgstr "Albumbeschrijving"
 
-#: src/library/album_link.rs:42
+#: src/library/album_link.rs:43
 msgid "Linked folder"
 msgstr "Gekoppelde map"
 
-#: src/library/album_link.rs:48
+#: src/library/album_link.rs:47
 msgid "Unlink"
 msgstr "Ontkoppelen"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:496
+#: src/library/album_link.rs:53 src/library/window_layout.rs:497
 msgid "No local folder linked"
 msgstr "Geen lokale map gekoppeld"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:498
+#: src/library/album_link.rs:55 src/library/window_layout.rs:499
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Plaats bestanden in de gekoppelde map om dit album te synchroniseren"
 
-#: src/library/album_link.rs:60 src/library/window_layout/responsive.rs:178
+#: src/library/album_link.rs:59 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
 msgstr "Map koppelen…"
 
-#: src/library/album_link.rs:184
+#: src/library/album_link.rs:95
+#, fuzzy
+msgid "Device location"
+msgstr "Locatie instellen"
+
+#: src/library/album_link.rs:271
 msgid "Sync album"
 msgstr "Album synchroniseren"
 
-#: src/library/album_link.rs:185
+#: src/library/album_link.rs:272
 msgid "Pick which directions to apply."
 msgstr "Kies welke richtingen moeten worden toegepast."
 
-#: src/library/album_link.rs:188 src/library/bulk_tags.rs:72
+#: src/library/album_link.rs:275 src/library/bulk_tags.rs:72
 msgid "Apply"
 msgstr "Toepassen"
 
-#: src/library/album_link.rs:200
+#: src/library/album_link.rs:287
 #, rust-format
 msgid "Upload {n} item to album"
 msgid_plural "Upload {n} items to album"
 msgstr[0] "{n} item uploaden naar album"
 msgstr[1] "{n} items uploaden naar album"
 
-#: src/library/album_link.rs:209
+#: src/library/album_link.rs:296
 #, rust-format
 msgid "Download {n} item to folder"
 msgid_plural "Download {n} items to folder"
 msgstr[0] "{n} item downloaden naar map"
 msgstr[1] "{n} items downloaden naar map"
 
-#: src/library/album_link.rs:218
+#: src/library/album_link.rs:305
 #, rust-format
 msgid "Move {n} album item to trash"
 msgid_plural "Move {n} album items to trash"
 msgstr[0] "{n} albumitem naar de prullenbak verplaatsen"
 msgstr[1] "{n} albumitems naar de prullenbak verplaatsen"
 
-#: src/library/album_link.rs:227
+#: src/library/album_link.rs:314
 #, rust-format
 msgid "Move {n} local item to trash"
 msgid_plural "Move {n} local items to trash"
 msgstr[0] "{n} lokaal item naar de prullenbak verplaatsen"
 msgstr[1] "{n} lokale items naar de prullenbak verplaatsen"
 
-#: src/library/album_link.rs:292
+#: src/library/album_link.rs:379
 #, rust-format
 msgid ""
 "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
@@ -1792,11 +1797,11 @@ msgstr[1] ""
 "Al gesynchroniseerd. ({n} externe items konden niet worden gematcht — "
 "ontbrekende controlesom.)"
 
-#: src/library/album_link.rs:299
+#: src/library/album_link.rs:386
 msgid "Already in sync."
 msgstr "Al gesynchroniseerd."
 
-#: src/library/album_link.rs:307
+#: src/library/album_link.rs:394
 #, rust-format
 msgid "{n} remote item couldn't be matched (missing checksum)."
 msgid_plural "{n} remote items couldn't be matched (missing checksum)."
@@ -1804,7 +1809,7 @@ msgstr[0] "{n} extern item kon niet worden gematcht (ontbrekende controlesom)."
 msgstr[1] ""
 "{n} externe items konden niet worden gematcht (ontbrekende controlesom)."
 
-#: src/library/album_link.rs:430
+#: src/library/album_link.rs:517
 #, rust-format
 msgid "Link folder for album '{album_name}'"
 msgstr "Map koppelen voor album '{album_name}'"
@@ -1983,7 +1988,7 @@ msgstr "Toevoegen"
 msgid "Could Not Share Album"
 msgstr "Kon album niet delen"
 
-#: src/library/album_sync.rs:85
+#: src/library/album_sync.rs:96
 #, rust-format
 msgid "{n} album item"
 msgid_plural "{n} album items"
@@ -2147,7 +2152,7 @@ msgstr "Geselecteerde uit archief halen"
 msgid "Archive selected"
 msgstr "Geselecteerde archiveren"
 
-#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:59
+#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:61
 msgid "Could Not Load Info"
 msgstr "Kon informatie niet laden"
 
@@ -2177,7 +2182,7 @@ msgstr "Informatie bewerken"
 msgid "Could Not Save Info"
 msgstr "Kon informatie niet opslaan"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:167
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:210
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich heeft de update geweigerd: {err}"
@@ -2789,7 +2794,7 @@ msgid "Photo Actions"
 msgstr "Foto-acties"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:364
+#: src/library/window_layout.rs:365
 msgid "Newest"
 msgstr "Nieuwste"
 
@@ -2815,11 +2820,11 @@ msgid "Oldest"
 msgstr "Oudste"
 
 #: src/library/controls/sort.rs:68 src/library/saved_searches.rs:206
-#: src/library/window_layout.rs:365
+#: src/library/window_layout.rs:366
 msgid "Filename"
 msgstr "Bestandsnaam"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:366
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:367
 msgid "File Type"
 msgstr "Bestandstype"
 
@@ -3353,7 +3358,7 @@ msgid "Shared by {owner}"
 msgstr "Gedeeld door {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:329 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:330 src/settings_window/behavior.rs:127
 msgid "Notifications"
 msgstr "Meldingen"
 
@@ -3488,10 +3493,11 @@ msgid "Size"
 msgstr "Grootte"
 
 #: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
+#: src/settings_window/watch_folders/rules_dialog.rs:205
 msgid "Location"
 msgstr "Locatie"
 
-#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:512
+#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:603
 msgid "Place"
 msgstr "Plaats"
 
@@ -3775,7 +3781,7 @@ msgid "Unknown Person"
 msgstr "Onbekende persoon"
 
 #: src/library/lightbox/files.rs:25
-#: src/settings_window/watch_folders/rules_dialog.rs:252
+#: src/settings_window/watch_folders/rules_dialog.rs:407
 msgid "Files"
 msgstr "Bestanden"
 
@@ -4100,7 +4106,7 @@ msgid_plural "Deleted {n} other photos"
 msgstr[0] "{n} andere foto verwijderd"
 msgstr[1] "{n} andere foto's verwijderd"
 
-#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:126
 msgid "Couldn't stack the photos"
 msgstr "Kon de foto's niet stapelen"
 
@@ -4234,24 +4240,24 @@ msgstr "Geen foto's in dit gebied"
 msgid "Your location isn't available"
 msgstr "Uw locatie is niet beschikbaar"
 
-#: src/library/map/locate.rs:19
+#: src/library/map/locate.rs:23 src/library/map/locate.rs:30
 msgid "The location service did not answer in time."
 msgstr "De locatiedienst heeft niet tijdig geantwoord."
 
-#: src/library/map/locate.rs:43
+#: src/library/map/locate.rs:50
 #, rust-format
 msgid "Location access was not allowed ({err})."
 msgstr "Locatietoegang is niet toegestaan ({err})."
 
-#: src/library/map/locate.rs:49
+#: src/library/map/locate.rs:56
 msgid "The location service stopped before finding you."
 msgstr "De locatiedienst is gestopt voordat uw locatie kon worden bepaald."
 
-#: src/library/map/locate.rs:51
+#: src/library/map/locate.rs:58
 msgid "The location service returned an invalid position."
 msgstr "De locatiedienst heeft een ongeldige positie geretourneerd."
 
-#: src/library/map/locate.rs:56
+#: src/library/map/locate.rs:63
 #, rust-format
 msgid ""
 "Location services are unavailable ({err}). Check that they are turned on."
@@ -4259,37 +4265,46 @@ msgstr ""
 "Locatiediensten zijn niet beschikbaar ({err}). Controleer of ze ingeschakeld "
 "zijn."
 
-#: src/library/map/location_dialog.rs:118
-#: src/library/map/location_dialog.rs:127
+#: src/library/map/location_dialog.rs:128
+msgid "Choose"
+msgstr ""
+
+#: src/library/map/location_dialog.rs:161
+#: src/library/map/location_dialog.rs:170
 msgid "Set Location"
 msgstr "Locatie instellen"
 
-#: src/library/map/location_dialog.rs:165
+#: src/library/map/location_dialog.rs:208
 msgid "Could Not Set Location"
 msgstr "Kon locatie niet instellen"
 
-#: src/library/map/location_dialog.rs:204 src/library/map/search.rs:34
+#: src/library/map/location_dialog.rs:249 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "Plaatsen zoeken"
 
-#: src/library/map/location_dialog.rs:287
+#: src/library/map/location_dialog.rs:340
 msgid "Looking up…"
 msgstr "Opzoeken…"
 
-#: src/library/map/location_dialog.rs:309
+#: src/library/map/location_dialog.rs:362
 msgid "No place name here"
 msgstr "Hier is geen plaatsnaam"
 
-#: src/library/map/location_dialog.rs:312
+#: src/library/map/location_dialog.rs:366
 msgid "Place name unavailable"
 msgstr "Plaatsnaam niet beschikbaar"
 
-#: src/library/map/location_dialog.rs:497
+#: src/library/map/location_dialog.rs:581
 msgid "Latitude, Longitude"
 msgstr "Breedtegraad, lengtegraad"
 
-#: src/library/map/location_dialog.rs:501
+#: src/library/map/location_dialog.rs:585
+#, fuzzy
+msgid "Use current location"
+msgstr "Locatie instellen"
+
+#: src/library/map/location_dialog.rs:591
 msgid "Paste coordinates"
 msgstr "Coördinaten plakken"
 
@@ -4407,12 +4422,12 @@ msgid "Photos in albums shared with you"
 msgstr "Foto's in albums die met u gedeeld zijn"
 
 #: src/library/map/settings.rs:101 src/library/utilities/controls.rs:108
-#: src/settings_window/behavior.rs:140
+#: src/settings_window/behavior.rs:151
 msgid "From"
 msgstr "Van"
 
 #: src/library/map/settings.rs:102 src/library/utilities/controls.rs:109
-#: src/settings_window/behavior.rs:141
+#: src/settings_window/behavior.rs:152
 msgid "Until"
 msgstr "Tot"
 
@@ -4619,7 +4634,7 @@ msgid "Workflows"
 msgstr "Werkstromen"
 
 #: src/library/navigation.rs:220 src/library/sidebar/rows.rs:176
-#: src/library/window_layout.rs:334
+#: src/library/window_layout.rs:335
 msgid "Server Management"
 msgstr "Serverbeheer"
 
@@ -5555,8 +5570,8 @@ msgstr "Verloopt op {date}"
 msgid "Never expires"
 msgstr "Verloopt nooit"
 
-#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:417
+#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:153
+#: src/library/window_layout.rs:418
 msgid "Upload"
 msgstr "Uploaden"
 
@@ -5787,7 +5802,7 @@ msgstr "Instellingen openen"
 msgid "Toggle sidebar"
 msgstr "Zijbalk in-/uitschakelen"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:328
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:329
 msgid "Refresh"
 msgstr "Vernieuwen"
 
@@ -5868,7 +5883,7 @@ msgstr "Selectie naar prullenbak verplaatsen"
 msgid "Deletes permanently in the Trash view"
 msgstr "Verwijdert definitief in de weergave Prullenbak"
 
-#: src/library/shortcuts_dialog.rs:96 src/library/staging_view.rs:193
+#: src/library/shortcuts_dialog.rs:96 src/library/staging_view.rs:203
 msgid "Select all"
 msgstr "Alles selecteren"
 
@@ -6306,11 +6321,11 @@ msgstr "Opslag, status en achtergrondwachtrijen"
 msgid "Play Slideshow"
 msgstr "Diavoorstelling afspelen"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:453
+#: src/library/source_header.rs:173 src/library/window_layout.rs:454
 msgid "Library data unavailable"
 msgstr "Bibliotheekgegevens niet beschikbaar"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:454
+#: src/library/source_header.rs:174 src/library/window_layout.rs:455
 msgid "Could not load library assets"
 msgstr "Kon bibliotheekitems niet laden"
 
@@ -6393,7 +6408,7 @@ msgid "Upload to album"
 msgstr "Uploaden naar album"
 
 #: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
-#: src/library/window_layout.rs:426
+#: src/library/window_layout.rs:427
 msgid "Upload to library"
 msgstr "Uploaden naar bibliotheek"
 
@@ -6432,34 +6447,34 @@ msgid_plural "Stacked {n} pairs"
 msgstr[0] "{n} paar gestapeld"
 msgstr[1] "{n} paren gestapeld"
 
-#: src/library/staging_view.rs:44
+#: src/library/staging_view.rs:45
 msgid "Mimick - Upload"
 msgstr "Mimick - Uploaden"
 
-#: src/library/staging_view.rs:144
+#: src/library/staging_view.rs:154
 msgid "Upload selected files to library"
 msgstr "Geselecteerde bestanden uploaden naar bibliotheek"
 
-#: src/library/staging_view.rs:149
+#: src/library/staging_view.rs:159
 msgid "Upload selected files to an album"
 msgstr "Geselecteerde bestanden uploaden naar een album"
 
-#: src/library/staging_view.rs:154
+#: src/library/staging_view.rs:164
 msgid "Select all / Deselect all"
 msgstr "Alles selecteren / Alles deselecteren"
 
-#: src/library/staging_view.rs:199
+#: src/library/staging_view.rs:209
 msgid "Deselect all"
 msgstr "Alles deselecteren"
 
-#: src/library/staging_view.rs:220
+#: src/library/staging_view.rs:230
 #, rust-format
 msgid "{n} file staged"
 msgid_plural "{n} files staged"
 msgstr[0] "{n} bestand klaargezet"
 msgstr[1] "{n} bestanden klaargezet"
 
-#: src/library/staging_view.rs:226
+#: src/library/staging_view.rs:236
 #, rust-format
 msgid "{selected} of {n} selected"
 msgid_plural "{selected} of {n} selected"
@@ -6781,22 +6796,22 @@ msgstr "Uploaden en toevoegen aan stapel…"
 msgid "Upload and Stack"
 msgstr "Uploaden en stapelen"
 
-#: src/library/upload_stack.rs:107
+#: src/library/upload_stack.rs:111
 msgid "Stack created"
 msgstr "Stapel aangemaakt"
 
-#: src/library/upload_stack.rs:109
+#: src/library/upload_stack.rs:113
 msgid "Added to the stack"
 msgstr "Toegevoegd aan de stapel"
 
-#: src/library/upload_stack.rs:130
+#: src/library/upload_stack.rs:134
 #, rust-format
 msgid "Couldn't upload {n} file"
 msgid_plural "Couldn't upload {n} files"
 msgstr[0] "Kon {n} bestand niet uploaden"
 msgstr[1] "Kon {n} bestanden niet uploaden"
 
-#: src/library/upload_stack.rs:138
+#: src/library/upload_stack.rs:142
 msgid "Immich didn't accept the upload."
 msgstr "Immich heeft de upload niet geaccepteerd."
 
@@ -6821,7 +6836,7 @@ msgstr "Selecteer foto's, daarna Locatie toevoegen"
 msgid "{size} in all"
 msgstr "{size} in totaal"
 
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
+#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:193
 msgid "All Files"
 msgstr "Alle bestanden"
 
@@ -6962,85 +6977,89 @@ msgstr "Uit"
 msgid "Subtitles"
 msgstr "Ondertiteling"
 
-#: src/library/window_layout.rs:107
+#: src/library/window_layout.rs:108
 msgid "Mimick Library"
 msgstr "Mimick-bibliotheek"
 
-#: src/library/window_layout.rs:280
+#: src/library/window_layout.rs:281
 msgid "Toggle sidebar (F9)"
 msgstr "Zijbalk in-/uitschakelen (F9)"
 
-#: src/library/window_layout.rs:284
+#: src/library/window_layout.rs:285
 msgid "Back (Alt+Left)"
 msgstr "Terug (Alt+Links)"
 
-#: src/library/window_layout.rs:289
+#: src/library/window_layout.rs:290
 msgid "Menu"
 msgstr "Menu"
 
-#: src/library/window_layout.rs:297
+#: src/library/window_layout.rs:298
 msgid "Search (Ctrl+K)"
 msgstr "Zoeken (Ctrl+K)"
 
-#: src/library/window_layout.rs:303
+#: src/library/window_layout.rs:304
 msgid "Select assets (Esc to exit)"
 msgstr "Items selecteren (Esc om te sluiten)"
 
-#: src/library/window_layout.rs:337 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:338 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Wachtrij-inspecteur"
 
-#: src/library/window_layout.rs:340 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:341 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:202
 msgid "Settings"
 msgstr "Instellingen"
 
-#: src/library/window_layout.rs:341
+#: src/library/window_layout.rs:342
 msgid "Keyboard Shortcuts"
 msgstr "Sneltoetsen"
 
-#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:343 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Over Mimick"
 
-#: src/library/window_layout.rs:397
+#: src/library/window_layout.rs:398
 msgid "Remote"
 msgstr "Extern"
 
-#: src/library/window_layout.rs:398
+#: src/library/window_layout.rs:399
 msgid "Local"
 msgstr "Lokaal"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:400
 msgid "Unified"
 msgstr "Gecombineerd"
 
-#: src/library/window_layout.rs:402
+#: src/library/window_layout.rs:403
 msgid "Asset source"
 msgstr "Itembron"
 
-#: src/library/window_layout.rs:419
+#: src/library/window_layout.rs:420
 msgid "Paste from Clipboard"
 msgstr "Plakken vanaf klembord"
 
-#: src/library/window_layout.rs:427
+#: src/library/window_layout.rs:428
 msgid "More ways to upload"
 msgstr "Meer manieren om te uploaden"
 
-#: src/library/window_layout.rs:448
+#: src/library/window_layout.rs:449
 msgid "Nothing to show"
 msgstr "Niets om weer te geven"
 
-#: src/library/window_layout.rs:449
+#: src/library/window_layout.rs:450
 msgid "No assets match the current view"
 msgstr "Er komen geen items overeen met de huidige weergave"
 
-#: src/library/window_layout.rs:504
-#: src/settings_window/watch_folders/rules_dialog.rs:238
+#: src/library/window_layout.rs:506
+msgid "Folder rules & upload location"
+msgstr ""
+
+#: src/library/window_layout.rs:512
+#: src/settings_window/watch_folders/rules_dialog.rs:392
 msgid "Sync"
 msgstr "Synchroniseren"
 
-#: src/library/window_layout.rs:510
+#: src/library/window_layout.rs:518
 msgid "Link"
 msgstr "Koppeling"
 
@@ -7281,7 +7300,7 @@ msgstr "Kies methode…"
 msgid "Step config must be a JSON object or empty."
 msgstr "Stapconfiguratie moet een JSON-object zijn of leeg."
 
-#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:522
+#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:525
 msgid "Paused by user"
 msgstr "Gepauzeerd door gebruiker"
 
@@ -7315,28 +7334,28 @@ msgstr ""
 "Kon de Immich-server niet bereiken. Uploads worden automatisch hervat "
 "wanneer de verbinding is hersteld."
 
-#: src/queue_manager.rs:265
+#: src/queue_manager.rs:268
 #, rust-format
 msgid "Target album: {name}"
 msgstr "Doelalbum: {name}"
 
-#: src/queue_manager.rs:363
+#: src/queue_manager.rs:366
 msgid "Removed from retry queue"
 msgstr "Verwijderd uit wachtrij voor opnieuw proberen"
 
-#: src/queue_manager.rs:376 src/queue_manager.rs:387
+#: src/queue_manager.rs:379 src/queue_manager.rs:390
 msgid "Manual retry"
 msgstr "Handmatig opnieuw proberen"
 
-#: src/queue_manager.rs:525
+#: src/queue_manager.rs:528
 msgid "Deferred on metered network"
 msgstr "Uitgesteld op netwerk met datalimiet"
 
-#: src/queue_manager.rs:527
+#: src/queue_manager.rs:530
 msgid "Deferred while on battery power"
 msgstr "Uitgesteld tijdens gebruik op batterij"
 
-#: src/queue_manager.rs:529
+#: src/queue_manager.rs:532
 msgid "Deferred during quiet hours"
 msgstr "Uitgesteld tijdens rustige uren"
 
@@ -7409,151 +7428,162 @@ msgstr "Licht thema"
 msgid "Dark Theme"
 msgstr "Donker thema"
 
-#: src/settings_window/apply.rs:183
+#: src/settings_window/apply.rs:198
 msgid "Secrets Stored in Files"
 msgstr "Geheimen opgeslagen in bestanden"
 
-#: src/settings_window/apply.rs:187
+#: src/settings_window/apply.rs:202
 msgid "API Key Stored in a File"
 msgstr "API-sleutel opgeslagen in een bestand"
 
-#: src/settings_window/apply.rs:191
+#: src/settings_window/apply.rs:206
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "Aangepaste proxyheaders opgeslagen in een bestand"
 
-#: src/settings_window/apply.rs:199
+#: src/settings_window/apply.rs:214
 msgid "Settings Saved"
 msgstr "Instellingen opgeslagen"
 
-#: src/settings_window/apply.rs:200
+#: src/settings_window/apply.rs:215
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick heeft de bijgewerkte instellingen succesvol opgeslagen."
 
-#: src/settings_window/apply.rs:236
+#: src/settings_window/apply.rs:251
 msgid "Startup Permission Needed"
 msgstr "Toestemming voor automatisch opstarten vereist"
 
-#: src/settings_window/apply.rs:237
+#: src/settings_window/apply.rs:252
 msgid "Mimick was not allowed to start automatically at login."
 msgstr ""
 "Mimick had geen toestemming om automatisch te starten bij het aanmelden."
 
-#: src/settings_window/apply.rs:239
+#: src/settings_window/apply.rs:254
 msgid "Could Not Update Startup Setting"
 msgstr "Kon instelling voor automatisch opstarten niet bijwerken"
 
-#: src/settings_window/apply.rs:274
+#: src/settings_window/apply.rs:289
 msgid "Could Not Save Settings"
 msgstr "Kon instellingen niet opslaan"
 
-#: src/settings_window/apply.rs:275
+#: src/settings_window/apply.rs:290
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick kon de bijgewerkte configuratie niet naar schijf schrijven."
 
-#: src/settings_window/apply.rs:307
+#: src/settings_window/apply.rs:322
 msgid "Could Not Save API Key"
 msgstr "Kon API-sleutel niet opslaan"
 
-#: src/settings_window/apply.rs:326
+#: src/settings_window/apply.rs:341
 msgid "Could Not Save Custom Headers"
 msgstr "Kon aangepaste headers niet opslaan"
 
-#: src/settings_window/behavior.rs:53
+#: src/settings_window/behavior.rs:56
 msgid "Uploads"
 msgstr "Uploads"
 
-#: src/settings_window/behavior.rs:54
+#: src/settings_window/behavior.rs:57
 msgid "How and when your watched folders are backed up."
 msgstr "Hoe en wanneer uw bewaakte mappen worden geback-upt."
 
-#: src/settings_window/behavior.rs:59
+#: src/settings_window/behavior.rs:62
 msgid "Parallel Uploads"
 msgstr "Gelijktijdige uploads"
 
-#: src/settings_window/behavior.rs:60
+#: src/settings_window/behavior.rs:63
 msgid "Higher is faster but uses more bandwidth."
 msgstr "Hoger is sneller, maar verbruikt meer bandbreedte."
 
-#: src/settings_window/behavior.rs:65
-#: src/settings_window/watch_folders/rules_dialog.rs:304
+#: src/settings_window/behavior.rs:68
+#: src/settings_window/watch_folders/rules_dialog.rs:467
 msgid "Upload XMP Sidecars"
 msgstr "XMP-sidecars uploaden"
 
-#: src/settings_window/behavior.rs:66
-#: src/settings_window/watch_folders/rules_dialog.rs:305
+#: src/settings_window/behavior.rs:69
+#: src/settings_window/watch_folders/rules_dialog.rs:468
 msgid "Send .xmp edit files along with their photos."
 msgstr "Verzend .xmp-bewerkingsbestanden samen met hun foto's."
 
-#: src/settings_window/behavior.rs:71
+#: src/settings_window/behavior.rs:73
+#, fuzzy
+msgid "Auto-tag Upload Location"
+msgstr "Locatie toevoegen"
+
+#: src/settings_window/behavior.rs:75
+msgid ""
+"Tag manual uploads with this device's location, and enable per-folder "
+"location rules."
+msgstr ""
+
+#: src/settings_window/behavior.rs:81
 msgid "Pause on Metered Networks"
 msgstr "Pauzeren op netwerken met datalimiet"
 
-#: src/settings_window/behavior.rs:72
+#: src/settings_window/behavior.rs:82
 msgid "Wait for an unmetered connection, such as home Wi-Fi."
 msgstr "Wachten op een verbinding zonder datalimiet, zoals wifi thuis."
 
-#: src/settings_window/behavior.rs:76
+#: src/settings_window/behavior.rs:86
 msgid "Pause on Battery"
 msgstr "Pauzeren bij batterijvoeding"
 
-#: src/settings_window/behavior.rs:77
+#: src/settings_window/behavior.rs:87
 msgid "Wait until the computer is plugged in."
 msgstr "Wachten tot de computer is aangesloten op netstroom."
 
-#: src/settings_window/behavior.rs:101
+#: src/settings_window/behavior.rs:112
 msgid "App"
 msgstr "App"
 
-#: src/settings_window/behavior.rs:106
+#: src/settings_window/behavior.rs:117
 msgid "Run on Startup"
 msgstr "Starten bij aanmelden"
 
-#: src/settings_window/behavior.rs:107
+#: src/settings_window/behavior.rs:118
 msgid "Start Mimick when you log in."
 msgstr "Mimick starten wanneer u zich aanmeldt."
 
-#: src/settings_window/behavior.rs:111
+#: src/settings_window/behavior.rs:122
 msgid "Background Sync"
 msgstr "Synchronisatie op de achtergrond"
 
-#: src/settings_window/behavior.rs:112
+#: src/settings_window/behavior.rs:123
 msgid "Keep watching folders after you close this window."
 msgstr "Mappen blijven bewaken nadat u dit venster sluit."
 
-#: src/settings_window/behavior.rs:117
+#: src/settings_window/behavior.rs:128
 msgid "Tell me when uploads finish or something goes wrong."
 msgstr "Melden wanneer uploads zijn voltooid of wanneer er iets misgaat."
 
-#: src/settings_window/behavior.rs:121
+#: src/settings_window/behavior.rs:132
 msgid "Library View"
 msgstr "Bibliotheekweergave"
 
-#: src/settings_window/behavior.rs:122
+#: src/settings_window/behavior.rs:133
 msgid "The tray menu updates after a restart."
 msgstr "Het systeemvakmenu wordt bijgewerkt na een herstart."
 
-#: src/settings_window/behavior.rs:137
+#: src/settings_window/behavior.rs:148
 msgid "Quiet Hours"
 msgstr "Rustige uren"
 
-#: src/settings_window/behavior.rs:138
+#: src/settings_window/behavior.rs:149
 msgid "Don't upload during these hours each day."
 msgstr "Niet uploaden tijdens deze uren van de dag."
 
-#: src/settings_window/behavior.rs:183
+#: src/settings_window/behavior.rs:194
 msgid "Changed in the Last 7 Days"
 msgstr "Gewijzigd in de afgelopen 7 dagen"
 
-#: src/settings_window/behavior.rs:184
+#: src/settings_window/behavior.rs:195
 msgid "New Files Only"
 msgstr "Alleen nieuwe bestanden"
 
-#: src/settings_window/behavior.rs:190
-#: src/settings_window/watch_folders/rules_dialog.rs:194
+#: src/settings_window/behavior.rs:201
+#: src/settings_window/watch_folders/rules_dialog.rs:347
 msgid "When Mimick Starts, Check"
 msgstr "Controleren wanneer Mimick start"
 
-#: src/settings_window/behavior.rs:191
+#: src/settings_window/behavior.rs:202
 msgid "Folders can choose their own in Folder Rules."
 msgstr "Mappen kunnen hun eigen instelling kiezen in Mapregels."
 
@@ -7637,11 +7667,11 @@ msgstr "LAN-URL"
 msgid "WAN URL"
 msgstr "WAN-URL"
 
-#: src/settings_window/form.rs:134
+#: src/settings_window/form.rs:135
 msgid "Invalid Internal URL"
 msgstr "Ongeldige interne URL"
 
-#: src/settings_window/form.rs:139
+#: src/settings_window/form.rs:140
 msgid "Invalid External URL"
 msgstr "Ongeldige externe URL"
 
@@ -7805,15 +7835,15 @@ msgstr "Wijzigen…"
 msgid "Using {used} of {limit}"
 msgstr "{used} van {limit} in gebruik"
 
-#: src/settings_window/mod.rs:52
+#: src/settings_window/mod.rs:53
 msgid "Default (Folder Name)"
 msgstr "Standaard (mapnaam)"
 
-#: src/settings_window/mod.rs:56
+#: src/settings_window/mod.rs:57
 msgid "Library (No Album)"
 msgstr "Bibliotheek (geen album)"
 
-#: src/settings_window/mod.rs:127
+#: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
 "Settings were saved, but the system keyring is unavailable, so the API key "
@@ -7831,7 +7861,7 @@ msgstr ""
 "\n"
 "Zie: {url}"
 
-#: src/settings_window/mod.rs:142
+#: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
 "Settings were saved, but the system keyring is unavailable, so custom proxy "
@@ -7849,29 +7879,29 @@ msgstr ""
 "\n"
 "Zie: {url}"
 
-#: src/settings_window/mod.rs:156
+#: src/settings_window/mod.rs:152
 msgid "No successful sync yet"
 msgstr "Nog geen succesvolle synchronisatie"
 
-#: src/settings_window/mod.rs:166
+#: src/settings_window/mod.rs:162
 msgid "Less than a minute ago"
 msgstr "Minder dan een minuut geleden"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:168
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "{n} minuut geleden"
 msgstr[1] "{n} minuten geleden"
 
-#: src/settings_window/mod.rs:176
+#: src/settings_window/mod.rs:172
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "{n} uur geleden"
 msgstr[1] "{n} uur geleden"
 
-#: src/settings_window/mod.rs:179
+#: src/settings_window/mod.rs:175
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -8029,15 +8059,15 @@ msgstr[1] "{n} wachtend op uploaden"
 msgid "last upload {when}"
 msgstr "laatste upload {when}"
 
-#: src/settings_window/watch_folders.rs:123
+#: src/settings_window/watch_folders.rs:127
 msgid "Upload Target"
 msgstr "Uploaddoel"
 
-#: src/settings_window/watch_folders.rs:156
+#: src/settings_window/watch_folders.rs:160
 msgid "Select a library or album upload target"
 msgstr "Selecteer een bibliotheek of album als uploaddoel"
 
-#: src/settings_window/watch_folders.rs:192
+#: src/settings_window/watch_folders.rs:196
 msgid "Remove Folder"
 msgstr "Map verwijderen"
 
@@ -8058,86 +8088,144 @@ msgstr "Maakt dynamisch een album aan per map"
 msgid "Select Upload Target"
 msgstr "Uploaddoel selecteren"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:29
+#: src/settings_window/watch_folders/rules_dialog.rs:35
 msgid "Rules"
 msgstr "Regels"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:30
+#: src/settings_window/watch_folders/rules_dialog.rs:36
 msgid "Edit folder rules"
 msgstr "Mapregels bewerken"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:33
-#: src/settings_window/watch_folders/rules_dialog.rs:83
+#: src/settings_window/watch_folders/rules_dialog.rs:39
+#: src/settings_window/watch_folders/rules_dialog.rs:95
 msgid "Folder Rules"
 msgstr "Mapregels"
 
+#: src/settings_window/watch_folders/rules_dialog.rs:169
+#, fuzzy
+msgid "Upload Location"
+msgstr "Locatie toevoegen"
+
 #: src/settings_window/watch_folders/rules_dialog.rs:172
+#, fuzzy
+msgid "Disabled"
+msgstr "Ingeschakeld"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:173
+#, fuzzy
+msgid "Current Device Location"
+msgstr "Locatie instellen"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:174
+#: src/settings_window/watch_folders/rules_dialog.rs:183
+#, fuzzy
+msgid "Specific Location"
+msgstr "Locatie instellen"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:179
+#, fuzzy
+msgid "Choose…"
+msgstr "Persoon kiezen…"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:189
+#, fuzzy
+msgid "Overwrite Existing Location"
+msgstr "Ontbrekende locatie"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:190
+msgid "Replace GPS coordinates even when a photo already has a location."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:208
+msgid ""
+"Turn on Auto-tag Upload Location in Settings → Uploads for this rule to take "
+"effect."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:325
 msgid "Uploads new photos and downloads new album photos."
 msgstr "Uploadt nieuwe foto's en downloadt nieuwe albumfoto's."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:184
+#: src/settings_window/watch_folders/rules_dialog.rs:337
 msgid "Sync Method"
 msgstr "Synchronisatiemethode"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:187
+#: src/settings_window/watch_folders/rules_dialog.rs:340
 msgid "Full Sync"
 msgstr "Volledige synchronisatie"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:188
+#: src/settings_window/watch_folders/rules_dialog.rs:341
 msgid "Upload Only"
 msgstr "Alleen uploaden"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:189
+#: src/settings_window/watch_folders/rules_dialog.rs:342
 msgid "Download Only"
 msgstr "Alleen downloaden"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:195
+#: src/settings_window/watch_folders/rules_dialog.rs:348
 msgid "Which files in this folder are checked at startup."
 msgstr "Welke bestanden in deze map worden gecontroleerd bij het opstarten."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:220
+#: src/settings_window/watch_folders/rules_dialog.rs:374
 msgid "Library uploads can only upload from this folder."
 msgstr "Bibliotheekuploads kunnen alleen vanuit deze map uploaden."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:224
+#: src/settings_window/watch_folders/rules_dialog.rs:378
 msgid "Not available for library uploads."
 msgstr "Niet beschikbaar voor bibliotheekuploads."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:245
+#: src/settings_window/watch_folders/rules_dialog.rs:400
 msgid "Deletions"
 msgstr "Verwijderingen"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:280
+#: src/settings_window/watch_folders/rules_dialog.rs:443
 msgid "Delete from Immich Too"
 msgstr "Ook verwijderen uit Immich"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:281
+#: src/settings_window/watch_folders/rules_dialog.rs:444
 msgid "Moves the Immich copy to the Immich trash."
 msgstr "Verplaatst de Immich-kopie naar de Immich-prullenbak."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:287
+#: src/settings_window/watch_folders/rules_dialog.rs:450
 msgid "Delete from This Folder Too"
 msgstr "Ook verwijderen uit deze map"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:288
+#: src/settings_window/watch_folders/rules_dialog.rs:451
 msgid "Waiting on a Flatpak trash portal fix."
 msgstr "Wachten op een oplossing voor het Flatpak-prullenbakportaal."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:298
+#: src/settings_window/watch_folders/rules_dialog.rs:461
 msgid "Skip Hidden Files"
 msgstr "Verborgen bestanden overslaan"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:299
+#: src/settings_window/watch_folders/rules_dialog.rs:462
 msgid "Names starting with a dot, like .thumbnails"
 msgstr "Namen die beginnen met een punt, zoals .thumbnails"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:321
+#: src/settings_window/watch_folders/rules_dialog.rs:484
 msgid "Largest File in MB (empty for no limit)"
 msgstr "Grootste bestand in MB (leeg voor geen limiet)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:325
+#: src/settings_window/watch_folders/rules_dialog.rs:488
 msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
 msgstr "Alleen deze typen, bijv. jpg, png, mp4 (leeg voor alle)"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:557
+msgid "Tag newly added files with this device's location."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:558
+msgid "Tag uploads from this folder with a chosen location."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:559
+msgid "Do not automatically tag location for this folder."
+msgstr ""
+
+#: src/settings_window/watch_folders/rules_dialog.rs:566
+#, fuzzy
+msgid "Choose a location on the map"
+msgstr "Alle acties voor de foto tonen of verbergen"
 
 #: src/settings_window/wiring.rs:65
 msgid "Status"
@@ -8263,7 +8351,7 @@ msgstr "Vouw een map uit om het album en de regels ervan te kiezen."
 msgid "Add Folder…"
 msgstr "Map toevoegen…"
 
-#: src/settings_window/wiring/folder_wiring.rs:152
+#: src/settings_window/wiring/folder_wiring.rs:153
 msgid "Select Watch Folder"
 msgstr "Bewaakte map selecteren"
 
@@ -8271,7 +8359,7 @@ msgstr "Bewaakte map selecteren"
 msgid "Could Not Clear Cache"
 msgstr "Kon cache niet wissen"
 
-#: src/startup_scan/enumeration.rs:136
+#: src/startup_scan/enumeration.rs:160
 msgid "Permission lost or folder missing"
 msgstr "Machtiging verloren of map ontbreekt"
 

@@ -17,6 +17,7 @@ use crate::monitor::MonitorHandle;
 use crate::queue_manager::QueueManager;
 use crate::state_manager::AppState;
 use crate::sync_index::ShardedSyncIndex;
+use crate::upload_location::LocationProvider;
 
 /// TTL'd set of paths Mimick itself just modified, used to suppress the
 /// filesystem events those modifications cause.
@@ -177,4 +178,6 @@ pub struct AppContext {
     pub reconcile_locks: Arc<ReconcileLocks>,
     /// Deletions waiting to be confirmed across sync sweeps.
     pub pending_deletions: Arc<PendingDeletions>,
+    /// Cached device location provider for automatic upload geotagging.
+    pub location_provider: Arc<LocationProvider>,
 }

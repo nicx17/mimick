@@ -14,12 +14,23 @@ use super::coords::GeoPoint;
 const LOCATE_TIMEOUT: Duration = Duration::from_secs(20);
 
 pub async fn current_position(window: &impl IsA<gtk::Window>) -> Result<GeoPoint, String> {
-    tokio::time::timeout(LOCATE_TIMEOUT, request(window))
+    let identifier = match window.as_ref().native() {
+        Some(native) => WindowIdentifier::from_native(&native).await,
+        None => None,
+    };
+    tokio::time::timeout(LOCATE_TIMEOUT, request_with_identifier(identifier))
         .await
         .map_err(|_| gettext("The location service did not answer in time."))?
 }
 
-async fn request(window: &impl IsA<gtk::Window>) -> Result<GeoPoint, String> {
+/// Query the XDG Location portal without a parent window (for background upload tagging).
+pub async fn background_position(timeout: Duration) -> Result<GeoPoint, String> {
+    tokio::time::timeout(timeout, request_with_identifier(None))
+        .await
+        .map_err(|_| gettext("The location service did not answer in time."))?
+}
+
+async fn request_with_identifier(identifier: Option<WindowIdentifier>) -> Result<GeoPoint, String> {
     let proxy = LocationProxy::new().await.map_err(unavailable)?;
     let session = proxy
         .create_session(CreateSessionOptions::default().set_accuracy(Accuracy::Street))
@@ -29,10 +40,6 @@ async fn request(window: &impl IsA<gtk::Window>) -> Result<GeoPoint, String> {
         .receive_location_updated()
         .await
         .map_err(unavailable)?;
-    let identifier = match window.as_ref().native() {
-        Some(native) => WindowIdentifier::from_native(&native).await,
-        None => None,
-    };
     proxy
         .start(&session, identifier.as_ref(), Default::default())
         .await

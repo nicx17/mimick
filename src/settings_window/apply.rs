@@ -25,9 +25,10 @@ pub(super) struct ApplyState {
     pub tracked_rows: Rc<RefCell<Vec<FolderRowData>>>,
     /// `(name, id)` pairs for the album picker; refreshed after a connection change.
     pub albums: Rc<RefCell<Vec<(String, String)>>>,
-    /// Last applied startup / background-sync values, to detect changes.
+    /// Last applied startup / background-sync / auto-location values, to detect changes.
     startup: Rc<Cell<bool>>,
     background_sync: Rc<Cell<bool>>,
+    auto_location: Rc<Cell<bool>>,
     /// Auto-apply fires on every control change; one save runs at a time.
     in_flight: Rc<Cell<bool>>,
     /// A change arrived during a save; save again once it finishes.
@@ -35,13 +36,19 @@ pub(super) struct ApplyState {
 }
 
 impl ApplyState {
-    pub(super) fn new(ctx: &Arc<AppContext>, run_on_startup: bool, background_sync: bool) -> Self {
+    pub(super) fn new(
+        ctx: &Arc<AppContext>,
+        run_on_startup: bool,
+        background_sync: bool,
+        auto_location: bool,
+    ) -> Self {
         Self {
             ctx: ctx.clone(),
             tracked_rows: Rc::default(),
             albums: Rc::default(),
             startup: Rc::new(Cell::new(run_on_startup)),
             background_sync: Rc::new(Cell::new(background_sync)),
+            auto_location: Rc::new(Cell::new(auto_location)),
             in_flight: Rc::default(),
             rerun: Rc::default(),
         }
@@ -74,6 +81,7 @@ struct ApplyRequest {
     show_success_ack: bool,
     previous_startup: bool,
     previous_background_sync: bool,
+    previous_auto_location: bool,
 }
 
 struct SaveNotices {
@@ -123,6 +131,7 @@ fn apply_settings(
         show_success_ack,
         previous_startup: state.startup.get(),
         previous_background_sync: state.background_sync.get(),
+        previous_auto_location: state.auto_location.get(),
     };
     let weak = form.downgrade();
     let state = state.clone();
@@ -162,6 +171,12 @@ async fn save_and_apply(form: &SettingsForm, state: &ApplyState, request: ApplyR
     state
         .background_sync
         .set(request.values.background_sync_enabled);
+    state
+        .auto_location
+        .set(request.values.auto_tag_upload_location);
+    if request.values.auto_tag_upload_location && !request.previous_auto_location {
+        prime_location_portal(&form.window, state.ctx.clone());
+    }
     update_api_client(state, &request).await;
     apply_sync_runtime(state, &request);
 
@@ -394,6 +409,19 @@ fn apply_sync_runtime(state: &ApplyState, request: &ApplyRequest) {
         let _ = ctx.sync_now_tx.send(());
     }
     forget_removed_folders(state, &request.watch_paths);
+}
+
+/// Prime XDG Location portal permission from the active Settings window when turned on.
+fn prime_location_portal(window: &libadwaita::ApplicationWindow, ctx: Arc<AppContext>) {
+    let window = window.clone();
+    glib::MainContext::default().spawn_local(async move {
+        if let Err(err) = ctx.location_provider.prime_with_window(&window).await {
+            log::info!(
+                "Device location not primed (fixed folder locations still work): {}",
+                err
+            );
+        }
+    });
 }
 
 /// Update the folder count and drop status entries for folders that were removed.

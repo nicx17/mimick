@@ -192,6 +192,11 @@ pub struct ConfigData {
     /// rules can override this global default.
     #[serde(default = "default_true")]
     pub upload_xmp_sidecars: bool,
+    /// Master toggle for automatic upload location tagging (disabled by default).
+    /// Enables device-location tagging for manual uploads and activates per-folder
+    /// location rules.
+    #[serde(default)]
+    pub auto_tag_upload_location: bool,
     /// Border width between grid tiles in pixels (0.0 = edge-to-edge, max 10.0).
     #[serde(default)]
     pub grid_border_width: f32,
@@ -335,6 +340,19 @@ mod tests {
         let saved = serde_json::to_string(&changed).unwrap();
         let read: ConfigData = serde_json::from_str(&saved).unwrap();
         assert!(!read.disk_cache_enabled);
+    }
+
+    #[test]
+    fn auto_tag_upload_location_defaults_off_and_round_trips() {
+        let fresh: ConfigData = serde_json::from_str("{}").unwrap();
+        assert!(!fresh.auto_tag_upload_location);
+        let changed = ConfigData {
+            auto_tag_upload_location: true,
+            ..ConfigData::default()
+        };
+        let saved = serde_json::to_string(&changed).unwrap();
+        let read: ConfigData = serde_json::from_str(&saved).unwrap();
+        assert!(read.auto_tag_upload_location);
     }
 
     #[test]

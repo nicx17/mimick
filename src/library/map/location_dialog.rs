@@ -17,8 +17,10 @@ use crate::library::context_menu::show_alert_dialog;
 
 use super::coords::GeoPoint;
 use super::place_search::{
-    self, Found, FoundPlace, MIN_QUERY_CHARS, SEARCH_DELAY_MS, SearchFooter,
+    self, Found, FoundPlace, MIN_QUERY_CHARS, PlaceSearch, SEARCH_DELAY_MS, SearchFooter,
 };
+use super::styles::{MapAppearance, MapStyle};
+use super::tiles::Tiles;
 
 const PLACE_ZOOM: f64 = 12.0;
 const WORLD_ZOOM: f64 = 2.0;
@@ -78,7 +80,11 @@ pub fn set_location(ui: Rc<LibraryWindowUi>, target: LocationTarget, on_saved: R
         .css_classes(["suggested-action"])
         .build();
     let picker = Picker::new(save.clone(), ui.ctx.api_client.clone());
-    picker.connect(&ui);
+    picker.connect(
+        ui.map.tiles.clone(),
+        super::search::searcher(&ui),
+        ui.ctx.api_client.clone(),
+    );
     if let Some(point) = target.initial {
         picker.set_point(point, Origin::Place);
     }
@@ -107,6 +113,47 @@ pub fn set_location(ui: Rc<LibraryWindowUi>, target: LocationTarget, on_saved: R
         }
     });
     dialog.present(Some(&ui.window));
+}
+
+/// Standalone location picker usable outside the library window (e.g. Folder Rules in Settings),
+/// independent of whether the library view is enabled.
+pub fn pick_location(
+    parent: &impl IsA<gtk::Widget>,
+    api: Arc<ImmichApiClient>,
+    config: &crate::config::ConfigData,
+    subtitle: &str,
+    initial: Option<GeoPoint>,
+    on_picked: Rc<dyn Fn(GeoPoint, Option<String>)>,
+) {
+    // Settings can open this dialog when Library View is disabled and has never been built.
+    crate::library::style::ensure_registered();
+    crate::library::register_app_icons();
+    let save = gtk::Button::builder()
+        .label(gettext("Choose"))
+        .sensitive(false)
+        .css_classes(["suggested-action"])
+        .build();
+    let tiles = Tiles::new();
+    tiles.preset(
+        MapStyle::from_id(&config.library_map_style),
+        MapAppearance::from_id(&config.library_map_appearance),
+    );
+    let searcher = PlaceSearch::new(api.clone());
+    let picker = Picker::new(save.clone(), api.clone());
+    picker.connect(tiles, searcher, api);
+    if let Some(point) = initial {
+        picker.set_point(point, Origin::Place);
+    }
+    let dialog = dialog_shell(subtitle, &picker.content, &save);
+    let dialog_ref = dialog.clone();
+    save.connect_clicked(move |_| {
+        if let Some(point) = picker.point.get() {
+            let label = picker.place_label.borrow().clone();
+            dialog_ref.close();
+            on_picked(point, label);
+        }
+    });
+    dialog.present(Some(parent));
 }
 
 fn dialog_shell(subtitle: &str, content: &gtk::Box, save: &gtk::Button) -> libadwaita::Dialog {
@@ -187,9 +234,11 @@ struct Picker {
     layer: shumate::MarkerLayer,
     pin: RefCell<Option<shumate::Marker>>,
     coords: libadwaita::EntryRow,
+    locate: gtk::Button,
     paste: gtk::Button,
     /// Immich's name for the place under the pin.
     place: libadwaita::ActionRow,
+    place_label: RefCell<Option<String>>,
     geocode: RefCell<Option<glib::SourceId>>,
     geocode_generation: Cell<u32>,
     api: Arc<ImmichApiClient>,
@@ -208,7 +257,7 @@ impl Picker {
         let footer = place_search::search_footer();
         footer.root.set_visible(false);
         let (map, layer) = picker_map();
-        let (coords, paste) = coords_row();
+        let (coords, locate, paste) = coords_row();
         let place = place_row();
         let content = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
@@ -235,8 +284,10 @@ impl Picker {
             layer,
             pin: RefCell::default(),
             coords,
+            locate,
             paste,
             place,
+            place_label: RefCell::new(None),
             geocode: RefCell::default(),
             geocode_generation: Cell::new(0),
             api,
@@ -246,12 +297,17 @@ impl Picker {
         })
     }
 
-    fn connect(self: &Rc<Self>, ui: &Rc<LibraryWindowUi>) {
-        ui.map.tiles.attach(ui, &self.map);
+    fn connect(
+        self: &Rc<Self>,
+        tiles: Rc<Tiles>,
+        searcher: Rc<PlaceSearch>,
+        api: Arc<ImmichApiClient>,
+    ) {
+        tiles.attach_with_api(api, &self.map);
         super::camera::hold_in_world(&self.map);
         self.connect_map_clicks();
         self.connect_coords();
-        self.connect_search(ui);
+        self.connect_search(searcher);
     }
 
     fn set_point(self: &Rc<Self>, point: GeoPoint, origin: Origin) {
@@ -280,6 +336,7 @@ impl Picker {
     fn name_place(self: &Rc<Self>, point: GeoPoint) {
         let generation = self.geocode_generation.get().wrapping_add(1);
         self.geocode_generation.set(generation);
+        *self.place_label.borrow_mut() = None;
         if let Some(pending) = self.geocode.take() {
             pending.remove();
         }
@@ -303,16 +360,18 @@ impl Picker {
     }
 
     fn show_place(&self, found: Result<Option<crate::api_client::PlaceName>, String>) {
-        let name = match found {
-            Ok(place) => place
-                .and_then(|place| place.display())
-                .unwrap_or_else(|| gettext("No place name here")),
+        let (label, subtitle) = match found {
+            Ok(place) => match place.and_then(|place| place.display()) {
+                Some(name) => (Some(name.clone()), name),
+                None => (None, gettext("No place name here")),
+            },
             Err(err) => {
                 log::debug!("Reverse geocoding failed: {err}");
-                gettext("Place name unavailable")
+                (None, gettext("Place name unavailable"))
             }
         };
-        self.place.set_subtitle(&name);
+        *self.place_label.borrow_mut() = label;
+        self.place.set_subtitle(&subtitle);
     }
 
     fn move_pin(&self, point: GeoPoint) {
@@ -360,9 +419,41 @@ impl Picker {
             }
         });
         let weak = Rc::downgrade(self);
+        self.locate.connect_clicked(move |_| {
+            if let Some(picker) = weak.upgrade() {
+                picker.use_current_location();
+            }
+        });
+        let weak = Rc::downgrade(self);
         self.paste.connect_clicked(move |_| {
             if let Some(picker) = weak.upgrade() {
                 picker.paste_clipboard();
+            }
+        });
+    }
+
+    fn use_current_location(self: &Rc<Self>) {
+        let Some(window) = self
+            .content
+            .root()
+            .and_then(|root| root.downcast::<gtk::Window>().ok())
+        else {
+            return;
+        };
+        self.locate.set_sensitive(false);
+        let weak = Rc::downgrade(self);
+        glib::MainContext::default().spawn_local(async move {
+            let result = super::locate::current_position(&window).await;
+            let Some(picker) = weak.upgrade() else {
+                return;
+            };
+            picker.locate.set_sensitive(true);
+            match result {
+                Ok(point) => picker.set_point(point, Origin::Place),
+                Err(err) => {
+                    picker.place.set_visible(true);
+                    picker.place.set_subtitle(&err);
+                }
             }
         });
     }
@@ -391,11 +482,11 @@ impl Picker {
         });
     }
 
-    fn connect_search(self: &Rc<Self>, ui: &Rc<LibraryWindowUi>) {
-        let (weak, ui) = (Rc::downgrade(self), ui.clone());
+    fn connect_search(self: &Rc<Self>, searcher: Rc<PlaceSearch>) {
+        let weak = Rc::downgrade(self);
         self.search.connect_search_changed(move |entry| {
             if let Some(picker) = weak.upgrade() {
-                picker.search_places(&ui, entry.text().trim().to_string());
+                picker.search_places(&searcher, entry.text().trim().to_string());
             }
         });
         let weak = Rc::downgrade(self);
@@ -406,17 +497,14 @@ impl Picker {
         });
     }
 
-    fn search_places(self: &Rc<Self>, ui: &Rc<LibraryWindowUi>, query: String) {
+    fn search_places(self: &Rc<Self>, searcher: &Rc<PlaceSearch>, query: String) {
         let generation = self.search_generation.get().wrapping_add(1);
         self.search_generation.set(generation);
         if query.chars().count() < MIN_QUERY_CHARS {
             self.show_places(None);
             return;
         }
-        let (searcher, bias) = (
-            super::search::searcher(ui),
-            place_search::bias_of(&self.map),
-        );
+        let bias = place_search::bias_of(&self.map);
         if let Some(found) = searcher.cached(&query, bias) {
             self.show_places(Some(found));
             return;
@@ -492,9 +580,15 @@ fn picker_map() -> (shumate::SimpleMap, shumate::MarkerLayer) {
     (map, layer)
 }
 
-fn coords_row() -> (libadwaita::EntryRow, gtk::Button) {
+fn coords_row() -> (libadwaita::EntryRow, gtk::Button, gtk::Button) {
     let coords = libadwaita::EntryRow::builder()
         .title(gettext("Latitude, Longitude"))
+        .build();
+    let locate = gtk::Button::builder()
+        .icon_name("find-location-symbolic")
+        .tooltip_text(gettext("Use current location"))
+        .valign(gtk::Align::Center)
+        .css_classes(["flat"])
         .build();
     let paste = gtk::Button::builder()
         .icon_name("edit-paste-symbolic")
@@ -502,8 +596,9 @@ fn coords_row() -> (libadwaita::EntryRow, gtk::Button) {
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
+    coords.add_suffix(&locate);
     coords.add_suffix(&paste);
-    (coords, paste)
+    (coords, locate, paste)
 }
 
 /// Shows the subtitle as the row's main text, like a property.

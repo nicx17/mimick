@@ -105,7 +105,7 @@ async fn hash_and_enqueue_batch(
     let total = paths.len();
     let xmp_enabled = ctx.config.read().data.upload_xmp_sidecars;
     let tasks: Vec<FileTask> = stream::iter(paths)
-        .map(|path| build_file_task(album.clone(), xmp_enabled, path))
+        .map(|path| build_file_task(&ctx, album.clone(), xmp_enabled, path))
         .buffer_unordered(HASH_CONCURRENCY)
         .filter_map(|t| async move { t })
         .collect()
@@ -165,6 +165,7 @@ async fn filter_existing_library_uploads(
 
 /// Build a `FileTask` for a single path, computing checksum and resolving sidecar.
 async fn build_file_task(
+    ctx: &AppContext,
     album: Option<(String, String)>,
     xmp_enabled: bool,
     path: PathBuf,
@@ -193,6 +194,8 @@ async fn build_file_task(
     } else {
         None
     };
+    let upload_location =
+        crate::upload_location::resolve_for_manual_upload(ctx, &path, album.as_ref()).await;
     let skip_album = album.is_none();
     Some(FileTask {
         path: path_str,
@@ -203,5 +206,6 @@ async fn build_file_task(
         reassociate_only: false,
         skip_album,
         sidecar_path,
+        upload_location,
     })
 }

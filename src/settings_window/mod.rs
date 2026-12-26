@@ -33,6 +33,7 @@ mod watch_folders;
 mod wiring;
 
 pub use queue_inspector::show_queue_inspector;
+pub(crate) use watch_folders::{RulesTarget, show_folder_rules_dialog};
 
 /// Holds GTK widgets for a single watch-folder row in the settings list.
 struct FolderRowData {
@@ -266,6 +267,7 @@ fn build_settings_window_full(
         &ctx,
         config.data.run_on_startup,
         config.data.background_sync_enabled,
+        config.data.auto_tag_upload_location,
     );
     let apply_settings = apply::make_apply_settings(&form, state.clone());
     let auto_apply = without_connectivity_apply(apply_settings.clone());

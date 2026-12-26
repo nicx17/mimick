@@ -40,6 +40,8 @@ struct ScanCandidate {
     album_name: Option<String>,
     /// Whether XMP sidecar attachment is enabled for this candidate.
     sidecar_enabled: bool,
+    /// Fixed location rule for this folder, if enabled (device location is skipped on catch-up).
+    fixed_location: Option<crate::upload_location::UploadLocation>,
 }
 
 /// Scans watch folders at startup and queues new, changed, or retargeted files for upload.
@@ -62,13 +64,20 @@ pub async fn queue_unsynced_files(
         .lock()
         .last_successful_sync_at
         .unwrap_or_default();
-    let global_xmp_enabled = app_ctx.config.read().data.upload_xmp_sidecars;
+    let (global_xmp_enabled, global_location_enabled) = {
+        let cfg = app_ctx.config.read();
+        (
+            cfg.data.upload_xmp_sidecars,
+            cfg.data.auto_tag_upload_location,
+        )
+    };
     let (candidates, mut seen_paths, skipped_enum, enum_errors) = enumerate_candidates(
         &watch_paths,
         catchup_mode,
         last_sync,
         &shared_state,
         global_xmp_enabled,
+        global_location_enabled,
     );
     let (queued, reassociated, skipped, errors) = stage_two_sync(
         candidates,
@@ -231,19 +240,11 @@ async fn prepare_candidate(
         Ok(id) => id,
         Err(outcome) => return outcome,
     };
-    hash_to_task(
-        candidate.path,
-        candidate.watch_path,
-        album_id,
-        candidate.album_name,
-        reassociate_only,
-        cached_checksum,
-        candidate.sidecar_enabled,
-    )
-    .await
-    .map_or(CandidateOutcome::Failed, |t| {
-        CandidateOutcome::Prepared(Box::new(t))
-    })
+    hash_to_task(candidate, album_id, reassociate_only, cached_checksum)
+        .await
+        .map_or(CandidateOutcome::Failed, |t| {
+            CandidateOutcome::Prepared(Box::new(t))
+        })
 }
 
 fn cached_sync_target(

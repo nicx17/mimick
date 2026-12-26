@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added automatic upload location tagging (`#88`): a global **Auto-tag Upload Location** toggle in **Settings → Uploads** (disabled by default) for tagging manual uploads with the device's current location via the XDG Location portal, plus per-folder / linked-album **Upload Location** overrides (**Disabled** by default, **Current Device Location**, or **Specific Location** chosen via the full searchable map picker even when Library View is disabled) with an **Overwrite Existing Location** switch (off by default to preserve existing GPS).
 - Added **Edit Tags…** to the selection bar's **More actions** menu, with Immich `v4.0.0` `POST /api/tags/assets/search` tri-state pre-checking (`All` / `Some` / `None`) and `PUT`/`DELETE /api/tags/assets` bulk apply (plus Add/Remove fallback on `v3.x`).
 - Added **Set Rating…** to the selection bar's **More actions** menu to rate or clear ratings across selected owned photos (`PATCH`/`PUT /api/assets`).
 - Added a **Preferences** page in **Account** to edit Immich user preferences (`memories`, `memories.duration`, `ratings`, `tags`, `folders`, `sharedLinks`, `people`, and `download.includeEmbeddedVideos`) via `PATCH`/`PUT /api/users/me/preferences`, refreshing sidebar visibility immediately.

@@ -37,14 +37,13 @@ pub(super) fn refresh_album_link_row(ui: &LibraryWindowUi, source: &LibrarySourc
     }
 
     let entries = ui.ctx.live_watch_paths.lock().clone();
+    let global_location = ui.ctx.config.read().data.auto_tag_upload_location;
     match crate::config::watch_entry_for_album(name, &entries) {
         Some(entry) => {
             ui.album_link.row.set_title(&gettext("Linked folder"));
             ui.album_link
                 .row
-                .set_subtitle(&crate::watch_path_display::display_watch_path_inline(
-                    entry.path(),
-                ));
+                .set_subtitle(&linked_folder_subtitle(entry, global_location));
             ui.album_link.link_button.set_label(&gettext("Unlink"));
             super::controls::show_linked_controls(ui, true);
         }
@@ -64,6 +63,11 @@ pub(super) fn refresh_album_link_row(ui: &LibraryWindowUi, source: &LibrarySourc
 }
 
 pub(super) fn connect_album_link_row(ui: Rc<LibraryWindowUi>, _listbox: gtk::ListBox) {
+    ui.album_link.location_button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| handle_album_rules_click(ui.clone())
+    ));
     ui.album_link.link_button.connect_clicked(clone!(
         #[weak]
         ui,
@@ -74,6 +78,89 @@ pub(super) fn connect_album_link_row(ui: Rc<LibraryWindowUi>, _listbox: gtk::Lis
         ui,
         move |_| handle_album_sync_click(ui.clone())
     ));
+}
+
+fn linked_folder_subtitle(
+    entry: &crate::config::WatchPathEntry,
+    global_location_enabled: bool,
+) -> String {
+    let base = crate::watch_path_display::display_watch_path_inline(entry.path());
+    if !global_location_enabled {
+        return base;
+    }
+    let rules = entry.rules();
+    match rules.location_mode {
+        crate::config::FolderLocationMode::Disabled => base,
+        crate::config::FolderLocationMode::Device => {
+            format!("{base} · {}", gettext("Device location"))
+        }
+        crate::config::FolderLocationMode::Fixed => match &rules.fixed_location {
+            Some(loc) => format!("{base} · {}", loc.display()),
+            None => base,
+        },
+    }
+}
+
+fn handle_album_rules_click(ui: Rc<LibraryWindowUi>) {
+    let Some((_, album_name)) = super::controls::current_album(&ui) else {
+        return;
+    };
+    let entries = ui.ctx.live_watch_paths.lock().clone();
+    let Some(entry) = crate::config::watch_entry_for_album(&album_name, &entries) else {
+        return;
+    };
+    let folder_path = entry.path().to_string();
+    let fallback_catchup_mode = ui.ctx.config.read().data.startup_catchup_mode.clone();
+    let rules_cell = std::rc::Rc::new(std::cell::RefCell::new(entry.rules()));
+    let rules_for_save = rules_cell.clone();
+    let path_for_save = folder_path.clone();
+    let ui_for_save = ui.clone();
+    let target = crate::settings_window::RulesTarget {
+        ctx: ui.ctx.clone(),
+        folder_path,
+        fallback_catchup_mode,
+        rules: rules_cell,
+        uploads_to_library: std::rc::Rc::new(std::cell::Cell::new(false)),
+        on_changed: Rc::new(move || {
+            persist_linked_folder_rules(
+                &ui_for_save,
+                &path_for_save,
+                rules_for_save.borrow().clone(),
+            );
+        }),
+    };
+    crate::settings_window::show_folder_rules_dialog(&ui.window, target);
+}
+
+fn persist_linked_folder_rules(
+    ui: &LibraryWindowUi,
+    folder_path: &str,
+    updated: crate::config::FolderRules,
+) {
+    let (watch_paths, background_sync) = {
+        let mut config = ui.ctx.config.write();
+        for entry in &mut config.data.watch_paths {
+            if let crate::config::WatchPathEntry::WithConfig { path, rules, .. } = entry
+                && path == folder_path
+            {
+                *rules = updated.clone();
+            }
+        }
+        if !config.save() {
+            log::error!("Failed to save config after updating linked folder rules");
+            return;
+        }
+        (
+            config.data.watch_paths.clone(),
+            config.data.background_sync_enabled,
+        )
+    };
+    *ui.ctx.live_watch_paths.lock() = watch_paths.clone();
+    if background_sync {
+        ui.ctx.monitor_handle.replace_watch_paths(watch_paths, true);
+    }
+    let source_after = ui.ctx.library_state.lock().source.clone();
+    refresh_album_link_row(ui, &source_after);
 }
 
 fn handle_album_sync_click(ui: Rc<LibraryWindowUi>) {
