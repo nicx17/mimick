@@ -6,7 +6,7 @@ license = "GPL-3.0-or-later"
 
 [dependencies]
 # Pinned to the 0.13 series (zbus 5) to keep the xdg-dbus-proxy < 0.1.6 handshake workaround (#350).
-ashpd = { version = "0.13.13", features = [
+ashpd = { version = "0.14.3", features = [
     "background",
     "gtk4",
     "location",
