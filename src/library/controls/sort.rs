@@ -23,16 +23,16 @@ pub(super) fn connect_sort_controls(ui: &Rc<LibraryWindowUi>) {
             let labels = sort_labels_for_view(view.as_deref());
             let model =
                 gtk::StringList::new(&labels.iter().map(String::as_str).collect::<Vec<_>>());
-            if view.as_deref() == Some("grid") && ui.interaction.album_sort_applied.get() {
+            let selected = if view.as_deref() == Some("grid") {
                 let mode = ui.ctx.library_state.lock().sort_mode.clone();
-                ui.interaction.sort_suppressed.set(true);
-                ui.controls.sort_mode.set_model(Some(&model));
-                ui.controls.sort_mode.set_selected(grid_sort_index(&mode));
-                ui.interaction.sort_suppressed.set(false);
+                grid_sort_index(&mode)
             } else {
-                ui.controls.sort_mode.set_model(Some(&model));
-                ui.controls.sort_mode.set_selected(0);
-            }
+                0
+            };
+            ui.interaction.sort_suppressed.set(true);
+            ui.controls.sort_mode.set_model(Some(&model));
+            ui.controls.sort_mode.set_selected(selected);
+            ui.interaction.sort_suppressed.set(false);
             // Switching views resets in-view filters: Albums resets its album filter,
             // Explore its people search, and the grid views reset both.
             if view.as_deref() != Some("explore") {
@@ -165,6 +165,9 @@ fn apply_sort_selection(ui: &Rc<LibraryWindowUi>, selected: u32) {
             _ => albums_view::AlbumsSort::Newest,
         };
         albums_view::set_sort_mode(&ui.albums, mode);
+        return;
+    }
+    if view.as_deref() != Some("grid") {
         return;
     }
     ui.interaction.album_sort_applied.set(false);

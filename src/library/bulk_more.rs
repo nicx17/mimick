@@ -46,6 +46,11 @@ pub(super) fn connect(ui: &Rc<LibraryWindowUi>) {
         ui,
         move |_| link_selected_live_pair(&ui)
     ));
+    ui.bulk.export.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| export_selected_images(&ui)
+    ));
     for (job, button) in &ui.bulk.jobs {
         let job = *job;
         button.connect_clicked(clone!(
@@ -185,6 +190,24 @@ fn link_selected_live_pair(ui: &Rc<LibraryWindowUi>) {
     ui.toasts.add_toast(libadwaita::Toast::new(&gettext(
         "Select one photo and one video to link",
     )));
+}
+
+fn export_selected_images(ui: &Rc<LibraryWindowUi>) {
+    let images: Vec<_> = selected_items(ui)
+        .into_iter()
+        .filter(|item| {
+            item.property::<String>("asset-type")
+                .eq_ignore_ascii_case("IMAGE")
+        })
+        .map(|item| super::context_menu::MenuAsset::from_item(&item))
+        .collect();
+    if images.is_empty() {
+        ui.toasts.add_toast(libadwaita::Toast::new(&gettext(
+            "Select at least one photo to export",
+        )));
+        return;
+    }
+    super::export_dialog::present(ui.clone(), images);
 }
 
 fn find_live_pair(items: &[AssetObject]) -> Option<(String, String)> {

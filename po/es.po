@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 12:35+0530\n"
+"POT-Creation-Date: 2026-12-26 17:57+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Spanish\n"
@@ -42,15 +42,15 @@ msgid "Reconnect to the Immich server before refreshing albums."
 msgstr ""
 "Vuelva a conectarse al servidor Immich antes de actualizar los álbumes."
 
-#: src/api_client/albums.rs:176
+#: src/api_client/albums.rs:177
 msgid "Failed to fetch albums"
 msgstr "No se pudieron obtener los álbumes"
 
-#: src/api_client/albums.rs:260 src/api_client/albums.rs:288
+#: src/api_client/albums.rs:261 src/api_client/albums.rs:289
 msgid "Cannot fetch albums to verify existence"
 msgstr "No se pueden obtener los álbumes para verificar su existencia"
 
-#: src/api_client/errors.rs:35
+#: src/api_client/errors.rs:39
 #, rust-format
 msgid ""
 "The server responded with HTTP {status}. Check the server logs and retry "
@@ -59,11 +59,11 @@ msgstr ""
 "El servidor respondió con HTTP {status}. Revise los registros del servidor y "
 "vuelva a intentarlo tras confirmar la configuración actual."
 
-#: src/api_client/errors.rs:43 src/api_client/upload.rs:411
+#: src/api_client/errors.rs:48 src/api_client/upload.rs:436
 msgid "Immich rejected the API key"
 msgstr "Immich rechazó la clave de API"
 
-#: src/api_client/errors.rs:45
+#: src/api_client/errors.rs:50
 msgid ""
 "Update the API key in Settings and confirm it still has the required Asset "
 "and Album permissions (see README for the full list)."
@@ -72,21 +72,21 @@ msgstr ""
 "permisos necesarios de elementos y álbumes (consulte el README para ver la "
 "lista completa)."
 
-#: src/api_client/errors.rs:54
+#: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
 msgstr "Una referencia del álbum ya no es válida"
 
-#: src/api_client/errors.rs:55
+#: src/api_client/errors.rs:60
 msgid "Refresh the album list or choose a different album before retrying."
 msgstr ""
 "Actualice la lista de álbumes o elija un álbum diferente antes de volver a "
 "intentarlo."
 
-#: src/api_client/errors.rs:59 src/api_client/upload.rs:402
+#: src/api_client/errors.rs:64 src/api_client/upload.rs:426
 msgid "Immich rejected a file as too large"
 msgstr "Immich rechazó un archivo por ser demasiado grande"
 
-#: src/api_client/errors.rs:61
+#: src/api_client/errors.rs:66
 msgid ""
 "Reduce the file size, raise the server upload limit, or skip oversized files "
 "with folder rules."
@@ -94,11 +94,11 @@ msgstr ""
 "Reduzca el tamaño del archivo, aumente el límite de subida del servidor u "
 "omita los archivos demasiado grandes con reglas de carpeta."
 
-#: src/api_client/errors.rs:65
+#: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich limitó la tasa de peticiones"
 
-#: src/api_client/errors.rs:67
+#: src/api_client/errors.rs:72
 msgid ""
 "Wait a moment and retry. If this happens often, lower upload concurrency or "
 "check reverse proxy limits."
@@ -106,11 +106,11 @@ msgstr ""
 "Espere un momento y vuelva a intentarlo. Si esto ocurre con frecuencia, "
 "reduzca la concurrencia de subida o revise los límites del proxy inverso."
 
-#: src/api_client/errors.rs:71 src/api_client/upload.rs:419
+#: src/api_client/errors.rs:76 src/api_client/upload.rs:445
 msgid "Immich is temporarily unavailable"
 msgstr "Immich no está disponible temporalmente"
 
-#: src/api_client/errors.rs:73
+#: src/api_client/errors.rs:78
 msgid ""
 "Wait a moment and retry. If it keeps happening, inspect the server and "
 "reverse proxy logs."
@@ -118,77 +118,77 @@ msgstr ""
 "Espere un momento y vuelva a intentarlo. Si sigue ocurriendo, revise los "
 "registros del servidor y del proxy inverso."
 
-#: src/api_client/errors.rs:88
+#: src/api_client/errors.rs:94
 msgid "the upload"
 msgstr "la subida"
 
-#: src/api_client/errors.rs:90
+#: src/api_client/errors.rs:96
 #, rust-format
 msgid "Immich could not accept {subject}"
 msgstr "Immich no pudo aceptar {subject}"
 
-#: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
+#: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
 #: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:303
 msgid "Unnamed"
 msgstr "Sin nombre"
 
-#: src/api_client/errors.rs:97
+#: src/api_client/errors.rs:103
 #, rust-format
 msgid "Immich could not create album '{album}'"
 msgstr "Immich no pudo crear el álbum «{album}»"
 
-#: src/api_client/errors.rs:101
+#: src/api_client/errors.rs:107
 msgid "Immich could not load the album list"
 msgstr "Immich no pudo cargar la lista de álbumes"
 
-#: src/api_client/errors.rs:103
+#: src/api_client/errors.rs:109
 msgid "Immich could not add the asset to the selected album"
 msgstr "Immich no pudo añadir el elemento al álbum seleccionado"
 
-#: src/api_client/errors.rs:105
+#: src/api_client/errors.rs:111
 msgid "Immich could not load a library thumbnail"
 msgstr "Immich no pudo cargar una miniatura de la biblioteca"
 
-#: src/api_client/errors.rs:106
+#: src/api_client/errors.rs:112
 msgid "Immich could not load library assets"
 msgstr "Immich no pudo cargar los elementos de la biblioteca"
 
-#: src/api_client/errors.rs:107
+#: src/api_client/errors.rs:113
 msgid "Immich could not run the smart library search"
 msgstr "Immich no pudo ejecutar la búsqueda inteligente en la biblioteca"
 
-#: src/api_client/errors.rs:109
+#: src/api_client/errors.rs:115
 msgid "Immich could not run the metadata library search"
 msgstr "Immich no pudo ejecutar la búsqueda por metadatos en la biblioteca"
 
-#: src/api_client/errors.rs:111
+#: src/api_client/errors.rs:117
 msgid "Immich could not download the selected asset"
 msgstr "Immich no pudo descargar el elemento seleccionado"
 
-#: src/api_client/errors.rs:112
+#: src/api_client/errors.rs:118
 msgid "Immich could not load library statistics"
 msgstr "Immich no pudo cargar las estadísticas de la biblioteca"
 
-#: src/api_client/errors.rs:113
+#: src/api_client/errors.rs:119
 msgid "Immich could not load server version information"
 msgstr "Immich no pudo cargar la información de la versión del servidor"
 
-#: src/api_client/errors.rs:121
+#: src/api_client/errors.rs:127
 msgid "The Immich request timed out"
 msgstr "La petición a Immich ha agotado el tiempo de espera"
 
-#: src/api_client/errors.rs:122
+#: src/api_client/errors.rs:128
 msgid "Check network quality and server responsiveness, then retry."
 msgstr ""
 "Compruebe la calidad de la red y la respuesta del servidor, luego vuelva a "
 "intentarlo."
 
-#: src/api_client/errors.rs:126 src/api_client/mod.rs:480
+#: src/api_client/errors.rs:133 src/api_client/mod.rs:483
 msgid "Could not reach the Immich server"
 msgstr "No se pudo conectar con el servidor Immich"
 
-#: src/api_client/errors.rs:128
+#: src/api_client/errors.rs:135
 msgid ""
 "Check the configured URLs, your network connection, and whether the server "
 "is online."
@@ -196,59 +196,59 @@ msgstr ""
 "Compruebe las URL configuradas, su conexión de red y si el servidor está en "
 "línea."
 
-#: src/api_client/errors.rs:135
+#: src/api_client/errors.rs:143
 msgid ""
 "Retry the request after checking network connectivity and server health."
 msgstr ""
 "Vuelva a intentar la petición tras comprobar la conectividad de la red y el "
 "estado del servidor."
 
-#: src/api_client/errors.rs:144
+#: src/api_client/errors.rs:153
 msgid "The upload request failed before completion"
 msgstr "La petición de subida falló antes de completarse"
 
-#: src/api_client/errors.rs:145
+#: src/api_client/errors.rs:154
 msgid "The album request failed before completion"
 msgstr "La petición del álbum falló antes de completarse"
 
-#: src/api_client/errors.rs:147
+#: src/api_client/errors.rs:156
 msgid "The album creation request failed before completion"
 msgstr "La petición de creación del álbum falló antes de completarse"
 
-#: src/api_client/errors.rs:150
+#: src/api_client/errors.rs:159
 msgid "The album assignment request failed before completion"
 msgstr "La petición de asignación al álbum falló antes de completarse"
 
-#: src/api_client/errors.rs:152
+#: src/api_client/errors.rs:161
 msgid "The thumbnail request failed before completion"
 msgstr "La petición de la miniatura falló antes de completarse"
 
-#: src/api_client/errors.rs:153
+#: src/api_client/errors.rs:162
 msgid "The library asset request failed before completion"
 msgstr "La petición del elemento de la biblioteca falló antes de completarse"
 
-#: src/api_client/errors.rs:154
+#: src/api_client/errors.rs:163
 msgid "The smart search request failed before completion"
 msgstr "La petición de búsqueda inteligente falló antes de completarse"
 
-#: src/api_client/errors.rs:156
+#: src/api_client/errors.rs:165
 msgid "The metadata search request failed before completion"
 msgstr "La petición de búsqueda por metadatos falló antes de completarse"
 
-#: src/api_client/errors.rs:159
+#: src/api_client/errors.rs:168
 msgid "The asset download request failed before completion"
 msgstr "La petición de descarga del elemento falló antes de completarse"
 
-#: src/api_client/errors.rs:162
+#: src/api_client/errors.rs:171
 msgid "The library statistics request failed before completion"
 msgstr ""
 "La petición de estadísticas de la biblioteca falló antes de completarse"
 
-#: src/api_client/errors.rs:165
+#: src/api_client/errors.rs:174
 msgid "The server version request failed before completion"
 msgstr "La petición de la versión del servidor falló antes de completarse"
 
-#: src/api_client/mod.rs:585
+#: src/api_client/mod.rs:589
 msgid "No active connection"
 msgstr "Sin conexión activa"
 
@@ -270,15 +270,15 @@ msgstr "Renombrar etiquetas requiere una versión más reciente de Immich."
 msgid "Invalid month {month}"
 msgstr "Mes no válido: {month}"
 
-#: src/api_client/upload.rs:316
+#: src/api_client/upload.rs:315
 msgid "A queued file is no longer available"
 msgstr "Un archivo en cola ya no está disponible"
 
-#: src/api_client/upload.rs:318
+#: src/api_client/upload.rs:317
 msgid "Mimick could not read a queued file"
 msgstr "Mimick no pudo leer un archivo en cola"
 
-#: src/api_client/upload.rs:321
+#: src/api_client/upload.rs:320
 msgid ""
 "Check that the watched folder still exists and that the file was not moved "
 "or deleted before upload."
@@ -286,7 +286,7 @@ msgstr ""
 "Compruebe que la carpeta vigilada aún existe y que el archivo no se haya "
 "movido o eliminado antes de la subida."
 
-#: src/api_client/upload.rs:323
+#: src/api_client/upload.rs:322
 msgid ""
 "Verify folder permissions and make sure the file is still accessible to the "
 "app."
@@ -305,11 +305,11 @@ msgstr ""
 "El archivo puede estar bloqueado, eliminado o fuera de las carpetas "
 "accesibles para la aplicación."
 
-#: src/api_client/upload.rs:351
+#: src/api_client/upload.rs:352
 msgid "No active server connection"
 msgstr "Sin conexión activa con el servidor"
 
-#: src/api_client/upload.rs:352
+#: src/api_client/upload.rs:353
 msgid ""
 "Test the server connection in Settings and confirm at least one Immich URL "
 "is reachable."
@@ -317,7 +317,7 @@ msgstr ""
 "Pruebe la conexión con el servidor en Configuración y confirme que al menos "
 "una URL de Immich sea accesible."
 
-#: src/api_client/upload.rs:404
+#: src/api_client/upload.rs:428
 msgid ""
 "Reduce the file size, raise the server's upload limits, or use a folder rule "
 "to skip oversized files."
@@ -325,7 +325,7 @@ msgstr ""
 "Reduzca el tamaño del archivo, aumente los límites de subida del servidor o "
 "use una regla de carpeta para omitir archivos demasiado grandes."
 
-#: src/api_client/upload.rs:421
+#: src/api_client/upload.rs:447
 msgid ""
 "Wait a moment and retry. If it keeps happening, check the server logs and "
 "reverse proxy."
@@ -342,33 +342,33 @@ msgstr ""
 "segundo plano para sincronizar automáticamente el contenido multimedia con "
 "Immich."
 
-#: src/autostart.rs:57
+#: src/autostart.rs:58
 #, rust-format
 msgid "Failed to contact the background portal: {err}"
 msgstr "No se pudo contactar con el portal de segundo plano: {err}"
 
-#: src/autostart.rs:59
+#: src/autostart.rs:60
 #, rust-format
 msgid "The desktop rejected the autostart request: {err}"
 msgstr ""
 "El entorno de escritorio rechazó la petición de inicio automático: {err}"
 
-#: src/autostart.rs:74
+#: src/autostart.rs:75
 #, rust-format
 msgid "Failed to create autostart directory: {err}"
 msgstr "No se pudo crear el directorio de inicio automático: {err}"
 
-#: src/autostart.rs:88
+#: src/autostart.rs:89
 #, rust-format
 msgid "Failed to write autostart entry: {err}"
 msgstr "No se pudo escribir la entrada de inicio automático: {err}"
 
-#: src/autostart.rs:114
+#: src/autostart.rs:115
 #, rust-format
 msgid "Failed to remove autostart entry: {err}"
 msgstr "No se pudo eliminar la entrada de inicio automático: {err}"
 
-#: src/autostart.rs:126 src/autostart.rs:133
+#: src/autostart.rs:127 src/autostart.rs:134
 msgid "Could not locate the user config directory."
 msgstr "No se pudo localizar el directorio de configuración del usuario."
 
@@ -451,7 +451,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:331
+#: src/library/account.rs:35 src/library/window_layout.rs:332
 msgid "Account"
 msgstr "Cuenta"
 
@@ -470,7 +470,7 @@ msgstr ""
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:371
 #: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
-#: src/library/tags_view.rs:356 src/library/trash_view.rs:263
+#: src/library/tags_view.rs:368 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:120
 msgid "Cancel"
@@ -592,7 +592,7 @@ msgid "The secret is shown once after creation."
 msgstr "El secreto se muestra una sola vez tras la creación."
 
 #: src/library/account/keys.rs:99 src/library/album_picker.rs:433
-#: src/library/album_wiring.rs:36 src/library/tags_view.rs:275
+#: src/library/album_wiring.rs:36 src/library/tags_view.rs:287
 #: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "Crear"
@@ -624,7 +624,7 @@ msgstr ""
 
 #: src/library/account/keys.rs:152 src/library/admin.rs:217
 #: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
-#: src/library/shortcuts_dialog.rs:179
+#: src/library/shortcuts_dialog.rs:189
 msgid "Close"
 msgstr "Cerrar"
 
@@ -703,8 +703,8 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:311 src/library/context_menu.rs:320
-#: src/library/context_menu.rs:335 src/library/masonry/canvas_helpers.rs:146
+#: src/library/account/keys.rs:311 src/library/context_menu.rs:377
+#: src/library/context_menu.rs:392 src/library/masonry/canvas_helpers.rs:146
 #: src/settings_window/mod.rs:65
 msgid "OK"
 msgstr "Aceptar"
@@ -725,9 +725,9 @@ msgstr ""
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:348
-#: src/library/lightbox/files.rs:166 src/library/memories_view.rs:277
+#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:277
 #: src/library/shared_links_view.rs:377 src/library/tags_view.rs:202
-#: src/library/tags_view.rs:327 src/library/workflows_view.rs:315
+#: src/library/tags_view.rs:339 src/library/workflows_view.rs:315
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -757,7 +757,7 @@ msgid "Features"
 msgstr "Funciones"
 
 #: src/library/account/preferences.rs:78 src/library/account/preferences.rs:132
-#: src/library/navigation.rs:216 src/library/sidebar/rows.rs:56
+#: src/library/navigation.rs:218 src/library/sidebar/rows.rs:56
 msgid "Memories"
 msgstr "Recuerdos"
 
@@ -778,14 +778,14 @@ msgid "Show Tags in the library"
 msgstr "Mostrar etiquetas en la biblioteca"
 
 #: src/library/account/preferences.rs:80 src/library/asset_tags.rs:51
-#: src/library/navigation.rs:210 src/library/search_filters.rs:87
-#: src/library/sidebar/rows.rs:116
+#: src/library/navigation.rs:212 src/library/search_filters.rs:87
+#: src/library/sidebar/rows.rs:122
 msgid "Tags"
 msgstr "Etiquetas"
 
 #: src/library/account/preferences.rs:81 src/library/folders_view.rs:115
-#: src/library/navigation.rs:211 src/library/shortcuts_dialog.rs:262
-#: src/library/sidebar/rows.rs:122
+#: src/library/navigation.rs:213 src/library/shortcuts_dialog.rs:272
+#: src/library/sidebar/rows.rs:128
 msgid "Folders"
 msgstr "Carpetas"
 
@@ -809,7 +809,7 @@ msgstr "Añadidos recientemente en la barra lateral web"
 msgid "Show Recently Added in Immich's web sidebar"
 msgstr "Mostrar Añadidos recientemente en la barra lateral web de Immich"
 
-#: src/library/account/preferences.rs:93 src/library/navigation.rs:208
+#: src/library/account/preferences.rs:93 src/library/navigation.rs:209
 #: src/library/sidebar/rows.rs:98
 msgid "Shared Links"
 msgstr "Enlaces compartidos"
@@ -820,7 +820,7 @@ msgstr "Mostrar enlaces compartidos en la biblioteca"
 
 #: src/library/account/preferences.rs:96 src/library/bottom_nav.rs:15
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
-#: src/library/navigation.rs:209 src/library/search_filters.rs:86
+#: src/library/navigation.rs:210 src/library/search_filters.rs:86
 #: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:80
 msgid "People"
 msgstr "Personas"
@@ -866,11 +866,12 @@ msgid "Profile"
 msgstr "Perfil"
 
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
-#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:170
+#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
 #: src/library/map/location_dialog.rs:76 src/library/people_view.rs:503
-#: src/library/people_view/bulk.rs:376 src/library/shared_link_dialog.rs:220
-#: src/library/tags_view.rs:357 src/library/workflows_view/editor.rs:196
+#: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
+#: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
+#: src/library/tags_view.rs:369 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "Guardar"
@@ -898,7 +899,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich mostrará sus iniciales en su lugar."
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view/bulk.rs:373
+#: src/library/people_view/bulk.rs:373 src/library/saved_searches.rs:85
 msgid "Remove"
 msgstr "Quitar"
 
@@ -961,15 +962,15 @@ msgstr "No se pudo cambiar su imagen"
 msgid "Immich's preview of this photo isn't a JPEG or WebP."
 msgstr "La vista previa de Immich de esta foto no es JPEG ni WebP."
 
-#: src/library/actions.rs:227
+#: src/library/actions.rs:228
 msgid "New Link…"
 msgstr "Enlace nuevo…"
 
-#: src/library/actions.rs:234
+#: src/library/actions.rs:235
 msgid "Add to Existing Link…"
 msgstr "Añadir a un enlace existente…"
 
-#: src/library/actions.rs:276 src/library/people_view/bulk.rs:102
+#: src/library/actions.rs:277 src/library/people_view/bulk.rs:102
 #: src/library/utilities.rs:198
 #, rust-format
 msgid "{n} selected"
@@ -977,18 +978,18 @@ msgid_plural "{n} selected"
 msgstr[0] "{n} seleccionado"
 msgstr[1] "{n} seleccionados"
 
-#: src/library/actions.rs:282
+#: src/library/actions.rs:283
 #, rust-format
 msgid "{owned} of {n} selected, only yours change"
 msgid_plural "{owned} of {n} selected, only yours change"
 msgstr[0] "{owned} de {n} seleccionado, solo cambiará el suyo"
 msgstr[1] "{owned} de {n} seleccionados, solo cambiarán los suyos"
 
-#: src/library/actions.rs:327 src/library/actions.rs:364
+#: src/library/actions.rs:331
 msgid "Not Your Photos"
 msgstr "No son sus fotos"
 
-#: src/library/actions.rs:328
+#: src/library/actions.rs:345
 msgid ""
 "Only the owner can change where a photo was taken, and the selected photos "
 "belong to other people."
@@ -996,7 +997,7 @@ msgstr ""
 "Solo el propietario puede cambiar dónde se tomó una foto, y las fotos "
 "seleccionadas pertenecen a otras personas."
 
-#: src/library/actions.rs:365
+#: src/library/actions.rs:368
 msgid ""
 "Only the owner can change when a photo was taken, and the selected photos "
 "belong to other people."
@@ -1048,7 +1049,7 @@ msgid_plural "{n} local-only items are not on the server and will be skipped."
 msgstr[0] "{n} elemento solo local no está en el servidor y se omitirá."
 msgstr[1] "{n} elementos solo locales no están en el servidor y se omitirán."
 
-#: src/library/actions/trash.rs:159
+#: src/library/actions/trash.rs:159 src/library/actions/trash.rs:213
 msgid "Could Not Move to Trash"
 msgstr "No se pudo mover a la papelera"
 
@@ -1064,11 +1065,15 @@ msgstr "Immich rechazó la solicitud: {err}"
 msgid "Move to trash"
 msgstr "Mover a la papelera"
 
+#: src/library/actions/trash.rs:206
+msgid "Moved to trash"
+msgstr "Movido a la papelera"
+
 #: src/library/admin.rs:110
 msgid "Overview"
 msgstr "Resumen"
 
-#: src/library/admin.rs:118 src/library/admin/queues.rs:98
+#: src/library/admin.rs:118 src/library/admin/queues.rs:91
 msgid "Queues"
 msgstr "Colas"
 
@@ -1135,10 +1140,10 @@ msgid "Library Totals"
 msgstr "Totales de la biblioteca"
 
 #: src/library/admin/overview.rs:194 src/library/content_state.rs:119
-#: src/library/explore_view/calendar.rs:43 src/library/header_format.rs:177
-#: src/library/map/markers.rs:125 src/library/memories.rs:109
-#: src/library/memories_view.rs:225 src/library/server_stats_dialog.rs:227
-#: src/library/source_header.rs:269
+#: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
+#: src/library/header_format.rs:177 src/library/map/markers.rs:125
+#: src/library/memories.rs:109 src/library/memories_view.rs:225
+#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
@@ -1159,7 +1164,7 @@ msgid "Update available: {version}"
 msgstr "Actualización disponible: {version}"
 
 #: src/library/admin/overview.rs:218 src/settings_window/status_poll.rs:289
-#: src/settings_window/status_poll.rs:295
+#: src/settings_window/status_poll.rs:295 src/tray_icon.rs:60
 msgid "Up to date"
 msgstr "Al día"
 
@@ -1291,6 +1296,7 @@ msgid "Clear Failed ({count})"
 msgstr "Borrar fallidas ({count})"
 
 #: src/library/admin/queue_card.rs:394 src/settings_window/status_poll.rs:210
+#: src/tray_icon.rs:75
 msgid "Paused"
 msgstr "Pausado"
 
@@ -1330,85 +1336,85 @@ msgstr "Buscar archivos sin seguimiento"
 msgid "Check Checksums"
 msgstr "Verificar sumas de comprobación"
 
-#: src/library/admin/queues.rs:91
+#: src/library/admin/queues.rs:84
 msgid "System Activity"
 msgstr "Actividad del sistema"
 
-#: src/library/admin/queues.rs:92
+#: src/library/admin/queues.rs:85
 msgid "Live throughput sampled every 2 seconds."
 msgstr "Actividad en vivo muestreada cada 2 segundos."
 
-#: src/library/admin/queues.rs:125 src/library/lightbox/live.rs:16
+#: src/library/admin/queues.rs:129 src/library/lightbox/live.rs:16
 msgid "Live"
 msgstr "Live"
 
-#: src/library/admin/queues.rs:127
+#: src/library/admin/queues.rs:131
 msgid "Auto-refresh queue waveforms"
 msgstr "Actualizar automáticamente las gráficas de colas"
 
-#: src/library/admin/queues.rs:133
+#: src/library/admin/queues.rs:137
 msgid "Refresh queues"
 msgstr "Actualizar colas"
 
-#: src/library/admin/queues.rs:195
+#: src/library/admin/queues.rs:199
 msgid "No queues returned."
 msgstr "No se devolvieron colas."
 
-#: src/library/admin/queues.rs:262
+#: src/library/admin/queues.rs:266
 msgid "Could Not Update Queue"
 msgstr "No se pudo actualizar la cola"
 
-#: src/library/admin/queues.rs:276
+#: src/library/admin/queues.rs:280
 #, rust-format
 msgid "Run all {name} jobs?"
 msgstr "¿Ejecutar todas las tareas de {name}?"
 
-#: src/library/admin/queues.rs:277
+#: src/library/admin/queues.rs:281
 msgid "This re-processes every item in this queue and may take a long time."
 msgstr ""
 "Esto vuelve a procesar todos los elementos de esta cola y puede tardar mucho "
 "tiempo."
 
-#: src/library/admin/queues.rs:278 src/library/admin/queues.rs:342
+#: src/library/admin/queues.rs:282 src/library/admin/queues.rs:346
 msgid "Run"
 msgstr "Ejecutar"
 
-#: src/library/admin/queues.rs:296 src/library/admin/queues.rs:354
+#: src/library/admin/queues.rs:300 src/library/admin/queues.rs:358
 msgid "Job queued"
 msgstr "Tarea en cola"
 
-#: src/library/admin/queues.rs:297 src/library/admin/queues.rs:355
+#: src/library/admin/queues.rs:301 src/library/admin/queues.rs:359
 msgid "Could Not Start Job"
 msgstr "No se pudo iniciar la tarea"
 
-#: src/library/admin/queues.rs:310
+#: src/library/admin/queues.rs:314
 #, rust-format
 msgid "Clear queue {name}?"
 msgstr "¿Vaciar cola {name}?"
 
-#: src/library/admin/queues.rs:312
+#: src/library/admin/queues.rs:316
 msgid "This removes waiting and failed jobs in this queue."
 msgstr "Esto elimina las tareas en espera y fallidas."
 
-#: src/library/admin/queues.rs:314
+#: src/library/admin/queues.rs:318
 msgid "This removes waiting jobs in this queue."
 msgstr "Esto elimina las tareas en espera."
 
-#: src/library/admin/queues.rs:316 src/library/lightbox/rating.rs:28
-#: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
+#: src/library/admin/queues.rs:320 src/library/lightbox/rating.rs:28
+#: src/library/search_filters/choices.rs:164 src/library/search_view.rs:177
 #: src/settings_window/library.rs:239 src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "Limpiar"
 
-#: src/library/admin/queues.rs:325
+#: src/library/admin/queues.rs:329
 msgid "Could Not Clear Queue"
 msgstr "No se pudo vaciar la cola"
 
-#: src/library/admin/queues.rs:335
+#: src/library/admin/queues.rs:339
 msgid "Manual Jobs"
 msgstr "Tareas manuales"
 
-#: src/library/admin/queues.rs:337
+#: src/library/admin/queues.rs:341
 msgid "Trigger maintenance and integrity jobs immediately."
 msgstr "Ejecutar tareas de mantenimiento e integridad ahora."
 
@@ -1646,6 +1652,7 @@ msgstr[0] "Se guardó {count} archivo zip"
 msgstr[1] "Se guardaron {count} archivos zip"
 
 #: src/library/album_download.rs:111 src/library/download.rs:330
+#: src/library/export_dialog.rs:237
 msgid "Open Folder"
 msgstr "Abrir carpeta"
 
@@ -1658,12 +1665,13 @@ msgid "Album unpinned"
 msgstr "Álbum desfijado"
 
 #: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:29
-#: src/library/people_view.rs:383 src/library/tags_view.rs:227
+#: src/library/people_view.rs:383 src/library/saved_searches.rs:77
+#: src/library/tags_view.rs:227
 msgid "Rename…"
 msgstr "Renombrar…"
 
 #: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:31
-#: src/library/window_layout/bulk_bar.rs:238
+#: src/library/window_layout/bulk_bar.rs:251
 msgid "Edit Description…"
 msgstr "Editar descripción…"
 
@@ -1702,7 +1710,8 @@ msgid "Album name"
 msgstr "Nombre del álbum"
 
 #: src/library/album_edit.rs:114 src/library/download.rs:400
-#: src/library/tags_view.rs:200 src/library/tags_view.rs:299
+#: src/library/saved_searches.rs:159 src/library/tags_view.rs:200
+#: src/library/tags_view.rs:311
 msgid "Rename"
 msgstr "Renombrar"
 
@@ -1718,11 +1727,11 @@ msgstr "Carpeta vinculada"
 msgid "Unlink"
 msgstr "Desvincular"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:495
+#: src/library/album_link.rs:54 src/library/window_layout.rs:496
 msgid "No local folder linked"
 msgstr "No hay ninguna carpeta local vinculada"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:497
+#: src/library/album_link.rs:56 src/library/window_layout.rs:498
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Arrastre archivos a la carpeta vinculada para sincronizar este álbum"
 
@@ -1952,7 +1961,7 @@ msgstr "No se pudo cargar el álbum"
 msgid "Editor"
 msgstr "Editor"
 
-#: src/library/album_share_dialog.rs:150 src/library/shortcuts_dialog.rs:263
+#: src/library/album_share_dialog.rs:150 src/library/shortcuts_dialog.rs:273
 msgid "Viewer"
 msgstr "Lector"
 
@@ -1992,7 +2001,7 @@ msgstr "Crear álbum"
 msgid "Choose a name for the new album."
 msgstr "Elija un nombre para el nuevo álbum."
 
-#: src/library/album_wiring.rs:92 src/library/source_loading.rs:95
+#: src/library/album_wiring.rs:92 src/library/source_loading.rs:97
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr "No se pudieron cargar los álbumes: {err}"
@@ -2046,7 +2055,8 @@ msgid "Group by year"
 msgstr "Agrupar por año"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
+#: src/library/places_view.rs:191
 msgid "List view"
 msgstr "Vista de lista"
 
@@ -2058,7 +2068,7 @@ msgstr "Expandir todo"
 msgid "Collapse all"
 msgstr "Contraer todo"
 
-#: src/library/albums_view/controls.rs:150
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
 msgid "Grid view"
 msgstr "Vista de cuadrícula"
 
@@ -2092,7 +2102,7 @@ msgid "Create Share Link…"
 msgstr "Crear enlace compartido…"
 
 #: src/library/albums_view/menu.rs:34 src/library/albums_view/menu.rs:40
-#: src/library/context_menu.rs:139 src/library/shared_links_view.rs:431
+#: src/library/context_menu.rs:154 src/library/shared_links_view.rs:431
 #: src/library/shortcuts_dialog.rs:139
 msgid "Download"
 msgstr "Descargar"
@@ -2112,7 +2122,7 @@ msgid "Unarchive"
 msgstr "Desarchivar"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:141
-#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:128
+#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:134
 #: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "Archivar"
@@ -2137,7 +2147,7 @@ msgstr "No se pudo desarchivar"
 msgid "Unarchive selected"
 msgstr "Desarchivar seleccionados"
 
-#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:73
+#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:82
 msgid "Archive selected"
 msgstr "Archivar seleccionados"
 
@@ -2157,7 +2167,7 @@ msgstr "Elegir fecha y hora"
 msgid "Favorite"
 msgstr "Favorito"
 
-#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:169
+#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:174
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
@@ -2273,13 +2283,13 @@ msgstr "Fotos"
 msgid "Explore"
 msgstr "Explorar"
 
-#: src/library/bottom_nav.rs:13 src/library/navigation.rs:183
-#: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:261
+#: src/library/bottom_nav.rs:13 src/library/navigation.rs:184
+#: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:271
 #: src/library/sidebar/rows.rs:74
 msgid "Map"
 msgstr "Mapa"
 
-#: src/library/bottom_nav.rs:14 src/library/navigation.rs:206
+#: src/library/bottom_nav.rs:14 src/library/navigation.rs:207
 #: src/library/search_filters.rs:88 src/library/shortcuts_dialog.rs:64
 #: src/library/sidebar/rows.rs:86
 msgid "Albums"
@@ -2363,56 +2373,60 @@ msgstr "Desplazar"
 msgid "Change Date and Time"
 msgstr "Cambiar fecha y hora"
 
-#: src/library/bulk_more.rs:68
+#: src/library/bulk_more.rs:73
 msgid "Only the owner can change these photos"
 msgstr "Solo el propietario puede modificar estas fotos"
 
-#: src/library/bulk_more.rs:102
+#: src/library/bulk_more.rs:107
 msgid "Unfavorite selected"
 msgstr "Quitar de favoritos seleccionados"
 
-#: src/library/bulk_more.rs:107 src/library/window_layout/bulk_bar.rs:234
+#: src/library/bulk_more.rs:112 src/library/window_layout/bulk_bar.rs:247
 msgid "Favorite selected"
 msgstr "Marcar seleccionados como favoritos"
 
-#: src/library/bulk_more.rs:122
+#: src/library/bulk_more.rs:127
 msgid "Couldn't update favorites"
 msgstr "No se pudieron actualizar los favoritos"
 
-#: src/library/bulk_more.rs:134
+#: src/library/bulk_more.rs:139
 #, rust-format
 msgid "Added {n} photo to favorites"
 msgid_plural "Added {n} photos to favorites"
 msgstr[0] "Se añadió {n} foto a favoritos"
 msgstr[1] "Se añadieron {n} fotos a favoritos"
 
-#: src/library/bulk_more.rs:140
+#: src/library/bulk_more.rs:145
 #, rust-format
 msgid "Removed {n} photo from favorites"
 msgid_plural "Removed {n} photos from favorites"
 msgstr[0] "Se quitó {n} foto de favoritos"
 msgstr[1] "Se quitaron {n} fotos de favoritos"
 
-#: src/library/bulk_more.rs:156
+#: src/library/bulk_more.rs:161
 #, rust-format
 msgid "Describe {n} Photo"
 msgid_plural "Describe {n} Photos"
 msgstr[0] "Describir {n} foto"
 msgstr[1] "Describir {n} fotos"
 
-#: src/library/bulk_more.rs:167
+#: src/library/bulk_more.rs:172
 msgid "Each photo gets this description in place of its own."
 msgstr "Cada foto recibirá esta descripción en lugar de la suya."
 
-#: src/library/bulk_more.rs:186
+#: src/library/bulk_more.rs:191
 msgid "Select one photo and one video to link"
 msgstr "Selecciona una foto y un vídeo para vincular"
 
-#: src/library/bulk_more.rs:217
+#: src/library/bulk_more.rs:206
+msgid "Select at least one photo to export"
+msgstr "Selecciona al menos una foto para exportar"
+
+#: src/library/bulk_more.rs:240
 msgid "Description saved"
 msgstr "Descripción guardada"
 
-#: src/library/bulk_more.rs:218
+#: src/library/bulk_more.rs:241
 msgid "Couldn't save the description"
 msgstr "No se pudo guardar la descripción"
 
@@ -2588,7 +2602,7 @@ msgid_plural "{n} assets"
 msgstr[0] "{n} elemento"
 msgstr[1] "{n} elementos"
 
-#: src/library/content_state.rs:128 src/library/sidebar.rs:36
+#: src/library/content_state.rs:128 src/library/sidebar.rs:38
 msgid "Statistics unavailable"
 msgstr "Estadísticas no disponibles"
 
@@ -2616,7 +2630,7 @@ msgid "Connected through configured server"
 msgstr "Conectado mediante el servidor configurado"
 
 #: src/library/content_state.rs:144 src/library/masonry/canvas/size_badge.rs:48
-#: src/library/sidebar.rs:35
+#: src/library/sidebar.rs:37 src/tray_icon.rs:76
 msgid "Offline"
 msgstr "Sin conexión"
 
@@ -2647,43 +2661,51 @@ msgstr ""
 "Asegúrese de que la clave tenga activados 'asset.read', 'asset.view', "
 "'asset.download' y 'person.read'."
 
-#: src/library/context_menu.rs:131
-msgid "Copy"
-msgstr "Copiar"
+#: src/library/context_menu.rs:145
+msgid "Copy Image"
+msgstr "Copiar imagen"
 
-#: src/library/context_menu.rs:148
+#: src/library/context_menu.rs:163 src/library/window_layout/bulk_bar.rs:74
+msgid "Export for Sharing…"
+msgstr "Exportar para compartir…"
+
+#: src/library/context_menu.rs:172
 msgid "Open In"
 msgstr "Abrir en"
 
-#: src/library/context_menu.rs:174 src/library/shortcuts_dialog.rs:264
+#: src/library/context_menu.rs:190 src/library/shortcuts_dialog.rs:274
 msgid "Slideshow"
 msgstr "Presentación"
 
-#: src/library/context_menu.rs:181
+#: src/library/context_menu.rs:197
 msgid "Leave Fullscreen"
 msgstr "Salir de pantalla completa"
 
-#: src/library/context_menu.rs:183
+#: src/library/context_menu.rs:199
 msgid "Fullscreen"
 msgstr "Pantalla completa"
 
-#: src/library/context_menu.rs:229 src/library/context_menu.rs:236
+#: src/library/context_menu.rs:247
 msgid "Couldn't copy the photo"
 msgstr "No se pudo copiar la foto"
 
-#: src/library/context_menu.rs:237
+#: src/library/context_menu.rs:263
+msgid "Image copied"
+msgstr "Imagen copiada"
+
+#: src/library/context_menu.rs:300
 msgid "Could not decode the original image."
 msgstr "No se pudo descodificar la imagen original."
 
-#: src/library/context_menu.rs:256
+#: src/library/context_menu.rs:313
 msgid "Couldn't open the file"
 msgstr "No se pudo abrir el archivo"
 
-#: src/library/context_menu.rs:288
+#: src/library/context_menu.rs:345
 msgid "Could not locate a cache directory."
 msgstr "No se pudo localizar un directorio de caché."
 
-#: src/library/context_menu.rs:315 src/library/lightbox/details.rs:205
+#: src/library/context_menu.rs:372 src/library/lightbox/details.rs:205
 msgid "Details"
 msgstr "Detalles"
 
@@ -2691,7 +2713,7 @@ msgstr "Detalles"
 msgid "Add to Share Link…"
 msgstr "Añadir a enlace compartido…"
 
-#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:443
+#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:446
 msgid "Add to Album…"
 msgstr "Añadir al álbum…"
 
@@ -2703,7 +2725,7 @@ msgstr "Establecer como portada del álbum"
 msgid "Remove from Album"
 msgstr "Quitar del álbum"
 
-#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:441
+#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:444
 msgid "Edit Info…"
 msgstr "Editar información…"
 
@@ -2744,7 +2766,7 @@ msgid "Move to Trash"
 msgstr "Mover a la papelera"
 
 #: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:230
-#: src/library/tags_view.rs:235 src/library/workflows_view.rs:264
+#: src/library/tags_view.rs:243 src/library/workflows_view.rs:264
 msgid "Delete…"
 msgstr "Eliminar…"
 
@@ -2769,7 +2791,7 @@ msgid "Photo Actions"
 msgstr "Acciones de foto"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:363
+#: src/library/window_layout.rs:364
 msgid "Newest"
 msgstr "Más recientes"
 
@@ -2794,11 +2816,12 @@ msgstr "Predeterminado"
 msgid "Oldest"
 msgstr "Más antiguos"
 
-#: src/library/controls/sort.rs:68 src/library/window_layout.rs:364
+#: src/library/controls/sort.rs:68 src/library/saved_searches.rs:206
+#: src/library/window_layout.rs:365
 msgid "Filename"
 msgstr "Nombre de archivo"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:365
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:366
 msgid "File Type"
 msgstr "Tipo de archivo"
 
@@ -2846,7 +2869,7 @@ msgid_plural "{n} skipped"
 msgstr[0] "{n} omitido"
 msgstr[1] "{n} omitidos"
 
-#: src/library/download.rs:319
+#: src/library/download.rs:319 src/library/export_dialog.rs:223
 #, rust-format
 msgid "{n} failed"
 msgid_plural "{n} failed"
@@ -2900,7 +2923,11 @@ msgstr "Solo una vez"
 msgid "Always"
 msgstr "Siempre"
 
-#: src/library/drop_target.rs:89
+#: src/library/drop_target.rs:19
+msgid "Drop files to upload"
+msgstr "Suelte archivos para subirlos"
+
+#: src/library/drop_target.rs:190
 msgid "No supported media files in drop"
 msgstr "No hay archivos multimedia compatibles en los elementos soltados"
 
@@ -3008,7 +3035,7 @@ msgid "Keep"
 msgstr "Conservar"
 
 #: src/library/duplicates_view/cards.rs:184 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:134 src/library/source_header.rs:314
+#: src/library/sidebar/rows.rs:140 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "Mover a la papelera"
 
@@ -3022,7 +3049,8 @@ msgstr "{size}, la más grande"
 msgid "Recently Added"
 msgstr "Añadidas recientemente"
 
-#: src/library/explore_view.rs:147
+#: src/library/explore_view.rs:147 src/library/navigation.rs:211
+#: src/library/sidebar/rows.rs:116
 msgid "Places"
 msgstr "Lugares"
 
@@ -3139,6 +3167,103 @@ msgid_plural "{n}d ago"
 msgstr[0] "Hace {n} d"
 msgstr[1] "Hace {n} d"
 
+#: src/library/export_dialog.rs:52
+msgid "Export for Sharing"
+msgstr "Exportar para compartir"
+
+#: src/library/export_dialog.rs:55
+#, rust-format
+msgid "Export {n} Photo"
+msgid_plural "Export {n} Photos"
+msgstr[0] "Exportar {n} foto"
+msgstr[1] "Exportar {n} fotos"
+
+#: src/library/export_dialog.rs:61 src/settings_window/actions_ui.rs:28
+msgid "Export…"
+msgstr "Exportar…"
+
+#: src/library/export_dialog.rs:92
+msgid "Export Options"
+msgstr "Opciones de exportación"
+
+#: src/library/export_dialog.rs:94
+msgid ""
+"GPS location, camera info, and EXIF metadata are stripped automatically."
+msgstr ""
+"La ubicación GPS, los datos de la cámara y los metadatos EXIF se eliminan "
+"automáticamente."
+
+#: src/library/export_dialog.rs:97
+msgid "Format"
+msgstr "Formato"
+
+#: src/library/export_dialog.rs:99
+msgid "1080 px (Messaging)"
+msgstr "1080 px (Mensajería)"
+
+#: src/library/export_dialog.rs:100
+msgid "1600 px (Web)"
+msgstr "1600 px (Web)"
+
+#: src/library/export_dialog.rs:101
+msgid "2048 px (High)"
+msgstr "2048 px (Alta)"
+
+#: src/library/export_dialog.rs:102
+msgid "Original resolution"
+msgstr "Resolución original"
+
+#: src/library/export_dialog.rs:105
+msgid "Max Size"
+msgstr "Tamaño máximo"
+
+#: src/library/export_dialog.rs:107
+msgid "Compact (75%)"
+msgstr "Compacta (75 %)"
+
+#: src/library/export_dialog.rs:108
+msgid "Balanced (85%)"
+msgstr "Equilibrada (85 %)"
+
+#: src/library/export_dialog.rs:109
+msgid "High (92%)"
+msgstr "Alta (92 %)"
+
+#: src/library/export_dialog.rs:112
+msgid "Quality"
+msgstr "Calidad"
+
+#: src/library/export_dialog.rs:177
+msgid "Photo exported"
+msgstr "Foto exportada"
+
+#: src/library/export_dialog.rs:179 src/library/export_dialog.rs:214
+msgid "Export failed"
+msgstr "Error al exportar"
+
+#: src/library/export_dialog.rs:218
+#, rust-format
+msgid "Exported {n} photo"
+msgid_plural "Exported {n} photos"
+msgstr[0] "{n} foto exportada"
+msgstr[1] "{n} fotos exportadas"
+
+#: src/library/export_dialog.rs:249 src/library/export_dialog.rs:251
+msgid "Invalid image dimensions"
+msgstr "Dimensiones de imagen no válidas"
+
+#: src/library/export_dialog.rs:260
+msgid "Could not prepare image buffer"
+msgstr "No se pudo preparar el búfer de imagen"
+
+#: src/library/export_dialog.rs:273
+msgid "Export Photo"
+msgstr "Exportar foto"
+
+#: src/library/export_dialog.rs:285
+msgid "Choose Export Folder"
+msgstr "Elegir carpeta de exportación"
+
 #: src/library/favorites.rs:30
 msgid "Remove from favorites (F)"
 msgstr "Quitar de favoritos (F)"
@@ -3201,7 +3326,7 @@ msgstr "Abrir {name}"
 msgid "Copy Path"
 msgstr "Copiar ruta"
 
-#: src/library/header_format.rs:58 src/library/lightbox/people.rs:242
+#: src/library/header_format.rs:58 src/library/lightbox/people.rs:245
 #, rust-format
 msgid "Age {age}"
 msgstr "Edad: {age}"
@@ -3229,7 +3354,7 @@ msgid "Shared by {owner}"
 msgstr "Compartido por {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:328 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:329 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Notificaciones"
 
@@ -3277,6 +3402,67 @@ msgstr "Aparece en"
 #, rust-format
 msgid "Open “{album_name}”"
 msgstr "Abrir «{album_name}»"
+
+#: src/library/lightbox/compare.rs:46
+msgid "Anchor"
+msgstr "Referencia"
+
+#: src/library/lightbox/compare.rs:47
+msgid "Candidate"
+msgstr "Candidata"
+
+#: src/library/lightbox/compare.rs:106
+msgid "Previous candidate (Left)"
+msgstr "Candidata anterior (Izquierda)"
+
+#: src/library/lightbox/compare.rs:108
+msgid "Next candidate (Right)"
+msgstr "Candidata siguiente (Derecha)"
+
+#: src/library/lightbox/compare.rs:111
+msgid "Swap anchor & candidate (S)"
+msgstr "Intercambiar referencia y candidata (S)"
+
+#: src/library/lightbox/compare.rs:113
+msgid "Zoom out (-)"
+msgstr "Alejar (-)"
+
+#: src/library/lightbox/compare.rs:116
+msgid "Reset zoom (0)"
+msgstr "Restablecer zoom (0)"
+
+#: src/library/lightbox/compare.rs:118
+msgid "Zoom in (+)"
+msgstr "Acercar (+)"
+
+#: src/library/lightbox/compare.rs:120 src/library/lightbox/cull.rs:43
+#: src/library/lightbox/faces.rs:48
+msgid "Done"
+msgstr "Hecho"
+
+#: src/library/lightbox/compare.rs:121
+msgid "Close compare (Esc)"
+msgstr "Cerrar comparación (Esc)"
+
+#: src/library/lightbox/compare/pane.rs:169
+msgid "Open this photo in viewer"
+msgstr "Abrir esta foto en el visor"
+
+#: src/library/lightbox/cull.rs:27
+msgid "Review"
+msgstr "Revisión"
+
+#: src/library/lightbox/cull.rs:31
+msgid "Pick & next (F)"
+msgstr "Marcar y siguiente (F)"
+
+#: src/library/lightbox/cull.rs:34
+msgid "Reject to trash & next (X)"
+msgstr "Enviar a papelera y siguiente (X)"
+
+#: src/library/lightbox/cull.rs:39
+msgid "Compare side by side (V)"
+msgstr "Comparar lado a lado (V)"
 
 #: src/library/lightbox/details.rs:156 src/library/search_filters.rs:233
 msgid "Camera"
@@ -3553,10 +3739,6 @@ msgstr "Cara quitada"
 msgid "Drag around a face to tag it"
 msgstr "Arrastre alrededor de una cara para etiquetarla"
 
-#: src/library/lightbox/faces.rs:48
-msgid "Done"
-msgstr "Hecho"
-
 #: src/library/lightbox/faces.rs:217
 msgid "Couldn't load the faces"
 msgstr "No se pudieron cargar las caras"
@@ -3634,64 +3816,76 @@ msgstr "Transparente"
 msgid "Download file"
 msgstr "Descargar archivo"
 
-#: src/library/lightbox/files.rs:119
+#: src/library/lightbox/files.rs:127
 msgid "Save Asset File"
 msgstr "Guardar archivo del recurso"
 
-#: src/library/lightbox/files.rs:136
+#: src/library/lightbox/files.rs:144
 msgid "File saved"
 msgstr "Archivo guardado"
 
-#: src/library/lightbox/files.rs:138
+#: src/library/lightbox/files.rs:146
 msgid "Could Not Save File"
 msgstr "No se pudo guardar el archivo"
 
-#: src/library/lightbox/files.rs:141
+#: src/library/lightbox/files.rs:149
 msgid "Could Not Download File"
 msgstr "No se pudo descargar el archivo"
 
-#: src/library/lightbox/files.rs:154
+#: src/library/lightbox/files.rs:162
 msgid "Delete file"
 msgstr "Eliminar archivo"
 
-#: src/library/lightbox/files.rs:164 src/library/workflows_view.rs:313
+#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:313
 #, rust-format
 msgid "Delete {name}?"
 msgstr "¿Eliminar {name}?"
 
-#: src/library/lightbox/files.rs:165
+#: src/library/lightbox/files.rs:180
 msgid "This removes the generated or sidecar file from Immich."
 msgstr "Esto elimina el archivo generado o adjunto de Immich."
 
-#: src/library/lightbox/files.rs:173
+#: src/library/lightbox/files.rs:188
 msgid "Could Not Delete File"
 msgstr "No se pudo eliminar el archivo"
 
-#: src/library/lightbox/interaction.rs:227 src/library/lightbox/widgets.rs:349
+#: src/library/lightbox/interaction.rs:230 src/library/lightbox/widgets.rs:352
 msgid "Raw"
 msgstr "RAW"
 
-#: src/library/lightbox/interaction.rs:229 src/library/lightbox/widgets.rs:351
+#: src/library/lightbox/interaction.rs:232 src/library/lightbox/widgets.rs:354
 msgid "Prev"
 msgstr "Ant."
 
-#: src/library/lightbox/interaction.rs:331
+#: src/library/lightbox/interaction.rs:334
 msgid "Add a description"
 msgstr "Añadir una descripción"
 
-#: src/library/lightbox/interaction/rendering.rs:89
+#: src/library/lightbox/interaction/menus.rs:67
+msgid "Leave Review Mode"
+msgstr "Salir del modo revisión"
+
+#: src/library/lightbox/interaction/menus.rs:69
+msgid "Review Mode"
+msgstr "Modo revisión"
+
+#: src/library/lightbox/interaction/menus.rs:81
+msgid "Compare Side by Side"
+msgstr "Comparar lado a lado"
+
+#: src/library/lightbox/interaction/rendering.rs:90
 msgid "On Immich and locally"
 msgstr "En Immich y localmente"
 
-#: src/library/lightbox/interaction/rendering.rs:90
+#: src/library/lightbox/interaction/rendering.rs:91
 msgid "Local only"
 msgstr "Solo local"
 
-#: src/library/lightbox/interaction/rendering.rs:91
+#: src/library/lightbox/interaction/rendering.rs:92
 msgid "On Immich only"
 msgstr "Solo en Immich"
 
-#: src/library/lightbox/interaction/rendering.rs:97
+#: src/library/lightbox/interaction/rendering.rs:98
 #, rust-format
 msgid "Created: {date}"
 msgstr "Creado: {date}"
@@ -3704,28 +3898,28 @@ msgstr "Reproducir movimiento (Espacio)"
 msgid "Playback isn't available"
 msgstr "La reproducción no está disponible"
 
-#: src/library/lightbox/live.rs:106 src/library/lightbox/video.rs:65
+#: src/library/lightbox/live.rs:110 src/library/lightbox/video.rs:65
 #: src/library/lightbox/video.rs:108
 msgid "Playback failed"
 msgstr "Falló la reproducción"
 
-#: src/library/lightbox/live.rs:107 src/library/lightbox/video.rs:129
+#: src/library/lightbox/live.rs:111 src/library/lightbox/video.rs:128
 msgid "Not connected to the Immich server."
 msgstr "No conectado al servidor Immich."
 
-#: src/library/lightbox/live.rs:151
+#: src/library/lightbox/live.rs:155
 msgid "Live photo unlinked"
 msgstr "Foto en movimiento desvinculada"
 
-#: src/library/lightbox/live.rs:154
+#: src/library/lightbox/live.rs:158
 msgid "Couldn't unlink live photo"
 msgstr "No se pudo desvincular la foto en movimiento"
 
-#: src/library/lightbox/live.rs:175
+#: src/library/lightbox/live.rs:179
 msgid "Linked as live photo"
 msgstr "Vinculada como foto en movimiento"
 
-#: src/library/lightbox/live.rs:178
+#: src/library/lightbox/live.rs:182
 msgid "Couldn't link live photo"
 msgstr "No se pudo vincular la foto en movimiento"
 
@@ -3745,7 +3939,7 @@ msgstr "Copiar todo el texto"
 msgid "Hide recognized text (T)"
 msgstr "Ocultar texto reconocido (T)"
 
-#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:358
+#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:361
 msgid "Show recognized text (T)"
 msgstr "Mostrar texto reconocido (T)"
 
@@ -3774,17 +3968,17 @@ msgstr "Nadie ha sido etiquetado aún."
 msgid "Show photos of {name}"
 msgstr "Mostrar fotos de {name}"
 
-#: src/library/lightbox/people.rs:237
+#: src/library/lightbox/people.rs:240
 #, rust-format
 msgid "Age {months}"
 msgstr "Edad: {months}"
 
-#: src/library/lightbox/people.rs:239
+#: src/library/lightbox/people.rs:242
 #, rust-format
 msgid "Age 1 year, {months}"
 msgstr "Edad: 1 año, {months}"
 
-#: src/library/lightbox/people.rs:255
+#: src/library/lightbox/people.rs:258
 #, rust-format
 msgid "{n} month"
 msgid_plural "{n} months"
@@ -3796,7 +3990,7 @@ msgid "Rating"
 msgstr "Valoración"
 
 #: src/library/lightbox/slideshow.rs:85 src/library/lightbox/slideshow.rs:251
-#: src/library/video_player.rs:315
+#: src/library/video_player.rs:333
 msgid "Pause (Space)"
 msgstr "Pausar (Espacio)"
 
@@ -3922,7 +4116,7 @@ msgid_plural "Stacked {n} photos"
 msgstr[0] "{n} foto apilada"
 msgstr[1] "{n} fotos apiladas"
 
-#: src/library/lightbox/video.rs:121
+#: src/library/lightbox/video.rs:122
 msgid "The video file is no longer on disk."
 msgstr "El archivo de vídeo ya no está en el disco."
 
@@ -3950,35 +4144,35 @@ msgstr "Abrir en una aplicación externa"
 msgid "Play video (Space)"
 msgstr "Reproducir vídeo (Espacio)"
 
-#: src/library/lightbox/widgets.rs:300
+#: src/library/lightbox/widgets.rs:299
 msgid "Download asset"
 msgstr "Descargar elemento"
 
-#: src/library/lightbox/widgets.rs:301
+#: src/library/lightbox/widgets.rs:300
 msgid "Open with…"
 msgstr "Abrir con…"
 
-#: src/library/lightbox/widgets.rs:302
+#: src/library/lightbox/widgets.rs:301
 msgid "Move to trash (Delete)"
 msgstr "Mover a la papelera (Supr)"
 
-#: src/library/lightbox/widgets.rs:353
+#: src/library/lightbox/widgets.rs:356
 msgid "Toggle preview vs original full-resolution image"
 msgstr "Alternar entre vista previa e imagen original a resolución completa"
 
-#: src/library/lightbox/widgets.rs:365
+#: src/library/lightbox/widgets.rs:368
 msgid "Zoom out (Ctrl+-)"
 msgstr "Alejar (Ctrl+-)"
 
-#: src/library/lightbox/widgets.rs:366
+#: src/library/lightbox/widgets.rs:369
 msgid "Zoom in (Ctrl++)"
 msgstr "Acercar (Ctrl++)"
 
-#: src/library/lightbox/widgets.rs:369
+#: src/library/lightbox/widgets.rs:372
 msgid "Reset zoom (Ctrl+0)"
 msgstr "Restablecer ampliación (Ctrl+0)"
 
-#: src/library/lightbox/widgets.rs:461
+#: src/library/lightbox/widgets.rs:464
 msgid "Loading details…"
 msgstr "Cargando detalles…"
 
@@ -3987,20 +4181,20 @@ msgid "Show all photos"
 msgstr "Mostrar todas las fotos"
 
 #: src/library/map/controls.rs:41 src/library/shortcuts_dialog.rs:162
-#: src/library/shortcuts_dialog.rs:237
+#: src/library/shortcuts_dialog.rs:247
 msgid "Zoom in"
 msgstr "Acercar"
 
 #: src/library/map/controls.rs:42 src/library/shortcuts_dialog.rs:166
-#: src/library/shortcuts_dialog.rs:238
+#: src/library/shortcuts_dialog.rs:248
 msgid "Zoom out"
 msgstr "Alejar"
 
-#: src/library/map/controls.rs:45 src/library/shortcuts_dialog.rs:239
+#: src/library/map/controls.rs:45 src/library/shortcuts_dialog.rs:249
 msgid "Rotate left"
 msgstr "Girar a la izquierda"
 
-#: src/library/map/controls.rs:46 src/library/shortcuts_dialog.rs:240
+#: src/library/map/controls.rs:46 src/library/shortcuts_dialog.rs:250
 msgid "Rotate right"
 msgstr "Girar a la derecha"
 
@@ -4008,7 +4202,7 @@ msgstr "Girar a la derecha"
 msgid "Show photos in this area"
 msgstr "Mostrar fotos en esta zona"
 
-#: src/library/map/controls.rs:53 src/library/shortcuts_dialog.rs:242
+#: src/library/map/controls.rs:53 src/library/shortcuts_dialog.rs:252
 msgid "Show my location"
 msgstr "Mostrar mi ubicación"
 
@@ -4020,7 +4214,7 @@ msgstr "Ajustes del mapa"
 msgid "Map style"
 msgstr "Estilo del mapa"
 
-#: src/library/map/controls.rs:130 src/library/shortcuts_dialog.rs:241
+#: src/library/map/controls.rs:130 src/library/shortcuts_dialog.rs:251
 msgid "Point north"
 msgstr "Orientar al norte"
 
@@ -4075,7 +4269,7 @@ msgid "Could Not Set Location"
 msgstr "No se pudo establecer la ubicación"
 
 #: src/library/map/location_dialog.rs:204 src/library/map/search.rs:34
-#: src/library/shortcuts_dialog.rs:236
+#: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "Buscar lugares"
 
@@ -4295,13 +4489,13 @@ msgstr "Esta área"
 msgid "Map Area"
 msgstr "Área del mapa"
 
-#: src/library/masonry/canvas.rs:532 src/library/server_stats_dialog.rs:156
+#: src/library/masonry/canvas.rs:534 src/library/server_stats_dialog.rs:156
 #: src/library/server_stats_dialog.rs:157
 #: src/library/source_loading/explore.rs:56
 msgid "HTTP 403"
 msgstr "HTTP 403"
 
-#: src/library/masonry/canvas/interaction.rs:289
+#: src/library/masonry/canvas/interaction.rs:292
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -4401,36 +4595,32 @@ msgstr "No se pudo actualizar el recuerdo"
 msgid "Couldn't delete memory"
 msgstr "No se pudo eliminar el recuerdo"
 
-#: src/library/mod.rs:459
-msgid "Drop files to upload"
-msgstr "Suelte archivos para subirlos"
-
-#: src/library/navigation.rs:207 src/library/sidebar/rows.rs:92
+#: src/library/navigation.rs:208 src/library/sidebar/rows.rs:92
 msgid "Shared Albums"
 msgstr "Álbumes compartidos"
 
-#: src/library/navigation.rs:212 src/library/shortcuts_dialog.rs:65
+#: src/library/navigation.rs:214 src/library/shortcuts_dialog.rs:65
 #: src/library/sidebar/rows.rs:104
 msgid "Sharing"
 msgstr "Compartir"
 
-#: src/library/navigation.rs:213 src/library/search_panel.rs:77
-#: src/library/search_view.rs:166 src/library/shortcuts_dialog.rs:33
-#: src/library/sidebar/rows.rs:62
+#: src/library/navigation.rs:215 src/library/saved_searches.rs:225
+#: src/library/search_panel.rs:77 src/library/search_view.rs:190
+#: src/library/shortcuts_dialog.rs:33 src/library/sidebar/rows.rs:62
 msgid "Search"
 msgstr "Buscar"
 
-#: src/library/navigation.rs:215 src/library/sidebar/rows.rs:140
+#: src/library/navigation.rs:217 src/library/sidebar/rows.rs:146
 msgid "Duplicates"
 msgstr "Duplicados"
 
-#: src/library/navigation.rs:217 src/library/sidebar/rows.rs:164
+#: src/library/navigation.rs:219 src/library/sidebar/rows.rs:170
 #: src/library/workflows_view.rs:42
 msgid "Workflows"
 msgstr "Flujos de trabajo"
 
-#: src/library/navigation.rs:218 src/library/sidebar/rows.rs:170
-#: src/library/window_layout.rs:333
+#: src/library/navigation.rs:220 src/library/sidebar/rows.rs:176
+#: src/library/window_layout.rs:334
 msgid "Server Management"
 msgstr "Administración del servidor"
 
@@ -4539,7 +4729,7 @@ msgstr ""
 "Las personas aparecen aquí una vez que Immich ha reconocido caras en sus "
 "fotos."
 
-#: src/library/people_view.rs:206
+#: src/library/people_view.rs:206 src/library/places_view.rs:271
 msgid "No Matches"
 msgstr "No hay coincidencias"
 
@@ -4579,7 +4769,7 @@ msgstr "Renombrar persona"
 msgid "This name is used in search and on the People page."
 msgstr "Este nombre se usa en las búsquedas y en la página Personas."
 
-#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:256
+#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:269
 msgid "Clear selection"
 msgstr "Limpiar selección"
 
@@ -4754,6 +4944,45 @@ msgstr "Noir"
 msgid "Sepia"
 msgstr "Sepia"
 
+#: src/library/places_view.rs:124
+msgid "Filter places"
+msgstr "Filtrar lugares"
+
+#: src/library/places_view.rs:128
+msgid "A – Z"
+msgstr "A – Z"
+
+#: src/library/places_view.rs:128
+msgid "Z – A"
+msgstr "Z – A"
+
+#: src/library/places_view.rs:131
+msgid "Sort places"
+msgstr "Ordenar lugares"
+
+#: src/library/places_view.rs:210
+msgid "Could Not Load Places"
+msgstr "No se pudieron cargar los lugares"
+
+#: src/library/places_view.rs:225
+#, rust-format
+msgid "{n} place"
+msgid_plural "{n} places"
+msgstr[0] "{n} lugar"
+msgstr[1] "{n} lugares"
+
+#: src/library/places_view.rs:266
+msgid "No Places"
+msgstr "Sin lugares"
+
+#: src/library/places_view.rs:267
+msgid "Photos with location data appear here grouped by city."
+msgstr "Las fotos con datos de ubicación aparecen aquí agrupadas por ciudad."
+
+#: src/library/places_view.rs:272
+msgid "No places match your filter."
+msgstr "Ningún lugar coincide con tu filtro."
+
 #: src/library/related.rs:20
 msgid "View Similar Photos"
 msgstr "Ver fotos similares"
@@ -4761,6 +4990,62 @@ msgstr "Ver fotos similares"
 #: src/library/related.rs:29
 msgid "View in Timeline"
 msgstr "Ver en la cronología"
+
+#: src/library/saved_searches.rs:67
+msgid "Saved search options"
+msgstr "Opciones de búsqueda guardada"
+
+#: src/library/saved_searches.rs:103
+msgid "Enter a query or pick a filter to save"
+msgstr "Introduce una consulta o elige un filtro para guardar"
+
+#: src/library/saved_searches.rs:112
+msgid "Save Search"
+msgstr "Guardar búsqueda"
+
+#: src/library/saved_searches.rs:113
+msgid "Pin this search to the sidebar for quick access."
+msgstr "Fija esta búsqueda en la barra lateral para acceder rápido."
+
+#: src/library/saved_searches.rs:115 src/library/saved_searches.rs:158
+msgid "Collection name"
+msgstr "Nombre de la colección"
+
+#: src/library/saved_searches.rs:146
+#, rust-format
+msgid "Saved \"{name}\""
+msgstr "Guardada «{name}»"
+
+#: src/library/saved_searches.rs:155
+msgid "Rename Saved Search"
+msgstr "Renombrar búsqueda guardada"
+
+#: src/library/saved_searches.rs:156
+msgid "Choose a new name for this saved search."
+msgstr "Elige un nombre nuevo para esta búsqueda guardada."
+
+#: src/library/saved_searches.rs:186
+msgid "Saved search removed"
+msgstr "Búsqueda guardada eliminada"
+
+#: src/library/saved_searches.rs:207
+msgid "OCR"
+msgstr "OCR"
+
+#: src/library/saved_searches.rs:208
+msgid "Smart"
+msgstr "Inteligente"
+
+#: src/library/saved_searches.rs:223
+msgid "Favorite Search"
+msgstr "Búsqueda de favoritos"
+
+#: src/library/saved_searches.rs:235
+#, rust-format
+msgid "{n} filter"
+msgid_plural "{n} filters"
+msgstr[0] "{n} filtro"
+msgstr[1] "{n} filtros"
 
 #: src/library/search_filters.rs:62
 msgid "Text"
@@ -4813,7 +5098,7 @@ msgstr "Solo vídeos"
 msgid "Visibility"
 msgstr "Visibilidad"
 
-#: src/library/search_filters.rs:140 src/library/shortcuts_dialog.rs:260
+#: src/library/search_filters.rs:140 src/library/shortcuts_dialog.rs:270
 msgid "Timeline"
 msgstr "Cronología"
 
@@ -4914,12 +5199,12 @@ msgstr "Provincia o región"
 msgid "City"
 msgstr "Ciudad"
 
-#: src/library/search_filters/choices.rs:119
+#: src/library/search_filters/choices.rs:149
 #, rust-format
 msgid "Filter {what}"
 msgstr "Filtrar {what}"
 
-#: src/library/search_filters/choices.rs:207
+#: src/library/search_filters/choices.rs:237
 msgid "Nothing to choose from"
 msgstr "No hay nada para elegir"
 
@@ -4936,7 +5221,7 @@ msgstr "Limpiar todos los filtros manteniendo el texto de búsqueda"
 msgid "Filters · {count}"
 msgstr "Filtros · {count}"
 
-#: src/library/search_view.rs:116
+#: src/library/search_view.rs:127
 msgid ""
 "Smart: CLIP-based semantic search.\n"
 "Filename: matches against file names.\n"
@@ -4946,19 +5231,23 @@ msgstr ""
 "Nombre de archivo: coincidencias con los nombres de archivo.\n"
 "OCR: coincidencias con el texto dentro de las imágenes."
 
-#: src/library/search_view.rs:123 src/library/search_view.rs:309
+#: src/library/search_view.rs:134 src/library/search_view.rs:334
 msgid "Describe what you're looking for…"
 msgstr "Describa lo que está buscando…"
 
-#: src/library/search_view.rs:157
+#: src/library/search_view.rs:163
 msgid "Show search filters"
 msgstr "Mostrar filtros de búsqueda"
 
-#: src/library/search_view.rs:307
+#: src/library/search_view.rs:186
+msgid "Save search to sidebar"
+msgstr "Guardar búsqueda en la barra lateral"
+
+#: src/library/search_view.rs:332
 msgid "Search filenames"
 msgstr "Buscar en nombres de archivo"
 
-#: src/library/search_view.rs:308
+#: src/library/search_view.rs:333
 msgid "Find words shown inside images"
 msgstr "Buscar palabras que aparecen dentro de las imágenes"
 
@@ -5266,7 +5555,7 @@ msgid "Never expires"
 msgstr "No caduca nunca"
 
 #: src/library/shared_links_view.rs:430 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:416
+#: src/library/window_layout.rs:417
 msgid "Upload"
 msgstr "Subida"
 
@@ -5497,7 +5786,7 @@ msgstr "Abrir configuración"
 msgid "Toggle sidebar"
 msgstr "Alternar barra lateral"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:327
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:328
 msgid "Refresh"
 msgstr "Actualizar"
 
@@ -5723,150 +6012,174 @@ msgstr "Solo en fotos animadas y con movimiento"
 msgid "Start slideshow"
 msgstr "Iniciar pase de diapositivas"
 
-#: src/library/shortcuts_dialog.rs:183
+#: src/library/shortcuts_dialog.rs:180
+msgid "Review / cull mode"
+msgstr "Modo revisión / selección"
+
+#: src/library/shortcuts_dialog.rs:182
+msgid "Auto-advances on Favorite (F), Reject to trash (X), or 1–5 star rating"
+msgstr ""
+"Avanza automáticamente con Favorito (F), Papelera (X) o valoración de 1–5 "
+"estrellas"
+
+#: src/library/shortcuts_dialog.rs:185
+msgid "Compare side by side"
+msgstr "Comparar lado a lado"
+
+#: src/library/shortcuts_dialog.rs:187
+msgid "Left/Right switch candidate, S swaps, +/- zoom in sync, 1/2 favorite"
+msgstr ""
+"Izquierda/Derecha cambia candidata, S intercambia, +/- zoom sincronizado, "
+"1/2 favorita"
+
+#: src/library/shortcuts_dialog.rs:193
 msgid "Pause or resume"
 msgstr "Pausar o reanudar"
 
-#: src/library/shortcuts_dialog.rs:185
+#: src/library/shortcuts_dialog.rs:195
 msgid "Previous or next photo"
 msgstr "Foto anterior o siguiente"
 
-#: src/library/shortcuts_dialog.rs:187
+#: src/library/shortcuts_dialog.rs:197
 msgid "The next photo then gets the full interval"
 msgstr "La siguiente foto tendrá entonces el intervalo completo"
 
-#: src/library/shortcuts_dialog.rs:190
+#: src/library/shortcuts_dialog.rs:200
 msgid "End slideshow"
 msgstr "Finalizar pase de diapositivas"
 
-#: src/library/shortcuts_dialog.rs:192
+#: src/library/shortcuts_dialog.rs:202
 msgid "Or S, or leave fullscreen"
 msgstr "O S, o salir de pantalla completa"
 
-#: src/library/shortcuts_dialog.rs:198
+#: src/library/shortcuts_dialog.rs:208
 msgid "Switch the 360° view"
 msgstr "Cambiar a la vista en 360°"
 
-#: src/library/shortcuts_dialog.rs:200
+#: src/library/shortcuts_dialog.rs:210
 msgid "Only on 360° photos, which open in it"
 msgstr "Solo en fotos en 360°, que se abren en ella"
 
-#: src/library/shortcuts_dialog.rs:202
+#: src/library/shortcuts_dialog.rs:212
 msgid "Tilt up or down"
 msgstr "Inclinar hacia arriba o hacia abajo"
 
-#: src/library/shortcuts_dialog.rs:204
+#: src/library/shortcuts_dialog.rs:214
 msgid "Turn left or right"
 msgstr "Girar a la izquierda o a la derecha"
 
-#: src/library/shortcuts_dialog.rs:208
+#: src/library/shortcuts_dialog.rs:218
 msgid "Zoom in or out"
 msgstr "Acercar o alejar"
 
-#: src/library/shortcuts_dialog.rs:210
+#: src/library/shortcuts_dialog.rs:220
 msgid "Or scroll, or pinch"
 msgstr "O desplace, o pellizque"
 
-#: src/library/shortcuts_dialog.rs:215
+#: src/library/shortcuts_dialog.rs:225
 msgid "Play or pause"
 msgstr "Reproducir o pausar"
 
-#: src/library/shortcuts_dialog.rs:216
+#: src/library/shortcuts_dialog.rs:226
 msgid "Back 10 seconds"
 msgstr "Retroceder 10 segundos"
 
-#: src/library/shortcuts_dialog.rs:217
+#: src/library/shortcuts_dialog.rs:227
 msgid "Forward 10 seconds"
 msgstr "Avanzar 10 segundos"
 
-#: src/library/shortcuts_dialog.rs:219
+#: src/library/shortcuts_dialog.rs:229
 msgid "Previous frame"
 msgstr "Fotograma anterior"
 
-#: src/library/shortcuts_dialog.rs:221 src/library/shortcuts_dialog.rs:226
+#: src/library/shortcuts_dialog.rs:231 src/library/shortcuts_dialog.rs:236
 msgid "Pauses playback"
 msgstr "Pausa la reproducción"
 
-#: src/library/shortcuts_dialog.rs:224
+#: src/library/shortcuts_dialog.rs:234
 msgid "Next frame"
 msgstr "Fotograma siguiente"
 
-#: src/library/shortcuts_dialog.rs:228
+#: src/library/shortcuts_dialog.rs:238
 msgid "Mute or unmute"
 msgstr "Silenciar o reactivar el sonido"
 
-#: src/library/shortcuts_dialog.rs:229
+#: src/library/shortcuts_dialog.rs:239
 msgid "Volume up"
 msgstr "Subir volumen"
 
-#: src/library/shortcuts_dialog.rs:230
+#: src/library/shortcuts_dialog.rs:240
 msgid "Volume down"
 msgstr "Bajar volumen"
 
-#: src/library/shortcuts_dialog.rs:233
+#: src/library/shortcuts_dialog.rs:243
 msgid "Enter a folder path"
 msgstr "Introducir una ruta de carpeta"
 
-#: src/library/shortcuts_dialog.rs:244
+#: src/library/shortcuts_dialog.rs:254
 msgid "Clear the search"
 msgstr "Limpiar la búsqueda"
 
-#: src/library/shortcuts_dialog.rs:246
+#: src/library/shortcuts_dialog.rs:256
 msgid "While typing in the search field"
 msgstr "Al escribir en el campo de búsqueda"
 
-#: src/library/shortcuts_dialog.rs:249
+#: src/library/shortcuts_dialog.rs:259
 msgid "Move the map"
 msgstr "Mover el mapa"
 
-#: src/library/shortcuts_dialog.rs:251
+#: src/library/shortcuts_dialog.rs:261
 msgid "After clicking the map"
 msgstr "Después de pulsar en el mapa"
 
-#: src/library/shortcuts_dialog.rs:256
+#: src/library/shortcuts_dialog.rs:266
 msgid "General"
 msgstr "General"
 
-#: src/library/shortcuts_dialog.rs:257
+#: src/library/shortcuts_dialog.rs:267
 msgid "Go To"
 msgstr "Ir a"
 
-#: src/library/shortcuts_dialog.rs:258
+#: src/library/shortcuts_dialog.rs:268
 msgid "Grid"
 msgstr "Cuadrícula"
 
-#: src/library/shortcuts_dialog.rs:259
+#: src/library/shortcuts_dialog.rs:269
 msgid "Selection"
 msgstr "Selección"
 
-#: src/library/shortcuts_dialog.rs:265
+#: src/library/shortcuts_dialog.rs:275
 msgid "360° Photos"
 msgstr "Fotos en 360°"
 
-#: src/library/shortcuts_dialog.rs:266
+#: src/library/shortcuts_dialog.rs:276
 msgid "Video"
 msgstr "Vídeo"
 
-#: src/library/sidebar.rs:35 src/settings_window/connectivity.rs:100
+#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:100
 #: src/settings_window/status.rs:48
 msgid "Connection"
 msgstr "Conexión"
 
-#: src/library/sidebar.rs:36 src/settings_window/connectivity.rs:39
+#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:39
 #: src/settings_window/status.rs:50
 msgid "Server"
 msgstr "Servidor"
 
-#: src/library/sidebar.rs:206
-msgid "Show recent albums"
-msgstr "Mostrar álbumes recientes"
+#: src/library/sidebar.rs:86
+msgid "Saved Searches"
+msgstr "Búsquedas guardadas"
 
-#: src/library/sidebar.rs:232
+#: src/library/sidebar.rs:89
 msgid "All Albums"
 msgstr "Todos los álbumes"
 
+#: src/library/sidebar.rs:223
+msgid "Show recent albums"
+msgstr "Mostrar álbumes recientes"
+
 #: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:92 src/tray_icon.rs:62
+#: src/settings_window/library.rs:92 src/tray_icon.rs:191
 msgid "Library"
 msgstr "Biblioteca"
 
@@ -5931,54 +6244,58 @@ msgid "Photos and videos you've marked"
 msgstr "Fotos y vídeos que ha marcado"
 
 #: src/library/sidebar/rows.rs:117
+msgid "Browse photos by city"
+msgstr "Explorar fotos por ciudad"
+
+#: src/library/sidebar/rows.rs:123
 msgid "Browse and organize tags"
 msgstr "Examinar y organizar etiquetas"
 
-#: src/library/sidebar/rows.rs:123
+#: src/library/sidebar/rows.rs:129
 msgid "Browse by folder on the server"
 msgstr "Examinar por carpeta en el servidor"
 
-#: src/library/sidebar/rows.rs:129
+#: src/library/sidebar/rows.rs:135
 msgid "Hidden from Photos"
 msgstr "Oculto de Fotos"
 
-#: src/library/sidebar/rows.rs:135
+#: src/library/sidebar/rows.rs:141
 msgid "Restore or permanently delete"
 msgstr "Restaurar o eliminar permanentemente"
 
-#: src/library/sidebar/rows.rs:141
+#: src/library/sidebar/rows.rs:147
 msgid "Photos Immich found more than once"
 msgstr "Fotos que Immich encontró más de una vez"
 
-#: src/library/sidebar/rows.rs:146 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:152 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "Archivos grandes"
 
-#: src/library/sidebar/rows.rs:147
+#: src/library/sidebar/rows.rs:153
 msgid "The photos and videos taking the most space"
 msgstr "Las fotos y vídeos que ocupan más espacio"
 
-#: src/library/sidebar/rows.rs:152 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:158 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "Sin ubicación"
 
-#: src/library/sidebar/rows.rs:153
+#: src/library/sidebar/rows.rs:159
 msgid "Photos and videos without a place"
 msgstr "Fotos y vídeos sin ubicación"
 
-#: src/library/sidebar/rows.rs:158 src/library/source_header.rs:301
+#: src/library/sidebar/rows.rs:164 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "Fechas inusuales"
 
-#: src/library/sidebar/rows.rs:159
+#: src/library/sidebar/rows.rs:165
 msgid "Dated in the future, or too long ago"
 msgstr "Con fecha en el futuro o demasiado antigua"
 
-#: src/library/sidebar/rows.rs:165
+#: src/library/sidebar/rows.rs:171
 msgid "Automate actions on photos and videos"
 msgstr "Automatiza acciones en fotos y vídeos"
 
-#: src/library/sidebar/rows.rs:171
+#: src/library/sidebar/rows.rs:177
 msgid "Storage, status, and background queues"
 msgstr "Almacenamiento, estado y colas en segundo plano"
 
@@ -5986,11 +6303,11 @@ msgstr "Almacenamiento, estado y colas en segundo plano"
 msgid "Play Slideshow"
 msgstr "Reproducir pase de diapositivas"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:452
+#: src/library/source_header.rs:173 src/library/window_layout.rs:453
 msgid "Library data unavailable"
 msgstr "Datos de la biblioteca no disponibles"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:453
+#: src/library/source_header.rs:174 src/library/window_layout.rs:454
 msgid "Could not load library assets"
 msgstr "No se pudieron cargar los elementos de la biblioteca"
 
@@ -6068,16 +6385,16 @@ msgstr "Añadir a favoritos"
 msgid "In {path}"
 msgstr "En {path}"
 
-#: src/library/source_loading.rs:51 src/library/upload_picker.rs:30
+#: src/library/source_loading.rs:51 src/library/upload_picker.rs:35
 msgid "Upload to album"
 msgstr "Subir a un álbum"
 
-#: src/library/source_loading.rs:53 src/library/upload_picker.rs:32
-#: src/library/window_layout.rs:425
+#: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
+#: src/library/window_layout.rs:426
 msgid "Upload to library"
 msgstr "Subir a la biblioteca"
 
-#: src/library/source_loading.rs:416
+#: src/library/source_loading.rs:418
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "No se pudieron cargar los elementos de la biblioteca: {err}"
@@ -6191,7 +6508,7 @@ msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
 msgstr[0] "{n} archivo en cola, {skipped} omitido (errores de hash o ruta)."
 msgstr[1] "{n} archivos en cola, {skipped} omitidos (errores de hash o ruta)."
 
-#: src/library/tags_view.rs:39 src/library/tags_view.rs:271
+#: src/library/tags_view.rs:39 src/library/tags_view.rs:283
 msgid "New Tag"
 msgstr "Etiqueta nueva"
 
@@ -6238,66 +6555,66 @@ msgstr[1] "{n} etiquetas dentro"
 msgid "Change color"
 msgstr "Cambiar color"
 
-#: src/library/tags_view.rs:231
+#: src/library/tags_view.rs:235
 msgid "Change Color…"
 msgstr "Cambiar color…"
 
-#: src/library/tags_view.rs:262
+#: src/library/tags_view.rs:274
 #, rust-format
 msgid "The tag is created inside {parent}."
 msgstr "La etiqueta se crea dentro de {parent}."
 
-#: src/library/tags_view.rs:274 src/library/tags_view.rs:298
+#: src/library/tags_view.rs:286 src/library/tags_view.rs:310
 msgid "Tag name"
 msgstr "Nombre de la etiqueta"
 
-#: src/library/tags_view.rs:283
+#: src/library/tags_view.rs:295
 msgid "Could Not Create Tag"
 msgstr "No se pudo crear la etiqueta"
 
-#: src/library/tags_view.rs:295
+#: src/library/tags_view.rs:307
 msgid "Rename Tag"
 msgstr "Renombrar etiqueta"
 
-#: src/library/tags_view.rs:296
+#: src/library/tags_view.rs:308
 msgid "Photos keep the tag under its new name."
 msgstr "Las fotos conservarán la etiqueta bajo su nuevo nombre."
 
-#: src/library/tags_view.rs:305
+#: src/library/tags_view.rs:317
 msgid "Couldn't rename the tag"
 msgstr "No se pudo renombrar la etiqueta"
 
-#: src/library/tags_view.rs:311
+#: src/library/tags_view.rs:323
 msgid "Could Not Rename Tag"
 msgstr "No se pudo renombrar la etiqueta"
 
-#: src/library/tags_view.rs:323
+#: src/library/tags_view.rs:335
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "¿Eliminar «{name}»?"
 
-#: src/library/tags_view.rs:326
+#: src/library/tags_view.rs:338
 msgid "The tag is removed from every photo. This can't be undone."
 msgstr "La etiqueta se quitará de todas las fotos. Esto no se puede deshacer."
 
-#: src/library/tags_view.rs:331
+#: src/library/tags_view.rs:343
 msgid "Could Not Delete Tag"
 msgstr "No se pudo eliminar la etiqueta"
 
-#: src/library/tags_view.rs:352
+#: src/library/tags_view.rs:364
 #, rust-format
 msgid "Color for “{name}”"
 msgstr "Color para «{name}»"
 
-#: src/library/tags_view.rs:378
+#: src/library/tags_view.rs:390
 msgid "Could Not Change Color"
 msgstr "No se pudo cambiar el color"
 
-#: src/library/tags_view.rs:435
+#: src/library/tags_view.rs:447
 msgid "Custom color"
 msgstr "Color personalizado"
 
-#: src/library/tags_view.rs:457
+#: src/library/tags_view.rs:469
 msgid "Custom"
 msgstr "Personalizado"
 
@@ -6565,15 +6882,15 @@ msgstr "Con fecha posterior a hoy"
 msgid "Dated before {year}"
 msgstr "Con fecha anterior a {year}"
 
-#: src/library/video_player.rs:240
+#: src/library/video_player.rs:249
 msgid "Exit fullscreen (F11)"
 msgstr "Salir de pantalla completa (F11)"
 
-#: src/library/video_player.rs:242 src/library/video_player/controls.rs:61
+#: src/library/video_player.rs:251 src/library/video_player/controls.rs:61
 msgid "Fullscreen (F11)"
 msgstr "Pantalla completa (F11)"
 
-#: src/library/video_player.rs:317 src/library/video_player/controls.rs:41
+#: src/library/video_player.rs:335 src/library/video_player/controls.rs:41
 msgid "Play (Space)"
 msgstr "Reproducir (Espacio)"
 
@@ -6619,7 +6936,7 @@ msgstr "Silenciar (M)"
 msgid "Volume"
 msgstr "Volumen"
 
-#: src/library/video_player/pipeline.rs:44
+#: src/library/video_player/pipeline.rs:51
 msgid "The GStreamer GTK 4 video sink (gst-plugin-gtk4) is not installed."
 msgstr ""
 "El sumidero de vídeo GTK 4 para GStreamer (gst-plugin-gtk4) no está "
@@ -6641,125 +6958,125 @@ msgstr "Subtítulos"
 msgid "Mimick Library"
 msgstr "Biblioteca de Mimick"
 
-#: src/library/window_layout.rs:279
+#: src/library/window_layout.rs:280
 msgid "Toggle sidebar (F9)"
 msgstr "Alternar barra lateral (F9)"
 
-#: src/library/window_layout.rs:283
+#: src/library/window_layout.rs:284
 msgid "Back (Alt+Left)"
 msgstr "Atrás (Alt+Izquierda)"
 
-#: src/library/window_layout.rs:288
+#: src/library/window_layout.rs:289
 msgid "Menu"
 msgstr "Menú"
 
-#: src/library/window_layout.rs:296
+#: src/library/window_layout.rs:297
 msgid "Search (Ctrl+K)"
 msgstr "Buscar (Ctrl+K)"
 
-#: src/library/window_layout.rs:302
+#: src/library/window_layout.rs:303
 msgid "Select assets (Esc to exit)"
 msgstr "Seleccionar elementos (Esc para salir)"
 
-#: src/library/window_layout.rs:336 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:337 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Inspector de la cola"
 
-#: src/library/window_layout.rs:339 src/settings_window/wiring.rs:71
-#: src/tray_icon.rs:73
+#: src/library/window_layout.rs:340 src/settings_window/wiring.rs:71
+#: src/tray_icon.rs:202
 msgid "Settings"
 msgstr "Configuración"
 
-#: src/library/window_layout.rs:340
+#: src/library/window_layout.rs:341
 msgid "Keyboard Shortcuts"
 msgstr "Atajos de teclado"
 
-#: src/library/window_layout.rs:341 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Acerca de Mimick"
 
-#: src/library/window_layout.rs:396
+#: src/library/window_layout.rs:397
 msgid "Remote"
 msgstr "Remoto"
 
-#: src/library/window_layout.rs:397
+#: src/library/window_layout.rs:398
 msgid "Local"
 msgstr "Local"
 
-#: src/library/window_layout.rs:398
+#: src/library/window_layout.rs:399
 msgid "Unified"
 msgstr "Unificado"
 
-#: src/library/window_layout.rs:401
+#: src/library/window_layout.rs:402
 msgid "Asset source"
 msgstr "Origen de los elementos"
 
-#: src/library/window_layout.rs:418
+#: src/library/window_layout.rs:419
 msgid "Paste from Clipboard"
 msgstr "Pegar desde el portapapeles"
 
-#: src/library/window_layout.rs:426
+#: src/library/window_layout.rs:427
 msgid "More ways to upload"
 msgstr "Más formas de subir"
 
-#: src/library/window_layout.rs:447
+#: src/library/window_layout.rs:448
 msgid "Nothing to show"
 msgstr "Nada que mostrar"
 
-#: src/library/window_layout.rs:448
+#: src/library/window_layout.rs:449
 msgid "No assets match the current view"
 msgstr "Ningún elemento coincide con la vista actual"
 
-#: src/library/window_layout.rs:503
+#: src/library/window_layout.rs:504
 #: src/settings_window/watch_folders/rules_dialog.rs:238
 msgid "Sync"
 msgstr "Sincronizar"
 
-#: src/library/window_layout.rs:509
+#: src/library/window_layout.rs:510
 msgid "Link"
 msgstr "Enlace"
 
-#: src/library/window_layout/bulk_bar.rs:70
+#: src/library/window_layout/bulk_bar.rs:71
 msgid "Edit Tags…"
 msgstr "Editar etiquetas…"
 
-#: src/library/window_layout/bulk_bar.rs:71
+#: src/library/window_layout/bulk_bar.rs:72
 msgid "Set Rating…"
 msgstr "Establecer valoración…"
 
-#: src/library/window_layout/bulk_bar.rs:72
+#: src/library/window_layout/bulk_bar.rs:73
 msgid "Link as Live Photo"
 msgstr "Vincular como foto en movimiento"
 
-#: src/library/window_layout/bulk_bar.rs:74
+#: src/library/window_layout/bulk_bar.rs:83
 msgid "Add to album"
 msgstr "Añadir a un álbum"
 
-#: src/library/window_layout/bulk_bar.rs:75
+#: src/library/window_layout/bulk_bar.rs:84
 msgid "Stack selected"
 msgstr "Apilar seleccionados"
 
-#: src/library/window_layout/bulk_bar.rs:77
+#: src/library/window_layout/bulk_bar.rs:86
 msgid "Remove from album"
 msgstr "Quitar del álbum"
 
-#: src/library/window_layout/bulk_bar.rs:226
+#: src/library/window_layout/bulk_bar.rs:239
 msgid "Set location for selected"
 msgstr "Establecer ubicación para los seleccionados"
 
-#: src/library/window_layout/bulk_bar.rs:230
+#: src/library/window_layout/bulk_bar.rs:243
 msgid "Change date for selected"
 msgstr "Cambiar fecha para los seleccionados"
 
-#: src/library/window_layout/bulk_bar.rs:247
+#: src/library/window_layout/bulk_bar.rs:260
 msgid "Delete selected"
 msgstr "Eliminar seleccionados"
 
-#: src/library/window_layout/bulk_bar.rs:252
+#: src/library/window_layout/bulk_bar.rs:265
 msgid "Download selected"
 msgstr "Descargar seleccionados"
 
-#: src/library/window_layout/bulk_bar.rs:261
+#: src/library/window_layout/bulk_bar.rs:274
 msgid "Share selected"
 msgstr "Compartir seleccionados"
 
@@ -6956,7 +7273,7 @@ msgstr "Elegir método…"
 msgid "Step config must be a JSON object or empty."
 msgstr "La configuración del paso debe ser un objeto JSON o estar vacía."
 
-#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:481
+#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:522
 msgid "Paused by user"
 msgstr "Pausado por el usuario"
 
@@ -6990,49 +7307,49 @@ msgstr ""
 "No se pudo conectar con el servidor Immich. Las subidas se reanudarán "
 "automáticamente cuando se restablezca la conexión."
 
-#: src/queue_manager.rs:241
+#: src/queue_manager.rs:265
 #, rust-format
 msgid "Target album: {name}"
 msgstr "Álbum de destino: {name}"
 
-#: src/queue_manager.rs:326
+#: src/queue_manager.rs:363
 msgid "Removed from retry queue"
 msgstr "Eliminado de la cola de reintentos"
 
-#: src/queue_manager.rs:339 src/queue_manager.rs:350
+#: src/queue_manager.rs:376 src/queue_manager.rs:387
 msgid "Manual retry"
 msgstr "Reintento manual"
 
-#: src/queue_manager.rs:484
+#: src/queue_manager.rs:525
 msgid "Deferred on metered network"
 msgstr "Pospuesto en red de uso medido"
 
-#: src/queue_manager.rs:486
+#: src/queue_manager.rs:527
 msgid "Deferred while on battery power"
 msgstr "Pospuesto durante el uso con batería"
 
-#: src/queue_manager.rs:488
+#: src/queue_manager.rs:529
 msgid "Deferred during quiet hours"
 msgstr "Pospuesto durante las horas de silencio"
 
-#: src/queue_manager/progress.rs:319
+#: src/queue_manager/progress.rs:232
 #, rust-format
 msgid "Finished in {elapsed}s"
 msgstr "Terminado en {elapsed}s"
 
-#: src/queue_manager/progress.rs:357
+#: src/queue_manager/progress.rs:265
 #, rust-format
 msgid "Upload failed for {path}"
 msgstr "Falló la subida de {path}"
 
-#: src/queue_manager/progress.rs:366
+#: src/queue_manager/progress.rs:274
 msgid ""
 "Review the latest server and permission settings, then retry the failed item."
 msgstr ""
 "Revise la configuración más reciente del servidor y los permisos, luego "
 "vuelva a intentar el elemento fallido."
 
-#: src/queue_manager/progress.rs:379
+#: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
 msgstr "En cola para reintentar"
 
@@ -7059,10 +7376,6 @@ msgid ""
 msgstr ""
 "Grabe más información mientras reproduce un problema y luego expórtela. El "
 "registro crecerá más rápido."
-
-#: src/settings_window/actions_ui.rs:28
-msgid "Export…"
-msgstr "Exportar…"
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
@@ -7617,7 +7930,7 @@ msgstr "Configurar…"
 msgid "Up to Date"
 msgstr "Al día"
 
-#: src/settings_window/status.rs:153 src/tray_icon.rs:95
+#: src/settings_window/status.rs:153 src/tray_icon.rs:228
 msgid "Sync Now"
 msgstr "Sincronizar ahora"
 
@@ -7950,19 +8263,55 @@ msgstr "Seleccionar carpeta vigilada"
 msgid "Could Not Clear Cache"
 msgstr "No se pudo limpiar la caché"
 
-#: src/startup_scan/enumeration.rs:114
+#: src/startup_scan/enumeration.rs:136
 msgid "Permission lost or folder missing"
 msgstr "Permiso perdido o carpeta no encontrada"
 
-#: src/tray_icon.rs:41
+#: src/tray_icon.rs:63
+#, rust-format
+msgid "Syncing ({n} item left)"
+msgid_plural "Syncing ({n} items left)"
+msgstr[0] "Sincronizando (queda {n} elemento)"
+msgstr[1] "Sincronizando (quedan {n} elementos)"
+
+#: src/tray_icon.rs:69
+msgid "Syncing…"
+msgstr "Sincronizando…"
+
+#: src/tray_icon.rs:73
+#, rust-format
+msgid "Paused — {reason}"
+msgstr "En pausa — {reason}"
+
+#: src/tray_icon.rs:79
+#, rust-format
+msgid "Sync issue ({n} failed)"
+msgid_plural "Sync issue ({n} failed)"
+msgstr[0] "Problema de sincronización ({n} fallido)"
+msgstr[1] "Problema de sincronización ({n} fallidos)"
+
+#: src/tray_icon.rs:88
+#, rust-format
+msgid "Error — {reason}"
+msgstr "Error — {reason}"
+
+#: src/tray_icon.rs:90
+msgid "Sync error"
+msgstr "Error de sincronización"
+
+#: src/tray_icon.rs:153 src/tray_icon.rs:158
 msgid "Mimick Sync"
 msgstr "Sincronización de Mimick"
 
-#: src/tray_icon.rs:84
-msgid "Pause / Resume"
-msgstr "Pausar / Reanudar"
+#: src/tray_icon.rs:214
+msgid "Resume Sync"
+msgstr "Reanudar sincronización"
 
-#: src/tray_icon.rs:106
+#: src/tray_icon.rs:216
+msgid "Pause Sync"
+msgstr "Pausar sincronización"
+
+#: src/tray_icon.rs:239
 msgid "Quit"
 msgstr "Salir"
 
@@ -8085,6 +8434,12 @@ msgstr "Configuración: conexión con el servidor y carpetas vigiladas"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Página de estado con panel de salud de la sincronización"
+
+#~ msgid "Copy"
+#~ msgstr "Copiar"
+
+#~ msgid "Pause / Resume"
+#~ msgstr "Pausar / Reanudar"
 
 #~ msgid "Libraries"
 #~ msgstr "Bibliotecas"

@@ -27,11 +27,13 @@ impl Lightbox {
         }
     }
 
-    /// Keys owned by whatever is showing over the photo: edit, faces, slideshow, video, live, 360°.
+    /// Keys owned by whatever is showing over the photo: compare, edit, faces, slideshow, cull, video, live, 360°.
     fn handle_mode_key(self: &Rc<Self>, key: gtk::gdk::Key, shift: bool) -> bool {
-        self.handle_edit_mode_key(key)
+        self.handle_compare_key(key)
+            || self.handle_edit_mode_key(key)
             || self.handle_face_key(key)
             || self.handle_slideshow_key(key)
+            || self.handle_cull_key(key)
             || self.handle_video_key(key)
             || self.handle_live_key(key)
             || self.handle_panorama_key(key, shift)
@@ -44,7 +46,7 @@ impl Lightbox {
             || self.handle_plain_key(key)
     }
 
-    /// Ctrl+C copies the photo on screen, as the grid's Ctrl+C does a selection of one.
+    /// Ctrl+C copies the photo on screen; uses the loaded texture immediately when at full res.
     fn handle_copy_key(self: &Rc<Self>, key: gtk::gdk::Key) -> bool {
         if !matches!(key, gtk::gdk::Key::c | gtk::gdk::Key::C) {
             return false;
@@ -52,6 +54,25 @@ impl Lightbox {
         let Some(item) = self.current_item() else {
             return false;
         };
+        if self.full_source.borrow().is_none()
+            && self.actions.resolution_toggle.is_active()
+            && let Some(tex) = self
+                .active_picture()
+                .paintable()
+                .and_downcast::<gdk4::Texture>()
+        {
+            let remote_id = item.property::<String>("remote-id");
+            let id = if remote_id.is_empty() {
+                item.id()
+            } else {
+                remote_id
+            };
+            let local = Some(item.property::<String>("local-path"))
+                .filter(|p| !p.is_empty())
+                .map(std::path::PathBuf::from);
+            crate::library::context_menu::copy_texture_to_clipboard(&self.ui, &tex, &id, local);
+            return true;
+        }
         crate::library::clipboard::copy_photos(&self.ui, &[item]);
         true
     }
@@ -81,21 +102,31 @@ impl Lightbox {
         }
     }
 
-    /// Keys without Ctrl: arrows, I, Delete, F11, F, A, Escape; false for any other key.
+    /// Keys without Ctrl: arrows, I, Delete, F11, F, A, S, C, V, Escape.
     fn handle_plain_key(self: &Rc<Self>, key: gtk::gdk::Key) -> bool {
         use gtk::gdk::Key;
         match key {
             Key::Left => self.goto_prev(),
             Key::Right => self.goto_next(),
+            Key::Delete => self.confirm_trash_current(),
+            Key::f | Key::F => self.toggle_current_favorite(),
+            Key::a | Key::A => self.toggle_current_archive(),
+            _ => return self.handle_view_key(key),
+        }
+        true
+    }
+
+    fn handle_view_key(self: &Rc<Self>, key: gtk::gdk::Key) -> bool {
+        use gtk::gdk::Key;
+        match key {
             Key::i | Key::I => self
                 .header
                 .details_btn
                 .set_active(!self.header.details_btn.is_active()),
-            Key::Delete => self.confirm_trash_current(),
             Key::F11 => self.toggle_fullscreen(),
-            Key::f | Key::F => self.toggle_current_favorite(),
-            Key::a | Key::A => self.toggle_current_archive(),
             Key::s | Key::S => self.start_slideshow(None),
+            Key::c | Key::C => self.enter_cull_mode(),
+            Key::v | Key::V if self.ui.grid.model.n_items() > 1 => self.enter_compare_mode(),
             Key::F10 => self.show_menu_sheet(),
             Key::Escape if self.ui.window.is_fullscreen() => self.ui.window.unfullscreen(),
             Key::Escape => {

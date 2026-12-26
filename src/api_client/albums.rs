@@ -69,6 +69,7 @@ impl ImmichApiClient {
                 self.set_issue(ApiIssue {
                     summary: gettext("Album list is unavailable"),
                     guidance: gettext("Reconnect to the Immich server before refreshing albums."),
+                    permanent: false,
                 })
                 .await;
                 return;

@@ -131,8 +131,33 @@ impl MasonryCanvas {
     }
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum GroupSelection {
+    None,
+    Some,
+    All,
+}
+
+pub(super) fn group_selection_state(
+    sel: &gtk::MultiSelection,
+    first: u32,
+    count: u32,
+) -> GroupSelection {
+    if count == 0 {
+        return GroupSelection::None;
+    }
+    let selected = sel.selection_in_range(first, count).size();
+    if selected == 0 {
+        GroupSelection::None
+    } else if selected >= u64::from(count) {
+        GroupSelection::All
+    } else {
+        GroupSelection::Some
+    }
+}
+
 pub(super) fn all_selected(sel: &gtk::MultiSelection, first: u32, count: u32) -> bool {
-    count > 0 && sel.selection_in_range(first, count).size() == u64::from(count)
+    group_selection_state(sel, first, count) == GroupSelection::All
 }
 
 impl imp::MasonryCanvas {

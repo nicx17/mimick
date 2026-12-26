@@ -24,6 +24,8 @@ pub struct SidebarParts {
     pub connection_row: libadwaita::ActionRow,
     pub server_row: libadwaita::ActionRow,
     pub fixed_lists: Vec<gtk::ListBox>,
+    pub saved_searches_expander: gtk::Expander,
+    pub saved_searches_list: gtk::ListBox,
     pub albums_list: gtk::ListBox,
     recent_expander: gtk::ToggleButton,
     recent_rows: Vec<libadwaita::ActionRow>,
@@ -80,8 +82,16 @@ pub fn build_sidebar() -> SidebarParts {
         .collect();
     let recent_expander = build_recent_expander(recent_rows.clone());
     let (groups, fixed_lists) = build_groups(&recent_expander, &recent_rows);
-    let (albums_expander, albums_list) = build_all_albums();
-    root.append(&scrolling_lists(&groups, &albums_expander));
+    let (saved_searches_expander, saved_searches_list) =
+        collapsible_section(&gettext("Saved Searches"), gtk::SelectionMode::None);
+    saved_searches_expander.set_visible(false);
+    let (albums_expander, albums_list) =
+        collapsible_section(&gettext("All Albums"), gtk::SelectionMode::Single);
+    root.append(&scrolling_lists(
+        &groups,
+        &saved_searches_expander,
+        &albums_expander,
+    ));
     root.append(&connection_list);
 
     SidebarParts {
@@ -89,6 +99,8 @@ pub fn build_sidebar() -> SidebarParts {
         connection_row,
         server_row,
         fixed_lists,
+        saved_searches_expander,
+        saved_searches_list,
         albums_list,
         recent_expander,
         recent_rows,
@@ -98,12 +110,17 @@ pub fn build_sidebar() -> SidebarParts {
 
 // The fixed rows and albums scroll together so the sidebar fits short (720 px) screens;
 // only the connection footer stays pinned.
-fn scrolling_lists(groups: &gtk::Box, albums: &gtk::Expander) -> gtk::ScrolledWindow {
+fn scrolling_lists(
+    groups: &gtk::Box,
+    saved_searches: &gtk::Expander,
+    albums: &gtk::Expander,
+) -> gtk::ScrolledWindow {
     let lists = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .spacing(12)
         .build();
     lists.append(groups);
+    lists.append(saved_searches);
     lists.append(albums);
     gtk::ScrolledWindow::builder()
         .hscrollbar_policy(gtk::PolicyType::Never)
@@ -227,14 +244,20 @@ fn build_recent_expander(rows: Vec<libadwaita::ActionRow>) -> gtk::ToggleButton 
     expander
 }
 
-fn build_all_albums() -> (gtk::Expander, gtk::ListBox) {
+fn collapsible_section(
+    title: &str,
+    selection_mode: gtk::SelectionMode,
+) -> (gtk::Expander, gtk::ListBox) {
     let header = gtk::Label::builder()
-        .label(gettext("All Albums"))
+        .label(title)
         .xalign(0.0)
         .css_classes(vec!["heading".to_string(), "dim-label".to_string()])
         .build();
-    let list = selectable_list();
-    list.set_margin_top(12);
+    let list = gtk::ListBox::builder()
+        .selection_mode(selection_mode)
+        .css_classes(vec!["boxed-list".to_string()])
+        .margin_top(12)
+        .build();
     let expander = gtk::Expander::builder()
         .label_widget(&header)
         .expanded(true)

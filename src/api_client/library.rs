@@ -7,6 +7,9 @@
 
 use std::time::Duration;
 
+#[cfg(test)]
+use super::download::partial_download_path;
+use super::download::{stream_to_bytes, stream_to_file};
 use super::errors::{RequestContext, classify_http_issue, classify_network_issue};
 use super::{
     AssetDetails, AssetUpdate, ImmichApiClient, LibraryAlbum, LibraryAsset, SortOrder,
@@ -19,47 +22,6 @@ fn delete_request_body(asset_ids: &[String], force: bool) -> serde_json::Value {
         "ids": asset_ids,
         "force": force,
     })
-}
-
-/// Reads a response body into memory chunk by chunk, reporting bytes read.
-async fn stream_to_bytes(
-    mut resp: reqwest::Response,
-    progress: Option<&TransferProgressCallback>,
-) -> Result<Vec<u8>, String> {
-    let total_bytes = resp.content_length();
-    let capacity = total_bytes
-        .and_then(|n| usize::try_from(n).ok())
-        .unwrap_or(0);
-    let mut out = Vec::with_capacity(capacity.min(64 * 1024 * 1024));
-    while let Some(chunk) = resp.chunk().await.map_err(|e| e.to_string())? {
-        out.extend_from_slice(&chunk);
-        if let Some(callback) = progress {
-            callback(out.len() as u64, total_bytes);
-        }
-    }
-    Ok(out)
-}
-
-/// Writes a response body to `output_path` chunk by chunk, reporting bytes written.
-pub(super) async fn stream_to_file(
-    mut resp: reqwest::Response,
-    output_path: &std::path::Path,
-    progress: Option<&TransferProgressCallback>,
-) -> Result<(), String> {
-    use tokio::io::AsyncWriteExt;
-    let total_bytes = resp.content_length();
-    let mut written = 0_u64;
-    let mut file = tokio::fs::File::create(output_path)
-        .await
-        .map_err(|e| e.to_string())?;
-    while let Some(chunk) = resp.chunk().await.map_err(|e| e.to_string())? {
-        file.write_all(&chunk).await.map_err(|e| e.to_string())?;
-        written = written.saturating_add(chunk.len() as u64);
-        if let Some(callback) = progress {
-            callback(written, total_bytes);
-        }
-    }
-    Ok(())
 }
 
 /// A new capture date for many assets: one fixed moment, or a shift that keeps their spacing.
@@ -116,6 +78,16 @@ fn original_path(asset_id: &str, edited: bool) -> String {
     } else {
         path
     }
+}
+
+/// API path for an asset's adaptive HLS master playlist.
+fn hls_manifest_path(asset_id: &str) -> String {
+    format!("/api/assets/{asset_id}/video/stream/master.m3u8")
+}
+
+/// Returns true when a manifest body starts with the HLS `#EXTM3U` header.
+fn is_valid_hls_manifest(body: &str) -> bool {
+    body.trim_start().starts_with("#EXTM3U")
 }
 
 impl ImmichApiClient {
@@ -283,15 +255,45 @@ impl ImmichApiClient {
         self.fetch_asset_generic(asset_id).await
     }
 
+    fn playback_headers(&self, url: &str) -> Vec<(String, String)> {
+        let settings = self.settings_snapshot();
+        let mut headers = vec![("x-api-key".to_string(), settings.api_key)];
+        headers.extend(self.matching_custom_headers(url));
+        headers
+    }
+
     pub async fn video_playback_source(
         &self,
         asset_id: &str,
     ) -> Option<(String, Vec<(String, String)>)> {
         let base_url = self.get_active_url().await?;
-        let url = format!("{}/api/assets/{}/video/playback", base_url, asset_id);
-        let settings = self.settings_snapshot();
-        let mut headers = vec![("x-api-key".to_string(), settings.api_key)];
-        headers.extend(self.matching_custom_headers(&url));
+        let url = format!("{base_url}/api/assets/{asset_id}/video/playback");
+        let headers = self.playback_headers(&url);
+        Some((url, headers))
+    }
+
+    /// Probe the HLS master playlist endpoint and return `(url, headers)` when HLS is available.
+    pub async fn video_hls_source(
+        &self,
+        asset_id: &str,
+    ) -> Option<(String, Vec<(String, String)>)> {
+        let base_url = self.get_active_url().await?;
+        let url = format!("{base_url}{}", hls_manifest_path(asset_id));
+        let resp = self
+            .authorized_request(reqwest::Method::GET, &url)
+            .header("Accept", "application/vnd.apple.mpegurl, */*")
+            .timeout(Duration::from_secs(3))
+            .send()
+            .await
+            .ok()?;
+        if !resp.status().is_success() {
+            return None;
+        }
+        let body = resp.text().await.ok()?;
+        if !is_valid_hls_manifest(&body) {
+            return None;
+        }
+        let headers = self.playback_headers(&url);
         Some((url, headers))
     }
 
@@ -357,7 +359,6 @@ impl ImmichApiClient {
         match self
             .authorized_request(reqwest::Method::GET, &url)
             .header("Accept", "application/octet-stream")
-            .timeout(Duration::from_secs(300))
             .send()
             .await
         {

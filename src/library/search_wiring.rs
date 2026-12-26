@@ -33,6 +33,7 @@ pub(super) fn connect_lightweight_filters(ui: Rc<LibraryWindowUi>) {
 /// Wire the dedicated search view's interactive handlers.
 pub(super) fn connect_search_view(ui: Rc<LibraryWindowUi>) {
     super::search_options::connect(&ui);
+    super::saved_searches::connect(&ui);
     connect_filter_panel_actions(ui.clone());
     connect_search_submit(&ui);
 }
@@ -104,7 +105,7 @@ fn dispatch_search_from_view(ui: &Rc<LibraryWindowUi>) {
 }
 
 /// Decide which `LibrarySource` variant to use based on mode, query, and filters.
-fn build_search_source(
+pub(super) fn build_search_source(
     mode: u32,
     query: &str,
     has_filters: bool,

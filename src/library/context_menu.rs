@@ -56,20 +56,22 @@ impl AssetMenuHooks {
 
 /// The menu's asset, captured once so each button can clone what it needs.
 #[derive(Clone)]
-struct MenuAsset {
-    asset_id: String,
-    remote_id: String,
-    local_path: String,
-    filename: String,
+pub(super) struct MenuAsset {
+    pub(super) asset_id: String,
+    pub(super) remote_id: String,
+    pub(super) local_path: String,
+    pub(super) filename: String,
+    pub(super) edited: bool,
 }
 
 impl MenuAsset {
-    fn from_item(item: &AssetObject) -> Self {
+    pub(super) fn from_item(item: &AssetObject) -> Self {
         Self {
             asset_id: item.property("id"),
             remote_id: item.property("remote-id"),
             local_path: item.property("local-path"),
             filename: item.property("filename"),
+            edited: item.is_edited(),
         }
     }
 
@@ -123,14 +125,27 @@ pub(super) fn item_menu(
     let is_image = item
         .property::<String>("asset-type")
         .eq_ignore_ascii_case("IMAGE");
-
     let menu = Menu::new(parent, x, y);
+    append_file_buttons(&menu, &ui, &asset, is_image);
+    append_viewing_buttons(&menu, &ui, position, &hooks);
+    if asset.on_server() && !trash_view::is_trash_active(&ui) {
+        super::related::append_related_buttons(&menu, &ui, &item);
+    }
+    if asset.on_server() {
+        append_manage_buttons(&menu, &ui, &item, hooks);
+    }
+    menu
+}
 
+fn append_file_buttons(menu: &Menu, ui: &Rc<LibraryWindowUi>, asset: &MenuAsset, is_image: bool) {
     if is_image {
         let (ui, asset) = (ui.clone(), asset.clone());
-        menu.add_with_icon("edit-copy-symbolic", &gettext("Copy"), false, move || {
-            copy_asset_to_clipboard(ui.clone(), asset.clone())
-        });
+        menu.add_with_icon(
+            "edit-copy-symbolic",
+            &gettext("Copy Image"),
+            false,
+            move || copy_asset_to_clipboard(ui.clone(), asset.clone()),
+        );
     }
     if asset.on_server() {
         let (ui, asset) = (ui.clone(), asset.clone());
@@ -139,6 +154,15 @@ pub(super) fn item_menu(
             &gettext("Download"),
             false,
             move || start_download(ui.clone(), asset.remote_id.clone(), asset.filename.clone()),
+        );
+    }
+    if is_image && (asset.on_server() || !asset.local_path.is_empty()) {
+        let (ui, asset) = (ui.clone(), asset.clone());
+        menu.add_with_icon(
+            "document-send-symbolic",
+            &gettext("Export for Sharing…"),
+            false,
+            move || super::export_dialog::present(ui.clone(), vec![asset.clone()]),
         );
     }
     if asset.on_server() || !asset.local_path.is_empty() {
@@ -150,14 +174,6 @@ pub(super) fn item_menu(
             move || open_asset_in_default_app(ui.clone(), asset.clone()),
         );
     }
-    append_viewing_buttons(&menu, &ui, position, &hooks);
-    if asset.on_server() && !trash_view::is_trash_active(&ui) {
-        super::related::append_related_buttons(&menu, &ui, &item);
-    }
-    if asset.on_server() {
-        append_manage_buttons(&menu, &ui, &item, hooks);
-    }
-    menu
 }
 
 /// Slideshow from this photo, and Fullscreen when the menu belongs to the lightbox.
@@ -223,28 +239,69 @@ pub(super) fn menu_key(open: impl Fn() + 'static) -> gtk::ShortcutController {
 
 fn copy_asset_to_clipboard(ui: Rc<LibraryWindowUi>, asset: MenuAsset) {
     glib::MainContext::default().spawn_local(async move {
-        let path = match original_path(&ui, &asset).await {
-            Ok(path) => path,
-            Err(err) => {
-                show_error_toast(&ui, &gettext("Couldn't copy the photo"), &err);
-                return;
+        let result = decode_asset_texture(&ui, &asset).await;
+        match result {
+            Ok((texture, local_path)) => {
+                copy_texture_to_clipboard(&ui, &texture, &asset.remote_id, local_path);
             }
-        };
-        let Some(texture) = load_texture_oriented(&path).await else {
-            show_error_toast(
-                &ui,
-                &gettext("Couldn't copy the photo"),
-                &gettext("Could not decode the original image."),
-            );
-            return;
-        };
-        let provider = gdk4::ContentProvider::for_value(&texture.to_value());
-        let photo = super::clipboard::CopiedPhoto::new(&asset.remote_id, Some(path));
-        super::clipboard::set_copied(&ui, provider, vec![photo]);
+            Err(err) => show_error_toast(&ui, &gettext("Couldn't copy the photo"), &err),
+        }
     });
 }
 
-/// Ctrl+C on one photo: its picture, as the menu's Copy gives.
+/// Put `texture` onto the clipboard with a confirmation toast.
+pub(super) fn copy_texture_to_clipboard(
+    ui: &LibraryWindowUi,
+    texture: &gdk4::Texture,
+    remote_id: &str,
+    local_path: Option<PathBuf>,
+) {
+    let provider = gdk4::ContentProvider::for_value(&texture.to_value());
+    let photo = super::clipboard::CopiedPhoto::new(remote_id, local_path);
+    super::clipboard::set_copied(ui, provider, vec![photo]);
+    ui.toasts
+        .add_toast(libadwaita::Toast::new(&gettext("Image copied")));
+}
+
+pub(super) async fn decode_asset_texture(
+    ui: &LibraryWindowUi,
+    asset: &MenuAsset,
+) -> Result<(gdk4::Texture, Option<PathBuf>), String> {
+    if !asset.local_path.is_empty() && !asset.edited {
+        let path = PathBuf::from(&asset.local_path);
+        if let Some(tex) = load_texture_oriented(&path).await {
+            return Ok((tex, Some(path)));
+        }
+    }
+    let remote_id = if !asset.remote_id.is_empty() {
+        asset.remote_id.as_str()
+    } else {
+        asset.asset_id.as_str()
+    };
+    let bytes = ui
+        .ctx
+        .api_client
+        .fetch_original_bytes(remote_id, asset.edited, None)
+        .await?;
+    let shared: std::sync::Arc<[u8]> = std::sync::Arc::from(bytes);
+    let fast_buf = shared.clone();
+    if let Some(tex) = tokio::task::spawn_blocking(move || {
+        super::thumbnail_cache::decode_fast_in_process(&fast_buf, None)
+    })
+    .await
+    .ok()
+    .flatten()
+    {
+        return Ok((tex, None));
+    }
+    let path = original_path(ui, asset).await?;
+    let tex = load_texture_oriented(&path)
+        .await
+        .ok_or_else(|| gettext("Could not decode the original image."))?;
+    Ok((tex, Some(path)))
+}
+
+/// Ctrl+C on one photo: its picture, as the menu's Copy Image gives.
 pub(super) fn copy_picture(ui: &Rc<LibraryWindowUi>, item: &AssetObject) {
     copy_asset_to_clipboard(ui.clone(), MenuAsset::from_item(item));
 }

@@ -109,8 +109,16 @@ fn download_button(ui: &Rc<LibraryWindowUi>, file: &AssetFile) -> gtk::Button {
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui, file_id, name) = (ui.clone(), file.id.clone(), file.file_name().to_string());
-    btn.connect_clicked(move |_| save_file_dialog(ui.clone(), file_id.clone(), name.clone()));
+    let (ui, file_id, name) = (
+        Rc::downgrade(ui),
+        file.id.clone(),
+        file.file_name().to_string(),
+    );
+    btn.connect_clicked(move |_| {
+        if let Some(ui) = ui.upgrade() {
+            save_file_dialog(ui, file_id.clone(), name.clone());
+        }
+    });
     btn
 }
 
@@ -155,8 +163,15 @@ fn delete_button(
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui, file_id, name) = (ui.clone(), file.id.clone(), file.file_name().to_string());
+    let (ui, file_id, name) = (
+        Rc::downgrade(ui),
+        file.id.clone(),
+        file.file_name().to_string(),
+    );
     btn.connect_clicked(move |_| {
+        let Some(ui) = ui.upgrade() else {
+            return;
+        };
         let (ui_del, id) = (ui.clone(), file_id.clone());
         let on_deleted = on_deleted.clone();
         confirm(

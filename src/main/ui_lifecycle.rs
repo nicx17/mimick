@@ -7,9 +7,9 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::app_context::AppContext;
 use crate::library;
-use crate::settings_window::build_settings_window;
+use crate::settings_window::build_settings_window_with_token;
 use crate::state_manager::{AppState, StateManager};
-use crate::tray_icon::build_tray;
+use crate::tray_icon::{TrayStatus, build_tray};
 
 use super::{APP_CONTEXT, UiFlags, consume_flag};
 
@@ -67,36 +67,67 @@ fn handle_ui_flags(app: &adw::Application, flags: &UiFlags) -> glib::ControlFlow
     glib::ControlFlow::Continue
 }
 
-/// Tokio-side: build the tray and forward its signals into the UI flags.
-pub(super) async fn run_tray(library_enabled: bool, flags: UiFlags) {
+/// Tokio-side: build the tray, forward its menu signals, and sync live status badges.
+pub(super) async fn run_tray(
+    library_enabled: bool,
+    flags: UiFlags,
+    shared_state: Arc<Mutex<AppState>>,
+) {
     log::info!("Starting system tray");
-    let handles = match build_tray(library_enabled).await {
+    let mut last_status = TrayStatus::from_app_state(&shared_state.lock());
+    let mut handles = match build_tray(library_enabled, last_status.clone()).await {
         Ok(handles) => handles,
         Err(e) => {
             log::warn!("System tray failed to start: {:?}", e);
             return;
         }
     };
-    let crate::tray_icon::TrayHandles {
-        handle: _handle,
-        mut settings_rx,
-        mut library_rx,
-        mut quit_rx,
-        mut pause_rx,
-        mut sync_now_rx,
-    } = handles;
-    loop {
-        let forwarded = tokio::select! {
-            res = settings_rx.changed() => forward_tray_signal(res, &settings_rx, &flags.settings),
-            res = library_rx.changed() => forward_tray_signal(res, &library_rx, &flags.library),
-            res = quit_rx.changed() => forward_tray_signal(res, &quit_rx, &flags.quit),
-            res = pause_rx.changed() => forward_tray_signal(res, &pause_rx, &flags.pause),
-            res = sync_now_rx.changed() => forward_tray_signal(res, &sync_now_rx, &flags.sync_now),
-        };
-        if !forwarded {
-            break;
+    let mut poll = tokio::time::interval(std::time::Duration::from_millis(1500));
+    poll.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+    while step_tray_loop(
+        &mut handles,
+        &flags,
+        &shared_state,
+        &mut last_status,
+        &mut poll,
+    )
+    .await
+    {}
+}
+
+async fn step_tray_loop(
+    h: &mut crate::tray_icon::TrayHandles,
+    flags: &UiFlags,
+    shared_state: &Arc<Mutex<AppState>>,
+    last_status: &mut TrayStatus,
+    poll: &mut tokio::time::Interval,
+) -> bool {
+    let wake = tokio::select! {
+        res = h.settings_rx.changed() => forward_tray_signal(res, &h.settings_rx, &flags.settings),
+        res = h.library_rx.changed() => forward_tray_signal(res, &h.library_rx, &flags.library),
+        res = h.quit_rx.changed() => forward_tray_signal(res, &h.quit_rx, &flags.quit),
+        res = h.pause_rx.changed() => forward_tray_signal(res, &h.pause_rx, &flags.pause),
+        res = h.sync_now_rx.changed() => forward_tray_signal(res, &h.sync_now_rx, &flags.sync_now),
+        _ = poll.tick() => {
+            sync_tray_status(&h.handle, shared_state, last_status).await;
+            return true;
         }
+    };
+    if wake {
         flags.wake.notify_one();
+    }
+    wake
+}
+
+async fn sync_tray_status(
+    handle: &ksni::Handle<crate::tray_icon::MimickTray>,
+    shared_state: &Arc<Mutex<AppState>>,
+    last_status: &mut TrayStatus,
+) {
+    let next = TrayStatus::from_app_state(&shared_state.lock());
+    if next != *last_status {
+        *last_status = next.clone();
+        let _ = handle.update(move |tray| tray.status = next).await;
     }
 }
 
@@ -125,45 +156,104 @@ pub(super) fn handle_command_line(
         .iter()
         .filter_map(|a| a.to_str().map(ToString::to_string))
         .collect();
+    let token = startup_token(cmdline);
+    log::debug!(
+        "Command line activation: remote={} has_startup_token={}",
+        cmdline.is_remote(),
+        token.is_some()
+    );
 
-    let quit_requested = argv.contains(&"--quit".to_string());
-    if quit_requested {
+    if argv.iter().any(|a| a == "--quit") {
         app.quit();
         return 0.into();
     }
 
+    dispatch_command_window(app, cmdline.is_remote(), &argv, token.as_deref());
+    0.into()
+}
+
+fn dispatch_command_window(
+    app: &adw::Application,
+    secondary: bool,
+    argv: &[String],
+    token: Option<&str>,
+) -> bool {
     let ctx_early = APP_CONTEXT.get().cloned();
-    let want_settings = argv.contains(&"--settings".to_string());
-    let want_library = argv.contains(&"--library".to_string());
-    let want_upload = argv.contains(&"--upload".to_string());
+    let want_settings = argv.iter().any(|a| a == "--settings");
+    let want_library = argv.iter().any(|a| a == "--library");
+    let want_upload = argv.iter().any(|a| a == "--upload");
+    let want_background = argv.iter().any(|a| a == "--background");
     let setup_required = api_key_missing(ctx_early.as_deref());
-    let secondary_activation = cmdline.is_remote();
-    let ctx_lookup = command_line_context;
-    let file_args = media_file_arguments(&argv);
+    let bg_sync = ctx_early
+        .as_ref()
+        .is_some_and(|c| c.config.read().data.background_sync_enabled);
+    let file_args = media_file_arguments(argv);
 
     if !file_args.is_empty() && !setup_required {
-        // Files were passed -- open the staging view.
         crate::library::staging_view::build_staging_window(
             app,
-            ctx_lookup(),
+            command_line_context(),
             file_args,
             want_upload,
+            token,
         );
-    } else if want_settings || setup_required {
-        open_settings_window_now(app, ctx_lookup());
+        true
+    } else if want_settings || (setup_required && !want_background) {
+        open_settings_with_token(app, command_line_context(), token);
+        true
     } else if want_library {
-        open_library_window_now(app, ctx_lookup());
-    } else if secondary_activation
-        || !ctx_early
-            .as_ref()
-            .map(|c| c.config.read().data.background_sync_enabled)
-            .unwrap_or(false)
-    {
-        open_default_window(app, ctx_lookup());
+        open_library_with_token(app, command_line_context(), token);
+        true
+    } else if should_open_on_launch(secondary, want_background, bg_sync, token.is_some()) {
+        open_default_with_token(app, command_line_context(), token);
+        true
+    } else {
+        false
     }
+}
 
-    app.activate();
-    0.into()
+/// Whether an icon/CLI invocation without explicit window flags should present a window.
+fn should_open_on_launch(
+    secondary: bool,
+    background_flag: bool,
+    background_sync: bool,
+    has_startup_token: bool,
+) -> bool {
+    !background_flag && (secondary || !background_sync || has_startup_token)
+}
+
+/// Extract the XDG/X11 startup notification token forwarded with `cmdline`, if any.
+fn startup_token(cmdline: &gtk::gio::ApplicationCommandLine) -> Option<String> {
+    let from_platform = cmdline
+        .platform_data()
+        .filter(|d| d.is_type(glib::VariantTy::VARDICT))
+        .and_then(|d| {
+            glib::VariantDict::new(Some(&d))
+                .lookup::<String>("desktop-startup-id")
+                .ok()
+                .flatten()
+        });
+    let from_env = |key: &str| cmdline.getenv(key).map(|val| val.to_string());
+    from_platform
+        .or_else(|| from_env("XDG_ACTIVATION_TOKEN"))
+        .or_else(|| from_env("DESKTOP_STARTUP_ID"))
+        .or_else(|| local_display_startup_token(cmdline.is_remote()))
+        .filter(|s| !s.trim().is_empty())
+}
+
+fn local_display_startup_token(is_remote: bool) -> Option<String> {
+    if is_remote {
+        None
+    } else {
+        crate::take_initial_startup_token()
+    }
+}
+
+fn present_window_with_token(win: &gtk::Window, token: Option<&str>) {
+    if let Some(token) = token {
+        win.set_startup_id(token);
+    }
+    win.present();
 }
 
 /// True until an API key is configured (or before the app context exists).
@@ -263,11 +353,11 @@ pub(super) fn quits_on_close(app: &adw::Application, ctx: &AppContext) -> bool {
 }
 
 /// Open whichever window the user prefers, presenting an existing instance if available.
-pub(super) fn open_default_window(app: &adw::Application, ctx: Arc<AppContext>) {
+fn open_default_with_token(app: &adw::Application, ctx: Arc<AppContext>, token: Option<&str>) {
     if let Some(win) = find_window(app, "mimick-library-window")
         .or_else(|| find_window(app, "mimick-settings-window"))
     {
-        win.present();
+        present_window_with_token(&win, token);
         return;
     }
     // Until a server is set up there's no library to show: Settings walks through setup,
@@ -278,35 +368,43 @@ pub(super) fn open_default_window(app: &adw::Application, ctx: Arc<AppContext>) 
         (config.data.library_view_enabled, has_key)
     };
     if library && set_up {
-        open_library_window_now(app, ctx);
+        open_library_with_token(app, ctx, token);
     } else {
-        open_settings_window_now(app, ctx);
+        open_settings_with_token(app, ctx, token);
     }
 }
 
 /// Open Settings window or present existing settings instance.
 pub(super) fn open_settings_window_now(app: &adw::Application, ctx: Arc<AppContext>) {
+    open_settings_with_token(app, ctx, None);
+}
+
+fn open_settings_with_token(app: &adw::Application, ctx: Arc<AppContext>, token: Option<&str>) {
     if let Some(win) = find_window(app, "mimick-settings-window") {
-        win.present();
+        present_window_with_token(&win, token);
         return;
     }
     log::debug!("Opening settings window");
-    build_settings_window(app, ctx);
+    build_settings_window_with_token(app, ctx, token);
 }
 
 /// Open Library window, falling back to Settings if disabled.
 pub(super) fn open_library_window_now(app: &adw::Application, ctx: Arc<AppContext>) {
+    open_library_with_token(app, ctx, None);
+}
+
+fn open_library_with_token(app: &adw::Application, ctx: Arc<AppContext>, token: Option<&str>) {
     if let Some(win) = find_window(app, "mimick-library-window") {
-        win.present();
+        present_window_with_token(&win, token);
         return;
     }
     if !ctx.config.read().data.library_view_enabled {
         log::info!("Library view is disabled in settings; opening Settings instead");
-        open_settings_window_now(app, ctx);
+        open_settings_with_token(app, ctx, token);
         return;
     }
     log::debug!("Opening library window");
-    library::build_library_window(app, ctx);
+    library::build_library_window(app, ctx, token);
 }
 
 /// Helper to look up active GTK window instances by widget name.
@@ -316,7 +414,22 @@ fn find_window(app: &adw::Application, name: &str) -> Option<gtk::Window> {
 
 #[cfg(test)]
 mod tests {
+    use super::should_open_on_launch;
     use crate::config::{self, FolderRules, WatchPathEntry, best_matching_watch_entry};
+
+    #[test]
+    fn desktop_icon_launch_opens_window_even_with_background_sync_enabled() {
+        // Primary launch from desktop icon carries a startup token -> opens window.
+        assert!(should_open_on_launch(false, false, true, true));
+        // Secondary launch while running in tray -> opens window.
+        assert!(should_open_on_launch(true, false, true, false));
+        // Autostart with --background -> stays in tray, even if a token was present.
+        assert!(!should_open_on_launch(false, true, true, true));
+        // Legacy autostart without --background and no startup token -> stays in tray.
+        assert!(!should_open_on_launch(false, false, true, false));
+        // CLI launch when background sync is off -> opens window.
+        assert!(should_open_on_launch(false, false, false, false));
+    }
 
     #[test]
     fn test_live_queue_matching_prefers_most_specific_watch_path() {

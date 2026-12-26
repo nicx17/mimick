@@ -217,8 +217,11 @@ fn person_button(ui: &Rc<LibraryWindowUi>, person: &Person, age: Option<&str>) -
         ))
         .css_classes(["flat"])
         .build();
-    let (ui, id) = (ui.clone(), person.id.clone());
+    let (ui, id) = (Rc::downgrade(ui), person.id.clone());
     button.connect_clicked(move |_| {
+        let Some(ui) = ui.upgrade() else {
+            return;
+        };
         ui.nav.pop();
         let source = LibrarySource::Person {
             id: id.clone(),

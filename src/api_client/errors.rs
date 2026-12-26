@@ -24,6 +24,10 @@ pub(super) enum RequestContext {
     ServerAbout,
 }
 
+fn is_permanent_http_status(status: u16) -> bool {
+    matches!(status, 400 | 401 | 403 | 413 | 415 | 422)
+}
+
 /// Map an HTTP status code to an actionable user-facing `ApiIssue`.
 pub(super) fn classify_http_issue(
     context: RequestContext,
@@ -33,6 +37,7 @@ pub(super) fn classify_http_issue(
     known_status_issue(context, status).unwrap_or_else(|| ApiIssue {
         summary: failure_summary(context, subject),
         guidance: fill(gettext("The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."), &[("status", &status.to_string())]),
+        permanent: is_permanent_http_status(status),
     })
 }
 
@@ -78,6 +83,7 @@ fn known_status_issue(context: RequestContext, status: u16) -> Option<ApiIssue> 
     Some(ApiIssue {
         summary: summary.to_string(),
         guidance: guidance.to_string(),
+        permanent: is_permanent_http_status(status),
     })
 }
 
@@ -120,6 +126,7 @@ pub(super) fn classify_network_issue(context: RequestContext, error: &reqwest::E
         ApiIssue {
             summary: gettext("The Immich request timed out"),
             guidance: gettext("Check network quality and server responsiveness, then retry."),
+            permanent: false,
         }
     } else if error.is_connect() {
         ApiIssue {
@@ -127,6 +134,7 @@ pub(super) fn classify_network_issue(context: RequestContext, error: &reqwest::E
             guidance: gettext(
                 "Check the configured URLs, your network connection, and whether the server is online.",
             ),
+            permanent: false,
         }
     } else {
         ApiIssue {
@@ -134,6 +142,7 @@ pub(super) fn classify_network_issue(context: RequestContext, error: &reqwest::E
             guidance: gettext(
                 "Retry the request after checking network connectivity and server health.",
             ),
+            permanent: false,
         }
     }
 }

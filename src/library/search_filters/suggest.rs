@@ -60,4 +60,22 @@ impl SuggestRow {
     pub fn clear(&self) {
         self.row.set_selected(0);
     }
+
+    /// Select `target` if listed, or insert it so a saved search's value shows before options load.
+    pub fn select_or_insert(&self, target: Option<&str>) {
+        let Some(target) = target.map(str::trim).filter(|s| !s.is_empty()) else {
+            self.clear();
+            return;
+        };
+        if let Some(index) = self.values.borrow().iter().position(|v| v == target) {
+            self.row.set_selected(index as u32 + 1);
+            return;
+        }
+        let mut values = self.values.borrow().clone();
+        values.push(target.to_string());
+        self.set_values(values);
+        if let Some(index) = self.values.borrow().iter().position(|v| v == target) {
+            self.row.set_selected(index as u32 + 1);
+        }
+    }
 }

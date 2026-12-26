@@ -16,6 +16,8 @@ use super::{LOCAL_ID_PREFIX, LibraryWindowUi};
 
 mod activity;
 mod albums;
+mod compare;
+mod cull;
 mod details;
 mod edit;
 mod face_people;
@@ -208,6 +210,8 @@ pub(super) struct Lightbox {
     faces: faces::PhotoFaces,
     face_mode: faces::FaceMode,
     edit_mode: edit::EditMode,
+    cull_mode: cull::CullMode,
+    compare_mode: compare::CompareMode,
     slideshow: slideshow::Slideshow,
     actions: ActionBar,
     details: DetailsPane,
@@ -258,6 +262,8 @@ pub(super) fn open_lightbox(ui: Rc<LibraryWindowUi>, position: u32) {
     lightbox.connect_faces();
     lightbox.connect_face_highlights();
     lightbox.connect_edit_mode();
+    lightbox.connect_cull();
+    lightbox.connect_compare();
     lightbox.render();
     lightbox.ui.nav.push(&lightbox.header.page);
     let slot = &lightbox.ui.interaction.lightbox;
@@ -327,6 +333,8 @@ pub(super) fn close_lightbox(ui: &LibraryWindowUi) {
 impl Lightbox {
     fn release(&self) {
         self.stop_slideshow();
+        self.exit_cull_mode();
+        self.compare_mode.clear();
         self.close_fullscreen();
         if let Some(handler) = self.collapse_handler.take() {
             self.ui.split.disconnect(handler);

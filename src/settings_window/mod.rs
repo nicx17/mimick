@@ -91,17 +91,12 @@ fn watch_path_entry(
     if uploads_to_library {
         rules.restrict_to_library_uploads();
     }
-
-    // Nothing to store beyond the path, so keep the legacy plain-string form.
     if is_default && !has_rules && resolved_album_name.is_none() {
         return WatchPathEntry::Simple(folder);
     }
-
     let album_id = resolved_album_name
         .as_ref()
         .and_then(|n| albums.get(n).cloned());
-    // A non-UTF-8 or root folder still needs an album name: storing `None` here
-    // would make the entry read back as a library-only target.
     let stored_album_name = if uploads_to_library {
         None
     } else {
@@ -182,8 +177,20 @@ fn format_sync_age(timestamp: Option<f64>) -> String {
 }
 
 /// Construct and present the settings window as a top-level window.
-pub fn build_settings_window(app: &adw::Application, ctx: Arc<AppContext>) {
-    build_settings_window_with_parent(app, ctx, None);
+pub fn build_settings_window_with_token(
+    app: &adw::Application,
+    ctx: Arc<AppContext>,
+    startup_id: Option<&str>,
+) {
+    build_settings_window_full(app, ctx, None, startup_id);
+}
+
+pub fn build_settings_window_with_parent(
+    app: &adw::Application,
+    ctx: Arc<AppContext>,
+    parent: Option<&adw::ApplicationWindow>,
+) {
+    build_settings_window_full(app, ctx, parent, None);
 }
 
 /// Construct and present the settings window, optionally transient for a parent window.
@@ -244,10 +251,11 @@ fn wire_settings_interactions(
     wiring::connect_detailed_logs_row(ctx, &groups.troubleshooting.detailed_logs_row);
 }
 
-pub fn build_settings_window_with_parent(
+fn build_settings_window_full(
     app: &adw::Application,
     ctx: Arc<AppContext>,
     parent: Option<&adw::ApplicationWindow>,
+    startup_id: Option<&str>,
 ) {
     let config = ctx.config.read().clone();
     let (window, status_page, settings_page) = open_shell(app, parent, &config);
@@ -279,6 +287,9 @@ pub fn build_settings_window_with_parent(
         ctx.state.clone(),
         ctx.config.clone(),
     );
+    if let Some(id) = startup_id {
+        window.set_startup_id(id);
+    }
     window.present();
 }
 

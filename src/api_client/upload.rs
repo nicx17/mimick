@@ -57,7 +57,6 @@ impl ImmichApiClient {
     ) -> Option<(reqwest::multipart::Form, String, u64, Option<String>)> {
         let meta = self.read_asset_metadata(file_path).await?;
         let path = Path::new(file_path);
-
         let (created_ts, modified_ts) = file_timestamps(&meta);
         let created_at = unix_to_utc_iso8601(created_ts);
         let modified_at = unix_to_utc_iso8601(modified_ts);
@@ -66,39 +65,19 @@ impl ImmichApiClient {
             .file_name()
             .map(|n| n.to_string_lossy().to_string())
             .unwrap_or_else(|| "upload".to_string());
-        let mime = mime_for_path(path);
-
-        log::info!("Uploading: {} ({} bytes)", file_path, meta.len());
-        log::debug!("  checksum={}, created={}", checksum, created_at);
         let file_len = meta.len();
+        log::info!("Uploading: {} ({} bytes)", file_path, file_len);
+        log::debug!("  checksum={}, created={}", checksum, created_at);
 
-        // Stream the file body so large videos do not get buffered into memory.
         let file = self.open_asset_file(path, file_path).await?;
-
-        let progress_for_stream = progress.cloned();
-        let mut uploaded_bytes = 0_u64;
-        let stream = tokio_util::codec::FramedRead::new(file, tokio_util::codec::BytesCodec::new())
-            .inspect_ok(move |chunk| {
-                uploaded_bytes = uploaded_bytes.saturating_add(chunk.len() as u64);
-                if let Some(callback) = &progress_for_stream {
-                    callback(uploaded_bytes, Some(file_len));
-                }
-            });
-        let file_body = reqwest::Body::wrap_stream(stream);
-
-        let file_part = reqwest::multipart::Part::stream_with_length(file_body, file_len)
-            .file_name(filename.clone())
-            .mime_str(mime)
-            .ok()?;
-
+        let file_part =
+            streaming_file_part(file, file_len, &filename, mime_for_path(path), progress)?;
         let form = reqwest::multipart::Form::new()
             .part("assetData", file_part)
             .text("fileCreatedAt", created_at)
             .text("fileModifiedAt", modified_at)
             .text("isFavorite", "false");
-
         let form = Self::attach_sidecar(form, sidecar_path).await;
-
         Some((form, filename, file_len, desired_time_zone))
     }
 
@@ -130,7 +109,8 @@ impl ImmichApiClient {
             }
             413 => self.handle_upload_too_large(filename).await,
             401 | 403 => self.handle_upload_auth_error().await,
-            502..=504 => self.handle_upload_server_error(status, filename).await,
+            429 => self.handle_upload_rate_limited(&resp, filename).await,
+            500 | 502..=504 => self.handle_upload_server_error(status, filename).await,
             _ => {
                 self.handle_upload_unknown_error(resp, status, filename)
                     .await
@@ -146,6 +126,25 @@ impl ImmichApiClient {
 
     async fn handle_upload_auth_error(&self) -> Option<String> {
         self.set_upload_issue(upload_auth_issue()).await;
+        None
+    }
+
+    async fn handle_upload_rate_limited(
+        &self,
+        resp: &reqwest::Response,
+        filename: &str,
+    ) -> Option<String> {
+        let wait_secs = resp
+            .headers()
+            .get(reqwest::header::RETRY_AFTER)
+            .and_then(|v| v.to_str().ok())
+            .and_then(|s| s.trim().parse::<u64>().ok())
+            .map_or(5, |secs| secs.clamp(1, 60));
+        log::warn!(
+            "Rate limited (429) uploading {filename}; backing off {wait_secs}s before retry"
+        );
+        self.set_upload_issue(temporary_server_issue()).await;
+        tokio::time::sleep(Duration::from_secs(wait_secs)).await;
         None
     }
 
@@ -322,6 +321,7 @@ impl ImmichApiClient {
                     } else {
                         gettext("Verify folder permissions and make sure the file is still accessible to the app.")
                     },
+                    permanent: missing,
                 })
                 .await;
                 None
@@ -336,6 +336,7 @@ impl ImmichApiClient {
                 self.set_issue(ApiIssue {
                     summary: gettext("Mimick could not open a queued file"),
                     guidance: gettext("The file may be locked, deleted, or outside the app's allowed folder access."),
+                    permanent: false,
                 })
                 .await;
                 None
@@ -350,6 +351,7 @@ impl ImmichApiClient {
                 self.set_issue(ApiIssue {
                     summary: gettext("No active server connection"),
                     guidance: gettext("Test the server connection in Settings and confirm at least one Immich URL is reachable."),
+                    permanent: false,
                 })
                 .await;
                 None
@@ -397,12 +399,35 @@ impl ImmichApiClient {
     }
 }
 
+fn streaming_file_part(
+    file: tokio::fs::File,
+    file_len: u64,
+    filename: &str,
+    mime: &str,
+    progress: Option<&TransferProgressCallback>,
+) -> Option<reqwest::multipart::Part> {
+    let progress_for_stream = progress.cloned();
+    let mut uploaded_bytes = 0_u64;
+    let stream = tokio_util::codec::FramedRead::new(file, tokio_util::codec::BytesCodec::new())
+        .inspect_ok(move |chunk| {
+            uploaded_bytes = uploaded_bytes.saturating_add(chunk.len() as u64);
+            if let Some(callback) = &progress_for_stream {
+                callback(uploaded_bytes, Some(file_len));
+            }
+        });
+    reqwest::multipart::Part::stream_with_length(reqwest::Body::wrap_stream(stream), file_len)
+        .file_name(filename.to_string())
+        .mime_str(mime)
+        .ok()
+}
+
 fn file_too_large_issue() -> ApiIssue {
     ApiIssue {
         summary: gettext("Immich rejected a file as too large"),
         guidance: gettext(
             "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files.",
         ),
+        permanent: true,
     }
 }
 
@@ -411,6 +436,7 @@ fn upload_auth_issue() -> ApiIssue {
         summary: gettext("Immich rejected the API key"),
         guidance: "Update the API key in Settings and ensure it has the Asset upload + update and Album read/create/albumAsset.create permissions."
             .to_string(),
+        permanent: true,
     }
 }
 
@@ -420,5 +446,6 @@ fn temporary_server_issue() -> ApiIssue {
         guidance: gettext(
             "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy.",
         ),
+        permanent: false,
     }
 }

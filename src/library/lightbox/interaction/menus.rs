@@ -25,11 +25,12 @@ impl Lightbox {
         self.picture.scrolled.add_controller(swipe);
     }
 
-    /// Not zoomed, editing, tagging faces, or playing a slideshow, where swipes mean other things.
+    /// Not zoomed, editing, tagging faces, comparing, or playing a slideshow.
     pub(in crate::library::lightbox) fn photo_at_rest(&self) -> bool {
         (self.zoom_level.get() - 1.0).abs() < 0.001
             && !self.edit_mode.is_active()
             && !self.face_mode.is_active()
+            && !self.compare_mode.is_active()
             && !self.slideshow.is_running()
     }
 
@@ -56,14 +57,36 @@ impl Lightbox {
             item: self.current_item()?,
             position: self.pos.get(),
         };
-        Some(item_menu(
-            self.ui.clone(),
-            parent,
-            target,
-            x,
-            y,
-            self.menu_hooks(),
-        ))
+        let menu = item_menu(self.ui.clone(), parent, target, x, y, self.menu_hooks());
+        self.append_review_actions(&menu);
+        Some(menu)
+    }
+
+    fn append_review_actions(self: &Rc<Self>, menu: &Menu) {
+        let cull_label = if self.cull_mode.is_active() {
+            gettextrs::gettext("Leave Review Mode")
+        } else {
+            gettextrs::gettext("Review Mode")
+        };
+        let lb_cull = Rc::downgrade(self);
+        menu.add_with_icon("object-select-symbolic", &cull_label, false, move || {
+            if let Some(lb) = lb_cull.upgrade() {
+                lb.toggle_cull_mode();
+            }
+        });
+        if self.ui.grid.model.n_items() > 1 {
+            let lb_cmp = Rc::downgrade(self);
+            menu.add_with_icon(
+                "view-dual-symbolic",
+                &gettextrs::gettext("Compare Side by Side"),
+                false,
+                move || {
+                    if let Some(lb) = lb_cmp.upgrade() {
+                        lb.enter_compare_mode();
+                    }
+                },
+            );
+        }
     }
 
     /// Hooks for the right-click menu so trash/edit there update this lightbox.

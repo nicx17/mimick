@@ -58,18 +58,11 @@ pub async fn queue_unsynced_files(
     if watch_paths.is_empty() {
         return;
     }
-
-    // ── Stage 1: Parallel enumerate + fingerprint ────────────────────────
-    //
-    // Read last_sync once, before spawning into rayon, to avoid locking
-    // shared_state on every file.
     let last_sync = shared_state
         .lock()
         .last_successful_sync_at
         .unwrap_or_default();
-
     let global_xmp_enabled = app_ctx.config.read().data.upload_xmp_sidecars;
-
     let (candidates, mut seen_paths, skipped_enum, enum_errors) = enumerate_candidates(
         &watch_paths,
         catchup_mode,
@@ -77,40 +70,89 @@ pub async fn queue_unsynced_files(
         &shared_state,
         global_xmp_enabled,
     );
-
-    // ── Stage 2: Async decide + queue ────────────────────────────────────
-
-    let album_id_cache = resolve_album_ids_for_candidates(&candidates, &api_client).await;
-
-    // 2b. Per-candidate: sync_decision -> hash (if needed) -> collect FileTask.
-    //     Tasks are NOT yet queued; we batch a server-side checksum check next
-    //     so files already on Immich never enter the upload pipeline.
-    let (prepared_tasks, skipped, errors) =
-        prepare_candidates(candidates, &sync_index, &api_client, &album_id_cache).await;
-
-    // 2c & 2d: Batch pre-flight existing check, split tasks, and inline reassociate hits.
-    let (to_upload, reassociated) =
-        filter_and_reassociate_existing(prepared_tasks, &api_client, &sync_index).await;
-    let queued = queue_tasks(&queue_manager, to_upload).await;
-
-    trash_remote_assets_for_missing_local_files(
+    let (queued, reassociated, skipped, errors) = stage_two_sync(
+        candidates,
         &watch_paths,
-        &seen_paths,
-        sync_index.clone(),
-        api_client.clone(),
+        &mut seen_paths,
+        &queue_manager,
+        &sync_index,
+        &api_client,
+        app_ctx,
     )
     .await;
-
-    reconcile::sync_album_to_folder_entries(&watch_paths, app_ctx).await;
-
-    prune_index_entries_for_missing_files(&watch_paths, &mut seen_paths, &sync_index);
-
     log_scan_summary(
         queued,
         reassociated,
         skipped_enum + skipped,
         enum_errors + errors,
     );
+}
+
+async fn stage_two_sync(
+    candidates: Vec<ScanCandidate>,
+    watch_paths: &[WatchPathEntry],
+    seen_paths: &mut HashSet<String>,
+    queue_manager: &QueueManager,
+    sync_index: &Arc<ShardedSyncIndex>,
+    api_client: &Arc<ImmichApiClient>,
+    app_ctx: Arc<AppContext>,
+) -> (usize, usize, usize, usize) {
+    let server_online = api_client.check_connection().await;
+    if !server_online {
+        log::info!(
+            "Immich server unreachable during startup scan; queueing unsynced local files offline"
+        );
+    }
+    let album_id_cache = if server_online {
+        resolve_album_ids_for_candidates(&candidates, api_client).await
+    } else {
+        Arc::new(Mutex::new(HashMap::new()))
+    };
+    let (prepared_tasks, skipped, errors) = prepare_candidates(
+        candidates,
+        sync_index,
+        api_client,
+        &album_id_cache,
+        server_online,
+    )
+    .await;
+    let (to_upload, reassociated) = if server_online {
+        filter_and_reassociate_existing(prepared_tasks, api_client, sync_index).await
+    } else {
+        (prepared_tasks, 0)
+    };
+    let queued = queue_tasks(queue_manager, to_upload).await;
+    finalize_scan_reconciliation(
+        watch_paths,
+        seen_paths,
+        sync_index,
+        api_client,
+        app_ctx,
+        server_online,
+    )
+    .await;
+    (queued, reassociated, skipped, errors)
+}
+
+async fn finalize_scan_reconciliation(
+    watch_paths: &[WatchPathEntry],
+    seen_paths: &mut HashSet<String>,
+    sync_index: &Arc<ShardedSyncIndex>,
+    api_client: &Arc<ImmichApiClient>,
+    app_ctx: Arc<AppContext>,
+    server_online: bool,
+) {
+    if server_online {
+        reconcile::trash_remote_assets_for_missing_local_files(
+            watch_paths,
+            seen_paths,
+            sync_index.clone(),
+            api_client.clone(),
+        )
+        .await;
+        reconcile::sync_album_to_folder_entries(watch_paths, app_ctx).await;
+    }
+    reconcile::prune_index_entries_for_missing_files(watch_paths, seen_paths, sync_index);
 }
 
 type AlbumIdCache = Arc<Mutex<HashMap<String, Option<String>>>>;
@@ -129,13 +171,22 @@ async fn prepare_candidates(
     sync_index: &Arc<ShardedSyncIndex>,
     api_client: &Arc<ImmichApiClient>,
     album_cache: &AlbumIdCache,
+    server_online: bool,
 ) -> (Vec<FileTask>, usize, usize) {
     let prepared = Mutex::new(Vec::new());
     let skipped = AtomicUsize::new(0);
     let errors = AtomicUsize::new(0);
     stream::iter(candidates)
         .for_each_concurrent(16, |candidate| async {
-            match prepare_candidate(candidate, sync_index, api_client, album_cache).await {
+            match prepare_candidate(
+                candidate,
+                sync_index,
+                api_client,
+                album_cache,
+                server_online,
+            )
+            .await
+            {
                 CandidateOutcome::Prepared(task) => prepared.lock().push(*task),
                 CandidateOutcome::UpToDate => {
                     skipped.fetch_add(1, Ordering::Relaxed);
@@ -159,52 +210,103 @@ async fn prepare_candidate(
     sync_index: &ShardedSyncIndex,
     api_client: &Arc<ImmichApiClient>,
     album_cache: &AlbumIdCache,
+    server_online: bool,
 ) -> CandidateOutcome {
-    let album_name = candidate.album_name.clone();
-
-    // Lookup existing album ID (no lock held across await).
-    let existing_album_id = album_name
-        .as_ref()
-        .and_then(|name| album_cache.lock().get(name).cloned().flatten());
-    let target = SyncTarget {
-        album_name: album_name.clone(),
-        album_id: existing_album_id,
-    };
-
+    let target = cached_sync_target(&candidate, sync_index, album_cache, server_online);
     let (reassociate_only, cached_checksum) =
         match candidate_sync_state(&candidate.path, sync_index, &target) {
             Ok(state) => state,
             Err(outcome) => return outcome,
         };
-
-    let album_id = match album_name.as_deref() {
-        Some(name) => match resolve_album(api_client, name, album_cache).await {
-            Ok(id) => id,
-            Err(err) => {
-                log::warn!(
-                    "Startup scan skipping '{}': album resolution failed: {}",
-                    candidate.path,
-                    err
-                );
-                return CandidateOutcome::Failed;
-            }
-        },
-        None => None,
+    let album_id = match resolve_candidate_album_id(
+        &candidate.path,
+        candidate.album_name.as_deref(),
+        &target.album_id,
+        api_client,
+        album_cache,
+        server_online,
+    )
+    .await
+    {
+        Ok(id) => id,
+        Err(outcome) => return outcome,
     };
-
-    match hash_to_task(
+    hash_to_task(
         candidate.path,
         candidate.watch_path,
         album_id,
-        album_name,
+        candidate.album_name,
         reassociate_only,
         cached_checksum,
         candidate.sidecar_enabled,
     )
     .await
-    {
-        Ok(task) => CandidateOutcome::Prepared(Box::new(task)),
-        Err(()) => CandidateOutcome::Failed,
+    .map_or(CandidateOutcome::Failed, |t| {
+        CandidateOutcome::Prepared(Box::new(t))
+    })
+}
+
+fn cached_sync_target(
+    candidate: &ScanCandidate,
+    sync_index: &ShardedSyncIndex,
+    album_cache: &AlbumIdCache,
+    server_online: bool,
+) -> SyncTarget {
+    let album_id = cached_target_album_id(
+        &candidate.path,
+        &candidate.album_name,
+        sync_index,
+        album_cache,
+        server_online,
+    );
+    SyncTarget {
+        album_name: candidate.album_name.clone(),
+        album_id,
+    }
+}
+
+async fn resolve_candidate_album_id(
+    path: &str,
+    album_name: Option<&str>,
+    fallback_id: &Option<String>,
+    api_client: &ImmichApiClient,
+    album_cache: &AlbumIdCache,
+    server_online: bool,
+) -> Result<Option<String>, CandidateOutcome> {
+    if !server_online {
+        return Ok(fallback_id.clone());
+    }
+    let Some(name) = album_name else {
+        return Ok(None);
+    };
+    resolve_album(api_client, name, album_cache)
+        .await
+        .map_err(|err| {
+            log::warn!(
+                "Startup scan skipping '{}': album resolution failed: {}",
+                path,
+                err
+            );
+            CandidateOutcome::Failed
+        })
+}
+
+fn cached_target_album_id(
+    path: &str,
+    album_name: &Option<String>,
+    sync_index: &ShardedSyncIndex,
+    album_cache: &AlbumIdCache,
+    server_online: bool,
+) -> Option<String> {
+    if server_online {
+        album_name
+            .as_ref()
+            .and_then(|name| album_cache.lock().get(name).cloned().flatten())
+    } else {
+        sync_index
+            .record_for_path(path)
+            .filter(|record| &record.album_name == album_name)
+            .and_then(|record| record.album_id)
     }
 }
 
@@ -256,200 +358,5 @@ fn log_scan_summary(queued: usize, reassociated: usize, skipped: usize, errors: 
     );
 }
 
-/// Trash remote Immich assets when their corresponding local file has been removed.
-async fn trash_remote_assets_for_missing_local_files(
-    watch_paths: &[WatchPathEntry],
-    seen_paths: &HashSet<String>,
-    sync_index: Arc<ShardedSyncIndex>,
-    api_client: Arc<ImmichApiClient>,
-) {
-    for entry in watch_paths {
-        sync_missing_files_for_entry(entry, seen_paths, &sync_index, &api_client).await;
-    }
-}
-
-async fn sync_missing_files_for_entry(
-    entry: &WatchPathEntry,
-    seen_paths: &HashSet<String>,
-    sync_index: &ShardedSyncIndex,
-    api_client: &ImmichApiClient,
-) {
-    if entry.uploads_to_library() || !entry.rules().delete_folder_to_album {
-        return;
-    }
-    for (path, record) in sync_index.records_under_path(Path::new(entry.path())) {
-        if seen_paths.contains(&path) {
-            continue;
-        }
-        let album_name = missing_file_album_name(entry, &path, &record.album_name);
-        let album_id = configured_album_id(entry).or(record.album_id);
-        let album_id = match album_id {
-            Some(id) => id,
-            None => match api_client.get_album_id_if_exists(&album_name).await {
-                Ok(Some(id)) => id,
-                Ok(None) => continue,
-                Err(err) => {
-                    log::warn!(
-                        "Startup deletion sync could not resolve album '{}': {}",
-                        album_name,
-                        err
-                    );
-                    continue;
-                }
-            },
-        };
-        trash_remote_asset_by_checksum(
-            api_client,
-            sync_index,
-            &path,
-            &album_id,
-            &record.checksum,
-            &album_name,
-        )
-        .await;
-    }
-}
-
-fn missing_file_album_name(
-    entry: &WatchPathEntry,
-    path: &str,
-    recorded_name: &Option<String>,
-) -> String {
-    entry
-        .album_name()
-        .map(ToString::to_string)
-        .or(recorded_name.clone())
-        .or_else(|| {
-            Path::new(path)
-                .parent()
-                .and_then(Path::file_name)
-                .map(|name| name.to_string_lossy().to_string())
-        })
-        .unwrap_or_else(|| "Mimick".to_string())
-}
-
-fn configured_album_id(entry: &WatchPathEntry) -> Option<String> {
-    match entry {
-        WatchPathEntry::WithConfig { album_id, .. } => album_id.clone(),
-        WatchPathEntry::Simple(_) => None,
-    }
-}
-
-fn prune_index_entries_for_missing_files(
-    watch_paths: &[WatchPathEntry],
-    seen_paths: &mut HashSet<String>,
-    sync_index: &ShardedSyncIndex,
-) {
-    // Prune index entries for files that no longer exist. If a folder is
-    // configured to mirror local deletions to the album, keep its missing
-    // records so the next album sync can move the remote asset to trash.
-    for entry in watch_paths {
-        let rules = entry.rules();
-        if entry.uploads_to_library() || !rules.delete_folder_to_album {
-            continue;
-        }
-        let root = Path::new(entry.path());
-        for (path, _) in sync_index.records_under_path(root) {
-            seen_paths.insert(path);
-        }
-    }
-    if let Err(err) = sync_index.prune_missing(seen_paths) {
-        log::warn!("Failed to prune sync index after startup scan: {}", err);
-    }
-}
-
-/// Locate and move a remote asset to Immich trash by looking up its checksum in an album.
-async fn trash_remote_asset_by_checksum(
-    api_client: &ImmichApiClient,
-    sync_index: &ShardedSyncIndex,
-    local_path: &str,
-    album_id: &str,
-    checksum: &str,
-    album_name: &str,
-) -> bool {
-    match find_album_asset_id_by_checksum(api_client, album_id, checksum).await {
-        Ok(Some((asset_id, filename))) => {
-            trash_remote_asset(
-                api_client, sync_index, local_path, album_name, asset_id, filename,
-            )
-            .await
-        }
-        Ok(None) => false,
-        Err(err) => {
-            log::warn!(
-                "Startup deletion sync could not inspect album '{}': {}",
-                album_name,
-                err
-            );
-            false
-        }
-    }
-}
-
-async fn trash_remote_asset(
-    api_client: &ImmichApiClient,
-    sync_index: &ShardedSyncIndex,
-    local_path: &str,
-    album_name: &str,
-    asset_id: String,
-    filename: String,
-) -> bool {
-    match api_client.delete_assets(&[asset_id]).await {
-        Ok(()) => {
-            if let Err(err) = sync_index.remove_path(local_path) {
-                log::warn!(
-                    "Startup deletion sync trashed '{}' in album '{}' but could not remove sync record for '{}': {}",
-                    filename,
-                    album_name,
-                    local_path,
-                    err
-                );
-            }
-            log::info!(
-                "Startup deletion sync moved '{}' in album '{}' to Immich trash",
-                filename,
-                album_name
-            );
-            true
-        }
-        Err(err) => {
-            log::warn!(
-                "Startup deletion sync could not move '{}' in album '{}' to trash: {}",
-                filename,
-                album_name,
-                err
-            );
-            false
-        }
-    }
-}
-
-/// Find the remote asset ID matching the given checksum inside an album.
-async fn find_album_asset_id_by_checksum(
-    api_client: &ImmichApiClient,
-    album_id: &str,
-    checksum: &str,
-) -> Result<Option<(String, String)>, String> {
-    let mut page = 1;
-    loop {
-        let (assets, has_more) = api_client
-            .fetch_album_assets(album_id, page, 1000, None)
-            .await?;
-        if let Some(asset) = assets
-            .into_iter()
-            .find(|asset| asset.checksum.as_deref() == Some(checksum))
-        {
-            return Ok(Some((asset.id, asset.filename)));
-        }
-        if !has_more {
-            return Ok(None);
-        }
-        page += 1;
-    }
-}
-
-/// Stage 1: Walk all watch paths in parallel using rayon.
-///
-/// Returns `(candidates, seen_paths, skipped_count, error_count)`.
 #[cfg(test)]
 mod tests;

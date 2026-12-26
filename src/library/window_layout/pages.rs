@@ -5,6 +5,7 @@ use crate::library::duplicates_view::{DuplicatesView, build_duplicates_view};
 use crate::library::folders_view::{FoldersView, build_folders_view};
 use crate::library::memories_view::{MemoriesView, build_memories_view};
 use crate::library::people_view::{PeopleView, build_people_view};
+use crate::library::places_view::{PlacesView, build_places_view};
 use crate::library::shared_links_view::{SharedLinksView, build_shared_links_view};
 use crate::library::sharing_view::{SharingView, build_sharing_view};
 use crate::library::tags_view::{TagsView, build_tags_view};
@@ -13,6 +14,7 @@ use crate::library::workflows_view::{WorkflowsView, build_workflows_view};
 pub(super) struct Pages {
     pub(super) shared_links: SharedLinksView,
     pub(super) people: PeopleView,
+    pub(super) places: PlacesView,
     pub(super) tags: TagsView,
     pub(super) folders: FoldersView,
     pub(super) sharing: SharingView,
@@ -28,6 +30,8 @@ impl Pages {
         stack.add_named(&shared_links.root, Some("shared-links"));
         let people = build_people_view();
         stack.add_named(&people.root, Some("people"));
+        let places = build_places_view();
+        stack.add_named(&places.root, Some("places"));
         let tags = build_tags_view();
         stack.add_named(&tags.page.root, Some("tags"));
         let folders = build_folders_view();
@@ -45,6 +49,7 @@ impl Pages {
         Self {
             shared_links,
             people,
+            places,
             tags,
             folders,
             sharing,

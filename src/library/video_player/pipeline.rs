@@ -2,9 +2,16 @@ use gettextrs::gettext;
 use std::sync::Arc;
 
 use gstreamer as gst;
+use gstreamer::prelude::GstBinExt;
 use gstreamer_play as gst_play;
 use gtk::prelude::*;
 use parking_lot::Mutex;
+
+/// True when GStreamer has an HLS demuxer plugin installed (`hlsdemux2` or `hlsdemux`).
+pub(in crate::library) fn hls_supported() -> bool {
+    gst::ElementFactory::find("hlsdemux2").is_some()
+        || gst::ElementFactory::find("hlsdemux").is_some()
+}
 
 pub(super) fn build_play(
     volume: f64,
@@ -58,20 +65,34 @@ fn video_sink() -> Result<(gst::Element, gtk::gdk::Paintable), String> {
     Ok((gl_sink, paintable))
 }
 
+fn apply_extra_headers(element: &gst::Element, headers_store: &Mutex<Vec<(String, String)>>) {
+    if !element.has_property("extra-headers") {
+        return;
+    }
+    let pairs = headers_store.lock().clone();
+    if pairs.is_empty() {
+        return;
+    }
+    let mut builder = gst::Structure::builder("extra-headers");
+    for (name, val) in pairs {
+        builder = builder.field(&name, val);
+    }
+    element.set_property("extra-headers", builder.build());
+}
+
 fn connect_headers(pipeline: &gst::Element, headers_store: Arc<Mutex<Vec<(String, String)>>>) {
+    let source_headers = headers_store.clone();
     pipeline.connect("source-setup", false, move |args| {
-        let source = args[1].get::<gst::Element>().ok()?;
-        let pairs = headers_store.lock().clone();
-        if source.has_property("extra-headers") && !pairs.is_empty() {
-            let mut builder = gst::Structure::builder("extra-headers");
-            for (name, val) in pairs {
-                builder = builder.field(&name, val);
-            }
-            let headers = builder.build();
-            source.set_property("extra-headers", headers);
+        if let Ok(source) = args[1].get::<gst::Element>() {
+            apply_extra_headers(&source, &source_headers);
         }
         None
     });
+    if let Some(bin) = pipeline.downcast_ref::<gst::Bin>() {
+        bin.connect_deep_element_added(move |_, _, element| {
+            apply_extra_headers(element, &headers_store);
+        });
+    }
 }
 
 #[cfg(test)]

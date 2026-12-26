@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 12:35+0530\n"
+"POT-Creation-Date: 2026-12-26 17:57+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Dutch\n"
@@ -42,15 +42,15 @@ msgid "Reconnect to the Immich server before refreshing albums."
 msgstr ""
 "Maak opnieuw verbinding met de Immich-server voordat u albums vernieuwt."
 
-#: src/api_client/albums.rs:176
+#: src/api_client/albums.rs:177
 msgid "Failed to fetch albums"
 msgstr "Ophalen van albums mislukt"
 
-#: src/api_client/albums.rs:260 src/api_client/albums.rs:288
+#: src/api_client/albums.rs:261 src/api_client/albums.rs:289
 msgid "Cannot fetch albums to verify existence"
 msgstr "Kan albums niet ophalen om het bestaan te controleren"
 
-#: src/api_client/errors.rs:35
+#: src/api_client/errors.rs:39
 #, rust-format
 msgid ""
 "The server responded with HTTP {status}. Check the server logs and retry "
@@ -59,11 +59,11 @@ msgstr ""
 "De server reageerde met HTTP {status}. Controleer de serverlogboeken en "
 "probeer het opnieuw na het controleren van de huidige configuratie."
 
-#: src/api_client/errors.rs:43 src/api_client/upload.rs:411
+#: src/api_client/errors.rs:48 src/api_client/upload.rs:436
 msgid "Immich rejected the API key"
 msgstr "Immich heeft de API-sleutel geweigerd"
 
-#: src/api_client/errors.rs:45
+#: src/api_client/errors.rs:50
 msgid ""
 "Update the API key in Settings and confirm it still has the required Asset "
 "and Album permissions (see README for the full list)."
@@ -72,21 +72,21 @@ msgstr ""
 "vereiste item- en albummachtigingen heeft (zie de README voor de volledige "
 "lijst)."
 
-#: src/api_client/errors.rs:54
+#: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
 msgstr "Een albumverwijzing is niet langer geldig"
 
-#: src/api_client/errors.rs:55
+#: src/api_client/errors.rs:60
 msgid "Refresh the album list or choose a different album before retrying."
 msgstr ""
 "Vernieuw de albumlijst of kies een ander album voordat u het opnieuw "
 "probeert."
 
-#: src/api_client/errors.rs:59 src/api_client/upload.rs:402
+#: src/api_client/errors.rs:64 src/api_client/upload.rs:426
 msgid "Immich rejected a file as too large"
 msgstr "Immich heeft een bestand geweigerd omdat het te groot is"
 
-#: src/api_client/errors.rs:61
+#: src/api_client/errors.rs:66
 msgid ""
 "Reduce the file size, raise the server upload limit, or skip oversized files "
 "with folder rules."
@@ -94,11 +94,11 @@ msgstr ""
 "Verklein de bestandsgrootte, verhoog de uploadlimiet van de server of sla te "
 "grote bestanden over met mapregels."
 
-#: src/api_client/errors.rs:65
+#: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich heeft het verzoek beperkt wegens een verzoeklimiet"
 
-#: src/api_client/errors.rs:67
+#: src/api_client/errors.rs:72
 msgid ""
 "Wait a moment and retry. If this happens often, lower upload concurrency or "
 "check reverse proxy limits."
@@ -106,11 +106,11 @@ msgstr ""
 "Wacht even en probeer het opnieuw. Als dit vaak gebeurt, verlaag dan het "
 "aantal gelijktijdige uploads of controleer de limieten van de reverse-proxy."
 
-#: src/api_client/errors.rs:71 src/api_client/upload.rs:419
+#: src/api_client/errors.rs:76 src/api_client/upload.rs:445
 msgid "Immich is temporarily unavailable"
 msgstr "Immich is tijdelijk niet beschikbaar"
 
-#: src/api_client/errors.rs:73
+#: src/api_client/errors.rs:78
 msgid ""
 "Wait a moment and retry. If it keeps happening, inspect the server and "
 "reverse proxy logs."
@@ -118,77 +118,77 @@ msgstr ""
 "Wacht even en probeer het opnieuw. Als dit blijft gebeuren, controleer dan "
 "de server- en reverse-proxylogboeken."
 
-#: src/api_client/errors.rs:88
+#: src/api_client/errors.rs:94
 msgid "the upload"
 msgstr "de upload"
 
-#: src/api_client/errors.rs:90
+#: src/api_client/errors.rs:96
 #, rust-format
 msgid "Immich could not accept {subject}"
 msgstr "Immich kon {subject} niet accepteren"
 
-#: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
+#: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
 #: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:303
 msgid "Unnamed"
 msgstr "Naamloos"
 
-#: src/api_client/errors.rs:97
+#: src/api_client/errors.rs:103
 #, rust-format
 msgid "Immich could not create album '{album}'"
 msgstr "Immich kon album '{album}' niet aanmaken"
 
-#: src/api_client/errors.rs:101
+#: src/api_client/errors.rs:107
 msgid "Immich could not load the album list"
 msgstr "Immich kon de albumlijst niet laden"
 
-#: src/api_client/errors.rs:103
+#: src/api_client/errors.rs:109
 msgid "Immich could not add the asset to the selected album"
 msgstr "Immich kon het item niet toevoegen aan het geselecteerde album"
 
-#: src/api_client/errors.rs:105
+#: src/api_client/errors.rs:111
 msgid "Immich could not load a library thumbnail"
 msgstr "Immich kon een bibliotheekminiatuur niet laden"
 
-#: src/api_client/errors.rs:106
+#: src/api_client/errors.rs:112
 msgid "Immich could not load library assets"
 msgstr "Immich kon de bibliotheekitems niet laden"
 
-#: src/api_client/errors.rs:107
+#: src/api_client/errors.rs:113
 msgid "Immich could not run the smart library search"
 msgstr "Immich kon de slimme bibliotheekzoekopdracht niet uitvoeren"
 
-#: src/api_client/errors.rs:109
+#: src/api_client/errors.rs:115
 msgid "Immich could not run the metadata library search"
 msgstr "Immich kon de zoekopdracht op bibliotheekmetagegevens niet uitvoeren"
 
-#: src/api_client/errors.rs:111
+#: src/api_client/errors.rs:117
 msgid "Immich could not download the selected asset"
 msgstr "Immich kon het geselecteerde item niet downloaden"
 
-#: src/api_client/errors.rs:112
+#: src/api_client/errors.rs:118
 msgid "Immich could not load library statistics"
 msgstr "Immich kon de bibliotheekstatistieken niet laden"
 
-#: src/api_client/errors.rs:113
+#: src/api_client/errors.rs:119
 msgid "Immich could not load server version information"
 msgstr "Immich kon de serverversie-informatie niet laden"
 
-#: src/api_client/errors.rs:121
+#: src/api_client/errors.rs:127
 msgid "The Immich request timed out"
 msgstr "De Immich-aanvraag is verlopen"
 
-#: src/api_client/errors.rs:122
+#: src/api_client/errors.rs:128
 msgid "Check network quality and server responsiveness, then retry."
 msgstr ""
 "Controleer de netwerkkwaliteit en de reactiesnelheid van de server en "
 "probeer het opnieuw."
 
-#: src/api_client/errors.rs:126 src/api_client/mod.rs:480
+#: src/api_client/errors.rs:133 src/api_client/mod.rs:483
 msgid "Could not reach the Immich server"
 msgstr "Kon de Immich-server niet bereiken"
 
-#: src/api_client/errors.rs:128
+#: src/api_client/errors.rs:135
 msgid ""
 "Check the configured URLs, your network connection, and whether the server "
 "is online."
@@ -196,58 +196,58 @@ msgstr ""
 "Controleer de geconfigureerde URL's, uw netwerkverbinding en of de server "
 "online is."
 
-#: src/api_client/errors.rs:135
+#: src/api_client/errors.rs:143
 msgid ""
 "Retry the request after checking network connectivity and server health."
 msgstr ""
 "Probeer de aanvraag opnieuw na het controleren van de netwerkverbinding en "
 "de serverstatus."
 
-#: src/api_client/errors.rs:144
+#: src/api_client/errors.rs:153
 msgid "The upload request failed before completion"
 msgstr "De uploadaanvraag is mislukt voor voltooiing"
 
-#: src/api_client/errors.rs:145
+#: src/api_client/errors.rs:154
 msgid "The album request failed before completion"
 msgstr "De albumaanvraag is mislukt voor voltooiing"
 
-#: src/api_client/errors.rs:147
+#: src/api_client/errors.rs:156
 msgid "The album creation request failed before completion"
 msgstr "De aanvraag voor het aanmaken van het album is mislukt voor voltooiing"
 
-#: src/api_client/errors.rs:150
+#: src/api_client/errors.rs:159
 msgid "The album assignment request failed before completion"
 msgstr "De aanvraag voor albumtoewijzing is mislukt voor voltooiing"
 
-#: src/api_client/errors.rs:152
+#: src/api_client/errors.rs:161
 msgid "The thumbnail request failed before completion"
 msgstr "De miniatuuraanvraag is mislukt voor voltooiing"
 
-#: src/api_client/errors.rs:153
+#: src/api_client/errors.rs:162
 msgid "The library asset request failed before completion"
 msgstr "De aanvraag voor bibliotheekitems is mislukt voor voltooiing"
 
-#: src/api_client/errors.rs:154
+#: src/api_client/errors.rs:163
 msgid "The smart search request failed before completion"
 msgstr "De slimme zoekaanvraag is mislukt voor voltooiing"
 
-#: src/api_client/errors.rs:156
+#: src/api_client/errors.rs:165
 msgid "The metadata search request failed before completion"
 msgstr "De metagegevenszoekaanvraag is mislukt voor voltooiing"
 
-#: src/api_client/errors.rs:159
+#: src/api_client/errors.rs:168
 msgid "The asset download request failed before completion"
 msgstr "De download van het item is mislukt voor voltooiing"
 
-#: src/api_client/errors.rs:162
+#: src/api_client/errors.rs:171
 msgid "The library statistics request failed before completion"
 msgstr "De aanvraag voor bibliotheekstatistieken is mislukt voor voltooiing"
 
-#: src/api_client/errors.rs:165
+#: src/api_client/errors.rs:174
 msgid "The server version request failed before completion"
 msgstr "De aanvraag voor de serverversie is mislukt voor voltooiing"
 
-#: src/api_client/mod.rs:585
+#: src/api_client/mod.rs:589
 msgid "No active connection"
 msgstr "Geen actieve verbinding"
 
@@ -270,15 +270,15 @@ msgstr ""
 msgid "Invalid month {month}"
 msgstr "Ongeldige maand {month}"
 
-#: src/api_client/upload.rs:316
+#: src/api_client/upload.rs:315
 msgid "A queued file is no longer available"
 msgstr "Een bestand in de wachtrij is niet langer beschikbaar"
 
-#: src/api_client/upload.rs:318
+#: src/api_client/upload.rs:317
 msgid "Mimick could not read a queued file"
 msgstr "Mimick kon een bestand in de wachtrij niet lezen"
 
-#: src/api_client/upload.rs:321
+#: src/api_client/upload.rs:320
 msgid ""
 "Check that the watched folder still exists and that the file was not moved "
 "or deleted before upload."
@@ -286,7 +286,7 @@ msgstr ""
 "Controleer of de bewaakte map nog bestaat en of het bestand niet is "
 "verplaatst of verwijderd vóór het uploaden."
 
-#: src/api_client/upload.rs:323
+#: src/api_client/upload.rs:322
 msgid ""
 "Verify folder permissions and make sure the file is still accessible to the "
 "app."
@@ -305,11 +305,11 @@ msgstr ""
 "Het bestand is mogelijk vergrendeld, verwijderd of valt buiten de toegestane "
 "maptoegang van de app."
 
-#: src/api_client/upload.rs:351
+#: src/api_client/upload.rs:352
 msgid "No active server connection"
 msgstr "Geen actieve serververbinding"
 
-#: src/api_client/upload.rs:352
+#: src/api_client/upload.rs:353
 msgid ""
 "Test the server connection in Settings and confirm at least one Immich URL "
 "is reachable."
@@ -317,7 +317,7 @@ msgstr ""
 "Test de serververbinding in Instellingen en controleer of ten minste één "
 "Immich-URL bereikbaar is."
 
-#: src/api_client/upload.rs:404
+#: src/api_client/upload.rs:428
 msgid ""
 "Reduce the file size, raise the server's upload limits, or use a folder rule "
 "to skip oversized files."
@@ -325,7 +325,7 @@ msgstr ""
 "Verklein de bestandsgrootte, verhoog de uploadlimieten van de server of "
 "gebruik een mapregel om te grote bestanden over te slaan."
 
-#: src/api_client/upload.rs:421
+#: src/api_client/upload.rs:447
 msgid ""
 "Wait a moment and retry. If it keeps happening, check the server logs and "
 "reverse proxy."
@@ -341,32 +341,32 @@ msgstr ""
 "Reden voor het verzoek om achtergrondtoegang: Mimick moet op de achtergrond "
 "worden uitgevoerd om automatisch media te synchroniseren met Immich."
 
-#: src/autostart.rs:57
+#: src/autostart.rs:58
 #, rust-format
 msgid "Failed to contact the background portal: {err}"
 msgstr "Kan geen contact maken met het achtergrondportaal: {err}"
 
-#: src/autostart.rs:59
+#: src/autostart.rs:60
 #, rust-format
 msgid "The desktop rejected the autostart request: {err}"
 msgstr "De werkomgeving heeft het autostartverzoek geweigerd: {err}"
 
-#: src/autostart.rs:74
+#: src/autostart.rs:75
 #, rust-format
 msgid "Failed to create autostart directory: {err}"
 msgstr "Aanmaken van autostart-map mislukt: {err}"
 
-#: src/autostart.rs:88
+#: src/autostart.rs:89
 #, rust-format
 msgid "Failed to write autostart entry: {err}"
 msgstr "Schrijven van autostart-item mislukt: {err}"
 
-#: src/autostart.rs:114
+#: src/autostart.rs:115
 #, rust-format
 msgid "Failed to remove autostart entry: {err}"
 msgstr "Verwijderen van autostart-item mislukt: {err}"
 
-#: src/autostart.rs:126 src/autostart.rs:133
+#: src/autostart.rs:127 src/autostart.rs:134
 msgid "Could not locate the user config directory."
 msgstr "Kon de configuratiemap van de gebruiker niet vinden."
 
@@ -449,7 +449,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:331
+#: src/library/account.rs:35 src/library/window_layout.rs:332
 msgid "Account"
 msgstr "Account"
 
@@ -468,7 +468,7 @@ msgstr ""
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:371
 #: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
-#: src/library/tags_view.rs:356 src/library/trash_view.rs:263
+#: src/library/tags_view.rs:368 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:120
 msgid "Cancel"
@@ -592,7 +592,7 @@ msgid "The secret is shown once after creation."
 msgstr "Het geheim wordt na het aanmaken eenmalig getoond."
 
 #: src/library/account/keys.rs:99 src/library/album_picker.rs:433
-#: src/library/album_wiring.rs:36 src/library/tags_view.rs:275
+#: src/library/album_wiring.rs:36 src/library/tags_view.rs:287
 #: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "Aanmaken"
@@ -624,7 +624,7 @@ msgstr ""
 
 #: src/library/account/keys.rs:152 src/library/admin.rs:217
 #: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
-#: src/library/shortcuts_dialog.rs:179
+#: src/library/shortcuts_dialog.rs:189
 msgid "Close"
 msgstr "Sluiten"
 
@@ -702,8 +702,8 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:311 src/library/context_menu.rs:320
-#: src/library/context_menu.rs:335 src/library/masonry/canvas_helpers.rs:146
+#: src/library/account/keys.rs:311 src/library/context_menu.rs:377
+#: src/library/context_menu.rs:392 src/library/masonry/canvas_helpers.rs:146
 #: src/settings_window/mod.rs:65
 msgid "OK"
 msgstr "OK"
@@ -724,9 +724,9 @@ msgstr ""
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:348
-#: src/library/lightbox/files.rs:166 src/library/memories_view.rs:277
+#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:277
 #: src/library/shared_links_view.rs:377 src/library/tags_view.rs:202
-#: src/library/tags_view.rs:327 src/library/workflows_view.rs:315
+#: src/library/tags_view.rs:339 src/library/workflows_view.rs:315
 msgid "Delete"
 msgstr "Verwijderen"
 
@@ -756,7 +756,7 @@ msgid "Features"
 msgstr "Functies"
 
 #: src/library/account/preferences.rs:78 src/library/account/preferences.rs:132
-#: src/library/navigation.rs:216 src/library/sidebar/rows.rs:56
+#: src/library/navigation.rs:218 src/library/sidebar/rows.rs:56
 msgid "Memories"
 msgstr "Herinneringen"
 
@@ -777,14 +777,14 @@ msgid "Show Tags in the library"
 msgstr "Labels in de bibliotheek tonen"
 
 #: src/library/account/preferences.rs:80 src/library/asset_tags.rs:51
-#: src/library/navigation.rs:210 src/library/search_filters.rs:87
-#: src/library/sidebar/rows.rs:116
+#: src/library/navigation.rs:212 src/library/search_filters.rs:87
+#: src/library/sidebar/rows.rs:122
 msgid "Tags"
 msgstr "Labels"
 
 #: src/library/account/preferences.rs:81 src/library/folders_view.rs:115
-#: src/library/navigation.rs:211 src/library/shortcuts_dialog.rs:262
-#: src/library/sidebar/rows.rs:122
+#: src/library/navigation.rs:213 src/library/shortcuts_dialog.rs:272
+#: src/library/sidebar/rows.rs:128
 msgid "Folders"
 msgstr "Mappen"
 
@@ -808,7 +808,7 @@ msgstr "Recent toegevoegd in webzijbalk"
 msgid "Show Recently Added in Immich's web sidebar"
 msgstr "Recent toegevoegd tonen in de webzijbalk van Immich"
 
-#: src/library/account/preferences.rs:93 src/library/navigation.rs:208
+#: src/library/account/preferences.rs:93 src/library/navigation.rs:209
 #: src/library/sidebar/rows.rs:98
 msgid "Shared Links"
 msgstr "Gedeelde koppelingen"
@@ -819,7 +819,7 @@ msgstr "Gedeelde koppelingen in de bibliotheek tonen"
 
 #: src/library/account/preferences.rs:96 src/library/bottom_nav.rs:15
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
-#: src/library/navigation.rs:209 src/library/search_filters.rs:86
+#: src/library/navigation.rs:210 src/library/search_filters.rs:86
 #: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:80
 msgid "People"
 msgstr "Personen"
@@ -865,11 +865,12 @@ msgid "Profile"
 msgstr "Profiel"
 
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
-#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:170
+#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
 #: src/library/map/location_dialog.rs:76 src/library/people_view.rs:503
-#: src/library/people_view/bulk.rs:376 src/library/shared_link_dialog.rs:220
-#: src/library/tags_view.rs:357 src/library/workflows_view/editor.rs:196
+#: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
+#: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
+#: src/library/tags_view.rs:369 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "Opslaan"
@@ -897,7 +898,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich toont in plaats daarvan uw initialen."
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view/bulk.rs:373
+#: src/library/people_view/bulk.rs:373 src/library/saved_searches.rs:85
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -960,15 +961,15 @@ msgstr "Kon uw afbeelding niet wijzigen"
 msgid "Immich's preview of this photo isn't a JPEG or WebP."
 msgstr "Het voorbeeld van deze foto in Immich is geen JPEG of WebP."
 
-#: src/library/actions.rs:227
+#: src/library/actions.rs:228
 msgid "New Link…"
 msgstr "Nieuwe link…"
 
-#: src/library/actions.rs:234
+#: src/library/actions.rs:235
 msgid "Add to Existing Link…"
 msgstr "Aan bestaande link toevoegen…"
 
-#: src/library/actions.rs:276 src/library/people_view/bulk.rs:102
+#: src/library/actions.rs:277 src/library/people_view/bulk.rs:102
 #: src/library/utilities.rs:198
 #, rust-format
 msgid "{n} selected"
@@ -976,18 +977,18 @@ msgid_plural "{n} selected"
 msgstr[0] "{n} geselecteerd"
 msgstr[1] "{n} geselecteerd"
 
-#: src/library/actions.rs:282
+#: src/library/actions.rs:283
 #, rust-format
 msgid "{owned} of {n} selected, only yours change"
 msgid_plural "{owned} of {n} selected, only yours change"
 msgstr[0] "{owned} van {n} geselecteerd, alleen die van u wordt gewijzigd"
 msgstr[1] "{owned} van {n} geselecteerd, alleen die van u worden gewijzigd"
 
-#: src/library/actions.rs:327 src/library/actions.rs:364
+#: src/library/actions.rs:331
 msgid "Not Your Photos"
 msgstr "Niet uw foto’s"
 
-#: src/library/actions.rs:328
+#: src/library/actions.rs:345
 msgid ""
 "Only the owner can change where a photo was taken, and the selected photos "
 "belong to other people."
@@ -995,7 +996,7 @@ msgstr ""
 "Alleen de eigenaar kan wijzigen waar een foto is genomen, en de "
 "geselecteerde foto’s zijn van andere mensen."
 
-#: src/library/actions.rs:365
+#: src/library/actions.rs:368
 msgid ""
 "Only the owner can change when a photo was taken, and the selected photos "
 "belong to other people."
@@ -1050,7 +1051,7 @@ msgstr[0] ""
 msgstr[1] ""
 "{n} alleen-lokale items staan niet op de server en worden overgeslagen."
 
-#: src/library/actions/trash.rs:159
+#: src/library/actions/trash.rs:159 src/library/actions/trash.rs:213
 msgid "Could Not Move to Trash"
 msgstr "Kon niet naar prullenbak verplaatsen"
 
@@ -1066,11 +1067,15 @@ msgstr "Immich heeft het verzoek geweigerd: {err}"
 msgid "Move to trash"
 msgstr "Naar prullenbak verplaatsen"
 
+#: src/library/actions/trash.rs:206
+msgid "Moved to trash"
+msgstr "Verplaatst naar prullenbak"
+
 #: src/library/admin.rs:110
 msgid "Overview"
 msgstr "Overzicht"
 
-#: src/library/admin.rs:118 src/library/admin/queues.rs:98
+#: src/library/admin.rs:118 src/library/admin/queues.rs:91
 msgid "Queues"
 msgstr "Wachtrijen"
 
@@ -1137,10 +1142,10 @@ msgid "Library Totals"
 msgstr "Bibliotheektotaal"
 
 #: src/library/admin/overview.rs:194 src/library/content_state.rs:119
-#: src/library/explore_view/calendar.rs:43 src/library/header_format.rs:177
-#: src/library/map/markers.rs:125 src/library/memories.rs:109
-#: src/library/memories_view.rs:225 src/library/server_stats_dialog.rs:227
-#: src/library/source_header.rs:269
+#: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
+#: src/library/header_format.rs:177 src/library/map/markers.rs:125
+#: src/library/memories.rs:109 src/library/memories_view.rs:225
+#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
@@ -1161,7 +1166,7 @@ msgid "Update available: {version}"
 msgstr "Update beschikbaar: {version}"
 
 #: src/library/admin/overview.rs:218 src/settings_window/status_poll.rs:289
-#: src/settings_window/status_poll.rs:295
+#: src/settings_window/status_poll.rs:295 src/tray_icon.rs:60
 msgid "Up to date"
 msgstr "Bijgewerkt"
 
@@ -1292,6 +1297,7 @@ msgid "Clear Failed ({count})"
 msgstr "Mislukte wissen ({count})"
 
 #: src/library/admin/queue_card.rs:394 src/settings_window/status_poll.rs:210
+#: src/tray_icon.rs:75
 msgid "Paused"
 msgstr "Gepauzeerd"
 
@@ -1331,84 +1337,84 @@ msgstr "Niet-gevolgde bestanden controleren"
 msgid "Check Checksums"
 msgstr "Checksums controleren"
 
-#: src/library/admin/queues.rs:91
+#: src/library/admin/queues.rs:84
 msgid "System Activity"
 msgstr "Systeemactiviteit"
 
-#: src/library/admin/queues.rs:92
+#: src/library/admin/queues.rs:85
 msgid "Live throughput sampled every 2 seconds."
 msgstr "Live doorvoer elke 2 seconden gemeten."
 
-#: src/library/admin/queues.rs:125 src/library/lightbox/live.rs:16
+#: src/library/admin/queues.rs:129 src/library/lightbox/live.rs:16
 msgid "Live"
 msgstr "Live"
 
-#: src/library/admin/queues.rs:127
+#: src/library/admin/queues.rs:131
 msgid "Auto-refresh queue waveforms"
 msgstr "Wachtrijgrafieken automatisch vernieuwen"
 
-#: src/library/admin/queues.rs:133
+#: src/library/admin/queues.rs:137
 msgid "Refresh queues"
 msgstr "Wachtrijen vernieuwen"
 
-#: src/library/admin/queues.rs:195
+#: src/library/admin/queues.rs:199
 msgid "No queues returned."
 msgstr "Geen wachtrijen teruggegeven."
 
-#: src/library/admin/queues.rs:262
+#: src/library/admin/queues.rs:266
 msgid "Could Not Update Queue"
 msgstr "Kon wachtrij niet bijwerken"
 
-#: src/library/admin/queues.rs:276
+#: src/library/admin/queues.rs:280
 #, rust-format
 msgid "Run all {name} jobs?"
 msgstr "Alle {name}-taken uitvoeren?"
 
-#: src/library/admin/queues.rs:277
+#: src/library/admin/queues.rs:281
 msgid "This re-processes every item in this queue and may take a long time."
 msgstr ""
 "Hiermee wordt elk item in deze wachtrij opnieuw verwerkt; dit kan lang duren."
 
-#: src/library/admin/queues.rs:278 src/library/admin/queues.rs:342
+#: src/library/admin/queues.rs:282 src/library/admin/queues.rs:346
 msgid "Run"
 msgstr "Uitvoeren"
 
-#: src/library/admin/queues.rs:296 src/library/admin/queues.rs:354
+#: src/library/admin/queues.rs:300 src/library/admin/queues.rs:358
 msgid "Job queued"
 msgstr "Taak in wachtrij gezet"
 
-#: src/library/admin/queues.rs:297 src/library/admin/queues.rs:355
+#: src/library/admin/queues.rs:301 src/library/admin/queues.rs:359
 msgid "Could Not Start Job"
 msgstr "Kon taak niet starten"
 
-#: src/library/admin/queues.rs:310
+#: src/library/admin/queues.rs:314
 #, rust-format
 msgid "Clear queue {name}?"
 msgstr "Wachtrij {name} legen?"
 
-#: src/library/admin/queues.rs:312
+#: src/library/admin/queues.rs:316
 msgid "This removes waiting and failed jobs in this queue."
 msgstr "Dit verwijdert wachtende en mislukte taken."
 
-#: src/library/admin/queues.rs:314
+#: src/library/admin/queues.rs:318
 msgid "This removes waiting jobs in this queue."
 msgstr "Dit verwijdert wachtende taken."
 
-#: src/library/admin/queues.rs:316 src/library/lightbox/rating.rs:28
-#: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
+#: src/library/admin/queues.rs:320 src/library/lightbox/rating.rs:28
+#: src/library/search_filters/choices.rs:164 src/library/search_view.rs:177
 #: src/settings_window/library.rs:239 src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "Wissen"
 
-#: src/library/admin/queues.rs:325
+#: src/library/admin/queues.rs:329
 msgid "Could Not Clear Queue"
 msgstr "Kon wachtrij niet legen"
 
-#: src/library/admin/queues.rs:335
+#: src/library/admin/queues.rs:339
 msgid "Manual Jobs"
 msgstr "Handmatige taken"
 
-#: src/library/admin/queues.rs:337
+#: src/library/admin/queues.rs:341
 msgid "Trigger maintenance and integrity jobs immediately."
 msgstr "Start onderhouds- en integriteitstaken direct."
 
@@ -1646,6 +1652,7 @@ msgstr[0] "{count} zip-bestand opgeslagen"
 msgstr[1] "{count} zip-bestanden opgeslagen"
 
 #: src/library/album_download.rs:111 src/library/download.rs:330
+#: src/library/export_dialog.rs:237
 msgid "Open Folder"
 msgstr "Map openen"
 
@@ -1658,12 +1665,13 @@ msgid "Album unpinned"
 msgstr "Album losgemaakt"
 
 #: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:29
-#: src/library/people_view.rs:383 src/library/tags_view.rs:227
+#: src/library/people_view.rs:383 src/library/saved_searches.rs:77
+#: src/library/tags_view.rs:227
 msgid "Rename…"
 msgstr "Hernoemen…"
 
 #: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:31
-#: src/library/window_layout/bulk_bar.rs:238
+#: src/library/window_layout/bulk_bar.rs:251
 msgid "Edit Description…"
 msgstr "Beschrijving bewerken…"
 
@@ -1702,7 +1710,8 @@ msgid "Album name"
 msgstr "Albumnaam"
 
 #: src/library/album_edit.rs:114 src/library/download.rs:400
-#: src/library/tags_view.rs:200 src/library/tags_view.rs:299
+#: src/library/saved_searches.rs:159 src/library/tags_view.rs:200
+#: src/library/tags_view.rs:311
 msgid "Rename"
 msgstr "Hernoemen"
 
@@ -1718,11 +1727,11 @@ msgstr "Gekoppelde map"
 msgid "Unlink"
 msgstr "Ontkoppelen"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:495
+#: src/library/album_link.rs:54 src/library/window_layout.rs:496
 msgid "No local folder linked"
 msgstr "Geen lokale map gekoppeld"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:497
+#: src/library/album_link.rs:56 src/library/window_layout.rs:498
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Plaats bestanden in de gekoppelde map om dit album te synchroniseren"
 
@@ -1949,7 +1958,7 @@ msgstr "Kon album niet laden"
 msgid "Editor"
 msgstr "Bewerker"
 
-#: src/library/album_share_dialog.rs:150 src/library/shortcuts_dialog.rs:263
+#: src/library/album_share_dialog.rs:150 src/library/shortcuts_dialog.rs:273
 msgid "Viewer"
 msgstr "Kijker"
 
@@ -1989,7 +1998,7 @@ msgstr "Album aanmaken"
 msgid "Choose a name for the new album."
 msgstr "Kies een naam voor het nieuwe album."
 
-#: src/library/album_wiring.rs:92 src/library/source_loading.rs:95
+#: src/library/album_wiring.rs:92 src/library/source_loading.rs:97
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr "Kon albums niet laden: {err}"
@@ -2042,7 +2051,8 @@ msgid "Group by year"
 msgstr "Groeperen op jaar"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
+#: src/library/places_view.rs:191
 msgid "List view"
 msgstr "Lijstweergave"
 
@@ -2054,7 +2064,7 @@ msgstr "Alles uitklappen"
 msgid "Collapse all"
 msgstr "Alles inklappen"
 
-#: src/library/albums_view/controls.rs:150
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
 msgid "Grid view"
 msgstr "Rasterweergave"
 
@@ -2088,7 +2098,7 @@ msgid "Create Share Link…"
 msgstr "Deellink aanmaken…"
 
 #: src/library/albums_view/menu.rs:34 src/library/albums_view/menu.rs:40
-#: src/library/context_menu.rs:139 src/library/shared_links_view.rs:431
+#: src/library/context_menu.rs:154 src/library/shared_links_view.rs:431
 #: src/library/shortcuts_dialog.rs:139
 msgid "Download"
 msgstr "Downloaden"
@@ -2108,7 +2118,7 @@ msgid "Unarchive"
 msgstr "Uit archief halen"
 
 #: src/library/archive.rs:26 src/library/search_filters.rs:141
-#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:128
+#: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:134
 #: src/library/source_header.rs:313
 msgid "Archive"
 msgstr "Archiveren"
@@ -2133,7 +2143,7 @@ msgstr "Kon niet uit archief halen"
 msgid "Unarchive selected"
 msgstr "Geselecteerde uit archief halen"
 
-#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:73
+#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:82
 msgid "Archive selected"
 msgstr "Geselecteerde archiveren"
 
@@ -2153,7 +2163,7 @@ msgstr "Kies datum en tijd"
 msgid "Favorite"
 msgstr "Favoriet"
 
-#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:169
+#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:174
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
@@ -2269,13 +2279,13 @@ msgstr "Foto’s"
 msgid "Explore"
 msgstr "Ontdekken"
 
-#: src/library/bottom_nav.rs:13 src/library/navigation.rs:183
-#: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:261
+#: src/library/bottom_nav.rs:13 src/library/navigation.rs:184
+#: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:271
 #: src/library/sidebar/rows.rs:74
 msgid "Map"
 msgstr "Kaart"
 
-#: src/library/bottom_nav.rs:14 src/library/navigation.rs:206
+#: src/library/bottom_nav.rs:14 src/library/navigation.rs:207
 #: src/library/search_filters.rs:88 src/library/shortcuts_dialog.rs:64
 #: src/library/sidebar/rows.rs:86
 msgid "Albums"
@@ -2359,57 +2369,61 @@ msgstr "Verschuiven"
 msgid "Change Date and Time"
 msgstr "Datum en tijd wijzigen"
 
-#: src/library/bulk_more.rs:68
+#: src/library/bulk_more.rs:73
 msgid "Only the owner can change these photos"
 msgstr "Alleen de eigenaar kan deze foto’s wijzigen"
 
-#: src/library/bulk_more.rs:102
+#: src/library/bulk_more.rs:107
 msgid "Unfavorite selected"
 msgstr "Geselecteerde uit favorieten verwijderen"
 
-#: src/library/bulk_more.rs:107 src/library/window_layout/bulk_bar.rs:234
+#: src/library/bulk_more.rs:112 src/library/window_layout/bulk_bar.rs:247
 msgid "Favorite selected"
 msgstr "Geselecteerde aan favorieten toevoegen"
 
-#: src/library/bulk_more.rs:122
+#: src/library/bulk_more.rs:127
 msgid "Couldn't update favorites"
 msgstr "Kon favorieten niet bijwerken"
 
-#: src/library/bulk_more.rs:134
+#: src/library/bulk_more.rs:139
 #, rust-format
 msgid "Added {n} photo to favorites"
 msgid_plural "Added {n} photos to favorites"
 msgstr[0] "{n} foto toegevoegd aan favorieten"
 msgstr[1] "{n} foto’s toegevoegd aan favorieten"
 
-#: src/library/bulk_more.rs:140
+#: src/library/bulk_more.rs:145
 #, rust-format
 msgid "Removed {n} photo from favorites"
 msgid_plural "Removed {n} photos from favorites"
 msgstr[0] "{n} foto verwijderd uit favorieten"
 msgstr[1] "{n} foto’s verwijderd uit favorieten"
 
-#: src/library/bulk_more.rs:156
+#: src/library/bulk_more.rs:161
 #, rust-format
 msgid "Describe {n} Photo"
 msgid_plural "Describe {n} Photos"
 msgstr[0] "{n} foto beschrijven"
 msgstr[1] "{n} foto’s beschrijven"
 
-#: src/library/bulk_more.rs:167
+#: src/library/bulk_more.rs:172
 msgid "Each photo gets this description in place of its own."
 msgstr ""
 "Elke foto krijgt deze beschrijving in plaats van de eigen beschrijving."
 
-#: src/library/bulk_more.rs:186
+#: src/library/bulk_more.rs:191
 msgid "Select one photo and one video to link"
 msgstr "Selecteer één foto en één video om te koppelen"
 
-#: src/library/bulk_more.rs:217
+#: src/library/bulk_more.rs:206
+msgid "Select at least one photo to export"
+msgstr "Selecteer ten minste één foto om te exporteren"
+
+#: src/library/bulk_more.rs:240
 msgid "Description saved"
 msgstr "Beschrijving opgeslagen"
 
-#: src/library/bulk_more.rs:218
+#: src/library/bulk_more.rs:241
 msgid "Couldn't save the description"
 msgstr "Kon de beschrijving niet opslaan"
 
@@ -2586,7 +2600,7 @@ msgid_plural "{n} assets"
 msgstr[0] "{n} item"
 msgstr[1] "{n} items"
 
-#: src/library/content_state.rs:128 src/library/sidebar.rs:36
+#: src/library/content_state.rs:128 src/library/sidebar.rs:38
 msgid "Statistics unavailable"
 msgstr "Statistieken niet beschikbaar"
 
@@ -2614,7 +2628,7 @@ msgid "Connected through configured server"
 msgstr "Verbonden via geconfigureerde server"
 
 #: src/library/content_state.rs:144 src/library/masonry/canvas/size_badge.rs:48
-#: src/library/sidebar.rs:35
+#: src/library/sidebar.rs:37 src/tray_icon.rs:76
 msgid "Offline"
 msgstr "Offline"
 
@@ -2645,43 +2659,51 @@ msgstr ""
 "bibliotheekweergave. Zorg ervoor dat 'asset.read', 'asset.view', "
 "'asset.download' en 'person.read' zijn ingeschakeld."
 
-#: src/library/context_menu.rs:131
-msgid "Copy"
-msgstr "Kopiëren"
+#: src/library/context_menu.rs:145
+msgid "Copy Image"
+msgstr "Afbeelding kopiëren"
 
-#: src/library/context_menu.rs:148
+#: src/library/context_menu.rs:163 src/library/window_layout/bulk_bar.rs:74
+msgid "Export for Sharing…"
+msgstr "Exporteren om te delen…"
+
+#: src/library/context_menu.rs:172
 msgid "Open In"
 msgstr "Openen in"
 
-#: src/library/context_menu.rs:174 src/library/shortcuts_dialog.rs:264
+#: src/library/context_menu.rs:190 src/library/shortcuts_dialog.rs:274
 msgid "Slideshow"
 msgstr "Diavoorstelling"
 
-#: src/library/context_menu.rs:181
+#: src/library/context_menu.rs:197
 msgid "Leave Fullscreen"
 msgstr "Volledig scherm verlaten"
 
-#: src/library/context_menu.rs:183
+#: src/library/context_menu.rs:199
 msgid "Fullscreen"
 msgstr "Volledig scherm"
 
-#: src/library/context_menu.rs:229 src/library/context_menu.rs:236
+#: src/library/context_menu.rs:247
 msgid "Couldn't copy the photo"
 msgstr "Kon de foto niet kopiëren"
 
-#: src/library/context_menu.rs:237
+#: src/library/context_menu.rs:263
+msgid "Image copied"
+msgstr "Afbeelding gekopieerd"
+
+#: src/library/context_menu.rs:300
 msgid "Could not decode the original image."
 msgstr "Kon de originele afbeelding niet decoderen."
 
-#: src/library/context_menu.rs:256
+#: src/library/context_menu.rs:313
 msgid "Couldn't open the file"
 msgstr "Kon het bestand niet openen"
 
-#: src/library/context_menu.rs:288
+#: src/library/context_menu.rs:345
 msgid "Could not locate a cache directory."
 msgstr "Kon geen cachemap vinden."
 
-#: src/library/context_menu.rs:315 src/library/lightbox/details.rs:205
+#: src/library/context_menu.rs:372 src/library/lightbox/details.rs:205
 msgid "Details"
 msgstr "Details"
 
@@ -2689,7 +2711,7 @@ msgstr "Details"
 msgid "Add to Share Link…"
 msgstr "Aan deellink toevoegen…"
 
-#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:443
+#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:446
 msgid "Add to Album…"
 msgstr "Aan album toevoegen…"
 
@@ -2701,7 +2723,7 @@ msgstr "Instellen als albumomslag"
 msgid "Remove from Album"
 msgstr "Uit album verwijderen"
 
-#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:441
+#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:444
 msgid "Edit Info…"
 msgstr "Info bewerken…"
 
@@ -2742,7 +2764,7 @@ msgid "Move to Trash"
 msgstr "Naar prullenbak verplaatsen"
 
 #: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:230
-#: src/library/tags_view.rs:235 src/library/workflows_view.rs:264
+#: src/library/tags_view.rs:243 src/library/workflows_view.rs:264
 msgid "Delete…"
 msgstr "Verwijderen…"
 
@@ -2767,7 +2789,7 @@ msgid "Photo Actions"
 msgstr "Foto-acties"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:363
+#: src/library/window_layout.rs:364
 msgid "Newest"
 msgstr "Nieuwste"
 
@@ -2792,11 +2814,12 @@ msgstr "Standaard"
 msgid "Oldest"
 msgstr "Oudste"
 
-#: src/library/controls/sort.rs:68 src/library/window_layout.rs:364
+#: src/library/controls/sort.rs:68 src/library/saved_searches.rs:206
+#: src/library/window_layout.rs:365
 msgid "Filename"
 msgstr "Bestandsnaam"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:365
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:366
 msgid "File Type"
 msgstr "Bestandstype"
 
@@ -2844,7 +2867,7 @@ msgid_plural "{n} skipped"
 msgstr[0] "{n} overgeslagen"
 msgstr[1] "{n} overgeslagen"
 
-#: src/library/download.rs:319
+#: src/library/download.rs:319 src/library/export_dialog.rs:223
 #, rust-format
 msgid "{n} failed"
 msgid_plural "{n} failed"
@@ -2898,7 +2921,11 @@ msgstr "Slechts één keer"
 msgid "Always"
 msgstr "Altijd"
 
-#: src/library/drop_target.rs:89
+#: src/library/drop_target.rs:19
+msgid "Drop files to upload"
+msgstr "Sleep bestanden hierheen om te uploaden"
+
+#: src/library/drop_target.rs:190
 msgid "No supported media files in drop"
 msgstr "Geen ondersteunde mediabestanden neergezet"
 
@@ -3007,7 +3034,7 @@ msgid "Keep"
 msgstr "Behouden"
 
 #: src/library/duplicates_view/cards.rs:184 src/library/shortcuts_dialog.rs:63
-#: src/library/sidebar/rows.rs:134 src/library/source_header.rs:314
+#: src/library/sidebar/rows.rs:140 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "Naar prullenbak"
 
@@ -3021,7 +3048,8 @@ msgstr "{size}, grootste"
 msgid "Recently Added"
 msgstr "Recent toegevoegd"
 
-#: src/library/explore_view.rs:147
+#: src/library/explore_view.rs:147 src/library/navigation.rs:211
+#: src/library/sidebar/rows.rs:116
 msgid "Places"
 msgstr "Plaatsen"
 
@@ -3138,6 +3166,103 @@ msgid_plural "{n}d ago"
 msgstr[0] "{n} dag geleden"
 msgstr[1] "{n} dagen geleden"
 
+#: src/library/export_dialog.rs:52
+msgid "Export for Sharing"
+msgstr "Exporteren om te delen"
+
+#: src/library/export_dialog.rs:55
+#, rust-format
+msgid "Export {n} Photo"
+msgid_plural "Export {n} Photos"
+msgstr[0] "{n} foto exporteren"
+msgstr[1] "{n} foto’s exporteren"
+
+#: src/library/export_dialog.rs:61 src/settings_window/actions_ui.rs:28
+msgid "Export…"
+msgstr "Exporteren…"
+
+#: src/library/export_dialog.rs:92
+msgid "Export Options"
+msgstr "Exportopties"
+
+#: src/library/export_dialog.rs:94
+msgid ""
+"GPS location, camera info, and EXIF metadata are stripped automatically."
+msgstr ""
+"GPS-locatie, camera-informatie en EXIF-metagegevens worden automatisch "
+"verwijderd."
+
+#: src/library/export_dialog.rs:97
+msgid "Format"
+msgstr "Formaat"
+
+#: src/library/export_dialog.rs:99
+msgid "1080 px (Messaging)"
+msgstr "1080 px (Berichten)"
+
+#: src/library/export_dialog.rs:100
+msgid "1600 px (Web)"
+msgstr "1600 px (Web)"
+
+#: src/library/export_dialog.rs:101
+msgid "2048 px (High)"
+msgstr "2048 px (Hoog)"
+
+#: src/library/export_dialog.rs:102
+msgid "Original resolution"
+msgstr "Oorspronkelijke resolutie"
+
+#: src/library/export_dialog.rs:105
+msgid "Max Size"
+msgstr "Maximale grootte"
+
+#: src/library/export_dialog.rs:107
+msgid "Compact (75%)"
+msgstr "Compact (75%)"
+
+#: src/library/export_dialog.rs:108
+msgid "Balanced (85%)"
+msgstr "Gebalanceerd (85%)"
+
+#: src/library/export_dialog.rs:109
+msgid "High (92%)"
+msgstr "Hoog (92%)"
+
+#: src/library/export_dialog.rs:112
+msgid "Quality"
+msgstr "Kwaliteit"
+
+#: src/library/export_dialog.rs:177
+msgid "Photo exported"
+msgstr "Foto geëxporteerd"
+
+#: src/library/export_dialog.rs:179 src/library/export_dialog.rs:214
+msgid "Export failed"
+msgstr "Exporteren mislukt"
+
+#: src/library/export_dialog.rs:218
+#, rust-format
+msgid "Exported {n} photo"
+msgid_plural "Exported {n} photos"
+msgstr[0] "{n} foto geëxporteerd"
+msgstr[1] "{n} foto’s geëxporteerd"
+
+#: src/library/export_dialog.rs:249 src/library/export_dialog.rs:251
+msgid "Invalid image dimensions"
+msgstr "Ongeldige afbeeldingsafmetingen"
+
+#: src/library/export_dialog.rs:260
+msgid "Could not prepare image buffer"
+msgstr "Kan afbeeldingsbuffer niet voorbereiden"
+
+#: src/library/export_dialog.rs:273
+msgid "Export Photo"
+msgstr "Foto exporteren"
+
+#: src/library/export_dialog.rs:285
+msgid "Choose Export Folder"
+msgstr "Exportmap kiezen"
+
 #: src/library/favorites.rs:30
 msgid "Remove from favorites (F)"
 msgstr "Uit favorieten verwijderen (F)"
@@ -3200,7 +3325,7 @@ msgstr "{name} openen"
 msgid "Copy Path"
 msgstr "Pad kopiëren"
 
-#: src/library/header_format.rs:58 src/library/lightbox/people.rs:242
+#: src/library/header_format.rs:58 src/library/lightbox/people.rs:245
 #, rust-format
 msgid "Age {age}"
 msgstr "Leeftijd {age}"
@@ -3228,7 +3353,7 @@ msgid "Shared by {owner}"
 msgstr "Gedeeld door {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:328 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:329 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Meldingen"
 
@@ -3276,6 +3401,67 @@ msgstr "Verschijnt in"
 #, rust-format
 msgid "Open “{album_name}”"
 msgstr "“{album_name}” openen"
+
+#: src/library/lightbox/compare.rs:46
+msgid "Anchor"
+msgstr "Referentie"
+
+#: src/library/lightbox/compare.rs:47
+msgid "Candidate"
+msgstr "Kandidaat"
+
+#: src/library/lightbox/compare.rs:106
+msgid "Previous candidate (Left)"
+msgstr "Vorige kandidaat (Links)"
+
+#: src/library/lightbox/compare.rs:108
+msgid "Next candidate (Right)"
+msgstr "Volgende kandidaat (Rechts)"
+
+#: src/library/lightbox/compare.rs:111
+msgid "Swap anchor & candidate (S)"
+msgstr "Referentie en kandidaat omwisselen (S)"
+
+#: src/library/lightbox/compare.rs:113
+msgid "Zoom out (-)"
+msgstr "Uitzoomen (-)"
+
+#: src/library/lightbox/compare.rs:116
+msgid "Reset zoom (0)"
+msgstr "Zoom herstellen (0)"
+
+#: src/library/lightbox/compare.rs:118
+msgid "Zoom in (+)"
+msgstr "Inzoomen (+)"
+
+#: src/library/lightbox/compare.rs:120 src/library/lightbox/cull.rs:43
+#: src/library/lightbox/faces.rs:48
+msgid "Done"
+msgstr "Klaar"
+
+#: src/library/lightbox/compare.rs:121
+msgid "Close compare (Esc)"
+msgstr "Vergelijking sluiten (Esc)"
+
+#: src/library/lightbox/compare/pane.rs:169
+msgid "Open this photo in viewer"
+msgstr "Deze foto openen in de weergave"
+
+#: src/library/lightbox/cull.rs:27
+msgid "Review"
+msgstr "Beoordelen"
+
+#: src/library/lightbox/cull.rs:31
+msgid "Pick & next (F)"
+msgstr "Kiezen en volgende (F)"
+
+#: src/library/lightbox/cull.rs:34
+msgid "Reject to trash & next (X)"
+msgstr "Naar prullenbak en volgende (X)"
+
+#: src/library/lightbox/cull.rs:39
+msgid "Compare side by side (V)"
+msgstr "Naast elkaar vergelijken (V)"
 
 #: src/library/lightbox/details.rs:156 src/library/search_filters.rs:233
 msgid "Camera"
@@ -3552,10 +3738,6 @@ msgstr "Gezicht verwijderd"
 msgid "Drag around a face to tag it"
 msgstr "Sleep rond een gezicht om het te taggen"
 
-#: src/library/lightbox/faces.rs:48
-msgid "Done"
-msgstr "Klaar"
-
 #: src/library/lightbox/faces.rs:217
 msgid "Couldn't load the faces"
 msgstr "Kon de gezichten niet laden"
@@ -3633,64 +3815,76 @@ msgstr "Transparant"
 msgid "Download file"
 msgstr "Bestand downloaden"
 
-#: src/library/lightbox/files.rs:119
+#: src/library/lightbox/files.rs:127
 msgid "Save Asset File"
 msgstr "Mediabestand opslaan"
 
-#: src/library/lightbox/files.rs:136
+#: src/library/lightbox/files.rs:144
 msgid "File saved"
 msgstr "Bestand opgeslagen"
 
-#: src/library/lightbox/files.rs:138
+#: src/library/lightbox/files.rs:146
 msgid "Could Not Save File"
 msgstr "Kon bestand niet opslaan"
 
-#: src/library/lightbox/files.rs:141
+#: src/library/lightbox/files.rs:149
 msgid "Could Not Download File"
 msgstr "Kon bestand niet downloaden"
 
-#: src/library/lightbox/files.rs:154
+#: src/library/lightbox/files.rs:162
 msgid "Delete file"
 msgstr "Bestand verwijderen"
 
-#: src/library/lightbox/files.rs:164 src/library/workflows_view.rs:313
+#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:313
 #, rust-format
 msgid "Delete {name}?"
 msgstr "{name} verwijderen?"
 
-#: src/library/lightbox/files.rs:165
+#: src/library/lightbox/files.rs:180
 msgid "This removes the generated or sidecar file from Immich."
 msgstr "Dit verwijdert het gegenereerde of sidecar-bestand uit Immich."
 
-#: src/library/lightbox/files.rs:173
+#: src/library/lightbox/files.rs:188
 msgid "Could Not Delete File"
 msgstr "Kon bestand niet verwijderen"
 
-#: src/library/lightbox/interaction.rs:227 src/library/lightbox/widgets.rs:349
+#: src/library/lightbox/interaction.rs:230 src/library/lightbox/widgets.rs:352
 msgid "Raw"
 msgstr "RAW"
 
-#: src/library/lightbox/interaction.rs:229 src/library/lightbox/widgets.rs:351
+#: src/library/lightbox/interaction.rs:232 src/library/lightbox/widgets.rs:354
 msgid "Prev"
 msgstr "Vorige"
 
-#: src/library/lightbox/interaction.rs:331
+#: src/library/lightbox/interaction.rs:334
 msgid "Add a description"
 msgstr "Een beschrijving toevoegen"
 
-#: src/library/lightbox/interaction/rendering.rs:89
+#: src/library/lightbox/interaction/menus.rs:67
+msgid "Leave Review Mode"
+msgstr "Beoordelingsmodus verlaten"
+
+#: src/library/lightbox/interaction/menus.rs:69
+msgid "Review Mode"
+msgstr "Beoordelingsmodus"
+
+#: src/library/lightbox/interaction/menus.rs:81
+msgid "Compare Side by Side"
+msgstr "Naast elkaar vergelijken"
+
+#: src/library/lightbox/interaction/rendering.rs:90
 msgid "On Immich and locally"
 msgstr "Op Immich en lokaal"
 
-#: src/library/lightbox/interaction/rendering.rs:90
+#: src/library/lightbox/interaction/rendering.rs:91
 msgid "Local only"
 msgstr "Alleen lokaal"
 
-#: src/library/lightbox/interaction/rendering.rs:91
+#: src/library/lightbox/interaction/rendering.rs:92
 msgid "On Immich only"
 msgstr "Alleen op Immich"
 
-#: src/library/lightbox/interaction/rendering.rs:97
+#: src/library/lightbox/interaction/rendering.rs:98
 #, rust-format
 msgid "Created: {date}"
 msgstr "Aangemaakt: {date}"
@@ -3703,28 +3897,28 @@ msgstr "Beweging afspelen (Spatie)"
 msgid "Playback isn't available"
 msgstr "Afspelen is niet beschikbaar"
 
-#: src/library/lightbox/live.rs:106 src/library/lightbox/video.rs:65
+#: src/library/lightbox/live.rs:110 src/library/lightbox/video.rs:65
 #: src/library/lightbox/video.rs:108
 msgid "Playback failed"
 msgstr "Afspelen mislukt"
 
-#: src/library/lightbox/live.rs:107 src/library/lightbox/video.rs:129
+#: src/library/lightbox/live.rs:111 src/library/lightbox/video.rs:128
 msgid "Not connected to the Immich server."
 msgstr "Niet verbonden met de Immich-server."
 
-#: src/library/lightbox/live.rs:151
+#: src/library/lightbox/live.rs:155
 msgid "Live photo unlinked"
 msgstr "Live Photo losgekoppeld"
 
-#: src/library/lightbox/live.rs:154
+#: src/library/lightbox/live.rs:158
 msgid "Couldn't unlink live photo"
 msgstr "Kon Live Photo niet loskoppelen"
 
-#: src/library/lightbox/live.rs:175
+#: src/library/lightbox/live.rs:179
 msgid "Linked as live photo"
 msgstr "Gekoppeld als Live Photo"
 
-#: src/library/lightbox/live.rs:178
+#: src/library/lightbox/live.rs:182
 msgid "Couldn't link live photo"
 msgstr "Kon Live Photo niet koppelen"
 
@@ -3744,7 +3938,7 @@ msgstr "Alle tekst kopiëren"
 msgid "Hide recognized text (T)"
 msgstr "Herkende tekst verbergen (T)"
 
-#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:358
+#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:361
 msgid "Show recognized text (T)"
 msgstr "Herkende tekst tonen (T)"
 
@@ -3773,17 +3967,17 @@ msgstr "Er is nog niemand getagd."
 msgid "Show photos of {name}"
 msgstr "Foto's van {name} tonen"
 
-#: src/library/lightbox/people.rs:237
+#: src/library/lightbox/people.rs:240
 #, rust-format
 msgid "Age {months}"
 msgstr "Leeftijd {months}"
 
-#: src/library/lightbox/people.rs:239
+#: src/library/lightbox/people.rs:242
 #, rust-format
 msgid "Age 1 year, {months}"
 msgstr "Leeftijd 1 jaar, {months}"
 
-#: src/library/lightbox/people.rs:255
+#: src/library/lightbox/people.rs:258
 #, rust-format
 msgid "{n} month"
 msgid_plural "{n} months"
@@ -3795,7 +3989,7 @@ msgid "Rating"
 msgstr "Beoordeling"
 
 #: src/library/lightbox/slideshow.rs:85 src/library/lightbox/slideshow.rs:251
-#: src/library/video_player.rs:315
+#: src/library/video_player.rs:333
 msgid "Pause (Space)"
 msgstr "Pauzeren (Spatie)"
 
@@ -3921,7 +4115,7 @@ msgid_plural "Stacked {n} photos"
 msgstr[0] "{n} foto gestapeld"
 msgstr[1] "{n} foto's gestapeld"
 
-#: src/library/lightbox/video.rs:121
+#: src/library/lightbox/video.rs:122
 msgid "The video file is no longer on disk."
 msgstr "Het videobestand bevindt zich niet meer op de schijf."
 
@@ -3949,36 +4143,36 @@ msgstr "Openen in externe toepassing"
 msgid "Play video (Space)"
 msgstr "Video afspelen (Spatie)"
 
-#: src/library/lightbox/widgets.rs:300
+#: src/library/lightbox/widgets.rs:299
 msgid "Download asset"
 msgstr "Item downloaden"
 
-#: src/library/lightbox/widgets.rs:301
+#: src/library/lightbox/widgets.rs:300
 msgid "Open with…"
 msgstr "Openen met…"
 
-#: src/library/lightbox/widgets.rs:302
+#: src/library/lightbox/widgets.rs:301
 msgid "Move to trash (Delete)"
 msgstr "Naar prullenbak verplaatsen (Delete)"
 
-#: src/library/lightbox/widgets.rs:353
+#: src/library/lightbox/widgets.rs:356
 msgid "Toggle preview vs original full-resolution image"
 msgstr ""
 "Schakelen tussen voorvertoning en originele afbeelding in volledige resolutie"
 
-#: src/library/lightbox/widgets.rs:365
+#: src/library/lightbox/widgets.rs:368
 msgid "Zoom out (Ctrl+-)"
 msgstr "Uitzoomen (Ctrl+-)"
 
-#: src/library/lightbox/widgets.rs:366
+#: src/library/lightbox/widgets.rs:369
 msgid "Zoom in (Ctrl++)"
 msgstr "Inzoomen (Ctrl++)"
 
-#: src/library/lightbox/widgets.rs:369
+#: src/library/lightbox/widgets.rs:372
 msgid "Reset zoom (Ctrl+0)"
 msgstr "Zoom herstellen (Ctrl+0)"
 
-#: src/library/lightbox/widgets.rs:461
+#: src/library/lightbox/widgets.rs:464
 msgid "Loading details…"
 msgstr "Details laden…"
 
@@ -3987,20 +4181,20 @@ msgid "Show all photos"
 msgstr "Alle foto's tonen"
 
 #: src/library/map/controls.rs:41 src/library/shortcuts_dialog.rs:162
-#: src/library/shortcuts_dialog.rs:237
+#: src/library/shortcuts_dialog.rs:247
 msgid "Zoom in"
 msgstr "Inzoomen"
 
 #: src/library/map/controls.rs:42 src/library/shortcuts_dialog.rs:166
-#: src/library/shortcuts_dialog.rs:238
+#: src/library/shortcuts_dialog.rs:248
 msgid "Zoom out"
 msgstr "Uitzoomen"
 
-#: src/library/map/controls.rs:45 src/library/shortcuts_dialog.rs:239
+#: src/library/map/controls.rs:45 src/library/shortcuts_dialog.rs:249
 msgid "Rotate left"
 msgstr "Naar links draaien"
 
-#: src/library/map/controls.rs:46 src/library/shortcuts_dialog.rs:240
+#: src/library/map/controls.rs:46 src/library/shortcuts_dialog.rs:250
 msgid "Rotate right"
 msgstr "Naar rechts draaien"
 
@@ -4008,7 +4202,7 @@ msgstr "Naar rechts draaien"
 msgid "Show photos in this area"
 msgstr "Foto's in dit gebied tonen"
 
-#: src/library/map/controls.rs:53 src/library/shortcuts_dialog.rs:242
+#: src/library/map/controls.rs:53 src/library/shortcuts_dialog.rs:252
 msgid "Show my location"
 msgstr "Mijn locatie tonen"
 
@@ -4020,7 +4214,7 @@ msgstr "Kaartinstellingen"
 msgid "Map style"
 msgstr "Kaartstijl"
 
-#: src/library/map/controls.rs:130 src/library/shortcuts_dialog.rs:241
+#: src/library/map/controls.rs:130 src/library/shortcuts_dialog.rs:251
 msgid "Point north"
 msgstr "Naar het noorden richten"
 
@@ -4075,7 +4269,7 @@ msgid "Could Not Set Location"
 msgstr "Kon locatie niet instellen"
 
 #: src/library/map/location_dialog.rs:204 src/library/map/search.rs:34
-#: src/library/shortcuts_dialog.rs:236
+#: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "Plaatsen zoeken"
 
@@ -4294,13 +4488,13 @@ msgstr "Dit gebied"
 msgid "Map Area"
 msgstr "Kaartgebied"
 
-#: src/library/masonry/canvas.rs:532 src/library/server_stats_dialog.rs:156
+#: src/library/masonry/canvas.rs:534 src/library/server_stats_dialog.rs:156
 #: src/library/server_stats_dialog.rs:157
 #: src/library/source_loading/explore.rs:56
 msgid "HTTP 403"
 msgstr "HTTP 403"
 
-#: src/library/masonry/canvas/interaction.rs:289
+#: src/library/masonry/canvas/interaction.rs:292
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -4400,36 +4594,32 @@ msgstr "Kon herinnering niet bijwerken"
 msgid "Couldn't delete memory"
 msgstr "Kon herinnering niet verwijderen"
 
-#: src/library/mod.rs:459
-msgid "Drop files to upload"
-msgstr "Sleep bestanden hierheen om te uploaden"
-
-#: src/library/navigation.rs:207 src/library/sidebar/rows.rs:92
+#: src/library/navigation.rs:208 src/library/sidebar/rows.rs:92
 msgid "Shared Albums"
 msgstr "Gedeelde albums"
 
-#: src/library/navigation.rs:212 src/library/shortcuts_dialog.rs:65
+#: src/library/navigation.rs:214 src/library/shortcuts_dialog.rs:65
 #: src/library/sidebar/rows.rs:104
 msgid "Sharing"
 msgstr "Delen"
 
-#: src/library/navigation.rs:213 src/library/search_panel.rs:77
-#: src/library/search_view.rs:166 src/library/shortcuts_dialog.rs:33
-#: src/library/sidebar/rows.rs:62
+#: src/library/navigation.rs:215 src/library/saved_searches.rs:225
+#: src/library/search_panel.rs:77 src/library/search_view.rs:190
+#: src/library/shortcuts_dialog.rs:33 src/library/sidebar/rows.rs:62
 msgid "Search"
 msgstr "Zoeken"
 
-#: src/library/navigation.rs:215 src/library/sidebar/rows.rs:140
+#: src/library/navigation.rs:217 src/library/sidebar/rows.rs:146
 msgid "Duplicates"
 msgstr "Duplicaten"
 
-#: src/library/navigation.rs:217 src/library/sidebar/rows.rs:164
+#: src/library/navigation.rs:219 src/library/sidebar/rows.rs:170
 #: src/library/workflows_view.rs:42
 msgid "Workflows"
 msgstr "Werkstromen"
 
-#: src/library/navigation.rs:218 src/library/sidebar/rows.rs:170
-#: src/library/window_layout.rs:333
+#: src/library/navigation.rs:220 src/library/sidebar/rows.rs:176
+#: src/library/window_layout.rs:334
 msgid "Server Management"
 msgstr "Serverbeheer"
 
@@ -4537,7 +4727,7 @@ msgid "People appear here once Immich has recognized faces in your photos."
 msgstr ""
 "Personen verschijnen hier zodra Immich gezichten in uw foto's heeft herkend."
 
-#: src/library/people_view.rs:206
+#: src/library/people_view.rs:206 src/library/places_view.rs:271
 msgid "No Matches"
 msgstr "Geen overeenkomsten"
 
@@ -4577,7 +4767,7 @@ msgstr "Persoon hernoemen"
 msgid "This name is used in search and on the People page."
 msgstr "Deze naam wordt gebruikt bij het zoeken en op de pagina Personen."
 
-#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:256
+#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:269
 msgid "Clear selection"
 msgstr "Selectie wissen"
 
@@ -4753,6 +4943,45 @@ msgstr "Noir"
 msgid "Sepia"
 msgstr "Sepia"
 
+#: src/library/places_view.rs:124
+msgid "Filter places"
+msgstr "Plaatsen filteren"
+
+#: src/library/places_view.rs:128
+msgid "A – Z"
+msgstr "A – Z"
+
+#: src/library/places_view.rs:128
+msgid "Z – A"
+msgstr "Z – A"
+
+#: src/library/places_view.rs:131
+msgid "Sort places"
+msgstr "Plaatsen sorteren"
+
+#: src/library/places_view.rs:210
+msgid "Could Not Load Places"
+msgstr "Kan plaatsen niet laden"
+
+#: src/library/places_view.rs:225
+#, rust-format
+msgid "{n} place"
+msgid_plural "{n} places"
+msgstr[0] "{n} plaats"
+msgstr[1] "{n} plaatsen"
+
+#: src/library/places_view.rs:266
+msgid "No Places"
+msgstr "Geen plaatsen"
+
+#: src/library/places_view.rs:267
+msgid "Photos with location data appear here grouped by city."
+msgstr "Foto’s met locatiegegevens verschijnen hier gegroepeerd per stad."
+
+#: src/library/places_view.rs:272
+msgid "No places match your filter."
+msgstr "Geen plaatsen komen overeen met uw filter."
+
 #: src/library/related.rs:20
 msgid "View Similar Photos"
 msgstr "Vergelijkbare foto's bekijken"
@@ -4760,6 +4989,62 @@ msgstr "Vergelijkbare foto's bekijken"
 #: src/library/related.rs:29
 msgid "View in Timeline"
 msgstr "In tijdlijn bekijken"
+
+#: src/library/saved_searches.rs:67
+msgid "Saved search options"
+msgstr "Opties voor opgeslagen zoekopdracht"
+
+#: src/library/saved_searches.rs:103
+msgid "Enter a query or pick a filter to save"
+msgstr "Voer een zoekterm in of kies een filter om op te slaan"
+
+#: src/library/saved_searches.rs:112
+msgid "Save Search"
+msgstr "Zoekopdracht opslaan"
+
+#: src/library/saved_searches.rs:113
+msgid "Pin this search to the sidebar for quick access."
+msgstr "Zet deze zoekopdracht vast in de zijbalk voor snelle toegang."
+
+#: src/library/saved_searches.rs:115 src/library/saved_searches.rs:158
+msgid "Collection name"
+msgstr "Naam van verzameling"
+
+#: src/library/saved_searches.rs:146
+#, rust-format
+msgid "Saved \"{name}\""
+msgstr "‘{name}’ opgeslagen"
+
+#: src/library/saved_searches.rs:155
+msgid "Rename Saved Search"
+msgstr "Opgeslagen zoekopdracht hernoemen"
+
+#: src/library/saved_searches.rs:156
+msgid "Choose a new name for this saved search."
+msgstr "Kies een nieuwe naam voor deze opgeslagen zoekopdracht."
+
+#: src/library/saved_searches.rs:186
+msgid "Saved search removed"
+msgstr "Opgeslagen zoekopdracht verwijderd"
+
+#: src/library/saved_searches.rs:207
+msgid "OCR"
+msgstr "OCR"
+
+#: src/library/saved_searches.rs:208
+msgid "Smart"
+msgstr "Slim"
+
+#: src/library/saved_searches.rs:223
+msgid "Favorite Search"
+msgstr "Favoriete zoekopdracht"
+
+#: src/library/saved_searches.rs:235
+#, rust-format
+msgid "{n} filter"
+msgid_plural "{n} filters"
+msgstr[0] "{n} filter"
+msgstr[1] "{n} filters"
 
 #: src/library/search_filters.rs:62
 msgid "Text"
@@ -4812,7 +5097,7 @@ msgstr "Alleen video's"
 msgid "Visibility"
 msgstr "Zichtbaarheid"
 
-#: src/library/search_filters.rs:140 src/library/shortcuts_dialog.rs:260
+#: src/library/search_filters.rs:140 src/library/shortcuts_dialog.rs:270
 msgid "Timeline"
 msgstr "Tijdlijn"
 
@@ -4913,12 +5198,12 @@ msgstr "Staat / regio"
 msgid "City"
 msgstr "Stad"
 
-#: src/library/search_filters/choices.rs:119
+#: src/library/search_filters/choices.rs:149
 #, rust-format
 msgid "Filter {what}"
 msgstr "{what} filteren"
 
-#: src/library/search_filters/choices.rs:207
+#: src/library/search_filters/choices.rs:237
 msgid "Nothing to choose from"
 msgstr "Niets om uit te kiezen"
 
@@ -4935,7 +5220,7 @@ msgstr "Alle filters wissen, maar de zoektekst behouden"
 msgid "Filters · {count}"
 msgstr "Filters · {count}"
 
-#: src/library/search_view.rs:116
+#: src/library/search_view.rs:127
 msgid ""
 "Smart: CLIP-based semantic search.\n"
 "Filename: matches against file names.\n"
@@ -4945,19 +5230,23 @@ msgstr ""
 "Bestandsnaam: zoekt op bestandsnamen.\n"
 "OCR: zoekt naar tekst in afbeeldingen."
 
-#: src/library/search_view.rs:123 src/library/search_view.rs:309
+#: src/library/search_view.rs:134 src/library/search_view.rs:334
 msgid "Describe what you're looking for…"
 msgstr "Beschrijf wat u zoekt…"
 
-#: src/library/search_view.rs:157
+#: src/library/search_view.rs:163
 msgid "Show search filters"
 msgstr "Zoekfilters tonen"
 
-#: src/library/search_view.rs:307
+#: src/library/search_view.rs:186
+msgid "Save search to sidebar"
+msgstr "Zoekopdracht opslaan in zijbalk"
+
+#: src/library/search_view.rs:332
 msgid "Search filenames"
 msgstr "Bestandsnamen doorzoeken"
 
-#: src/library/search_view.rs:308
+#: src/library/search_view.rs:333
 msgid "Find words shown inside images"
 msgstr "Woorden zoeken die in afbeeldingen worden getoond"
 
@@ -5267,7 +5556,7 @@ msgid "Never expires"
 msgstr "Verloopt nooit"
 
 #: src/library/shared_links_view.rs:430 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:416
+#: src/library/window_layout.rs:417
 msgid "Upload"
 msgstr "Uploaden"
 
@@ -5498,7 +5787,7 @@ msgstr "Instellingen openen"
 msgid "Toggle sidebar"
 msgstr "Zijbalk in-/uitschakelen"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:327
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:328
 msgid "Refresh"
 msgstr "Vernieuwen"
 
@@ -5728,150 +6017,172 @@ msgstr "Alleen bij live- en bewegingsfoto's"
 msgid "Start slideshow"
 msgstr "Diavoorstelling starten"
 
-#: src/library/shortcuts_dialog.rs:183
+#: src/library/shortcuts_dialog.rs:180
+msgid "Review / cull mode"
+msgstr "Beoordelings- / selectiemodus"
+
+#: src/library/shortcuts_dialog.rs:182
+msgid "Auto-advances on Favorite (F), Reject to trash (X), or 1–5 star rating"
+msgstr "Gaat automatisch door bij Favoriet (F), Prullenbak (X) of 1–5 sterren"
+
+#: src/library/shortcuts_dialog.rs:185
+msgid "Compare side by side"
+msgstr "Naast elkaar vergelijken"
+
+#: src/library/shortcuts_dialog.rs:187
+msgid "Left/Right switch candidate, S swaps, +/- zoom in sync, 1/2 favorite"
+msgstr ""
+"Links/Rechts wisselt kandidaat, S wisselt om, +/- synchroon zoomen, 1/2 "
+"favoriet"
+
+#: src/library/shortcuts_dialog.rs:193
 msgid "Pause or resume"
 msgstr "Pauzeren of hervatten"
 
-#: src/library/shortcuts_dialog.rs:185
+#: src/library/shortcuts_dialog.rs:195
 msgid "Previous or next photo"
 msgstr "Vorige of volgende foto"
 
-#: src/library/shortcuts_dialog.rs:187
+#: src/library/shortcuts_dialog.rs:197
 msgid "The next photo then gets the full interval"
 msgstr "De volgende foto krijgt dan het volledige interval"
 
-#: src/library/shortcuts_dialog.rs:190
+#: src/library/shortcuts_dialog.rs:200
 msgid "End slideshow"
 msgstr "Diavoorstelling beëindigen"
 
-#: src/library/shortcuts_dialog.rs:192
+#: src/library/shortcuts_dialog.rs:202
 msgid "Or S, or leave fullscreen"
 msgstr "Of S, of volledig scherm verlaten"
 
-#: src/library/shortcuts_dialog.rs:198
+#: src/library/shortcuts_dialog.rs:208
 msgid "Switch the 360° view"
 msgstr "De 360°-weergave wisselen"
 
-#: src/library/shortcuts_dialog.rs:200
+#: src/library/shortcuts_dialog.rs:210
 msgid "Only on 360° photos, which open in it"
 msgstr "Alleen bij 360°-foto's, die hierin worden geopend"
 
-#: src/library/shortcuts_dialog.rs:202
+#: src/library/shortcuts_dialog.rs:212
 msgid "Tilt up or down"
 msgstr "Omhoog of omlaag kantelen"
 
-#: src/library/shortcuts_dialog.rs:204
+#: src/library/shortcuts_dialog.rs:214
 msgid "Turn left or right"
 msgstr "Naar links of rechts draaien"
 
-#: src/library/shortcuts_dialog.rs:208
+#: src/library/shortcuts_dialog.rs:218
 msgid "Zoom in or out"
 msgstr "In- of uitzoomen"
 
-#: src/library/shortcuts_dialog.rs:210
+#: src/library/shortcuts_dialog.rs:220
 msgid "Or scroll, or pinch"
 msgstr "Of scrol, of knijp"
 
-#: src/library/shortcuts_dialog.rs:215
+#: src/library/shortcuts_dialog.rs:225
 msgid "Play or pause"
 msgstr "Afspelen of pauzeren"
 
-#: src/library/shortcuts_dialog.rs:216
+#: src/library/shortcuts_dialog.rs:226
 msgid "Back 10 seconds"
 msgstr "10 seconden terug"
 
-#: src/library/shortcuts_dialog.rs:217
+#: src/library/shortcuts_dialog.rs:227
 msgid "Forward 10 seconds"
 msgstr "10 seconden vooruit"
 
-#: src/library/shortcuts_dialog.rs:219
+#: src/library/shortcuts_dialog.rs:229
 msgid "Previous frame"
 msgstr "Vorig frame"
 
-#: src/library/shortcuts_dialog.rs:221 src/library/shortcuts_dialog.rs:226
+#: src/library/shortcuts_dialog.rs:231 src/library/shortcuts_dialog.rs:236
 msgid "Pauses playback"
 msgstr "Pauzeert afspelen"
 
-#: src/library/shortcuts_dialog.rs:224
+#: src/library/shortcuts_dialog.rs:234
 msgid "Next frame"
 msgstr "Volgend frame"
 
-#: src/library/shortcuts_dialog.rs:228
+#: src/library/shortcuts_dialog.rs:238
 msgid "Mute or unmute"
 msgstr "Dempen of dempen opheffen"
 
-#: src/library/shortcuts_dialog.rs:229
+#: src/library/shortcuts_dialog.rs:239
 msgid "Volume up"
 msgstr "Volume omhoog"
 
-#: src/library/shortcuts_dialog.rs:230
+#: src/library/shortcuts_dialog.rs:240
 msgid "Volume down"
 msgstr "Volume omlaag"
 
-#: src/library/shortcuts_dialog.rs:233
+#: src/library/shortcuts_dialog.rs:243
 msgid "Enter a folder path"
 msgstr "Voer een mappad in"
 
-#: src/library/shortcuts_dialog.rs:244
+#: src/library/shortcuts_dialog.rs:254
 msgid "Clear the search"
 msgstr "Zoekopdracht wissen"
 
-#: src/library/shortcuts_dialog.rs:246
+#: src/library/shortcuts_dialog.rs:256
 msgid "While typing in the search field"
 msgstr "Tijdens het typen in het zoekveld"
 
-#: src/library/shortcuts_dialog.rs:249
+#: src/library/shortcuts_dialog.rs:259
 msgid "Move the map"
 msgstr "De kaart verplaatsen"
 
-#: src/library/shortcuts_dialog.rs:251
+#: src/library/shortcuts_dialog.rs:261
 msgid "After clicking the map"
 msgstr "Na het klikken op de kaart"
 
-#: src/library/shortcuts_dialog.rs:256
+#: src/library/shortcuts_dialog.rs:266
 msgid "General"
 msgstr "Algemeen"
 
-#: src/library/shortcuts_dialog.rs:257
+#: src/library/shortcuts_dialog.rs:267
 msgid "Go To"
 msgstr "Ga naar"
 
-#: src/library/shortcuts_dialog.rs:258
+#: src/library/shortcuts_dialog.rs:268
 msgid "Grid"
 msgstr "Raster"
 
-#: src/library/shortcuts_dialog.rs:259
+#: src/library/shortcuts_dialog.rs:269
 msgid "Selection"
 msgstr "Selectie"
 
-#: src/library/shortcuts_dialog.rs:265
+#: src/library/shortcuts_dialog.rs:275
 msgid "360° Photos"
 msgstr "360°-foto's"
 
-#: src/library/shortcuts_dialog.rs:266
+#: src/library/shortcuts_dialog.rs:276
 msgid "Video"
 msgstr "Video"
 
-#: src/library/sidebar.rs:35 src/settings_window/connectivity.rs:100
+#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:100
 #: src/settings_window/status.rs:48
 msgid "Connection"
 msgstr "Verbinding"
 
-#: src/library/sidebar.rs:36 src/settings_window/connectivity.rs:39
+#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:39
 #: src/settings_window/status.rs:50
 msgid "Server"
 msgstr "Server"
 
-#: src/library/sidebar.rs:206
-msgid "Show recent albums"
-msgstr "Recente albums tonen"
+#: src/library/sidebar.rs:86
+msgid "Saved Searches"
+msgstr "Opgeslagen zoekopdrachten"
 
-#: src/library/sidebar.rs:232
+#: src/library/sidebar.rs:89
 msgid "All Albums"
 msgstr "Alle albums"
 
+#: src/library/sidebar.rs:223
+msgid "Show recent albums"
+msgstr "Recente albums tonen"
+
 #: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:92 src/tray_icon.rs:62
+#: src/settings_window/library.rs:92 src/tray_icon.rs:191
 msgid "Library"
 msgstr "Bibliotheek"
 
@@ -5936,54 +6247,58 @@ msgid "Photos and videos you've marked"
 msgstr "Foto's en video's die u hebt gemarkeerd"
 
 #: src/library/sidebar/rows.rs:117
+msgid "Browse photos by city"
+msgstr "Foto’s bekijken per stad"
+
+#: src/library/sidebar/rows.rs:123
 msgid "Browse and organize tags"
 msgstr "Labels verkennen en ordenen"
 
-#: src/library/sidebar/rows.rs:123
+#: src/library/sidebar/rows.rs:129
 msgid "Browse by folder on the server"
 msgstr "Bladeren op map op de server"
 
-#: src/library/sidebar/rows.rs:129
+#: src/library/sidebar/rows.rs:135
 msgid "Hidden from Photos"
 msgstr "Verborgen voor Foto's"
 
-#: src/library/sidebar/rows.rs:135
+#: src/library/sidebar/rows.rs:141
 msgid "Restore or permanently delete"
 msgstr "Herstellen of permanent verwijderen"
 
-#: src/library/sidebar/rows.rs:141
+#: src/library/sidebar/rows.rs:147
 msgid "Photos Immich found more than once"
 msgstr "Foto's die Immich meerdere keren heeft gevonden"
 
-#: src/library/sidebar/rows.rs:146 src/library/source_header.rs:299
+#: src/library/sidebar/rows.rs:152 src/library/source_header.rs:299
 msgid "Large Files"
 msgstr "Grote bestanden"
 
-#: src/library/sidebar/rows.rs:147
+#: src/library/sidebar/rows.rs:153
 msgid "The photos and videos taking the most space"
 msgstr "De foto's en video's die de meeste ruimte innemen"
 
-#: src/library/sidebar/rows.rs:152 src/library/source_header.rs:300
+#: src/library/sidebar/rows.rs:158 src/library/source_header.rs:300
 msgid "Missing Location"
 msgstr "Ontbrekende locatie"
 
-#: src/library/sidebar/rows.rs:153
+#: src/library/sidebar/rows.rs:159
 msgid "Photos and videos without a place"
 msgstr "Foto's en video's zonder locatie"
 
-#: src/library/sidebar/rows.rs:158 src/library/source_header.rs:301
+#: src/library/sidebar/rows.rs:164 src/library/source_header.rs:301
 msgid "Unusual Dates"
 msgstr "Ongebruikelijke datums"
 
-#: src/library/sidebar/rows.rs:159
+#: src/library/sidebar/rows.rs:165
 msgid "Dated in the future, or too long ago"
 msgstr "Gedateerd in de toekomst of te lang geleden"
 
-#: src/library/sidebar/rows.rs:165
+#: src/library/sidebar/rows.rs:171
 msgid "Automate actions on photos and videos"
 msgstr "Automatiseer acties op foto's en video's"
 
-#: src/library/sidebar/rows.rs:171
+#: src/library/sidebar/rows.rs:177
 msgid "Storage, status, and background queues"
 msgstr "Opslag, status en achtergrondwachtrijen"
 
@@ -5991,11 +6306,11 @@ msgstr "Opslag, status en achtergrondwachtrijen"
 msgid "Play Slideshow"
 msgstr "Diavoorstelling afspelen"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:452
+#: src/library/source_header.rs:173 src/library/window_layout.rs:453
 msgid "Library data unavailable"
 msgstr "Bibliotheekgegevens niet beschikbaar"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:453
+#: src/library/source_header.rs:174 src/library/window_layout.rs:454
 msgid "Could not load library assets"
 msgstr "Kon bibliotheekitems niet laden"
 
@@ -6073,16 +6388,16 @@ msgstr "Toevoegen aan favorieten"
 msgid "In {path}"
 msgstr "In {path}"
 
-#: src/library/source_loading.rs:51 src/library/upload_picker.rs:30
+#: src/library/source_loading.rs:51 src/library/upload_picker.rs:35
 msgid "Upload to album"
 msgstr "Uploaden naar album"
 
-#: src/library/source_loading.rs:53 src/library/upload_picker.rs:32
-#: src/library/window_layout.rs:425
+#: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
+#: src/library/window_layout.rs:426
 msgid "Upload to library"
 msgstr "Uploaden naar bibliotheek"
 
-#: src/library/source_loading.rs:416
+#: src/library/source_loading.rs:418
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "Kon bibliotheekitems niet laden: {err}"
@@ -6201,7 +6516,7 @@ msgstr[1] ""
 "{n} bestanden in wachtrij geplaatst, {skipped} overgeslagen (hash- of "
 "padfouten)."
 
-#: src/library/tags_view.rs:39 src/library/tags_view.rs:271
+#: src/library/tags_view.rs:39 src/library/tags_view.rs:283
 msgid "New Tag"
 msgstr "Nieuw label"
 
@@ -6248,68 +6563,68 @@ msgstr[1] "{n} labels hierbinnen"
 msgid "Change color"
 msgstr "Kleur wijzigen"
 
-#: src/library/tags_view.rs:231
+#: src/library/tags_view.rs:235
 msgid "Change Color…"
 msgstr "Kleur wijzigen…"
 
-#: src/library/tags_view.rs:262
+#: src/library/tags_view.rs:274
 #, rust-format
 msgid "The tag is created inside {parent}."
 msgstr "Het label wordt aangemaakt binnen {parent}."
 
-#: src/library/tags_view.rs:274 src/library/tags_view.rs:298
+#: src/library/tags_view.rs:286 src/library/tags_view.rs:310
 msgid "Tag name"
 msgstr "Labelnaam"
 
-#: src/library/tags_view.rs:283
+#: src/library/tags_view.rs:295
 msgid "Could Not Create Tag"
 msgstr "Kon label niet aanmaken"
 
-#: src/library/tags_view.rs:295
+#: src/library/tags_view.rs:307
 msgid "Rename Tag"
 msgstr "Label hernoemen"
 
-#: src/library/tags_view.rs:296
+#: src/library/tags_view.rs:308
 msgid "Photos keep the tag under its new name."
 msgstr "Foto's behouden het label onder de nieuwe naam."
 
-#: src/library/tags_view.rs:305
+#: src/library/tags_view.rs:317
 msgid "Couldn't rename the tag"
 msgstr "Kon het label niet hernoemen"
 
-#: src/library/tags_view.rs:311
+#: src/library/tags_view.rs:323
 msgid "Could Not Rename Tag"
 msgstr "Kon label niet hernoemen"
 
-#: src/library/tags_view.rs:323
+#: src/library/tags_view.rs:335
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "“{name}” verwijderen?"
 
-#: src/library/tags_view.rs:326
+#: src/library/tags_view.rs:338
 msgid "The tag is removed from every photo. This can't be undone."
 msgstr ""
 "Het label wordt van elke foto verwijderd. Dit kan niet ongedaan worden "
 "gemaakt."
 
-#: src/library/tags_view.rs:331
+#: src/library/tags_view.rs:343
 msgid "Could Not Delete Tag"
 msgstr "Kon label niet verwijderen"
 
-#: src/library/tags_view.rs:352
+#: src/library/tags_view.rs:364
 #, rust-format
 msgid "Color for “{name}”"
 msgstr "Kleur voor “{name}”"
 
-#: src/library/tags_view.rs:378
+#: src/library/tags_view.rs:390
 msgid "Could Not Change Color"
 msgstr "Kon kleur niet wijzigen"
 
-#: src/library/tags_view.rs:435
+#: src/library/tags_view.rs:447
 msgid "Custom color"
 msgstr "Aangepaste kleur"
 
-#: src/library/tags_view.rs:457
+#: src/library/tags_view.rs:469
 msgid "Custom"
 msgstr "Aangepast"
 
@@ -6577,15 +6892,15 @@ msgstr "Gedateerd na vandaag"
 msgid "Dated before {year}"
 msgstr "Gedateerd vóór {year}"
 
-#: src/library/video_player.rs:240
+#: src/library/video_player.rs:249
 msgid "Exit fullscreen (F11)"
 msgstr "Volledig scherm verlaten (F11)"
 
-#: src/library/video_player.rs:242 src/library/video_player/controls.rs:61
+#: src/library/video_player.rs:251 src/library/video_player/controls.rs:61
 msgid "Fullscreen (F11)"
 msgstr "Volledig scherm (F11)"
 
-#: src/library/video_player.rs:317 src/library/video_player/controls.rs:41
+#: src/library/video_player.rs:335 src/library/video_player/controls.rs:41
 msgid "Play (Space)"
 msgstr "Afspelen (Spatie)"
 
@@ -6631,7 +6946,7 @@ msgstr "Dempen (M)"
 msgid "Volume"
 msgstr "Volume"
 
-#: src/library/video_player/pipeline.rs:44
+#: src/library/video_player/pipeline.rs:51
 msgid "The GStreamer GTK 4 video sink (gst-plugin-gtk4) is not installed."
 msgstr "De GStreamer GTK 4-video-sink (gst-plugin-gtk4) is niet geïnstalleerd."
 
@@ -6651,125 +6966,125 @@ msgstr "Ondertiteling"
 msgid "Mimick Library"
 msgstr "Mimick-bibliotheek"
 
-#: src/library/window_layout.rs:279
+#: src/library/window_layout.rs:280
 msgid "Toggle sidebar (F9)"
 msgstr "Zijbalk in-/uitschakelen (F9)"
 
-#: src/library/window_layout.rs:283
+#: src/library/window_layout.rs:284
 msgid "Back (Alt+Left)"
 msgstr "Terug (Alt+Links)"
 
-#: src/library/window_layout.rs:288
+#: src/library/window_layout.rs:289
 msgid "Menu"
 msgstr "Menu"
 
-#: src/library/window_layout.rs:296
+#: src/library/window_layout.rs:297
 msgid "Search (Ctrl+K)"
 msgstr "Zoeken (Ctrl+K)"
 
-#: src/library/window_layout.rs:302
+#: src/library/window_layout.rs:303
 msgid "Select assets (Esc to exit)"
 msgstr "Items selecteren (Esc om te sluiten)"
 
-#: src/library/window_layout.rs:336 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:337 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Wachtrij-inspecteur"
 
-#: src/library/window_layout.rs:339 src/settings_window/wiring.rs:71
-#: src/tray_icon.rs:73
+#: src/library/window_layout.rs:340 src/settings_window/wiring.rs:71
+#: src/tray_icon.rs:202
 msgid "Settings"
 msgstr "Instellingen"
 
-#: src/library/window_layout.rs:340
+#: src/library/window_layout.rs:341
 msgid "Keyboard Shortcuts"
 msgstr "Sneltoetsen"
 
-#: src/library/window_layout.rs:341 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Over Mimick"
 
-#: src/library/window_layout.rs:396
+#: src/library/window_layout.rs:397
 msgid "Remote"
 msgstr "Extern"
 
-#: src/library/window_layout.rs:397
+#: src/library/window_layout.rs:398
 msgid "Local"
 msgstr "Lokaal"
 
-#: src/library/window_layout.rs:398
+#: src/library/window_layout.rs:399
 msgid "Unified"
 msgstr "Gecombineerd"
 
-#: src/library/window_layout.rs:401
+#: src/library/window_layout.rs:402
 msgid "Asset source"
 msgstr "Itembron"
 
-#: src/library/window_layout.rs:418
+#: src/library/window_layout.rs:419
 msgid "Paste from Clipboard"
 msgstr "Plakken vanaf klembord"
 
-#: src/library/window_layout.rs:426
+#: src/library/window_layout.rs:427
 msgid "More ways to upload"
 msgstr "Meer manieren om te uploaden"
 
-#: src/library/window_layout.rs:447
+#: src/library/window_layout.rs:448
 msgid "Nothing to show"
 msgstr "Niets om weer te geven"
 
-#: src/library/window_layout.rs:448
+#: src/library/window_layout.rs:449
 msgid "No assets match the current view"
 msgstr "Er komen geen items overeen met de huidige weergave"
 
-#: src/library/window_layout.rs:503
+#: src/library/window_layout.rs:504
 #: src/settings_window/watch_folders/rules_dialog.rs:238
 msgid "Sync"
 msgstr "Synchroniseren"
 
-#: src/library/window_layout.rs:509
+#: src/library/window_layout.rs:510
 msgid "Link"
 msgstr "Koppeling"
 
-#: src/library/window_layout/bulk_bar.rs:70
+#: src/library/window_layout/bulk_bar.rs:71
 msgid "Edit Tags…"
 msgstr "Labels bewerken…"
 
-#: src/library/window_layout/bulk_bar.rs:71
+#: src/library/window_layout/bulk_bar.rs:72
 msgid "Set Rating…"
 msgstr "Beoordeling instellen…"
 
-#: src/library/window_layout/bulk_bar.rs:72
+#: src/library/window_layout/bulk_bar.rs:73
 msgid "Link as Live Photo"
 msgstr "Koppelen als Live Photo"
 
-#: src/library/window_layout/bulk_bar.rs:74
+#: src/library/window_layout/bulk_bar.rs:83
 msgid "Add to album"
 msgstr "Toevoegen aan album"
 
-#: src/library/window_layout/bulk_bar.rs:75
+#: src/library/window_layout/bulk_bar.rs:84
 msgid "Stack selected"
 msgstr "Geselecteerde stapelen"
 
-#: src/library/window_layout/bulk_bar.rs:77
+#: src/library/window_layout/bulk_bar.rs:86
 msgid "Remove from album"
 msgstr "Verwijderen uit album"
 
-#: src/library/window_layout/bulk_bar.rs:226
+#: src/library/window_layout/bulk_bar.rs:239
 msgid "Set location for selected"
 msgstr "Locatie instellen voor geselecteerde"
 
-#: src/library/window_layout/bulk_bar.rs:230
+#: src/library/window_layout/bulk_bar.rs:243
 msgid "Change date for selected"
 msgstr "Datum wijzigen voor geselecteerde"
 
-#: src/library/window_layout/bulk_bar.rs:247
+#: src/library/window_layout/bulk_bar.rs:260
 msgid "Delete selected"
 msgstr "Geselecteerde verwijderen"
 
-#: src/library/window_layout/bulk_bar.rs:252
+#: src/library/window_layout/bulk_bar.rs:265
 msgid "Download selected"
 msgstr "Geselecteerde downloaden"
 
-#: src/library/window_layout/bulk_bar.rs:261
+#: src/library/window_layout/bulk_bar.rs:274
 msgid "Share selected"
 msgstr "Geselecteerde delen"
 
@@ -6966,7 +7281,7 @@ msgstr "Kies methode…"
 msgid "Step config must be a JSON object or empty."
 msgstr "Stapconfiguratie moet een JSON-object zijn of leeg."
 
-#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:481
+#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:522
 msgid "Paused by user"
 msgstr "Gepauzeerd door gebruiker"
 
@@ -7000,49 +7315,49 @@ msgstr ""
 "Kon de Immich-server niet bereiken. Uploads worden automatisch hervat "
 "wanneer de verbinding is hersteld."
 
-#: src/queue_manager.rs:241
+#: src/queue_manager.rs:265
 #, rust-format
 msgid "Target album: {name}"
 msgstr "Doelalbum: {name}"
 
-#: src/queue_manager.rs:326
+#: src/queue_manager.rs:363
 msgid "Removed from retry queue"
 msgstr "Verwijderd uit wachtrij voor opnieuw proberen"
 
-#: src/queue_manager.rs:339 src/queue_manager.rs:350
+#: src/queue_manager.rs:376 src/queue_manager.rs:387
 msgid "Manual retry"
 msgstr "Handmatig opnieuw proberen"
 
-#: src/queue_manager.rs:484
+#: src/queue_manager.rs:525
 msgid "Deferred on metered network"
 msgstr "Uitgesteld op netwerk met datalimiet"
 
-#: src/queue_manager.rs:486
+#: src/queue_manager.rs:527
 msgid "Deferred while on battery power"
 msgstr "Uitgesteld tijdens gebruik op batterij"
 
-#: src/queue_manager.rs:488
+#: src/queue_manager.rs:529
 msgid "Deferred during quiet hours"
 msgstr "Uitgesteld tijdens rustige uren"
 
-#: src/queue_manager/progress.rs:319
+#: src/queue_manager/progress.rs:232
 #, rust-format
 msgid "Finished in {elapsed}s"
 msgstr "Voltooid in {elapsed}s"
 
-#: src/queue_manager/progress.rs:357
+#: src/queue_manager/progress.rs:265
 #, rust-format
 msgid "Upload failed for {path}"
 msgstr "Uploaden mislukt voor {path}"
 
-#: src/queue_manager/progress.rs:366
+#: src/queue_manager/progress.rs:274
 msgid ""
 "Review the latest server and permission settings, then retry the failed item."
 msgstr ""
 "Controleer de nieuwste server- en machtigingsinstellingen en probeer het "
 "mislukte item opnieuw."
 
-#: src/queue_manager/progress.rs:379
+#: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
 msgstr "In de wachtrij geplaatst voor opnieuw proberen"
 
@@ -7069,10 +7384,6 @@ msgid ""
 msgstr ""
 "Neem meer gegevens op terwijl u een probleem reproduceert en exporteer deze "
 "vervolgens. Het logboek groeit sneller."
-
-#: src/settings_window/actions_ui.rs:28
-msgid "Export…"
-msgstr "Exporteren…"
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
@@ -7627,7 +7938,7 @@ msgstr "Instellen…"
 msgid "Up to Date"
 msgstr "Bijgewerkt"
 
-#: src/settings_window/status.rs:153 src/tray_icon.rs:95
+#: src/settings_window/status.rs:153 src/tray_icon.rs:228
 msgid "Sync Now"
 msgstr "Nu synchroniseren"
 
@@ -7960,19 +8271,55 @@ msgstr "Bewaakte map selecteren"
 msgid "Could Not Clear Cache"
 msgstr "Kon cache niet wissen"
 
-#: src/startup_scan/enumeration.rs:114
+#: src/startup_scan/enumeration.rs:136
 msgid "Permission lost or folder missing"
 msgstr "Machtiging verloren of map ontbreekt"
 
-#: src/tray_icon.rs:41
+#: src/tray_icon.rs:63
+#, rust-format
+msgid "Syncing ({n} item left)"
+msgid_plural "Syncing ({n} items left)"
+msgstr[0] "Synchroniseren ({n} item resterend)"
+msgstr[1] "Synchroniseren ({n} items resterend)"
+
+#: src/tray_icon.rs:69
+msgid "Syncing…"
+msgstr "Synchroniseren…"
+
+#: src/tray_icon.rs:73
+#, rust-format
+msgid "Paused — {reason}"
+msgstr "Gepauzeerd — {reason}"
+
+#: src/tray_icon.rs:79
+#, rust-format
+msgid "Sync issue ({n} failed)"
+msgid_plural "Sync issue ({n} failed)"
+msgstr[0] "Synchronisatieprobleem ({n} mislukt)"
+msgstr[1] "Synchronisatieprobleem ({n} mislukt)"
+
+#: src/tray_icon.rs:88
+#, rust-format
+msgid "Error — {reason}"
+msgstr "Fout — {reason}"
+
+#: src/tray_icon.rs:90
+msgid "Sync error"
+msgstr "Synchronisatiefout"
+
+#: src/tray_icon.rs:153 src/tray_icon.rs:158
 msgid "Mimick Sync"
 msgstr "Mimick-synchronisatie"
 
-#: src/tray_icon.rs:84
-msgid "Pause / Resume"
-msgstr "Pauzeren / Hervatten"
+#: src/tray_icon.rs:214
+msgid "Resume Sync"
+msgstr "Synchronisatie hervatten"
 
-#: src/tray_icon.rs:106
+#: src/tray_icon.rs:216
+msgid "Pause Sync"
+msgstr "Synchronisatie pauzeren"
+
+#: src/tray_icon.rs:239
 msgid "Quit"
 msgstr "Afsluiten"
 
@@ -8094,6 +8441,12 @@ msgstr "Instellingen - Serververbinding en bewaakte mappen"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Statuspagina met dashboard voor synchronisatiestatus"
+
+#~ msgid "Copy"
+#~ msgstr "Kopiëren"
+
+#~ msgid "Pause / Resume"
+#~ msgstr "Pauzeren / Hervatten"
 
 #~ msgid "Libraries"
 #~ msgstr "Bibliotheken"

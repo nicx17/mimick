@@ -1,13 +1,15 @@
 use gettextrs::gettext;
 mod controls;
+mod input;
 mod motion;
 mod osd;
 mod pipeline;
 mod tracks;
 
 pub(super) use motion::MotionPlayer;
+pub(super) use pipeline::hls_supported;
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -30,6 +32,7 @@ const SEEK_SETTLE: Duration = Duration::from_millis(400);
 pub(super) struct VideoSource {
     pub(super) uri: String,
     pub(super) headers: Vec<(String, String)>,
+    pub(super) fallback_uri: Option<String>,
 }
 
 pub(super) struct VideoHooks {
@@ -41,6 +44,7 @@ pub(super) struct VideoHooks {
 pub(super) struct VideoPlayer {
     play: gst_play::Play,
     headers: Arc<Mutex<Vec<(String, String)>>>,
+    fallback_uri: RefCell<Option<String>>,
     _bus_watch: gst::bus::BusWatchGuard,
     surface: gtk::Picture,
     badge: gtk::Button,
@@ -73,6 +77,7 @@ impl VideoPlayer {
             _bus_watch: watch_bus(&bus, weak.clone()),
             play,
             headers,
+            fallback_uri: RefCell::new(None),
             surface: video_surface(&paintable),
             badge: badge.clone(),
             controls: Controls::new(volume, muted),
@@ -136,6 +141,7 @@ impl VideoPlayer {
 
     pub(super) fn prepare(self: &Rc<Self>, available: bool) {
         self.play.stop();
+        self.fallback_uri.borrow_mut().take();
         self.available.set(available);
         self.loaded.set(false);
         self.restarting.set(false);
@@ -149,13 +155,16 @@ impl VideoPlayer {
     }
 
     pub(super) fn load(&self, source: VideoSource) {
-        let origin = if !source.headers.is_empty() {
-            "server"
-        } else {
+        let origin = if source.headers.is_empty() {
             "local"
+        } else if source.fallback_uri.is_some() {
+            "hls"
+        } else {
+            "server"
         };
         log::debug!("Video load source={origin}");
         *self.headers.lock() = source.headers;
+        *self.fallback_uri.borrow_mut() = source.fallback_uri;
         self.loaded.set(true);
         self.play.set_uri(Some(&source.uri));
         self.play.set_subtitle_track_enabled(false);
@@ -267,12 +276,21 @@ impl VideoPlayer {
             PlayMessage::DurationChanged(m) => self.show_duration(m.duration()),
             PlayMessage::MediaInfoUpdated(m) => self.show_media_info(m.media_info()),
             PlayMessage::EndOfStream(_) => self.on_end_of_stream(),
-            PlayMessage::Error(m) => {
-                log::warn!("Video playback failed: {}", m.error());
-                (self.hooks.error)(m.error().message().to_string());
-            }
+            PlayMessage::Error(m) => self.on_error(m.error().message()),
             _ => {}
         }
+    }
+
+    fn on_error(&self, message: &str) {
+        if let Some(uri) = self.fallback_uri.borrow_mut().take() {
+            log::debug!("HLS playback failed ({message}), falling back to progressive stream");
+            self.play.stop();
+            self.play.set_uri(Some(&uri));
+            self.play.play();
+            return;
+        }
+        log::warn!("Video playback failed: {message}");
+        (self.hooks.error)(message.to_string());
     }
 
     fn on_state_changed(self: &Rc<Self>, state: PlayState) {
@@ -401,118 +419,6 @@ impl VideoPlayer {
         self.controls
             .tracks
             .set_popover(Some(&self.track_popover(info)));
-    }
-
-    fn connect_buttons(self: &Rc<Self>) {
-        let c = &self.controls;
-        c.play.connect_clicked(self.on_click(|p| p.toggle_play()));
-        c.stop.connect_clicked(self.on_click(|p| p.stop()));
-        c.back.connect_clicked(self.on_click(|p| p.skip(false)));
-        c.forward.connect_clicked(self.on_click(|p| p.skip(true)));
-        c.fullscreen
-            .connect_clicked(self.on_click(|p| (p.hooks.fullscreen)()));
-        for check in &c.speeds {
-            check.connect_toggled(self.on_picked(|p| p.apply_speed()));
-        }
-        // A closed menu leaves focus on its button, where Space would reopen it.
-        for menu in [&c.speed, &c.tracks, &c.volume_menu] {
-            let play = c.play.downgrade();
-            menu.connect_active_notify(move |menu| {
-                if !menu.is_active()
-                    && let Some(play) = play.upgrade()
-                {
-                    play.grab_focus();
-                }
-            });
-        }
-        let weak = Rc::downgrade(self);
-        c.seek.connect_change_value(move |_, _, value| {
-            if let Some(p) = weak.upgrade() {
-                p.seek_to(value);
-            }
-            glib::Propagation::Proceed
-        });
-    }
-
-    fn connect_volume(self: &Rc<Self>) {
-        let weak = Rc::downgrade(self);
-        self.controls.volume.connect_value_changed(move |scale| {
-            if let Some(p) = weak.upgrade() {
-                p.play.set_volume(scale.value());
-                p.update_volume_icon();
-            }
-        });
-        let weak = Rc::downgrade(self);
-        self.controls.mute.connect_toggled(move |mute| {
-            if let Some(p) = weak.upgrade() {
-                p.play.set_mute(mute.is_active());
-                p.update_volume_icon();
-            }
-        });
-    }
-
-    fn connect_pointer(self: &Rc<Self>) {
-        let weak = Rc::downgrade(self);
-        self.controls.hover.connect_motion(move |_, _, _| {
-            if let Some(p) = weak.upgrade() {
-                p.bump_controls();
-            }
-        });
-        let motion = gtk::EventControllerMotion::new();
-        let weak = Rc::downgrade(self);
-        motion.connect_motion(move |_, x, y| {
-            if let Some(p) = weak.upgrade()
-                && p.pointer.replace((x, y)) != (x, y)
-            {
-                p.bump_controls();
-            }
-        });
-        self.surface.add_controller(motion);
-        let click = gtk::GestureClick::new();
-        let weak = Rc::downgrade(self);
-        click.connect_pressed(move |_, n_press, _, _| {
-            let Some(p) = weak.upgrade() else {
-                return;
-            };
-            match n_press {
-                1 => p.bump_controls(),
-                2 => (p.hooks.fullscreen)(),
-                _ => {}
-            }
-        });
-        self.surface.add_controller(click);
-    }
-
-    fn on_click<F: Fn(&Rc<Self>) + 'static>(
-        self: &Rc<Self>,
-        f: F,
-    ) -> impl Fn(&gtk::Button) + use<F> {
-        let weak = Rc::downgrade(self);
-        move |_| {
-            if let Some(p) = weak.upgrade() {
-                f(&p);
-            }
-        }
-    }
-
-    fn on_picked<F: Fn(&Rc<Self>) + 'static>(
-        self: &Rc<Self>,
-        f: F,
-    ) -> impl Fn(&gtk::CheckButton) + use<F> {
-        let weak = Rc::downgrade(self);
-        move |check| {
-            if check.is_active()
-                && let Some(p) = weak.upgrade()
-            {
-                f(&p);
-            }
-        }
-    }
-
-    fn update_volume_icon(&self) {
-        self.controls
-            .volume_menu
-            .set_icon_name(volume_icon(self.volume(), self.muted()));
     }
 }
 

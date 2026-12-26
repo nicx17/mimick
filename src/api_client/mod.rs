@@ -108,6 +108,8 @@ pub struct ApiIssue {
     pub summary: String,
     /// Guidance text showing the user how to resolve it.
     pub guidance: String,
+    /// True when retrying the same request without user/server changes cannot succeed.
+    pub permanent: bool,
 }
 
 /// In-memory API client connection URLs and configuration settings.
@@ -216,7 +218,8 @@ impl ImmichApiClient {
         custom_headers: Vec<crate::config::CustomHeader>,
     ) -> Self {
         let client = Client::builder()
-            .timeout(Duration::from_secs(300))
+            .connect_timeout(Duration::from_secs(15))
+            .read_timeout(Duration::from_secs(60))
             .pool_max_idle_per_host(THUMBNAIL_DOWNLOADS + PREVIEW_DOWNLOADS) // reuse connections across thumbnail bursts
             .pool_idle_timeout(Duration::from_secs(90)) // drop idle connections after 90s
             .build()
@@ -480,6 +483,7 @@ impl ImmichApiClient {
             summary: gettext("Could not reach the Immich server"),
             guidance: "Check the LAN/WAN URLs, confirm the server is running, and verify your network connection."
                 .to_string(),
+            permanent: false,
         })
         .await;
         false

@@ -37,6 +37,7 @@ fn apply(ui: &LibraryWindowUi, features: LibraryFeatures) -> bool {
         ("map", features.map),
         ("duplicates", features.duplicates),
         ("memories", features.memories),
+        ("places", features.places),
         ("missing-location", features.places),
     ];
     for (key, visible) in rows {
@@ -76,9 +77,8 @@ pub(super) fn is_available(features: &LibraryFeatures, location: &Location) -> b
         Location::Page(LibraryPage::Duplicates) => features.duplicates,
         Location::Page(LibraryPage::Search) => features.search,
         // Without reverse geocoding every photo has no city, so Missing Location would list all.
-        Location::Source(LibrarySource::Place { .. } | LibrarySource::MissingLocation { .. }) => {
-            features.places
-        }
+        Location::Source(LibrarySource::Place { .. } | LibrarySource::MissingLocation { .. })
+        | Location::Page(LibraryPage::Places) => features.places,
         Location::Source(
             LibrarySource::Thing { .. }
             | LibrarySource::SmartSearch { .. }

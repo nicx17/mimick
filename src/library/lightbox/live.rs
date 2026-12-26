@@ -98,7 +98,11 @@ impl Lightbox {
                 return;
             }
             match source {
-                Some((uri, headers)) => motion.start(VideoSource { uri, headers }),
+                Some((uri, headers)) => motion.start(VideoSource {
+                    uri,
+                    headers,
+                    fallback_uri: None,
+                }),
                 None => {
                     lb.live_button.set_active(false);
                     show_error_toast(

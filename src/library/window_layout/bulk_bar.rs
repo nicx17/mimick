@@ -26,6 +26,7 @@ pub(in crate::library) struct BulkParts {
     pub(in crate::library) tags: gtk::Button,
     pub(in crate::library) rating: gtk::Button,
     pub(in crate::library) link_live: gtk::Button,
+    pub(in crate::library) export: gtk::Button,
     pub(in crate::library) jobs: Vec<(AssetJob, gtk::Button)>,
     /// The everyday actions; the Utilities hide them to keep to their one task.
     pub(in crate::library) general: gtk::Box,
@@ -53,6 +54,7 @@ struct BulkActions {
     tags: gtk::Button,
     rating: gtk::Button,
     link_live: gtk::Button,
+    export: gtk::Button,
     jobs: Vec<(AssetJob, gtk::Button)>,
     trash: TrashControls,
 }
@@ -64,12 +66,19 @@ fn bar_button(icon: &str, tooltip: &str) -> gtk::Button {
         .build()
 }
 
+fn more_menu_buttons() -> (gtk::Button, gtk::Button, gtk::Button, gtk::Button) {
+    (
+        bar_button("mimick-tag-symbolic", &gettext("Edit Tags…")),
+        bar_button("starred-symbolic", &gettext("Set Rating…")),
+        bar_button("mimick-live-symbolic", &gettext("Link as Live Photo")),
+        bar_button("document-send-symbolic", &gettext("Export for Sharing…")),
+    )
+}
+
 fn build_bulk_actions() -> BulkActions {
     let (delete, download, clear, share_link) = bulk_buttons();
     let (location, date, favorite, description) = edit_buttons();
-    let tags = bar_button("mimick-tag-symbolic", &gettext("Edit Tags…"));
-    let rating = bar_button("starred-symbolic", &gettext("Set Rating…"));
-    let link_live = bar_button("mimick-live-symbolic", &gettext("Link as Live Photo"));
+    let (tags, rating, link_live, export) = more_menu_buttons();
     let archive = bar_button("mimick-archive-symbolic", &gettext("Archive selected"));
     let add_to_album = bar_button("list-add-symbolic", &gettext("Add to album"));
     let stack = bar_button("mimick-stack-symbolic", &gettext("Stack selected"));
@@ -90,6 +99,7 @@ fn build_bulk_actions() -> BulkActions {
         tags.clone(),
         rating.clone(),
         link_live.clone(),
+        export.clone(),
     ];
     live_only.extend(jobs.iter().map(|(_, button)| button.clone()));
     let trash = super::super::trash_view::build_trash_controls(live_only);
@@ -109,6 +119,7 @@ fn build_bulk_actions() -> BulkActions {
         tags,
         rating,
         link_live,
+        export,
         jobs,
         trash,
     }
@@ -148,6 +159,7 @@ pub(super) fn build_bulk_bar() -> BulkParts {
         tags: actions.tags,
         rating: actions.rating,
         link_live: actions.link_live,
+        export: actions.export,
         jobs: actions.jobs,
         general,
         task,
@@ -204,6 +216,7 @@ fn general_actions(actions: &BulkActions) -> (gtk::Box, gtk::Box) {
         secondary.append(button);
     }
     let mut extras = vec![
+        actions.export.clone(),
         actions.description.clone(),
         actions.tags.clone(),
         actions.rating.clone(),

@@ -50,6 +50,7 @@ impl Lightbox {
         // After the load bumps `load_gen`, or the stack arrives looking stale and is dropped.
         self.sync_stack();
         self.sync_film_strip();
+        self.sync_cull_buttons();
         self.fill_neighbours();
         self.details.loading.set_visible(true);
         if info.is_local() && !info.is_video() {

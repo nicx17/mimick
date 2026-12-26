@@ -85,11 +85,33 @@ fn enumerate_entry_candidates(
     };
 
     let mut candidates = Vec::new();
+    let mut visited_dirs = HashSet::new();
     let mut stack = vec![root.to_path_buf()];
     while let Some(dir) = stack.pop() {
-        scan_candidate_directory(&dir, &ctx, &mut stack, &mut candidates);
+        scan_candidate_directory(&dir, &ctx, &mut visited_dirs, &mut stack, &mut candidates);
     }
     candidates
+}
+
+#[derive(Hash, PartialEq, Eq)]
+enum DirId {
+    #[cfg(unix)]
+    Inode(u64, u64),
+    #[cfg(not(unix))]
+    Path(PathBuf),
+}
+
+#[cfg(unix)]
+fn directory_id(dir: &Path) -> Option<DirId> {
+    use std::os::unix::fs::MetadataExt;
+    std::fs::metadata(dir)
+        .ok()
+        .map(|meta| DirId::Inode(meta.dev(), meta.ino()))
+}
+
+#[cfg(not(unix))]
+fn directory_id(dir: &Path) -> Option<DirId> {
+    std::fs::canonicalize(dir).ok().map(DirId::Path)
 }
 
 struct ScanContext<'a> {
@@ -118,9 +140,19 @@ fn mark_missing_watch_path(root: &Path, watch_path: &str, shared_state: &Arc<Mut
 fn scan_candidate_directory(
     dir: &Path,
     ctx: &ScanContext,
+    visited_dirs: &mut HashSet<DirId>,
     stack: &mut Vec<PathBuf>,
     candidates: &mut Vec<ScanCandidate>,
 ) {
+    if let Some(id) = directory_id(dir)
+        && !visited_dirs.insert(id)
+    {
+        log::debug!(
+            "Startup scan skipping already-visited directory '{}'",
+            dir.display()
+        );
+        return;
+    }
     let read_dir = match std::fs::read_dir(dir) {
         Ok(iter) => iter,
         Err(err) => {

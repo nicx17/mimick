@@ -229,6 +229,7 @@ impl LibraryWindowUi {
             albums: content.albums,
             shared_links: content.pages.shared_links,
             people: content.pages.people,
+            places: content.pages.places,
             tags: content.pages.tags,
             folders: content.pages.folders,
             sharing: content.pages.sharing,

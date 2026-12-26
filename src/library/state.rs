@@ -149,6 +149,7 @@ pub enum LibraryPage {
     Albums { shared_only: bool },
     SharedLinks,
     People,
+    Places,
     Tags { path: Option<String> },
     Folders { path: Option<String> },
     Sharing,
