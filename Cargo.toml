@@ -33,7 +33,7 @@ notify = "9.0.0"
 num_cpus = "1.17.0"
 phf = { version = "0.14.0", features = ["macros"] }
 # Pinned to 0.6.x (zbus 5) to keep the xdg-dbus-proxy < 0.1.6 handshake workaround (#350).
-oo7 = { version = "0.6.0", default-features = false, features = [
+oo7 = { version = "0.7.3", default-features = false, features = [
     "tokio",
     "native_crypto",
 ] }
