@@ -132,6 +132,14 @@ impl ShardedSyncIndex {
         Self { index_file, shards }
     }
 
+    #[cfg(test)]
+    pub(crate) fn for_test(dir: &Path) -> Self {
+        Self {
+            index_file: dir.join("synced_index.json"),
+            shards: std::array::from_fn(|_| RwLock::new(Shard::new())),
+        }
+    }
+
     /// Decide whether a file is already current, needs a new upload, or only needs reassociation.
     pub fn sync_decision(&self, path: &Path, target: &SyncTarget) -> io::Result<SyncDecision> {
         let metadata = fs::metadata(path)?;

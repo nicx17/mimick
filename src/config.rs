@@ -12,7 +12,7 @@ pub use folders::*;
 mod headers;
 pub use headers::{CustomHeader, HeaderScope};
 mod schema;
-pub use schema::{ConfigData, DateHeadings, MapDateRange, MapFilters};
+pub use schema::{ConfigData, DateHeadings, MapDateRange, MapFilters, SavedSearch};
 mod keyring;
 pub use keyring::ApiKeyStorage;
 #[cfg(test)]

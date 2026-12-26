@@ -122,6 +122,7 @@ async fn download_album_asset(
             true
         }
         Err(err) => {
+            ctx.expected_self_downloads.consume(&dest.to_string_lossy());
             finish_album_download(ctx, &asset.id);
             log::warn!("Download {} ({}) failed: {}", asset.filename, asset.id, err);
             false

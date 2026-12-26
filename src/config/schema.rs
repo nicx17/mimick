@@ -56,6 +56,20 @@ pub struct MapFilters {
     pub custom_until: Option<String>,
 }
 
+/// A pinned search query + mode + filters shown in the library sidebar.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct SavedSearch {
+    pub id: String,
+    pub name: String,
+    /// 0 = Smart Search, 1 = Filename, 2 = OCR.
+    #[serde(default)]
+    pub mode: u32,
+    #[serde(default)]
+    pub query: String,
+    #[serde(default)]
+    pub filters: crate::api_client::MetadataSearchFilters,
+}
+
 /// Configuration schema driving application behavior and connection settings.
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct ConfigData {
@@ -211,6 +225,9 @@ pub struct ConfigData {
     /// `crossfade`, `slide`, or `none`; empty means crossfade.
     #[serde(default)]
     pub slideshow_transition: String,
+    /// Pinned searches shown in the sidebar's Saved Searches section.
+    #[serde(default)]
+    pub saved_searches: Vec<SavedSearch>,
 }
 
 impl ConfigData {
@@ -318,5 +335,29 @@ mod tests {
         let saved = serde_json::to_string(&changed).unwrap();
         let read: ConfigData = serde_json::from_str(&saved).unwrap();
         assert!(!read.disk_cache_enabled);
+    }
+
+    #[test]
+    fn saved_searches_default_empty_and_round_trip() {
+        let fresh: ConfigData = serde_json::from_str("{}").unwrap();
+        assert!(fresh.saved_searches.is_empty());
+        let entry = SavedSearch {
+            id: "s1".into(),
+            name: "Tokyo trips".into(),
+            mode: 0,
+            query: "ramen".into(),
+            filters: crate::api_client::MetadataSearchFilters {
+                city: Some("Tokyo".into()),
+                is_favorite: Some(true),
+                ..Default::default()
+            },
+        };
+        let changed = ConfigData {
+            saved_searches: vec![entry.clone()],
+            ..ConfigData::default()
+        };
+        let saved = serde_json::to_string(&changed).unwrap();
+        let read: ConfigData = serde_json::from_str(&saved).unwrap();
+        assert_eq!(read.saved_searches, vec![entry]);
     }
 }

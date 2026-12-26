@@ -69,6 +69,21 @@ use flexi_logger::{Cleanup, Criterion, Duplicate, FileSpec, Logger, Naming, Writ
 /// Shared application context reused by UI entry points and the shutdown path.
 static APP_CONTEXT: std::sync::OnceLock<Arc<AppContext>> = std::sync::OnceLock::new();
 
+/// Startup notification token captured before GDK `unsetenv`s `XDG_ACTIVATION_TOKEN` / `DESKTOP_STARTUP_ID`.
+static INITIAL_STARTUP_TOKEN: Mutex<Option<String>> = Mutex::new(None);
+
+fn capture_initial_startup_token() {
+    let token = std::env::var("XDG_ACTIVATION_TOKEN")
+        .ok()
+        .or_else(|| std::env::var("DESKTOP_STARTUP_ID").ok())
+        .filter(|s| !s.trim().is_empty());
+    *INITIAL_STARTUP_TOKEN.lock() = token;
+}
+
+pub(crate) fn take_initial_startup_token() -> Option<String> {
+    INITIAL_STARTUP_TOKEN.lock().take()
+}
+
 /// Atomically check and clear a cross-thread boolean flag.
 /// Returns true if the flag was set, clearing it in the process.
 fn consume_flag(flag: &parking_lot::Mutex<bool>) -> bool {
@@ -118,6 +133,7 @@ fn runtime_blocking_threads() -> usize {
 }
 
 fn main() {
+    capture_initial_startup_token();
     limit_glibc_arenas();
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(runtime_worker_threads())
@@ -133,24 +149,21 @@ async fn async_main() {
     let logger = init_logging();
     logging::keep_handle(&logger);
     i18n::init();
-
     gtk::gio::resources_register_include!("mimick.gresource")
         .expect("Failed to register bundled GResource");
-
     if let Err(err) = gstreamer::init() {
         log::warn!("GStreamer init failed, video playback disabled: {}", err);
     }
 
     let app = adw::Application::builder()
         .application_id(profile::application_id())
-        .flags(gtk::gio::ApplicationFlags::HANDLES_COMMAND_LINE)
+        .flags(
+            gtk::gio::ApplicationFlags::HANDLES_COMMAND_LINE
+                | gtk::gio::ApplicationFlags::SEND_ENVIRONMENT,
+        )
         .build();
-
     let is_primary_instance = Arc::new(AtomicBool::new(false));
     let shared_state = Arc::new(Mutex::new(restored_app_state()));
-
-    // Only the primary instance should initialize background services.
-    // Secondary launches remote-control the primary through GTK's single-instance support.
     let is_primary_instance_clone = is_primary_instance.clone();
     let shared_state_startup = shared_state.clone();
     app.connect_startup(move |app| {
@@ -158,21 +171,13 @@ async fn async_main() {
         crate::runtime_env::watch_metered_network();
         start_primary_instance(app, &shared_state_startup);
     });
-
     app.connect_command_line(handle_command_line);
-
-    app.connect_activate(move |_app| {
-        log::debug!("App activated");
-    });
-
+    app.connect_activate(|_app| log::debug!("App activated"));
     log::info!("GTK application starting up");
-
     if is_primary_instance.load(Ordering::SeqCst) {
         install_termination_handler(&app);
     }
-
     app.run();
-
     if is_primary_instance.load(Ordering::SeqCst) {
         persist_on_shutdown(&shared_state).await;
     }
@@ -276,7 +281,7 @@ fn start_primary_instance(app: &adw::Application, shared_state: &Arc<Mutex<AppSt
 
     let flags = UiFlags::default();
     listen_for_ui_flags(app.clone(), flags.clone());
-    tokio::spawn(run_tray(tray_library_enabled, flags));
+    tokio::spawn(run_tray(tray_library_enabled, flags, shared_state.clone()));
 }
 
 fn build_app_context(

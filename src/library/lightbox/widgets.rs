@@ -144,7 +144,7 @@ pub(crate) fn build_header(ui: &Rc<LibraryWindowUi>, initial_filename: &str) -> 
         .build();
     let back_btn = icon_button("mimick-library-symbolic", &gettext("Back to library"));
     back_btn.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             ui.nav.pop();

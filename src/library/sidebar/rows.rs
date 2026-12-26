@@ -22,7 +22,7 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
         gettext_noop("Albums & Sharing"),
         &["albums", "shared-albums", "shared-links", "sharing"],
     ),
-    (gettext_noop("Browse"), &["tags", "folders"]),
+    (gettext_noop("Browse"), &["places", "tags", "folders"]),
     (
         gettext_noop("Utilities"),
         &[
@@ -39,7 +39,7 @@ pub(super) const GROUPS: [(&str, &[&str]); 5] = [
 /// Fixed sidebar destinations: title, subtitle, icon, and the key the sidebar handler matches.
 pub(super) type FixedRow = (&'static str, &'static str, &'static str, &'static str);
 
-pub(super) const FIXED_ROWS: [FixedRow; 22] = [
+pub(super) const FIXED_ROWS: [FixedRow; 23] = [
     fixed_row(
         gettext_noop("Photos"),
         gettext_noop("Timeline of every photo and video"),
@@ -111,6 +111,12 @@ pub(super) const FIXED_ROWS: [FixedRow; 22] = [
         gettext_noop("Photos and videos you've marked"),
         "mimick-heart-filled-symbolic",
         "favorites",
+    ),
+    fixed_row(
+        gettext_noop("Places"),
+        gettext_noop("Browse photos by city"),
+        "find-location-symbolic",
+        "places",
     ),
     fixed_row(
         gettext_noop("Tags"),

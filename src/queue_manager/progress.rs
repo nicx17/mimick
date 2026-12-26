@@ -1,8 +1,5 @@
 use crate::i18n::fill;
 use gettextrs::gettext;
-use std::collections::HashSet;
-use std::fs;
-use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
@@ -15,13 +12,13 @@ use crate::state_manager::{AppState, TransferDirection};
 use crate::sync_index::{ShardedSyncIndex, SyncTarget};
 
 use super::batch_notifications::{
-    BatchNotifyState, activate_batch_if_needed, check_batch_notification,
-    schedule_batch_notification,
+    BatchNotifyState, check_batch_notification, schedule_batch_notification,
 };
-use super::upload::{handle_upload, load_retries};
+use super::retries::requeue_retries_after_success;
+use super::upload::handle_upload;
 use super::{
-    EnvironmentPolicy, FileTask, QueueManager, WorkerContext, unix_timestamp_now,
-    upload_progress_callback, wait_until_allowed,
+    EnvironmentPolicy, FileTask, WorkerContext, unix_timestamp_now, upload_progress_callback,
+    wait_until_allowed,
 };
 
 pub(super) async fn complete_worker_task(
@@ -66,46 +63,16 @@ async fn complete_successful_upload(
 ) {
     log::info!("Upload SUCCESS: {} ({:.2}s)", task.path, elapsed);
     ctx.pending_ref.lock().remove(&task.path);
+    ctx.retry_tracker.attempts.lock().remove(&task.path);
+    ctx.retry_tracker.permanent.lock().remove(&task.path);
     if let Err(err) = ctx
         .sync_index
         .record_synced(&task.path, &task.checksum, target)
     {
         log::warn!("Failed to update sync index for '{}': {}", task.path, err);
     }
-    requeue_retries_after_success(
-        &ctx.state_ref,
-        &ctx.retry_ref,
-        &ctx.batch_notify,
-        &ctx.sender,
-    )
-    .await;
+    requeue_retries_after_success(ctx);
     record_upload_success(&ctx.state_ref, task, Some(target), active_route, elapsed);
-}
-
-async fn requeue_retries_after_success(
-    state_ref: &Arc<parking_lot::Mutex<AppState>>,
-    retry_ref: &Arc<parking_lot::Mutex<Vec<FileTask>>>,
-    batch_notify: &Arc<parking_lot::Mutex<BatchNotifyState>>,
-    sender: &mpsc::Sender<FileTask>,
-) {
-    let retries = std::mem::take(&mut *retry_ref.lock());
-    if retries.is_empty() {
-        return;
-    }
-    log::info!(
-        "Network active. Re-queuing {} retry item(s).",
-        retries.len()
-    );
-    {
-        let mut state = state_ref.lock();
-        let mut batch_state = batch_notify.lock();
-        activate_batch_if_needed(&mut batch_state, &state);
-        state.failed_count = state.failed_count.saturating_sub(retries.len());
-        state.total_queued += retries.len();
-    }
-    for retry in retries {
-        let _ = sender.send(retry).await;
-    }
 }
 
 /// Upper bound on upload workers; workers above the configured limit idle until it rises.
@@ -120,60 +87,6 @@ pub(super) struct WorkerRuntime {
     pub(super) limit_changed: Arc<Notify>,
     pub(super) policy: Arc<parking_lot::Mutex<EnvironmentPolicy>>,
     pub(super) cancel: CancellationToken,
-}
-
-pub(super) fn retry_file_path() -> PathBuf {
-    let mut path = crate::profile::cache_dir()
-        .unwrap_or_else(|| PathBuf::from("~/.cache").join(crate::profile::dir_segment()));
-    path.push("retries.json");
-    path
-}
-
-/// Load persisted retries and clear the file so only current-session failures are kept.
-pub(super) fn load_and_clear_retries(
-    retry_path: &PathBuf,
-    shared_state: &Arc<parking_lot::Mutex<AppState>>,
-) -> Vec<FileTask> {
-    let loaded_retries = load_retries(retry_path);
-    if !loaded_retries.is_empty() {
-        log::info!(
-            "Loaded {} item(s) from retry queue. Clearing file.",
-            loaded_retries.len()
-        );
-        let _ = fs::write(retry_path, "[]");
-        shared_state.lock().failed_count = loaded_retries.len();
-    }
-    loaded_retries
-}
-
-/// Paths already waiting in the queue, so duplicates of retried files aren't queued twice.
-pub(super) fn pending_paths_of(tasks: &[FileTask]) -> HashSet<String> {
-    tasks.iter().map(|task| task.path.clone()).collect()
-}
-
-/// Re-queue persisted retries after startup so the main daemon can settle first.
-pub(super) fn spawn_retry_requeue(qm: &QueueManager, loaded_retries: Vec<FileTask>) {
-    if loaded_retries.is_empty() {
-        return;
-    }
-    let sender = qm.sender.clone();
-    let state_ref = qm.shared_state.clone();
-    let batch_notify_state = qm.batch_notify_state.clone();
-    tokio::spawn(async move {
-        tokio::time::sleep(tokio::time::Duration::from_secs(5)).await;
-        {
-            let mut s = state_ref.lock();
-            let mut batch_state = batch_notify_state.lock();
-            activate_batch_if_needed(&mut batch_state, &s);
-            // Retry items are now being actively queued — reset failed_count.
-            s.failed_count = 0;
-            s.total_queued += loaded_retries.len();
-        }
-        for task in loaded_retries {
-            log::info!("Re-queuing from retry: {}", task.path);
-            let _ = sender.send(task).await;
-        }
-    });
 }
 
 pub(super) async fn run_worker(i: usize, rt: WorkerRuntime) {
@@ -341,12 +254,7 @@ fn record_upload_failure(
     latest_issue: Option<&crate::api_client::ApiIssue>,
     elapsed: f32,
 ) {
-    log::warn!(
-        "Upload FAILED: {} ({:.2}s). Adding to retry queue.",
-        task.path,
-        elapsed
-    );
-    ctx.retry_ref.lock().push(task.clone());
+    record_retry_attempt(ctx, task, latest_issue, elapsed);
     let mut s = ctx.state_ref.lock();
     s.failed_count += 1;
     s.active_server_route = active_route;
@@ -379,6 +287,40 @@ fn record_upload_failure(
         Some(gettext("Queued for retry")),
         attempts,
     );
+}
+
+fn record_retry_attempt(
+    ctx: &WorkerContext,
+    task: &FileTask,
+    latest_issue: Option<&crate::api_client::ApiIssue>,
+    elapsed: f32,
+) {
+    let permanent = is_permanent_upload_failure(&task.path, latest_issue);
+    {
+        let mut counts = ctx.retry_tracker.attempts.lock();
+        let entry = counts.entry(task.path.clone()).or_insert(0);
+        *entry = entry.saturating_add(1);
+    }
+    if permanent {
+        ctx.retry_tracker.permanent.lock().insert(task.path.clone());
+    }
+    log::warn!(
+        "Upload FAILED (permanent={permanent}): {} ({:.2}s). Adding to retry queue.",
+        task.path,
+        elapsed
+    );
+    ctx.retry_ref.lock().push(task.clone());
+    ctx.retry_tracker.dirty.store(true, Ordering::Release);
+}
+
+fn is_permanent_upload_failure(
+    path: &str,
+    latest_issue: Option<&crate::api_client::ApiIssue>,
+) -> bool {
+    if !std::path::Path::new(path).exists() {
+        return true;
+    }
+    latest_issue.is_some_and(|issue| issue.permanent)
 }
 
 /// Track consecutive failures and fire a connectivity-lost notification after 3+.

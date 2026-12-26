@@ -23,7 +23,8 @@ use super::download::start_download_group;
 mod trash;
 use trash::confirm_and_bulk_delete;
 pub(super) use trash::{
-    TrashTarget, confirm_trash, confirm_trash_leaving_grid, remove_assets_from_grid,
+    TrashTarget, confirm_trash, confirm_trash_leaving_grid, quick_trash_single,
+    remove_assets_from_grid,
 };
 
 pub(super) fn connect_select_mode(ui: Rc<LibraryWindowUi>, select_toggle: gtk::ToggleButton) {

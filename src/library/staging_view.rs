@@ -35,6 +35,7 @@ pub fn build_staging_window(
     ctx: Arc<AppContext>,
     files: Vec<PathBuf>,
     auto_upload: bool,
+    startup_id: Option<&str>,
 ) {
     style::ensure_registered();
     crate::library::register_app_icons();
@@ -68,11 +69,22 @@ pub fn build_staging_window(
         &window,
     );
 
-    // Accept additional file drops onto the staging window.
     connect_staging_drop_target(&window, &grid.model, &status_label);
+    present_staging_window(window, ctx, &files_rc, &selection, auto_upload, startup_id);
+}
 
+fn present_staging_window(
+    window: libadwaita::ApplicationWindow,
+    ctx: Arc<AppContext>,
+    files_rc: &Rc<Vec<PathBuf>>,
+    selection: &gtk::MultiSelection,
+    auto_upload: bool,
+    startup_id: Option<&str>,
+) {
+    if let Some(id) = startup_id {
+        window.set_startup_id(id);
+    }
     window.present();
-
     if auto_upload {
         let all_paths = files_rc.to_vec();
         selection.select_all();
@@ -81,9 +93,7 @@ pub fn build_staging_window(
             window,
             #[strong]
             ctx,
-            move || {
-                show_album_picker(window, ctx, all_paths);
-            }
+            move || show_album_picker(window, ctx, all_paths)
         ));
     }
 }
@@ -379,21 +389,16 @@ fn connect_staging_drop_target(
     status_label: &gtk::Label,
 ) {
     use std::collections::HashSet;
-
     let drop_target = gtk::DropTarget::new(
         gtk::gdk::FileList::static_type(),
         gtk::gdk::DragAction::COPY,
     );
-
     let model = model.clone();
     let label = status_label.clone();
     drop_target.connect_drop(move |_target, value, _x, _y| {
-        let file_list = match value.get::<gtk::gdk::FileList>() {
-            Ok(fl) => fl,
-            Err(_) => return false,
+        let Ok(file_list) = value.get::<gtk::gdk::FileList>() else {
+            return false;
         };
-
-        // Collect existing paths to deduplicate.
         let mut existing: HashSet<String> = HashSet::new();
         for i in 0..model.n_items() {
             if let Some(obj) = model.item(i).and_downcast::<AssetObject>() {
@@ -403,7 +408,6 @@ fn connect_staging_drop_target(
                 }
             }
         }
-
         let new_paths: Vec<PathBuf> = file_list
             .files()
             .iter()
@@ -411,19 +415,12 @@ fn connect_staging_drop_target(
             .filter(|p| media_kinds::is_supported_path(p))
             .filter(|p| !existing.contains(&p.to_string_lossy().to_string()))
             .collect();
-
-        if new_paths.is_empty() {
-            return true;
+        if !new_paths.is_empty() {
+            model.append_objects(&build_staging_assets(&new_paths));
+            label.set_text(&status_text(0, model.n_items()));
         }
-
-        let new_assets = build_staging_assets(&new_paths);
-        model.append_objects(&new_assets);
-
-        let total = model.n_items();
-        label.set_text(&status_text(0, total));
         true
     });
-
     window.add_controller(drop_target);
 }
 

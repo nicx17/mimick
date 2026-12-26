@@ -68,7 +68,15 @@ fn album_row(ui: &Rc<LibraryWindowUi>, album: &LibraryAlbum) -> libadwaita::Acti
         .build();
     row.add_prefix(&album_cover(&ui.ctx, album));
     row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
-    let (ui, id, name) = (ui.clone(), album.id.clone(), album.album_name.clone());
-    row.connect_activated(move |_| open_album(&ui, &id, &name));
+    let (ui, id, name) = (
+        Rc::downgrade(ui),
+        album.id.clone(),
+        album.album_name.clone(),
+    );
+    row.connect_activated(move |_| {
+        if let Some(ui) = ui.upgrade() {
+            open_album(&ui, &id, &name);
+        }
+    });
     row
 }

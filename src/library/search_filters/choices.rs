@@ -65,17 +65,47 @@ impl MultiChoice {
         (!ids.is_empty()).then_some(ids)
     }
 
-    /// What can be picked; picks that are gone are dropped.
+    /// What can be picked; picks that are gone are dropped and labels refresh from `options`.
     pub fn set_options(&self, options: Vec<Choice>) {
-        self.chosen
-            .borrow_mut()
-            .retain(|(id, _)| options.iter().any(|option| option.id == *id));
+        let mut chosen = self.chosen.borrow_mut();
+        chosen.retain_mut(|(id, label)| {
+            if let Some(opt) = options.iter().find(|o| o.id == *id) {
+                *label = opt.label.clone();
+                true
+            } else {
+                false
+            }
+        });
+        drop(chosen);
         self.options.replace(options);
         self.show_chosen();
     }
 
     pub fn clear(&self) {
         self.chosen.borrow_mut().clear();
+        self.show_chosen();
+    }
+
+    /// Pick `ids` (preserving known labels, or falling back to id until options arrive).
+    pub fn choose_many(&self, ids: Option<&[String]>) {
+        let Some(ids) = ids.filter(|list| !list.is_empty()) else {
+            self.clear();
+            return;
+        };
+        let options = self.options.borrow();
+        let next: Vec<(String, String)> = ids
+            .iter()
+            .map(|id| {
+                let label = options
+                    .iter()
+                    .find(|o| o.id == *id)
+                    .map(|o| o.label.clone())
+                    .unwrap_or_else(|| id.clone());
+                (id.clone(), label)
+            })
+            .collect();
+        drop(options);
+        self.chosen.replace(next);
         self.show_chosen();
     }
 

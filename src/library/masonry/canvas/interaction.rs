@@ -118,14 +118,16 @@ impl MasonryCanvas {
         item_at_x(row, x as f32).map(|it| it.asset_index)
     }
 
-    /// In selection mode, a date heading selects or clears its whole day or month.
+    /// Clicking a date heading selects or clears its whole day or month,
+    /// entering selection mode automatically on the first click.
     fn click_heading(&self, y: f64) {
-        if !self.imp().select_mode.get() {
+        let Some(range) = self.heading_range_at(y as f32) else {
             return;
-        }
-        if let Some(range) = self.heading_range_at(y as f32) {
-            self.toggle_group(range);
-        }
+        };
+        let imp = self.imp();
+        enable_select_mode_if_needed(imp, range.0);
+        self.toggle_group(range);
+        imp.last_selected.set(Some(range.0));
     }
 
     fn handle_primary_click(&self, gesture: &gtk::GestureClick, x: f64, y: f64) {
@@ -181,6 +183,7 @@ impl MasonryCanvas {
     fn install_gestures(&self) {
         self.install_keyboard();
         self.add_controller(primary_click_controller(self));
+        self.add_controller(heading_hover_controller(self));
         let weak = self.downgrade();
         connect_context_menu(self, move |x, y| {
             if let Some(canvas) = weak.upgrade() {
@@ -368,6 +371,28 @@ pub(super) fn enable_select_mode_if_needed(imp: &imp::MasonryCanvas, _pos: u32) 
     {
         (*changer)(true);
     }
+}
+
+fn heading_hover_controller(canvas: &MasonryCanvas) -> gtk::EventControllerMotion {
+    let motion = gtk::EventControllerMotion::new();
+    let weak = canvas.downgrade();
+    motion.connect_motion(move |_, _, y| {
+        if let Some(canvas) = weak.upgrade() {
+            let hovered = canvas.heading_range_at(y as f32).map(|(first, _)| first);
+            if canvas.imp().hover_heading.replace(hovered) != hovered {
+                canvas.queue_draw();
+            }
+        }
+    });
+    let weak = canvas.downgrade();
+    motion.connect_leave(move |_| {
+        if let Some(canvas) = weak.upgrade()
+            && canvas.imp().hover_heading.replace(None).is_some()
+        {
+            canvas.queue_draw();
+        }
+    });
+    motion
 }
 
 fn primary_click_controller(canvas: &MasonryCanvas) -> gtk::GestureClick {

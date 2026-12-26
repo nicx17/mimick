@@ -19,6 +19,8 @@ pub(super) struct Layers {
     pub(super) film_strip: super::super::film_strip::FilmStrip,
     pub(super) face_mode: super::super::faces::FaceMode,
     pub(super) edit_mode: super::super::edit::EditMode,
+    pub(super) cull_mode: super::super::cull::CullMode,
+    pub(super) compare_mode: super::super::compare::CompareMode,
     pub(super) slideshow: super::super::slideshow::Slideshow,
 }
 
@@ -38,10 +40,14 @@ pub(super) fn build_layers(picture: &PictureArea) -> Layers {
     ]));
     let face_mode = super::super::faces::FaceMode::new();
     picture.overlay.add_overlay(&face_mode.bar);
+    let cull_mode = super::super::cull::CullMode::new();
+    picture.overlay.add_overlay(&cull_mode.bar);
     let slideshow = super::super::slideshow::Slideshow::new();
     for overlay in slideshow.overlays() {
         picture.overlay.add_overlay(&overlay);
     }
+    let compare_mode = super::super::compare::CompareMode::new();
+    picture.overlay.add_overlay(&compare_mode.root);
     Layers {
         unavailable,
         video_badge_button,
@@ -52,6 +58,8 @@ pub(super) fn build_layers(picture: &PictureArea) -> Layers {
         film_strip: super::super::film_strip::FilmStrip::new(),
         face_mode,
         edit_mode: super::super::edit::EditMode::new(),
+        cull_mode,
+        compare_mode,
         slideshow,
     }
 }

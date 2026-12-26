@@ -55,6 +55,8 @@ impl Lightbox {
             faces: super::faces::PhotoFaces::default(),
             face_mode: layers.face_mode,
             edit_mode: layers.edit_mode,
+            cull_mode: layers.cull_mode,
+            compare_mode: layers.compare_mode,
             slideshow: layers.slideshow,
             actions,
             details,
@@ -291,7 +293,7 @@ impl Lightbox {
     }
 
     /// Delete key / trash button: move to trash, or delete permanently in the Trash view.
-    fn confirm_trash_current(self: &Rc<Self>) {
+    pub(in crate::library::lightbox) fn confirm_trash_current(self: &Rc<Self>) {
         let Some(target) = self
             .current_item()
             .as_ref()
@@ -310,7 +312,7 @@ impl Lightbox {
 
     /// The trashed item is already gone from the grid model, so the same index now
     /// holds the next photo; step back at the end and close once nothing is left.
-    fn after_trash(self: &Rc<Self>) {
+    pub(in crate::library::lightbox) fn after_trash(self: &Rc<Self>) {
         // A trashed stack member isn't a grid item: show the cover again and reload the strip.
         if self.member.take().is_some() {
             self.forget_stack();
@@ -361,7 +363,7 @@ impl Lightbox {
 
     /// Heart button / F key. Un-favoriting inside the Favorites view drops the photo
     /// from the grid, so the lightbox then moves on as it does after a trash.
-    fn toggle_current_favorite(self: &Rc<Self>) {
+    pub(in crate::library::lightbox) fn toggle_current_favorite(self: &Rc<Self>) {
         let Some(item) = self.current_item() else {
             return;
         };

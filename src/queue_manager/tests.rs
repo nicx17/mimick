@@ -27,6 +27,7 @@ fn test_queue_manager(buffer: usize) -> TestQueueManagerParts {
             shared_state: shared_state.clone(),
             retry_list: retry_list.clone(),
             pending_paths: pending_paths.clone(),
+            retry_tracker: RetryTracker::default(),
             retry_path,
             policy: Arc::new(Mutex::new(EnvironmentPolicy {
                 pause_on_metered_network: false,
@@ -214,4 +215,18 @@ fn test_clear_failed_removes_retry_entries_and_pending_paths() {
     let state = shared_state.lock();
     assert_eq!(state.failed_count, 0);
     assert_eq!(state.recent_events[0].status, "cleared");
+}
+
+#[test]
+fn account_requeued_tasks_does_not_inflate_existing_batch_total() {
+    let mut state = AppState {
+        total_queued: 10,
+        processed_count: 2,
+        failed_count: 4,
+        ..AppState::default()
+    };
+    retries::account_requeued_tasks(&mut state, 4);
+    assert_eq!(state.failed_count, 0);
+    assert_eq!(state.total_queued, 10);
+    assert_eq!(state.queue_size, 8);
 }

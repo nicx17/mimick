@@ -219,21 +219,33 @@ fn row_actions(ui: &Rc<LibraryWindowUi>, tag: &Tag) -> [gtk::Button; 3] {
 }
 
 pub(super) fn tag_menu_items(ui: &Rc<LibraryWindowUi>, tag: &Tag) -> Vec<(String, Box<dyn Fn()>)> {
-    let (ui_rename, t_rename) = (ui.clone(), tag.clone());
-    let (ui_color, t_color) = (ui.clone(), tag.clone());
-    let (ui_delete, t_delete) = (ui.clone(), tag.clone());
+    let (ui_rename, t_rename) = (Rc::downgrade(ui), tag.clone());
+    let (ui_color, t_color) = (Rc::downgrade(ui), tag.clone());
+    let (ui_delete, t_delete) = (Rc::downgrade(ui), tag.clone());
     vec![
         (
             gettext("Rename…"),
-            Box::new(move || rename_tag(&ui_rename, &t_rename)),
+            Box::new(move || {
+                if let Some(ui) = ui_rename.upgrade() {
+                    rename_tag(&ui, &t_rename);
+                }
+            }),
         ),
         (
             gettext("Change Color…"),
-            Box::new(move || pick_color(&ui_color, &t_color)),
+            Box::new(move || {
+                if let Some(ui) = ui_color.upgrade() {
+                    pick_color(&ui, &t_color);
+                }
+            }),
         ),
         (
             gettext("Delete…"),
-            Box::new(move || delete_tag(&ui_delete, &t_delete)),
+            Box::new(move || {
+                if let Some(ui) = ui_delete.upgrade() {
+                    delete_tag(&ui, &t_delete);
+                }
+            }),
         ),
     ]
 }

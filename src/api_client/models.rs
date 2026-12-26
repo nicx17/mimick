@@ -206,8 +206,8 @@ pub fn normalize_checksum_to_hex(input: &str) -> Option<String> {
 }
 
 /// Structured filters passed down search operations.
-#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize)]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase", default)]
 pub struct MetadataSearchFilters {
     /// Inferred or original file name.
     #[serde(skip_serializing_if = "Option::is_none")]

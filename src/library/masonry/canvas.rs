@@ -158,6 +158,8 @@ mod imp {
         pub reveal_ticking: Cell<bool>,
         /// Large Files labels each tile with its file size.
         pub show_sizes: Cell<bool>,
+        /// First asset index of the date heading currently under the pointer, if any.
+        pub hover_heading: Cell<Option<u32>>,
     }
 
     #[glib::object_subclass]

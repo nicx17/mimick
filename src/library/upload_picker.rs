@@ -5,7 +5,9 @@
 //! button in the library window invokes [`pick_and_upload`]; the same flow is
 //! used for both library and album scopes — the caller resolves the album.
 
+use futures_util::stream::{self, StreamExt};
 use gettextrs::gettext;
+use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -15,6 +17,9 @@ use gtk::prelude::*;
 use crate::app_context::AppContext;
 use crate::monitor::compute_sha1_chunked;
 use crate::queue_manager::FileTask;
+use crate::sync_index::SyncTarget;
+
+const HASH_CONCURRENCY: usize = 4;
 
 /// Open the OS file picker and enqueue every chosen file for upload.
 ///
@@ -81,30 +86,88 @@ pub(crate) fn spawn_enqueue_with_callback<F>(
     F: FnOnce(usize, usize) + 'static,
 {
     glib::MainContext::default().spawn_local(async move {
-        let total = paths.len();
-        let mut queued = 0usize;
-        for path in paths {
-            if let Some(task) = build_file_task(&ctx, &album, &path).await
-                && ctx.queue_manager.add_to_queue(task).await
-            {
-                queued += 1;
-            }
+        let (tx, rx) = tokio::sync::oneshot::channel();
+        tokio::spawn(async move {
+            let counts = hash_and_enqueue_batch(ctx, album, paths).await;
+            let _ = tx.send(counts);
+        });
+        if let Ok((queued, skipped)) = rx.await {
+            on_complete(queued, skipped);
         }
-        let skipped = total - queued;
-        log::info!(
-            "Manual upload: queued {} file(s), skipped {}",
-            queued,
-            skipped
-        );
-        on_complete(queued, skipped);
     });
+}
+
+async fn hash_and_enqueue_batch(
+    ctx: Arc<AppContext>,
+    album: Option<(String, String)>,
+    paths: Vec<PathBuf>,
+) -> (usize, usize) {
+    let total = paths.len();
+    let xmp_enabled = ctx.config.read().data.upload_xmp_sidecars;
+    let tasks: Vec<FileTask> = stream::iter(paths)
+        .map(|path| build_file_task(album.clone(), xmp_enabled, path))
+        .buffer_unordered(HASH_CONCURRENCY)
+        .filter_map(|t| async move { t })
+        .collect()
+        .await;
+    let to_queue = filter_existing_library_uploads(&ctx, album.is_none(), tasks).await;
+    let mut queued = 0usize;
+    for task in to_queue {
+        if ctx.queue_manager.add_to_queue(task).await {
+            queued += 1;
+        }
+    }
+    let skipped = total.saturating_sub(queued);
+    log::info!(
+        "Manual upload: queued {} file(s), skipped {}",
+        queued,
+        skipped
+    );
+    (queued, skipped)
+}
+
+async fn filter_existing_library_uploads(
+    ctx: &AppContext,
+    library_only: bool,
+    tasks: Vec<FileTask>,
+) -> Vec<FileTask> {
+    if !library_only || tasks.len() <= 1 {
+        return tasks;
+    }
+    let unique: Vec<String> = tasks
+        .iter()
+        .map(|t| t.checksum.clone())
+        .collect::<HashSet<_>>()
+        .into_iter()
+        .collect();
+    let existing = ctx.api_client.bulk_existing_asset_ids(&unique).await;
+    if existing.is_empty() {
+        return tasks;
+    }
+    let empty_target = SyncTarget {
+        album_name: None,
+        album_id: None,
+    };
+    tasks
+        .into_iter()
+        .filter(|task| {
+            if existing.contains_key(&task.checksum) {
+                let _ = ctx
+                    .sync_index
+                    .record_synced(&task.path, &task.checksum, &empty_target);
+                false
+            } else {
+                true
+            }
+        })
+        .collect()
 }
 
 /// Build a `FileTask` for a single path, computing checksum and resolving sidecar.
 async fn build_file_task(
-    ctx: &AppContext,
-    album: &Option<(String, String)>,
-    path: &std::path::Path,
+    album: Option<(String, String)>,
+    xmp_enabled: bool,
+    path: PathBuf,
 ) -> Option<FileTask> {
     let path_str = path.to_str().map(str::to_owned)?;
     let watch_path = path
@@ -125,19 +188,20 @@ async fn build_file_task(
                 return None;
             }
         };
-    let sidecar_path = if ctx.config.read().data.upload_xmp_sidecars {
-        crate::sidecar::find_sidecar(path).map(|p| p.to_string_lossy().into_owned())
+    let sidecar_path = if xmp_enabled {
+        crate::sidecar::find_sidecar(&path).map(|p| p.to_string_lossy().into_owned())
     } else {
         None
     };
+    let skip_album = album.is_none();
     Some(FileTask {
         path: path_str,
         watch_path,
         checksum,
         album_id: album.as_ref().map(|(id, _)| id.clone()),
-        album_name: album.as_ref().map(|(_, name)| name.clone()),
+        album_name: album.map(|(_, name)| name),
         reassociate_only: false,
-        skip_album: album.is_none(),
+        skip_album,
         sidecar_path,
     })
 }

@@ -193,6 +193,31 @@ fn trash_dialog(
     dialog
 }
 
+/// Trash a single server asset immediately (used by Review Mode when Immich trash is enabled).
+pub(in crate::library) fn quick_trash_single(
+    ui: Rc<LibraryWindowUi>,
+    id: String,
+    on_trashed: impl Fn() + 'static,
+) {
+    glib::MainContext::default().spawn_local(async move {
+        match trash_assets(&ui, &[id], true).await {
+            Ok(()) => {
+                ui.toasts
+                    .add_toast(libadwaita::Toast::new(&gettext("Moved to trash")));
+                on_trashed();
+            }
+            Err(err) => {
+                log::error!("Quick move to trash failed: {err}");
+                crate::library::context_menu::show_error_toast(
+                    &ui,
+                    &gettext("Could Not Move to Trash"),
+                    &err,
+                );
+            }
+        }
+    });
+}
+
 /// Trash on the server, then drop the items from the grid when asked to.
 async fn trash_assets(
     ui: &Rc<LibraryWindowUi>,

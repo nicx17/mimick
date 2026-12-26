@@ -115,19 +115,31 @@ impl Lightbox {
             return Ok(VideoSource {
                 uri: gtk::gio::File::for_path(&info.local_path).uri().to_string(),
                 headers: Vec::new(),
+                fallback_uri: None,
             });
         }
         if info.is_local() {
             return Err(gettext("The video file is no longer on disk."));
         }
-        let (uri, headers) = self
-            .ui
-            .ctx
-            .api_client
+        let api = &self.ui.ctx.api_client;
+        let (uri, headers) = api
             .video_playback_source(&info.asset_id)
             .await
             .ok_or_else(|| gettext("Not connected to the Immich server."))?;
-        Ok(VideoSource { uri, headers })
+        if crate::library::video_player::hls_supported()
+            && let Some((hls_uri, hls_headers)) = api.video_hls_source(&info.asset_id).await
+        {
+            return Ok(VideoSource {
+                uri: hls_uri,
+                headers: hls_headers,
+                fallback_uri: Some(uri),
+            });
+        }
+        Ok(VideoSource {
+            uri,
+            headers,
+            fallback_uri: None,
+        })
     }
 
     pub(super) fn handle_video_key(self: &Rc<Self>, key: gtk::gdk::Key) -> bool {

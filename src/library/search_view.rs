@@ -21,6 +21,9 @@ use crate::library::search_filters::{
 };
 use crate::library::search_panel::{active_filter_count, build_side_panel, filters_label};
 
+mod restore;
+pub use restore::apply_filters;
+
 /// UI widgets for the dedicated search form.
 ///
 /// `root` is a `gtk::Revealer` intended to sit between the controls
@@ -35,6 +38,7 @@ pub struct SearchViewParts {
     pub search_mode: gtk::DropDown,
     pub search_button: gtk::Button,
     pub clear_button: gtk::Button,
+    pub save_button: gtk::Button,
     pub filters: FilterWidgets,
     /// Side panel holding the filter groups; docks on the right or slides over on phones.
     pub filter_panel: gtk::Box,
@@ -49,6 +53,13 @@ const MODE_LABELS: [&str; 3] = ["Smart Search", "Filename", "OCR"];
 
 pub fn selected_mode(view: &SearchViewParts) -> u32 {
     current_mode(&view.modes, &view.search_mode)
+}
+
+/// Select `mode` (0 = Smart, 1 = Filename, 2 = OCR) if it is currently available.
+pub fn select_mode(view: &SearchViewParts, mode: u32) {
+    if let Some(index) = view.modes.borrow().iter().position(|m| *m == mode) {
+        view.search_mode.set_selected(index as u32);
+    }
 }
 
 fn current_mode(modes: &RefCell<Vec<u32>>, dropdown: &gtk::DropDown) -> u32 {
@@ -135,7 +146,24 @@ struct ActionRow {
     filters_toggle: gtk::ToggleButton,
     filters_label: gtk::Label,
     clear: gtk::Button,
+    save: gtk::Button,
     search: gtk::Button,
+}
+
+fn build_filters_toggle() -> (gtk::ToggleButton, gtk::Label) {
+    let filters_label = gtk::Label::new(Some(&filters_label(0)));
+    let content = gtk::Box::builder()
+        .orientation(gtk::Orientation::Horizontal)
+        .spacing(6)
+        .build();
+    content.append(&gtk::Image::from_icon_name("mimick-filter-symbolic"));
+    content.append(&filters_label);
+    let toggle = gtk::ToggleButton::builder()
+        .child(&content)
+        .tooltip_text(gettext("Show search filters"))
+        .css_classes(["flat"])
+        .build();
+    (toggle, filters_label)
 }
 
 fn build_action_row() -> ActionRow {
@@ -144,37 +172,33 @@ fn build_action_row() -> ActionRow {
         .line_spacing(6)
         .margin_top(2)
         .build();
-
-    let filters_label = gtk::Label::new(Some(&filters_label(0)));
-    let toggle_content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Horizontal)
-        .spacing(6)
-        .build();
-    toggle_content.append(&gtk::Image::from_icon_name("mimick-filter-symbolic"));
-    toggle_content.append(&filters_label);
-    let toggle_button = gtk::ToggleButton::builder()
-        .child(&toggle_content)
-        .tooltip_text(gettext("Show search filters"))
-        .css_classes(["flat"])
-        .build();
-
+    let (toggle_button, filters_label) = build_filters_toggle();
     let clear_button = gtk::Button::builder()
         .label(gettext("Clear"))
         .css_classes(vec!["flat".to_string()])
+        .build();
+    let save_content = libadwaita::ButtonContent::builder()
+        .icon_name("bookmark-new-symbolic")
+        .label(gettext("Save"))
+        .build();
+    let save_button = gtk::Button::builder()
+        .child(&save_content)
+        .tooltip_text(gettext("Save search to sidebar"))
+        .css_classes(["flat"])
         .build();
     let search_button = gtk::Button::builder()
         .label(gettext("Search"))
         .css_classes(vec!["suggested-action".to_string()])
         .build();
-
     action_row.append(&toggle_button);
     action_row.append(&clear_button);
-
+    action_row.append(&save_button);
     ActionRow {
         root: action_row,
         filters_toggle: toggle_button,
         filters_label,
         clear: clear_button,
+        save: save_button,
         search: search_button,
     }
 }
@@ -271,6 +295,7 @@ pub fn build_search_view() -> SearchViewParts {
         search_mode,
         search_button: actions.search,
         clear_button: actions.clear,
+        save_button: actions.save,
         filters,
         filter_panel: panel.root,
         filters_toggle: actions.filters_toggle,
@@ -343,8 +368,8 @@ fn wrap_in_scrolled_revealer(inner: &gtk::Box) -> gtk::Revealer {
 // ---------------------------------------------------------------------------
 
 /// What each position of the Asset type and Visibility rows sends; "Any" sends nothing.
-const ASSET_TYPES: [Option<&str>; 3] = [None, Some("IMAGE"), Some("VIDEO")];
-const VISIBILITIES: [Option<&str>; 5] = [
+pub(super) const ASSET_TYPES: [Option<&str>; 3] = [None, Some("IMAGE"), Some("VIDEO")];
+pub(super) const VISIBILITIES: [Option<&str>; 5] = [
     None,
     Some("timeline"),
     Some("archive"),

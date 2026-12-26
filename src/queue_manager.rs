@@ -25,12 +25,13 @@ mod upload;
 use upload::load_retries;
 use upload::save_retries;
 mod batch_notifications;
-use batch_notifications::BatchNotifyState;
+use batch_notifications::{BatchNotifyState, activate_batch_if_needed};
 mod progress;
-use batch_notifications::activate_batch_if_needed;
-use progress::{
-    MAX_WORKERS, WorkerRuntime, current_attempt_count, load_and_clear_retries, pending_paths_of,
-    retry_file_path, run_worker, spawn_retry_requeue,
+use progress::{MAX_WORKERS, WorkerRuntime, current_attempt_count, run_worker};
+mod retries;
+use retries::{
+    RetryTracker, load_and_clear_retries, pending_paths_of, retry_file_path,
+    spawn_retry_checkpointer, spawn_retry_requeue,
 };
 
 #[derive(Clone)]
@@ -39,11 +40,13 @@ struct WorkerContext {
     state_ref: Arc<parking_lot::Mutex<AppState>>,
     retry_ref: Arc<parking_lot::Mutex<Vec<FileTask>>>,
     pending_ref: Arc<parking_lot::Mutex<HashSet<String>>>,
+    retry_tracker: RetryTracker,
     sync_index: Arc<ShardedSyncIndex>,
     batch_notify: Arc<parking_lot::Mutex<BatchNotifyState>>,
     connectivity_notified: Arc<parking_lot::Mutex<bool>>,
     consecutive_failures: Arc<parking_lot::Mutex<usize>>,
     sender: mpsc::Sender<FileTask>,
+    cancel: CancellationToken,
 }
 
 /// Helper to generate progress callback callbacks that update global transfer metrics.
@@ -110,6 +113,8 @@ pub struct QueueManager {
     retry_list: Arc<parking_lot::Mutex<Vec<FileTask>>>,
     /// Paths already queued or awaiting retry to avoid duplication.
     pending_paths: Arc<parking_lot::Mutex<HashSet<String>>>,
+    /// Per-path retry attempts, permanent failure flags, and checkpoint dirty marker.
+    retry_tracker: RetryTracker,
     /// Path of persistent retries file.
     retry_path: PathBuf,
     /// Shared current transmission limits and environmental constraints.
@@ -137,6 +142,8 @@ pub struct EnvironmentPolicy {
     pub quiet_hours_end: Option<u8>,
 }
 
+const QUEUE_CHANNEL_CAPACITY: usize = 1024;
+
 impl QueueManager {
     /// Initialize a new QueueManager and kick off worker threads.
     pub fn new(
@@ -146,52 +153,69 @@ impl QueueManager {
         sync_index: Arc<ShardedSyncIndex>,
         policy: EnvironmentPolicy,
     ) -> Self {
-        let (tx, rx) = mpsc::channel::<FileTask>(64);
         let retry_path = retry_file_path();
         let loaded_retries = load_and_clear_retries(&retry_path, &shared_state);
+        let (tx, runtime) = Self::build_worker_runtime(
+            api_client,
+            workers,
+            &shared_state,
+            sync_index,
+            policy,
+            &loaded_retries,
+        );
+        let qm = Self {
+            sender: tx,
+            shared_state,
+            retry_list: runtime.ctx.retry_ref.clone(),
+            pending_paths: runtime.ctx.pending_ref.clone(),
+            retry_tracker: runtime.ctx.retry_tracker.clone(),
+            retry_path,
+            policy: runtime.policy.clone(),
+            worker_limit: runtime.worker_limit.clone(),
+            limit_changed: runtime.limit_changed.clone(),
+            batch_notify_state: runtime.ctx.batch_notify.clone(),
+            accepting_new: Arc::new(AtomicBool::new(true)),
+            shutdown_token: runtime.cancel.clone(),
+        };
+        for i in 0..MAX_WORKERS {
+            tokio::spawn(run_worker(i, runtime.clone()));
+        }
+        spawn_retry_checkpointer(&qm);
+        spawn_retry_requeue(&qm, loaded_retries);
+        qm
+    }
 
-        // Retry state stays in memory during the session to avoid per-failure disk writes.
-        let retry_list = Arc::new(parking_lot::Mutex::new(Vec::<FileTask>::new()));
-        let pending_paths = Arc::new(parking_lot::Mutex::new(pending_paths_of(&loaded_retries)));
-        let batch_notify_state = Arc::new(parking_lot::Mutex::new(BatchNotifyState::default()));
+    fn build_worker_runtime(
+        api: Arc<ImmichApiClient>,
+        workers: usize,
+        shared_state: &Arc<parking_lot::Mutex<AppState>>,
+        sync_index: Arc<ShardedSyncIndex>,
+        policy: EnvironmentPolicy,
+        loaded_retries: &[FileTask],
+    ) -> (mpsc::Sender<FileTask>, WorkerRuntime) {
+        let (tx, rx) = mpsc::channel::<FileTask>(QUEUE_CHANNEL_CAPACITY);
+        let cancel = CancellationToken::new();
         let runtime = WorkerRuntime {
             ctx: WorkerContext {
-                api: api_client,
+                api,
                 state_ref: shared_state.clone(),
-                retry_ref: retry_list.clone(),
-                pending_ref: pending_paths.clone(),
+                retry_ref: Arc::new(parking_lot::Mutex::new(Vec::new())),
+                pending_ref: Arc::new(parking_lot::Mutex::new(pending_paths_of(loaded_retries))),
+                retry_tracker: RetryTracker::default(),
                 sync_index,
-                batch_notify: batch_notify_state.clone(),
+                batch_notify: Arc::new(parking_lot::Mutex::new(BatchNotifyState::default())),
                 connectivity_notified: Arc::new(parking_lot::Mutex::new(false)),
                 consecutive_failures: Arc::new(parking_lot::Mutex::new(0usize)),
                 sender: tx.clone(),
+                cancel: cancel.clone(),
             },
             rx: Arc::new(Mutex::new(rx)),
             worker_limit: Arc::new(AtomicUsize::new(workers.clamp(1, MAX_WORKERS))),
             limit_changed: Arc::new(Notify::new()),
             policy: Arc::new(parking_lot::Mutex::new(policy)),
-            cancel: CancellationToken::new(),
+            cancel,
         };
-
-        let qm = Self {
-            sender: tx,
-            shared_state,
-            retry_list,
-            pending_paths,
-            retry_path,
-            policy: runtime.policy.clone(),
-            worker_limit: runtime.worker_limit.clone(),
-            limit_changed: runtime.limit_changed.clone(),
-            batch_notify_state,
-            accepting_new: Arc::new(AtomicBool::new(true)),
-            shutdown_token: runtime.cancel.clone(),
-        };
-
-        for i in 0..MAX_WORKERS {
-            tokio::spawn(run_worker(i, runtime.clone()));
-        }
-        spawn_retry_requeue(&qm, loaded_retries);
-        qm
+        (tx, runtime)
     }
 
     /// Add a file task to the upload queue and return whether it was accepted.
@@ -311,13 +335,26 @@ impl QueueManager {
 
         {
             let mut pending = self.pending_paths.lock();
+            let mut attempts = self.retry_tracker.attempts.lock();
+            let mut permanent = self.retry_tracker.permanent.lock();
             for task in &tasks {
                 pending.remove(&task.path);
+                attempts.remove(&task.path);
+                permanent.remove(&task.path);
             }
         }
+        self.retry_tracker.dirty.store(true, Ordering::Release);
 
         let mut state = self.shared_state.lock();
-        state.failed_count = state.failed_count.saturating_sub(tasks.len());
+        let removed_failed = state.failed_count.min(tasks.len());
+        state.failed_count -= removed_failed;
+        state.total_queued = state
+            .total_queued
+            .saturating_sub(removed_failed)
+            .max(state.processed_count + state.failed_count);
+        state.queue_size = state
+            .total_queued
+            .saturating_sub(state.processed_count + state.failed_count);
         for task in &tasks {
             let attempts = current_attempt_count(&state, &task.path);
             state.record_event(
@@ -396,9 +433,10 @@ impl QueueManager {
 
     /// Persist any in-memory retry items so they survive a clean shutdown.
     pub fn flush_retries(&self) {
+        self.retry_tracker.dirty.store(false, Ordering::Release);
         let retries = self.retry_list.lock();
+        save_retries(&self.retry_path, &retries);
         if !retries.is_empty() {
-            save_retries(&self.retry_path, &retries);
             log::info!(
                 "Flushed {} unfinished retry item(s) to disk.",
                 retries.len()
@@ -411,14 +449,21 @@ impl QueueManager {
         if tasks.is_empty() {
             return 0;
         }
+        {
+            let mut attempts = self.retry_tracker.attempts.lock();
+            let mut permanent = self.retry_tracker.permanent.lock();
+            for task in &tasks {
+                attempts.remove(&task.path);
+                permanent.remove(&task.path);
+            }
+        }
+        self.retry_tracker.dirty.store(true, Ordering::Release);
 
         {
             let mut state = self.shared_state.lock();
             let mut batch_state = self.batch_notify_state.lock();
             activate_batch_if_needed(&mut batch_state, &state);
-            state.failed_count = state.failed_count.saturating_sub(tasks.len());
-            state.total_queued += tasks.len();
-            state.queue_size = state.total_queued.saturating_sub(state.processed_count);
+            retries::account_requeued_tasks(&mut state, tasks.len());
             for task in &tasks {
                 let attempts = current_attempt_count(&state, &task.path).saturating_add(1);
                 state.record_event(task.path.clone(), "pending", Some(detail.clone()), attempts);
@@ -430,13 +475,9 @@ impl QueueManager {
             }
         }
 
-        let mut queued = 0usize;
-        for task in tasks {
-            if self.sender.send(task).await.is_ok() {
-                queued += 1;
-            }
-        }
-        queued
+        let count = tasks.len();
+        retries::spawn_channel_enqueue(self.sender.clone(), self.shutdown_token.clone(), tasks);
+        count
     }
 }
 

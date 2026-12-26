@@ -160,6 +160,7 @@ fn show_page(ui: &Rc<LibraryWindowUi>, page: &LibraryPage) {
         }
         LibraryPage::SharedLinks => super::shared_links_view::show(ui),
         LibraryPage::People => super::people_view::show(ui),
+        LibraryPage::Places => super::places_view::show(ui),
         LibraryPage::Tags { path } => super::tags_view::show(ui, path.clone()),
         LibraryPage::Folders { path } => super::folders_view::show(ui, path.clone()),
         LibraryPage::Sharing => super::sharing_view::show(ui),
@@ -207,6 +208,7 @@ fn page_title(page: &LibraryPage) -> String {
         LibraryPage::Albums { shared_only: true } => gettext("Shared Albums"),
         LibraryPage::SharedLinks => gettext("Shared Links"),
         LibraryPage::People => gettext("People"),
+        LibraryPage::Places => gettext("Places"),
         LibraryPage::Tags { path } => leaf(path, &gettext("Tags")),
         LibraryPage::Folders { path } => leaf(path, &gettext("Folders")),
         LibraryPage::Sharing => gettext("Sharing"),
@@ -338,6 +340,7 @@ fn page_key(page: &LibraryPage) -> &'static str {
         LibraryPage::Albums { shared_only: true } => "shared-albums",
         LibraryPage::SharedLinks => "shared-links",
         LibraryPage::People => "people",
+        LibraryPage::Places => "places",
         LibraryPage::Tags { .. } => "tags",
         LibraryPage::Folders { .. } => "folders",
         LibraryPage::Sharing => "sharing",
@@ -360,9 +363,8 @@ fn source_target(source: &LibrarySource) -> SidebarTarget {
         | LibrarySource::LocalAll
         | LibrarySource::Memory { .. } => "photos",
         LibrarySource::RecentlyAdded => "recently-added",
-        LibrarySource::Explore | LibrarySource::Place { .. } | LibrarySource::Thing { .. } => {
-            "explore"
-        }
+        LibrarySource::Explore | LibrarySource::Thing { .. } => "explore",
+        LibrarySource::Place { .. } => "places",
         LibrarySource::Person { .. } => "people",
         LibrarySource::Partner { .. } => "sharing",
         LibrarySource::Tag { .. } => "tags",
@@ -389,7 +391,7 @@ fn source_target(source: &LibrarySource) -> SidebarTarget {
 type KeyLocation = (&'static str, fn() -> Location);
 
 /// Sidebar keys and where each one goes; a table, so adding a page doesn't grow a `match`.
-const KEY_LOCATIONS: [KeyLocation; 22] = [
+const KEY_LOCATIONS: [KeyLocation; 23] = [
     ("photos", || Location::Source(LibrarySource::AllAssets)),
     ("recently-added", || {
         Location::Source(LibrarySource::RecentlyAdded)
@@ -402,6 +404,7 @@ const KEY_LOCATIONS: [KeyLocation; 22] = [
     ("trash", || Location::Source(LibrarySource::Trash)),
     ("search", || Location::Page(LibraryPage::Search)),
     ("people", || Location::Page(LibraryPage::People)),
+    ("places", || Location::Page(LibraryPage::Places)),
     ("tags", || Location::Page(LibraryPage::Tags { path: None })),
     ("folders", || {
         Location::Page(LibraryPage::Folders { path: None })
@@ -445,7 +448,7 @@ pub(super) fn location_for_key(key: &str) -> Option<Location> {
 mod tests {
     use super::*;
 
-    const KEYS: [&str; 22] = [
+    const KEYS: [&str; 23] = [
         "photos",
         "recently-added",
         "memories",
@@ -456,6 +459,7 @@ mod tests {
         "trash",
         "search",
         "people",
+        "places",
         "tags",
         "folders",
         "albums",
@@ -513,7 +517,7 @@ mod tests {
         let place = Location::Source(LibrarySource::Place {
             city: "Kyoto".into(),
         });
-        assert_eq!(sidebar_target(&place), SidebarTarget::Fixed("explore"));
+        assert_eq!(sidebar_target(&place), SidebarTarget::Fixed("places"));
         let nested_tags = Location::Page(LibraryPage::Tags {
             path: Some("Trips".into()),
         });

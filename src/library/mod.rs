@@ -79,6 +79,7 @@ mod dialogs;
 mod download;
 mod drop_target;
 mod duplicates_view;
+mod export_dialog;
 mod features;
 mod folders_view;
 mod header_format;
@@ -95,7 +96,9 @@ mod person_merge_dialog;
 mod person_picker;
 mod photo_canvas;
 mod photo_editor;
+mod places_view;
 mod related;
+mod saved_searches;
 pub mod search_filters;
 mod search_options;
 mod search_panel;
@@ -196,6 +199,7 @@ struct LibraryWindowUi {
     albums: AlbumsViewParts,
     shared_links: shared_links_view::SharedLinksView,
     people: people_view::PeopleView,
+    places: places_view::PlacesView,
     tags: tags_view::TagsView,
     folders: folders_view::FoldersView,
     sharing: sharing_view::SharingView,
@@ -249,12 +253,19 @@ impl Drop for LibraryWindowUi {
     }
 }
 
-/// Build and display the main library window application layout.
-pub fn build_library_window(app: &libadwaita::Application, ctx: Arc<AppContext>) {
+/// Build and display the main library window, applying `startup_id` before first presentation.
+pub fn build_library_window(
+    app: &libadwaita::Application,
+    ctx: Arc<AppContext>,
+    startup_id: Option<&str>,
+) {
     style::ensure_registered();
     register_app_icons();
     let (ui, window) = build_window_ui(app, ctx);
     bootstrap_window(ui);
+    if let Some(id) = startup_id {
+        window.set_startup_id(id);
+    }
     window.present();
 }
 
@@ -293,6 +304,7 @@ fn connect_window_controls(ui: &Rc<LibraryWindowUi>) {
     bulk_more::connect(ui);
     trash_view::connect_trash_controls(ui.clone());
     people_view::connect_people_view(ui.clone());
+    places_view::connect_places_view(ui.clone());
     tags_view::connect_tags_view(ui.clone());
     folders_view::connect_folders_view(ui);
     sharing_view::connect_sharing_view(ui.clone());
@@ -357,6 +369,9 @@ fn install_close_handler(ui: &Rc<LibraryWindowUi>, window: &libadwaita::Applicat
 
 fn release_window_state(ui: &LibraryWindowUi) {
     admin::on_leave(ui);
+    while ui.nav.navigation_stack().n_items() > 1 {
+        ui.nav.pop();
+    }
     *ui.grid.context_menu_handler.borrow_mut() = None;
     ui.grid.canvas.clear_for_close();
     ui.grid.model.reset_with_objects(Vec::new());

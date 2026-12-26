@@ -176,6 +176,16 @@ const LIGHTBOX: &[Shortcut] = &[
         gettext_noop("Only on live and motion photos"),
     ),
     key(gettext_noop("Start slideshow"), "s"),
+    hint(
+        gettext_noop("Review / cull mode"),
+        "c",
+        gettext_noop("Auto-advances on Favorite (F), Reject to trash (X), or 1–5 star rating"),
+    ),
+    hint(
+        gettext_noop("Compare side by side"),
+        "v",
+        gettext_noop("Left/Right switch candidate, S swaps, +/- zoom in sync, 1/2 favorite"),
+    ),
     key(gettext_noop("Close"), "Escape"),
 ];
 

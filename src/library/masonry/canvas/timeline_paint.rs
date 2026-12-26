@@ -5,7 +5,7 @@ use gtk::pango;
 use gtk::prelude::*;
 use gtk::subclass::prelude::ObjectSubclassExt;
 
-use super::timeline::all_selected;
+use super::timeline::{GroupSelection, group_selection_state};
 use super::{imp, placeholder_color};
 use crate::library::timeline::layout::{ESTIMATED_ASPECT, HEADING_HEIGHT, LaidHeading};
 
@@ -83,28 +83,51 @@ impl imp::MasonryCanvas {
             ));
             snapshot.append_layout(&layout, &color);
             snapshot.restore();
-            if self.select_mode.get() {
+            let show_box =
+                self.select_mode.get() || self.hover_heading.get() == Some(heading.first);
+            if show_box {
                 self.paint_heading_box(snapshot, heading, text_w as f32);
             }
         }
     }
 
-    /// In selection mode, a box after the heading, checked once all its photos are;
-    /// tapping the heading toggles them.
+    /// Checkbox beside a date heading (always in select mode, or on hover);
+    /// shows unchecked, partial (dash), or checked state.
     fn paint_heading_box(&self, snapshot: &gtk::Snapshot, heading: &LaidHeading, text_w: f32) {
         const BOX: f32 = 20.0;
         let x = HEADING_INSET + text_w + 10.0;
         let y = heading.y + (HEADING_HEIGHT - BOX) / 2.0;
-        let checked = self
+        let state = self
             .selection
             .get()
-            .is_some_and(|sel| all_selected(sel, heading.first, heading.count));
-        if checked {
-            self.paint_checked_box(snapshot, x, y, BOX);
-        } else {
-            Self::paint_unchecked_box(snapshot, x, y, BOX);
+            .map(|sel| group_selection_state(sel, heading.first, heading.count))
+            .unwrap_or(GroupSelection::None);
+        match state {
+            GroupSelection::All => self.paint_checked_box(snapshot, x, y, BOX),
+            GroupSelection::Some => paint_partial_box(snapshot, x, y, BOX),
+            GroupSelection::None => Self::paint_unchecked_box(snapshot, x, y, BOX),
         }
     }
+}
+
+/// Accent-filled square with a horizontal dash for partially selected date groups.
+fn paint_partial_box(snapshot: &gtk::Snapshot, bx: f32, by: f32, box_size: f32) {
+    let corner = gtk::graphene::Size::new(4.0, 4.0);
+    let rect = Rect::new(bx, by, box_size, box_size);
+    let rounded = gtk::gsk::RoundedRect::new(rect, corner, corner, corner, corner);
+    snapshot.push_rounded_clip(&rounded);
+    snapshot.append_color(&super::accent_bg_color(), &rect);
+    snapshot.pop();
+
+    let dash_w = box_size * 0.54;
+    let dash_h = 2.5_f32;
+    let dash = Rect::new(
+        bx + (box_size - dash_w) * 0.5,
+        by + (box_size - dash_h) * 0.5,
+        dash_w,
+        dash_h,
+    );
+    snapshot.append_color(&gdk4::RGBA::new(1.0, 1.0, 1.0, 0.95), &dash);
 }
 
 /// Near-black or near-white heading text, whichever reads better on `background`.
