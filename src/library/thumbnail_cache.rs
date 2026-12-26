@@ -78,6 +78,15 @@ enum CacheTier {
     Preview,
 }
 
+struct RemoteThumbReq<'a> {
+    asset_id: &'a str,
+    size: ThumbnailSize,
+    edited: bool,
+    key: String,
+    max_dim: i32,
+    tier: CacheTier,
+}
+
 /// A combined memory (LRU) and disk-based caching manager for remote and local assets.
 pub struct ThumbnailCache {
     api_client: std::sync::Arc<ImmichApiClient>,
@@ -270,49 +279,50 @@ impl ThumbnailCache {
     where
         F: Fn() -> bool,
     {
-        let target = memory_target(asset_id, size, false, fit);
-        self.load_remote(asset_id, size, false, target, CacheTier::Grid, is_cancelled)
-            .await
+        let (key, max_dim) = memory_target(asset_id, size, false, fit);
+        let req = RemoteThumbReq {
+            asset_id,
+            size,
+            edited: false,
+            key,
+            max_dim,
+            tier: CacheTier::Grid,
+        };
+        self.load_remote(req, is_cancelled).await
     }
 
     /// Lightbox preview, or Immich's edited render of it when `edited` is set.
     pub async fn load_preview(&self, asset_id: &str, edited: bool) -> Result<Texture, String> {
-        let target = memory_target(asset_id, ThumbnailSize::Preview, edited, None);
-        self.load_remote(
+        let (key, max_dim) = memory_target(asset_id, ThumbnailSize::Preview, edited, None);
+        let req = RemoteThumbReq {
             asset_id,
-            ThumbnailSize::Preview,
+            size: ThumbnailSize::Preview,
             edited,
-            target,
-            CacheTier::Preview,
-            || false,
-        )
-        .await
+            key,
+            max_dim,
+            tier: CacheTier::Preview,
+        };
+        self.load_remote(req, || false).await
     }
 
     /// Memory cache, then in-flight request, then disk cache, then the server.
     async fn load_remote<F>(
         &self,
-        asset_id: &str,
-        size: ThumbnailSize,
-        edited: bool,
-        (key, max_dim): (String, i32),
-        tier: CacheTier,
+        req: RemoteThumbReq<'_>,
         is_cancelled: F,
     ) -> Result<Texture, String>
     where
         F: Fn() -> bool,
     {
-        if let Some(texture) = self.cache_for(tier).lock().lookup(&key) {
+        if let Some(texture) = self.cache_for(req.tier).lock().lookup(&req.key) {
             return Ok(texture);
         }
 
-        let guard = match self.enter_inflight(&key) {
+        let guard = match self.enter_inflight(&req.key) {
             Ok(guard) => guard,
             Err(rx) => return await_inflight(rx).await,
         };
-        let result = self
-            .fetch_remote_thumbnail(asset_id, size, edited, (&key, max_dim), tier, &is_cancelled)
-            .await;
+        let result = self.fetch_remote_thumbnail(&req, &is_cancelled).await;
         guard.publish(result.clone());
         result
     }
@@ -320,41 +330,41 @@ impl ThumbnailCache {
     /// Internal helper that performs the actual network request and disk backup logic.
     async fn fetch_remote_thumbnail(
         &self,
-        asset_id: &str,
-        size: ThumbnailSize,
-        edited: bool,
-        (key, max_dim): (&str, i32),
-        tier: CacheTier,
+        req: &RemoteThumbReq<'_>,
         is_cancelled: &dyn Fn() -> bool,
     ) -> Result<Texture, String> {
         check_cancelled(is_cancelled)?;
         let _permit = self
-            .semaphore_for(size)
+            .semaphore_for(req.size)
             .acquire_owned()
             .await
             .map_err(|err| err.to_string())?;
         check_cancelled(is_cancelled)?;
-        if let Some(texture) = self.cache_for(tier).lock().get(key) {
+        if let Some(texture) = self.cache_for(req.tier).lock().get(&req.key) {
             return Ok(texture);
         }
 
-        let use_disk = self.disk_cache_enabled();
-        let cache_file = use_disk.then(|| self.cache_file(asset_id, size, edited));
-        if let Some(cache_file) = &cache_file
-            && let Some(bytes) = read_cached_bytes(cache_file.clone()).await?
+        let cache_file = self
+            .disk_cache_enabled()
+            .then(|| self.cache_file(req.asset_id, req.size, req.edited));
+        if let Some(file) = &cache_file
+            && let Some(bytes) = read_cached_bytes(file.clone()).await?
         {
-            return self.decode_into_memory(bytes, max_dim, key, tier).await;
+            return self
+                .decode_into_memory(bytes, req.max_dim, &req.key, req.tier)
+                .await;
         }
 
         check_cancelled(is_cancelled)?;
         let bytes = self
             .api_client
-            .fetch_thumbnail(asset_id, size, edited)
+            .fetch_thumbnail(req.asset_id, req.size, req.edited)
             .await?;
-        if let Some(cache_file) = cache_file {
-            write_cache_bytes(cache_file, bytes.clone()).await;
+        if let Some(file) = cache_file {
+            write_cache_bytes(file, bytes.clone()).await;
         }
-        self.decode_into_memory(bytes, max_dim, key, tier).await
+        self.decode_into_memory(bytes, req.max_dim, &req.key, req.tier)
+            .await
     }
 
     /// Decode thumbnail bytes to fit `max_dim` and keep the texture in `tier` under `key`.

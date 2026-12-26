@@ -124,11 +124,15 @@ def tail_log_events(offset: int) -> tuple[int, list[str]]:
         return fh.tell(), events
 
 
+def current_clock_time() -> str:
+    return datetime.datetime.now().time().isoformat(timespec="seconds")
+
+
 def snapshot(pid: int, glycin_pids: list[int]) -> dict[str, object]:
     st = read_status_kb(pid)
     arena_cnt, arena_mb, heap_mb = measure_anon_arenas(pid)
     return {
-        "time": datetime.datetime.now().strftime("%H:%M:%S"),
+        "time": current_clock_time(),
         "pid": pid,
         "rss_mb": round(st.get("VmRSS", 0) / 1024.0, 1),
         "anon_mb": round(st.get("RssAnon", 0) / 1024.0, 1),
@@ -155,7 +159,7 @@ def parse_args() -> argparse.Namespace:
 def print_sample(writer: csv.DictWriter | None, csv_fh: TextIO | None) -> None:
     mimick_pids, glycin_pids = find_mimick_pids()
     if not mimick_pids:
-        print(f"{datetime.datetime.now():%H:%M:%S}  waiting for mimick Flatpak process...")
+        print(f"{current_clock_time()}  waiting for mimick Flatpak process...")
         return
     for pid in mimick_pids:
         with contextlib.suppress(OSError):
@@ -169,6 +173,25 @@ def print_sample(writer: csv.DictWriter | None, csv_fh: TextIO | None) -> None:
             if writer and csv_fh:
                 writer.writerow(row)
                 csv_fh.flush()
+
+
+def sample_loop(
+    limit: int,
+    interval: float,
+    writer: csv.DictWriter | None,
+    csv_fh: TextIO | None,
+    log_offset: int,
+) -> None:
+    iterator = range(1, limit + 1) if limit else iter(int, 1)
+    for seen in iterator:
+        print_sample(writer, csv_fh)
+        log_offset, events = tail_log_events(log_offset)
+        for ev in events:
+            print(f"  LOG: {ev}")
+        sys.stdout.flush()
+        if limit and seen >= limit:
+            break
+        time.sleep(interval)
 
 
 def main() -> int:
@@ -185,15 +208,7 @@ def main() -> int:
         if writer:
             writer.writeheader()
         with contextlib.suppress(KeyboardInterrupt):
-            for seen in range(1, limit + 1) if limit else iter(int, 1):
-                print_sample(writer, csv_fh)
-                log_offset, events = tail_log_events(log_offset)
-                for ev in events:
-                    print(f"  LOG: {ev}")
-                sys.stdout.flush()
-                if limit and seen >= limit:
-                    break
-                time.sleep(args.interval)
+            sample_loop(limit, args.interval, writer, csv_fh, log_offset)
     return 0
 
 
