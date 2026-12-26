@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:20+0530\n"
+"POT-Creation-Date: 2026-12-27 00:34+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Korean\n"
@@ -125,7 +125,7 @@ msgstr "Immich에서 {subject}을(를) 수락할 수 없습니다"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:360
+#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:362
 msgid "Unnamed"
 msgstr "이름 없음"
 
@@ -237,12 +237,12 @@ msgstr "라이브러리 통계 요청이 완료되기 전에 실패했습니다"
 msgid "The server version request failed before completion"
 msgstr "서버 버전 요청이 완료되기 전에 실패했습니다"
 
-#: src/api_client/mod.rs:611
+#: src/api_client/mod.rs:611 src/library/masonry/canvas.rs:537
 #, fuzzy
 msgid "Offline Mode is enabled"
 msgstr "오프라인만"
 
-#: src/api_client/mod.rs:615
+#: src/api_client/mod.rs:615 src/library/masonry/canvas.rs:537
 msgid "No active connection"
 msgstr "활성 연결 없음"
 
@@ -457,8 +457,8 @@ msgstr "불러올 수 없습니다. API 키에 “{permission}” 권한이 필�
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog.rs:160 src/library/people_view/bulk.rs:371
-#: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
-#: src/library/tags_view.rs:368 src/library/trash_view.rs:263
+#: src/library/shared_links_view.rs:381 src/library/sharing_view.rs:405
+#: src/library/tags_view.rs:369 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:132
 #: src/settings_window/wiring/library_wiring.rs:88
@@ -581,7 +581,7 @@ msgid "The secret is shown once after creation."
 msgstr "시크릿은 생성 후 한 번만 표시됩니다."
 
 #: src/library/account/keys.rs:99 src/library/album_picker.rs:433
-#: src/library/album_wiring.rs:36 src/library/tags_view.rs:287
+#: src/library/album_wiring.rs:36 src/library/tags_view.rs:288
 #: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "만들기"
@@ -711,10 +711,10 @@ msgstr ""
 "다."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:348
-#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:277
-#: src/library/shared_links_view.rs:377 src/library/tags_view.rs:202
-#: src/library/tags_view.rs:339 src/library/workflows_view.rs:315
+#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
+#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:284
+#: src/library/shared_links_view.rs:382 src/library/tags_view.rs:203
+#: src/library/tags_view.rs:340 src/library/workflows_view.rs:318
 msgid "Delete"
 msgstr "삭제"
 
@@ -855,16 +855,16 @@ msgstr "프로필"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:503
+#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
-#: src/library/tags_view.rs:369 src/library/workflows_view/editor.rs:196
+#: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:134
 msgid "Save"
 msgstr "저장"
 
 #: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:502 src/library/people_view/bulk.rs:206
+#: src/library/people_view.rs:516 src/library/people_view/bulk.rs:206
 #: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "이름"
@@ -1123,7 +1123,7 @@ msgstr "라이브러리 합계"
 #: src/library/admin/overview.rs:194 src/library/content_state.rs:119
 #: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:109 src/library/memories_view.rs:225
+#: src/library/memories.rs:109 src/library/memories_view.rs:232
 #: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
@@ -1633,8 +1633,8 @@ msgid "Album unpinned"
 msgstr "앨범 고정 해제됨"
 
 #: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:34
-#: src/library/people_view.rs:383 src/library/saved_searches.rs:77
-#: src/library/tags_view.rs:227
+#: src/library/people_view.rs:397 src/library/saved_searches.rs:77
+#: src/library/tags_view.rs:228
 msgid "Rename…"
 msgstr "이름 바꾸기…"
 
@@ -1678,8 +1678,8 @@ msgid "Album name"
 msgstr "앨범 이름"
 
 #: src/library/album_edit.rs:114 src/library/download.rs:400
-#: src/library/saved_searches.rs:159 src/library/tags_view.rs:200
-#: src/library/tags_view.rs:311
+#: src/library/saved_searches.rs:159 src/library/tags_view.rs:201
+#: src/library/tags_view.rs:312
 msgid "Rename"
 msgstr "이름 바꾸기"
 
@@ -1897,7 +1897,7 @@ msgid "Shared with"
 msgstr "공유 대상"
 
 #: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:95
-#: src/library/sharing_view.rs:295
+#: src/library/sharing_view.rs:296
 msgid "Find people by name or email"
 msgstr "이름 또는 이메일로 사용자 찾기"
 
@@ -1934,7 +1934,7 @@ msgstr "이 사용자와 공유 중지"
 msgid "Could Not Remove Person"
 msgstr "사용자를 제거할 수 없음"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:392
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "추가"
@@ -1962,41 +1962,41 @@ msgstr "새 앨범의 이름을 입력하세요."
 msgid "Could not load albums: {err}"
 msgstr "앨범을 불러올 수 없습니다: {err}"
 
-#: src/library/albums_view.rs:388
+#: src/library/albums_view.rs:400
 msgid "Shared by you"
 msgstr "내가 공유한 앨범"
 
-#: src/library/albums_view.rs:390
+#: src/library/albums_view.rs:402
 msgid "Your albums"
 msgstr "내 앨범"
 
-#: src/library/albums_view.rs:393
+#: src/library/albums_view.rs:405
 msgid "Recent"
 msgstr "최근"
 
-#: src/library/albums_view.rs:395 src/library/albums_view/list.rs:166
+#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
 msgid "Shared with you"
 msgstr "공유받은 앨범"
 
-#: src/library/albums_view.rs:427 src/settings_window/library.rs:310
+#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "앨범 {n}개"
 
-#: src/library/albums_view.rs:461
+#: src/library/albums_view.rs:473
 msgid "Couldn't Tell Which Albums Are Yours"
 msgstr "어느 앨범이 내 앨범인지 확인할 수 없습니다"
 
-#: src/library/albums_view.rs:462
+#: src/library/albums_view.rs:474
 msgid "Your API key needs the 'user.read' permission."
 msgstr "API 키에 'user.read' 권한이 필요합니다."
 
-#: src/library/albums_view.rs:466
+#: src/library/albums_view.rs:478
 msgid "No Shared Albums"
 msgstr "공유된 앨범 없음"
 
-#: src/library/albums_view.rs:467
+#: src/library/albums_view.rs:479
 msgid "Share one of your albums, or ask someone to share one with you."
 msgstr "내 앨범을 공유하거나 다른 사람에게 공유를 요청하세요."
 
@@ -2046,12 +2046,12 @@ msgid_plural "{n} items"
 msgstr[0] "{n}개 항목"
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
-#: src/library/albums_view/menu.rs:140
-#: src/library/source_header/enrichment.rs:221
+#: src/library/albums_view/menu.rs:145
+#: src/library/source_header/enrichment.rs:223
 msgid "Make Available Offline"
 msgstr ""
 
-#: src/library/albums_view/menu.rs:32 src/library/people_view.rs:412
+#: src/library/albums_view/menu.rs:32 src/library/people_view.rs:426
 #: src/library/people_view/bulk.rs:69
 msgid "Share…"
 msgstr "공유…"
@@ -2061,18 +2061,18 @@ msgid "Create Share Link…"
 msgstr "공유 링크 만들기…"
 
 #: src/library/albums_view/menu.rs:39 src/library/albums_view/menu.rs:49
-#: src/library/context_menu.rs:161 src/library/shared_links_view.rs:431
+#: src/library/context_menu.rs:161 src/library/shared_links_view.rs:436
 #: src/library/shortcuts_dialog.rs:139
 msgid "Download"
 msgstr "다운로드"
 
 #: src/library/albums_view/menu.rs:50
-#: src/library/source_header/enrichment.rs:334
+#: src/library/source_header/enrichment.rs:336
 msgid "Leave Album…"
 msgstr "앨범에서 나가기…"
 
-#: src/library/albums_view/menu.rs:77 src/library/albums_view/menu.rs:139
-#: src/library/source_header/enrichment.rs:219
+#: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
+#: src/library/source_header/enrichment.rs:221
 #, fuzzy
 msgid "Remove Offline Copy"
 msgstr "오프라인만"
@@ -2128,7 +2128,7 @@ msgstr "촬영 날짜"
 msgid "Pick date and time"
 msgstr "날짜 및 시간 선택"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:277
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:291
 msgid "Favorite"
 msgstr "즐겨찾기"
 
@@ -2720,16 +2720,16 @@ msgstr "위치 설정…"
 msgid "Move to Trash"
 msgstr "휴지통으로 이동"
 
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:230
-#: src/library/tags_view.rs:243 src/library/workflows_view.rs:264
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:235
+#: src/library/tags_view.rs:244 src/library/workflows_view.rs:267
 msgid "Delete…"
 msgstr "삭제…"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:391
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:405
 msgid "Remove from Favorites"
 msgstr "즐겨찾기에서 제거"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:393
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:407
 msgid "Add to Favorites"
 msgstr "즐겨찾기에 추가"
 
@@ -2741,7 +2741,7 @@ msgstr "복원"
 msgid "Delete Permanently"
 msgstr "영구 삭제"
 
-#: src/library/context_menu/menu.rs:62
+#: src/library/context_menu/menu.rs:83
 msgid "Photo Actions"
 msgstr "사진 작업"
 
@@ -2915,64 +2915,48 @@ msgstr ""
 msgid "Tap a photo to keep it or trash it."
 msgstr "사진을 클릭하여 유지하거나 휴지통으로 이동하세요."
 
-#: src/library/duplicates_view.rs:226
+#: src/library/duplicates_view.rs:236
 msgid "Could Not Load Duplicates"
 msgstr "중복 항목을 불러올 수 없음"
 
-#: src/library/duplicates_view.rs:228 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:140 src/library/people_view.rs:173
-#: src/library/shared_links_view.rs:107 src/library/sharing_view.rs:108
-#: src/library/sharing_view.rs:200 src/library/tags_view.rs:78
-#: src/library/workflows_view.rs:145 src/library/workflows_view.rs:233
-#: src/library/workflows_view.rs:328 src/library/workflows_view/editor.rs:387
-#, rust-format
-msgid ""
-"{err}\n"
-"\n"
-"Your API key needs the '{permission}' permission."
-msgstr ""
-"{err}\n"
-"\n"
-"API 키에 '{permission}' 권한이 필요합니다."
-
-#: src/library/duplicates_view.rs:275
+#: src/library/duplicates_view.rs:285
 #, rust-format
 msgid "Group {n} of {total}"
 msgstr "그룹 {n}/{total}"
 
-#: src/library/duplicates_view.rs:294
+#: src/library/duplicates_view.rs:304
 #, rust-format
 msgid "Trash {n} Photo"
 msgid_plural "Trash {n} Photos"
 msgstr[0] "사진 {n}장 휴지통으로 이동"
 
-#: src/library/duplicates_view.rs:296
+#: src/library/duplicates_view.rs:306
 #, rust-format
 msgid "Delete {n} Photo"
 msgid_plural "Delete {n} Photos"
 msgstr[0] "사진 {n}장 삭제"
 
-#: src/library/duplicates_view.rs:337
+#: src/library/duplicates_view.rs:347
 #, rust-format
 msgid "Delete {n} photo permanently?"
 msgid_plural "Delete {n} photos permanently?"
 msgstr[0] "사진 {n}장을 영구적으로 삭제하시겠습니까?"
 
-#: src/library/duplicates_view.rs:347
+#: src/library/duplicates_view.rs:357
 msgid "Trash is turned off on this server, so this can't be undone."
 msgstr "이 서버는 휴지통이 꺼져 있으므로 이 작업은 취소할 수 없습니다."
 
-#: src/library/duplicates_view.rs:366
+#: src/library/duplicates_view.rs:376
 #, rust-format
 msgid "Kept {kept}, trashed {n}"
 msgid_plural "Kept {kept}, trashed {n}"
 msgstr[0] "{kept}장 유지됨, {n}장 휴지통으로 이동됨"
 
-#: src/library/duplicates_view.rs:388
+#: src/library/duplicates_view.rs:398
 msgid "Marked as not duplicates"
 msgstr "중복 항목 아님으로 표시됨"
 
-#: src/library/duplicates_view.rs:418
+#: src/library/duplicates_view.rs:428
 msgid "Couldn't update the duplicates"
 msgstr "중복 항목을 업데이트할 수 없습니다"
 
@@ -3068,11 +3052,11 @@ msgid "Less"
 msgstr "적음"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:367
-#: src/library/shared_links_view.rs:176
-#: src/library/source_header/enrichment.rs:340
-#: src/library/source_header/enrichment.rs:374
-#: src/library/source_header/enrichment.rs:433
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:381
+#: src/library/shared_links_view.rs:181
+#: src/library/source_header/enrichment.rs:342
+#: src/library/source_header/enrichment.rs:376
+#: src/library/source_header/enrichment.rs:435
 msgid "More"
 msgstr "많음"
 
@@ -3215,7 +3199,7 @@ msgstr "즐겨찾기에 추가 (F)"
 msgid "Couldn't update the favorite"
 msgstr "즐겨찾기 상태를 업데이트할 수 없습니다"
 
-#: src/library/folders_view.rs:69
+#: src/library/folders_view.rs:71
 msgid "Could Not Load Folders"
 msgstr "폴더를 불러올 수 없음"
 
@@ -3255,7 +3239,7 @@ msgid "{n} folder"
 msgid_plural "{n} folders"
 msgstr[0] "{n}개 폴더"
 
-#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:181
+#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:182
 #, rust-format
 msgid "Open {name}"
 msgstr "{name} 열기"
@@ -3771,7 +3755,7 @@ msgstr "파일을 다운로드할 수 없습니다"
 msgid "Delete file"
 msgstr "파일 삭제"
 
-#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:313
+#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:316
 #, rust-format
 msgid "Delete {name}?"
 msgstr "{name}을(를) 삭제할까요?"
@@ -3898,7 +3882,7 @@ msgstr "둘러보기 (P)"
 msgid "No one is tagged yet."
 msgstr "아직 태그된 사람이 없습니다."
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:313
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:327
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "{name}의 사진 표시"
@@ -4479,52 +4463,52 @@ msgstr "추억을 변경할 수 없습니다"
 msgid "Saved"
 msgstr "저장됨"
 
-#: src/library/memories_view.rs:138
+#: src/library/memories_view.rs:147
 msgid "Could Not Load Memories"
 msgstr "추억을 불러올 수 없습니다"
 
-#: src/library/memories_view.rs:160
+#: src/library/memories_view.rs:167
 msgid "No Saved Memories"
 msgstr "저장된 추억이 없습니다"
 
-#: src/library/memories_view.rs:161
+#: src/library/memories_view.rs:168
 msgid "Save a memory to keep it easy to revisit."
 msgstr "쉽게 다시 볼 수 있도록 추억을 저장하세요."
 
-#: src/library/memories_view.rs:165
+#: src/library/memories_view.rs:172
 msgid "No Memories"
 msgstr "추억이 없습니다"
 
-#: src/library/memories_view.rs:166
+#: src/library/memories_view.rs:173
 msgid "Memories appear here once Immich generates them."
 msgstr "Immich가 추억을 생성하면 여기에 표시됩니다."
 
-#: src/library/memories_view.rs:243
+#: src/library/memories_view.rs:250
 msgid "Unsave memory"
 msgstr "추억 저장 해제"
 
-#: src/library/memories_view.rs:245
+#: src/library/memories_view.rs:252
 msgid "Save memory"
 msgstr "추억 저장"
 
-#: src/library/memories_view.rs:262
+#: src/library/memories_view.rs:269
 msgid "Delete memory"
 msgstr "추억 삭제"
 
-#: src/library/memories_view.rs:275
+#: src/library/memories_view.rs:282
 #, rust-format
 msgid "Delete “{title}”?"
 msgstr "“{title}”을(를) 삭제하시겠습니까?"
 
-#: src/library/memories_view.rs:276
+#: src/library/memories_view.rs:283
 msgid "Your photos stay in your library."
 msgstr "사진은 라이브러리에 그대로 유지됩니다."
 
-#: src/library/memories_view.rs:288
+#: src/library/memories_view.rs:295
 msgid "Couldn't update memory"
 msgstr "추억을 업데이트할 수 없습니다"
 
-#: src/library/memories_view.rs:298
+#: src/library/memories_view.rs:305
 msgid "Couldn't delete memory"
 msgstr "추억을 삭제할 수 없습니다"
 
@@ -4616,6 +4600,29 @@ msgstr ""
 msgid "Offline sync incomplete"
 msgstr "동기화 완료"
 
+#: src/library/offline_ui.rs:235
+msgid "Unavailable Offline"
+msgstr ""
+
+#: src/library/offline_ui.rs:237
+#, fuzzy
+msgid ""
+"Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr "앨범을 새로 고치기 전에 Immich 서버에 다시 연결하세요."
+
+#: src/library/offline_ui.rs:247 src/library/sharing_view.rs:201
+#: src/library/workflows_view.rs:236 src/library/workflows_view.rs:331
+#: src/library/workflows_view/editor.rs:387
+#, rust-format
+msgid ""
+"{err}\n"
+"\n"
+"Your API key needs the '{permission}' permission."
+msgstr ""
+"{err}\n"
+"\n"
+"API 키에 '{permission}' 권한이 필요합니다."
+
 #: src/library/people_share_dialog.rs:60
 #, rust-format
 msgid "Share {name}"
@@ -4652,7 +4659,7 @@ msgstr "현재 공유 대상"
 msgid "Loading users…"
 msgstr "사용자 불러오는 중…"
 
-#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:405
+#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:406
 msgid "Share"
 msgstr "공유"
 
@@ -4674,8 +4681,8 @@ msgstr "접근 권한을 취소할 수 없습니다"
 msgid "No other users found. Listing users needs the 'user.read' permission."
 msgstr "다른 사용자가 없습니다. 목록 조회에는 'user.read' 권한이 필요합니다."
 
-#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:207
-#: src/library/sharing_view.rs:347
+#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
+#: src/library/sharing_view.rs:348
 msgid "No one matches your search."
 msgstr "검색과 일치하는 사람이 없습니다."
 
@@ -4704,55 +4711,55 @@ msgstr "이름 없는 인물 숨기기"
 msgid "Show unnamed people"
 msgstr "이름 없는 인물 표시"
 
-#: src/library/people_view.rs:171 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:185 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "인물을 불러올 수 없음"
 
-#: src/library/people_view.rs:201
+#: src/library/people_view.rs:215
 msgid "No People"
 msgstr "인물 없음"
 
-#: src/library/people_view.rs:202
+#: src/library/people_view.rs:216
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr "Immich가 사진 속 얼굴을 인식하면 여기에 인물이 표시됩니다."
 
-#: src/library/people_view.rs:206 src/library/places_view.rs:271
+#: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
 msgstr "일치하는 항목 없음"
 
-#: src/library/people_view.rs:381
+#: src/library/people_view.rs:395
 msgid "Add Name…"
 msgstr "이름 추가…"
 
-#: src/library/people_view.rs:386 src/library/people_view/bulk.rs:72
+#: src/library/people_view.rs:400 src/library/people_view/bulk.rs:72
 msgid "Unhide"
 msgstr "숨김 해제"
 
-#: src/library/people_view.rs:388 src/library/people_view/bulk.rs:71
+#: src/library/people_view.rs:402 src/library/people_view/bulk.rs:71
 msgid "Hide"
 msgstr "숨기기"
 
-#: src/library/people_view.rs:400
+#: src/library/people_view.rs:414
 msgid "Set Birthday…"
 msgstr "생일 설정…"
 
-#: src/library/people_view.rs:407
+#: src/library/people_view.rs:421
 msgid "Merge People…"
 msgstr "인물 병합…"
 
-#: src/library/people_view.rs:449
+#: src/library/people_view.rs:463
 msgid "Could Not Update Person"
 msgstr "인물 정보를 업데이트할 수 없음"
 
-#: src/library/people_view.rs:496
+#: src/library/people_view.rs:510
 msgid "Add Name"
 msgstr "이름 추가"
 
-#: src/library/people_view.rs:498
+#: src/library/people_view.rs:512
 msgid "Rename Person"
 msgstr "인물 이름 바꾸기"
 
-#: src/library/people_view.rs:500
+#: src/library/people_view.rs:514
 msgid "This name is used in search and on the People page."
 msgstr "이 이름은 검색 및 '인물' 페이지에서 사용됩니다."
 
@@ -4946,25 +4953,25 @@ msgstr "Z – A"
 msgid "Sort places"
 msgstr "장소 정렬"
 
-#: src/library/places_view.rs:210
+#: src/library/places_view.rs:222
 msgid "Could Not Load Places"
 msgstr "장소를 불러올 수 없습니다"
 
-#: src/library/places_view.rs:225
+#: src/library/places_view.rs:240
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "장소 {n}곳"
 
-#: src/library/places_view.rs:266
+#: src/library/places_view.rs:281
 msgid "No Places"
 msgstr "장소 없음"
 
-#: src/library/places_view.rs:267
+#: src/library/places_view.rs:282
 msgid "Photos with location data appear here grouped by city."
 msgstr "위치 정보가 있는 사진이 도시별로 묶여 여기에 표시됩니다."
 
-#: src/library/places_view.rs:272
+#: src/library/places_view.rs:287
 msgid "No places match your filter."
 msgstr "필터와 일치하는 장소가 없습니다."
 
@@ -5087,7 +5094,7 @@ msgid "Timeline"
 msgstr "타임라인"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:369
+#: src/library/source_header/enrichment.rs:371
 msgid "Hidden"
 msgstr "숨김"
 
@@ -5372,7 +5379,7 @@ msgid "Could Not Save Share Link"
 msgstr "공유 링크를 저장할 수 없음"
 
 #: src/library/shared_link_dialog.rs:271 src/library/shared_link_photos.rs:343
-#: src/library/shared_links_view.rs:340
+#: src/library/shared_links_view.rs:345
 msgid "Couldn't copy the link"
 msgstr "링크를 복사할 수 없습니다"
 
@@ -5412,7 +5419,7 @@ msgstr "사진을 제외할 수 없습니다: {err}"
 msgid "Couldn't load your links"
 msgstr "링크를 불러올 수 없습니다"
 
-#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:400
+#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:405
 msgid "Individual share"
 msgstr "개별 공유"
 
@@ -5464,7 +5471,7 @@ msgstr "QR 코드를 생성할 수 없습니다"
 msgid "The link is too long for a QR code."
 msgstr "링크가 너무 길어 QR 코드를 생성할 수 없습니다."
 
-#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:200
+#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:205
 msgid "QR Code"
 msgstr "QR 코드"
 
@@ -5488,63 +5495,63 @@ msgstr ""
 "앨범 또는 사진의 마우스 오른쪽 버튼 메뉴나 선택 항목에서 링크를 만들 수 있습"
 "니다."
 
-#: src/library/shared_links_view.rs:105
+#: src/library/shared_links_view.rs:112
 msgid "Could Not Load Shared Links"
 msgstr "공유 링크를 불러올 수 없음"
 
-#: src/library/shared_links_view.rs:208
+#: src/library/shared_links_view.rs:213
 msgid "Photos…"
 msgstr "사진…"
 
-#: src/library/shared_links_view.rs:223 src/library/workflows_view.rs:257
+#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:260
 msgid "Edit…"
 msgstr "편집…"
 
-#: src/library/shared_links_view.rs:319
+#: src/library/shared_links_view.rs:324
 msgid "Show QR code"
 msgstr "QR 코드 표시"
 
-#: src/library/shared_links_view.rs:330
+#: src/library/shared_links_view.rs:335
 msgid "Copy link"
 msgstr "링크 복사"
 
-#: src/library/shared_links_view.rs:371
+#: src/library/shared_links_view.rs:376
 msgid "Delete this link?"
 msgstr "이 링크를 삭제하시겠습니까?"
 
-#: src/library/shared_links_view.rs:373
+#: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
 msgstr ""
 "이 링크를 사용하는 모든 사용자가 접근 권한을 잃게 됩니다. 이 작업은 취소할 "
 "수 없습니다."
 
-#: src/library/shared_links_view.rs:389
+#: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
 msgstr "링크를 삭제할 수 없음"
 
-#: src/library/shared_links_view.rs:420
+#: src/library/shared_links_view.rs:425
 msgid "Expired"
 msgstr "만료됨"
 
-#: src/library/shared_links_view.rs:423
+#: src/library/shared_links_view.rs:428
 #, rust-format
 msgid "Expires {date}"
 msgstr "만료일: {date}"
 
-#: src/library/shared_links_view.rs:424
+#: src/library/shared_links_view.rs:429
 msgid "Never expires"
 msgstr "만료되지 않음"
 
-#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:153
+#: src/library/shared_links_view.rs:435 src/library/staging_view.rs:153
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "업로드"
 
-#: src/library/shared_links_view.rs:432
+#: src/library/shared_links_view.rs:437
 msgid "Exif"
 msgstr "EXIF"
 
-#: src/library/shared_links_view.rs:433
+#: src/library/shared_links_view.rs:438
 msgid "Password"
 msgstr "비밀번호"
 
@@ -5572,67 +5579,67 @@ msgstr ""
 "나를 파트너로 추가한 사람들입니다. 스위치를 켜면 '사진'에서 상대방의 사진을 "
 "볼 수 있습니다."
 
-#: src/library/sharing_view.rs:106
+#: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
 msgstr "파트너 목록을 불러올 수 없음"
 
-#: src/library/sharing_view.rs:129
+#: src/library/sharing_view.rs:130
 msgid "Use + to share your library with someone."
 msgstr "+ 버튼을 사용하여 다른 사람과 라이브러리를 공유하세요."
 
-#: src/library/sharing_view.rs:139
+#: src/library/sharing_view.rs:140
 msgid "No one is sharing with you."
 msgstr "나와 공유 중인 사용자가 없습니다."
 
-#: src/library/sharing_view.rs:185
+#: src/library/sharing_view.rs:186
 msgid "Show in Photos"
 msgstr "'사진'에 표시"
 
-#: src/library/sharing_view.rs:198
+#: src/library/sharing_view.rs:199
 msgid "Could Not Change Partner"
 msgstr "파트너 설정을 변경할 수 없음"
 
-#: src/library/sharing_view.rs:223
+#: src/library/sharing_view.rs:224
 msgid "Stop sharing"
 msgstr "공유 중지"
 
-#: src/library/sharing_view.rs:237
+#: src/library/sharing_view.rs:238
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "{name} 님과의 공유를 중지하시겠습니까?"
 
-#: src/library/sharing_view.rs:240
+#: src/library/sharing_view.rs:241
 msgid "They'll no longer see your photos and videos."
 msgstr "상대방이 더 이상 내 사진과 동영상을 볼 수 없게 됩니다."
 
-#: src/library/sharing_view.rs:241
+#: src/library/sharing_view.rs:242
 msgid "Stop Sharing"
 msgstr "공유 중지"
 
-#: src/library/sharing_view.rs:245
+#: src/library/sharing_view.rs:246
 msgid "Could Not Remove Partner"
 msgstr "파트너를 삭제할 수 없음"
 
-#: src/library/sharing_view.rs:303
+#: src/library/sharing_view.rs:304
 msgid "Loading people…"
 msgstr "사용자 불러오는 중…"
 
-#: src/library/sharing_view.rs:345
+#: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
 msgstr ""
 "다른 사용자를 찾을 수 없습니다. 사용자 목록을 표시하려면 'user.read' 권한이 "
 "필요합니다."
 
-#: src/library/sharing_view.rs:378
+#: src/library/sharing_view.rs:379
 msgid "Add Partner"
 msgstr "파트너 추가"
 
-#: src/library/sharing_view.rs:401
+#: src/library/sharing_view.rs:402
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "{name} 님과 라이브러리를 공유하시겠습니까?"
 
-#: src/library/sharing_view.rs:402
+#: src/library/sharing_view.rs:403
 msgid ""
 "They'll be able to see all your photos and videos. You can stop sharing at "
 "any time."
@@ -5640,7 +5647,7 @@ msgstr ""
 "상대방이 내 모든 사진과 동영상을 볼 수 있게 됩니다. 공유는 언제든지 중지할 "
 "수 있습니다."
 
-#: src/library/sharing_view.rs:412
+#: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
 msgstr "파트너를 추가할 수 없음"
 
@@ -6328,31 +6335,31 @@ msgstr "전체 그리드"
 msgid "Show on Map"
 msgstr "지도에 표시"
 
-#: src/library/source_header/enrichment.rs:241
+#: src/library/source_header/enrichment.rs:243
 msgid "Share album"
 msgstr "앨범 공유"
 
-#: src/library/source_header/enrichment.rs:257
+#: src/library/source_header/enrichment.rs:259
 msgid "Download album"
 msgstr "앨범 다운로드"
 
-#: src/library/source_header/enrichment.rs:276
+#: src/library/source_header/enrichment.rs:278
 msgid "Create share link"
 msgstr "공유 링크 만들기"
 
-#: src/library/source_header/enrichment.rs:296
+#: src/library/source_header/enrichment.rs:298
 msgid "Search in album"
 msgstr "앨범 내 검색"
 
-#: src/library/source_header/enrichment.rs:391
+#: src/library/source_header/enrichment.rs:393
 msgid "Remove from favorites"
 msgstr "즐겨찾기에서 제거"
 
-#: src/library/source_header/enrichment.rs:393
+#: src/library/source_header/enrichment.rs:395
 msgid "Add to favorites"
 msgstr "즐겨찾기에 추가"
 
-#: src/library/source_header/enrichment.rs:412
+#: src/library/source_header/enrichment.rs:414
 #, rust-format
 msgid "In {path}"
 msgstr "{path} 위치"
@@ -6370,12 +6377,12 @@ msgstr "라이브러리에 업로드"
 msgid "Search is unavailable while offline."
 msgstr ""
 
-#: src/library/source_loading.rs:273
+#: src/library/source_loading.rs:274
 msgid ""
 "Not available offline. Open while online or make album available offline."
 msgstr ""
 
-#: src/library/source_loading.rs:512
+#: src/library/source_loading.rs:514
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "라이브러리 자산을 불러올 수 없음: {err}"
@@ -6480,112 +6487,112 @@ msgstr[0] ""
 "파일 {n}개가 대기열에 추가되었고, {skipped}개는 건너뛰었습니다(해시 또는 경"
 "로 오류)."
 
-#: src/library/tags_view.rs:39 src/library/tags_view.rs:283
+#: src/library/tags_view.rs:39 src/library/tags_view.rs:284
 msgid "New Tag"
 msgstr "새 태그"
 
-#: src/library/tags_view.rs:76
+#: src/library/tags_view.rs:79
 msgid "Could Not Load Tags"
 msgstr "태그를 불러올 수 없음"
 
-#: src/library/tags_view.rs:102
+#: src/library/tags_view.rs:103
 msgid "All Tags"
 msgstr "모든 태그"
 
-#: src/library/tags_view.rs:120
+#: src/library/tags_view.rs:121
 msgid "No Tags"
 msgstr "태그 없음"
 
-#: src/library/tags_view.rs:121
+#: src/library/tags_view.rs:122
 msgid ""
 "Create a tag with New Tag, or tag photos from the lightbox details pane."
 msgstr ""
 "'새 태그'로 태그를 만들거나 라이트박스 세부 정보 창에서 사진에 태그를 지정하"
 "세요."
 
-#: src/library/tags_view.rs:124
+#: src/library/tags_view.rs:125
 msgid "No Tags Inside"
 msgstr "내부 태그 없음"
 
-#: src/library/tags_view.rs:125
+#: src/library/tags_view.rs:126
 msgid "Use New Tag to add one here."
 msgstr "'새 태그'를 사용하여 여기에 추가하세요."
 
-#: src/library/tags_view.rs:143
+#: src/library/tags_view.rs:144
 #, rust-format
 msgid "Show photos tagged {value}"
 msgstr "{value} 태그가 지정된 사진 표시"
 
-#: src/library/tags_view.rs:149
+#: src/library/tags_view.rs:150
 #, rust-format
 msgid "{n} tag inside"
 msgid_plural "{n} tags inside"
 msgstr[0] "내부에 태그 {n}개"
 
-#: src/library/tags_view.rs:201
+#: src/library/tags_view.rs:202
 msgid "Change color"
 msgstr "색상 변경"
 
-#: src/library/tags_view.rs:235
+#: src/library/tags_view.rs:236
 msgid "Change Color…"
 msgstr "색상 변경…"
 
-#: src/library/tags_view.rs:274
+#: src/library/tags_view.rs:275
 #, rust-format
 msgid "The tag is created inside {parent}."
 msgstr "태그가 {parent} 내부에 생성됩니다."
 
-#: src/library/tags_view.rs:286 src/library/tags_view.rs:310
+#: src/library/tags_view.rs:287 src/library/tags_view.rs:311
 msgid "Tag name"
 msgstr "태그 이름"
 
-#: src/library/tags_view.rs:295
+#: src/library/tags_view.rs:296
 msgid "Could Not Create Tag"
 msgstr "태그를 만들 수 없음"
 
-#: src/library/tags_view.rs:307
+#: src/library/tags_view.rs:308
 msgid "Rename Tag"
 msgstr "태그 이름 바꾸기"
 
-#: src/library/tags_view.rs:308
+#: src/library/tags_view.rs:309
 msgid "Photos keep the tag under its new name."
 msgstr "사진에 새 이름으로 태그가 유지됩니다."
 
-#: src/library/tags_view.rs:317
+#: src/library/tags_view.rs:318
 msgid "Couldn't rename the tag"
 msgstr "태그 이름을 바꿀 수 없습니다"
 
-#: src/library/tags_view.rs:323
+#: src/library/tags_view.rs:324
 msgid "Could Not Rename Tag"
 msgstr "태그 이름을 바꿀 수 없음"
 
-#: src/library/tags_view.rs:335
+#: src/library/tags_view.rs:336
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "“{name}”을(를) 삭제하시겠습니까?"
 
-#: src/library/tags_view.rs:338
+#: src/library/tags_view.rs:339
 msgid "The tag is removed from every photo. This can't be undone."
 msgstr "모든 사진에서 태그가 제거됩니다. 이 작업은 취소할 수 없습니다."
 
-#: src/library/tags_view.rs:343
+#: src/library/tags_view.rs:344
 msgid "Could Not Delete Tag"
 msgstr "태그를 삭제할 수 없음"
 
-#: src/library/tags_view.rs:364
+#: src/library/tags_view.rs:365
 #, rust-format
 msgid "Color for “{name}”"
 msgstr "“{name}”의 색상"
 
-#: src/library/tags_view.rs:390
+#: src/library/tags_view.rs:391
 msgid "Could Not Change Color"
 msgstr "색상을 변경할 수 없음"
 
-#: src/library/tags_view.rs:447
+#: src/library/tags_view.rs:448
 msgid "Custom color"
 msgstr "사용자 지정 색상"
 
-#: src/library/tags_view.rs:469
+#: src/library/tags_view.rs:470
 msgid "Custom"
 msgstr "사용자 지정"
 
@@ -7071,62 +7078,62 @@ msgstr "새 워크플로우"
 msgid "Automate actions when photos are created or updated."
 msgstr "사진이 생성되거나 업데이트될 때 작업을 자동화합니다."
 
-#: src/library/workflows_view.rs:143
+#: src/library/workflows_view.rs:147
 msgid "Could Not Load Workflows"
 msgstr "워크플로우를 불러올 수 없습니다"
 
-#: src/library/workflows_view.rs:156
+#: src/library/workflows_view.rs:159
 msgid "No Workflows"
 msgstr "워크플로우 없음"
 
-#: src/library/workflows_view.rs:158
+#: src/library/workflows_view.rs:161
 msgid "Use + to create a workflow."
 msgstr "+ 버튼을 눌러 워크플로우를 만드세요."
 
-#: src/library/workflows_view.rs:180
+#: src/library/workflows_view.rs:183
 #, rust-format
 msgid "{n} step"
 msgid_plural "{n} steps"
 msgstr[0] "{n}단계"
 
-#: src/library/workflows_view.rs:194 src/library/workflows_view.rs:309
+#: src/library/workflows_view.rs:197 src/library/workflows_view.rs:312
 #: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "제목 없는 워크플로우"
 
-#: src/library/workflows_view.rs:211
+#: src/library/workflows_view.rs:214
 msgid "Enable workflow"
 msgstr "워크플로우 활성화"
 
-#: src/library/workflows_view.rs:230
+#: src/library/workflows_view.rs:233
 msgid "Could Not Update Workflow"
 msgstr "워크플로우를 업데이트할 수 없습니다"
 
-#: src/library/workflows_view.rs:250
+#: src/library/workflows_view.rs:253
 msgid "Workflow options"
 msgstr "워크플로우 옵션"
 
-#: src/library/workflows_view.rs:260
+#: src/library/workflows_view.rs:263
 msgid "View Logs…"
 msgstr "로그 보기…"
 
-#: src/library/workflows_view.rs:261
+#: src/library/workflows_view.rs:264
 msgid "Copy Share JSON"
 msgstr "공유 JSON 복사"
 
-#: src/library/workflows_view.rs:297
+#: src/library/workflows_view.rs:300
 msgid "Workflow JSON copied"
 msgstr "워크플로우 JSON 복사됨"
 
-#: src/library/workflows_view.rs:299
+#: src/library/workflows_view.rs:302
 msgid "Could Not Export Workflow"
 msgstr "워크플로우를 내보낼 수 없습니다"
 
-#: src/library/workflows_view.rs:314
+#: src/library/workflows_view.rs:317
 msgid "This workflow will stop running and be removed."
 msgstr "이 워크플로우는 실행이 중지되고 삭제됩니다."
 
-#: src/library/workflows_view.rs:326
+#: src/library/workflows_view.rs:329
 msgid "Could Not Delete Workflow"
 msgstr "워크플로우를 삭제할 수 없습니다"
 

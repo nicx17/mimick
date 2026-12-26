@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:20+0530\n"
+"POT-Creation-Date: 2026-12-27 00:34+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Indonesian\n"
@@ -125,7 +125,7 @@ msgstr "Immich tidak dapat menerima {subject}"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:360
+#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:362
 msgid "Unnamed"
 msgstr "Tanpa nama"
 
@@ -241,12 +241,12 @@ msgstr "Permintaan statistik pustaka gagal sebelum selesai"
 msgid "The server version request failed before completion"
 msgstr "Permintaan versi server gagal sebelum selesai"
 
-#: src/api_client/mod.rs:611
+#: src/api_client/mod.rs:611 src/library/masonry/canvas.rs:537
 #, fuzzy
 msgid "Offline Mode is enabled"
 msgstr "Hanya offline"
 
-#: src/api_client/mod.rs:615
+#: src/api_client/mod.rs:615 src/library/masonry/canvas.rs:537
 msgid "No active connection"
 msgstr "Tidak ada koneksi aktif"
 
@@ -463,8 +463,8 @@ msgstr "Tidak dapat memuat ini. Kunci API Anda memerlukan izin “{permission}�
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog.rs:160 src/library/people_view/bulk.rs:371
-#: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
-#: src/library/tags_view.rs:368 src/library/trash_view.rs:263
+#: src/library/shared_links_view.rs:381 src/library/sharing_view.rs:405
+#: src/library/tags_view.rs:369 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:132
 #: src/settings_window/wiring/library_wiring.rs:88
@@ -589,7 +589,7 @@ msgid "The secret is shown once after creation."
 msgstr "Rahasia hanya ditampilkan satu kali setelah dibuat."
 
 #: src/library/account/keys.rs:99 src/library/album_picker.rs:433
-#: src/library/album_wiring.rs:36 src/library/tags_view.rs:287
+#: src/library/album_wiring.rs:36 src/library/tags_view.rs:288
 #: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "Buat"
@@ -719,10 +719,10 @@ msgstr ""
 "dibatalkan."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:348
-#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:277
-#: src/library/shared_links_view.rs:377 src/library/tags_view.rs:202
-#: src/library/tags_view.rs:339 src/library/workflows_view.rs:315
+#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
+#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:284
+#: src/library/shared_links_view.rs:382 src/library/tags_view.rs:203
+#: src/library/tags_view.rs:340 src/library/workflows_view.rs:318
 msgid "Delete"
 msgstr "Hapus"
 
@@ -863,16 +863,16 @@ msgstr "Profil"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:503
+#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
-#: src/library/tags_view.rs:369 src/library/workflows_view/editor.rs:196
+#: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:134
 msgid "Save"
 msgstr "Simpan"
 
 #: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:502 src/library/people_view/bulk.rs:206
+#: src/library/people_view.rs:516 src/library/people_view/bulk.rs:206
 #: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "Nama"
@@ -1131,7 +1131,7 @@ msgstr "Total Pustaka"
 #: src/library/admin/overview.rs:194 src/library/content_state.rs:119
 #: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:109 src/library/memories_view.rs:225
+#: src/library/memories.rs:109 src/library/memories_view.rs:232
 #: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
@@ -1646,8 +1646,8 @@ msgid "Album unpinned"
 msgstr "Sematan album dilepas"
 
 #: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:34
-#: src/library/people_view.rs:383 src/library/saved_searches.rs:77
-#: src/library/tags_view.rs:227
+#: src/library/people_view.rs:397 src/library/saved_searches.rs:77
+#: src/library/tags_view.rs:228
 msgid "Rename…"
 msgstr "Ubah Nama…"
 
@@ -1691,8 +1691,8 @@ msgid "Album name"
 msgstr "Nama album"
 
 #: src/library/album_edit.rs:114 src/library/download.rs:400
-#: src/library/saved_searches.rs:159 src/library/tags_view.rs:200
-#: src/library/tags_view.rs:311
+#: src/library/saved_searches.rs:159 src/library/tags_view.rs:201
+#: src/library/tags_view.rs:312
 msgid "Rename"
 msgstr "Ubah Nama"
 
@@ -1910,7 +1910,7 @@ msgid "Shared with"
 msgstr "Dibagikan dengan"
 
 #: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:95
-#: src/library/sharing_view.rs:295
+#: src/library/sharing_view.rs:296
 msgid "Find people by name or email"
 msgstr "Cari orang berdasarkan nama atau email"
 
@@ -1947,7 +1947,7 @@ msgstr "Berhenti berbagi dengan orang ini"
 msgid "Could Not Remove Person"
 msgstr "Tidak Dapat Menghapus Orang"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:392
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "Tambah"
@@ -1975,41 +1975,41 @@ msgstr "Pilih nama untuk album baru."
 msgid "Could not load albums: {err}"
 msgstr "Tidak dapat memuat album: {err}"
 
-#: src/library/albums_view.rs:388
+#: src/library/albums_view.rs:400
 msgid "Shared by you"
 msgstr "Dibagikan oleh Anda"
 
-#: src/library/albums_view.rs:390
+#: src/library/albums_view.rs:402
 msgid "Your albums"
 msgstr "Album Anda"
 
-#: src/library/albums_view.rs:393
+#: src/library/albums_view.rs:405
 msgid "Recent"
 msgstr "Terbaru"
 
-#: src/library/albums_view.rs:395 src/library/albums_view/list.rs:166
+#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
 msgid "Shared with you"
 msgstr "Dibagikan dengan Anda"
 
-#: src/library/albums_view.rs:427 src/settings_window/library.rs:310
+#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} album"
 
-#: src/library/albums_view.rs:461
+#: src/library/albums_view.rs:473
 msgid "Couldn't Tell Which Albums Are Yours"
 msgstr "Tidak Dapat Menentukan Album Mana Milik Anda"
 
-#: src/library/albums_view.rs:462
+#: src/library/albums_view.rs:474
 msgid "Your API key needs the 'user.read' permission."
 msgstr "Kunci API Anda memerlukan izin 'user.read'."
 
-#: src/library/albums_view.rs:466
+#: src/library/albums_view.rs:478
 msgid "No Shared Albums"
 msgstr "Tidak Ada Album Bersama"
 
-#: src/library/albums_view.rs:467
+#: src/library/albums_view.rs:479
 msgid "Share one of your albums, or ask someone to share one with you."
 msgstr ""
 "Bagikan salah satu album Anda, atau minta seseorang membagikan album dengan "
@@ -2061,12 +2061,12 @@ msgid_plural "{n} items"
 msgstr[0] "{n} item"
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
-#: src/library/albums_view/menu.rs:140
-#: src/library/source_header/enrichment.rs:221
+#: src/library/albums_view/menu.rs:145
+#: src/library/source_header/enrichment.rs:223
 msgid "Make Available Offline"
 msgstr ""
 
-#: src/library/albums_view/menu.rs:32 src/library/people_view.rs:412
+#: src/library/albums_view/menu.rs:32 src/library/people_view.rs:426
 #: src/library/people_view/bulk.rs:69
 msgid "Share…"
 msgstr "Bagikan…"
@@ -2076,18 +2076,18 @@ msgid "Create Share Link…"
 msgstr "Buat Tautan Berbagi…"
 
 #: src/library/albums_view/menu.rs:39 src/library/albums_view/menu.rs:49
-#: src/library/context_menu.rs:161 src/library/shared_links_view.rs:431
+#: src/library/context_menu.rs:161 src/library/shared_links_view.rs:436
 #: src/library/shortcuts_dialog.rs:139
 msgid "Download"
 msgstr "Unduh"
 
 #: src/library/albums_view/menu.rs:50
-#: src/library/source_header/enrichment.rs:334
+#: src/library/source_header/enrichment.rs:336
 msgid "Leave Album…"
 msgstr "Tinggalkan Album…"
 
-#: src/library/albums_view/menu.rs:77 src/library/albums_view/menu.rs:139
-#: src/library/source_header/enrichment.rs:219
+#: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
+#: src/library/source_header/enrichment.rs:221
 #, fuzzy
 msgid "Remove Offline Copy"
 msgstr "Hanya offline"
@@ -2144,7 +2144,7 @@ msgstr "Tanggal pengambilan"
 msgid "Pick date and time"
 msgstr "Pilih tanggal dan waktu"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:277
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:291
 msgid "Favorite"
 msgstr "Favorit"
 
@@ -2739,16 +2739,16 @@ msgstr "Atur Lokasi…"
 msgid "Move to Trash"
 msgstr "Pindahkan ke Tempat Sampah"
 
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:230
-#: src/library/tags_view.rs:243 src/library/workflows_view.rs:264
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:235
+#: src/library/tags_view.rs:244 src/library/workflows_view.rs:267
 msgid "Delete…"
 msgstr "Hapus…"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:391
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:405
 msgid "Remove from Favorites"
 msgstr "Hapus dari Favorit"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:393
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:407
 msgid "Add to Favorites"
 msgstr "Tambahkan ke Favorit"
 
@@ -2760,7 +2760,7 @@ msgstr "Pulihkan"
 msgid "Delete Permanently"
 msgstr "Hapus Permanen"
 
-#: src/library/context_menu/menu.rs:62
+#: src/library/context_menu/menu.rs:83
 msgid "Photo Actions"
 msgstr "Tindakan Foto"
 
@@ -2934,65 +2934,49 @@ msgstr ""
 msgid "Tap a photo to keep it or trash it."
 msgstr "Ketuk foto untuk menyimpannya atau memindahkannya ke tempat sampah."
 
-#: src/library/duplicates_view.rs:226
+#: src/library/duplicates_view.rs:236
 msgid "Could Not Load Duplicates"
 msgstr "Tidak Dapat Memuat Duplikat"
 
-#: src/library/duplicates_view.rs:228 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:140 src/library/people_view.rs:173
-#: src/library/shared_links_view.rs:107 src/library/sharing_view.rs:108
-#: src/library/sharing_view.rs:200 src/library/tags_view.rs:78
-#: src/library/workflows_view.rs:145 src/library/workflows_view.rs:233
-#: src/library/workflows_view.rs:328 src/library/workflows_view/editor.rs:387
-#, rust-format
-msgid ""
-"{err}\n"
-"\n"
-"Your API key needs the '{permission}' permission."
-msgstr ""
-"{err}\n"
-"\n"
-"Kunci API Anda memerlukan izin '{permission}'."
-
-#: src/library/duplicates_view.rs:275
+#: src/library/duplicates_view.rs:285
 #, rust-format
 msgid "Group {n} of {total}"
 msgstr "Grup {n} dari {total}"
 
-#: src/library/duplicates_view.rs:294
+#: src/library/duplicates_view.rs:304
 #, rust-format
 msgid "Trash {n} Photo"
 msgid_plural "Trash {n} Photos"
 msgstr[0] "Pindahkan {n} Foto ke Tempat Sampah"
 
-#: src/library/duplicates_view.rs:296
+#: src/library/duplicates_view.rs:306
 #, rust-format
 msgid "Delete {n} Photo"
 msgid_plural "Delete {n} Photos"
 msgstr[0] "Hapus {n} Foto"
 
-#: src/library/duplicates_view.rs:337
+#: src/library/duplicates_view.rs:347
 #, rust-format
 msgid "Delete {n} photo permanently?"
 msgid_plural "Delete {n} photos permanently?"
 msgstr[0] "Hapus {n} foto secara permanen?"
 
-#: src/library/duplicates_view.rs:347
+#: src/library/duplicates_view.rs:357
 msgid "Trash is turned off on this server, so this can't be undone."
 msgstr ""
 "Tempat sampah dinonaktifkan di server ini, jadi ini tidak dapat dibatalkan."
 
-#: src/library/duplicates_view.rs:366
+#: src/library/duplicates_view.rs:376
 #, rust-format
 msgid "Kept {kept}, trashed {n}"
 msgid_plural "Kept {kept}, trashed {n}"
 msgstr[0] "Disimpan {kept}, dibuang {n} ke tempat sampah"
 
-#: src/library/duplicates_view.rs:388
+#: src/library/duplicates_view.rs:398
 msgid "Marked as not duplicates"
 msgstr "Ditandai sebagai bukan duplikat"
 
-#: src/library/duplicates_view.rs:418
+#: src/library/duplicates_view.rs:428
 msgid "Couldn't update the duplicates"
 msgstr "Tidak dapat memperbarui duplikat"
 
@@ -3088,11 +3072,11 @@ msgid "Less"
 msgstr "Lebih sedikit"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:367
-#: src/library/shared_links_view.rs:176
-#: src/library/source_header/enrichment.rs:340
-#: src/library/source_header/enrichment.rs:374
-#: src/library/source_header/enrichment.rs:433
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:381
+#: src/library/shared_links_view.rs:181
+#: src/library/source_header/enrichment.rs:342
+#: src/library/source_header/enrichment.rs:376
+#: src/library/source_header/enrichment.rs:435
 msgid "More"
 msgstr "Lebih banyak"
 
@@ -3235,7 +3219,7 @@ msgstr "Tambahkan ke favorit (F)"
 msgid "Couldn't update the favorite"
 msgstr "Tidak dapat memperbarui favorit"
 
-#: src/library/folders_view.rs:69
+#: src/library/folders_view.rs:71
 msgid "Could Not Load Folders"
 msgstr "Tidak Dapat Memuat Folder"
 
@@ -3275,7 +3259,7 @@ msgid "{n} folder"
 msgid_plural "{n} folders"
 msgstr[0] "{n} folder"
 
-#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:181
+#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:182
 #, rust-format
 msgid "Open {name}"
 msgstr "Buka {name}"
@@ -3794,7 +3778,7 @@ msgstr "Tidak Dapat Mengunduh File"
 msgid "Delete file"
 msgstr "Hapus file"
 
-#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:313
+#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:316
 #, rust-format
 msgid "Delete {name}?"
 msgstr "Hapus {name}?"
@@ -3921,7 +3905,7 @@ msgstr "Lihat sekeliling (P)"
 msgid "No one is tagged yet."
 msgstr "Belum ada yang ditandai."
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:313
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:327
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "Tampilkan foto {name}"
@@ -4505,52 +4489,52 @@ msgstr "Tidak dapat mengubah kenangan"
 msgid "Saved"
 msgstr "Disimpan"
 
-#: src/library/memories_view.rs:138
+#: src/library/memories_view.rs:147
 msgid "Could Not Load Memories"
 msgstr "Tidak Dapat Memuat Kenangan"
 
-#: src/library/memories_view.rs:160
+#: src/library/memories_view.rs:167
 msgid "No Saved Memories"
 msgstr "Tidak Ada Kenangan Tersimpan"
 
-#: src/library/memories_view.rs:161
+#: src/library/memories_view.rs:168
 msgid "Save a memory to keep it easy to revisit."
 msgstr "Simpan kenangan agar mudah dilihat kembali."
 
-#: src/library/memories_view.rs:165
+#: src/library/memories_view.rs:172
 msgid "No Memories"
 msgstr "Tidak Ada Kenangan"
 
-#: src/library/memories_view.rs:166
+#: src/library/memories_view.rs:173
 msgid "Memories appear here once Immich generates them."
 msgstr "Kenangan muncul di sini setelah Immich membuatnya."
 
-#: src/library/memories_view.rs:243
+#: src/library/memories_view.rs:250
 msgid "Unsave memory"
 msgstr "Batal simpan kenangan"
 
-#: src/library/memories_view.rs:245
+#: src/library/memories_view.rs:252
 msgid "Save memory"
 msgstr "Simpan kenangan"
 
-#: src/library/memories_view.rs:262
+#: src/library/memories_view.rs:269
 msgid "Delete memory"
 msgstr "Hapus kenangan"
 
-#: src/library/memories_view.rs:275
+#: src/library/memories_view.rs:282
 #, rust-format
 msgid "Delete “{title}”?"
 msgstr "Hapus “{title}”?"
 
-#: src/library/memories_view.rs:276
+#: src/library/memories_view.rs:283
 msgid "Your photos stay in your library."
 msgstr "Foto Anda tetap ada di pustaka."
 
-#: src/library/memories_view.rs:288
+#: src/library/memories_view.rs:295
 msgid "Couldn't update memory"
 msgstr "Tidak dapat memperbarui kenangan"
 
-#: src/library/memories_view.rs:298
+#: src/library/memories_view.rs:305
 msgid "Couldn't delete memory"
 msgstr "Tidak dapat menghapus kenangan"
 
@@ -4642,6 +4626,29 @@ msgstr ""
 msgid "Offline sync incomplete"
 msgstr "Sinkronisasi selesai"
 
+#: src/library/offline_ui.rs:235
+msgid "Unavailable Offline"
+msgstr ""
+
+#: src/library/offline_ui.rs:237
+#, fuzzy
+msgid ""
+"Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr "Sambungkan kembali ke server Immich sebelum menyegarkan album."
+
+#: src/library/offline_ui.rs:247 src/library/sharing_view.rs:201
+#: src/library/workflows_view.rs:236 src/library/workflows_view.rs:331
+#: src/library/workflows_view/editor.rs:387
+#, rust-format
+msgid ""
+"{err}\n"
+"\n"
+"Your API key needs the '{permission}' permission."
+msgstr ""
+"{err}\n"
+"\n"
+"Kunci API Anda memerlukan izin '{permission}'."
+
 #: src/library/people_share_dialog.rs:60
 #, rust-format
 msgid "Share {name}"
@@ -4678,7 +4685,7 @@ msgstr "Saat Ini Dibagikan Dengan"
 msgid "Loading users…"
 msgstr "Memuat pengguna…"
 
-#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:405
+#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:406
 msgid "Share"
 msgstr "Bagikan"
 
@@ -4702,8 +4709,8 @@ msgstr ""
 "Tidak ada pengguna lain ditemukan. Daftar pengguna memerlukan izin "
 "'user.read'."
 
-#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:207
-#: src/library/sharing_view.rs:347
+#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
+#: src/library/sharing_view.rs:348
 msgid "No one matches your search."
 msgstr "Tidak ada yang cocok dengan pencarian Anda."
 
@@ -4732,56 +4739,56 @@ msgstr "Sembunyikan orang tanpa nama"
 msgid "Show unnamed people"
 msgstr "Tampilkan orang tanpa nama"
 
-#: src/library/people_view.rs:171 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:185 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "Tidak Dapat Memuat Orang"
 
-#: src/library/people_view.rs:201
+#: src/library/people_view.rs:215
 msgid "No People"
 msgstr "Tidak Ada Orang"
 
-#: src/library/people_view.rs:202
+#: src/library/people_view.rs:216
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr ""
 "Orang akan muncul di sini setelah Immich mengenali wajah dalam foto Anda."
 
-#: src/library/people_view.rs:206 src/library/places_view.rs:271
+#: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
 msgstr "Tidak Ada yang Cocok"
 
-#: src/library/people_view.rs:381
+#: src/library/people_view.rs:395
 msgid "Add Name…"
 msgstr "Tambah Nama…"
 
-#: src/library/people_view.rs:386 src/library/people_view/bulk.rs:72
+#: src/library/people_view.rs:400 src/library/people_view/bulk.rs:72
 msgid "Unhide"
 msgstr "Batal sembunyikan"
 
-#: src/library/people_view.rs:388 src/library/people_view/bulk.rs:71
+#: src/library/people_view.rs:402 src/library/people_view/bulk.rs:71
 msgid "Hide"
 msgstr "Sembunyikan"
 
-#: src/library/people_view.rs:400
+#: src/library/people_view.rs:414
 msgid "Set Birthday…"
 msgstr "Atur Ulang Tahun…"
 
-#: src/library/people_view.rs:407
+#: src/library/people_view.rs:421
 msgid "Merge People…"
 msgstr "Gabungkan Orang…"
 
-#: src/library/people_view.rs:449
+#: src/library/people_view.rs:463
 msgid "Could Not Update Person"
 msgstr "Tidak Dapat Memperbarui Orang"
 
-#: src/library/people_view.rs:496
+#: src/library/people_view.rs:510
 msgid "Add Name"
 msgstr "Tambah Nama"
 
-#: src/library/people_view.rs:498
+#: src/library/people_view.rs:512
 msgid "Rename Person"
 msgstr "Ubah Nama Orang"
 
-#: src/library/people_view.rs:500
+#: src/library/people_view.rs:514
 msgid "This name is used in search and on the People page."
 msgstr "Nama ini digunakan dalam pencarian dan di halaman Orang."
 
@@ -4976,25 +4983,25 @@ msgstr "Z – A"
 msgid "Sort places"
 msgstr "Urutkan tempat"
 
-#: src/library/places_view.rs:210
+#: src/library/places_view.rs:222
 msgid "Could Not Load Places"
 msgstr "Tidak Dapat Memuat Tempat"
 
-#: src/library/places_view.rs:225
+#: src/library/places_view.rs:240
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} tempat"
 
-#: src/library/places_view.rs:266
+#: src/library/places_view.rs:281
 msgid "No Places"
 msgstr "Tidak Ada Tempat"
 
-#: src/library/places_view.rs:267
+#: src/library/places_view.rs:282
 msgid "Photos with location data appear here grouped by city."
 msgstr "Foto dengan data lokasi muncul di sini, dikelompokkan menurut kota."
 
-#: src/library/places_view.rs:272
+#: src/library/places_view.rs:287
 msgid "No places match your filter."
 msgstr "Tidak ada tempat yang cocok dengan saringan Anda."
 
@@ -5117,7 +5124,7 @@ msgid "Timeline"
 msgstr "Garis Waktu"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:369
+#: src/library/source_header/enrichment.rs:371
 msgid "Hidden"
 msgstr "Tersembunyi"
 
@@ -5402,7 +5409,7 @@ msgid "Could Not Save Share Link"
 msgstr "Tidak Dapat Menyimpan Tautan Berbagi"
 
 #: src/library/shared_link_dialog.rs:271 src/library/shared_link_photos.rs:343
-#: src/library/shared_links_view.rs:340
+#: src/library/shared_links_view.rs:345
 msgid "Couldn't copy the link"
 msgstr "Tidak dapat menyalin tautan"
 
@@ -5442,7 +5449,7 @@ msgstr "Tidak dapat mengeluarkannya: {err}"
 msgid "Couldn't load your links"
 msgstr "Tidak dapat memuat tautan Anda"
 
-#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:400
+#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:405
 msgid "Individual share"
 msgstr "Berbagi secara individu"
 
@@ -5494,7 +5501,7 @@ msgstr "Tidak dapat membuat kode QR"
 msgid "The link is too long for a QR code."
 msgstr "Tautan terlalu panjang untuk kode QR."
 
-#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:200
+#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:205
 msgid "QR Code"
 msgstr "Kode QR"
 
@@ -5516,63 +5523,63 @@ msgid ""
 "selection."
 msgstr "Buat tautan dari menu klik kanan album atau foto, atau dari pilihan."
 
-#: src/library/shared_links_view.rs:105
+#: src/library/shared_links_view.rs:112
 msgid "Could Not Load Shared Links"
 msgstr "Tidak Dapat Memuat Tautan Bersama"
 
-#: src/library/shared_links_view.rs:208
+#: src/library/shared_links_view.rs:213
 msgid "Photos…"
 msgstr "Foto…"
 
-#: src/library/shared_links_view.rs:223 src/library/workflows_view.rs:257
+#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:260
 msgid "Edit…"
 msgstr "Edit…"
 
-#: src/library/shared_links_view.rs:319
+#: src/library/shared_links_view.rs:324
 msgid "Show QR code"
 msgstr "Tampilkan kode QR"
 
-#: src/library/shared_links_view.rs:330
+#: src/library/shared_links_view.rs:335
 msgid "Copy link"
 msgstr "Salin tautan"
 
-#: src/library/shared_links_view.rs:371
+#: src/library/shared_links_view.rs:376
 msgid "Delete this link?"
 msgstr "Hapus tautan ini?"
 
-#: src/library/shared_links_view.rs:373
+#: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
 msgstr ""
 "Siapa pun yang menggunakannya akan kehilangan akses. Ini tidak dapat "
 "dibatalkan."
 
-#: src/library/shared_links_view.rs:389
+#: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
 msgstr "Tidak Dapat Menghapus Tautan"
 
-#: src/library/shared_links_view.rs:420
+#: src/library/shared_links_view.rs:425
 msgid "Expired"
 msgstr "Kedaluwarsa"
 
-#: src/library/shared_links_view.rs:423
+#: src/library/shared_links_view.rs:428
 #, rust-format
 msgid "Expires {date}"
 msgstr "Kedaluwarsa {date}"
 
-#: src/library/shared_links_view.rs:424
+#: src/library/shared_links_view.rs:429
 msgid "Never expires"
 msgstr "Tidak pernah kedaluwarsa"
 
-#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:153
+#: src/library/shared_links_view.rs:435 src/library/staging_view.rs:153
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "Unggah"
 
-#: src/library/shared_links_view.rs:432
+#: src/library/shared_links_view.rs:437
 msgid "Exif"
 msgstr "Exif"
 
-#: src/library/shared_links_view.rs:433
+#: src/library/shared_links_view.rs:438
 msgid "Password"
 msgstr "Kata sandi"
 
@@ -5600,67 +5607,67 @@ msgstr ""
 "Orang yang menambahkan Anda sebagai mitra. Aktifkan salah satunya untuk "
 "melihat foto mereka di Foto."
 
-#: src/library/sharing_view.rs:106
+#: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
 msgstr "Tidak Dapat Memuat Mitra"
 
-#: src/library/sharing_view.rs:129
+#: src/library/sharing_view.rs:130
 msgid "Use + to share your library with someone."
 msgstr "Gunakan + untuk membagikan pustaka Anda kepada seseorang."
 
-#: src/library/sharing_view.rs:139
+#: src/library/sharing_view.rs:140
 msgid "No one is sharing with you."
 msgstr "Tidak ada yang berbagi dengan Anda."
 
-#: src/library/sharing_view.rs:185
+#: src/library/sharing_view.rs:186
 msgid "Show in Photos"
 msgstr "Tampilkan di Foto"
 
-#: src/library/sharing_view.rs:198
+#: src/library/sharing_view.rs:199
 msgid "Could Not Change Partner"
 msgstr "Tidak Dapat Mengubah Mitra"
 
-#: src/library/sharing_view.rs:223
+#: src/library/sharing_view.rs:224
 msgid "Stop sharing"
 msgstr "Berhenti berbagi"
 
-#: src/library/sharing_view.rs:237
+#: src/library/sharing_view.rs:238
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "Berhenti berbagi dengan {name}?"
 
-#: src/library/sharing_view.rs:240
+#: src/library/sharing_view.rs:241
 msgid "They'll no longer see your photos and videos."
 msgstr "Mereka tidak akan dapat melihat foto dan video Anda lagi."
 
-#: src/library/sharing_view.rs:241
+#: src/library/sharing_view.rs:242
 msgid "Stop Sharing"
 msgstr "Berhenti Berbagi"
 
-#: src/library/sharing_view.rs:245
+#: src/library/sharing_view.rs:246
 msgid "Could Not Remove Partner"
 msgstr "Tidak Dapat Menghapus Mitra"
 
-#: src/library/sharing_view.rs:303
+#: src/library/sharing_view.rs:304
 msgid "Loading people…"
 msgstr "Memuat orang…"
 
-#: src/library/sharing_view.rs:345
+#: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
 msgstr ""
 "Tidak ada orang lain yang ditemukan. Menampilkan daftar orang memerlukan "
 "izin 'user.read'."
 
-#: src/library/sharing_view.rs:378
+#: src/library/sharing_view.rs:379
 msgid "Add Partner"
 msgstr "Tambah Mitra"
 
-#: src/library/sharing_view.rs:401
+#: src/library/sharing_view.rs:402
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "Bagikan pustaka Anda dengan {name}?"
 
-#: src/library/sharing_view.rs:402
+#: src/library/sharing_view.rs:403
 msgid ""
 "They'll be able to see all your photos and videos. You can stop sharing at "
 "any time."
@@ -5668,7 +5675,7 @@ msgstr ""
 "Mereka akan dapat melihat semua foto dan video Anda. Anda dapat berhenti "
 "berbagi kapan saja."
 
-#: src/library/sharing_view.rs:412
+#: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
 msgstr "Tidak Dapat Menambahkan Mitra"
 
@@ -6362,31 +6369,31 @@ msgstr "Kisi Penuh"
 msgid "Show on Map"
 msgstr "Tampilkan di Peta"
 
-#: src/library/source_header/enrichment.rs:241
+#: src/library/source_header/enrichment.rs:243
 msgid "Share album"
 msgstr "Bagikan album"
 
-#: src/library/source_header/enrichment.rs:257
+#: src/library/source_header/enrichment.rs:259
 msgid "Download album"
 msgstr "Unduh album"
 
-#: src/library/source_header/enrichment.rs:276
+#: src/library/source_header/enrichment.rs:278
 msgid "Create share link"
 msgstr "Buat tautan berbagi"
 
-#: src/library/source_header/enrichment.rs:296
+#: src/library/source_header/enrichment.rs:298
 msgid "Search in album"
 msgstr "Cari di album"
 
-#: src/library/source_header/enrichment.rs:391
+#: src/library/source_header/enrichment.rs:393
 msgid "Remove from favorites"
 msgstr "Hapus dari favorit"
 
-#: src/library/source_header/enrichment.rs:393
+#: src/library/source_header/enrichment.rs:395
 msgid "Add to favorites"
 msgstr "Tambahkan ke favorit"
 
-#: src/library/source_header/enrichment.rs:412
+#: src/library/source_header/enrichment.rs:414
 #, rust-format
 msgid "In {path}"
 msgstr "Di {path}"
@@ -6404,12 +6411,12 @@ msgstr "Unggah ke pustaka"
 msgid "Search is unavailable while offline."
 msgstr ""
 
-#: src/library/source_loading.rs:273
+#: src/library/source_loading.rs:274
 msgid ""
 "Not available offline. Open while online or make album available offline."
 msgstr ""
 
-#: src/library/source_loading.rs:512
+#: src/library/source_loading.rs:514
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "Tidak dapat memuat aset pustaka: {err}"
@@ -6513,111 +6520,111 @@ msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
 msgstr[0] ""
 "{n} berkas masuk antrean, {skipped} dilewati (kesalahan hash atau jalur)."
 
-#: src/library/tags_view.rs:39 src/library/tags_view.rs:283
+#: src/library/tags_view.rs:39 src/library/tags_view.rs:284
 msgid "New Tag"
 msgstr "Tag Baru"
 
-#: src/library/tags_view.rs:76
+#: src/library/tags_view.rs:79
 msgid "Could Not Load Tags"
 msgstr "Tidak Dapat Memuat Tag"
 
-#: src/library/tags_view.rs:102
+#: src/library/tags_view.rs:103
 msgid "All Tags"
 msgstr "Semua Tag"
 
-#: src/library/tags_view.rs:120
+#: src/library/tags_view.rs:121
 msgid "No Tags"
 msgstr "Tidak Ada Tag"
 
-#: src/library/tags_view.rs:121
+#: src/library/tags_view.rs:122
 msgid ""
 "Create a tag with New Tag, or tag photos from the lightbox details pane."
 msgstr ""
 "Buat tag dengan Tag Baru, atau beri tag pada foto dari panel detail penampil."
 
-#: src/library/tags_view.rs:124
+#: src/library/tags_view.rs:125
 msgid "No Tags Inside"
 msgstr "Tidak Ada Tag di Dalam"
 
-#: src/library/tags_view.rs:125
+#: src/library/tags_view.rs:126
 msgid "Use New Tag to add one here."
 msgstr "Gunakan Tag Baru untuk menambahkannya di sini."
 
-#: src/library/tags_view.rs:143
+#: src/library/tags_view.rs:144
 #, rust-format
 msgid "Show photos tagged {value}"
 msgstr "Tampilkan foto dengan tag {value}"
 
-#: src/library/tags_view.rs:149
+#: src/library/tags_view.rs:150
 #, rust-format
 msgid "{n} tag inside"
 msgid_plural "{n} tags inside"
 msgstr[0] "{n} tag di dalam"
 
-#: src/library/tags_view.rs:201
+#: src/library/tags_view.rs:202
 msgid "Change color"
 msgstr "Ubah warna"
 
-#: src/library/tags_view.rs:235
+#: src/library/tags_view.rs:236
 msgid "Change Color…"
 msgstr "Ubah Warna…"
 
-#: src/library/tags_view.rs:274
+#: src/library/tags_view.rs:275
 #, rust-format
 msgid "The tag is created inside {parent}."
 msgstr "Tag dibuat di dalam {parent}."
 
-#: src/library/tags_view.rs:286 src/library/tags_view.rs:310
+#: src/library/tags_view.rs:287 src/library/tags_view.rs:311
 msgid "Tag name"
 msgstr "Nama tag"
 
-#: src/library/tags_view.rs:295
+#: src/library/tags_view.rs:296
 msgid "Could Not Create Tag"
 msgstr "Tidak Dapat Membuat Tag"
 
-#: src/library/tags_view.rs:307
+#: src/library/tags_view.rs:308
 msgid "Rename Tag"
 msgstr "Ubah Nama Tag"
 
-#: src/library/tags_view.rs:308
+#: src/library/tags_view.rs:309
 msgid "Photos keep the tag under its new name."
 msgstr "Foto tetap mempertahankan tag dengan nama barunya."
 
-#: src/library/tags_view.rs:317
+#: src/library/tags_view.rs:318
 msgid "Couldn't rename the tag"
 msgstr "Tidak dapat mengubah nama tag"
 
-#: src/library/tags_view.rs:323
+#: src/library/tags_view.rs:324
 msgid "Could Not Rename Tag"
 msgstr "Tidak Dapat Mengubah Nama Tag"
 
-#: src/library/tags_view.rs:335
+#: src/library/tags_view.rs:336
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "Hapus “{name}”?"
 
-#: src/library/tags_view.rs:338
+#: src/library/tags_view.rs:339
 msgid "The tag is removed from every photo. This can't be undone."
 msgstr "Tag akan dihapus dari semua foto. Ini tidak dapat dibatalkan."
 
-#: src/library/tags_view.rs:343
+#: src/library/tags_view.rs:344
 msgid "Could Not Delete Tag"
 msgstr "Tidak Dapat Menghapus Tag"
 
-#: src/library/tags_view.rs:364
+#: src/library/tags_view.rs:365
 #, rust-format
 msgid "Color for “{name}”"
 msgstr "Warna untuk “{name}”"
 
-#: src/library/tags_view.rs:390
+#: src/library/tags_view.rs:391
 msgid "Could Not Change Color"
 msgstr "Tidak Dapat Mengubah Warna"
 
-#: src/library/tags_view.rs:447
+#: src/library/tags_view.rs:448
 msgid "Custom color"
 msgstr "Warna kustom"
 
-#: src/library/tags_view.rs:469
+#: src/library/tags_view.rs:470
 msgid "Custom"
 msgstr "Kustom"
 
@@ -7105,62 +7112,62 @@ msgstr "Alur kerja baru"
 msgid "Automate actions when photos are created or updated."
 msgstr "Otomatiskan tindakan saat foto dibuat atau diperbarui."
 
-#: src/library/workflows_view.rs:143
+#: src/library/workflows_view.rs:147
 msgid "Could Not Load Workflows"
 msgstr "Tidak Dapat Memuat Alur Kerja"
 
-#: src/library/workflows_view.rs:156
+#: src/library/workflows_view.rs:159
 msgid "No Workflows"
 msgstr "Tidak Ada Alur Kerja"
 
-#: src/library/workflows_view.rs:158
+#: src/library/workflows_view.rs:161
 msgid "Use + to create a workflow."
 msgstr "Gunakan + untuk membuat alur kerja."
 
-#: src/library/workflows_view.rs:180
+#: src/library/workflows_view.rs:183
 #, rust-format
 msgid "{n} step"
 msgid_plural "{n} steps"
 msgstr[0] "{n} langkah"
 
-#: src/library/workflows_view.rs:194 src/library/workflows_view.rs:309
+#: src/library/workflows_view.rs:197 src/library/workflows_view.rs:312
 #: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "Alur Kerja Tanpa Judul"
 
-#: src/library/workflows_view.rs:211
+#: src/library/workflows_view.rs:214
 msgid "Enable workflow"
 msgstr "Aktifkan alur kerja"
 
-#: src/library/workflows_view.rs:230
+#: src/library/workflows_view.rs:233
 msgid "Could Not Update Workflow"
 msgstr "Tidak Dapat Memperbarui Alur Kerja"
 
-#: src/library/workflows_view.rs:250
+#: src/library/workflows_view.rs:253
 msgid "Workflow options"
 msgstr "Opsi alur kerja"
 
-#: src/library/workflows_view.rs:260
+#: src/library/workflows_view.rs:263
 msgid "View Logs…"
 msgstr "Lihat Log…"
 
-#: src/library/workflows_view.rs:261
+#: src/library/workflows_view.rs:264
 msgid "Copy Share JSON"
 msgstr "Salin JSON Berbagi"
 
-#: src/library/workflows_view.rs:297
+#: src/library/workflows_view.rs:300
 msgid "Workflow JSON copied"
 msgstr "JSON alur kerja disalin"
 
-#: src/library/workflows_view.rs:299
+#: src/library/workflows_view.rs:302
 msgid "Could Not Export Workflow"
 msgstr "Tidak Dapat Mengekspor Alur Kerja"
 
-#: src/library/workflows_view.rs:314
+#: src/library/workflows_view.rs:317
 msgid "This workflow will stop running and be removed."
 msgstr "Alur kerja ini akan berhenti berjalan dan dihapus."
 
-#: src/library/workflows_view.rs:326
+#: src/library/workflows_view.rs:329
 msgid "Could Not Delete Workflow"
 msgstr "Tidak Dapat Menghapus Alur Kerja"
 

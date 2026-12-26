@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:20+0530\n"
+"POT-Creation-Date: 2026-12-27 00:34+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Italian\n"
@@ -128,7 +128,7 @@ msgstr "Immich non ha potuto accettare {subject}"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:360
+#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:362
 msgid "Unnamed"
 msgstr "Senza nome"
 
@@ -258,12 +258,12 @@ msgid "The server version request failed before completion"
 msgstr ""
 "La richiesta della versione del server non è riuscita prima del completamento"
 
-#: src/api_client/mod.rs:611
+#: src/api_client/mod.rs:611 src/library/masonry/canvas.rs:537
 #, fuzzy
 msgid "Offline Mode is enabled"
 msgstr "Solo offline"
 
-#: src/api_client/mod.rs:615
+#: src/api_client/mod.rs:615 src/library/masonry/canvas.rs:537
 msgid "No active connection"
 msgstr "Nessuna connessione attiva"
 
@@ -484,8 +484,8 @@ msgstr ""
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog.rs:160 src/library/people_view/bulk.rs:371
-#: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
-#: src/library/tags_view.rs:368 src/library/trash_view.rs:263
+#: src/library/shared_links_view.rs:381 src/library/sharing_view.rs:405
+#: src/library/tags_view.rs:369 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:132
 #: src/settings_window/wiring/library_wiring.rs:88
@@ -608,7 +608,7 @@ msgid "The secret is shown once after creation."
 msgstr "Il segreto viene mostrato una sola volta dopo la creazione."
 
 #: src/library/account/keys.rs:99 src/library/album_picker.rs:433
-#: src/library/album_wiring.rs:36 src/library/tags_view.rs:287
+#: src/library/album_wiring.rs:36 src/library/tags_view.rs:288
 #: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "Crea"
@@ -740,10 +740,10 @@ msgstr ""
 "L'operazione non può essere annullata."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:348
-#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:277
-#: src/library/shared_links_view.rs:377 src/library/tags_view.rs:202
-#: src/library/tags_view.rs:339 src/library/workflows_view.rs:315
+#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
+#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:284
+#: src/library/shared_links_view.rs:382 src/library/tags_view.rs:203
+#: src/library/tags_view.rs:340 src/library/workflows_view.rs:318
 msgid "Delete"
 msgstr "Elimina"
 
@@ -884,16 +884,16 @@ msgstr "Profilo"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:503
+#: src/library/map/location_dialog.rs:78 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
-#: src/library/tags_view.rs:369 src/library/workflows_view/editor.rs:196
+#: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:134
 msgid "Save"
 msgstr "Salva"
 
 #: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:502 src/library/people_view/bulk.rs:206
+#: src/library/people_view.rs:516 src/library/people_view/bulk.rs:206
 #: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "Nome"
@@ -1161,7 +1161,7 @@ msgstr "Totali libreria"
 #: src/library/admin/overview.rs:194 src/library/content_state.rs:119
 #: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:109 src/library/memories_view.rs:225
+#: src/library/memories.rs:109 src/library/memories_view.rs:232
 #: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
@@ -1684,8 +1684,8 @@ msgid "Album unpinned"
 msgstr "Album rimosso dai fissati"
 
 #: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:34
-#: src/library/people_view.rs:383 src/library/saved_searches.rs:77
-#: src/library/tags_view.rs:227
+#: src/library/people_view.rs:397 src/library/saved_searches.rs:77
+#: src/library/tags_view.rs:228
 msgid "Rename…"
 msgstr "Rinomina…"
 
@@ -1729,8 +1729,8 @@ msgid "Album name"
 msgstr "Nome dell'album"
 
 #: src/library/album_edit.rs:114 src/library/download.rs:400
-#: src/library/saved_searches.rs:159 src/library/tags_view.rs:200
-#: src/library/tags_view.rs:311
+#: src/library/saved_searches.rs:159 src/library/tags_view.rs:201
+#: src/library/tags_view.rs:312
 msgid "Rename"
 msgstr "Rinomina"
 
@@ -1961,7 +1961,7 @@ msgid "Shared with"
 msgstr "Condiviso con"
 
 #: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:95
-#: src/library/sharing_view.rs:295
+#: src/library/sharing_view.rs:296
 msgid "Find people by name or email"
 msgstr "Cerca persone per nome o email"
 
@@ -1998,7 +1998,7 @@ msgstr "Interrompi condivisione con questa persona"
 msgid "Could Not Remove Person"
 msgstr "Impossibile rimuovere la persona"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:392
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "Aggiungi"
@@ -2027,42 +2027,42 @@ msgstr "Scegli un nome per il nuovo album."
 msgid "Could not load albums: {err}"
 msgstr "Impossibile caricare gli album: {err}"
 
-#: src/library/albums_view.rs:388
+#: src/library/albums_view.rs:400
 msgid "Shared by you"
 msgstr "Condivisi da te"
 
-#: src/library/albums_view.rs:390
+#: src/library/albums_view.rs:402
 msgid "Your albums"
 msgstr "I tuoi album"
 
-#: src/library/albums_view.rs:393
+#: src/library/albums_view.rs:405
 msgid "Recent"
 msgstr "Recenti"
 
-#: src/library/albums_view.rs:395 src/library/albums_view/list.rs:166
+#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
 msgid "Shared with you"
 msgstr "Condivisi con te"
 
-#: src/library/albums_view.rs:427 src/settings_window/library.rs:310
+#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} album"
 msgstr[1] "{n} album"
 
-#: src/library/albums_view.rs:461
+#: src/library/albums_view.rs:473
 msgid "Couldn't Tell Which Albums Are Yours"
 msgstr "Impossibile determinare quali album ti appartengono"
 
-#: src/library/albums_view.rs:462
+#: src/library/albums_view.rs:474
 msgid "Your API key needs the 'user.read' permission."
 msgstr "La chiave API richiede il permesso 'user.read'."
 
-#: src/library/albums_view.rs:466
+#: src/library/albums_view.rs:478
 msgid "No Shared Albums"
 msgstr "Nessun album condiviso"
 
-#: src/library/albums_view.rs:467
+#: src/library/albums_view.rs:479
 msgid "Share one of your albums, or ask someone to share one with you."
 msgstr ""
 "Condividi uno dei tuoi album oppure chiedi a qualcuno di condividerne uno "
@@ -2115,12 +2115,12 @@ msgstr[0] "{n} elemento"
 msgstr[1] "{n} elementi"
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
-#: src/library/albums_view/menu.rs:140
-#: src/library/source_header/enrichment.rs:221
+#: src/library/albums_view/menu.rs:145
+#: src/library/source_header/enrichment.rs:223
 msgid "Make Available Offline"
 msgstr ""
 
-#: src/library/albums_view/menu.rs:32 src/library/people_view.rs:412
+#: src/library/albums_view/menu.rs:32 src/library/people_view.rs:426
 #: src/library/people_view/bulk.rs:69
 msgid "Share…"
 msgstr "Condividi…"
@@ -2130,18 +2130,18 @@ msgid "Create Share Link…"
 msgstr "Crea collegamento di condivisione…"
 
 #: src/library/albums_view/menu.rs:39 src/library/albums_view/menu.rs:49
-#: src/library/context_menu.rs:161 src/library/shared_links_view.rs:431
+#: src/library/context_menu.rs:161 src/library/shared_links_view.rs:436
 #: src/library/shortcuts_dialog.rs:139
 msgid "Download"
 msgstr "Scarica"
 
 #: src/library/albums_view/menu.rs:50
-#: src/library/source_header/enrichment.rs:334
+#: src/library/source_header/enrichment.rs:336
 msgid "Leave Album…"
 msgstr "Abbandona album…"
 
-#: src/library/albums_view/menu.rs:77 src/library/albums_view/menu.rs:139
-#: src/library/source_header/enrichment.rs:219
+#: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
+#: src/library/source_header/enrichment.rs:221
 #, fuzzy
 msgid "Remove Offline Copy"
 msgstr "Solo offline"
@@ -2198,7 +2198,7 @@ msgstr "Data dello scatto"
 msgid "Pick date and time"
 msgstr "Scegli data e ora"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:277
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:291
 msgid "Favorite"
 msgstr "Preferito"
 
@@ -2807,16 +2807,16 @@ msgstr "Imposta posizione…"
 msgid "Move to Trash"
 msgstr "Sposta nel cestino"
 
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:230
-#: src/library/tags_view.rs:243 src/library/workflows_view.rs:264
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:235
+#: src/library/tags_view.rs:244 src/library/workflows_view.rs:267
 msgid "Delete…"
 msgstr "Elimina…"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:391
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:405
 msgid "Remove from Favorites"
 msgstr "Rimuovi dai preferiti"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:393
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:407
 msgid "Add to Favorites"
 msgstr "Aggiungi ai preferiti"
 
@@ -2828,7 +2828,7 @@ msgstr "Ripristina"
 msgid "Delete Permanently"
 msgstr "Elimina definitivamente"
 
-#: src/library/context_menu/menu.rs:62
+#: src/library/context_menu/menu.rs:83
 msgid "Photo Actions"
 msgstr "Azioni foto"
 
@@ -3005,70 +3005,54 @@ msgstr ""
 msgid "Tap a photo to keep it or trash it."
 msgstr "Tocca una foto per conservarla o cestinarla."
 
-#: src/library/duplicates_view.rs:226
+#: src/library/duplicates_view.rs:236
 msgid "Could Not Load Duplicates"
 msgstr "Impossibile caricare i duplicati"
 
-#: src/library/duplicates_view.rs:228 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:140 src/library/people_view.rs:173
-#: src/library/shared_links_view.rs:107 src/library/sharing_view.rs:108
-#: src/library/sharing_view.rs:200 src/library/tags_view.rs:78
-#: src/library/workflows_view.rs:145 src/library/workflows_view.rs:233
-#: src/library/workflows_view.rs:328 src/library/workflows_view/editor.rs:387
-#, rust-format
-msgid ""
-"{err}\n"
-"\n"
-"Your API key needs the '{permission}' permission."
-msgstr ""
-"{err}\n"
-"\n"
-"La chiave API richiede il permesso '{permission}'."
-
-#: src/library/duplicates_view.rs:275
+#: src/library/duplicates_view.rs:285
 #, rust-format
 msgid "Group {n} of {total}"
 msgstr "Gruppo {n} di {total}"
 
-#: src/library/duplicates_view.rs:294
+#: src/library/duplicates_view.rs:304
 #, rust-format
 msgid "Trash {n} Photo"
 msgid_plural "Trash {n} Photos"
 msgstr[0] "Cestina {n} foto"
 msgstr[1] "Cestina {n} foto"
 
-#: src/library/duplicates_view.rs:296
+#: src/library/duplicates_view.rs:306
 #, rust-format
 msgid "Delete {n} Photo"
 msgid_plural "Delete {n} Photos"
 msgstr[0] "Elimina {n} foto"
 msgstr[1] "Elimina {n} foto"
 
-#: src/library/duplicates_view.rs:337
+#: src/library/duplicates_view.rs:347
 #, rust-format
 msgid "Delete {n} photo permanently?"
 msgid_plural "Delete {n} photos permanently?"
 msgstr[0] "Eliminare definitivamente {n} foto?"
 msgstr[1] "Eliminare definitivamente {n} foto?"
 
-#: src/library/duplicates_view.rs:347
+#: src/library/duplicates_view.rs:357
 msgid "Trash is turned off on this server, so this can't be undone."
 msgstr ""
 "Il cestino è disabilitato su questo server, quindi l'operazione non può "
 "essere annullata."
 
-#: src/library/duplicates_view.rs:366
+#: src/library/duplicates_view.rs:376
 #, rust-format
 msgid "Kept {kept}, trashed {n}"
 msgid_plural "Kept {kept}, trashed {n}"
 msgstr[0] "Conservate {kept}, cestinata {n}"
 msgstr[1] "Conservate {kept}, cestinate {n}"
 
-#: src/library/duplicates_view.rs:388
+#: src/library/duplicates_view.rs:398
 msgid "Marked as not duplicates"
 msgstr "Contrassegnati come non duplicati"
 
-#: src/library/duplicates_view.rs:418
+#: src/library/duplicates_view.rs:428
 msgid "Couldn't update the duplicates"
 msgstr "Impossibile aggiornare i duplicati"
 
@@ -3164,11 +3148,11 @@ msgid "Less"
 msgstr "Meno"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:367
-#: src/library/shared_links_view.rs:176
-#: src/library/source_header/enrichment.rs:340
-#: src/library/source_header/enrichment.rs:374
-#: src/library/source_header/enrichment.rs:433
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:381
+#: src/library/shared_links_view.rs:181
+#: src/library/source_header/enrichment.rs:342
+#: src/library/source_header/enrichment.rs:376
+#: src/library/source_header/enrichment.rs:435
 msgid "More"
 msgstr "Più"
 
@@ -3318,7 +3302,7 @@ msgstr "Aggiungi ai preferiti (F)"
 msgid "Couldn't update the favorite"
 msgstr "Impossibile aggiornare i preferiti"
 
-#: src/library/folders_view.rs:69
+#: src/library/folders_view.rs:71
 msgid "Could Not Load Folders"
 msgstr "Impossibile caricare le cartelle"
 
@@ -3359,7 +3343,7 @@ msgid_plural "{n} folders"
 msgstr[0] "{n} cartella"
 msgstr[1] "{n} cartelle"
 
-#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:181
+#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:182
 #, rust-format
 msgid "Open {name}"
 msgstr "Apri {name}"
@@ -3880,7 +3864,7 @@ msgstr "Impossibile scaricare il file"
 msgid "Delete file"
 msgstr "Elimina file"
 
-#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:313
+#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:316
 #, rust-format
 msgid "Delete {name}?"
 msgstr "Eliminare {name}?"
@@ -4007,7 +3991,7 @@ msgstr "Guardati attorno (P)"
 msgid "No one is tagged yet."
 msgstr "Nessuna persona è stata ancora etichettata."
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:313
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:327
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "Mostra foto di {name}"
@@ -4598,52 +4582,52 @@ msgstr "Impossibile modificare il ricordo"
 msgid "Saved"
 msgstr "Salvati"
 
-#: src/library/memories_view.rs:138
+#: src/library/memories_view.rs:147
 msgid "Could Not Load Memories"
 msgstr "Impossibile caricare i ricordi"
 
-#: src/library/memories_view.rs:160
+#: src/library/memories_view.rs:167
 msgid "No Saved Memories"
 msgstr "Nessun ricordo salvato"
 
-#: src/library/memories_view.rs:161
+#: src/library/memories_view.rs:168
 msgid "Save a memory to keep it easy to revisit."
 msgstr "Salva un ricordo per rivederlo facilmente."
 
-#: src/library/memories_view.rs:165
+#: src/library/memories_view.rs:172
 msgid "No Memories"
 msgstr "Nessun ricordo"
 
-#: src/library/memories_view.rs:166
+#: src/library/memories_view.rs:173
 msgid "Memories appear here once Immich generates them."
 msgstr "I ricordi appaiono qui quando Immich li genera."
 
-#: src/library/memories_view.rs:243
+#: src/library/memories_view.rs:250
 msgid "Unsave memory"
 msgstr "Rimuovi dai ricordi salvati"
 
-#: src/library/memories_view.rs:245
+#: src/library/memories_view.rs:252
 msgid "Save memory"
 msgstr "Salva ricordo"
 
-#: src/library/memories_view.rs:262
+#: src/library/memories_view.rs:269
 msgid "Delete memory"
 msgstr "Elimina ricordo"
 
-#: src/library/memories_view.rs:275
+#: src/library/memories_view.rs:282
 #, rust-format
 msgid "Delete “{title}”?"
 msgstr "Eliminare «{title}»?"
 
-#: src/library/memories_view.rs:276
+#: src/library/memories_view.rs:283
 msgid "Your photos stay in your library."
 msgstr "Le tue foto restano nella libreria."
 
-#: src/library/memories_view.rs:288
+#: src/library/memories_view.rs:295
 msgid "Couldn't update memory"
 msgstr "Impossibile aggiornare il ricordo"
 
-#: src/library/memories_view.rs:298
+#: src/library/memories_view.rs:305
 msgid "Couldn't delete memory"
 msgstr "Impossibile eliminare il ricordo"
 
@@ -4735,6 +4719,29 @@ msgstr ""
 msgid "Offline sync incomplete"
 msgstr "Sincronizzazione completata"
 
+#: src/library/offline_ui.rs:235
+msgid "Unavailable Offline"
+msgstr ""
+
+#: src/library/offline_ui.rs:237
+#, fuzzy
+msgid ""
+"Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr "Riconnettersi al server Immich prima di aggiornare gli album."
+
+#: src/library/offline_ui.rs:247 src/library/sharing_view.rs:201
+#: src/library/workflows_view.rs:236 src/library/workflows_view.rs:331
+#: src/library/workflows_view/editor.rs:387
+#, rust-format
+msgid ""
+"{err}\n"
+"\n"
+"Your API key needs the '{permission}' permission."
+msgstr ""
+"{err}\n"
+"\n"
+"La chiave API richiede il permesso '{permission}'."
+
 #: src/library/people_share_dialog.rs:60
 #, rust-format
 msgid "Share {name}"
@@ -4772,7 +4779,7 @@ msgstr "Attualmente condiviso con"
 msgid "Loading users…"
 msgstr "Caricamento utenti…"
 
-#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:405
+#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:406
 msgid "Share"
 msgstr "Condividi"
 
@@ -4796,8 +4803,8 @@ msgstr ""
 "Nessun altro utente trovato. Elencare gli utenti richiede il permesso "
 "'user.read'."
 
-#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:207
-#: src/library/sharing_view.rs:347
+#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
+#: src/library/sharing_view.rs:348
 msgid "No one matches your search."
 msgstr "Nessuna corrispondenza con la ricerca."
 
@@ -4826,57 +4833,57 @@ msgstr "Nascondi persone senza nome"
 msgid "Show unnamed people"
 msgstr "Mostra persone senza nome"
 
-#: src/library/people_view.rs:171 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:185 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "Impossibile caricare le persone"
 
-#: src/library/people_view.rs:201
+#: src/library/people_view.rs:215
 msgid "No People"
 msgstr "Nessuna persona"
 
-#: src/library/people_view.rs:202
+#: src/library/people_view.rs:216
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr ""
 "Le persone appariranno qui quando Immich avrà riconosciuto i volti nelle tue "
 "foto."
 
-#: src/library/people_view.rs:206 src/library/places_view.rs:271
+#: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
 msgstr "Nessun risultato"
 
-#: src/library/people_view.rs:381
+#: src/library/people_view.rs:395
 msgid "Add Name…"
 msgstr "Aggiungi nome…"
 
-#: src/library/people_view.rs:386 src/library/people_view/bulk.rs:72
+#: src/library/people_view.rs:400 src/library/people_view/bulk.rs:72
 msgid "Unhide"
 msgstr "Mostra"
 
-#: src/library/people_view.rs:388 src/library/people_view/bulk.rs:71
+#: src/library/people_view.rs:402 src/library/people_view/bulk.rs:71
 msgid "Hide"
 msgstr "Nascondi"
 
-#: src/library/people_view.rs:400
+#: src/library/people_view.rs:414
 msgid "Set Birthday…"
 msgstr "Imposta data di nascita…"
 
-#: src/library/people_view.rs:407
+#: src/library/people_view.rs:421
 msgid "Merge People…"
 msgstr "Unisci persone…"
 
-#: src/library/people_view.rs:449
+#: src/library/people_view.rs:463
 msgid "Could Not Update Person"
 msgstr "Impossibile aggiornare la persona"
 
-#: src/library/people_view.rs:496
+#: src/library/people_view.rs:510
 msgid "Add Name"
 msgstr "Aggiungi nome"
 
-#: src/library/people_view.rs:498
+#: src/library/people_view.rs:512
 msgid "Rename Person"
 msgstr "Rinomina persona"
 
-#: src/library/people_view.rs:500
+#: src/library/people_view.rs:514
 msgid "This name is used in search and on the People page."
 msgstr "Questo nome viene usato nella ricerca e nella pagina Persone."
 
@@ -5071,26 +5078,26 @@ msgstr "Z – A"
 msgid "Sort places"
 msgstr "Ordina luoghi"
 
-#: src/library/places_view.rs:210
+#: src/library/places_view.rs:222
 msgid "Could Not Load Places"
 msgstr "Impossibile caricare i luoghi"
 
-#: src/library/places_view.rs:225
+#: src/library/places_view.rs:240
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} luogo"
 msgstr[1] "{n} luoghi"
 
-#: src/library/places_view.rs:266
+#: src/library/places_view.rs:281
 msgid "No Places"
 msgstr "Nessun luogo"
 
-#: src/library/places_view.rs:267
+#: src/library/places_view.rs:282
 msgid "Photos with location data appear here grouped by city."
 msgstr "Le foto con dati di posizione appaiono qui raggruppate per città."
 
-#: src/library/places_view.rs:272
+#: src/library/places_view.rs:287
 msgid "No places match your filter."
 msgstr "Nessun luogo corrisponde al filtro."
 
@@ -5214,7 +5221,7 @@ msgid "Timeline"
 msgstr "Cronologia"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:369
+#: src/library/source_header/enrichment.rs:371
 msgid "Hidden"
 msgstr "Nascosto"
 
@@ -5502,7 +5509,7 @@ msgid "Could Not Save Share Link"
 msgstr "Impossibile salvare il collegamento di condivisione"
 
 #: src/library/shared_link_dialog.rs:271 src/library/shared_link_photos.rs:343
-#: src/library/shared_links_view.rs:340
+#: src/library/shared_links_view.rs:345
 msgid "Couldn't copy the link"
 msgstr "Impossibile copiare il collegamento"
 
@@ -5543,7 +5550,7 @@ msgstr "Impossibile rimuoverle: {err}"
 msgid "Couldn't load your links"
 msgstr "Impossibile caricare i collegamenti"
 
-#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:400
+#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:405
 msgid "Individual share"
 msgstr "Condivisione individuale"
 
@@ -5596,7 +5603,7 @@ msgstr "Impossibile generare il codice QR"
 msgid "The link is too long for a QR code."
 msgstr "Il collegamento è troppo lungo per un codice QR."
 
-#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:200
+#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:205
 msgid "QR Code"
 msgstr "Codice QR"
 
@@ -5620,63 +5627,63 @@ msgstr ""
 "Creane uno dal menu contestuale di un album o di una foto, oppure da una "
 "selezione."
 
-#: src/library/shared_links_view.rs:105
+#: src/library/shared_links_view.rs:112
 msgid "Could Not Load Shared Links"
 msgstr "Impossibile caricare i collegamenti condivisi"
 
-#: src/library/shared_links_view.rs:208
+#: src/library/shared_links_view.rs:213
 msgid "Photos…"
 msgstr "Foto…"
 
-#: src/library/shared_links_view.rs:223 src/library/workflows_view.rs:257
+#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:260
 msgid "Edit…"
 msgstr "Modifica…"
 
-#: src/library/shared_links_view.rs:319
+#: src/library/shared_links_view.rs:324
 msgid "Show QR code"
 msgstr "Mostra codice QR"
 
-#: src/library/shared_links_view.rs:330
+#: src/library/shared_links_view.rs:335
 msgid "Copy link"
 msgstr "Copia collegamento"
 
-#: src/library/shared_links_view.rs:371
+#: src/library/shared_links_view.rs:376
 msgid "Delete this link?"
 msgstr "Eliminare questo collegamento?"
 
-#: src/library/shared_links_view.rs:373
+#: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
 msgstr ""
 "Chiunque lo stia utilizzando ne perderà l'accesso. L'azione non può essere "
 "annullata."
 
-#: src/library/shared_links_view.rs:389
+#: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
 msgstr "Impossibile eliminare il collegamento"
 
-#: src/library/shared_links_view.rs:420
+#: src/library/shared_links_view.rs:425
 msgid "Expired"
 msgstr "Scaduto"
 
-#: src/library/shared_links_view.rs:423
+#: src/library/shared_links_view.rs:428
 #, rust-format
 msgid "Expires {date}"
 msgstr "Scade il {date}"
 
-#: src/library/shared_links_view.rs:424
+#: src/library/shared_links_view.rs:429
 msgid "Never expires"
 msgstr "Nessuna scadenza"
 
-#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:153
+#: src/library/shared_links_view.rs:435 src/library/staging_view.rs:153
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "Carica"
 
-#: src/library/shared_links_view.rs:432
+#: src/library/shared_links_view.rs:437
 msgid "Exif"
 msgstr "EXIF"
 
-#: src/library/shared_links_view.rs:433
+#: src/library/shared_links_view.rs:438
 msgid "Password"
 msgstr "Password"
 
@@ -5704,67 +5711,67 @@ msgstr ""
 "Persone che ti hanno aggiunto come partner. Attiva l'opzione per "
 "visualizzare le loro foto in Foto."
 
-#: src/library/sharing_view.rs:106
+#: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
 msgstr "Impossibile caricare i partner"
 
-#: src/library/sharing_view.rs:129
+#: src/library/sharing_view.rs:130
 msgid "Use + to share your library with someone."
 msgstr "Usa + per condividere la tua raccolta con qualcuno."
 
-#: src/library/sharing_view.rs:139
+#: src/library/sharing_view.rs:140
 msgid "No one is sharing with you."
 msgstr "Nessuno sta condividendo con te."
 
-#: src/library/sharing_view.rs:185
+#: src/library/sharing_view.rs:186
 msgid "Show in Photos"
 msgstr "Mostra in Foto"
 
-#: src/library/sharing_view.rs:198
+#: src/library/sharing_view.rs:199
 msgid "Could Not Change Partner"
 msgstr "Impossibile modificare il partner"
 
-#: src/library/sharing_view.rs:223
+#: src/library/sharing_view.rs:224
 msgid "Stop sharing"
 msgstr "Interrompi condivisione"
 
-#: src/library/sharing_view.rs:237
+#: src/library/sharing_view.rs:238
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "Interrompere la condivisione con {name}?"
 
-#: src/library/sharing_view.rs:240
+#: src/library/sharing_view.rs:241
 msgid "They'll no longer see your photos and videos."
 msgstr "Non potrà più vedere le tue foto e i tuoi video."
 
-#: src/library/sharing_view.rs:241
+#: src/library/sharing_view.rs:242
 msgid "Stop Sharing"
 msgstr "Interrompi condivisione"
 
-#: src/library/sharing_view.rs:245
+#: src/library/sharing_view.rs:246
 msgid "Could Not Remove Partner"
 msgstr "Impossibile rimuovere il partner"
 
-#: src/library/sharing_view.rs:303
+#: src/library/sharing_view.rs:304
 msgid "Loading people…"
 msgstr "Caricamento persone…"
 
-#: src/library/sharing_view.rs:345
+#: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
 msgstr ""
 "Nessun'altra persona trovata. L'elenco delle persone richiede il permesso "
 "'user.read'."
 
-#: src/library/sharing_view.rs:378
+#: src/library/sharing_view.rs:379
 msgid "Add Partner"
 msgstr "Aggiungi partner"
 
-#: src/library/sharing_view.rs:401
+#: src/library/sharing_view.rs:402
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "Condividere la raccolta con {name}?"
 
-#: src/library/sharing_view.rs:402
+#: src/library/sharing_view.rs:403
 msgid ""
 "They'll be able to see all your photos and videos. You can stop sharing at "
 "any time."
@@ -5772,7 +5779,7 @@ msgstr ""
 "Potrà visualizzare tutte le tue foto e i tuoi video. Puoi interrompere la "
 "condivisione in qualsiasi momento."
 
-#: src/library/sharing_view.rs:412
+#: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
 msgstr "Impossibile aggiungere il partner"
 
@@ -6471,31 +6478,31 @@ msgstr "Griglia completa"
 msgid "Show on Map"
 msgstr "Mostra sulla mappa"
 
-#: src/library/source_header/enrichment.rs:241
+#: src/library/source_header/enrichment.rs:243
 msgid "Share album"
 msgstr "Condividi album"
 
-#: src/library/source_header/enrichment.rs:257
+#: src/library/source_header/enrichment.rs:259
 msgid "Download album"
 msgstr "Scarica album"
 
-#: src/library/source_header/enrichment.rs:276
+#: src/library/source_header/enrichment.rs:278
 msgid "Create share link"
 msgstr "Crea collegamento di condivisione"
 
-#: src/library/source_header/enrichment.rs:296
+#: src/library/source_header/enrichment.rs:298
 msgid "Search in album"
 msgstr "Cerca nell'album"
 
-#: src/library/source_header/enrichment.rs:391
+#: src/library/source_header/enrichment.rs:393
 msgid "Remove from favorites"
 msgstr "Rimuovi dai preferiti"
 
-#: src/library/source_header/enrichment.rs:393
+#: src/library/source_header/enrichment.rs:395
 msgid "Add to favorites"
 msgstr "Aggiungi ai preferiti"
 
-#: src/library/source_header/enrichment.rs:412
+#: src/library/source_header/enrichment.rs:414
 #, rust-format
 msgid "In {path}"
 msgstr "In {path}"
@@ -6513,12 +6520,12 @@ msgstr "Carica nella libreria"
 msgid "Search is unavailable while offline."
 msgstr ""
 
-#: src/library/source_loading.rs:273
+#: src/library/source_loading.rs:274
 msgid ""
 "Not available offline. Open while online or make album available offline."
 msgstr ""
 
-#: src/library/source_loading.rs:512
+#: src/library/source_loading.rs:514
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "Impossibile caricare gli elementi della libreria: {err}"
@@ -6632,115 +6639,115 @@ msgstr[0] ""
 msgstr[1] ""
 "{n} file in coda, {skipped} ignorati (errori di hash o di percorso)."
 
-#: src/library/tags_view.rs:39 src/library/tags_view.rs:283
+#: src/library/tags_view.rs:39 src/library/tags_view.rs:284
 msgid "New Tag"
 msgstr "Nuovo tag"
 
-#: src/library/tags_view.rs:76
+#: src/library/tags_view.rs:79
 msgid "Could Not Load Tags"
 msgstr "Impossibile caricare i tag"
 
-#: src/library/tags_view.rs:102
+#: src/library/tags_view.rs:103
 msgid "All Tags"
 msgstr "Tutti i tag"
 
-#: src/library/tags_view.rs:120
+#: src/library/tags_view.rs:121
 msgid "No Tags"
 msgstr "Nessun tag"
 
-#: src/library/tags_view.rs:121
+#: src/library/tags_view.rs:122
 msgid ""
 "Create a tag with New Tag, or tag photos from the lightbox details pane."
 msgstr ""
 "Crea un tag con «Nuovo tag», oppure applica tag alle foto dal riquadro "
 "dettagli del visualizzatore."
 
-#: src/library/tags_view.rs:124
+#: src/library/tags_view.rs:125
 msgid "No Tags Inside"
 msgstr "Nessun tag all'interno"
 
-#: src/library/tags_view.rs:125
+#: src/library/tags_view.rs:126
 msgid "Use New Tag to add one here."
 msgstr "Usa «Nuovo tag» per aggiungerne uno qui."
 
-#: src/library/tags_view.rs:143
+#: src/library/tags_view.rs:144
 #, rust-format
 msgid "Show photos tagged {value}"
 msgstr "Mostra le foto con tag {value}"
 
-#: src/library/tags_view.rs:149
+#: src/library/tags_view.rs:150
 #, rust-format
 msgid "{n} tag inside"
 msgid_plural "{n} tags inside"
 msgstr[0] "{n} tag all'interno"
 msgstr[1] "{n} tag all'interno"
 
-#: src/library/tags_view.rs:201
+#: src/library/tags_view.rs:202
 msgid "Change color"
 msgstr "Cambia colore"
 
-#: src/library/tags_view.rs:235
+#: src/library/tags_view.rs:236
 msgid "Change Color…"
 msgstr "Cambia colore…"
 
-#: src/library/tags_view.rs:274
+#: src/library/tags_view.rs:275
 #, rust-format
 msgid "The tag is created inside {parent}."
 msgstr "Il tag viene creato all'interno di {parent}."
 
-#: src/library/tags_view.rs:286 src/library/tags_view.rs:310
+#: src/library/tags_view.rs:287 src/library/tags_view.rs:311
 msgid "Tag name"
 msgstr "Nome del tag"
 
-#: src/library/tags_view.rs:295
+#: src/library/tags_view.rs:296
 msgid "Could Not Create Tag"
 msgstr "Impossibile creare il tag"
 
-#: src/library/tags_view.rs:307
+#: src/library/tags_view.rs:308
 msgid "Rename Tag"
 msgstr "Rinomina tag"
 
-#: src/library/tags_view.rs:308
+#: src/library/tags_view.rs:309
 msgid "Photos keep the tag under its new name."
 msgstr "Le foto mantengono il tag con il nuovo nome."
 
-#: src/library/tags_view.rs:317
+#: src/library/tags_view.rs:318
 msgid "Couldn't rename the tag"
 msgstr "Impossibile rinominare il tag"
 
-#: src/library/tags_view.rs:323
+#: src/library/tags_view.rs:324
 msgid "Could Not Rename Tag"
 msgstr "Impossibile rinominare il tag"
 
-#: src/library/tags_view.rs:335
+#: src/library/tags_view.rs:336
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "Eliminare “{name}”?"
 
-#: src/library/tags_view.rs:338
+#: src/library/tags_view.rs:339
 msgid "The tag is removed from every photo. This can't be undone."
 msgstr ""
 "Il tag verrà rimosso da tutte le foto. Questa operazione non può essere "
 "annullata."
 
-#: src/library/tags_view.rs:343
+#: src/library/tags_view.rs:344
 msgid "Could Not Delete Tag"
 msgstr "Impossibile eliminare il tag"
 
-#: src/library/tags_view.rs:364
+#: src/library/tags_view.rs:365
 #, rust-format
 msgid "Color for “{name}”"
 msgstr "Colore per “{name}”"
 
-#: src/library/tags_view.rs:390
+#: src/library/tags_view.rs:391
 msgid "Could Not Change Color"
 msgstr "Impossibile cambiare colore"
 
-#: src/library/tags_view.rs:447
+#: src/library/tags_view.rs:448
 msgid "Custom color"
 msgstr "Colore personalizzato"
 
-#: src/library/tags_view.rs:469
+#: src/library/tags_view.rs:470
 msgid "Custom"
 msgstr "Personalizzato"
 
@@ -7229,63 +7236,63 @@ msgstr "Nuovo flusso"
 msgid "Automate actions when photos are created or updated."
 msgstr "Automatizza azioni quando le foto vengono create o aggiornate."
 
-#: src/library/workflows_view.rs:143
+#: src/library/workflows_view.rs:147
 msgid "Could Not Load Workflows"
 msgstr "Impossibile caricare i flussi"
 
-#: src/library/workflows_view.rs:156
+#: src/library/workflows_view.rs:159
 msgid "No Workflows"
 msgstr "Nessun flusso di lavoro"
 
-#: src/library/workflows_view.rs:158
+#: src/library/workflows_view.rs:161
 msgid "Use + to create a workflow."
 msgstr "Usa + per creare un flusso di lavoro."
 
-#: src/library/workflows_view.rs:180
+#: src/library/workflows_view.rs:183
 #, rust-format
 msgid "{n} step"
 msgid_plural "{n} steps"
 msgstr[0] "{n} passaggio"
 msgstr[1] "{n} passaggi"
 
-#: src/library/workflows_view.rs:194 src/library/workflows_view.rs:309
+#: src/library/workflows_view.rs:197 src/library/workflows_view.rs:312
 #: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "Flusso senza titolo"
 
-#: src/library/workflows_view.rs:211
+#: src/library/workflows_view.rs:214
 msgid "Enable workflow"
 msgstr "Abilita flusso"
 
-#: src/library/workflows_view.rs:230
+#: src/library/workflows_view.rs:233
 msgid "Could Not Update Workflow"
 msgstr "Impossibile aggiornare il flusso"
 
-#: src/library/workflows_view.rs:250
+#: src/library/workflows_view.rs:253
 msgid "Workflow options"
 msgstr "Opzioni flusso"
 
-#: src/library/workflows_view.rs:260
+#: src/library/workflows_view.rs:263
 msgid "View Logs…"
 msgstr "Visualizza registri…"
 
-#: src/library/workflows_view.rs:261
+#: src/library/workflows_view.rs:264
 msgid "Copy Share JSON"
 msgstr "Copia JSON condivisione"
 
-#: src/library/workflows_view.rs:297
+#: src/library/workflows_view.rs:300
 msgid "Workflow JSON copied"
 msgstr "JSON flusso copiato"
 
-#: src/library/workflows_view.rs:299
+#: src/library/workflows_view.rs:302
 msgid "Could Not Export Workflow"
 msgstr "Impossibile esportare il flusso"
 
-#: src/library/workflows_view.rs:314
+#: src/library/workflows_view.rs:317
 msgid "This workflow will stop running and be removed."
 msgstr "Questo flusso smetterà di essere eseguito e sarà rimosso."
 
-#: src/library/workflows_view.rs:326
+#: src/library/workflows_view.rs:329
 msgid "Could Not Delete Workflow"
 msgstr "Impossibile eliminare il flusso"
 

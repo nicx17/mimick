@@ -26,7 +26,7 @@ mod manage;
 mod menu;
 
 use manage::append_manage_buttons;
-pub(super) use menu::Menu;
+pub(super) use menu::{Menu, attach_popover};
 
 /// What the view that opened the menu does after its asset is trashed or edited.
 pub(super) struct AssetMenuHooks {

@@ -228,3 +228,39 @@ pub(super) fn album_offline_detail(
         OfflineAlbumStatus::NotPinned => None,
     }
 }
+
+/// Fill an empty-state `StatusPage` for a view that requires a server connection.
+pub(super) fn show_offline_status(status: &adw::StatusPage) {
+    status.set_icon_name(Some("network-offline-symbolic"));
+    status.set_title(&gettext("Unavailable Offline"));
+    status.set_description(Some(&gettext(
+        "Connect to the Immich server or turn off Offline Mode to view this page.",
+    )));
+    status.set_visible(true);
+}
+
+/// Format a page-load error, adding the API-key permission hint only on HTTP 401/403.
+pub(super) fn format_page_error(err: &str, permission: Option<&str>) -> String {
+    let is_auth = err.contains("HTTP 401") || err.contains("HTTP 403");
+    match permission.filter(|_| is_auth) {
+        Some(perm) => fill(
+            gettext("{err}\n\nYour API key needs the '{permission}' permission."),
+            &[("err", err), ("permission", perm)],
+        ),
+        None => err.to_string(),
+    }
+}
+
+/// Report a page-load error as an alert dialog when online; stay silent when offline.
+pub(super) fn show_page_load_error(
+    ui: &LibraryWindowUi,
+    heading: &str,
+    err: &str,
+    permission: Option<&str>,
+) {
+    if ui.ctx.offline.is_offline() {
+        return;
+    }
+    let body = format_page_error(err, permission);
+    super::context_menu::show_alert_dialog(ui, heading, &body);
+}

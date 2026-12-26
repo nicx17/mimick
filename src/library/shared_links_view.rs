@@ -97,16 +97,21 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
 }
 
 fn reload(ui: Rc<LibraryWindowUi>) {
+    if ui.ctx.offline.is_offline() {
+        if ui.shared_links.links.borrow().is_empty() {
+            ui.shared_links.list.set_visible(false);
+            super::offline_ui::show_offline_status(&ui.shared_links.empty);
+        }
+        return;
+    }
     glib::MainContext::default().spawn_local(async move {
         match ui.ctx.api_client.fetch_shared_links().await {
             Ok(links) => render(&ui, links),
-            Err(err) => show_alert_dialog(
+            Err(err) => super::offline_ui::show_page_load_error(
                 &ui,
                 &gettext("Could Not Load Shared Links"),
-                &fill(
-                    gettext("{err}\n\nYour API key needs the '{permission}' permission."),
-                    &[("err", &err.to_string()), ("permission", "sharedLink.read")],
-                ),
+                &err,
+                Some("sharedLink.read"),
             ),
         }
     });
