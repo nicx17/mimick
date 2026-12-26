@@ -5,7 +5,6 @@
 //! explore dashboard, album grids, lightbox, sidebar, and thumbnail
 //! caching independently.
 
-use gettextrs::gettext;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
@@ -111,7 +110,7 @@ use content_state::{
     build_loading_view, build_status_view, immich_checksum_to_hex, sync_content_state,
     update_footer, update_transfer_ui,
 };
-use drop_target::{connect_drop_target, handle_album_drop_upload, show_unsupported_drop_toast};
+use drop_target::{build_drop_overlay, connect_drop_target, setup_album_drop_target};
 use source_loading::{
     apply_source_ui_state, load_albums, load_explore_landing, load_pages, load_source_page,
     load_status,
@@ -357,6 +356,7 @@ fn install_close_handler(ui: &Rc<LibraryWindowUi>, window: &libadwaita::Applicat
 }
 
 fn release_window_state(ui: &LibraryWindowUi) {
+    admin::on_leave(ui);
     *ui.grid.context_menu_handler.borrow_mut() = None;
     ui.grid.canvas.clear_for_close();
     ui.grid.model.reset_with_objects(Vec::new());
@@ -444,58 +444,6 @@ fn bootstrap_window(ui: Rc<LibraryWindowUi>) {
     navigation::restore(&ui);
 }
 
-/// Build a drop overlay widget and wrap `content` in a `gtk::Overlay`.
-///
-/// Returns the overlay wrapper (to be used as the content widget) and the
-/// revealer handle for toggling visibility from the `DropTarget` handlers.
-fn build_drop_overlay(content: gtk::Box) -> (gtk::Overlay, gtk::Revealer) {
-    let drop_icon = gtk::Image::builder()
-        .icon_name("document-send-symbolic")
-        .pixel_size(48)
-        .halign(gtk::Align::Center)
-        .build();
-    let drop_label = gtk::Label::builder()
-        .label(gettext("Drop files to upload"))
-        .halign(gtk::Align::Center)
-        .build();
-    // Inner box centers the icon+label; outer box provides the full-window tint.
-    let inner = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(12)
-        .halign(gtk::Align::Center)
-        .valign(gtk::Align::Center)
-        .vexpand(true)
-        .build();
-    inner.append(&drop_icon);
-    inner.append(&drop_label);
-
-    let drop_box = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .halign(gtk::Align::Fill)
-        .valign(gtk::Align::Fill)
-        .vexpand(true)
-        .hexpand(true)
-        .css_classes(["mimick-drop-overlay"])
-        .build();
-    drop_box.append(&inner);
-
-    let revealer = gtk::Revealer::builder()
-        .transition_type(gtk::RevealerTransitionType::Crossfade)
-        .transition_duration(180)
-        .reveal_child(false)
-        .can_target(false)
-        .vexpand(true)
-        .hexpand(true)
-        .child(&drop_box)
-        .build();
-
-    let overlay = gtk::Overlay::builder().build();
-    overlay.set_child(Some(&content));
-    overlay.add_overlay(&revealer);
-
-    (overlay, revealer)
-}
-
 /// Wire the lightweight filter entries embedded in Albums and Explore views.
 fn stop_timers_on_close(window: &libadwaita::ApplicationWindow, timers: Vec<glib::SourceId>) {
     let timers = RefCell::new(timers);
@@ -524,8 +472,10 @@ fn spawn_server_ping_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
                     state.status.stats.is_none() || state.status.about.is_none()
                 };
                 if missing_stats {
-                    let stats = ui_for_tick.ctx.api_client.fetch_server_stats().await.ok();
-                    let about = ui_for_tick.ctx.api_client.fetch_server_about().await.ok();
+                    let api = &ui_for_tick.ctx.api_client;
+                    let (stats, about) =
+                        tokio::join!(api.fetch_server_stats(), api.fetch_server_about());
+                    let (stats, about) = (stats.ok(), about.ok());
                     if stats.is_some() || about.is_some() {
                         let mut state = ui_for_tick.ctx.library_state.lock();
                         state.set_status(stats, about);
@@ -583,64 +533,4 @@ async fn ensure_current_user_id(ctx: &AppContext) -> Option<String> {
             None
         }
     }
-}
-
-fn setup_album_drop_target(
-    ui: &Rc<LibraryWindowUi>,
-    row: &gtk::ListBoxRow,
-    album_id: String,
-    album_name: String,
-) {
-    let row_drop = gtk::DropTarget::new(
-        gtk::gdk::FileList::static_type(),
-        gtk::gdk::DragAction::COPY,
-    );
-    let row_ref_enter = row.clone();
-    row_drop.connect_enter(move |target, _x, _y| {
-        if target.current_drop().is_some_and(|d| d.drag().is_some()) {
-            return gtk::gdk::DragAction::empty();
-        }
-        row_ref_enter.add_css_class("mimick-album-drop-hover");
-        gtk::gdk::DragAction::COPY
-    });
-    let row_ref_leave = row.clone();
-    row_drop.connect_leave(move |_target| {
-        row_ref_leave.remove_css_class("mimick-album-drop-hover");
-    });
-    let row_ref_drop = row.clone();
-    let weak_drop = Rc::downgrade(ui);
-    row_drop.connect_drop(move |target, value, _x, _y| {
-        row_ref_drop.remove_css_class("mimick-album-drop-hover");
-        if target.current_drop().is_some_and(|d| d.drag().is_some()) {
-            return false;
-        }
-        let Some(ui_drop) = weak_drop.upgrade() else {
-            return false;
-        };
-        drop_files_into_album(&ui_drop, value, &album_id, &album_name)
-    });
-    row.add_controller(row_drop);
-}
-
-fn drop_files_into_album(
-    ui: &LibraryWindowUi,
-    value: &glib::Value,
-    album_id: &str,
-    album_name: &str,
-) -> bool {
-    let Ok(file_list) = value.get::<gtk::gdk::FileList>() else {
-        return false;
-    };
-    let paths: Vec<std::path::PathBuf> = file_list
-        .files()
-        .iter()
-        .filter_map(gtk::gio::prelude::FileExt::path)
-        .filter(|p| crate::media_kinds::is_supported_path(p))
-        .collect();
-    if paths.is_empty() {
-        show_unsupported_drop_toast(ui);
-        return true;
-    }
-    handle_album_drop_upload(ui, (album_id.to_string(), album_name.to_string()), paths);
-    true
 }

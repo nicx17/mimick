@@ -112,13 +112,18 @@ fn reload(ui: Rc<LibraryWindowUi>) {
 fn load_metadata(ui: Rc<LibraryWindowUi>) {
     glib::MainContext::default().spawn_local(async move {
         let api = &ui.ctx.api_client;
-        if let Ok(triggers) = api.fetch_workflow_triggers().await {
+        let (triggers, methods, templates) = tokio::join!(
+            api.fetch_workflow_triggers(),
+            api.fetch_plugin_methods(),
+            api.fetch_plugin_templates(),
+        );
+        if let Ok(triggers) = triggers {
             *ui.workflows.triggers.borrow_mut() = triggers;
         }
-        if let Ok(methods) = api.fetch_plugin_methods().await {
+        if let Ok(methods) = methods {
             *ui.workflows.methods.borrow_mut() = methods;
         }
-        if let Ok(templates) = api.fetch_plugin_templates().await {
+        if let Ok(templates) = templates {
             *ui.workflows.templates.borrow_mut() = templates;
         }
     });

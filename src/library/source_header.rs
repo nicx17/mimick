@@ -332,7 +332,7 @@ fn found_title(source: &LibrarySource) -> String {
         LibrarySource::Similar { filename, .. } => {
             crate::i18n::fill(gettext("Similar to {name}"), &[("name", filename)])
         }
-        LibrarySource::SmartSearch { query }
+        LibrarySource::SmartSearch { query, .. }
         | LibrarySource::MetadataSearch { query }
         | LibrarySource::OcrSearch { query }
         | LibrarySource::LocalSearch { query }

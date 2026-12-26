@@ -88,7 +88,7 @@ pub(super) fn open_local_with_default_app(path: &str) {
 
 pub(super) fn spawn_video_handoff(ui: Rc<LibraryWindowUi>, asset_id: String, filename: String) {
     glib::MainContext::default().spawn_local(async move {
-        let Some(cache_dir) = crate::profile::cache_dir().map(|p| p.join("video")) else {
+        let Some(cache_dir) = crate::cache_manager::handoff_dir("video") else {
             return;
         };
         let _ = tokio::fs::create_dir_all(&cache_dir).await;

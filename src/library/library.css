@@ -50,13 +50,26 @@ picture.mimick-explore-tile,
 }
 
 .mimick-explore-spacer {
-    min-width: 130px;
-    min-height: 100px;
+    min-width: 136px;
+    min-height: 104px;
 }
 
 .mimick-wide .mimick-explore-spacer {
     min-width: 220px;
     min-height: 150px;
+}
+
+/* Compact padding for image tile buttons so 2-column grids fit 360 px phones cleanly. */
+button.mimick-tile-btn {
+    padding: 4px;
+    border-radius: 10px;
+}
+
+image.mimick-pin-badge {
+    min-width: 26px;
+    min-height: 26px;
+    padding: 5px;
+    border-radius: 999px;
 }
 
 .mimick-see-more-tile {
@@ -320,8 +333,8 @@ image.mimick-person-favorite {
 /* The main menu's style switcher, as GNOME apps draw it: a circle per style, ringed in the
    accent colour when picked. The radio dot is hidden; the ring shows the choice. */
 .mimick-style-switcher checkbutton {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 40px;
+    min-height: 40px;
     padding: 3px;
     border-radius: 999px;
     background-clip: content-box;
@@ -963,6 +976,11 @@ button.mimick-minimap {
     button.mimick-film-thumb.mimick-film-current {
         transform: none;
     }
+
+    .mimick-queue-card,
+    .mimick-queue-pill {
+        transition: none;
+    }
 }
 
 /* The Straighten wheel draws itself; keyboard focus rings it like a slider. */
@@ -1027,8 +1045,12 @@ row.mimick-unread .title {
 }
 
 .mimick-admin-kpi {
-    padding: 14px 16px;
+    padding: 12px 14px;
     border-radius: 12px;
+}
+
+.mimick-wide .mimick-admin-kpi {
+    padding: 14px 16px;
 }
 
 .mimick-admin-bar trough,
@@ -1038,12 +1060,19 @@ row.mimick-unread .title {
 }
 
 .mimick-queue-card {
-    padding: 12px 14px;
+    padding: 10px 12px;
     border-radius: 10px;
-    transition: opacity 200ms ease, background-color 200ms ease;
+}
+
+.mimick-wide .mimick-queue-card {
+    padding: 12px 14px;
 }
 
 .mimick-queue-hero {
+    padding: 12px 14px;
+}
+
+.mimick-wide .mimick-queue-hero {
     padding: 14px 16px;
 }
 
@@ -1052,7 +1081,16 @@ row.mimick-unread .title {
     border-radius: 999px;
     font-size: 0.76em;
     font-weight: 600;
-    transition: background-color 200ms ease, color 200ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mimick-queue-card {
+        transition: opacity 200ms ease, background-color 200ms ease;
+    }
+
+    .mimick-queue-pill {
+        transition: background-color 200ms ease, color 200ms ease;
+    }
 }
 
 .mimick-queue-pill.is-active {

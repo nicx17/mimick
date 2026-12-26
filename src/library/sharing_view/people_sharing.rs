@@ -109,12 +109,10 @@ fn push_row(
 
 async fn load_shared_people(ui: &Rc<LibraryWindowUi>) {
     let api = &ui.ctx.api_client;
-    let by = api
-        .fetch_people_users(Some(PeopleShareDirection::SharedBy), None)
-        .await;
-    let with = api
-        .fetch_people_users(Some(PeopleShareDirection::SharedWith), None)
-        .await;
+    let (by, with) = tokio::join!(
+        api.fetch_people_users(Some(PeopleShareDirection::SharedBy), None),
+        api.fetch_people_users(Some(PeopleShareDirection::SharedWith), None),
+    );
     let section = &ui.sharing.people_sharing;
     clear_group(section, &section.shared_people);
     match (by, with) {
@@ -195,18 +193,17 @@ async fn load_cluster_group(ui: &Rc<LibraryWindowUi>) {
         return;
     };
     *section.cluster_id.borrow_mut() = Some(group_id.clone());
-    let Ok(OptionalApi::Ok(members)) = api.fetch_cluster_group_users(&group_id).await else {
+    let (members, incoming, outgoing) = tokio::join!(
+        api.fetch_cluster_group_users(&group_id),
+        api.fetch_cluster_group_requests_incoming(),
+        api.fetch_cluster_group_requests_outgoing(&group_id),
+    );
+    let Ok(OptionalApi::Ok(members)) = members else {
         section.cluster_group.set_visible(false);
         return;
     };
-    let incoming = api
-        .fetch_cluster_group_requests_incoming()
-        .await
-        .unwrap_or_default();
-    let outgoing = api
-        .fetch_cluster_group_requests_outgoing(&group_id)
-        .await
-        .unwrap_or_default();
+    let incoming = incoming.unwrap_or_default();
+    let outgoing = outgoing.unwrap_or_default();
     *section.members.borrow_mut() = members.clone();
     render_cluster_group(ui, section, &group_id, &members, &incoming, &outgoing);
 }

@@ -99,6 +99,8 @@ pub(crate) struct ActionBar {
     pub(super) favorite: gtk::Button,
     pub(super) archive: gtk::Button,
     pub(super) trash: gtk::Button,
+    /// Shown on wide windows; phones rely on pinch/double-tap zoom so buttons fit 360 px.
+    pub(super) zoom_slot: gtk::Box,
     pub(super) zoom_group: gtk::Box,
     pub(super) zoom_in: gtk::Button,
     pub(super) zoom_out: gtk::Button,
@@ -293,32 +295,31 @@ pub(crate) fn build_video_badge() -> gtk::Button {
 pub(crate) fn build_action_bar(initial_full: bool) -> ActionBar {
     let (resolution_toggle, ocr_toggle) = view_toggles(initial_full);
     let edit = icon_button("mimick-adjust-symbolic", &gettext("Edit Photo"));
-    let edit_slot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-    edit_slot.append(&edit);
+    let edit_slot = wrap_slot(&edit);
     let download = icon_button("mimick-download-symbolic", &gettext("Download asset"));
     let open_with = icon_button("document-open-symbolic", &gettext("Open with…"));
     let trash = icon_button("user-trash-symbolic", &gettext("Move to trash (Delete)"));
     let favorite = icon_button(heart_icon(false), &heart_tooltip(false));
     let archive = icon_button(archive_icon(false), &archive_tooltip(false));
     let (zoom_group, zoom_out, zoom_reset, zoom_in) = build_zoom_group();
-    let bar = gtk::Box::builder()
-        .orientation(gtk::Orientation::Horizontal)
-        .spacing(4)
-        .build();
-    let spacer = gtk::Box::builder()
-        .orientation(gtk::Orientation::Horizontal)
-        .hexpand(true)
-        .build();
-    bar.append(&zoom_group);
-    bar.append(&spacer);
-    bar.append(&ocr_toggle);
-    bar.append(&edit_slot);
-    bar.append(&resolution_toggle);
-    bar.append(&favorite);
-    bar.append(&archive);
-    bar.append(&download);
-    bar.append(&open_with);
-    bar.append(&trash);
+    let zoom_slot = wrap_slot(&zoom_group);
+    let spacer = gtk::Box::builder().hexpand(true).build();
+    let bar = gtk::Box::builder().spacing(4).build();
+    let items: [&gtk::Widget; 10] = [
+        zoom_slot.upcast_ref(),
+        spacer.upcast_ref(),
+        ocr_toggle.upcast_ref(),
+        edit_slot.upcast_ref(),
+        resolution_toggle.upcast_ref(),
+        favorite.upcast_ref(),
+        archive.upcast_ref(),
+        download.upcast_ref(),
+        open_with.upcast_ref(),
+        trash.upcast_ref(),
+    ];
+    for widget in items {
+        bar.append(widget);
+    }
     ActionBar {
         bar,
         ocr_toggle,
@@ -330,11 +331,18 @@ pub(crate) fn build_action_bar(initial_full: bool) -> ActionBar {
         favorite,
         archive,
         trash,
+        zoom_slot,
         zoom_group,
         zoom_in,
         zoom_out,
         zoom_reset,
     }
+}
+
+fn wrap_slot(child: &impl IsA<gtk::Widget>) -> gtk::Box {
+    let slot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    slot.append(child);
+    slot
 }
 
 /// The original/preview toggle, and the recognized-text toggle (hidden until there's text).

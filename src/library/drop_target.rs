@@ -8,6 +8,52 @@ use crate::library::staging_view;
 
 use super::{LibraryWindowUi, state::LibrarySource, upload_picker};
 
+/// Build a drop overlay widget and wrap `content` in a `gtk::Overlay`.
+pub(super) fn build_drop_overlay(content: gtk::Box) -> (gtk::Overlay, gtk::Revealer) {
+    let drop_icon = gtk::Image::builder()
+        .icon_name("document-send-symbolic")
+        .pixel_size(48)
+        .halign(gtk::Align::Center)
+        .build();
+    let drop_label = gtk::Label::builder()
+        .label(gettext("Drop files to upload"))
+        .halign(gtk::Align::Center)
+        .build();
+    let inner = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .spacing(12)
+        .halign(gtk::Align::Center)
+        .valign(gtk::Align::Center)
+        .vexpand(true)
+        .build();
+    inner.append(&drop_icon);
+    inner.append(&drop_label);
+
+    let drop_box = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .halign(gtk::Align::Fill)
+        .valign(gtk::Align::Fill)
+        .vexpand(true)
+        .hexpand(true)
+        .css_classes(["mimick-drop-overlay"])
+        .build();
+    drop_box.append(&inner);
+
+    let revealer = gtk::Revealer::builder()
+        .transition_type(gtk::RevealerTransitionType::Crossfade)
+        .transition_duration(180)
+        .reveal_child(false)
+        .can_target(false)
+        .vexpand(true)
+        .hexpand(true)
+        .child(&drop_box)
+        .build();
+    let overlay = gtk::Overlay::builder().build();
+    overlay.set_child(Some(&content));
+    overlay.add_overlay(&revealer);
+    (overlay, revealer)
+}
+
 pub(super) fn connect_drop_target(ui: Rc<LibraryWindowUi>) {
     let drop_target = gtk::DropTarget::new(
         gtk::gdk::FileList::static_type(),
@@ -16,8 +62,7 @@ pub(super) fn connect_drop_target(ui: Rc<LibraryWindowUi>) {
 
     let weak_enter = Rc::downgrade(&ui);
     drop_target.connect_enter(move |target, _x, _y| {
-        // Reject internal drags (from our own DragSource).
-        if target.current_drop().is_some_and(|d| d.drag().is_some()) {
+        if is_internal_drag(target) {
             return gtk::gdk::DragAction::empty();
         }
         if let Some(ui_enter) = weak_enter.upgrade() {
@@ -39,31 +84,71 @@ pub(super) fn connect_drop_target(ui: Rc<LibraryWindowUi>) {
             return false;
         };
         ui_drop.drop_overlay.set_reveal_child(false);
-
-        // Reject internal drags.
-        if target.current_drop().is_some_and(|d| d.drag().is_some()) {
+        if is_internal_drag(target) {
             return false;
         }
-
         handle_drop(&ui_drop, value)
     });
 
     ui.window.add_controller(drop_target);
 }
 
-fn handle_drop(ui: &LibraryWindowUi, value: &gtk::glib::Value) -> bool {
-    let file_list = match value.get::<gtk::gdk::FileList>() {
-        Ok(fl) => fl,
-        Err(_) => return false,
-    };
+pub(super) fn setup_album_drop_target(
+    ui: &Rc<LibraryWindowUi>,
+    row: &gtk::ListBoxRow,
+    album_id: String,
+    album_name: String,
+) {
+    let row_drop = gtk::DropTarget::new(
+        gtk::gdk::FileList::static_type(),
+        gtk::gdk::DragAction::COPY,
+    );
+    let row_enter = row.clone();
+    row_drop.connect_enter(move |target, _x, _y| {
+        if is_internal_drag(target) {
+            return gtk::gdk::DragAction::empty();
+        }
+        row_enter.add_css_class("mimick-album-drop-hover");
+        gtk::gdk::DragAction::COPY
+    });
+    let row_leave = row.clone();
+    row_drop.connect_leave(move |_target| {
+        row_leave.remove_css_class("mimick-album-drop-hover");
+    });
+    let row_ref = row.clone();
+    let weak_drop = Rc::downgrade(ui);
+    row_drop.connect_drop(move |target, value, _x, _y| {
+        row_ref.remove_css_class("mimick-album-drop-hover");
+        if is_internal_drag(target) {
+            return false;
+        }
+        let Some(ui_drop) = weak_drop.upgrade() else {
+            return false;
+        };
+        drop_files_into_album(&ui_drop, value, &album_id, &album_name)
+    });
+    row.add_controller(row_drop);
+}
 
-    let paths: Vec<std::path::PathBuf> = file_list
+fn is_internal_drag(target: &gtk::DropTarget) -> bool {
+    target.current_drop().is_some_and(|d| d.drag().is_some())
+}
+
+fn extract_supported_drop_paths(value: &gtk::glib::Value) -> Option<Vec<std::path::PathBuf>> {
+    let file_list = value.get::<gtk::gdk::FileList>().ok()?;
+    let paths = file_list
         .files()
         .iter()
         .filter_map(gtk::gio::prelude::FileExt::path)
         .filter(|p| crate::media_kinds::is_supported_path(p))
         .collect();
+    Some(paths)
+}
 
+fn handle_drop(ui: &LibraryWindowUi, value: &gtk::glib::Value) -> bool {
+    let Some(paths) = extract_supported_drop_paths(value) else {
+        return false;
+    };
     if paths.is_empty() {
         show_unsupported_drop_toast(ui);
         return true;
@@ -81,7 +166,23 @@ fn handle_drop(ui: &LibraryWindowUi, value: &gtk::glib::Value) -> bool {
     } else {
         handle_library_drop_upload(ui, paths);
     }
+    true
+}
 
+fn drop_files_into_album(
+    ui: &LibraryWindowUi,
+    value: &glib::Value,
+    album_id: &str,
+    album_name: &str,
+) -> bool {
+    let Some(paths) = extract_supported_drop_paths(value) else {
+        return false;
+    };
+    if paths.is_empty() {
+        show_unsupported_drop_toast(ui);
+        return true;
+    }
+    handle_album_drop_upload(ui, (album_id.to_string(), album_name.to_string()), paths);
     true
 }
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 11:15+0530\n"
+"POT-Creation-Date: 2026-12-26 12:35+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -126,7 +126,7 @@ msgstr "Immich {subject} kabul edemedi"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:263 src/library/source_header/enrichment.rs:265
+#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:303
 msgid "Unnamed"
 msgstr "Adsız"
 
@@ -181,7 +181,7 @@ msgstr ""
 "Ağ kalitesini ve sunucu yanıt verebilirliğini denetleyin, ardından yeniden "
 "deneyin."
 
-#: src/api_client/errors.rs:126 src/api_client/mod.rs:482
+#: src/api_client/errors.rs:126 src/api_client/mod.rs:480
 msgid "Could not reach the Immich server"
 msgstr "Immich sunucusuna ulaşılamadı"
 
@@ -244,11 +244,11 @@ msgstr "Kitaplık istatistikleri isteği tamamlanamadan başarısız oldu"
 msgid "The server version request failed before completion"
 msgstr "Sunucu sürümü isteği tamamlanamadan başarısız oldu"
 
-#: src/api_client/mod.rs:587
+#: src/api_client/mod.rs:585
 msgid "No active connection"
 msgstr "Etkin bağlantı yok"
 
-#: src/api_client/search.rs:349
+#: src/api_client/search.rs:339
 msgid "Immich can't count by file name or deleted photos"
 msgstr "Immich dosya adına veya silinen fotoğraflara göre sayamaz"
 
@@ -408,9 +408,9 @@ msgstr "Yapı İmajı"
 
 #. Translators: strftime date, e.g. "9 Oct 2026".
 #: src/library/about_dialog.rs:78 src/library/day_row.rs:63
-#: src/library/duplicates_view/cards.rs:217
+#: src/library/duplicates_view/cards.rs:220
 #: src/library/explore_view/calendar.rs:36 src/library/header_format.rs:64
-#: src/library/header_format.rs:77 src/library/utilities/controls.rs:138
+#: src/library/header_format.rs:77 src/library/utilities/controls.rs:149
 msgid "%-d %b %Y"
 msgstr "%-d %b %Y"
 
@@ -420,11 +420,11 @@ msgid "Installed {version} on {date}"
 msgstr "{version} sürümü {date} tarihinde kuruldu"
 
 #: src/library/about_dialog.rs:135 src/library/about_dialog.rs:150
-#: src/library/admin/overview.rs:267
+#: src/library/admin/overview.rs:223
 msgid "Immich Server"
 msgstr "Immich Sunucusu"
 
-#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:132
+#: src/library/about_dialog.rs:214
 msgid "Version History"
 msgstr "Sürüm Geçmişi"
 
@@ -456,14 +456,14 @@ msgstr "Bu yüklenemedi. API anahtarınız “{permission}” iznine gerek duyuy
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
-#: src/library/admin.rs:312 src/library/album_delete.rs:123
+#: src/library/admin.rs:235 src/library/album_delete.rs:123
 #: src/library/album_link.rs:187 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:354
-#: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:388
-#: src/library/tags_view.rs:334 src/library/trash_view.rs:262
+#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:371
+#: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
+#: src/library/tags_view.rs:356 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:120
 msgid "Cancel"
@@ -584,9 +584,8 @@ msgstr "API Anahtarı Oluştur"
 msgid "The secret is shown once after creation."
 msgstr "Gizli anahtar oluşturulduktan sonra yalnızca bir kez gösterilir."
 
-#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:181
-#: src/library/admin/user_editor.rs:47 src/library/album_picker.rs:433
-#: src/library/album_wiring.rs:36 src/library/tags_view.rs:253
+#: src/library/account/keys.rs:99 src/library/album_picker.rs:433
+#: src/library/album_wiring.rs:36 src/library/tags_view.rs:275
 #: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "Oluştur"
@@ -616,7 +615,7 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:152 src/library/admin.rs:294
+#: src/library/account/keys.rs:152 src/library/admin.rs:217
 #: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
 #: src/library/shortcuts_dialog.rs:179
 msgid "Close"
@@ -697,8 +696,8 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:311 src/library/context_menu.rs:321
-#: src/library/context_menu.rs:336 src/library/masonry/canvas_helpers.rs:141
+#: src/library/account/keys.rs:311 src/library/context_menu.rs:320
+#: src/library/context_menu.rs:335 src/library/masonry/canvas_helpers.rs:146
 #: src/settings_window/mod.rs:65
 msgid "OK"
 msgstr "Tamam"
@@ -716,12 +715,10 @@ msgid "Anything signing in with it stops working. This can't be undone."
 msgstr "Bununla oturum açan her şeyin çalışması durur. Bu işlem geri alınamaz."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/admin/backups.rs:127 src/library/admin/libraries.rs:143
-#: src/library/admin/users.rs:240 src/library/album_activity/feed.rs:245
-#: src/library/duplicates_view.rs:334 src/library/lightbox/files.rs:166
-#: src/library/memories_view.rs:259 src/library/shared_links_view.rs:361
-#: src/library/tags_view.rs:184 src/library/tags_view.rs:305
-#: src/library/workflows_view.rs:297
+#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:348
+#: src/library/lightbox/files.rs:166 src/library/memories_view.rs:277
+#: src/library/shared_links_view.rs:377 src/library/tags_view.rs:202
+#: src/library/tags_view.rs:327 src/library/workflows_view.rs:315
 msgid "Delete"
 msgstr "Sil"
 
@@ -812,7 +809,7 @@ msgstr "Paylaşılan Bağlantılar"
 msgid "Show Shared Links in the library"
 msgstr "Paylaşılan bağlantıları kitaplıkta göster"
 
-#: src/library/account/preferences.rs:96 src/library/bottom_nav.rs:14
+#: src/library/account/preferences.rs:96 src/library/bottom_nav.rs:15
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
 #: src/library/navigation.rs:209 src/library/search_filters.rs:86
 #: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:80
@@ -859,20 +856,18 @@ msgstr "Görünen Ad"
 msgid "Profile"
 msgstr "Profil"
 
-#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:179
-#: src/library/admin/user_editor.rs:45 src/library/asset_edit.rs:255
-#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
+#: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
+#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:170
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:472
-#: src/library/people_view/bulk.rs:359 src/library/shared_link_dialog.rs:220
-#: src/library/tags_view.rs:335 src/library/workflows_view/editor.rs:196
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:503
+#: src/library/people_view/bulk.rs:376 src/library/shared_link_dialog.rs:220
+#: src/library/tags_view.rs:357 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "Kaydet"
 
-#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:172
-#: src/library/admin/user_editor.rs:67 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:471 src/library/people_view/bulk.rs:202
+#: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
+#: src/library/people_view.rs:502 src/library/people_view/bulk.rs:206
 #: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "Ad"
@@ -894,7 +889,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich bunun yerine adınızın baş harflerini gösterir."
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view/bulk.rs:356
+#: src/library/people_view/bulk.rs:373
 msgid "Remove"
 msgstr "Kaldır"
 
@@ -957,34 +952,34 @@ msgstr "Resminiz değiştirilemedi"
 msgid "Immich's preview of this photo isn't a JPEG or WebP."
 msgstr "Immich'in bu fotoğraf için önizlemesi bir JPEG veya WebP değil."
 
-#: src/library/actions.rs:222
+#: src/library/actions.rs:227
 msgid "New Link…"
 msgstr "Yeni Bağlantı…"
 
-#: src/library/actions.rs:229
+#: src/library/actions.rs:234
 msgid "Add to Existing Link…"
 msgstr "Mevcut Bağlantıya Ekle…"
 
-#: src/library/actions.rs:270 src/library/people_view/bulk.rs:101
-#: src/library/utilities.rs:194
+#: src/library/actions.rs:276 src/library/people_view/bulk.rs:102
+#: src/library/utilities.rs:198
 #, rust-format
 msgid "{n} selected"
 msgid_plural "{n} selected"
 msgstr[0] "{n} seçildi"
 msgstr[1] "{n} seçildi"
 
-#: src/library/actions.rs:276
+#: src/library/actions.rs:282
 #, rust-format
 msgid "{owned} of {n} selected, only yours change"
 msgid_plural "{owned} of {n} selected, only yours change"
 msgstr[0] "Seçilen {n} ögeden {owned} tanesi, yalnızca sizinkiler değiştirilir"
 msgstr[1] "Seçilen {n} ögeden {owned} tanesi, yalnızca sizinkiler değiştirilir"
 
-#: src/library/actions.rs:318 src/library/actions.rs:351
+#: src/library/actions.rs:327 src/library/actions.rs:364
 msgid "Not Your Photos"
 msgstr "Sizin Fotoğraflarınız Değil"
 
-#: src/library/actions.rs:319
+#: src/library/actions.rs:328
 msgid ""
 "Only the owner can change where a photo was taken, and the selected photos "
 "belong to other people."
@@ -992,7 +987,7 @@ msgstr ""
 "Yalnızca sahibi bir fotoğrafın nerede çekildiğini değiştirebilir ve seçilen "
 "fotoğraflar başka kişilere aittir."
 
-#: src/library/actions.rs:352
+#: src/library/actions.rs:365
 msgid ""
 "Only the owner can change when a photo was taken, and the selected photos "
 "belong to other people."
@@ -1017,7 +1012,7 @@ msgstr[1] "{count} öge çöp kutusuna taşınsın mı?"
 msgid "Delete “{filename}” permanently?"
 msgstr "“{filename}” kalıcı olarak silinsin mi?"
 
-#: src/library/actions/trash.rs:77 src/library/trash_view.rs:179
+#: src/library/actions/trash.rs:77 src/library/trash_view.rs:180
 #, rust-format
 msgid "Delete {count} item permanently?"
 msgid_plural "Delete {count} items permanently?"
@@ -1059,104 +1054,31 @@ msgstr "Immich isteği reddetti: {err}"
 msgid "Move to trash"
 msgstr "Çöp kutusuna taşı"
 
-#: src/library/admin.rs:131
+#: src/library/admin.rs:110
 msgid "Overview"
 msgstr "Genel Bakış"
 
-#: src/library/admin.rs:139 src/library/admin/queues.rs:91
+#: src/library/admin.rs:118 src/library/admin/queues.rs:98
 msgid "Queues"
 msgstr "Kuyruklar"
 
-#: src/library/admin.rs:147
-msgid "Libraries"
-msgstr "Kitaplıklar"
-
-#: src/library/admin.rs:155
-msgid "Backups"
-msgstr "Yedekler"
-
-#: src/library/admin.rs:163 src/library/admin/users.rs:44
-msgid "Users"
-msgstr "Kullanıcılar"
-
-#: src/library/admin.rs:284
+#: src/library/admin.rs:207
 #, rust-format
 msgid "{err} — requires the “{permission}” permission."
 msgstr "{err} — “{permission}” izni gerektirir."
 
-#: src/library/admin/backups.rs:29
-msgid "Back Up Now"
-msgstr "Şimdi Yedekle"
-
-#: src/library/admin/backups.rs:34
-msgid "Database Backups"
-msgstr "Veritabanı Yedekleri"
-
-#: src/library/admin/backups.rs:39 src/library/admin/integrity_dialog.rs:16
-#: src/library/admin/libraries.rs:45 src/library/admin/overview.rs:81
-#: src/library/admin/queues.rs:72 src/library/admin/users.rs:50
-#: src/library/album_activity/feed.rs:260 src/library/content_state.rs:213
-#: src/library/server_stats_dialog.rs:42
+#: src/library/admin/integrity_dialog.rs:16 src/library/admin/overview.rs:75
+#: src/library/admin/queues.rs:79 src/library/album_activity/feed.rs:260
+#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
 msgid "Loading…"
 msgstr "Yükleniyor…"
-
-#: src/library/admin/backups.rs:47
-msgid "Database backup queued"
-msgstr "Veritabanı yedeği sıraya alındı"
-
-#: src/library/admin/backups.rs:50
-msgid "Could Not Start Backup"
-msgstr "Yedekleme Başlatılamadı"
-
-#: src/library/admin/backups.rs:70
-msgid "No database backups found."
-msgstr "Veritabanı yedeği bulunamadı."
-
-#: src/library/admin/backups.rs:98
-msgid "Download backup"
-msgstr "Yedeği indir"
-
-#: src/library/admin/backups.rs:116
-msgid "Delete backup"
-msgstr "Yedeği sil"
-
-#: src/library/admin/backups.rs:125 src/library/admin/libraries.rs:141
-#: src/library/admin/users.rs:238 src/library/lightbox/files.rs:164
-#: src/library/workflows_view.rs:295
-#, rust-format
-msgid "Delete {name}?"
-msgstr "{name} silinsin mi?"
-
-#: src/library/admin/backups.rs:126
-msgid "This database backup will be permanently removed."
-msgstr "Bu veritabanı yedeği kalıcı olarak silinecek."
-
-#: src/library/admin/backups.rs:135
-msgid "Could Not Delete Backup"
-msgstr "Yedek Silinemedi"
-
-#: src/library/admin/backups.rs:147
-msgid "Save Database Backup"
-msgstr "Veritabanı Yedeğini Kaydet"
-
-#: src/library/admin/backups.rs:164
-msgid "Backup saved"
-msgstr "Yedek kaydedildi"
-
-#: src/library/admin/backups.rs:167
-msgid "Could Not Save Backup"
-msgstr "Yedek Kaydedilemedi"
-
-#: src/library/admin/backups.rs:171
-msgid "Could Not Download Backup"
-msgstr "Yedek İndirilemedi"
 
 #: src/library/admin/integrity_dialog.rs:54
 msgid "No items flagged."
 msgstr "İşaretlenen öğe yok."
 
 #: src/library/admin/integrity_dialog.rs:82
-#: src/library/folders_view/path_bar.rs:40
+#: src/library/folders_view/path_bar.rs:41
 msgid "Copy path"
 msgstr "Yolu kopyala"
 
@@ -1172,146 +1094,40 @@ msgstr "Kaydı kaldır"
 msgid "Could Not Remove Entry"
 msgstr "Kayıt Kaldırılamadı"
 
-#: src/library/admin/libraries.rs:34
-msgid "New external library"
-msgstr "Yeni harici kitaplık"
+#: src/library/admin/overview.rs:85
+msgid "Refresh overview"
+msgstr "Genel bakışı yenile"
 
-#: src/library/admin/libraries.rs:40
-msgid "External Libraries"
-msgstr "Harici Kitaplıklar"
+#: src/library/admin/overview.rs:92
+msgid "Server Health"
+msgstr "Sunucu Durumu"
 
-#: src/library/admin/libraries.rs:64
-msgid "No external libraries configured."
-msgstr "Yapılandırılmış harici kitaplık yok."
-
-#: src/library/admin/libraries.rs:81 src/library/content_state.rs:24
-#, rust-format
-msgid "{n} asset"
-msgid_plural "{n} assets"
-msgstr[0] "{n} öge"
-msgstr[1] "{n} öge"
-
-#: src/library/admin/libraries.rs:95
-msgid "Scan"
-msgstr "Tara"
-
-#: src/library/admin/libraries.rs:105
-msgid "Library scan started"
-msgstr "Kitaplık taraması başlatıldı"
-
-#: src/library/admin/libraries.rs:106
-msgid "Could Not Scan Library"
-msgstr "Kitaplık Taranamadı"
-
-#: src/library/admin/libraries.rs:122
-msgid "Library actions"
-msgstr "Kitaplık işlemleri"
-
-#: src/library/admin/libraries.rs:132 src/library/admin/users.rs:205
-#: src/library/shared_links_view.rs:215 src/library/workflows_view.rs:249
-msgid "Edit…"
-msgstr "Düzenle…"
-
-#: src/library/admin/libraries.rs:136 src/library/admin/users.rs:210
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
-#: src/library/tags_view.rs:213 src/library/workflows_view.rs:261
-msgid "Delete…"
-msgstr "Sil…"
-
-#: src/library/admin/libraries.rs:142
-msgid "Files on disk are kept; Immich removes the library entry."
-msgstr "Diskteki dosyalar korunur; Immich yalnızca kaydı kaldırır."
-
-#: src/library/admin/libraries.rs:152
-msgid "Could Not Delete Library"
-msgstr "Kitaplık Silinemedi"
-
-#: src/library/admin/libraries.rs:179
-msgid "Edit Library"
-msgstr "Kitaplığı Düzenle"
-
-#: src/library/admin/libraries.rs:181
-msgid "New Library"
-msgstr "Yeni Kitaplık"
-
-#: src/library/admin/libraries.rs:196
-msgid "Invalid Library"
-msgstr "Geçersiz Kitaplık"
-
-#: src/library/admin/libraries.rs:197
-msgid "Enter a library name."
-msgstr "Bir kitaplık adı girin."
-
-#: src/library/admin/libraries.rs:230 src/library/admin/libraries.rs:243
-msgid "Could Not Save Library"
-msgstr "Kitaplık Kaydedilemedi"
-
-#: src/library/admin/libraries.rs:231
-msgid "Could not determine current user ID."
-msgstr "Geçerli kullanıcı kimliği belirlenemedi."
-
-#: src/library/admin/libraries.rs:280
-msgid "Import Paths"
-msgstr "İçe Aktarma Yolları"
-
-#: src/library/admin/libraries.rs:281
-msgid "One path per line."
-msgstr "Her satıra bir yol."
-
-#: src/library/admin/libraries.rs:285
-msgid "Exclusion Patterns"
-msgstr "Hariç Tutma Desenleri"
-
-#: src/library/admin/libraries.rs:286
-msgid "One glob pattern per line."
-msgstr "Her satıra bir glob deseni."
-
-#: src/library/admin/overview.rs:120
-msgid "Send Test Email"
-msgstr "Test E-postası Gönder"
-
-#: src/library/admin/overview.rs:127
+#: src/library/admin/overview.rs:94
 msgid "Integrity Report"
 msgstr "Bütünlük Raporu"
 
-#: src/library/admin/overview.rs:129
+#: src/library/admin/overview.rs:95
 msgid "Storage by User"
 msgstr "Kullanıcıya Göre Depolama"
 
-#: src/library/admin/overview.rs:130
-msgid "Server Features"
-msgstr "Sunucu Özellikleri"
-
-#: src/library/admin/overview.rs:131
-msgid "Server Runtime"
-msgstr "Sunucu Çalışma Zamanı"
-
-#: src/library/admin/overview.rs:149
-msgid "Test email sent"
-msgstr "Test e-postası gönderildi"
-
-#: src/library/admin/overview.rs:150
-msgid "Could Not Send Test Email"
-msgstr "Test E-postası Gönderilemedi"
-
-#: src/library/admin/overview.rs:207 src/library/admin/overview.rs:226
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:202
+#: src/library/admin/overview.rs:163 src/library/admin/overview.rs:182
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:197
 msgid "Storage"
 msgstr "Depolama"
 
-#: src/library/admin/overview.rs:210
+#: src/library/admin/overview.rs:166
 #, rust-format
 msgid "{used} of {total} · {free} free"
 msgstr "{total} içinde {used} · {free} boş"
 
-#: src/library/admin/overview.rs:233 src/library/admin/overview.rs:247
+#: src/library/admin/overview.rs:189 src/library/admin/overview.rs:203
 msgid "Library Totals"
 msgstr "Kitaplık Toplamları"
 
-#: src/library/admin/overview.rs:238 src/library/content_state.rs:119
+#: src/library/admin/overview.rs:194 src/library/content_state.rs:119
 #: src/library/explore_view/calendar.rs:43 src/library/header_format.rs:177
-#: src/library/map/markers.rs:125 src/library/memories.rs:134
-#: src/library/memories_view.rs:214 src/library/server_stats_dialog.rs:227
+#: src/library/map/markers.rs:125 src/library/memories.rs:109
+#: src/library/memories_view.rs:225 src/library/server_stats_dialog.rs:227
 #: src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
@@ -1319,7 +1135,7 @@ msgid_plural "{n} photos"
 msgstr[0] "{n} fotoğraf"
 msgstr[1] "{n} fotoğraf"
 
-#: src/library/admin/overview.rs:242 src/library/content_state.rs:123
+#: src/library/admin/overview.rs:198 src/library/content_state.rs:123
 #: src/library/server_stats_dialog.rs:231 src/library/source_header.rs:273
 #, rust-format
 msgid "{n} video"
@@ -1327,78 +1143,70 @@ msgid_plural "{n} videos"
 msgstr[0] "{n} video"
 msgstr[1] "{n} video"
 
-#: src/library/admin/overview.rs:259
+#: src/library/admin/overview.rs:215
 #, rust-format
 msgid "Update available: {version}"
 msgstr "Güncelleme var: {version}"
 
-#: src/library/admin/overview.rs:262 src/settings_window/status_poll.rs:289
+#: src/library/admin/overview.rs:218 src/settings_window/status_poll.rs:289
 #: src/settings_window/status_poll.rs:295
 msgid "Up to date"
 msgstr "Güncel"
 
-#: src/library/admin/overview.rs:263 src/library/admin/overview.rs:265
+#: src/library/admin/overview.rs:219 src/library/admin/overview.rs:221
 msgid "Version check unavailable"
 msgstr "Sürüm denetimi kullanılamıyor"
 
-#: src/library/admin/overview.rs:274 src/library/admin/queue_card.rs:85
-#: src/library/admin/queue_card.rs:385
+#: src/library/admin/overview.rs:230 src/library/admin/queue_card.rs:89
+#: src/library/admin/queue_card.rs:396
 msgid "Active"
 msgstr "Etkin"
 
-#: src/library/admin/overview.rs:276
+#: src/library/admin/overview.rs:232
 msgid "Healthy"
 msgstr "Sağlıklı"
 
-#: src/library/admin/overview.rs:279
+#: src/library/admin/overview.rs:235
 msgid "Running normally"
 msgstr "Normal çalışıyor"
 
-#: src/library/admin/overview.rs:286 src/library/admin/overview.rs:288
+#: src/library/admin/overview.rs:242 src/library/admin/overview.rs:244
 msgid "Maintenance"
 msgstr "Bakım"
 
-#: src/library/admin/overview.rs:306
+#: src/library/admin/overview.rs:262
 msgid "Missing files"
 msgstr "Eksik dosyalar"
 
-#: src/library/admin/overview.rs:309
+#: src/library/admin/overview.rs:265
 msgid "Untracked files"
 msgstr "İzlenmeyen dosyalar"
 
-#: src/library/admin/overview.rs:314
+#: src/library/admin/overview.rs:270
 msgid "Checksum mismatches"
 msgstr "Sağlama toplamı uyuşmazlıkları"
 
-#: src/library/admin/overview.rs:344
+#: src/library/admin/overview.rs:300
 msgid "Inspect…"
 msgstr "İncele…"
 
-#: src/library/admin/overview.rs:385
+#: src/library/admin/overview.rs:347
 msgid "No user usage data."
 msgstr "Kullanıcı kullanım verisi yok."
 
-#: src/library/admin/overview.rs:412
-msgid "Runtime versions unavailable."
-msgstr "Çalışma zamanı sürümleri alınamadı."
-
-#: src/library/admin/overview.rs:438
-msgid "No version history recorded."
-msgstr "Sürüm geçmişi kaydedilmemiş."
-
-#: src/library/admin/queue_card.rs:86 src/library/admin/queue_card.rs:389
+#: src/library/admin/queue_card.rs:90 src/library/admin/queue_card.rs:400
 msgid "Waiting"
 msgstr "Bekliyor"
 
-#: src/library/admin/queue_card.rs:87 src/library/admin/queue_card.rs:387
+#: src/library/admin/queue_card.rs:91 src/library/admin/queue_card.rs:398
 msgid "Failed"
 msgstr "Başarısız"
 
-#: src/library/admin/queue_card.rs:88
+#: src/library/admin/queue_card.rs:92
 msgid "Delayed"
 msgstr "Gecikmeli"
 
-#: src/library/admin/queue_card.rs:210
+#: src/library/admin/queue_card.rs:218
 #, rust-format
 msgid ""
 "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
@@ -1406,306 +1214,191 @@ msgstr ""
 "Etkin {active} · Bekleyen {waiting} · Başarısız {failed} · Gecikmeli "
 "{delayed}"
 
-#: src/library/admin/queue_card.rs:252 src/library/admin/queue_card.rs:313
+#: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
 #: src/settings_window/wiring.rs:261 src/settings_window/wiring.rs:282
 msgid "Pause"
 msgstr "Duraklat"
 
-#: src/library/admin/queue_card.rs:252
+#: src/library/admin/queue_card.rs:260
 msgid "Pause or resume queue"
 msgstr "Kuyruğu duraklat veya sürdür"
 
-#: src/library/admin/queue_card.rs:259
-msgid "Missing"
-msgstr "Eksikler"
-
-#: src/library/admin/queue_card.rs:259
-msgid "Queue unprocessed items"
-msgstr "İşlenmemiş öğeleri kuyruğa ekle"
-
-#: src/library/admin/queue_card.rs:263 src/library/albums_view/controls.rs:196
-#: src/library/memories_view.rs:77 src/library/workflows_view/logs.rs:18
-msgid "All"
-msgstr "Tümü"
-
-#: src/library/admin/queue_card.rs:264
-msgid "Re-process all items in this queue"
-msgstr "Bu kuyruktaki tüm öğeleri yeniden işle"
-
-#: src/library/admin/queue_card.rs:272
-msgid "Start"
-msgstr "Başlat"
-
-#: src/library/admin/queue_card.rs:272
-msgid "Start this job queue"
-msgstr "Bu iş kuyruğunu başlat"
-
-#: src/library/admin/queue_card.rs:280 src/library/admin/queue_card.rs:324
+#: src/library/admin/queue_card.rs:266 src/library/admin/queue_card.rs:335
 msgid "Empty"
 msgstr "Boşalt"
 
-#: src/library/admin/queue_card.rs:280
+#: src/library/admin/queue_card.rs:266
 msgid "Remove waiting jobs"
 msgstr "Bekleyen işleri kaldır"
 
-#: src/library/admin/queue_card.rs:286 src/library/admin/queue_card.rs:336
+#: src/library/admin/queue_card.rs:272 src/library/admin/queue_card.rs:347
 msgid "Clear Failed"
 msgstr "Başarısızları Temizle"
 
-#: src/library/admin/queue_card.rs:287
+#: src/library/admin/queue_card.rs:273
 msgid "Remove waiting and failed jobs"
 msgstr "Bekleyen ve başarısız işleri kaldır"
 
-#: src/library/admin/queue_card.rs:311 src/settings_window/status_poll.rs:113
+#: src/library/admin/queue_card.rs:285
+msgid "Missing"
+msgstr "Eksikler"
+
+#: src/library/admin/queue_card.rs:285
+msgid "Queue unprocessed items"
+msgstr "İşlenmemiş öğeleri kuyruğa ekle"
+
+#: src/library/admin/queue_card.rs:289 src/library/albums_view/controls.rs:196
+#: src/library/memories_view.rs:78 src/library/workflows_view/logs.rs:18
+msgid "All"
+msgstr "Tümü"
+
+#: src/library/admin/queue_card.rs:290
+msgid "Re-process all items in this queue"
+msgstr "Bu kuyruktaki tüm öğeleri yeniden işle"
+
+#: src/library/admin/queue_card.rs:298
+msgid "Start"
+msgstr "Başlat"
+
+#: src/library/admin/queue_card.rs:298
+msgid "Start this job queue"
+msgstr "Bu iş kuyruğunu başlat"
+
+#: src/library/admin/queue_card.rs:322 src/settings_window/status_poll.rs:113
 #: src/settings_window/wiring.rs:259 src/settings_window/wiring.rs:280
 msgid "Resume"
 msgstr "Sürdür"
 
-#: src/library/admin/queue_card.rs:319
+#: src/library/admin/queue_card.rs:330
 #, rust-format
 msgid "Empty ({count})"
 msgstr "Boşalt ({count})"
 
-#: src/library/admin/queue_card.rs:330
+#: src/library/admin/queue_card.rs:341
 #, rust-format
 msgid "Clear Failed ({count})"
 msgstr "Başarısızları Temizle ({count})"
 
-#: src/library/admin/queue_card.rs:383 src/settings_window/status_poll.rs:210
+#: src/library/admin/queue_card.rs:394 src/settings_window/status_poll.rs:210
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: src/library/admin/queue_card.rs:391
+#: src/library/admin/queue_card.rs:402
 msgid "Idle"
 msgstr "Boşta"
 
-#: src/library/admin/queues.rs:21
+#: src/library/admin/queues.rs:22
 msgid "Backup Database"
 msgstr "Veritabanını Yedekle"
 
-#: src/library/admin/queues.rs:22
+#: src/library/admin/queues.rs:23
 msgid "Create Memories"
 msgstr "Anılar Oluştur"
 
-#: src/library/admin/queues.rs:23
+#: src/library/admin/queues.rs:24
 msgid "Clean Up People"
 msgstr "Kişileri Temizle"
 
-#: src/library/admin/queues.rs:24
+#: src/library/admin/queues.rs:25
 msgid "Clean Up Tags"
 msgstr "Etiketleri Temizle"
 
-#: src/library/admin/queues.rs:25
+#: src/library/admin/queues.rs:26
 msgid "Clean Up Users"
 msgstr "Kullanıcıları Temizle"
 
-#: src/library/admin/queues.rs:28
+#: src/library/admin/queues.rs:29
 msgid "Check Missing Files"
 msgstr "Eksik Dosyaları Kontrol Et"
 
-#: src/library/admin/queues.rs:32
+#: src/library/admin/queues.rs:33
 msgid "Check Untracked Files"
 msgstr "İzlenmeyen Dosyaları Kontrol Et"
 
-#: src/library/admin/queues.rs:36
+#: src/library/admin/queues.rs:37
 msgid "Check Checksums"
 msgstr "Sağlama Toplamlarını Kontrol Et"
 
-#: src/library/admin/queues.rs:84
+#: src/library/admin/queues.rs:91
 msgid "System Activity"
 msgstr "Sistem Etkinliği"
 
-#: src/library/admin/queues.rs:85
+#: src/library/admin/queues.rs:92
 msgid "Live throughput sampled every 2 seconds."
 msgstr "Canlı akış her 2 saniyede bir örneklenir."
 
-#: src/library/admin/queues.rs:118 src/library/lightbox/live.rs:16
+#: src/library/admin/queues.rs:125 src/library/lightbox/live.rs:16
 msgid "Live"
 msgstr "Canlı"
 
-#: src/library/admin/queues.rs:120
+#: src/library/admin/queues.rs:127
 msgid "Auto-refresh queue waveforms"
 msgstr "Kuyruk grafiklerini otomatik yenile"
 
-#: src/library/admin/queues.rs:126
+#: src/library/admin/queues.rs:133
 msgid "Refresh queues"
 msgstr "Kuyrukları yenile"
 
-#: src/library/admin/queues.rs:182
+#: src/library/admin/queues.rs:195
 msgid "No queues returned."
 msgstr "Kuyruk döndürülmedi."
 
-#: src/library/admin/queues.rs:233
+#: src/library/admin/queues.rs:262
 msgid "Could Not Update Queue"
 msgstr "Kuyruk Güncellenemedi"
 
-#: src/library/admin/queues.rs:244
+#: src/library/admin/queues.rs:276
 #, rust-format
 msgid "Run all {name} jobs?"
 msgstr "Tüm {name} işleri çalıştırılsın mı?"
 
-#: src/library/admin/queues.rs:245
+#: src/library/admin/queues.rs:277
 msgid "This re-processes every item in this queue and may take a long time."
 msgstr "Bu işlem kuyruktaki her öğeyi yeniden işler ve uzun sürebilir."
 
-#: src/library/admin/queues.rs:246 src/library/admin/queues.rs:308
+#: src/library/admin/queues.rs:278 src/library/admin/queues.rs:342
 msgid "Run"
 msgstr "Çalıştır"
 
-#: src/library/admin/queues.rs:262 src/library/admin/queues.rs:318
+#: src/library/admin/queues.rs:296 src/library/admin/queues.rs:354
 msgid "Job queued"
 msgstr "İş sıraya alındı"
 
-#: src/library/admin/queues.rs:263 src/library/admin/queues.rs:319
+#: src/library/admin/queues.rs:297 src/library/admin/queues.rs:355
 msgid "Could Not Start Job"
 msgstr "İş Başlatılamadı"
 
-#: src/library/admin/queues.rs:273
+#: src/library/admin/queues.rs:310
 #, rust-format
 msgid "Clear queue {name}?"
 msgstr "{name} kuyruğu temizlensin mi?"
 
-#: src/library/admin/queues.rs:275
+#: src/library/admin/queues.rs:312
 msgid "This removes waiting and failed jobs in this queue."
 msgstr "Bu kuyruktaki bekleyen ve başarısız işleri kaldırır."
 
-#: src/library/admin/queues.rs:277
+#: src/library/admin/queues.rs:314
 msgid "This removes waiting jobs in this queue."
 msgstr "Bu kuyruktaki bekleyen işleri kaldırır."
 
-#: src/library/admin/queues.rs:279 src/library/lightbox/rating.rs:28
+#: src/library/admin/queues.rs:316 src/library/lightbox/rating.rs:28
 #: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
-#: src/settings_window/library.rs:236 src/settings_window/queue_inspector.rs:43
+#: src/settings_window/library.rs:239 src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "Temizle"
 
-#: src/library/admin/queues.rs:291
+#: src/library/admin/queues.rs:325
 msgid "Could Not Clear Queue"
 msgstr "Kuyruk Temizlenemedi"
 
-#: src/library/admin/queues.rs:301
+#: src/library/admin/queues.rs:335
 msgid "Manual Jobs"
 msgstr "Manuel İşler"
 
-#: src/library/admin/queues.rs:303
+#: src/library/admin/queues.rs:337
 msgid "Trigger maintenance and integrity jobs immediately."
 msgstr "Bakım ve bütünlük işlerini hemen başlat."
-
-#: src/library/admin/user_editor.rs:45
-msgid "Edit User"
-msgstr "Kullanıcıyı Düzenle"
-
-#: src/library/admin/user_editor.rs:47
-msgid "New User"
-msgstr "Yeni Kullanıcı"
-
-#: src/library/admin/user_editor.rs:71
-msgid "Email"
-msgstr "E-posta"
-
-#: src/library/admin/user_editor.rs:76
-msgid "New password (optional)"
-msgstr "Yeni parola (isteğe bağlı)"
-
-#: src/library/admin/user_editor.rs:78 src/library/shared_link_dialog.rs:106
-msgid "Password (optional)"
-msgstr "Parola (isteğe bağlı)"
-
-#: src/library/admin/user_editor.rs:82
-msgid "Storage quota in GiB (empty = unlimited)"
-msgstr "GiB kota (boş = sınırsız)"
-
-#: src/library/admin/user_editor.rs:86
-msgid "Storage label (optional)"
-msgstr "Depolama etiketi (isteğe bağlı)"
-
-#: src/library/admin/user_editor.rs:94
-msgid "Administrator"
-msgstr "Yönetici"
-
-#: src/library/admin/user_editor.rs:98
-msgid "Require password change"
-msgstr "Parola değişikliği zorunlu"
-
-#: src/library/admin/user_editor.rs:111
-msgid "Quota must be a number in GiB."
-msgstr "Kota GiB cinsinden bir sayı olmalıdır."
-
-#: src/library/admin/user_editor.rs:113
-msgid "Quota must be zero or positive."
-msgstr "Kota sıfır veya pozitif olmalıdır."
-
-#: src/library/admin/user_editor.rs:129
-msgid "Invalid User"
-msgstr "Geçersiz Kullanıcı"
-
-#: src/library/admin/user_editor.rs:130
-msgid "Enter both a name and an email address."
-msgstr "Hem ad hem e-posta adresi girin."
-
-#: src/library/admin/user_editor.rs:137
-msgid "Invalid Quota"
-msgstr "Geçersiz Kota"
-
-#: src/library/admin/user_editor.rs:199
-msgid "Could Not Save User"
-msgstr "Kullanıcı Kaydedilemedi"
-
-#: src/library/admin/users.rs:69
-msgid "Search users"
-msgstr "Kullanıcı ara"
-
-#: src/library/admin/users.rs:74
-msgid "Show deleted users"
-msgstr "Silinen kullanıcıları göster"
-
-#: src/library/admin/users.rs:79
-msgid "New user"
-msgstr "Yeni kullanıcı"
-
-#: src/library/admin/users.rs:139
-msgid "No matching users."
-msgstr "Eşleşen kullanıcı yok."
-
-#: src/library/admin/users.rs:158 src/library/people_share_dialog.rs:79
-#: src/library/people_share_dialog.rs:333
-msgid "Admin"
-msgstr "Yönetici"
-
-#: src/library/admin/users.rs:161
-msgid "Deleted"
-msgstr "Silindi"
-
-#: src/library/admin/users.rs:186
-msgid "User actions"
-msgstr "Kullanıcı işlemleri"
-
-#: src/library/admin/users.rs:194 src/library/context_menu/manage.rs:355
-msgid "Restore"
-msgstr "Geri Yükle"
-
-#: src/library/admin/users.rs:199
-msgid "Delete Permanently…"
-msgstr "Kalıcı Olarak Sil…"
-
-#: src/library/admin/users.rs:223
-msgid "Could Not Restore User"
-msgstr "Kullanıcı Geri Yüklenemedi"
-
-#: src/library/admin/users.rs:232
-msgid "This permanently deletes the user and their assets."
-msgstr "Kullanıcıyı ve medyalarını kalıcı olarak siler."
-
-#: src/library/admin/users.rs:234
-msgid ""
-"This schedules the user for deletion. You can restore them before cleanup "
-"runs."
-msgstr "Silme işlemini planlar. Temizlikten önce geri yüklenebilir."
-
-#: src/library/admin/users.rs:248
-msgid "Could Not Delete User"
-msgstr "Kullanıcı Silinemedi"
 
 #: src/library/album_activity.rs:60
 #, rust-format
@@ -1906,7 +1599,7 @@ msgstr "Albüm Silinemedi"
 msgid "Deleted “{album_name}”"
 msgstr "“{album_name}” silindi"
 
-#: src/library/album_download.rs:20 src/library/controls.rs:377
+#: src/library/album_download.rs:20 src/library/controls.rs:387
 #: src/library/staging_view.rs:148
 msgid "Album"
 msgstr "Albüm"
@@ -1950,7 +1643,7 @@ msgid "Album unpinned"
 msgstr "Albüm sabitlemesi kaldırıldı"
 
 #: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:29
-#: src/library/people_view.rs:359 src/library/tags_view.rs:205
+#: src/library/people_view.rs:383 src/library/tags_view.rs:227
 msgid "Rename…"
 msgstr "Yeniden Adlandır…"
 
@@ -1994,7 +1687,7 @@ msgid "Album name"
 msgstr "Albüm adı"
 
 #: src/library/album_edit.rs:114 src/library/download.rs:400
-#: src/library/tags_view.rs:182 src/library/tags_view.rs:277
+#: src/library/tags_view.rs:200 src/library/tags_view.rs:299
 msgid "Rename"
 msgstr "Yeniden Adlandır"
 
@@ -2216,7 +1909,7 @@ msgid "Shared with"
 msgstr "Şununla paylaşıldı:"
 
 #: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:95
-#: src/library/sharing_view.rs:279
+#: src/library/sharing_view.rs:295
 msgid "Find people by name or email"
 msgstr "Kişileri ad veya e-posta ile bulun"
 
@@ -2253,7 +1946,7 @@ msgstr "Bu kişiyle paylaşımı durdur"
 msgid "Could Not Remove Person"
 msgstr "Kişi Kaldırılamadı"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:376
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:392
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "Ekle"
@@ -2277,7 +1970,7 @@ msgstr "Albüm oluştur"
 msgid "Choose a name for the new album."
 msgstr "Yeni albüm için bir ad seçin."
 
-#: src/library/album_wiring.rs:92 src/library/source_loading.rs:98
+#: src/library/album_wiring.rs:92 src/library/source_loading.rs:95
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr "Albümler yüklenemedi: {err}"
@@ -2355,11 +2048,11 @@ msgstr "Benim"
 msgid "Shared"
 msgstr "Paylaşılan"
 
-#: src/library/albums_view/list.rs:121 src/library/albums_view/tile.rs:34
+#: src/library/albums_view/list.rs:121 src/library/albums_view/tile.rs:35
 msgid "Pinned"
 msgstr "Sabitlendi"
 
-#: src/library/albums_view/list.rs:128 src/library/albums_view/tile.rs:73
+#: src/library/albums_view/list.rs:128 src/library/albums_view/tile.rs:74
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
@@ -2367,8 +2060,8 @@ msgid_plural "{n} items"
 msgstr[0] "{n} öge"
 msgstr[1] "{n} öge"
 
-#: src/library/albums_view/menu.rs:27 src/library/people_view.rs:388
-#: src/library/people_view/bulk.rs:68
+#: src/library/albums_view/menu.rs:27 src/library/people_view.rs:412
+#: src/library/people_view/bulk.rs:69
 msgid "Share…"
 msgstr "Paylaş…"
 
@@ -2377,13 +2070,13 @@ msgid "Create Share Link…"
 msgstr "Paylaşım Bağlantısı Oluştur…"
 
 #: src/library/albums_view/menu.rs:34 src/library/albums_view/menu.rs:40
-#: src/library/context_menu.rs:139 src/library/shared_links_view.rs:415
+#: src/library/context_menu.rs:139 src/library/shared_links_view.rs:431
 #: src/library/shortcuts_dialog.rs:139
 msgid "Download"
 msgstr "İndir"
 
 #: src/library/albums_view/menu.rs:41
-#: src/library/source_header/enrichment.rs:244
+#: src/library/source_header/enrichment.rs:277
 msgid "Leave Album…"
 msgstr "Albümden Ayrıl…"
 
@@ -2438,11 +2131,11 @@ msgstr "Çekilme tarihi"
 msgid "Pick date and time"
 msgstr "Tarih ve saat seç"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:253
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:277
 msgid "Favorite"
 msgstr "Favori"
 
-#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:154
+#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:169
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
@@ -2546,25 +2239,25 @@ msgstr "Etiket bul veya oluştur"
 msgid "Create “{query}”"
 msgstr "“{query}” oluştur"
 
-#: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
+#: src/library/bottom_nav.rs:11 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
 #: src/library/sidebar/rows.rs:44 src/library/source_header.rs:277
-#: src/library/utilities/controls.rs:29
+#: src/library/utilities/controls.rs:30
 msgid "Photos"
 msgstr "Fotoğraflar"
 
-#: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
+#: src/library/bottom_nav.rs:12 src/library/shortcuts_dialog.rs:58
 #: src/library/sidebar/rows.rs:68 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "Keşfet"
 
-#: src/library/bottom_nav.rs:12 src/library/navigation.rs:183
+#: src/library/bottom_nav.rs:13 src/library/navigation.rs:183
 #: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:261
 #: src/library/sidebar/rows.rs:74
 msgid "Map"
 msgstr "Harita"
 
-#: src/library/bottom_nav.rs:13 src/library/navigation.rs:206
+#: src/library/bottom_nav.rs:14 src/library/navigation.rs:206
 #: src/library/search_filters.rs:88 src/library/shortcuts_dialog.rs:64
 #: src/library/sidebar/rows.rs:86
 msgid "Albums"
@@ -2648,56 +2341,56 @@ msgstr "Kaydır"
 msgid "Change Date and Time"
 msgstr "Tarih ve Saati Değiştir"
 
-#: src/library/bulk_more.rs:55
+#: src/library/bulk_more.rs:68
 msgid "Only the owner can change these photos"
 msgstr "Bu fotoğrafları yalnızca sahibi değiştirebilir"
 
-#: src/library/bulk_more.rs:87
+#: src/library/bulk_more.rs:102
 msgid "Unfavorite selected"
 msgstr "Seçilenleri favorilerden çıkar"
 
-#: src/library/bulk_more.rs:92 src/library/window_layout/bulk_bar.rs:234
+#: src/library/bulk_more.rs:107 src/library/window_layout/bulk_bar.rs:234
 msgid "Favorite selected"
 msgstr "Seçilenleri favorilere ekle"
 
-#: src/library/bulk_more.rs:107
+#: src/library/bulk_more.rs:122
 msgid "Couldn't update favorites"
 msgstr "Favoriler güncellenemedi"
 
-#: src/library/bulk_more.rs:119
+#: src/library/bulk_more.rs:134
 #, rust-format
 msgid "Added {n} photo to favorites"
 msgid_plural "Added {n} photos to favorites"
 msgstr[0] "{n} fotoğraf favorilere eklendi"
 msgstr[1] "{n} fotoğraf favorilere eklendi"
 
-#: src/library/bulk_more.rs:125
+#: src/library/bulk_more.rs:140
 #, rust-format
 msgid "Removed {n} photo from favorites"
 msgid_plural "Removed {n} photos from favorites"
 msgstr[0] "{n} fotoğraf favorilerden kaldırıldı"
 msgstr[1] "{n} fotoğraf favorilerden kaldırıldı"
 
-#: src/library/bulk_more.rs:141
+#: src/library/bulk_more.rs:156
 #, rust-format
 msgid "Describe {n} Photo"
 msgid_plural "Describe {n} Photos"
 msgstr[0] "{n} Fotoğrafı Betimle"
 msgstr[1] "{n} Fotoğrafı Betimle"
 
-#: src/library/bulk_more.rs:152
+#: src/library/bulk_more.rs:167
 msgid "Each photo gets this description in place of its own."
 msgstr "Her fotoğraf kendi açıklaması yerine bu açıklamayı alır."
 
-#: src/library/bulk_more.rs:171
+#: src/library/bulk_more.rs:186
 msgid "Select one photo and one video to link"
 msgstr "Bağlamak için bir fotoğraf ve bir video seçin"
 
-#: src/library/bulk_more.rs:202
+#: src/library/bulk_more.rs:217
 msgid "Description saved"
 msgstr "Açıklama kaydedildi"
 
-#: src/library/bulk_more.rs:203
+#: src/library/bulk_more.rs:218
 msgid "Couldn't save the description"
 msgstr "Açıklama kaydedilemedi"
 
@@ -2810,14 +2503,14 @@ msgid_plural "Updated tags on {n} photos"
 msgstr[0] "{n} fotoğrafın etiketleri güncellendi"
 msgstr[1] "{n} fotoğrafın etiketleri güncellendi"
 
-#: src/library/clipboard.rs:141
+#: src/library/clipboard.rs:145
 #, rust-format
 msgid "Copied {n} photo"
 msgid_plural "Copied {n} photos"
 msgstr[0] "{n} fotoğraf kopyalandı"
 msgstr[1] "{n} fotoğraf kopyalandı"
 
-#: src/library/clipboard.rs:151
+#: src/library/clipboard.rs:155
 #, rust-format
 msgid ""
 "Pasting into an album here adds all {count}. Only {local} are on this "
@@ -2827,45 +2520,52 @@ msgstr ""
 "bu bilgisayardadır, bu nedenle Dosyalar gibi diğer uygulamalar yalnızca "
 "bunları yapıştırır; geri kalanı için İndir'i kullanın."
 
-#: src/library/clipboard.rs:162
+#: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
 msgstr "Fotoğraflar veya albümlere yapıştır"
 
-#: src/library/clipboard.rs:177 src/library/clipboard.rs:187
+#: src/library/clipboard.rs:181 src/library/clipboard.rs:191
 msgid "Couldn't paste"
 msgstr "Yapıştırılamadı"
 
-#: src/library/clipboard.rs:186 src/library/clipboard.rs:191
-#: src/library/clipboard.rs:226
+#: src/library/clipboard.rs:190 src/library/clipboard.rs:195
+#: src/library/clipboard.rs:230
 msgid "No photos to paste"
 msgstr "Yapıştırılacak fotoğraf yok"
 
-#: src/library/clipboard.rs:233 src/library/upload_stack.rs:74
+#: src/library/clipboard.rs:237 src/library/upload_stack.rs:74
 #, rust-format
 msgid "Uploading {n} file…"
 msgid_plural "Uploading {n} files…"
 msgstr[0] "{n} dosya yükleniyor…"
 msgstr[1] "{n} dosya yükleniyor…"
 
-#: src/library/clipboard.rs:262
+#: src/library/clipboard.rs:266
 msgid "Already in your library"
 msgstr "Zaten kitaplığınızda"
 
-#: src/library/clipboard.rs:273
+#: src/library/clipboard.rs:277
 msgid "Uploading pasted image…"
 msgstr "Yapıştırılan resim yükleniyor…"
 
-#: src/library/clipboard.rs:279
+#: src/library/clipboard.rs:283
 msgid "Pasted image"
 msgstr "Yapıştırılan resim"
 
-#: src/library/clipboard.rs:290
+#: src/library/clipboard.rs:294
 msgid "Pasted image uploaded"
 msgstr "Yapıştırılan resim yüklendi"
 
-#: src/library/clipboard.rs:294
+#: src/library/clipboard.rs:298
 msgid "Couldn't paste the image"
 msgstr "Resim yapıştırılamadı"
+
+#: src/library/content_state.rs:24
+#, rust-format
+msgid "{n} asset"
+msgid_plural "{n} assets"
+msgstr[0] "{n} öge"
+msgstr[1] "{n} öge"
 
 #: src/library/content_state.rs:128 src/library/sidebar.rs:36
 msgid "Statistics unavailable"
@@ -2911,7 +2611,7 @@ msgstr "seçilen öge"
 msgid "Fetching library data from the Immich server"
 msgstr "Kitaplık verileri Immich sunucusundan alınıyor"
 
-#: src/library/content_state.rs:367 src/library/masonry/canvas_helpers.rs:138
+#: src/library/content_state.rs:367 src/library/masonry/canvas_helpers.rs:143
 #: src/library/server_stats_dialog.rs:161
 msgid "Missing API Permissions"
 msgstr "Eksik API İzinleri"
@@ -2962,7 +2662,7 @@ msgstr "Dosya açılamadı"
 msgid "Could not locate a cache directory."
 msgstr "Önbellek dizini bulunamadı."
 
-#: src/library/context_menu.rs:316 src/library/lightbox/details.rs:205
+#: src/library/context_menu.rs:315 src/library/lightbox/details.rs:205
 msgid "Details"
 msgstr "Ayrıntılar"
 
@@ -2970,7 +2670,7 @@ msgstr "Ayrıntılar"
 msgid "Add to Share Link…"
 msgstr "Paylaşım Bağlantısına Ekle…"
 
-#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:438
+#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:443
 msgid "Add to Album…"
 msgstr "Albüme Ekle…"
 
@@ -2982,7 +2682,7 @@ msgstr "Albüm Kapağı Olarak Ayarla"
 msgid "Remove from Album"
 msgstr "Albümden Kaldır"
 
-#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:436
+#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:441
 msgid "Edit Info…"
 msgstr "Bilgileri Düzenle…"
 
@@ -3022,15 +2722,24 @@ msgstr "Konum Ayarla…"
 msgid "Move to Trash"
 msgstr "Çöp Kutusuna Taşı"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:367
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:230
+#: src/library/tags_view.rs:235 src/library/workflows_view.rs:264
+msgid "Delete…"
+msgstr "Sil…"
+
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:391
 msgid "Remove from Favorites"
 msgstr "Favorilerden Kaldır"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:369
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:393
 msgid "Add to Favorites"
 msgstr "Favorilere Ekle"
 
-#: src/library/context_menu/manage.rs:365 src/library/trash_view.rs:207
+#: src/library/context_menu/manage.rs:355
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#: src/library/context_menu/manage.rs:365 src/library/trash_view.rs:208
 msgid "Delete Permanently"
 msgstr "Kalıcı Olarak Sil"
 
@@ -3056,7 +2765,7 @@ msgid "Most assets"
 msgstr "En çok öge"
 
 #: src/library/controls/sort.rs:64 src/library/search_filters.rs:153
-#: src/library/theme/palettes.rs:54 src/library/theme/palettes.rs:82
+#: src/library/theme/palettes.rs:54 src/library/theme/palettes.rs:96
 msgid "Default"
 msgstr "Öntanımlı"
 
@@ -3170,31 +2879,31 @@ msgstr "Yalnızca Bir Kez"
 msgid "Always"
 msgstr "Her Zaman"
 
-#: src/library/drop_target.rs:82
+#: src/library/drop_target.rs:89
 msgid "No supported media files in drop"
 msgstr "Bırakılanlar arasında desteklenen ortam dosyası yok"
 
-#: src/library/duplicates_view.rs:43
+#: src/library/duplicates_view.rs:44
 msgid "Previous group"
 msgstr "Önceki grup"
 
-#: src/library/duplicates_view.rs:44
+#: src/library/duplicates_view.rs:45
 msgid "Next group"
 msgstr "Sonraki grup"
 
-#: src/library/duplicates_view.rs:86
+#: src/library/duplicates_view.rs:87
 msgid "Not Duplicates"
 msgstr "Yinelenen Değil"
 
-#: src/library/duplicates_view.rs:87
+#: src/library/duplicates_view.rs:88
 msgid "Keep every photo and stop showing this group"
 msgstr "Tüm fotoğrafları sakla ve bu grubu bir daha gösterme"
 
-#: src/library/duplicates_view.rs:96
+#: src/library/duplicates_view.rs:97
 msgid "No Duplicates"
 msgstr "Yinelenen Yok"
 
-#: src/library/duplicates_view.rs:98
+#: src/library/duplicates_view.rs:99
 msgid ""
 "Immich hasn't found any duplicate photos. It looks for them when its "
 "duplicate detection job runs."
@@ -3202,20 +2911,20 @@ msgstr ""
 "Immich hiç yinelenen fotoğraf bulamadı. Yinelenenleri algılama görevi "
 "çalıştığında bunları arar."
 
-#: src/library/duplicates_view.rs:123
+#: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
 msgstr "Fotoğrafı saklamak veya çöpe taşımak için üzerine dokunun."
 
-#: src/library/duplicates_view.rs:212
+#: src/library/duplicates_view.rs:226
 msgid "Could Not Load Duplicates"
 msgstr "Yinelenenler Yüklenemedi"
 
-#: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:133 src/library/people_view.rs:154
-#: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:104
-#: src/library/sharing_view.rs:189 src/library/tags_view.rs:76
-#: src/library/workflows_view.rs:138 src/library/workflows_view.rs:222
-#: src/library/workflows_view.rs:310 src/library/workflows_view/editor.rs:387
+#: src/library/duplicates_view.rs:228 src/library/folders_view.rs:71
+#: src/library/memories_view.rs:140 src/library/people_view.rs:173
+#: src/library/shared_links_view.rs:107 src/library/sharing_view.rs:108
+#: src/library/sharing_view.rs:200 src/library/tags_view.rs:78
+#: src/library/workflows_view.rs:145 src/library/workflows_view.rs:233
+#: src/library/workflows_view.rs:328 src/library/workflows_view/editor.rs:387
 #, rust-format
 msgid ""
 "{err}\n"
@@ -3226,61 +2935,61 @@ msgstr ""
 "\n"
 "API anahtarınız '{permission}' iznine gerek duyuyor."
 
-#: src/library/duplicates_view.rs:261
+#: src/library/duplicates_view.rs:275
 #, rust-format
 msgid "Group {n} of {total}"
 msgstr "Grup {n} / {total}"
 
-#: src/library/duplicates_view.rs:280
+#: src/library/duplicates_view.rs:294
 #, rust-format
 msgid "Trash {n} Photo"
 msgid_plural "Trash {n} Photos"
 msgstr[0] "{n} Fotoğrafı Çöpe Taşı"
 msgstr[1] "{n} Fotoğrafı Çöpe Taşı"
 
-#: src/library/duplicates_view.rs:282
+#: src/library/duplicates_view.rs:296
 #, rust-format
 msgid "Delete {n} Photo"
 msgid_plural "Delete {n} Photos"
 msgstr[0] "{n} Fotoğrafı Sil"
 msgstr[1] "{n} Fotoğrafı Sil"
 
-#: src/library/duplicates_view.rs:323
+#: src/library/duplicates_view.rs:337
 #, rust-format
 msgid "Delete {n} photo permanently?"
 msgid_plural "Delete {n} photos permanently?"
 msgstr[0] "{n} fotoğraf kalıcı olarak silinsin mi?"
 msgstr[1] "{n} fotoğraf kalıcı olarak silinsin mi?"
 
-#: src/library/duplicates_view.rs:333
+#: src/library/duplicates_view.rs:347
 msgid "Trash is turned off on this server, so this can't be undone."
 msgstr "Bu sunucuda çöp kutusu kapalı olduğundan bu işlem geri alınamaz."
 
-#: src/library/duplicates_view.rs:352
+#: src/library/duplicates_view.rs:366
 #, rust-format
 msgid "Kept {kept}, trashed {n}"
 msgid_plural "Kept {kept}, trashed {n}"
 msgstr[0] "{kept} saklandı, {n} çöpe taşındı"
 msgstr[1] "{kept} saklandı, {n} çöpe taşındı"
 
-#: src/library/duplicates_view.rs:374
+#: src/library/duplicates_view.rs:388
 msgid "Marked as not duplicates"
 msgstr "Yinelenen değil olarak işaretlendi"
 
-#: src/library/duplicates_view.rs:404
+#: src/library/duplicates_view.rs:418
 msgid "Couldn't update the duplicates"
 msgstr "Yinelenenler güncellenemedi"
 
-#: src/library/duplicates_view/cards.rs:178
+#: src/library/duplicates_view/cards.rs:181
 msgid "Keep"
 msgstr "Sakla"
 
-#: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
+#: src/library/duplicates_view/cards.rs:184 src/library/shortcuts_dialog.rs:63
 #: src/library/sidebar/rows.rs:134 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "Çöpe Taşı"
 
-#: src/library/duplicates_view/cards.rs:202
+#: src/library/duplicates_view/cards.rs:205
 #, rust-format
 msgid "{size}, largest"
 msgstr "{size}, en büyük"
@@ -3328,7 +3037,7 @@ msgstr "Önceki yıl"
 msgid "Later year"
 msgstr "Sonraki yıl"
 
-#: src/library/explore_view/calendar.rs:86 src/library/lightbox/details.rs:453
+#: src/library/explore_view/calendar.rs:86 src/library/lightbox/details.rs:462
 #: src/library/map/settings.rs:76
 msgid "Taken"
 msgstr "Çekildi"
@@ -3337,7 +3046,7 @@ msgstr "Çekildi"
 msgid "By when the photos were taken"
 msgstr "Fotoğrafların çekildiği tarihe göre"
 
-#: src/library/explore_view/calendar.rs:92 src/library/folders_view/rows.rs:154
+#: src/library/explore_view/calendar.rs:92 src/library/folders_view/rows.rs:171
 msgid "Show Photos"
 msgstr "Fotoğrafları Göster"
 
@@ -3362,11 +3071,11 @@ msgid "Less"
 msgstr "Daha az"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:343
-#: src/library/shared_links_view.rs:172
-#: src/library/source_header/enrichment.rs:250
-#: src/library/source_header/enrichment.rs:279
-#: src/library/source_header/enrichment.rs:334
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:367
+#: src/library/shared_links_view.rs:176
+#: src/library/source_header/enrichment.rs:283
+#: src/library/source_header/enrichment.rs:317
+#: src/library/source_header/enrichment.rs:376
 msgid "More"
 msgstr "Daha çok"
 
@@ -3423,49 +3132,49 @@ msgstr "Favori güncellenemedi"
 msgid "Could Not Load Folders"
 msgstr "Klasörler Yüklenemedi"
 
-#: src/library/folders_view.rs:131
+#: src/library/folders_view.rs:135
 msgid "No Folders"
 msgstr "Klasör Yok"
 
-#: src/library/folders_view.rs:132
+#: src/library/folders_view.rs:136
 msgid "Folders appear once Immich has photos from them."
 msgstr "Klasörler, Immich bunlardan fotoğraflar aldığında görünür."
 
-#: src/library/folders_view/path_bar.rs:30
+#: src/library/folders_view/path_bar.rs:31
 msgid "Folder path"
 msgstr "Klasör yolu"
 
-#: src/library/folders_view/path_bar.rs:36
+#: src/library/folders_view/path_bar.rs:37
 msgid "Enter a path (Ctrl+L)"
 msgstr "Bir yol girin (Ctrl+L)"
 
-#: src/library/folders_view/path_bar.rs:219
+#: src/library/folders_view/path_bar.rs:237
 #, rust-format
 msgid "No folder at {path}"
 msgstr "{path} konumunda klasör yok"
 
-#: src/library/folders_view/rows.rs:32
+#: src/library/folders_view/rows.rs:33
 #, rust-format
 msgid "Photos in {folder}"
 msgstr "{folder} içindeki fotoğraflar"
 
-#: src/library/folders_view/rows.rs:52
+#: src/library/folders_view/rows.rs:57
 msgid "Show photos"
 msgstr "Fotoğrafları göster"
 
-#: src/library/folders_view/rows.rs:65
+#: src/library/folders_view/rows.rs:74
 #, rust-format
 msgid "{n} folder"
 msgid_plural "{n} folders"
 msgstr[0] "{n} klasör"
 msgstr[1] "{n} klasör"
 
-#: src/library/folders_view/rows.rs:72 src/library/tags_view.rs:155
+#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:181
 #, rust-format
 msgid "Open {name}"
 msgstr "{name} ögesini aç"
 
-#: src/library/folders_view/rows.rs:144
+#: src/library/folders_view/rows.rs:161
 msgid "Copy Path"
 msgstr "Yolu Kopyala"
 
@@ -3587,12 +3296,12 @@ msgstr "Koordinatlar"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:290
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:293
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:295
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:298
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3607,7 +3316,7 @@ msgstr "{size} KB"
 msgid "{size} B"
 msgstr "{size} B"
 
-#: src/library/lightbox/details.rs:451
+#: src/library/lightbox/details.rs:460
 msgid "Modified"
 msgstr "Değiştirilme"
 
@@ -3729,7 +3438,7 @@ msgstr "Tümünü Sıfırla"
 msgid "Revert to Original…"
 msgstr "Özgün Hâline Döndür…"
 
-#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:295
+#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:297
 msgid "Edit Photo"
 msgstr "Fotoğrafı Düzenle"
 
@@ -3869,11 +3578,11 @@ msgstr "Dosyalar"
 msgid "Fullsize"
 msgstr "Tam boyut"
 
-#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:110
+#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:104
 msgid "Preview"
 msgstr "Önizleme"
 
-#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:109
+#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:103
 msgid "Thumbnail"
 msgstr "Küçük Resim"
 
@@ -3921,6 +3630,11 @@ msgstr "Dosya İndirilemedi"
 msgid "Delete file"
 msgstr "Dosyayı sil"
 
+#: src/library/lightbox/files.rs:164 src/library/workflows_view.rs:313
+#, rust-format
+msgid "Delete {name}?"
+msgstr "{name} silinsin mi?"
+
 #: src/library/lightbox/files.rs:165
 msgid "This removes the generated or sidecar file from Immich."
 msgstr "Bu işlem oluşturulan veya yan dosyayı Immich'ten kaldırır."
@@ -3929,31 +3643,31 @@ msgstr "Bu işlem oluşturulan veya yan dosyayı Immich'ten kaldırır."
 msgid "Could Not Delete File"
 msgstr "Dosya Silinemedi"
 
-#: src/library/lightbox/interaction.rs:226 src/library/lightbox/widgets.rs:344
+#: src/library/lightbox/interaction.rs:227 src/library/lightbox/widgets.rs:349
 msgid "Raw"
 msgstr "RAW"
 
-#: src/library/lightbox/interaction.rs:228 src/library/lightbox/widgets.rs:346
+#: src/library/lightbox/interaction.rs:229 src/library/lightbox/widgets.rs:351
 msgid "Prev"
 msgstr "Önceki"
 
-#: src/library/lightbox/interaction.rs:330
+#: src/library/lightbox/interaction.rs:331
 msgid "Add a description"
 msgstr "Bir açıklama ekle"
 
-#: src/library/lightbox/interaction/rendering.rs:93
+#: src/library/lightbox/interaction/rendering.rs:89
 msgid "On Immich and locally"
 msgstr "Immich üzerinde ve yerelde"
 
-#: src/library/lightbox/interaction/rendering.rs:94
+#: src/library/lightbox/interaction/rendering.rs:90
 msgid "Local only"
 msgstr "Yalnızca yerel"
 
-#: src/library/lightbox/interaction/rendering.rs:95
+#: src/library/lightbox/interaction/rendering.rs:91
 msgid "On Immich only"
 msgstr "Yalnızca Immich üzerinde"
 
-#: src/library/lightbox/interaction/rendering.rs:101
+#: src/library/lightbox/interaction/rendering.rs:97
 #, rust-format
 msgid "Created: {date}"
 msgstr "Oluşturulma: {date}"
@@ -4007,7 +3721,7 @@ msgstr "Tüm Metni Kopyala"
 msgid "Hide recognized text (T)"
 msgstr "Tanınan metni gizle (T)"
 
-#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:353
+#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:358
 msgid "Show recognized text (T)"
 msgstr "Tanınan metni göster (T)"
 
@@ -4031,7 +3745,7 @@ msgstr "Çevreye bak (P)"
 msgid "No one is tagged yet."
 msgstr "Henüz kimse etiketlenmedi."
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:289
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:313
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "{name} adlı kişinin fotoğraflarını göster"
@@ -4062,11 +3776,11 @@ msgstr "Puan"
 msgid "Pause (Space)"
 msgstr "Duraklat (Boşluk)"
 
-#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:151
+#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:153
 msgid "Previous (Left)"
 msgstr "Önceki (Sol)"
 
-#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:152
+#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:154
 msgid "Next (Right)"
 msgstr "Sonraki (Sağ)"
 
@@ -4188,59 +3902,59 @@ msgstr[1] "{n} fotoğraf yığınlandı"
 msgid "The video file is no longer on disk."
 msgstr "Video dosyası artık diskte yok."
 
-#: src/library/lightbox/widgets.rs:143
+#: src/library/lightbox/widgets.rs:145
 msgid "Back to library"
 msgstr "Kitaplığa geri dön"
 
-#: src/library/lightbox/widgets.rs:155
+#: src/library/lightbox/widgets.rs:157
 msgid "Toggle details (I)"
 msgstr "Ayrıntıları aç/kapat (I)"
 
-#: src/library/lightbox/widgets.rs:162
+#: src/library/lightbox/widgets.rs:164
 msgid "More (Shift+F10)"
 msgstr "Daha fazla (Shift+F10)"
 
-#: src/library/lightbox/widgets.rs:243
+#: src/library/lightbox/widgets.rs:245
 msgid "Preview unavailable"
 msgstr "Önizleme kullanılamıyor"
 
-#: src/library/lightbox/widgets.rs:253
+#: src/library/lightbox/widgets.rs:255
 msgid "Open in external app"
 msgstr "Harici uygulamada aç"
 
-#: src/library/lightbox/widgets.rs:287
+#: src/library/lightbox/widgets.rs:289
 msgid "Play video (Space)"
 msgstr "Videoyu oynat (Boşluk)"
 
-#: src/library/lightbox/widgets.rs:298
+#: src/library/lightbox/widgets.rs:300
 msgid "Download asset"
 msgstr "Ögeyi indir"
 
-#: src/library/lightbox/widgets.rs:299
+#: src/library/lightbox/widgets.rs:301
 msgid "Open with…"
 msgstr "Birlikte aç…"
 
-#: src/library/lightbox/widgets.rs:300
+#: src/library/lightbox/widgets.rs:302
 msgid "Move to trash (Delete)"
 msgstr "Çöp kutusuna taşı (Delete)"
 
-#: src/library/lightbox/widgets.rs:348
+#: src/library/lightbox/widgets.rs:353
 msgid "Toggle preview vs original full-resolution image"
 msgstr "Önizleme ile tam çözünürlüklü özgün resim arasında geçiş yap"
 
-#: src/library/lightbox/widgets.rs:360
+#: src/library/lightbox/widgets.rs:365
 msgid "Zoom out (Ctrl+-)"
 msgstr "Uzaklaştır (Ctrl+-)"
 
-#: src/library/lightbox/widgets.rs:361
+#: src/library/lightbox/widgets.rs:366
 msgid "Zoom in (Ctrl++)"
 msgstr "Yakınlaştır (Ctrl++)"
 
-#: src/library/lightbox/widgets.rs:364
+#: src/library/lightbox/widgets.rs:369
 msgid "Reset zoom (Ctrl+0)"
 msgstr "Yakınlaştırmayı sıfırla (Ctrl+0)"
 
-#: src/library/lightbox/widgets.rs:456
+#: src/library/lightbox/widgets.rs:461
 msgid "Loading details…"
 msgstr "Ayrıntılar yükleniyor…"
 
@@ -4407,7 +4121,7 @@ msgstr "Burada uydu görüntüsü yok"
 msgid "Cancelled"
 msgstr "İptal edildi"
 
-#: src/library/map/satellite.rs:277
+#: src/library/map/satellite.rs:280 src/library/map/satellite.rs:295
 #, rust-format
 msgid "VersaTiles asked to wait {seconds} s"
 msgstr "VersaTiles {seconds} sn beklemeyi istedi"
@@ -4472,12 +4186,12 @@ msgstr "Paylaşılan Albümleri Dahil Et"
 msgid "Photos in albums shared with you"
 msgstr "Sizinle paylaşılan albümlerdeki fotoğraflar"
 
-#: src/library/map/settings.rs:101 src/library/utilities/controls.rs:97
+#: src/library/map/settings.rs:101 src/library/utilities/controls.rs:108
 #: src/settings_window/behavior.rs:140
 msgid "From"
 msgstr "Başlangıç"
 
-#: src/library/map/settings.rs:102 src/library/utilities/controls.rs:98
+#: src/library/map/settings.rs:102 src/library/utilities/controls.rs:109
 #: src/settings_window/behavior.rs:141
 msgid "Until"
 msgstr "Bitiş"
@@ -4486,7 +4200,7 @@ msgstr "Bitiş"
 msgid "Map Settings"
 msgstr "Harita Ayarları"
 
-#: src/library/map/settings.rs:173 src/library/utilities/controls.rs:109
+#: src/library/map/settings.rs:173 src/library/utilities/controls.rs:120
 msgid "Show"
 msgstr "Göster"
 
@@ -4568,7 +4282,7 @@ msgid_plural "{n} files"
 msgstr[0] "{n} dosya"
 msgstr[1] "{n} dosya"
 
-#: src/library/masonry/canvas_helpers.rs:139
+#: src/library/masonry/canvas_helpers.rs:144
 msgid ""
 "Your API key is missing permissions required to view thumbnails. Please "
 "ensure the key has 'asset.view' enabled."
@@ -4577,92 +4291,92 @@ msgstr ""
 "değil. Lütfen anahtar için 'asset.view' izninin etkinleştirildiğinden emin "
 "olun."
 
-#: src/library/memories.rs:154
+#: src/library/memories.rs:161
 #, rust-format
 msgid "{name}'s birthday"
 msgstr "{name} adlı kişinin doğum günü"
 
-#: src/library/memories.rs:162
+#: src/library/memories.rs:169
 #, rust-format
 msgid "{n} year ago"
 msgid_plural "{n} years ago"
 msgstr[0] "{n} yıl önce"
 msgstr[1] "{n} yıl önce"
 
-#: src/library/memories.rs:165
+#: src/library/memories.rs:172
 msgid "This year"
 msgstr "Bu yıl"
 
-#: src/library/memories.rs:166
+#: src/library/memories.rs:173
 msgid "Memory"
 msgstr "Anı"
 
-#: src/library/memories.rs:294
+#: src/library/memories.rs:301
 msgid "Remove from Memory"
 msgstr "Anıdan Kaldır"
 
-#: src/library/memories.rs:323
+#: src/library/memories.rs:330
 msgid "Removed from this memory"
 msgstr "Bu anıdan kaldırıldı"
 
-#: src/library/memories.rs:325
+#: src/library/memories.rs:332
 msgid "Couldn't change the memory"
 msgstr "Anı değiştirilemedi"
 
-#: src/library/memories_view.rs:81
+#: src/library/memories_view.rs:82
 msgid "Saved"
 msgstr "Kaydedilenler"
 
-#: src/library/memories_view.rs:131
+#: src/library/memories_view.rs:138
 msgid "Could Not Load Memories"
 msgstr "Anılar Yüklenemedi"
 
-#: src/library/memories_view.rs:153
+#: src/library/memories_view.rs:160
 msgid "No Saved Memories"
 msgstr "Kaydedilen Anı Yok"
 
-#: src/library/memories_view.rs:154
+#: src/library/memories_view.rs:161
 msgid "Save a memory to keep it easy to revisit."
 msgstr "Kolayca tekrar görmek için bir anıyı kaydedin."
 
-#: src/library/memories_view.rs:158
+#: src/library/memories_view.rs:165
 msgid "No Memories"
 msgstr "Anı Yok"
 
-#: src/library/memories_view.rs:159
+#: src/library/memories_view.rs:166
 msgid "Memories appear here once Immich generates them."
 msgstr "Immich anıları oluşturduğunda burada görünür."
 
-#: src/library/memories_view.rs:232
+#: src/library/memories_view.rs:243
 msgid "Unsave memory"
 msgstr "Anıyı kayıttan çıkar"
 
-#: src/library/memories_view.rs:234
+#: src/library/memories_view.rs:245
 msgid "Save memory"
 msgstr "Anıyı kaydet"
 
-#: src/library/memories_view.rs:247
+#: src/library/memories_view.rs:262
 msgid "Delete memory"
 msgstr "Anıyı sil"
 
-#: src/library/memories_view.rs:257
+#: src/library/memories_view.rs:275
 #, rust-format
 msgid "Delete “{title}”?"
 msgstr "“{title}” silinsin mi?"
 
-#: src/library/memories_view.rs:258
+#: src/library/memories_view.rs:276
 msgid "Your photos stay in your library."
 msgstr "Fotoğraflarınız kitaplığınızda kalır."
 
-#: src/library/memories_view.rs:269
+#: src/library/memories_view.rs:288
 msgid "Couldn't update memory"
 msgstr "Anı güncellenemedi"
 
-#: src/library/memories_view.rs:279
+#: src/library/memories_view.rs:298
 msgid "Couldn't delete memory"
 msgstr "Anı silinemedi"
 
-#: src/library/mod.rs:440
+#: src/library/mod.rs:459
 msgid "Drop files to upload"
 msgstr "Yüklemek için dosyaları bırakın"
 
@@ -4686,7 +4400,7 @@ msgid "Duplicates"
 msgstr "Yinelenenler"
 
 #: src/library/navigation.rs:217 src/library/sidebar/rows.rs:164
-#: src/library/workflows_view.rs:41
+#: src/library/workflows_view.rs:42
 msgid "Workflows"
 msgstr "İş Akışları"
 
@@ -4719,16 +4433,20 @@ msgstr "Okuma"
 msgid "Write"
 msgstr "Yazma"
 
+#: src/library/people_share_dialog.rs:79 src/library/people_share_dialog.rs:333
+msgid "Admin"
+msgstr "Yönetici"
+
 #: src/library/people_share_dialog.rs:91
 msgid "Currently Shared With"
 msgstr "Şu Anda Paylaşılanlar"
 
 #: src/library/people_share_dialog.rs:98
-#: src/library/sharing_view/people_sharing.rs:398
+#: src/library/sharing_view/people_sharing.rs:440
 msgid "Loading users…"
 msgstr "Kullanıcılar yükleniyor…"
 
-#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:389
+#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:405
 msgid "Share"
 msgstr "Paylaş"
 
@@ -4737,12 +4455,12 @@ msgid "Sharing people requires Immich v4 or newer."
 msgstr "Kişi paylaşımı Immich v4 veya daha yenisini gerektirir."
 
 #: src/library/people_share_dialog.rs:236
-#: src/library/sharing_view/people_sharing.rs:159
+#: src/library/sharing_view/people_sharing.rs:158
 msgid "Revoke access"
 msgstr "Erişimi kaldır"
 
 #: src/library/people_share_dialog.rs:252
-#: src/library/sharing_view/people_sharing.rs:174
+#: src/library/sharing_view/people_sharing.rs:175
 msgid "Could Not Revoke Access"
 msgstr "Erişim Kaldırılamadı"
 
@@ -4752,8 +4470,8 @@ msgstr ""
 "Başka kullanıcı bulunamadı. Kullanıcı listeleme 'user.read' iznini "
 "gerektirir."
 
-#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:188
-#: src/library/sharing_view.rs:331
+#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:207
+#: src/library/sharing_view.rs:347
 msgid "No one matches your search."
 msgstr "Aramanızla eşleşen kimse yok."
 
@@ -4765,106 +4483,106 @@ msgstr "Kişiler paylaşıldı"
 msgid "Could Not Share People"
 msgstr "Kişiler Paylaşılamadı"
 
-#: src/library/people_view.rs:118
+#: src/library/people_view.rs:125
 msgid "Hide hidden people"
 msgstr "Gizlenen kişileri gizle"
 
-#: src/library/people_view.rs:120 src/library/people_view/bulk.rs:175
+#: src/library/people_view.rs:127 src/library/people_view/bulk.rs:179
 msgid "Show hidden people"
 msgstr "Gizlenen kişileri göster"
 
-#: src/library/people_view.rs:134 src/library/people_view/bulk.rs:141
+#: src/library/people_view.rs:153 src/library/people_view/bulk.rs:144
 msgid "Hide unnamed people"
 msgstr "Adsız kişileri gizle"
 
-#: src/library/people_view.rs:136 src/library/people_view/bulk.rs:131
-#: src/library/people_view/bulk.rs:143
+#: src/library/people_view.rs:155 src/library/people_view/bulk.rs:132
+#: src/library/people_view/bulk.rs:146
 msgid "Show unnamed people"
 msgstr "Adsız kişileri göster"
 
-#: src/library/people_view.rs:152 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:171 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "Kişiler Yüklenemedi"
 
-#: src/library/people_view.rs:182
+#: src/library/people_view.rs:201
 msgid "No People"
 msgstr "Kişi Yok"
 
-#: src/library/people_view.rs:183
+#: src/library/people_view.rs:202
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr ""
 "Kişiler, Immich fotoğraflarınızdaki yüzleri tanıdığında burada görünür."
 
-#: src/library/people_view.rs:187
+#: src/library/people_view.rs:206
 msgid "No Matches"
 msgstr "Eşleşme Yok"
 
-#: src/library/people_view.rs:357
+#: src/library/people_view.rs:381
 msgid "Add Name…"
 msgstr "Ad Ekle…"
 
-#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:71
+#: src/library/people_view.rs:386 src/library/people_view/bulk.rs:72
 msgid "Unhide"
 msgstr "Görünür Yap"
 
-#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:70
+#: src/library/people_view.rs:388 src/library/people_view/bulk.rs:71
 msgid "Hide"
 msgstr "Gizle"
 
-#: src/library/people_view.rs:376
+#: src/library/people_view.rs:400
 msgid "Set Birthday…"
 msgstr "Doğum Tarihi Ayarla…"
 
-#: src/library/people_view.rs:383
+#: src/library/people_view.rs:407
 msgid "Merge People…"
 msgstr "Kişileri Birleştir…"
 
-#: src/library/people_view.rs:418
+#: src/library/people_view.rs:449
 msgid "Could Not Update Person"
 msgstr "Kişi Güncellenemedi"
 
-#: src/library/people_view.rs:465
+#: src/library/people_view.rs:496
 msgid "Add Name"
 msgstr "Ad Ekle"
 
-#: src/library/people_view.rs:467
+#: src/library/people_view.rs:498
 msgid "Rename Person"
 msgstr "Kişiyi Yeniden Adlandır"
 
-#: src/library/people_view.rs:469
+#: src/library/people_view.rs:500
 msgid "This name is used in search and on the People page."
 msgstr "Bu ad aramada ve Kişiler sayfasında kullanılır."
 
-#: src/library/people_view/bulk.rs:74 src/library/window_layout/bulk_bar.rs:256
+#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:256
 msgid "Clear selection"
 msgstr "Seçimi temizle"
 
-#: src/library/people_view/bulk.rs:168 src/library/person_merge_dialog.rs:67
+#: src/library/people_view/bulk.rs:172 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "Kişileri ara"
 
-#: src/library/people_view/bulk.rs:179
+#: src/library/people_view/bulk.rs:183
 msgid "Select people"
 msgstr "Kişileri seç"
 
-#: src/library/people_view/bulk.rs:202 src/library/shortcuts_dialog.rs:61
+#: src/library/people_view/bulk.rs:206 src/library/shortcuts_dialog.rs:61
 #: src/library/sidebar/rows.rs:110 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "Favoriler"
 
-#: src/library/people_view/bulk.rs:205
+#: src/library/people_view/bulk.rs:209
 msgid "Sort people"
 msgstr "Kişileri sırala"
 
-#: src/library/people_view/bulk.rs:323
+#: src/library/people_view/bulk.rs:340
 msgid "Could Not Update People"
 msgstr "Kişiler güncellenemedi"
 
-#: src/library/people_view/bulk.rs:347
+#: src/library/people_view/bulk.rs:364
 msgid "Set Birthday"
 msgstr "Doğum Tarihini Ayarla"
 
-#: src/library/people_view/bulk.rs:349
+#: src/library/people_view/bulk.rs:366
 #, rust-format
 msgid "Immich shows {name}'s age on photos."
 msgstr "Immich fotoğraflarda {name} adlı kişinin yaşını gösterir."
@@ -5074,7 +4792,7 @@ msgid "Timeline"
 msgstr "Zaman Tüneli"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:274
+#: src/library/source_header/enrichment.rs:312
 msgid "Hidden"
 msgstr "Gizli"
 
@@ -5231,7 +4949,7 @@ msgid "Server statistics"
 msgstr "Sunucu istatistikleri"
 
 #: src/library/server_stats_dialog.rs:99 src/library/server_stats_dialog.rs:131
-#: src/library/utilities/controls.rs:29
+#: src/library/utilities/controls.rs:30
 msgid "Videos"
 msgstr "Videolar"
 
@@ -5303,6 +5021,10 @@ msgstr "%-d %b %Y, %H:%M"
 msgid "Password (leave empty to keep)"
 msgstr "Parola (korumak için boş bırakın)"
 
+#: src/library/shared_link_dialog.rs:106
+msgid "Password (optional)"
+msgstr "Parola (isteğe bağlı)"
+
 #: src/library/shared_link_dialog.rs:126
 msgid "Custom URL slug (optional)"
 msgstr "Özel URL slug (isteğe bağlı)"
@@ -5352,7 +5074,7 @@ msgid "Could Not Save Share Link"
 msgstr "Paylaşım Bağlantısı Kaydedilemedi"
 
 #: src/library/shared_link_dialog.rs:271 src/library/shared_link_photos.rs:343
-#: src/library/shared_links_view.rs:325
+#: src/library/shared_links_view.rs:340
 msgid "Couldn't copy the link"
 msgstr "Bağlantı kopyalanamadı"
 
@@ -5393,7 +5115,7 @@ msgstr "Çıkarılamadı: {err}"
 msgid "Couldn't load your links"
 msgstr "Bağlantılarınız yüklenemedi"
 
-#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:384
+#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:400
 msgid "Individual share"
 msgstr "Bireysel paylaşım"
 
@@ -5446,7 +5168,7 @@ msgstr "QR kodu oluşturulamadı"
 msgid "The link is too long for a QR code."
 msgstr "Bağlantı bir QR kodu için çok uzun."
 
-#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:192
+#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:200
 msgid "QR Code"
 msgstr "QR Kodu"
 
@@ -5454,92 +5176,96 @@ msgstr "QR Kodu"
 msgid "QR code of the link"
 msgstr "Bağlantının QR kodu"
 
-#: src/library/shared_links_view.rs:35
+#: src/library/shared_links_view.rs:36
 msgid "Anyone with a link can view what it shares."
 msgstr "Bağlantıya sahip olan herkes paylaşılanları görüntüleyebilir."
 
-#: src/library/shared_links_view.rs:44
+#: src/library/shared_links_view.rs:45
 msgid "No Shared Links"
 msgstr "Paylaşılan Bağlantı Yok"
 
-#: src/library/shared_links_view.rs:46
+#: src/library/shared_links_view.rs:47
 msgid ""
 "Create one from an album's or a photo's right-click menu, or from a "
 "selection."
 msgstr ""
 "Bir albümün ya da fotoğrafın sağ tık menüsünden veya bir seçimden oluşturun."
 
-#: src/library/shared_links_view.rs:101
+#: src/library/shared_links_view.rs:105
 msgid "Could Not Load Shared Links"
 msgstr "Paylaşılan Bağlantılar Yüklenemedi"
 
-#: src/library/shared_links_view.rs:200
+#: src/library/shared_links_view.rs:208
 msgid "Photos…"
 msgstr "Fotoğraflar…"
 
-#: src/library/shared_links_view.rs:311
+#: src/library/shared_links_view.rs:223 src/library/workflows_view.rs:257
+msgid "Edit…"
+msgstr "Düzenle…"
+
+#: src/library/shared_links_view.rs:319
 msgid "Show QR code"
 msgstr "QR kodunu göster"
 
-#: src/library/shared_links_view.rs:318
+#: src/library/shared_links_view.rs:330
 msgid "Copy link"
 msgstr "Bağlantıyı kopyala"
 
-#: src/library/shared_links_view.rs:355
+#: src/library/shared_links_view.rs:371
 msgid "Delete this link?"
 msgstr "Bu bağlantı silinsin mi?"
 
-#: src/library/shared_links_view.rs:357
+#: src/library/shared_links_view.rs:373
 msgid "Anyone using it will lose access. This can't be undone."
 msgstr "Bunu kullanan herkes erişimi kaybeder. Bu işlem geri alınamaz."
 
-#: src/library/shared_links_view.rs:373
+#: src/library/shared_links_view.rs:389
 msgid "Could Not Delete Link"
 msgstr "Bağlantı Silinemedi"
 
-#: src/library/shared_links_view.rs:404
+#: src/library/shared_links_view.rs:420
 msgid "Expired"
 msgstr "Süresi Doldu"
 
-#: src/library/shared_links_view.rs:407
+#: src/library/shared_links_view.rs:423
 #, rust-format
 msgid "Expires {date}"
 msgstr "Sona erme: {date}"
 
-#: src/library/shared_links_view.rs:408
+#: src/library/shared_links_view.rs:424
 msgid "Never expires"
 msgstr "Süresi hiçbir zaman dolmaz"
 
-#: src/library/shared_links_view.rs:414 src/library/staging_view.rs:143
+#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:143
 #: src/library/window_layout.rs:416
 msgid "Upload"
 msgstr "Yükle"
 
-#: src/library/shared_links_view.rs:416
+#: src/library/shared_links_view.rs:432
 msgid "Exif"
 msgstr "EXIF"
 
-#: src/library/shared_links_view.rs:417
+#: src/library/shared_links_view.rs:433
 msgid "Password"
 msgstr "Parola"
 
-#: src/library/sharing_view.rs:32
+#: src/library/sharing_view.rs:33
 msgid "Add partner"
 msgstr "Ortak ekle"
 
-#: src/library/sharing_view.rs:37
+#: src/library/sharing_view.rs:38
 msgid "You Share With"
 msgstr "Paylaştığınız Kişiler"
 
-#: src/library/sharing_view.rs:38
+#: src/library/sharing_view.rs:39
 msgid "Partners can see all your photos and videos."
 msgstr "Ortaklar tüm fotoğraf ve videolarınızı görebilir."
 
-#: src/library/sharing_view.rs:42
+#: src/library/sharing_view.rs:43
 msgid "Sharing With You"
 msgstr "Sizinle Paylaşanlar"
 
-#: src/library/sharing_view.rs:44
+#: src/library/sharing_view.rs:45
 msgid ""
 "People who added you as a partner. Switch one on to see their photos in "
 "Photos."
@@ -5547,66 +5273,66 @@ msgstr ""
 "Sizi ortak olarak ekleyen kişiler. Fotoğraflarını Fotoğraflar altında görmek "
 "için birini açın."
 
-#: src/library/sharing_view.rs:102
+#: src/library/sharing_view.rs:106
 msgid "Could Not Load Partners"
 msgstr "Ortaklar Yüklenemedi"
 
-#: src/library/sharing_view.rs:125
+#: src/library/sharing_view.rs:129
 msgid "Use + to share your library with someone."
 msgstr "Kitaplığınızı biriyle paylaşmak için + düğmesini kullanın."
 
-#: src/library/sharing_view.rs:135
+#: src/library/sharing_view.rs:139
 msgid "No one is sharing with you."
 msgstr "Kimse sizinle paylaşmıyor."
 
-#: src/library/sharing_view.rs:177
+#: src/library/sharing_view.rs:185
 msgid "Show in Photos"
 msgstr "Fotoğraflar'da Göster"
 
-#: src/library/sharing_view.rs:187
+#: src/library/sharing_view.rs:198
 msgid "Could Not Change Partner"
 msgstr "Ortak Değiştirilemedi"
 
-#: src/library/sharing_view.rs:211
+#: src/library/sharing_view.rs:223
 msgid "Stop sharing"
 msgstr "Paylaşımı durdur"
 
-#: src/library/sharing_view.rs:222
+#: src/library/sharing_view.rs:237
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "{name} ile paylaşım durdurulsun mu?"
 
-#: src/library/sharing_view.rs:225
+#: src/library/sharing_view.rs:240
 msgid "They'll no longer see your photos and videos."
 msgstr "Artık fotoğraflarınızı ve videolarınızı göremeyecekler."
 
-#: src/library/sharing_view.rs:226
+#: src/library/sharing_view.rs:241
 msgid "Stop Sharing"
 msgstr "Paylaşımı Durdur"
 
-#: src/library/sharing_view.rs:230
+#: src/library/sharing_view.rs:245
 msgid "Could Not Remove Partner"
 msgstr "Ortak Kaldırılamadı"
 
-#: src/library/sharing_view.rs:287
+#: src/library/sharing_view.rs:303
 msgid "Loading people…"
 msgstr "Kişiler yükleniyor…"
 
-#: src/library/sharing_view.rs:329
+#: src/library/sharing_view.rs:345
 msgid "No other people found. Listing people needs the 'user.read' permission."
 msgstr ""
 "Başka kişi bulunamadı. Kişileri listelemek için 'user.read' izni gerekir."
 
-#: src/library/sharing_view.rs:362
+#: src/library/sharing_view.rs:378
 msgid "Add Partner"
 msgstr "Ortak Ekle"
 
-#: src/library/sharing_view.rs:385
+#: src/library/sharing_view.rs:401
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "Kitaplığınız {name} ile paylaşılsın mı?"
 
-#: src/library/sharing_view.rs:386
+#: src/library/sharing_view.rs:402
 msgid ""
 "They'll be able to see all your photos and videos. You can stop sharing at "
 "any time."
@@ -5614,118 +5340,118 @@ msgstr ""
 "Tüm fotoğraf ve videolarınızı görebilecekler. Paylaşımı istediğiniz zaman "
 "durdurabilirsiniz."
 
-#: src/library/sharing_view.rs:396
+#: src/library/sharing_view.rs:412
 msgid "Could Not Add Partner"
 msgstr "Ortak Eklenemedi"
 
-#: src/library/sharing_view/people_sharing.rs:33
+#: src/library/sharing_view/people_sharing.rs:34
 msgid "Shared People"
 msgstr "Paylaşılan Kişiler"
 
-#: src/library/sharing_view/people_sharing.rs:34
+#: src/library/sharing_view/people_sharing.rs:35
 msgid "People shared between you and other users."
 msgstr "Sizinle diğer kullanıcılar arasında paylaşılan kişiler."
 
-#: src/library/sharing_view/people_sharing.rs:39
+#: src/library/sharing_view/people_sharing.rs:40
 msgid "Invite user to group"
 msgstr "Kullanıcıyı gruba davet et"
 
-#: src/library/sharing_view/people_sharing.rs:44
+#: src/library/sharing_view/people_sharing.rs:45
 msgid "People Group"
 msgstr "Kişi Grubu"
 
-#: src/library/sharing_view/people_sharing.rs:46
+#: src/library/sharing_view/people_sharing.rs:47
 msgid "Users who share face recognition clustering with you."
 msgstr "Sizinle yüz tanıma kümelemesini paylaşan kullanıcılar."
 
-#: src/library/sharing_view/people_sharing.rs:138
+#: src/library/sharing_view/people_sharing.rs:137
 #, rust-format
 msgid "Shared with {name}"
 msgstr "{name} ile paylaşıldı"
 
-#: src/library/sharing_view/people_sharing.rs:148
+#: src/library/sharing_view/people_sharing.rs:147
 #, rust-format
 msgid "Shared by {name}"
 msgstr "{name} tarafından paylaşıldı"
 
-#: src/library/sharing_view/people_sharing.rs:248
+#: src/library/sharing_view/people_sharing.rs:249
 msgid "Group Invitation"
 msgstr "Grup Daveti"
 
-#: src/library/sharing_view/people_sharing.rs:253
+#: src/library/sharing_view/people_sharing.rs:256
 msgid "Accept"
 msgstr "Kabul Et"
 
-#: src/library/sharing_view/people_sharing.rs:258
+#: src/library/sharing_view/people_sharing.rs:263
 msgid "Decline"
 msgstr "Reddet"
 
-#: src/library/sharing_view/people_sharing.rs:268
+#: src/library/sharing_view/people_sharing.rs:293
 msgid "Could Not Join Group"
 msgstr "Gruba Katılınamadı"
 
-#: src/library/sharing_view/people_sharing.rs:278
+#: src/library/sharing_view/people_sharing.rs:298
 msgid "Could Not Decline Invitation"
 msgstr "Davet Reddedilemedi"
 
-#: src/library/sharing_view/people_sharing.rs:292
+#: src/library/sharing_view/people_sharing.rs:316
 msgid "Pending Invitation"
 msgstr "Bekleyen Davet"
 
-#: src/library/sharing_view/people_sharing.rs:298
+#: src/library/sharing_view/people_sharing.rs:322
 msgid "Cancel invitation"
 msgstr "Daveti iptal et"
 
-#: src/library/sharing_view/people_sharing.rs:308
+#: src/library/sharing_view/people_sharing.rs:336
 msgid "Could Not Cancel Invitation"
 msgstr "Davet İptal Edilemedi"
 
-#: src/library/sharing_view/people_sharing.rs:322
+#: src/library/sharing_view/people_sharing.rs:352
 msgid "Regenerate People"
 msgstr "Kişileri Yeniden Oluştur"
 
-#: src/library/sharing_view/people_sharing.rs:331
+#: src/library/sharing_view/people_sharing.rs:364
 msgid "People regeneration queued"
 msgstr "Kişi yeniden oluşturma sıraya alındı"
 
-#: src/library/sharing_view/people_sharing.rs:333
+#: src/library/sharing_view/people_sharing.rs:367
 msgid "Could Not Regenerate People"
 msgstr "Kişiler Yeniden Oluşturulamadı"
 
-#: src/library/sharing_view/people_sharing.rs:357
-#: src/library/sharing_view/people_sharing.rs:367
+#: src/library/sharing_view/people_sharing.rs:393
+#: src/library/sharing_view/people_sharing.rs:406
 msgid "Leave Group"
 msgstr "Gruptan Ayrıl"
 
-#: src/library/sharing_view/people_sharing.rs:365
+#: src/library/sharing_view/people_sharing.rs:404
 msgid "Leave People Group?"
 msgstr "Kişi Grubundan Ayrılsın mı?"
 
-#: src/library/sharing_view/people_sharing.rs:366
+#: src/library/sharing_view/people_sharing.rs:405
 msgid "You will move into a new face clustering group of your own."
 msgstr "Kendi yeni yüz kümeleme grubunuza taşınırsınız."
 
-#: src/library/sharing_view/people_sharing.rs:373
+#: src/library/sharing_view/people_sharing.rs:413
 msgid "Could Not Leave Group"
 msgstr "Gruptan Ayrılınamadı"
 
-#: src/library/sharing_view/people_sharing.rs:395
+#: src/library/sharing_view/people_sharing.rs:437
 msgid "Invite to People Group"
 msgstr "Kişi Grubuna Davet Et"
 
-#: src/library/sharing_view/people_sharing.rs:404
+#: src/library/sharing_view/people_sharing.rs:446
 msgid "Could not load users."
 msgstr "Kullanıcılar yüklenemedi."
 
-#: src/library/sharing_view/people_sharing.rs:409
+#: src/library/sharing_view/people_sharing.rs:451
 msgid "No users available to invite."
 msgstr "Davet edilecek kullanıcı yok."
 
-#: src/library/sharing_view/people_sharing.rs:425
+#: src/library/sharing_view/people_sharing.rs:467
 msgid "Invite"
 msgstr "Davet Et"
 
-#: src/library/sharing_view/people_sharing.rs:453
+#: src/library/sharing_view/people_sharing.rs:495
 msgid "Could Not Send Invitation"
 msgstr "Davet Gönderilemedi"
 
@@ -6109,7 +5835,7 @@ msgid "All Albums"
 msgstr "Tüm Albümler"
 
 #: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:98 src/tray_icon.rs:62
+#: src/settings_window/library.rs:92 src/tray_icon.rs:62
 msgid "Library"
 msgstr "Kitaplık"
 
@@ -6222,8 +5948,8 @@ msgid "Automate actions on photos and videos"
 msgstr "Fotoğraf ve videolarda işlemleri otomatikleştir"
 
 #: src/library/sidebar/rows.rs:171
-msgid "Storage, queues, libraries, backups, and users"
-msgstr "Depolama, kuyruklar, kitaplıklar, yedekler ve kullanıcılar"
+msgid "Storage, status, and background queues"
+msgstr "Depolama, durum ve arka plan kuyrukları"
 
 #: src/library/source_header.rs:77
 msgid "Play Slideshow"
@@ -6274,48 +6000,48 @@ msgstr "Önce en çok benzeyen"
 msgid "Back to the map"
 msgstr "Haritaya geri dön"
 
-#: src/library/source_header/enrichment.rs:82
+#: src/library/source_header/enrichment.rs:86
 msgid "Full Grid"
 msgstr "Tam Izgara"
 
-#: src/library/source_header/enrichment.rs:154
+#: src/library/source_header/enrichment.rs:167
 msgid "Show on Map"
 msgstr "Haritada Göster"
 
-#: src/library/source_header/enrichment.rs:171
+#: src/library/source_header/enrichment.rs:184
 msgid "Share album"
 msgstr "Albümü paylaş"
 
-#: src/library/source_header/enrichment.rs:181
+#: src/library/source_header/enrichment.rs:200
 msgid "Download album"
 msgstr "Albümü indir"
 
-#: src/library/source_header/enrichment.rs:194
+#: src/library/source_header/enrichment.rs:219
 msgid "Create share link"
 msgstr "Paylaşım bağlantısı oluştur"
 
-#: src/library/source_header/enrichment.rs:212
+#: src/library/source_header/enrichment.rs:239
 msgid "Search in album"
 msgstr "Albümde ara"
 
-#: src/library/source_header/enrichment.rs:296
+#: src/library/source_header/enrichment.rs:334
 msgid "Remove from favorites"
 msgstr "Favorilerden kaldır"
 
-#: src/library/source_header/enrichment.rs:298
+#: src/library/source_header/enrichment.rs:336
 msgid "Add to favorites"
 msgstr "Favorilere ekle"
 
-#: src/library/source_header/enrichment.rs:313
+#: src/library/source_header/enrichment.rs:355
 #, rust-format
 msgid "In {path}"
 msgstr "{path} içinde"
 
-#: src/library/source_loading.rs:53 src/library/upload_picker.rs:30
+#: src/library/source_loading.rs:51 src/library/upload_picker.rs:30
 msgid "Upload to album"
 msgstr "Albüme yükle"
 
-#: src/library/source_loading.rs:57 src/library/upload_picker.rs:32
+#: src/library/source_loading.rs:53 src/library/upload_picker.rs:32
 #: src/library/window_layout.rs:425
 msgid "Upload to library"
 msgstr "Kitaplığa yükle"
@@ -6434,113 +6160,113 @@ msgstr[0] ""
 msgstr[1] ""
 "{n} dosya kuyruğa alındı, {skipped} atlandı (sağlama veya yol hataları)."
 
-#: src/library/tags_view.rs:38 src/library/tags_view.rs:249
+#: src/library/tags_view.rs:39 src/library/tags_view.rs:271
 msgid "New Tag"
 msgstr "Yeni Etiket"
 
-#: src/library/tags_view.rs:74
+#: src/library/tags_view.rs:76
 msgid "Could Not Load Tags"
 msgstr "Etiketler Yüklenemedi"
 
-#: src/library/tags_view.rs:100
+#: src/library/tags_view.rs:102
 msgid "All Tags"
 msgstr "Tüm Etiketler"
 
-#: src/library/tags_view.rs:114
+#: src/library/tags_view.rs:120
 msgid "No Tags"
 msgstr "Etiket Yok"
 
-#: src/library/tags_view.rs:115
+#: src/library/tags_view.rs:121
 msgid ""
 "Create a tag with New Tag, or tag photos from the lightbox details pane."
 msgstr ""
 "Yeni Etiket ile bir etiket oluşturun veya fotoğrafları ışıklı kutu "
 "ayrıntılar bölmesinden etiketleyin."
 
-#: src/library/tags_view.rs:118
+#: src/library/tags_view.rs:124
 msgid "No Tags Inside"
 msgstr "İçinde Etiket Yok"
 
-#: src/library/tags_view.rs:119
+#: src/library/tags_view.rs:125
 msgid "Use New Tag to add one here."
 msgstr "Buraya bir tane eklemek için Yeni Etiket'i kullanın."
 
-#: src/library/tags_view.rs:137
+#: src/library/tags_view.rs:143
 #, rust-format
 msgid "Show photos tagged {value}"
 msgstr "{value} olarak etiketlenen fotoğrafları göster"
 
-#: src/library/tags_view.rs:143
+#: src/library/tags_view.rs:149
 #, rust-format
 msgid "{n} tag inside"
 msgid_plural "{n} tags inside"
 msgstr[0] "İçinde {n} etiket"
 msgstr[1] "İçinde {n} etiket"
 
-#: src/library/tags_view.rs:183
+#: src/library/tags_view.rs:201
 msgid "Change color"
 msgstr "Rengi değiştir"
 
-#: src/library/tags_view.rs:209
+#: src/library/tags_view.rs:231
 msgid "Change Color…"
 msgstr "Rengi Değiştir…"
 
-#: src/library/tags_view.rs:240
+#: src/library/tags_view.rs:262
 #, rust-format
 msgid "The tag is created inside {parent}."
 msgstr "Etiket {parent} içinde oluşturuldu."
 
-#: src/library/tags_view.rs:252 src/library/tags_view.rs:276
+#: src/library/tags_view.rs:274 src/library/tags_view.rs:298
 msgid "Tag name"
 msgstr "Etiket adı"
 
-#: src/library/tags_view.rs:261
+#: src/library/tags_view.rs:283
 msgid "Could Not Create Tag"
 msgstr "Etiket Oluşturulamadı"
 
-#: src/library/tags_view.rs:273
+#: src/library/tags_view.rs:295
 msgid "Rename Tag"
 msgstr "Etiketi Yeniden Adlandır"
 
-#: src/library/tags_view.rs:274
+#: src/library/tags_view.rs:296
 msgid "Photos keep the tag under its new name."
 msgstr "Fotoğraflar etiketi yeni adıyla korur."
 
-#: src/library/tags_view.rs:283
+#: src/library/tags_view.rs:305
 msgid "Couldn't rename the tag"
 msgstr "Etiket yeniden adlandırılamadı"
 
-#: src/library/tags_view.rs:289
+#: src/library/tags_view.rs:311
 msgid "Could Not Rename Tag"
 msgstr "Etiket Yeniden Adlandırılamadı"
 
-#: src/library/tags_view.rs:301
+#: src/library/tags_view.rs:323
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "“{name}” silinsin mi?"
 
-#: src/library/tags_view.rs:304
+#: src/library/tags_view.rs:326
 msgid "The tag is removed from every photo. This can't be undone."
 msgstr "Etiket tüm fotoğraflardan kaldırılır. Bu işlem geri alınamaz."
 
-#: src/library/tags_view.rs:309
+#: src/library/tags_view.rs:331
 msgid "Could Not Delete Tag"
 msgstr "Etiket Silinemedi"
 
-#: src/library/tags_view.rs:330
+#: src/library/tags_view.rs:352
 #, rust-format
 msgid "Color for “{name}”"
 msgstr "“{name}” için renk"
 
-#: src/library/tags_view.rs:356
+#: src/library/tags_view.rs:378
 msgid "Could Not Change Color"
 msgstr "Renk Değiştirilemedi"
 
-#: src/library/tags_view.rs:413
+#: src/library/tags_view.rs:435
 msgid "Custom color"
 msgstr "Özel renk"
 
-#: src/library/tags_view.rs:435
+#: src/library/tags_view.rs:457
 msgid "Custom"
 msgstr "Özel"
 
@@ -6556,19 +6282,35 @@ msgstr "Lavanta"
 msgid "Mint"
 msgstr "Nane Yeşili"
 
-#: src/library/theme/palettes.rs:91
+#: src/library/theme/palettes.rs:82
+msgid "Rose"
+msgstr "Gül Kurusu"
+
+#: src/library/theme/palettes.rs:89
+msgid "Sky"
+msgstr "Gökyüzü"
+
+#: src/library/theme/palettes.rs:105
 msgid "Black"
 msgstr "Siyah"
 
-#: src/library/theme/palettes.rs:99
+#: src/library/theme/palettes.rs:113
 msgid "Midnight"
 msgstr "Gece Mavisi"
 
-#: src/library/theme/palettes.rs:106
+#: src/library/theme/palettes.rs:120
 msgid "Mocha"
 msgstr "Moka"
 
-#: src/library/thumbnail_cache.rs:68 src/library/thumbnail_cache.rs:69
+#: src/library/theme/palettes.rs:127
+msgid "Nord"
+msgstr "Nord"
+
+#: src/library/theme/palettes.rs:134
+msgid "Forest"
+msgstr "Orman Yeşili"
+
+#: src/library/thumbnail_cache.rs:70 src/library/thumbnail_cache.rs:71
 msgid "Thumbnail load cancelled"
 msgstr "Küçük resim yükleme iptal edildi"
 
@@ -6585,7 +6327,7 @@ msgstr "{path} için hiçbir kod çözücü başarılı olamadı"
 msgid "Failed to scale pixbuf"
 msgstr "Pixbuf ölçeklenemedi"
 
-#: src/library/thumbnail_cache/screen.rs:40
+#: src/library/thumbnail_cache/screen.rs:48
 msgid "No decoder could read the file"
 msgstr "Hiçbir kod çözücü dosyayı okuyamadı"
 
@@ -6612,7 +6354,7 @@ msgstr "%B %Y"
 msgid "This photo isn't in your Photos timeline"
 msgstr "Bu fotoğraf Fotoğraflar zaman tünelinizde değil"
 
-#: src/library/trash_view.rs:35
+#: src/library/trash_view.rs:36
 msgid ""
 "Immich permanently deletes trashed items after its retention period (30 days "
 "by default)."
@@ -6620,50 +6362,50 @@ msgstr ""
 "Immich çöp kutusundaki ögeleri saklama süresinden sonra (öntanımlı olarak 30 "
 "gün) kalıcı olarak siler."
 
-#: src/library/trash_view.rs:66
+#: src/library/trash_view.rs:67
 msgid "Restore All"
 msgstr "Tümünü Geri Yükle"
 
-#: src/library/trash_view.rs:68 src/library/trash_view.rs:238
+#: src/library/trash_view.rs:69 src/library/trash_view.rs:239
 msgid "Empty Trash"
 msgstr "Çöpü Boşalt"
 
-#: src/library/trash_view.rs:74
+#: src/library/trash_view.rs:75
 msgid "Restore selected"
 msgstr "Seçilenleri geri yükle"
 
-#: src/library/trash_view.rs:79
+#: src/library/trash_view.rs:80
 msgid "Delete selected permanently"
 msgstr "Seçilenleri kalıcı olarak sil"
 
-#: src/library/trash_view.rs:167 src/library/trash_view.rs:228
+#: src/library/trash_view.rs:168 src/library/trash_view.rs:229
 msgid "Could Not Restore"
 msgstr "Geri Yüklenemedi"
 
-#: src/library/trash_view.rs:175
+#: src/library/trash_view.rs:176
 msgid "Delete this item permanently?"
 msgstr "Bu öge kalıcı olarak silinsin mi?"
 
-#: src/library/trash_view.rs:188
+#: src/library/trash_view.rs:189
 msgid "This can't be undone. Local copies in your watch folders are kept."
 msgstr ""
 "Bu işlem geri alınamaz. İzlenen klasörlerinizdeki yerel kopyalar korunur."
 
-#: src/library/trash_view.rs:217
+#: src/library/trash_view.rs:218
 msgid "Could Not Delete"
 msgstr "Silinemedi"
 
-#: src/library/trash_view.rs:236
+#: src/library/trash_view.rs:237
 msgid "Empty the trash?"
 msgstr "Çöp kutusu boşaltılsın mı?"
 
-#: src/library/trash_view.rs:237
+#: src/library/trash_view.rs:238
 msgid ""
 "Everything in the Immich trash is deleted permanently. This can't be undone."
 msgstr ""
 "Immich çöp kutusundaki her şey kalıcı olarak silinir. Bu işlem geri alınamaz."
 
-#: src/library/trash_view.rs:243
+#: src/library/trash_view.rs:244
 msgid "Could Not Empty Trash"
 msgstr "Çöp Kutusu Boşaltılamadı"
 
@@ -6698,94 +6440,94 @@ msgstr[1] "{n} dosya yüklenemedi"
 msgid "Immich didn't accept the upload."
 msgstr "Immich yüklemeyi kabul etmedi."
 
-#: src/library/utilities.rs:58
+#: src/library/utilities.rs:59
 msgid "Add Location"
 msgstr "Konum Ekle"
 
-#: src/library/utilities.rs:59
+#: src/library/utilities.rs:60
 msgid "Change Date"
 msgstr "Tarihi Değiştir"
 
-#: src/library/utilities.rs:127
+#: src/library/utilities.rs:128
 msgid "Select photos, then Change Date"
 msgstr "Fotoğrafları seçin, ardından Tarihi Değiştir'e tıklayın"
 
-#: src/library/utilities.rs:128
+#: src/library/utilities.rs:129
 msgid "Select photos, then Add Location"
 msgstr "Fotoğrafları seçin, ardından Konum Ekle'ye tıklayın"
 
-#: src/library/utilities.rs:185
+#: src/library/utilities.rs:189
 #, rust-format
 msgid "{size} in all"
 msgstr "Toplamda {size}"
 
-#: src/library/utilities/controls.rs:29 src/settings_window/behavior.rs:182
+#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
 msgid "All Files"
 msgstr "Tüm Dosyalar"
 
-#: src/library/utilities/controls.rs:31
+#: src/library/utilities/controls.rs:32
 msgid "Kind of file"
 msgstr "Dosya türü"
 
-#: src/library/utilities/controls.rs:36
+#: src/library/utilities/controls.rs:37
 msgid "Smallest size"
 msgstr "En küçük boyut"
 
-#: src/library/utilities/controls.rs:72
+#: src/library/utilities/controls.rs:79
 msgid "Any Size"
 msgstr "Herhangi Bir Boyut"
 
-#: src/library/utilities/controls.rs:73
+#: src/library/utilities/controls.rs:80
 #, rust-format
 msgid "Over {n} GB"
 msgstr "{n} GB üzeri"
 
-#: src/library/utilities/controls.rs:74
+#: src/library/utilities/controls.rs:81
 #, rust-format
 msgid "Over {n} MB"
 msgstr "{n} MB üzeri"
 
-#: src/library/utilities/controls.rs:84 src/library/utilities/controls.rs:117
+#: src/library/utilities/controls.rs:91 src/library/utilities/controls.rs:128
 msgid "Dates"
 msgstr "Tarihler"
 
-#: src/library/utilities/controls.rs:88
+#: src/library/utilities/controls.rs:95
 msgid "Show only photos taken between two days"
 msgstr "Yalnızca iki gün arasında çekilen fotoğrafları göster"
 
-#: src/library/utilities/controls.rs:101
+#: src/library/utilities/controls.rs:112
 msgid "Show the photos without a place taken between these days."
 msgstr "Bu günler arasında çekilmiş konumu olmayan fotoğrafları göster."
 
-#: src/library/utilities/controls.rs:142
+#: src/library/utilities/controls.rs:153
 #, rust-format
 msgid "From {from} to {until}"
 msgstr "{from} ile {until} arası"
 
-#: src/library/utilities/controls.rs:145
+#: src/library/utilities/controls.rs:156
 #, rust-format
 msgid "From {from}"
 msgstr "{from} başlangıç"
 
-#: src/library/utilities/controls.rs:146
+#: src/library/utilities/controls.rs:157
 #, rust-format
 msgid "Until {until}"
 msgstr "{until} bitiş"
 
-#: src/library/utilities/controls.rs:157
+#: src/library/utilities/controls.rs:168
 #, rust-format
 msgid "Before {year}"
 msgstr "{year} yılından önce"
 
-#: src/library/utilities/controls.rs:160
+#: src/library/utilities/controls.rs:171
 msgid "Future"
 msgstr "Gelecek"
 
-#: src/library/utilities/controls.rs:187
+#: src/library/utilities/controls.rs:201
 msgid "Dated after today"
 msgstr "Bugünden sonraki tarihli"
 
-#: src/library/utilities/controls.rs:189
+#: src/library/utilities/controls.rs:203
 #, rust-format
 msgid "Dated before {year}"
 msgstr "{year} yılından önceki tarihli"
@@ -6852,7 +6594,7 @@ msgstr "GStreamer GTK 4 video alıcısı (gst-plugin-gtk4) kurulu değil."
 msgid "Audio"
 msgstr "Ses"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:141
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:135
 msgid "Off"
 msgstr "Kapalı"
 
@@ -6990,72 +6732,72 @@ msgstr "Seçilenleri paylaş"
 msgid "Sync…"
 msgstr "Eşzamanla…"
 
-#: src/library/workflows_view.rs:36
+#: src/library/workflows_view.rs:37
 msgid "New workflow"
 msgstr "Yeni iş akışı"
 
-#: src/library/workflows_view.rs:43
+#: src/library/workflows_view.rs:44
 msgid "Automate actions when photos are created or updated."
 msgstr ""
 "Fotoğraflar oluşturulduğunda veya güncellendiğinde işlemleri otomatikleştir."
 
-#: src/library/workflows_view.rs:136
+#: src/library/workflows_view.rs:143
 msgid "Could Not Load Workflows"
 msgstr "İş Akışları Yüklenemedi"
 
-#: src/library/workflows_view.rs:149
+#: src/library/workflows_view.rs:156
 msgid "No Workflows"
 msgstr "İş Akışı Yok"
 
-#: src/library/workflows_view.rs:151
+#: src/library/workflows_view.rs:158
 msgid "Use + to create a workflow."
 msgstr "İş akışı oluşturmak için + düğmesini kullanın."
 
-#: src/library/workflows_view.rs:173
+#: src/library/workflows_view.rs:180
 #, rust-format
 msgid "{n} step"
 msgid_plural "{n} steps"
 msgstr[0] "{n} adım"
 msgstr[1] "{n} adım"
 
-#: src/library/workflows_view.rs:187 src/library/workflows_view.rs:291
+#: src/library/workflows_view.rs:194 src/library/workflows_view.rs:309
 #: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "Adsız İş Akışı"
 
-#: src/library/workflows_view.rs:204
+#: src/library/workflows_view.rs:211
 msgid "Enable workflow"
 msgstr "İş akışını etkinleştir"
 
-#: src/library/workflows_view.rs:220
+#: src/library/workflows_view.rs:230
 msgid "Could Not Update Workflow"
 msgstr "İş Akışı Güncellenemedi"
 
-#: src/library/workflows_view.rs:237
+#: src/library/workflows_view.rs:250
 msgid "Workflow options"
 msgstr "İş akışı seçenekleri"
 
-#: src/library/workflows_view.rs:253
+#: src/library/workflows_view.rs:260
 msgid "View Logs…"
 msgstr "Günlükleri Görüntüle…"
 
-#: src/library/workflows_view.rs:257
+#: src/library/workflows_view.rs:261
 msgid "Copy Share JSON"
 msgstr "Paylaşım JSON'unu Kopyala"
 
-#: src/library/workflows_view.rs:279
+#: src/library/workflows_view.rs:297
 msgid "Workflow JSON copied"
 msgstr "İş akışı JSON'u kopyalandı"
 
-#: src/library/workflows_view.rs:281
+#: src/library/workflows_view.rs:299
 msgid "Could Not Export Workflow"
 msgstr "İş Akışı Dışa Aktarılamadı"
 
-#: src/library/workflows_view.rs:296
+#: src/library/workflows_view.rs:314
 msgid "This workflow will stop running and be removed."
 msgstr "Bu iş akışı çalışmayı durduracak ve kaldırılacaktır."
 
-#: src/library/workflows_view.rs:308
+#: src/library/workflows_view.rs:326
 msgid "Could Not Delete Workflow"
 msgstr "İş Akışı Silinemedi"
 
@@ -7344,19 +7086,19 @@ msgstr "Mimick'in oturum açılışında kendiliğinden başlamasına izin veril
 msgid "Could Not Update Startup Setting"
 msgstr "Başlangıç Ayarı Güncellenemedi"
 
-#: src/settings_window/apply.rs:267
+#: src/settings_window/apply.rs:274
 msgid "Could Not Save Settings"
 msgstr "Ayarlar Kaydedilemedi"
 
-#: src/settings_window/apply.rs:268
+#: src/settings_window/apply.rs:275
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick güncellenen yapılandırmayı diske yazamadı."
 
-#: src/settings_window/apply.rs:300
+#: src/settings_window/apply.rs:307
 msgid "Could Not Save API Key"
 msgstr "API Anahtarı Kaydedilemedi"
 
-#: src/settings_window/apply.rs:319
+#: src/settings_window/apply.rs:326
 msgid "Could Not Save Custom Headers"
 msgstr "Özel Başlıklar Kaydedilemedi"
 
@@ -7541,105 +7283,105 @@ msgstr "LAN URL'si"
 msgid "WAN URL"
 msgstr "WAN URL'si"
 
-#: src/settings_window/form.rs:133
+#: src/settings_window/form.rs:134
 msgid "Invalid Internal URL"
 msgstr "Geçersiz Dahili URL"
 
-#: src/settings_window/form.rs:138
+#: src/settings_window/form.rs:139
 msgid "Invalid External URL"
 msgstr "Geçersiz Harici URL"
 
-#: src/settings_window/library.rs:73
+#: src/settings_window/library.rs:67
 msgid "Open Map Places in a Full Grid"
 msgstr "Harita Yerlerini Tam Izgarada Aç"
 
-#: src/settings_window/library.rs:74
+#: src/settings_window/library.rs:68
 msgid "Otherwise their photos open beside the map."
 msgstr "Aksi takdirde fotoğrafları haritanın yanında açılır."
 
-#: src/settings_window/library.rs:82
+#: src/settings_window/library.rs:76
 msgid "Film Strip in Lightbox"
 msgstr "Lightbox Film Şeridi"
 
-#: src/settings_window/library.rs:83
+#: src/settings_window/library.rs:77
 msgid "Show thumbnails beneath the current photo."
 msgstr "Geçerli fotoğrafın altında küçük resimleri göster."
 
-#: src/settings_window/library.rs:100
+#: src/settings_window/library.rs:94
 msgid "Open Originals in Lightbox"
 msgstr "Özgünleri Işıklı Kutuda Aç"
 
-#: src/settings_window/library.rs:101
+#: src/settings_window/library.rs:95
 msgid "Slower to open."
 msgstr "Açılması daha yavaştır."
 
-#: src/settings_window/library.rs:105
+#: src/settings_window/library.rs:99
 msgid "Thumbnail Quality"
 msgstr "Küçük Resim Kalitesi"
 
-#: src/settings_window/library.rs:106
+#: src/settings_window/library.rs:100
 msgid "Sharper thumbnails use more memory."
 msgstr "Daha keskin küçük resimler daha fazla bellek kullanır."
 
-#: src/settings_window/library.rs:108
+#: src/settings_window/library.rs:102
 msgid "Automatic"
 msgstr "Kendiliğinden"
 
-#: src/settings_window/library.rs:111
+#: src/settings_window/library.rs:105
 msgid "Full Size"
 msgstr "Tam Boyut"
 
-#: src/settings_window/library.rs:116
+#: src/settings_window/library.rs:110
 msgid "Fit Thumbnails to Tiles"
 msgstr "Küçük Resimleri Döşemelere Sığdır"
 
-#: src/settings_window/library.rs:118
+#: src/settings_window/library.rs:112
 msgid "Preview and Full Size thumbnails use far less memory."
 msgstr "Önizleme ve Tam Boyutlu küçük resimler çok daha az bellek kullanır."
 
-#: src/settings_window/library.rs:134
+#: src/settings_window/library.rs:128
 msgid "Date Headings"
 msgstr "Tarih Başlıkları"
 
-#: src/settings_window/library.rs:136
+#: src/settings_window/library.rs:130
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr ""
 "Fotoğraflar, albümler ve diğer zaman tünellerinde fotoğraflar arasındaki "
 "tarihler."
 
-#: src/settings_window/library.rs:139
+#: src/settings_window/library.rs:133
 msgid "By Day"
 msgstr "Güne Göre"
 
-#: src/settings_window/library.rs:140
+#: src/settings_window/library.rs:134
 msgid "By Month"
 msgstr "Aya Göre"
 
-#: src/settings_window/library.rs:151
+#: src/settings_window/library.rs:145
 msgid "Grid Appearance"
 msgstr "Izgara Görünümü"
 
-#: src/settings_window/library.rs:153
+#: src/settings_window/library.rs:147
 msgid "Border Width"
 msgstr "Kenarlık Genişliği"
 
-#: src/settings_window/library.rs:154
+#: src/settings_window/library.rs:148
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "Fotoğraflar arasındaki piksel cinsinden boşluk. Yok için 0."
 
-#: src/settings_window/library.rs:160
+#: src/settings_window/library.rs:154
 msgid "Border Color"
 msgstr "Kenarlık Rengi"
 
-#: src/settings_window/library.rs:175
+#: src/settings_window/library.rs:169
 msgid "RAW Files"
 msgstr "RAW Dosyaları"
 
-#: src/settings_window/library.rs:177
+#: src/settings_window/library.rs:171
 msgid "Full RAW Decoding"
 msgstr "Tam RAW Kod Çözme"
 
-#: src/settings_window/library.rs:179
+#: src/settings_window/library.rs:173
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -7647,52 +7389,64 @@ msgstr ""
 "Gömülü önizleme yerine algılayıcı verilerini, kameranın kaydettiği her "
 "renkle kullanır. Daha yavaştır ve daha çok bellek kullanır."
 
-#: src/settings_window/library.rs:184
+#: src/settings_window/library.rs:178
 msgid "Keep Decoded RAW Files"
 msgstr "Kodu Çözülmüş RAW Dosyalarını Koru"
 
-#: src/settings_window/library.rs:185
+#: src/settings_window/library.rs:179
 msgid "Reopen instantly, using disk space."
 msgstr "Disk alanını kullanarak anında yeniden açın."
 
-#: src/settings_window/library.rs:204
+#: src/settings_window/library.rs:199
+msgid "Cache Files on Disk"
+msgstr "Dosyaları Diskte Önbelleğe Al"
+
+#: src/settings_window/library.rs:201
+msgid ""
+"Save thumbnails, previews, and local metadata. Turn off to load directly "
+"from the server."
+msgstr ""
+"Küçük resimleri, önizlemeleri ve yerel üst verileri kaydeder. Doğrudan "
+"sunucudan yüklemek için kapatın."
+
+#: src/settings_window/library.rs:206
 msgid "Cache Limit (MB)"
 msgstr "Önbellek Sınırı (MB)"
 
-#: src/settings_window/library.rs:205
+#: src/settings_window/library.rs:207
 msgid "Trimmed when Mimick starts."
 msgstr "Mimick başladığında kırpılır."
 
-#: src/settings_window/library.rs:212
+#: src/settings_window/library.rs:214
 msgid "Memory Limit (MB)"
 msgstr "Bellek Sınırı (MB)"
 
-#: src/settings_window/library.rs:213
+#: src/settings_window/library.rs:215
 msgid "At most half your RAM."
 msgstr "En fazla RAM'inizin yarısı."
 
-#: src/settings_window/library.rs:240
+#: src/settings_window/library.rs:243
 msgid "Clear Cache"
 msgstr "Önbelleği Temizle"
 
-#: src/settings_window/library.rs:242
+#: src/settings_window/library.rs:245
 msgid "Free the space now. Thumbnails reload as you browse."
 msgstr "Alanı hemen boşaltın. Siz göz attıkça küçük resimler yeniden yüklenir."
 
-#: src/settings_window/library.rs:255
+#: src/settings_window/library.rs:258
 msgid "Download Folder"
 msgstr "İndirme Klasörü"
 
-#: src/settings_window/library.rs:256 src/settings_window/library.rs:265
+#: src/settings_window/library.rs:259 src/settings_window/library.rs:268
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "Her seferinde sor"
 
-#: src/settings_window/library.rs:260
+#: src/settings_window/library.rs:263
 msgid "Change…"
 msgstr "Değiştir…"
 
-#: src/settings_window/library.rs:279
+#: src/settings_window/library.rs:282
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "{limit} sınırından {used} kullanılıyor"
@@ -8158,7 +7912,7 @@ msgstr "Klasör Ekle…"
 msgid "Select Watch Folder"
 msgstr "İzlenecek Klasörü Seçin"
 
-#: src/settings_window/wiring/library_wiring.rs:87
+#: src/settings_window/wiring/library_wiring.rs:88
 msgid "Could Not Clear Cache"
 msgstr "Önbellek Temizlenemedi"
 
@@ -8297,6 +8051,206 @@ msgstr "Ayarlar - Sunucu bağlantısı ve izlenen klasörler"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Eşzamanlama durumu panosu içeren Durum sayfası"
+
+#~ msgid "Libraries"
+#~ msgstr "Kitaplıklar"
+
+#~ msgid "Backups"
+#~ msgstr "Yedekler"
+
+#~ msgid "Users"
+#~ msgstr "Kullanıcılar"
+
+#~ msgid "Back Up Now"
+#~ msgstr "Şimdi Yedekle"
+
+#~ msgid "Database Backups"
+#~ msgstr "Veritabanı Yedekleri"
+
+#~ msgid "Database backup queued"
+#~ msgstr "Veritabanı yedeği sıraya alındı"
+
+#~ msgid "Could Not Start Backup"
+#~ msgstr "Yedekleme Başlatılamadı"
+
+#~ msgid "No database backups found."
+#~ msgstr "Veritabanı yedeği bulunamadı."
+
+#~ msgid "Download backup"
+#~ msgstr "Yedeği indir"
+
+#~ msgid "Delete backup"
+#~ msgstr "Yedeği sil"
+
+#~ msgid "This database backup will be permanently removed."
+#~ msgstr "Bu veritabanı yedeği kalıcı olarak silinecek."
+
+#~ msgid "Could Not Delete Backup"
+#~ msgstr "Yedek Silinemedi"
+
+#~ msgid "Save Database Backup"
+#~ msgstr "Veritabanı Yedeğini Kaydet"
+
+#~ msgid "Backup saved"
+#~ msgstr "Yedek kaydedildi"
+
+#~ msgid "Could Not Save Backup"
+#~ msgstr "Yedek Kaydedilemedi"
+
+#~ msgid "Could Not Download Backup"
+#~ msgstr "Yedek İndirilemedi"
+
+#~ msgid "New external library"
+#~ msgstr "Yeni harici kitaplık"
+
+#~ msgid "External Libraries"
+#~ msgstr "Harici Kitaplıklar"
+
+#~ msgid "No external libraries configured."
+#~ msgstr "Yapılandırılmış harici kitaplık yok."
+
+#~ msgid "Scan"
+#~ msgstr "Tara"
+
+#~ msgid "Library scan started"
+#~ msgstr "Kitaplık taraması başlatıldı"
+
+#~ msgid "Could Not Scan Library"
+#~ msgstr "Kitaplık Taranamadı"
+
+#~ msgid "Library actions"
+#~ msgstr "Kitaplık işlemleri"
+
+#~ msgid "Files on disk are kept; Immich removes the library entry."
+#~ msgstr "Diskteki dosyalar korunur; Immich yalnızca kaydı kaldırır."
+
+#~ msgid "Could Not Delete Library"
+#~ msgstr "Kitaplık Silinemedi"
+
+#~ msgid "Edit Library"
+#~ msgstr "Kitaplığı Düzenle"
+
+#~ msgid "New Library"
+#~ msgstr "Yeni Kitaplık"
+
+#~ msgid "Invalid Library"
+#~ msgstr "Geçersiz Kitaplık"
+
+#~ msgid "Enter a library name."
+#~ msgstr "Bir kitaplık adı girin."
+
+#~ msgid "Could Not Save Library"
+#~ msgstr "Kitaplık Kaydedilemedi"
+
+#~ msgid "Could not determine current user ID."
+#~ msgstr "Geçerli kullanıcı kimliği belirlenemedi."
+
+#~ msgid "Import Paths"
+#~ msgstr "İçe Aktarma Yolları"
+
+#~ msgid "One path per line."
+#~ msgstr "Her satıra bir yol."
+
+#~ msgid "Exclusion Patterns"
+#~ msgstr "Hariç Tutma Desenleri"
+
+#~ msgid "One glob pattern per line."
+#~ msgstr "Her satıra bir glob deseni."
+
+#~ msgid "Send Test Email"
+#~ msgstr "Test E-postası Gönder"
+
+#~ msgid "Server Runtime"
+#~ msgstr "Sunucu Çalışma Zamanı"
+
+#~ msgid "Test email sent"
+#~ msgstr "Test e-postası gönderildi"
+
+#~ msgid "Could Not Send Test Email"
+#~ msgstr "Test E-postası Gönderilemedi"
+
+#~ msgid "Runtime versions unavailable."
+#~ msgstr "Çalışma zamanı sürümleri alınamadı."
+
+#~ msgid "No version history recorded."
+#~ msgstr "Sürüm geçmişi kaydedilmemiş."
+
+#~ msgid "Edit User"
+#~ msgstr "Kullanıcıyı Düzenle"
+
+#~ msgid "New User"
+#~ msgstr "Yeni Kullanıcı"
+
+#~ msgid "Email"
+#~ msgstr "E-posta"
+
+#~ msgid "New password (optional)"
+#~ msgstr "Yeni parola (isteğe bağlı)"
+
+#~ msgid "Storage quota in GiB (empty = unlimited)"
+#~ msgstr "GiB kota (boş = sınırsız)"
+
+#~ msgid "Storage label (optional)"
+#~ msgstr "Depolama etiketi (isteğe bağlı)"
+
+#~ msgid "Administrator"
+#~ msgstr "Yönetici"
+
+#~ msgid "Require password change"
+#~ msgstr "Parola değişikliği zorunlu"
+
+#~ msgid "Quota must be a number in GiB."
+#~ msgstr "Kota GiB cinsinden bir sayı olmalıdır."
+
+#~ msgid "Quota must be zero or positive."
+#~ msgstr "Kota sıfır veya pozitif olmalıdır."
+
+#~ msgid "Invalid User"
+#~ msgstr "Geçersiz Kullanıcı"
+
+#~ msgid "Enter both a name and an email address."
+#~ msgstr "Hem ad hem e-posta adresi girin."
+
+#~ msgid "Invalid Quota"
+#~ msgstr "Geçersiz Kota"
+
+#~ msgid "Could Not Save User"
+#~ msgstr "Kullanıcı Kaydedilemedi"
+
+#~ msgid "Search users"
+#~ msgstr "Kullanıcı ara"
+
+#~ msgid "Show deleted users"
+#~ msgstr "Silinen kullanıcıları göster"
+
+#~ msgid "New user"
+#~ msgstr "Yeni kullanıcı"
+
+#~ msgid "No matching users."
+#~ msgstr "Eşleşen kullanıcı yok."
+
+#~ msgid "Deleted"
+#~ msgstr "Silindi"
+
+#~ msgid "User actions"
+#~ msgstr "Kullanıcı işlemleri"
+
+#~ msgid "Delete Permanently…"
+#~ msgstr "Kalıcı Olarak Sil…"
+
+#~ msgid "Could Not Restore User"
+#~ msgstr "Kullanıcı Geri Yüklenemedi"
+
+#~ msgid "This permanently deletes the user and their assets."
+#~ msgstr "Kullanıcıyı ve medyalarını kalıcı olarak siler."
+
+#~ msgid ""
+#~ "This schedules the user for deletion. You can restore them before cleanup "
+#~ "runs."
+#~ msgstr "Silme işlemini planlar. Temizlikten önce geri yüklenebilir."
+
+#~ msgid "Could Not Delete User"
+#~ msgstr "Kullanıcı Silinemedi"
 
 #~ msgid "MemTotal:"
 #~ msgstr "MemTotal:"

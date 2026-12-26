@@ -411,7 +411,11 @@ pub(super) fn truncate_filename(name: &str, max_chars: usize) -> String {
 /// Apply zoom to a lightbox Picture. Zoom is fit-relative: 1.0 = the size the
 /// texture would occupy inside `viewer` under Contain layout. >1.0 overflows
 /// the viewer for panning. Returns the computed content dimensions when zoomed.
-pub(super) fn probe_local_file(cache_root: &std::path::Path, path: &std::path::Path) -> LocalProbe {
+pub(super) fn probe_local_file(
+    cache_root: &std::path::Path,
+    path: &std::path::Path,
+    use_disk_cache: bool,
+) -> LocalProbe {
     let meta = std::fs::metadata(path).ok();
     let file_size = meta.as_ref().map(std::fs::Metadata::len);
     let mtime_iso = meta
@@ -425,8 +429,13 @@ pub(super) fn probe_local_file(cache_root: &std::path::Path, path: &std::path::P
         let h = u32::try_from(h).ok()?;
         Some((w, h))
     });
+    let exif = if use_disk_cache {
+        local_exif::load_or_extract(cache_root, path)
+    } else {
+        local_exif::read_exif(path)
+    };
     LocalProbe {
-        exif: local_exif::load_or_extract(cache_root, path),
+        exif,
         file_size,
         mtime_iso,
         dims,

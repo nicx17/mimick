@@ -330,7 +330,10 @@ pub(super) async fn decode_to_scaled_texture(
     .map_err(|err| err.to_string())?
 }
 
-fn decode_fast_in_process(bytes: &[u8], max_edge: Option<u32>) -> Option<Texture> {
+pub(in crate::library) fn decode_fast_in_process(
+    bytes: &[u8],
+    max_edge: Option<u32>,
+) -> Option<Texture> {
     if bytes.starts_with(&[0xFF, 0xD8, 0xFF]) {
         return crate::library::texture_decode::decode_jpeg_bytes(bytes, max_edge);
     }

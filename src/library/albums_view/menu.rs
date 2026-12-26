@@ -12,7 +12,7 @@ use crate::library::context_menu::{Menu, connect_context_menu, menu_key};
 use super::{AlbumAction, AlbumShare, list};
 
 const ACTION_ICONS: [(AlbumAction, &str); 8] = [
-    (AlbumAction::TogglePin, "view-pin-symbolic"),
+    (AlbumAction::TogglePin, "mimick-pin-symbolic"),
     (AlbumAction::Share, "mimick-share-symbolic"),
     (AlbumAction::CreateLink, "insert-link-symbolic"),
     (AlbumAction::Rename, "document-edit-symbolic"),

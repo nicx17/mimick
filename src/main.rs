@@ -254,29 +254,56 @@ fn start_primary_instance(app: &adw::Application, shared_state: &Arc<Mutex<AppSt
     shared_state.lock().watched_folder_count = config.data.watch_paths.len();
 
     let background_sync_enabled = config.data.background_sync_enabled;
+    let tray_library_enabled = config.data.library_view_enabled;
     let (api_client, sync_index, qm) = start_upload_pipeline(&config, shared_state);
     apply_runtime_preferences(&config);
 
     let (tx, rx) = mpsc::channel(32);
     let monitor_handle = Arc::new(start_monitor(&config, tx));
     let (manual_sync_tx, manual_sync_rx) = tokio::sync::mpsc::unbounded_channel::<()>();
+    let ctx = build_app_context(
+        config,
+        shared_state.clone(),
+        api_client,
+        qm,
+        monitor_handle,
+        sync_index,
+        manual_sync_tx,
+    );
+    let _ = APP_CONTEXT.set(ctx.clone());
+    spawn_cache_prune(ctx.config.clone());
+    spawn_background_tasks(ctx, rx, manual_sync_rx, background_sync_enabled);
 
-    let tray_library_enabled = config.data.library_view_enabled;
+    let flags = UiFlags::default();
+    listen_for_ui_flags(app.clone(), flags.clone());
+    tokio::spawn(run_tray(tray_library_enabled, flags));
+}
+
+fn build_app_context(
+    config: Config,
+    state: Arc<Mutex<AppState>>,
+    api_client: Arc<ImmichApiClient>,
+    queue_manager: Arc<QueueManager>,
+    monitor_handle: Arc<monitor::MonitorHandle>,
+    sync_index: Arc<ShardedSyncIndex>,
+    sync_now_tx: tokio::sync::mpsc::UnboundedSender<()>,
+) -> Arc<AppContext> {
     let date_headings = config.data.library_date_headings;
+    let grid_style = app_context::GridStyle::from_config(&config.data);
     let thumbnail_cache = Arc::new(ThumbnailCache::new(
         api_client.clone(),
         config.data.cache_memory_cap_mb,
+        config.data.disk_cache_enabled,
     ));
-    let grid_style = app_context::GridStyle::from_config(&config.data);
-    let ctx = Arc::new(AppContext {
+    Arc::new(AppContext {
         live_watch_paths: Arc::new(Mutex::new(config.data.watch_paths.clone())),
         config: Arc::new(parking_lot::RwLock::new(config)),
-        state: shared_state.clone(),
-        api_client: api_client.clone(),
-        queue_manager: qm,
+        state,
+        api_client,
+        queue_manager,
         monitor_handle,
         sync_index,
-        sync_now_tx: manual_sync_tx,
+        sync_now_tx,
         thumbnail_cache,
         library_state: Arc::new(parking_lot::Mutex::new(LibraryState::new())),
         date_headings: tokio::sync::watch::Sender::new(date_headings),
@@ -286,15 +313,7 @@ fn start_primary_instance(app: &adw::Application, shared_state: &Arc<Mutex<AppSt
         expected_self_downloads: Arc::new(app_context::RecentSelfPaths::default()),
         reconcile_locks: Arc::new(app_context::ReconcileLocks::default()),
         pending_deletions: Arc::new(app_context::PendingDeletions::default()),
-    });
-    let _ = APP_CONTEXT.set(ctx.clone());
-    spawn_cache_prune(ctx.config.clone());
-
-    spawn_background_tasks(ctx, rx, manual_sync_rx, background_sync_enabled);
-
-    let flags = UiFlags::default();
-    listen_for_ui_flags(app.clone(), flags.clone());
-    tokio::spawn(run_tray(tray_library_enabled, flags));
+    })
 }
 
 /// The API client, the sync index (flushed in the background), and the upload queue using both.
@@ -370,9 +389,10 @@ fn apply_runtime_preferences(config: &Config) {
     // Apply the user's notification preference before any notification can fire.
     crate::notifications::set_enabled(config.data.notifications_enabled);
 
-    // Sync the RAW decode cache flag with the user's persisted preference.
-    crate::library::set_raw_cache_enabled(config.data.raw_decode_cache_enabled);
-    crate::library::set_raw_full_decode(config.data.raw_full_decode);
+    // Sync cache flags with the user's persisted preferences.
+    crate::cache_manager::set_enabled(data.disk_cache_enabled);
+    crate::library::set_raw_cache_enabled(data.disk_cache_enabled && data.raw_decode_cache_enabled);
+    crate::library::set_raw_full_decode(data.raw_full_decode);
 }
 
 /// Start the file-event loop, catch-up scan, album reconciler, status check, and manual sync listener.
@@ -463,12 +483,17 @@ fn spawn_cache_prune(config: Arc<parking_lot::RwLock<Config>>) {
     tokio::spawn(async move {
         tokio::time::sleep(FIRST).await;
         loop {
-            let cap_mb = u64::from(config.read().data.cache_disk_cap_mb);
-            let cap_bytes = cap_mb.saturating_mul(1024 * 1024);
-            let _ = tokio::task::spawn_blocking(move || {
-                cache_manager::prune_all_blocking(cap_bytes);
-            })
-            .await;
+            let (enabled, cap_mb) = {
+                let data = &config.read().data;
+                (data.disk_cache_enabled, u64::from(data.cache_disk_cap_mb))
+            };
+            if enabled {
+                let cap_bytes = cap_mb.saturating_mul(1024 * 1024);
+                let _ = tokio::task::spawn_blocking(move || {
+                    cache_manager::prune_all_blocking(cap_bytes);
+                })
+                .await;
+            }
             tokio::time::sleep(EVERY).await;
         }
     });

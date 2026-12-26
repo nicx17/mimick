@@ -35,11 +35,11 @@ pub(super) fn build_memories_view() -> MemoriesView {
         .min_children_per_line(2)
         .max_children_per_line(20)
         .row_spacing(12)
-        .column_spacing(12)
+        .column_spacing(8)
         .margin_top(12)
         .margin_bottom(16)
-        .margin_start(16)
-        .margin_end(16)
+        .margin_start(12)
+        .margin_end(12)
         .valign(gtk::Align::Start)
         .build();
     let empty = libadwaita::StatusPage::builder()
@@ -90,8 +90,8 @@ fn build_filter_bar() -> (gtk::Box, gtk::ToggleButton, gtk::ToggleButton) {
     seg.append(&filter_saved);
     let toolbar = gtk::Box::builder()
         .margin_top(12)
-        .margin_start(16)
-        .margin_end(16)
+        .margin_start(12)
+        .margin_end(12)
         .build();
     toolbar.append(&seg);
     (toolbar, filter_all, filter_saved)
@@ -185,7 +185,7 @@ fn memory_card(ui: &Rc<LibraryWindowUi>, memory: &Memory, this_year: i32) -> gtk
     let open = gtk::Button::builder()
         .child(&thumb)
         .tooltip_text(&title)
-        .css_classes(["flat"])
+        .css_classes(["flat", "mimick-tile-btn"])
         .build();
     let mem_open = memory.clone();
     open.connect_clicked(clone!(

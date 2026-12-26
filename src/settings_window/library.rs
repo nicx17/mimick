@@ -14,6 +14,7 @@ pub struct LibraryWidgets {
     pub map_full_grid_row: adw::SwitchRow,
     pub raw_full_decode_row: adw::SwitchRow,
     pub raw_cache_row: adw::SwitchRow,
+    pub disk_cache_enabled_row: adw::SwitchRow,
     pub disk_cache_row: adw::SpinRow,
     pub memory_cache_row: adw::SpinRow,
     pub clear_cache_btn: gtk::Button,
@@ -37,18 +38,10 @@ pub fn build_library_group(settings_page: &adw::PreferencesPage) -> LibraryWidge
     let film_strip_row = film_strip_row(&viewer);
     let (grid, border_width_row, border_color_btn) = build_appearance_group(settings_page);
     let (raw, raw_full_decode_row, raw_cache_row) = build_raw_group(settings_page);
-    let (
-        storage,
-        disk_cache_row,
-        memory_cache_row,
-        clear_cache_btn,
-        download_folder_row,
-        download_change_btn,
-        download_clear_btn,
-    ) = build_storage_group(settings_page);
+    let st = build_storage_group(settings_page);
 
     LibraryWidgets {
-        library_groups: vec![viewer, grid, raw, storage],
+        library_groups: vec![viewer, grid, raw, st.group],
         preview_full_row,
         film_strip_row,
         grid_quality_row,
@@ -57,12 +50,13 @@ pub fn build_library_group(settings_page: &adw::PreferencesPage) -> LibraryWidge
         map_full_grid_row,
         raw_full_decode_row,
         raw_cache_row,
-        disk_cache_row,
-        memory_cache_row,
-        clear_cache_btn,
-        download_folder_row,
-        download_change_btn,
-        download_clear_btn,
+        disk_cache_enabled_row: st.disk_cache_enabled_row,
+        disk_cache_row: st.disk_cache_row,
+        memory_cache_row: st.memory_cache_row,
+        clear_cache_btn: st.clear_cache_btn,
+        download_folder_row: st.download_folder_row,
+        download_change_btn: st.download_change_btn,
+        download_clear_btn: st.download_clear_btn,
         border_width_row,
         border_color_btn,
     }
@@ -188,18 +182,26 @@ fn build_raw_group(
     (raw, raw_full_decode_row, raw_cache_row)
 }
 
-fn build_storage_group(
-    settings_page: &adw::PreferencesPage,
-) -> (
-    adw::PreferencesGroup,
-    adw::SpinRow,
-    adw::SpinRow,
-    gtk::Button,
-    adw::ActionRow,
-    gtk::Button,
-    gtk::Button,
-) {
+struct StorageWidgets {
+    group: adw::PreferencesGroup,
+    disk_cache_enabled_row: adw::SwitchRow,
+    disk_cache_row: adw::SpinRow,
+    memory_cache_row: adw::SpinRow,
+    clear_cache_btn: gtk::Button,
+    download_folder_row: adw::ActionRow,
+    download_change_btn: gtk::Button,
+    download_clear_btn: gtk::Button,
+}
+
+fn build_storage_group(settings_page: &adw::PreferencesPage) -> StorageWidgets {
     let storage = group(settings_page, &gettext("Storage"));
+    let disk_cache_enabled_row = adw::SwitchRow::builder()
+        .title(gettext("Cache Files on Disk"))
+        .subtitle(gettext(
+            "Save thumbnails, previews, and local metadata. Turn off to load directly from the server.",
+        ))
+        .build();
+    storage.add(&disk_cache_enabled_row);
     let disk_cache_row = adw::SpinRow::builder()
         .title(gettext("Cache Limit (MB)"))
         .subtitle(gettext("Trimmed when Mimick starts."))
@@ -219,15 +221,16 @@ fn build_storage_group(
     let clear_cache_btn = clear_cache_row(&storage);
     let (download_folder_row, download_change_btn, download_clear_btn) =
         download_folder_row(&storage);
-    (
-        storage,
+    StorageWidgets {
+        group: storage,
+        disk_cache_enabled_row,
         disk_cache_row,
         memory_cache_row,
         clear_cache_btn,
         download_folder_row,
         download_change_btn,
         download_clear_btn,
-    )
+    }
 }
 
 /// The Clear Cache row; returns its Clear button.

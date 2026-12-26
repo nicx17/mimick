@@ -290,8 +290,13 @@ fn add_menu(header: &SourceHeader, items: Vec<(String, Box<dyn Fn()>)>) {
 
 fn enrich_person(ui: &Rc<LibraryWindowUi>, person_id: String) {
     spawn_for_current(ui, move |ui| async move {
-        let person = ui.ctx.api_client.fetch_person(&person_id).await.ok()?;
-        let count = ui.ctx.api_client.person_asset_count(&person_id).await.ok();
+        let api = &ui.ctx.api_client;
+        let (person, count) = tokio::join!(
+            api.fetch_person(&person_id),
+            api.person_asset_count(&person_id),
+        );
+        let person = person.ok()?;
+        let count = count.ok();
         Some(Box::new(move |ui: &Rc<LibraryWindowUi>| {
             let header = &ui.header;
             let name = if person.name.is_empty() {

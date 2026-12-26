@@ -16,7 +16,8 @@ use super::dialogs::{TextPrompt, popover_menu, prompt_text};
 use super::explore_view::spawn_person_thumbnail;
 use super::state::LibrarySource;
 
-const AVATAR_SIZE: i32 = 140;
+const AVATAR_SIZE_WIDE: i32 = 136;
+const AVATAR_SIZE_NARROW: i32 = 112;
 
 pub(super) struct PeopleView {
     pub root: gtk::Box,
@@ -130,6 +131,17 @@ pub(super) fn connect_people_view(ui: Rc<LibraryWindowUi>) {
     ));
     bulk::connect(&ui, &ui.people.select_toggle, &ui.people.sort);
     bulk::connect_unnamed(&ui, &ui.people.show_unnamed);
+    ui.split.connect_collapsed_notify(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            if ui.content_stack.visible_child_name().as_deref() == Some("people")
+                && !ui.people.people.borrow().is_empty()
+            {
+                render(&ui);
+            }
+        }
+    ));
 }
 
 pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
@@ -248,8 +260,13 @@ fn visible_people<'a>(
 }
 
 fn tile_avatar(ui: &LibraryWindowUi, person: &Person) -> gtk::Overlay {
+    let size = if ui.split.is_collapsed() {
+        AVATAR_SIZE_NARROW
+    } else {
+        AVATAR_SIZE_WIDE
+    };
     let overlay = gtk::Overlay::builder()
-        .child(&avatar(ui, person, AVATAR_SIZE))
+        .child(&avatar(ui, person, size))
         .halign(gtk::Align::Center)
         .build();
     if person.is_favorite {
@@ -296,7 +313,7 @@ fn person_tile(ui: &Rc<LibraryWindowUi>, person: &Person) -> gtk::Overlay {
             gettext("Show photos of {name}"),
             &[("name", &display_name(person))],
         ))
-        .css_classes(["flat"])
+        .css_classes(["flat", "mimick-tile-btn"])
         .build();
     if person.is_hidden {
         open.set_opacity(0.5);

@@ -18,8 +18,13 @@ impl Lightbox {
         let lb = self.clone();
         glib::MainContext::default().spawn_local(async move {
             let cache_root = local_exif::cache_root();
+            let use_disk_cache = lb.ui.ctx.thumbnail_cache.disk_cache_enabled();
             let probed = tokio::task::spawn_blocking(move || {
-                probe_local_file(&cache_root, std::path::Path::new(&local_path))
+                probe_local_file(
+                    &cache_root,
+                    std::path::Path::new(&local_path),
+                    use_disk_cache,
+                )
             })
             .await
             .ok();

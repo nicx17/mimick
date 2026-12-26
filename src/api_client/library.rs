@@ -21,6 +21,25 @@ fn delete_request_body(asset_ids: &[String], force: bool) -> serde_json::Value {
     })
 }
 
+/// Reads a response body into memory chunk by chunk, reporting bytes read.
+async fn stream_to_bytes(
+    mut resp: reqwest::Response,
+    progress: Option<&TransferProgressCallback>,
+) -> Result<Vec<u8>, String> {
+    let total_bytes = resp.content_length();
+    let capacity = total_bytes
+        .and_then(|n| usize::try_from(n).ok())
+        .unwrap_or(0);
+    let mut out = Vec::with_capacity(capacity.min(64 * 1024 * 1024));
+    while let Some(chunk) = resp.chunk().await.map_err(|e| e.to_string())? {
+        out.extend_from_slice(&chunk);
+        if let Some(callback) = progress {
+            callback(out.len() as u64, total_bytes);
+        }
+    }
+    Ok(out)
+}
+
 /// Writes a response body to `output_path` chunk by chunk, reporting bytes written.
 pub(super) async fn stream_to_file(
     mut resp: reqwest::Response,
@@ -276,6 +295,20 @@ impl ImmichApiClient {
         Some((url, headers))
     }
 
+    /// Download original or edited asset bytes directly into memory without touching disk.
+    pub async fn fetch_original_bytes(
+        &self,
+        asset_id: &str,
+        edited: bool,
+        progress: Option<TransferProgressCallback>,
+    ) -> Result<Vec<u8>, String> {
+        let path = original_path(asset_id, edited);
+        let resp = self.send_asset_download(&path, asset_id).await?;
+        let bytes = stream_to_bytes(resp, progress.as_ref()).await?;
+        self.clear_issue().await;
+        Ok(bytes)
+    }
+
     /// Download original source file of a given asset ID and save it locally.
     pub async fn download_original_to_file(
         &self,
@@ -308,9 +341,19 @@ impl ImmichApiClient {
         output_path: &std::path::Path,
         progress: Option<TransferProgressCallback>,
     ) -> Result<(), String> {
+        let resp = self.send_asset_download(path, asset_id).await?;
+        stream_to_file(resp, output_path, progress.as_ref()).await?;
+        self.clear_issue().await;
+        Ok(())
+    }
+
+    async fn send_asset_download(
+        &self,
+        path: &str,
+        asset_id: &str,
+    ) -> Result<reqwest::Response, String> {
         let base_url = self.require_active_url().await?;
         let url = format!("{base_url}{path}");
-
         match self
             .authorized_request(reqwest::Method::GET, &url)
             .header("Accept", "application/octet-stream")
@@ -318,11 +361,7 @@ impl ImmichApiClient {
             .send()
             .await
         {
-            Ok(resp) if resp.status().is_success() => {
-                stream_to_file(resp, output_path, progress.as_ref()).await?;
-                self.clear_issue().await;
-                Ok(())
-            }
+            Ok(resp) if resp.status().is_success() => Ok(resp),
             Ok(resp) => {
                 self.set_issue(classify_http_issue(
                     RequestContext::AssetDownload,
@@ -465,77 +504,4 @@ impl ImmichApiClient {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::{
-        DateChange, ThumbnailSize, date_change_body, delete_request_body, original_path,
-        thumbnail_path,
-    };
-
-    #[test]
-    fn date_change_body_sets_or_shifts() {
-        let ids = vec!["a".to_string()];
-        let set = DateChange::Set {
-            date_time: "2024-01-15T19:55:15+05:30".into(),
-            time_zone: "Asia/Kolkata".into(),
-        };
-        assert_eq!(
-            date_change_body(&ids, &set),
-            serde_json::json!({
-                "ids": ["a"],
-                "dateTimeOriginal": "2024-01-15T19:55:15+05:30",
-                "timeZone": "Asia/Kolkata"
-            })
-        );
-        assert_eq!(
-            date_change_body(
-                &ids,
-                &DateChange::Shift {
-                    minutes: -90,
-                    time_zone: None
-                }
-            ),
-            serde_json::json!({ "ids": ["a"], "dateTimeRelative": -90 })
-        );
-        assert_eq!(
-            date_change_body(
-                &ids,
-                &DateChange::Shift {
-                    minutes: 0,
-                    time_zone: Some("Europe/Lisbon".into())
-                }
-            ),
-            serde_json::json!({ "ids": ["a"], "timeZone": "Europe/Lisbon" })
-        );
-    }
-
-    #[test]
-    fn thumbnail_path_adds_edited_only_when_requested() {
-        assert_eq!(
-            thumbnail_path("a1", ThumbnailSize::Preview, false),
-            "/api/assets/a1/thumbnail?size=preview"
-        );
-        assert_eq!(
-            thumbnail_path("a1", ThumbnailSize::Preview, true),
-            "/api/assets/a1/thumbnail?size=preview&edited=true"
-        );
-    }
-
-    #[test]
-    fn original_path_adds_edited_only_when_requested() {
-        assert_eq!(original_path("a1", false), "/api/assets/a1/original");
-        assert_eq!(
-            original_path("a1", true),
-            "/api/assets/a1/original?edited=true"
-        );
-    }
-
-    #[test]
-    fn delete_body_moves_to_trash_unless_forced() {
-        let ids = vec!["a".to_string(), "b".to_string()];
-        assert_eq!(
-            delete_request_body(&ids, false),
-            serde_json::json!({ "ids": ["a", "b"], "force": false })
-        );
-        assert_eq!(delete_request_body(&ids, true)["force"], true);
-    }
-}
+mod tests;

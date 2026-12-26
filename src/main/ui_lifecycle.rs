@@ -251,6 +251,7 @@ pub(super) async fn persist_on_shutdown(shared_state: &Arc<Mutex<AppState>>) {
         .map(|ctx| ctx.state.lock().clone())
         .unwrap_or_else(|| shared_state.lock().clone());
     StateManager::new().write_state(state);
+    crate::cache_manager::cleanup_ephemeral_blocking();
     log::info!("Mimick exiting");
 }
 

@@ -1,5 +1,6 @@
 use super::*;
 use crate::api_client::ImmichApiClient;
+use gdk4::prelude::TextureExt;
 use glib::Bytes;
 use tempfile::tempdir;
 
@@ -315,4 +316,32 @@ fn oversized_previews_do_not_evict_grid_tiles() {
     cache.clear_memory();
     assert!(cache.memory.lock().inner.is_empty());
     assert!(cache.previews.lock().inner.is_empty());
+}
+
+#[tokio::test]
+async fn disk_cache_disabled_skips_reads_and_writes() {
+    let cache = cache(64 * 1024 * 1024);
+    cache.set_disk_cache_enabled(false);
+    std::fs::create_dir_all(&cache.cache_dir).unwrap();
+    let cached_file = cache.cache_file("offline-1", ThumbnailSize::Thumbnail, false);
+    std::fs::write(&cached_file, PNG_BYTES).unwrap();
+
+    // Even with a valid cached file on disk, remote fetch bypasses disk and fails without a server.
+    assert!(
+        cache
+            .load_thumbnail("offline-1", ThumbnailSize::Thumbnail)
+            .await
+            .is_err()
+    );
+
+    // Local decode still succeeds in RAM without writing a thumbnail file to cache_dir.
+    let img_dir = tempdir().unwrap();
+    let src = img_dir.path().join("local.png");
+    image::RgbImage::new(32, 32).save(&src).unwrap();
+    let tex = cache
+        .load_local_thumbnail_cancellable("local::nocache", &src, || false)
+        .await
+        .unwrap();
+    assert!(tex.width() > 0);
+    assert!(!cache.cache_file_local("local::nocache").exists());
 }

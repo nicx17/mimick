@@ -95,8 +95,10 @@ fn reload(ui: Rc<LibraryWindowUi>) {
     people_sharing::reload(&ui);
     glib::MainContext::default().spawn_local(async move {
         let api = &ui.ctx.api_client;
-        let shared_by = api.fetch_partners(PartnerDirection::SharedBy).await;
-        let shared_with = api.fetch_partners(PartnerDirection::SharedWith).await;
+        let (shared_by, shared_with) = tokio::join!(
+            api.fetch_partners(PartnerDirection::SharedBy),
+            api.fetch_partners(PartnerDirection::SharedWith),
+        );
         match (shared_by, shared_with) {
             (Ok(shared_by), Ok(shared_with)) => render(&ui, shared_by, &shared_with),
             (Err(err), _) | (_, Err(err)) => show_alert_dialog(

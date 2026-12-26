@@ -13,6 +13,12 @@ impl ThumbnailCache {
             .get(&screen_key(asset_id, edited, edge))
     }
 
+    pub fn cache_screen(&self, asset_id: &str, edited: bool, edge: u32, texture: Texture) {
+        self.previews
+            .lock()
+            .insert(screen_key(asset_id, edited, edge), texture);
+    }
+
     /// A lightbox picture decoded from `path` to fit `edge` pixels, cached with the previews.
     pub async fn load_screen(
         &self,

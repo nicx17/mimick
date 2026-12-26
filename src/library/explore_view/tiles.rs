@@ -130,7 +130,7 @@ pub(crate) fn person_tile(
 
     let button = gtk::Button::builder()
         .child(&inner)
-        .css_classes(vec!["flat".to_string()])
+        .css_classes(["flat", "mimick-tile-btn"])
         .build();
 
     let id = person.id.clone();
@@ -173,7 +173,7 @@ pub(crate) fn explore_tile(
 
     let button = gtk::Button::builder()
         .child(&inner)
-        .css_classes(vec!["flat".to_string()])
+        .css_classes(["flat", "mimick-tile-btn"])
         .build();
 
     let value_owned = value.to_string();

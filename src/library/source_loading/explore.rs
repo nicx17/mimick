@@ -62,7 +62,7 @@ pub(in crate::library) fn unwrap_or_report_permission<T: Default>(
 
 pub(in crate::library) fn load_explore_people(ui: Rc<LibraryWindowUi>) {
     glib::MainContext::default().spawn_local(async move {
-        let people = unwrap_or_report_permission(&ui, ui.ctx.api_client.fetch_people(false).await);
+        let people = unwrap_or_report_permission(&ui, ui.ctx.api_client.fetch_people(true).await);
         let weak = Rc::downgrade(&ui);
         explore_view::populate_people(&ui.explore, ui.ctx.clone(), people, move |id, name| {
             if let Some(click_ui) = weak.upgrade() {

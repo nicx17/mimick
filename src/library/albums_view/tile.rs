@@ -26,13 +26,14 @@ pub(super) fn album_tile(
     if album.is_pinned {
         let overlay = gtk::Overlay::builder().child(&thumb).build();
         let pin = gtk::Image::builder()
-            .icon_name("view-pin-symbolic")
+            .icon_name("mimick-pin-symbolic")
+            .pixel_size(14)
             .halign(gtk::Align::End)
             .valign(gtk::Align::Start)
             .margin_top(6)
             .margin_end(6)
             .tooltip_text(gettext("Pinned"))
-            .css_classes(["osd", "circular"])
+            .css_classes(["osd", "circular", "mimick-pin-badge"])
             .build();
         overlay.add_overlay(&pin);
         tile_box.append(&overlay);
@@ -43,7 +44,7 @@ pub(super) fn album_tile(
 
     let button = gtk::Button::builder()
         .child(&tile_box)
-        .css_classes(vec!["flat".to_string()])
+        .css_classes(["flat", "mimick-tile-btn"])
         .build();
     if let Some(thumb_id) = album.thumbnail_asset_id.clone() {
         spawn_thumbnail(ctx, thumb_id, picture);

@@ -76,10 +76,10 @@ fn build_albums_shell() -> AlbumsShell {
     let outer = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .spacing(16)
-        .margin_top(16)
+        .margin_top(14)
         .margin_bottom(16)
-        .margin_start(16)
-        .margin_end(16)
+        .margin_start(12)
+        .margin_end(12)
         .build();
     let (header_row, filter_entry, create_button) = build_header();
     let stats = stats::label();

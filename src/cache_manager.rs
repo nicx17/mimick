@@ -1,7 +1,48 @@
 //! Unified prune + clear over every on-disk cache subdirectory.
 
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::SystemTime;
+
+static DISK_CACHE_ENABLED: AtomicBool = AtomicBool::new(true);
+
+pub fn set_enabled(enabled: bool) {
+    DISK_CACHE_ENABLED.store(enabled, Ordering::Relaxed);
+}
+
+pub fn is_enabled() -> bool {
+    DISK_CACHE_ENABLED.load(Ordering::Relaxed)
+}
+
+fn ephemeral_root() -> PathBuf {
+    std::env::temp_dir().join(format!(
+        "{}-ephemeral-{}",
+        crate::profile::dir_segment(),
+        std::process::id()
+    ))
+}
+
+/// Directory for OS handoff files (`video`, `open-in`, `drag_export`).
+/// Uses the persistent cache when enabled, or a per-process temp folder purged on exit.
+pub fn handoff_dir(subdir: &str) -> Option<PathBuf> {
+    handoff_dir_for(is_enabled(), subdir)
+}
+
+fn handoff_dir_for(enabled: bool, subdir: &str) -> Option<PathBuf> {
+    if enabled {
+        crate::profile::cache_dir().map(|dir| dir.join(subdir))
+    } else {
+        Some(ephemeral_root().join(subdir))
+    }
+}
+
+/// Remove ephemeral handoff files created while disk caching was disabled.
+pub fn cleanup_ephemeral_blocking() {
+    let root = ephemeral_root();
+    if root.exists() {
+        let _ = std::fs::remove_dir_all(root);
+    }
+}
 
 /// Cache subdirectories under `profile::cache_dir()`. Append to extend.
 pub const CACHE_SUBDIRS: &[&str] = &[
@@ -138,5 +179,15 @@ mod tests {
         assert!(is_stale(now - 2 * day, now, day));
         assert!(!is_stale(now - day / 2, now, day));
         assert!(!is_stale(now + day, now, day));
+    }
+
+    #[test]
+    fn handoff_dir_uses_ephemeral_temp_when_disabled() {
+        let ephemeral = handoff_dir_for(false, "video").unwrap();
+        assert!(ephemeral.starts_with(std::env::temp_dir()));
+        assert!(ephemeral.ends_with("video"));
+        if let Some(persistent) = handoff_dir_for(true, "video") {
+            assert_ne!(persistent, ephemeral);
+        }
     }
 }

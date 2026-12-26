@@ -80,11 +80,11 @@ pub struct ExploreViewParts {
 pub fn build_explore_view() -> ExploreViewParts {
     let outer = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
-        .spacing(24)
-        .margin_top(16)
+        .spacing(20)
+        .margin_top(14)
         .margin_bottom(16)
-        .margin_start(16)
-        .margin_end(16)
+        .margin_start(12)
+        .margin_end(12)
         .build();
     let widgets = build_sections(&outer);
     let calendar = calendar::Calendar::new();
@@ -506,7 +506,7 @@ fn append_action_button<F: Fn() + 'static>(
 
     let btn = gtk::Button::builder()
         .child(&overlay)
-        .css_classes(["flat"])
+        .css_classes(["flat", "mimick-tile-btn"])
         .build();
     let grid_ref = grid.clone();
     btn.connect_clicked(move |button| {

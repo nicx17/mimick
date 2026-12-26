@@ -12,20 +12,22 @@ use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::path::PathBuf;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use gdk4::Texture;
-use gdk4::prelude::TextureExt;
-use lru::LruCache;
 use tokio::sync::{Semaphore, watch};
 
 use crate::api_client::{ImmichApiClient, ThumbnailSize};
 
 mod decode;
 mod local;
+mod memory;
 mod screen;
+pub(in crate::library) use decode::decode_fast_in_process;
 #[cfg(test)]
 use decode::read_cached_texture;
 use decode::{check_cancelled, decode_to_scaled_texture, read_cached_bytes, target_dim_for_bucket};
+use memory::{SizedLruCache, memory_budget, read_meminfo_total_bytes, split_budget};
 
 const FALLBACK_CPUS: usize = 4;
 const SMALL_LOAD_MAX: usize = 16;
@@ -70,143 +72,6 @@ async fn await_inflight(mut rx: InflightRx) -> Result<Texture, String> {
     }
 }
 
-/// LRU Cache that limits memory usage based on estimated byte size.
-struct SizedLruCache {
-    label: &'static str,
-    inner: LruCache<String, Texture>,
-    current_bytes: usize,
-    max_bytes: usize,
-    evictions_since_log: usize,
-    hits: u64,
-    misses: u64,
-    evictions: u64,
-    full: bool,
-}
-
-impl SizedLruCache {
-    /// Construct a new LRU cache with a specific byte limit.
-    fn new(label: &'static str, max_bytes: usize) -> Self {
-        Self {
-            label,
-            inner: LruCache::unbounded(),
-            current_bytes: 0,
-            max_bytes,
-            evictions_since_log: 0,
-            hits: 0,
-            misses: 0,
-            evictions: 0,
-            full: false,
-        }
-    }
-
-    fn stats(&mut self) -> (usize, usize, usize, usize) {
-        let evictions = self.evictions_since_log;
-        self.evictions_since_log = 0;
-        (
-            self.inner.len(),
-            self.current_bytes,
-            self.max_bytes,
-            evictions,
-        )
-    }
-
-    /// Retrieve a texture from the cache if present, updating LRU recency.
-    fn get(&mut self, key: &str) -> Option<Texture> {
-        self.inner.get(key).cloned()
-    }
-
-    fn peek(&self, key: &str) -> Option<Texture> {
-        self.inner.peek(key).cloned()
-    }
-
-    fn lookup(&mut self, key: &str) -> Option<Texture> {
-        let found = self.get(key);
-        if found.is_some() {
-            self.hits += 1;
-        } else {
-            self.misses += 1;
-        }
-        found
-    }
-
-    /// Insert a texture into the cache, evicting entries to respect the byte budget.
-    fn insert(&mut self, key: String, texture: Texture) {
-        let added = estimate_texture_bytes(&texture);
-        if let Some(previous) = self.inner.put(key, texture) {
-            self.current_bytes = self
-                .current_bytes
-                .saturating_sub(estimate_texture_bytes(&previous));
-        }
-        self.current_bytes = self.current_bytes.saturating_add(added);
-        self.evict_to_budget();
-    }
-
-    /// Drops every entry for `asset_id`; all its keys end in `:{asset_id}`.
-    fn remove_asset(&mut self, asset_id: &str) {
-        let suffix = format!(":{asset_id}");
-        let keys: Vec<String> = self
-            .inner
-            .iter()
-            .filter(|(key, _)| key.ends_with(&suffix))
-            .map(|(key, _)| key.clone())
-            .collect();
-        for key in keys {
-            if let Some(texture) = self.inner.pop(&key) {
-                self.current_bytes = self
-                    .current_bytes
-                    .saturating_sub(estimate_texture_bytes(&texture));
-            }
-        }
-    }
-
-    fn set_max_bytes(&mut self, max_bytes: usize) {
-        self.max_bytes = max_bytes;
-        self.evict_to_budget();
-    }
-
-    fn evict_to_budget(&mut self) {
-        let evictions_before = self.evictions;
-        while self.current_bytes > self.max_bytes {
-            if let Some((_key, removed)) = self.inner.pop_lru() {
-                self.current_bytes = self
-                    .current_bytes
-                    .saturating_sub(estimate_texture_bytes(&removed));
-                self.evictions_since_log += 1;
-                self.evictions += 1;
-            } else {
-                break;
-            }
-        }
-        if self.evictions > evictions_before && !self.full {
-            self.full = true;
-            log::info!(
-                "Thumbnail {} cache reached its budget, evicting least recently used: {}",
-                self.label,
-                self.summary()
-            );
-        }
-    }
-
-    /// Clear all cached items, drop backing storage, and reset the byte counter.
-    fn clear(&mut self) {
-        self.inner = LruCache::unbounded();
-        self.current_bytes = 0;
-        self.full = false;
-    }
-
-    fn summary(&self) -> String {
-        format!(
-            "entries={} used={}MB budget={}MB hits={} misses={} evictions={}",
-            self.inner.len(),
-            self.current_bytes / (1024 * 1024),
-            self.max_bytes / (1024 * 1024),
-            self.hits,
-            self.misses,
-            self.evictions,
-        )
-    }
-}
-
 #[derive(Clone, Copy)]
 enum CacheTier {
     Grid,
@@ -219,6 +84,7 @@ pub struct ThumbnailCache {
     memory: Mutex<SizedLruCache>,
     previews: Mutex<SizedLruCache>,
     cache_dir: PathBuf,
+    disk_cache_enabled: AtomicBool,
     small_semaphore: Arc<Semaphore>,
     large_semaphore: Arc<Semaphore>,
     inflight: InflightMap,
@@ -227,7 +93,11 @@ pub struct ThumbnailCache {
 impl ThumbnailCache {
     /// Construct a new thumbnail cache manager. Disk pruning is handled
     /// centrally by `cache_manager` at startup, not here.
-    pub fn new(api_client: std::sync::Arc<ImmichApiClient>, memory_limit_mb: u32) -> Self {
+    pub fn new(
+        api_client: std::sync::Arc<ImmichApiClient>,
+        memory_limit_mb: u32,
+        disk_cache_enabled: bool,
+    ) -> Self {
         let cache_dir = crate::profile::cache_dir()
             .unwrap_or_else(|| PathBuf::from("/tmp").join(crate::profile::dir_segment()))
             .join("thumbnails");
@@ -240,10 +110,11 @@ impl ThumbnailCache {
         let small = SMALL_LOAD_MAX.min(cpus.saturating_mul(2)).max(2);
         let large = LARGE_LOAD_MAX.min(cpus).max(2);
         log::info!(
-            "ThumbnailCache memory budget: grid={} MB preview={} MB (limit {} MB), concurrency small={} large={}",
+            "ThumbnailCache memory budget: grid={} MB preview={} MB (limit {} MB), disk_cache={}, concurrency small={} large={}",
             grid_bytes / (1024 * 1024),
             preview_bytes / (1024 * 1024),
             memory_limit_mb,
+            disk_cache_enabled,
             small,
             large,
         );
@@ -253,6 +124,7 @@ impl ThumbnailCache {
             memory: Mutex::new(SizedLruCache::new("grid", grid_bytes)),
             previews: Mutex::new(SizedLruCache::new("preview", preview_bytes)),
             cache_dir,
+            disk_cache_enabled: AtomicBool::new(disk_cache_enabled),
             small_semaphore: Arc::new(Semaphore::new(small)),
             large_semaphore: Arc::new(Semaphore::new(large)),
             inflight: Arc::new(Mutex::new(HashMap::new())),
@@ -271,10 +143,19 @@ impl ThumbnailCache {
             memory: Mutex::new(SizedLruCache::new("grid", grid_bytes)),
             previews: Mutex::new(SizedLruCache::new("preview", preview_bytes)),
             cache_dir,
+            disk_cache_enabled: AtomicBool::new(true),
             small_semaphore: Arc::new(Semaphore::new(SMALL_LOAD_MAX)),
             large_semaphore: Arc::new(Semaphore::new(LARGE_LOAD_MAX)),
             inflight: Arc::new(Mutex::new(HashMap::new())),
         }
+    }
+
+    pub fn set_disk_cache_enabled(&self, enabled: bool) {
+        self.disk_cache_enabled.store(enabled, Ordering::Relaxed);
+    }
+
+    pub fn disk_cache_enabled(&self) -> bool {
+        self.disk_cache_enabled.load(Ordering::Relaxed)
     }
 
     fn cache_for(&self, tier: CacheTier) -> &Mutex<SizedLruCache> {
@@ -457,8 +338,11 @@ impl ThumbnailCache {
             return Ok(texture);
         }
 
-        let cache_file = self.cache_file(asset_id, size, edited);
-        if let Some(bytes) = read_cached_bytes(cache_file.clone()).await? {
+        let use_disk = self.disk_cache_enabled();
+        let cache_file = use_disk.then(|| self.cache_file(asset_id, size, edited));
+        if let Some(cache_file) = &cache_file
+            && let Some(bytes) = read_cached_bytes(cache_file.clone()).await?
+        {
             return self.decode_into_memory(bytes, max_dim, key, tier).await;
         }
 
@@ -467,7 +351,9 @@ impl ThumbnailCache {
             .api_client
             .fetch_thumbnail(asset_id, size, edited)
             .await?;
-        write_cache_bytes(cache_file, bytes.clone()).await;
+        if let Some(cache_file) = cache_file {
+            write_cache_bytes(cache_file, bytes.clone()).await;
+        }
         self.decode_into_memory(bytes, max_dim, key, tier).await
     }
 
@@ -616,42 +502,6 @@ async fn write_cache_bytes(cache_file: PathBuf, bytes: Vec<u8>) {
         }
     })
     .await;
-}
-
-/// Estimate memory byte size occupied by a texture.
-fn estimate_texture_bytes(texture: &Texture) -> usize {
-    texture.width().max(1) as usize * texture.height().max(1) as usize * 4
-}
-
-/// The user's limit, but never more than half of `total_ram` (when known) so phones stay usable.
-fn memory_budget(limit_mb: u32, total_ram: usize) -> usize {
-    let limit = limit_mb as usize * 1024 * 1024;
-    if total_ram == 0 {
-        return limit;
-    }
-    limit.min(total_ram / 2)
-}
-
-/// Carve `total_budget` into `(grid_bytes, preview_bytes)` so lightbox frames never evict grid tiles.
-fn split_budget(total_budget: usize) -> (usize, usize) {
-    const MB: usize = 1024 * 1024;
-    let preview = if total_budget < 64 * MB {
-        total_budget / 2
-    } else {
-        (total_budget / 4).clamp(32 * MB, 192 * MB)
-    };
-    (total_budget.saturating_sub(preview), preview)
-}
-
-fn read_meminfo_total_bytes() -> Option<usize> {
-    let text = std::fs::read_to_string("/proc/meminfo").ok()?;
-    for line in text.lines() {
-        if let Some(rest) = line.strip_prefix("MemTotal:") {
-            let kb: usize = rest.split_whitespace().next()?.parse().ok()?;
-            return Some(kb.saturating_mul(1024));
-        }
-    }
-    None
 }
 
 #[cfg(test)]

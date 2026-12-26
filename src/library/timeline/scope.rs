@@ -241,6 +241,7 @@ mod tests {
         assert!(missing.is_some_and(|plan| !plan.dated()));
         let smart = LibrarySource::SmartSearch {
             query: "dog".into(),
+            filters: Box::default(),
         };
         assert!(plan(&smart, &LibrarySortMode::NewestFirst).is_none());
     }

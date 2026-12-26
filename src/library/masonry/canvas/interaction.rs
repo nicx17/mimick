@@ -442,13 +442,16 @@ fn resolve_drag_path(
 }
 
 fn export_cache_path(remote_id: &str, filename: &str) -> Option<std::path::PathBuf> {
-    let export_dir = crate::profile::cache_dir()?.join("drag_export");
+    let export_dir = crate::cache_manager::handoff_dir("drag_export")?;
     let _ = std::fs::create_dir_all(&export_dir);
     let safe_name = format!("{}_{}", &remote_id[..8.min(remote_id.len())], filename);
     Some(export_dir.join(&safe_name))
 }
 
 fn try_link_from_preview(remote_id: &str, filename: &str, export_path: &std::path::Path) -> bool {
+    if !crate::cache_manager::is_enabled() {
+        return false;
+    }
     let ext = std::path::Path::new(filename)
         .extension()
         .and_then(std::ffi::OsStr::to_str)

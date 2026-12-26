@@ -1,4 +1,4 @@
-//! Admin-only Server Management page with tabbed Overview, Queues, Libraries, Backups, and Users.
+//! Admin-only Server Management page with Overview and live Queues tabs.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -12,14 +12,11 @@ use crate::i18n::fill;
 use super::LibraryWindowUi;
 use super::state::{LibraryPage, Location};
 
-mod backups;
 mod integrity_dialog;
-mod libraries;
 mod overview;
 mod queue_card;
 mod queue_chart;
 mod queues;
-mod users;
 
 const ACTION_NAME: &str = "server-admin";
 
@@ -29,9 +26,6 @@ pub(super) struct AdminView {
     initialized: Cell<bool>,
     queues: RefCell<Option<queues::QueuesTab>>,
     overview: RefCell<Option<overview::OverviewTab>>,
-    libraries: RefCell<Option<libraries::LibrariesTab>>,
-    backups: RefCell<Option<backups::BackupsTab>>,
-    users: RefCell<Option<users::UsersTab>>,
 }
 
 pub(super) fn build_admin_view() -> AdminView {
@@ -41,12 +35,12 @@ pub(super) fn build_admin_view() -> AdminView {
         .policy(libadwaita::ViewSwitcherPolicy::Wide)
         .halign(gtk::Align::Center)
         .build();
-    let switcher_bar = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Automatic)
-        .vscrollbar_policy(gtk::PolicyType::Never)
-        .child(&switcher)
+    let switcher_bar = gtk::Box::builder()
+        .orientation(gtk::Orientation::Horizontal)
+        .halign(gtk::Align::Center)
         .css_classes(["mimick-admin-tabs"])
         .build();
+    switcher_bar.append(&switcher);
     let root = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .build();
@@ -60,9 +54,6 @@ pub(super) fn build_admin_view() -> AdminView {
         initialized: Cell::new(false),
         queues: RefCell::default(),
         overview: RefCell::default(),
-        libraries: RefCell::default(),
-        backups: RefCell::default(),
-        users: RefCell::default(),
     }
 }
 
@@ -94,19 +85,7 @@ pub(super) fn set_enabled(ui: &LibraryWindowUi, enabled: bool) {
 pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
     ensure_built(ui);
     ui.content_stack.set_visible_child_name("server-admin");
-    if let Some(ov) = ui.admin.overview.borrow().as_ref() {
-        ov.reload();
-    }
-    if let Some(libs) = ui.admin.libraries.borrow().as_ref() {
-        libs.reload();
-    }
-    if let Some(bk) = ui.admin.backups.borrow().as_ref() {
-        bk.reload();
-    }
-    if let Some(us) = ui.admin.users.borrow().as_ref() {
-        us.reload();
-    }
-    sync_queue_polling(ui, true);
+    sync_active_tab(ui, true);
 }
 
 pub(super) fn on_leave(ui: &LibraryWindowUi) {
@@ -118,7 +97,7 @@ fn ensure_built(ui: &Rc<LibraryWindowUi>) {
         return;
     }
     populate_tabs(ui);
-    wire_polling(ui);
+    wire_tab_switches(ui);
 }
 
 fn populate_tabs(ui: &Rc<LibraryWindowUi>) {
@@ -139,52 +118,18 @@ fn populate_tabs(ui: &Rc<LibraryWindowUi>) {
         &gettext("Queues"),
         "view-refresh-symbolic",
     );
-    let libs = libraries::build(ui);
-    add_tab(
-        stack,
-        &libs.root,
-        "libraries",
-        &gettext("Libraries"),
-        "folder-symbolic",
-    );
-    let bk = backups::build(ui);
-    add_tab(
-        stack,
-        &bk.root,
-        "backups",
-        &gettext("Backups"),
-        "drive-harddisk-symbolic",
-    );
-    let us = users::build(ui);
-    add_tab(
-        stack,
-        &us.root,
-        "users",
-        &gettext("Users"),
-        "system-users-symbolic",
-    );
     *ui.admin.overview.borrow_mut() = Some(ov);
     *ui.admin.queues.borrow_mut() = Some(q);
-    *ui.admin.libraries.borrow_mut() = Some(libs);
-    *ui.admin.backups.borrow_mut() = Some(bk);
-    *ui.admin.users.borrow_mut() = Some(us);
 }
 
-fn wire_polling(ui: &Rc<LibraryWindowUi>) {
+fn wire_tab_switches(ui: &Rc<LibraryWindowUi>) {
     let weak = Rc::downgrade(ui);
     ui.admin.stack.connect_visible_child_name_notify(move |_| {
         if let Some(ui) = weak.upgrade() {
             let on_admin =
                 super::navigation::current(&ui) == Location::Page(LibraryPage::ServerAdmin);
-            sync_queue_polling(&ui, on_admin);
+            sync_active_tab(&ui, on_admin);
         }
-    });
-    let weak_close = Rc::downgrade(ui);
-    ui.window.connect_close_request(move |_| {
-        if let Some(ui) = weak_close.upgrade() {
-            sync_queue_polling(&ui, false);
-        }
-        glib::Propagation::Proceed
     });
 }
 
@@ -197,6 +142,17 @@ fn add_tab(
 ) {
     let page = stack.add_titled(child, Some(name), title);
     page.set_icon_name(Some(icon));
+}
+
+fn sync_active_tab(ui: &LibraryWindowUi, on_admin_page: bool) {
+    let tab = ui.admin.stack.visible_child_name();
+    if on_admin_page
+        && tab.as_deref() == Some("overview")
+        && let Some(ov) = ui.admin.overview.borrow().as_ref()
+    {
+        ov.reload();
+    }
+    sync_queue_polling(ui, on_admin_page);
 }
 
 fn sync_queue_polling(ui: &LibraryWindowUi, on_admin_page: bool) {
@@ -228,39 +184,6 @@ fn tab_scroller(children: &[&gtk::Widget]) -> gtk::ScrolledWindow {
         .vexpand(true)
         .child(&clamp)
         .build()
-}
-
-fn single_group_tab(group: &libadwaita::PreferencesGroup) -> gtk::ScrolledWindow {
-    tab_scroller(&[group.upcast_ref()])
-}
-
-fn editor_dialog(
-    title: &str,
-    save_label: &str,
-    body: &gtk::Box,
-    height: i32,
-) -> (libadwaita::Dialog, gtk::Button) {
-    let scroller = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .vexpand(true)
-        .child(body)
-        .build();
-    let save = gtk::Button::builder()
-        .label(save_label)
-        .css_classes(["suggested-action"])
-        .build();
-    let header = libadwaita::HeaderBar::new();
-    header.pack_end(&save);
-    let toolbar = libadwaita::ToolbarView::new();
-    toolbar.add_top_bar(&header);
-    toolbar.set_content(Some(&scroller));
-    let dialog = libadwaita::Dialog::builder()
-        .title(title)
-        .content_width(440)
-        .content_height(height)
-        .child(&toolbar)
-        .build();
-    (dialog, save)
 }
 
 fn boxed_list() -> gtk::ListBox {

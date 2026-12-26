@@ -8,11 +8,13 @@ use libadwaita::prelude::*;
 use crate::api_client::Tag;
 use crate::library::asset_object::AssetObject;
 
+mod cacheless;
 mod details_loading;
 mod layout;
 mod menus;
 mod navigation;
 mod neighbours;
+mod original;
 mod rendering;
 mod zoom;
 

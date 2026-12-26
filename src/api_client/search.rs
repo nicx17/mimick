@@ -175,18 +175,8 @@ impl ImmichApiClient {
         page: u32,
         size: u32,
     ) -> Result<(Vec<LibraryAsset>, bool), String> {
-        let body = serde_json::json!({
-            "query": query,
-            "page": page,
-            "size": size.max(1),
-        });
-        self.fetch_search_assets(
-            "/api/search/smart",
-            body,
-            RequestContext::SmartSearch,
-            Some(query),
-        )
-        .await
+        self.search_smart_filtered(query, &MetadataSearchFilters::default(), page, size)
+            .await
     }
 
     /// Photos that look like `asset_id`, most similar first (smart search by image).

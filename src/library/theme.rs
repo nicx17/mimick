@@ -1,5 +1,5 @@
-//! Follow System, Light, or Dark, and a palette for each style (Warm White, Lavender, and
-//! Mint when light; Black, Midnight, and Mocha when dark), kept in the config.
+//! Follow System, Light, or Dark, and a palette for each style (Warm White, Lavender, Mint,
+//! Rose, and Sky when light; Black, Midnight, Mocha, Nord, and Forest when dark).
 
 pub(crate) mod palettes;
 
@@ -103,29 +103,33 @@ fn install(display: &gtk::gdk::Display, manager: &libadwaita::StyleManager) -> g
 pub(super) fn switcher(ctx: &Arc<AppContext>) -> gtk::Box {
     let column = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
-        .spacing(6)
+        .spacing(8)
         .margin_top(6)
         .margin_bottom(6)
         .margin_start(12)
         .margin_end(12)
         .build();
-    let styles = choice_row(SCHEMES.iter().map(|&(name, label)| {
-        let ctx = ctx.clone();
-        let pick = move || {
-            let change = Change {
-                scheme: Some(name),
-                ..Change::default()
+    let styles = choice_grid(
+        SCHEMES.iter().map(|&(name, label)| {
+            let ctx = ctx.clone();
+            let pick = move || {
+                let change = Change {
+                    scheme: Some(name),
+                    ..Change::default()
+                };
+                save(&ctx, change);
             };
-            save(&ctx, change);
-        };
-        Choice::new(name, &gettext(label), name.to_string(), pick)
-    }));
-    let light = palette_row(ctx, false);
-    let dark = palette_row(ctx, true);
-    column.append(&styles.row);
-    column.append(&light.row);
-    column.append(&dark.row);
-    follow_style(&column, &light.row, &dark.row);
+            Choice::new(name, &gettext(label), name.to_string(), pick)
+        }),
+        3,
+    );
+    let light = palette_grid(ctx, false);
+    let dark = palette_grid(ctx, true);
+    column.append(&styles.grid);
+    column.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+    column.append(&light.grid);
+    column.append(&dark.grid);
+    follow_style(&column, &light.grid, &dark.grid);
     let rows = Rc::new([styles, light, dark]);
     let ctx = ctx.clone();
     // Settings can change the style too, so ring the saved choices each time the menu opens.
@@ -134,7 +138,7 @@ pub(super) fn switcher(ctx: &Arc<AppContext>) -> gtk::Box {
 }
 
 /// Swap the swatches as the style turns light or dark, even with the menu open.
-fn follow_style(column: &gtk::Box, light: &gtk::Box, dark: &gtk::Box) {
+fn follow_style(column: &gtk::Box, light: &gtk::Grid, dark: &gtk::Grid) {
     let manager = libadwaita::StyleManager::default();
     let (light, dark) = (light.downgrade(), dark.downgrade());
     let id = manager.connect_dark_notify(move |manager| {
@@ -151,10 +155,10 @@ fn follow_style(column: &gtk::Box, light: &gtk::Box, dark: &gtk::Box) {
     });
 }
 
-fn sync_rows(ctx: &AppContext, [styles, light, dark]: &[ChoiceRow; 3]) {
+fn sync_rows(ctx: &AppContext, [styles, light, dark]: &[ChoiceGrid; 3]) {
     let dark_now = libadwaita::StyleManager::default().is_dark();
-    light.row.set_visible(!dark_now);
-    dark.row.set_visible(dark_now);
+    light.grid.set_visible(!dark_now);
+    dark.grid.set_visible(dark_now);
     // Copied out first: ringing a button saves, which needs the config unlocked.
     let saved = {
         let data = &ctx.config.read().data;
@@ -165,31 +169,34 @@ fn sync_rows(ctx: &AppContext, [styles, light, dark]: &[ChoiceRow; 3]) {
     dark.ring(&saved[2]);
 }
 
-fn palette_row(ctx: &Arc<AppContext>, dark: bool) -> ChoiceRow {
-    choice_row(palettes::of_style(dark).map(|palette: &'static Palette| {
-        let ctx = ctx.clone();
-        let pick = move || {
-            let change = if palette.dark {
-                Change {
-                    dark: Some(palette.id),
-                    ..Change::default()
-                }
-            } else {
-                Change {
-                    light: Some(palette.id),
-                    ..Change::default()
-                }
+fn palette_grid(ctx: &Arc<AppContext>, dark: bool) -> ChoiceGrid {
+    choice_grid(
+        palettes::of_style(dark).map(|palette: &'static Palette| {
+            let ctx = ctx.clone();
+            let pick = move || {
+                let change = if palette.dark {
+                    Change {
+                        dark: Some(palette.id),
+                        ..Change::default()
+                    }
+                } else {
+                    Change {
+                        light: Some(palette.id),
+                        ..Change::default()
+                    }
+                };
+                save(&ctx, change);
             };
-            save(&ctx, change);
-        };
-        let class = palettes::swatch_class(palette);
-        Choice::new(
-            &class,
-            &gettext(palette.label),
-            palette.id.to_string(),
-            pick,
-        )
-    }))
+            let class = palettes::swatch_class(palette);
+            Choice::new(
+                &class,
+                &gettext(palette.label),
+                palette.id.to_string(),
+                pick,
+            )
+        }),
+        3,
+    )
 }
 
 /// One round button: its CSS class, label, the value it saves, and saving it.
@@ -214,13 +221,13 @@ impl Choice {
     }
 }
 
-/// A row of grouped round buttons, one of them ringed.
-struct ChoiceRow {
-    row: gtk::Box,
+/// A grid of grouped round buttons, one of them ringed.
+struct ChoiceGrid {
+    grid: gtk::Grid,
     choices: Vec<Choice>,
 }
 
-impl ChoiceRow {
+impl ChoiceGrid {
     /// Ring the choice saving `value`, or the first when none does.
     fn ring(&self, value: &str) {
         let choice = self.choices.iter().find(|choice| choice.value == value);
@@ -232,21 +239,24 @@ impl ChoiceRow {
     }
 }
 
-fn choice_row(choices: impl Iterator<Item = Choice>) -> ChoiceRow {
-    let row = gtk::Box::builder()
-        .spacing(12)
+fn choice_grid(choices: impl Iterator<Item = Choice>, columns: i32) -> ChoiceGrid {
+    let grid = gtk::Grid::builder()
+        .column_spacing(12)
+        .row_spacing(8)
         .halign(gtk::Align::Center)
         .css_classes(["mimick-style-switcher"])
         .build();
     let choices: Vec<Choice> = choices.collect();
-    for choice in &choices {
+    for (idx, choice) in choices.iter().enumerate() {
         if let Some(first) = choices
             .first()
             .filter(|first| first.button != choice.button)
         {
             choice.button.set_group(Some(&first.button));
         }
-        row.append(&choice.button);
+        let col = (idx as i32) % columns;
+        let row = (idx as i32) / columns;
+        grid.attach(&choice.button, col, row, 1, 1);
     }
-    ChoiceRow { row, choices }
+    ChoiceGrid { grid, choices }
 }

@@ -56,6 +56,12 @@ pub(super) struct QueuesTab {
     state: QueuesState,
 }
 
+impl Drop for QueuesTab {
+    fn drop(&mut self) {
+        stop_polling(&self.state);
+    }
+}
+
 impl QueuesTab {
     pub(super) fn set_active(&self, active: bool) {
         if active {
@@ -73,14 +79,7 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> QueuesTab {
     status_list.append(&note_row(&gettext("Loading…")));
     let slide = Rc::new(Cell::new(1.0));
     let hero = Rc::new(HeroMonitor::build(&slide));
-    let grid = gtk::FlowBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .homogeneous(true)
-        .min_children_per_line(1)
-        .max_children_per_line(2)
-        .column_spacing(12)
-        .row_spacing(12)
-        .build();
+    let grid = build_queues_grid();
     let queues_group = libadwaita::PreferencesGroup::builder()
         .title(gettext("System Activity"))
         .description(gettext("Live throughput sampled every 2 seconds."))
@@ -114,6 +113,17 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> QueuesTab {
     QueuesTab { root, state }
 }
 
+fn build_queues_grid() -> gtk::FlowBox {
+    gtk::FlowBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .homogeneous(true)
+        .min_children_per_line(1)
+        .max_children_per_line(2)
+        .column_spacing(12)
+        .row_spacing(12)
+        .build()
+}
+
 fn build_header_controls() -> (gtk::Box, gtk::ToggleButton, gtk::Button) {
     let live = gtk::ToggleButton::builder()
         .label(gettext("Live"))
@@ -143,6 +153,9 @@ fn start_polling(state: &QueuesState) {
     }
     let state_poll = state.clone();
     let source = glib::timeout_add_local(Duration::from_secs(POLL_SECS), move || {
+        if state_poll.ui.strong_count() == 0 {
+            return glib::ControlFlow::Break;
+        }
         if state_poll.live_toggle.is_active() {
             reload(&state_poll);
         }
@@ -200,9 +213,28 @@ fn apply_queues(state: &QueuesState, queues: &[QueueInfo]) {
     trigger_slide_animation(state);
 }
 
+fn should_animate_waveforms(state: &QueuesState) -> bool {
+    if !state.live_toggle.is_active() {
+        return false;
+    }
+    let motion_enabled = gtk::Settings::default().is_none_or(|s| s.is_gtk_enable_animations());
+    if !motion_enabled {
+        return false;
+    }
+    !state.hero.is_quiet() || state.cards.borrow().values().any(QueueCard::has_activity)
+}
+
 fn trigger_slide_animation(state: &QueuesState) {
     if let Some(prev) = state.slide_anim.borrow_mut().take() {
         prev.pause();
+    }
+    if !should_animate_waveforms(state) {
+        state.slide.set(1.0);
+        state.hero.canvas.queue_draw();
+        for card in state.cards.borrow().values() {
+            card.canvas.queue_draw();
+        }
+        return;
     }
     let (slide, cards, hero) = (state.slide.clone(), state.cards.clone(), state.hero.clone());
     let target = libadwaita::CallbackAnimationTarget::new(move |value| {

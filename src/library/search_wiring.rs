@@ -125,6 +125,7 @@ fn build_search_source(
             } else {
                 Some(LibrarySource::SmartSearch {
                     query: query.to_string(),
+                    filters: Box::new(filters),
                 })
             }
         }
@@ -149,5 +150,44 @@ fn build_search_source(
             })
         }
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::build_search_source;
+    use crate::api_client::MetadataSearchFilters;
+    use crate::library::state::LibrarySource;
+
+    #[test]
+    fn smart_search_preserves_metadata_filters() {
+        let filters = MetadataSearchFilters {
+            city: Some("Tokyo".into()),
+            is_favorite: Some(true),
+            ..Default::default()
+        };
+        let source = build_search_source(0, "ramen", true, filters.clone());
+        assert_eq!(
+            source,
+            Some(LibrarySource::SmartSearch {
+                query: "ramen".into(),
+                filters: Box::new(filters),
+            })
+        );
+    }
+
+    #[test]
+    fn smart_search_without_query_falls_back_to_advanced_search() {
+        let filters = MetadataSearchFilters {
+            is_favorite: Some(true),
+            ..Default::default()
+        };
+        let source = build_search_source(0, "", true, filters.clone());
+        assert_eq!(
+            source,
+            Some(LibrarySource::AdvancedSearch {
+                filters: Box::new(filters),
+            })
+        );
     }
 }

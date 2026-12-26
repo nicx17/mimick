@@ -139,7 +139,7 @@ pub(super) fn add_narrow_breakpoint(
     let (narrow_apply, canvas_apply) = (narrow.clone(), content.grid.canvas.clone());
     let scrubber_apply = content.scrubber.clone();
     narrow_bp.connect_apply(move |_| {
-        log::info!("NARROW breakpoint APPLIED: setting narrow=true");
+        log::debug!("Narrow breakpoint applied");
         narrow_apply.set(true);
         canvas_apply.set_narrow(true);
         scrubber_apply.set_compact(true);
@@ -147,7 +147,7 @@ pub(super) fn add_narrow_breakpoint(
     let (canvas_unapply, scrubber_unapply) =
         (content.grid.canvas.clone(), content.scrubber.clone());
     narrow_bp.connect_unapply(move |_| {
-        log::info!("NARROW breakpoint UNAPPLIED: setting narrow=false");
+        log::debug!("Narrow breakpoint unapplied");
         narrow.set(false);
         canvas_unapply.set_narrow(false);
         scrubber_unapply.set_compact(false);
@@ -178,8 +178,6 @@ pub(super) fn add_desktop_breakpoint(
         Some(&gettext("Link folder…").to_value()),
     );
     window.add_breakpoint(desktop_bp);
-    // Tablet width: reserved for chrome tweaks below typical desktop widths.
-    window.add_breakpoint(breakpoint("min-width: 600px and max-width: 1000px"));
 }
 
 /// F9 toggles the sidebar.

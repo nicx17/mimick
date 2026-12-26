@@ -311,8 +311,13 @@ fn clear_selection_after(ui: &Rc<LibraryWindowUi>) -> Rc<dyn Fn()> {
     })
 }
 
-/// Selection-bar button: give every selected server asset the user owns one location.
-pub(super) fn connect_bulk_location(ui: Rc<LibraryWindowUi>, button: &gtk::Button) {
+/// Run `on_owned` with owned server IDs, title, and post-fix hook, or alert when none are owned.
+fn connect_owned_bulk(
+    ui: Rc<LibraryWindowUi>,
+    button: &gtk::Button,
+    not_owned_msg: String,
+    on_owned: impl Fn(&Rc<LibraryWindowUi>, Vec<String>, String, Rc<dyn Fn()>) + 'static,
+) {
     button.connect_clicked(clone!(
         #[weak]
         ui,
@@ -322,23 +327,31 @@ pub(super) fn connect_bulk_location(ui: Rc<LibraryWindowUi>, button: &gtk::Butto
                 return;
             }
             if ids.is_empty() {
-                show_alert_dialog(
-                    &ui,
-                    &gettext("Not Your Photos"),
-                    &gettext("Only the owner can change where a photo was taken, and the selected photos belong to other people."),
-                );
+                show_alert_dialog(&ui, &gettext("Not Your Photos"), &not_owned_msg);
                 return;
             }
-            let on_saved = super::utilities::after_fixing(&ui, ids.clone(), clear_selection_after(&ui));
-            let target = super::map::LocationTarget {
-                title: batch_title(ids.len(), on_server),
-                around: taken_span(&selected_items(&ui)),
-                ids,
-                initial: None,
-            };
-            super::map::set_location(ui.clone(), target, on_saved);
+            let title = batch_title(ids.len(), on_server);
+            let on_done =
+                super::utilities::after_fixing(&ui, ids.clone(), clear_selection_after(&ui));
+            on_owned(&ui, ids, title, on_done);
         }
     ));
+}
+
+/// Selection-bar button: give every selected server asset the user owns one location.
+pub(super) fn connect_bulk_location(ui: Rc<LibraryWindowUi>, button: &gtk::Button) {
+    let msg = gettext(
+        "Only the owner can change where a photo was taken, and the selected photos belong to other people.",
+    );
+    connect_owned_bulk(ui, button, msg, |ui, ids, title, on_saved| {
+        let target = super::map::LocationTarget {
+            title,
+            around: taken_span(&selected_items(ui)),
+            ids,
+            initial: None,
+        };
+        super::map::set_location(ui.clone(), target, on_saved);
+    });
 }
 
 /// When the earliest and latest of `items` were taken, as Immich's UTC times.
@@ -350,27 +363,12 @@ fn taken_span(items: &[AssetObject]) -> Option<(String, String)> {
 
 /// Selection-bar button: set or shift the capture date of every selected asset the user owns.
 pub(super) fn connect_bulk_date(ui: Rc<LibraryWindowUi>, button: &gtk::Button) {
-    button.connect_clicked(clone!(
-        #[weak]
-        ui,
-        move |_| {
-            let (on_server, ids) = owned_server_selection(&ui);
-            if on_server == 0 {
-                return;
-            }
-            if ids.is_empty() {
-                show_alert_dialog(
-                    &ui,
-                    &gettext("Not Your Photos"),
-                    &gettext("Only the owner can change when a photo was taken, and the selected photos belong to other people."),
-                );
-                return;
-            }
-            let title = batch_title(ids.len(), on_server);
-            let on_done = super::utilities::after_fixing(&ui, ids.clone(), clear_selection_after(&ui));
-            super::bulk_date::present(&ui, ids, title, on_done);
-        }
-    ));
+    let msg = gettext(
+        "Only the owner can change when a photo was taken, and the selected photos belong to other people.",
+    );
+    connect_owned_bulk(ui, button, msg, |ui, ids, title, on_done| {
+        super::bulk_date::present(ui, ids, title, on_done);
+    });
 }
 
 /// Selection-bar button: add every selected server asset to an album.

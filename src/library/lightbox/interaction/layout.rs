@@ -82,10 +82,10 @@ pub(super) fn lay_out(
     header.toolbar.add_top_bar(&layers.edit_mode.header);
     let initial_full = ui.ctx.config.read().data.library_preview_full_resolution;
     let actions = build_action_bar(initial_full);
-    // The full bar doesn't fit a 360 px window; Ctrl+0 still resets the zoom,
-    // and Edit Photo stays in the ⋯ menu.
+    // The full bar doesn't fit a 360 px window; phones pinch/double-tap to zoom,
+    // desktop narrow windows keep Ctrl+/-/0, and Edit Photo stays in the ⋯ menu.
     for narrow_hidden in [
-        actions.zoom_reset.upcast_ref::<gtk::Widget>(),
+        actions.zoom_slot.upcast_ref::<gtk::Widget>(),
         actions.edit_slot.upcast_ref(),
     ] {
         ui.split
