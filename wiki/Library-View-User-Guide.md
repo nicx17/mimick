@@ -589,7 +589,7 @@ When viewing an album, its header shows the linked local watch folder (if any) a
 | **Link folder** | Opens a picker to associate a local watch folder with this album  |
 | **Sync**        | Runs a bidirectional sync between the linked folder and the album |
 
-Once a folder is linked, a **Remote / Local / Unified** switch appears beside the album's **⋯** menu: **Remote** shows the album in Immich, **Local** the files in the linked folder, and **Unified** both, marking which are synced.
+Once a folder is linked, a **Remote / Local / Unified** switch appears beside the album's **⋯** menu: **Remote** shows the album in Immich, **Local** the files in the linked folder, and **Unified** both, marking which are synced. A location pin button in the linked-folder row also lets you pick or inspect that folder's **Upload Location** directly from the album header.
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/nicx17/mimick/main/docs/screenshots/album-sync-dialog.png" width="80%" alt="Album sync dialog" />
@@ -688,6 +688,17 @@ Immich keeps a notifications inbox for album invites, failed backups, and messag
 
 ---
 
+## Offline Mode and Offline Albums
+
+Mimick can browse cached views when your Immich server is unreachable or when you turn on **Offline Mode** in the main menu.
+
+- **Automatic and manual offline mode**: When the server cannot be reached, Mimick switches to offline mode automatically and shows an offline banner with a **Retry** button. Turning on **Offline Mode** in the main menu forces offline browsing until you turn it off or click **Go Online**.
+- **What works offline**: Previously visited **Albums**, **Photos**, **Favorites**, **Archive**, and Lightbox EXIF/details load from the on-disk cache. **Search**, online-only pages (such as **People**, **Explore**, **Shared Links**, **Workflows**, and **Server Management**), and server-mutating actions (upload, delete, edit, album changes) are disabled while offline.
+- **Make Available Offline (per album)**: Choose **Make Available Offline** from an album's header (**⋯** menu) or its right-click menu on **Albums** / **Shared Albums** (works for both owned and shared albums). Mimick downloads grid thumbnails at your selected **Thumbnail Quality** setting along with full-quality lightbox media and asset details in the background, and marks the album with an offline badge. Choose **Remove Offline Copy** to remove it.
+- **Storage and cacheless mode**: Offline album copies live in Mimick's cache storage but are kept separate from normal **Clear Cache** and LRU cache trimming; remove all offline album copies at once from **Settings → Storage → Offline Albums → Clear**. If **Cache Files on Disk** is turned off (cacheless mode), offline album pinning and offline disk reads are disabled (any previously saved offline copies can still be cleared from **Settings → Storage**).
+
+---
+
 ## Library Settings
 
 These options are in the **Library**, **Grid Appearance**, **RAW Files**, and **Storage** sections of Settings, which appear when the library view is on.
@@ -702,7 +713,9 @@ These options are in the **Library**, **Grid Appearance**, **RAW Files**, and **
 | **Border Color**            | White   | Colour of the grid border. Date headings switch between dark and light text to stay readable.                                          |
 | **Full RAW Decoding**       | Off     | Decode high-resolution sensor data instead of using fast embedded camera previews (slower).                                            |
 | **Keep Decoded RAW Files**  | Off     | Store demosaiced RAW images on disk so re-opens are instant. Only applicable when Full RAW Decoding is enabled.                        |
-| **Cache Limit (MB)**        | 2000    | Disk space for thumbnails, previews, and videos, trimmed when Mimick starts. The row shows how much is in use; **Clear Cache** frees it now. |
+| **Cache Files on Disk**     | On      | Keep thumbnails, previews, videos, and offline metadata on disk. Turning this off enables cacheless mode and disables offline browsing and album pinning. |
+| **Cache Limit (MB)**        | 2000    | Disk space for thumbnails, previews, and videos, trimmed when Mimick starts. The row shows how much is in use; **Clear Cache** frees it now (without removing offline albums). |
+| **Offline Albums**          | —       | Shows how many albums and how much cache storage are saved for offline viewing; **Clear** removes all offline album copies without touching the general cache. |
 | **Memory Limit (MB)**       | 512     | RAM for decoded thumbnails and lightbox pictures, never more than half your RAM. Applies right away. |
 | **Download Folder**         | Ask each time | Without one, each download asks for a folder and offers to keep it as the default (**Always**) or use it **Just Once**. **Change…** picks one here. |
 

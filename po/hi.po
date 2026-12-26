@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:34+0530\n"
+"POT-Creation-Date: 2026-12-27 00:44+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hindi\n"
@@ -453,7 +453,7 @@ msgstr ""
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
 #: src/library/admin.rs:235 src/library/album_delete.rs:123
-#: src/library/album_link.rs:274 src/library/album_wiring.rs:35
+#: src/library/album_link.rs:267 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
@@ -461,8 +461,8 @@ msgstr ""
 #: src/library/shared_links_view.rs:381 src/library/sharing_view.rs:405
 #: src/library/tags_view.rs:369 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
-#: src/settings_window/watch_folders/rules_dialog.rs:132
-#: src/settings_window/wiring/library_wiring.rs:88
+#: src/settings_window/watch_folders/rules_dialog.rs:145
+#: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
 msgstr "रद्द करें"
 
@@ -717,7 +717,7 @@ msgstr ""
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
 #: src/library/lightbox/files.rs:181 src/library/memories_view.rs:284
 #: src/library/shared_links_view.rs:382 src/library/tags_view.rs:203
-#: src/library/tags_view.rs:340 src/library/workflows_view.rs:318
+#: src/library/tags_view.rs:340 src/library/workflows_view.rs:320
 msgid "Delete"
 msgstr "हटाएँ"
 
@@ -773,7 +773,7 @@ msgstr "लाइब्रेरी में टैग दिखाएँ"
 msgid "Tags"
 msgstr "टैग"
 
-#: src/library/account/preferences.rs:81 src/library/folders_view.rs:115
+#: src/library/account/preferences.rs:81 src/library/folders_view.rs:114
 #: src/library/navigation.rs:213 src/library/shortcuts_dialog.rs:272
 #: src/library/sidebar/rows.rs:128
 msgid "Folders"
@@ -862,7 +862,7 @@ msgstr "प्रोफ़ाइल"
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
-#: src/settings_window/watch_folders/rules_dialog.rs:134
+#: src/settings_window/watch_folders/rules_dialog.rs:147
 msgid "Save"
 msgstr "सहेजें"
 
@@ -1083,7 +1083,7 @@ msgstr "कोई आइटम चिह्नित नहीं है।"
 msgid "Copy path"
 msgstr "पथ कॉपी करें"
 
-#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:87
+#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:86
 msgid "Path copied"
 msgstr "पथ कॉपी किया गया"
 
@@ -1387,7 +1387,7 @@ msgstr "इससे प्रतीक्षारत कार्य हट �
 #: src/library/search_filters/choices.rs:164 src/library/search_view.rs:177
 #: src/settings_window/library.rs:248 src/settings_window/library.rs:265
 #: src/settings_window/queue_inspector.rs:43
-#: src/settings_window/wiring/library_wiring.rs:89
+#: src/settings_window/wiring/library_wiring.rs:92
 msgid "Clear"
 msgstr "साफ़ करें"
 
@@ -1701,72 +1701,72 @@ msgstr "नाम बदलें"
 msgid "Album Description"
 msgstr "एल्बम विवरण"
 
-#: src/library/album_link.rs:43
+#: src/library/album_link.rs:42
 msgid "Linked folder"
 msgstr "लिंक किया गया फ़ोल्डर"
 
-#: src/library/album_link.rs:47
+#: src/library/album_link.rs:46
 msgid "Unlink"
 msgstr "अनलिंक करें"
 
-#: src/library/album_link.rs:53 src/library/window_layout.rs:501
+#: src/library/album_link.rs:52 src/library/window_layout.rs:501
 msgid "No local folder linked"
 msgstr "कोई स्थानीय फ़ोल्डर लिंक नहीं है"
 
-#: src/library/album_link.rs:55 src/library/window_layout.rs:503
+#: src/library/album_link.rs:54 src/library/window_layout.rs:503
 msgid "Drop files in the linked folder to sync this album"
 msgstr "इस एल्बम को सिंक करने के लिए लिंक किए गए फ़ोल्डर में फ़ाइलें डालें"
 
-#: src/library/album_link.rs:59 src/library/window_layout/responsive.rs:178
+#: src/library/album_link.rs:58 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
 msgstr "फ़ोल्डर लिंक करें…"
 
-#: src/library/album_link.rs:95
+#: src/library/album_link.rs:88
 #, fuzzy
 msgid "Device location"
 msgstr "स्थान सेट करें"
 
-#: src/library/album_link.rs:271
+#: src/library/album_link.rs:264
 msgid "Sync album"
 msgstr "एल्बम सिंक करें"
 
-#: src/library/album_link.rs:272
+#: src/library/album_link.rs:265
 msgid "Pick which directions to apply."
 msgstr "चुनें कि कौन सी दिशाएँ लागू करनी हैं।"
 
-#: src/library/album_link.rs:275 src/library/bulk_tags.rs:72
+#: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
 msgid "Apply"
 msgstr "लागू करें"
 
-#: src/library/album_link.rs:287
+#: src/library/album_link.rs:280
 #, rust-format
 msgid "Upload {n} item to album"
 msgid_plural "Upload {n} items to album"
 msgstr[0] "{n} आइटम एल्बम में अपलोड करें"
 msgstr[1] "{n} आइटम एल्बम में अपलोड करें"
 
-#: src/library/album_link.rs:296
+#: src/library/album_link.rs:289
 #, rust-format
 msgid "Download {n} item to folder"
 msgid_plural "Download {n} items to folder"
 msgstr[0] "{n} आइटम फ़ोल्डर में डाउनलोड करें"
 msgstr[1] "{n} आइटम फ़ोल्डर में डाउनलोड करें"
 
-#: src/library/album_link.rs:305
+#: src/library/album_link.rs:298
 #, rust-format
 msgid "Move {n} album item to trash"
 msgid_plural "Move {n} album items to trash"
 msgstr[0] "{n} एल्बम आइटम ट्रैश में भेजें"
 msgstr[1] "{n} एल्बम आइटम ट्रैश में भेजें"
 
-#: src/library/album_link.rs:314
+#: src/library/album_link.rs:307
 #, rust-format
 msgid "Move {n} local item to trash"
 msgid_plural "Move {n} local items to trash"
 msgstr[0] "{n} स्थानीय आइटम ट्रैश में भेजें"
 msgstr[1] "{n} स्थानीय आइटम ट्रैश में भेजें"
 
-#: src/library/album_link.rs:379
+#: src/library/album_link.rs:372
 #, rust-format
 msgid ""
 "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
@@ -1776,18 +1776,18 @@ msgstr[0] "पहले से सिंक में है। ({n} रिम�
 msgstr[1] ""
 "पहले से सिंक में है। ({n} रिमोट आइटमों का मिलान नहीं किया जा सका — गुम चेकसम।)"
 
-#: src/library/album_link.rs:386
+#: src/library/album_link.rs:379
 msgid "Already in sync."
 msgstr "पहले से सिंक में है।"
 
-#: src/library/album_link.rs:394
+#: src/library/album_link.rs:387
 #, rust-format
 msgid "{n} remote item couldn't be matched (missing checksum)."
 msgid_plural "{n} remote items couldn't be matched (missing checksum)."
 msgstr[0] "{n} रिमोट आइटम का मिलान नहीं किया जा सका (गुम चेकसम)।"
 msgstr[1] "{n} रिमोट आइटमों का मिलान नहीं किया जा सका (गुम चेकसम)।"
 
-#: src/library/album_link.rs:517
+#: src/library/album_link.rs:510
 #, rust-format
 msgid "Link folder for album '{album_name}'"
 msgstr "एल्बम '{album_name}' के लिए फ़ोल्डर लिंक करें"
@@ -2033,8 +2033,8 @@ msgid "Group by year"
 msgstr "वर्ष के अनुसार समूहित करें"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
-#: src/library/places_view.rs:191
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
+#: src/library/places_view.rs:190
 msgid "List view"
 msgstr "सूची दृश्य"
 
@@ -2046,7 +2046,7 @@ msgstr "सभी खोलें"
 msgid "Collapse all"
 msgstr "सभी समेटें"
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
 msgid "Grid view"
 msgstr "ग्रिड दृश्य"
 
@@ -2760,7 +2760,7 @@ msgid "Move to Trash"
 msgstr "ट्रैश में भेजें"
 
 #: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:235
-#: src/library/tags_view.rs:244 src/library/workflows_view.rs:267
+#: src/library/tags_view.rs:244 src/library/workflows_view.rs:269
 msgid "Delete…"
 msgstr "हटाएँ…"
 
@@ -3250,15 +3250,15 @@ msgstr "पसंदीदा में जोड़ें (F)"
 msgid "Couldn't update the favorite"
 msgstr "पसंदीदा अपडेट नहीं किया जा सका"
 
-#: src/library/folders_view.rs:71
+#: src/library/folders_view.rs:70
 msgid "Could Not Load Folders"
 msgstr "फ़ोल्डर लोड नहीं किए जा सके"
 
-#: src/library/folders_view.rs:135
+#: src/library/folders_view.rs:134
 msgid "No Folders"
 msgstr "कोई फ़ोल्डर नहीं"
 
-#: src/library/folders_view.rs:136
+#: src/library/folders_view.rs:135
 msgid "Folders appear once Immich has photos from them."
 msgstr "फ़ोल्डर तब दिखाई देते हैं जब Immich में उनसे फ़ोटो आ जाती हैं।"
 
@@ -3328,7 +3328,7 @@ msgid "Shared by {owner}"
 msgstr "{owner} द्वारा साझा किया गया"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:333 src/settings_window/behavior.rs:127
+#: src/library/window_layout.rs:333 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "सूचनाएं"
 
@@ -3463,7 +3463,7 @@ msgid "Size"
 msgstr "आकार"
 
 #: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
-#: src/settings_window/watch_folders/rules_dialog.rs:205
+#: src/settings_window/watch_folders/rules_dialog.rs:219
 msgid "Location"
 msgstr "स्थान"
 
@@ -3747,7 +3747,7 @@ msgid "Unknown Person"
 msgstr "अज्ञात व्यक्ति"
 
 #: src/library/lightbox/files.rs:25
-#: src/settings_window/watch_folders/rules_dialog.rs:407
+#: src/settings_window/watch_folders/rules_dialog.rs:416
 msgid "Files"
 msgstr "फ़ाइलें"
 
@@ -3807,7 +3807,7 @@ msgstr "फ़ाइल डाउनलोड नहीं हो सकी"
 msgid "Delete file"
 msgstr "फ़ाइल हटाएँ"
 
-#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:316
+#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:318
 #, rust-format
 msgid "Delete {name}?"
 msgstr "{name} हटाएँ?"
@@ -4385,12 +4385,12 @@ msgid "Photos in albums shared with you"
 msgstr "आपके साथ साझा किए गए एल्बम की फ़ोटो"
 
 #: src/library/map/settings.rs:101 src/library/utilities/controls.rs:108
-#: src/settings_window/behavior.rs:151
+#: src/settings_window/behavior.rs:140
 msgid "From"
 msgstr "से"
 
 #: src/library/map/settings.rs:102 src/library/utilities/controls.rs:109
-#: src/settings_window/behavior.rs:152
+#: src/settings_window/behavior.rs:141
 msgid "Until"
 msgstr "तक"
 
@@ -4604,7 +4604,7 @@ msgstr "सर्वर प्रबंधन"
 msgid "Offline — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:145
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "पुनः प्रयास करें"
@@ -4614,63 +4614,75 @@ msgstr "पुनः प्रयास करें"
 msgid "Still unable to reach the Immich server"
 msgstr "Immich सर्वर तक नहीं पहुँचा जा सका"
 
-#: src/library/offline_ui.rs:141
+#: src/library/offline_ui.rs:143
 msgid "Offline Mode — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:142
+#: src/library/offline_ui.rs:145
+msgid "Offline Mode — disk caching is off"
+msgstr ""
+
+#: src/library/offline_ui.rs:147
 #, fuzzy
 msgid "Go Online"
 msgstr "ऑफ़लाइन"
 
-#: src/library/offline_ui.rs:144
+#: src/library/offline_ui.rs:150
 msgid "Server unreachable — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:193
+#: src/library/offline_ui.rs:152
+msgid "Server unreachable — disk caching is off"
+msgstr ""
+
+#: src/library/offline_ui.rs:202
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr ""
 
-#: src/library/offline_ui.rs:200
+#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+msgid "Enable Cache Files on Disk in Settings to save albums offline"
+msgstr ""
+
+#: src/library/offline_ui.rs:215
 msgid "Connect to the server to make this album available offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:207
+#: src/library/offline_ui.rs:222
 #, fuzzy, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "{n} फ़ाइल अपलोड की जा रही है…"
 
-#: src/library/offline_ui.rs:222
+#: src/library/offline_ui.rs:237
 #, fuzzy, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "{total} में से {done} अपलोड हो रहा है"
 
-#: src/library/offline_ui.rs:225
+#: src/library/offline_ui.rs:240
 msgid "Downloading for offline use…"
 msgstr ""
 
-#: src/library/offline_ui.rs:226
+#: src/library/offline_ui.rs:241
 msgid "Available offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:227
+#: src/library/offline_ui.rs:242
 #, fuzzy
 msgid "Offline sync incomplete"
 msgstr "सिंक पूर्ण"
 
-#: src/library/offline_ui.rs:235
+#: src/library/offline_ui.rs:250
 msgid "Unavailable Offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:237
+#: src/library/offline_ui.rs:252
 #, fuzzy
 msgid ""
 "Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr "एल्बम रीफ़्रेश करने से पहले Immich सर्वर से पुनः कनेक्ट करें।"
 
-#: src/library/offline_ui.rs:247 src/library/sharing_view.rs:201
-#: src/library/workflows_view.rs:236 src/library/workflows_view.rs:331
+#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
 msgid ""
@@ -4783,7 +4795,7 @@ msgstr "कोई लोग नहीं"
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr "जब Immich आपकी फ़ोटो में चेहरों को पहचान लेगा, तो लोग यहाँ दिखाई देंगे।"
 
-#: src/library/people_view.rs:220 src/library/places_view.rs:286
+#: src/library/people_view.rs:220 src/library/places_view.rs:285
 msgid "No Matches"
 msgstr "कोई मेल नहीं मिला"
 
@@ -4998,42 +5010,42 @@ msgstr "नोइर"
 msgid "Sepia"
 msgstr "सीपिया"
 
-#: src/library/places_view.rs:124
+#: src/library/places_view.rs:123
 msgid "Filter places"
 msgstr "स्थान फ़िल्टर करें"
 
-#: src/library/places_view.rs:128
+#: src/library/places_view.rs:127
 msgid "A – Z"
 msgstr "A – Z"
 
-#: src/library/places_view.rs:128
+#: src/library/places_view.rs:127
 msgid "Z – A"
 msgstr "Z – A"
 
-#: src/library/places_view.rs:131
+#: src/library/places_view.rs:130
 msgid "Sort places"
 msgstr "स्थान क्रमबद्ध करें"
 
-#: src/library/places_view.rs:222
+#: src/library/places_view.rs:221
 msgid "Could Not Load Places"
 msgstr "स्थान लोड नहीं हो सके"
 
-#: src/library/places_view.rs:240
+#: src/library/places_view.rs:239
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} स्थान"
 msgstr[1] "{n} स्थान"
 
-#: src/library/places_view.rs:281
+#: src/library/places_view.rs:280
 msgid "No Places"
 msgstr "कोई स्थान नहीं"
 
-#: src/library/places_view.rs:282
+#: src/library/places_view.rs:281
 msgid "Photos with location data appear here grouped by city."
 msgstr "स्थान डेटा वाली फ़ोटो यहाँ शहर के अनुसार समूहित होकर दिखती हैं।"
 
-#: src/library/places_view.rs:287
+#: src/library/places_view.rs:286
 msgid "No places match your filter."
 msgstr "आपके फ़िल्टर से कोई स्थान मेल नहीं खाता।"
 
@@ -5566,7 +5578,7 @@ msgstr "साझा लिंक लोड नहीं किए जा सक
 msgid "Photos…"
 msgstr "फ़ोटो…"
 
-#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:260
+#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:262
 msgid "Edit…"
 msgstr "संपादित करें…"
 
@@ -6857,7 +6869,7 @@ msgstr "तस्वीरें चुनें, फिर स्थान ज�
 msgid "{size} in all"
 msgstr "कुल {size}"
 
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:193
+#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
 msgid "All Files"
 msgstr "सभी फ़ाइलें"
 
@@ -7076,7 +7088,7 @@ msgid "Folder rules & upload location"
 msgstr ""
 
 #: src/library/window_layout.rs:516
-#: src/settings_window/watch_folders/rules_dialog.rs:392
+#: src/settings_window/watch_folders/rules_dialog.rs:401
 msgid "Sync"
 msgstr "सिंक"
 
@@ -7144,59 +7156,59 @@ msgstr "फ़ोटो बनने या अपडेट होने पर 
 msgid "Could Not Load Workflows"
 msgstr "वर्कफ़्लो लोड नहीं हो सके"
 
-#: src/library/workflows_view.rs:159
+#: src/library/workflows_view.rs:161
 msgid "No Workflows"
 msgstr "कोई वर्कफ़्लो नहीं"
 
-#: src/library/workflows_view.rs:161
+#: src/library/workflows_view.rs:163
 msgid "Use + to create a workflow."
 msgstr "वर्कफ़्लो बनाने के लिए + का उपयोग करें।"
 
-#: src/library/workflows_view.rs:183
+#: src/library/workflows_view.rs:185
 #, rust-format
 msgid "{n} step"
 msgid_plural "{n} steps"
 msgstr[0] "{n} चरण"
 msgstr[1] "{n} चरण"
 
-#: src/library/workflows_view.rs:197 src/library/workflows_view.rs:312
+#: src/library/workflows_view.rs:199 src/library/workflows_view.rs:314
 #: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "बेनाम वर्कफ़्लो"
 
-#: src/library/workflows_view.rs:214
+#: src/library/workflows_view.rs:216
 msgid "Enable workflow"
 msgstr "वर्कफ़्लो सक्षम करें"
 
-#: src/library/workflows_view.rs:233
+#: src/library/workflows_view.rs:235
 msgid "Could Not Update Workflow"
 msgstr "वर्कफ़्लो अपडेट नहीं हो सका"
 
-#: src/library/workflows_view.rs:253
+#: src/library/workflows_view.rs:255
 msgid "Workflow options"
 msgstr "वर्कफ़्लो विकल्प"
 
-#: src/library/workflows_view.rs:263
+#: src/library/workflows_view.rs:265
 msgid "View Logs…"
 msgstr "लॉग देखें…"
 
-#: src/library/workflows_view.rs:264
+#: src/library/workflows_view.rs:266
 msgid "Copy Share JSON"
 msgstr "शेयर JSON कॉपी करें"
 
-#: src/library/workflows_view.rs:300
+#: src/library/workflows_view.rs:302
 msgid "Workflow JSON copied"
 msgstr "वर्कफ़्लो JSON कॉपी किया गया"
 
-#: src/library/workflows_view.rs:302
+#: src/library/workflows_view.rs:304
 msgid "Could Not Export Workflow"
 msgstr "वर्कफ़्लो निर्यात नहीं किया जा सका"
 
-#: src/library/workflows_view.rs:317
+#: src/library/workflows_view.rs:319
 msgid "This workflow will stop running and be removed."
 msgstr "यह वर्कफ़्लो चलना बंद कर देगा और हटा दिया जाएगा।"
 
-#: src/library/workflows_view.rs:329
+#: src/library/workflows_view.rs:331
 msgid "Could Not Delete Workflow"
 msgstr "वर्कफ़्लो हटाया नहीं जा सका"
 
@@ -7446,161 +7458,150 @@ msgstr "हल्का थीम"
 msgid "Dark Theme"
 msgstr "गहरा थीम"
 
-#: src/settings_window/apply.rs:198
+#: src/settings_window/apply.rs:183
 msgid "Secrets Stored in Files"
 msgstr "सीक्रेट फ़ाइलों में संग्रहीत हैं"
 
-#: src/settings_window/apply.rs:202
+#: src/settings_window/apply.rs:187
 msgid "API Key Stored in a File"
 msgstr "API कुंजी एक फ़ाइल में संग्रहीत है"
 
-#: src/settings_window/apply.rs:206
+#: src/settings_window/apply.rs:191
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "कस्टम प्रॉक्सी हेडर एक फ़ाइल में संग्रहीत हैं"
 
-#: src/settings_window/apply.rs:214
+#: src/settings_window/apply.rs:199
 msgid "Settings Saved"
 msgstr "सेटिंग्स सहेजी गईं"
 
-#: src/settings_window/apply.rs:215
+#: src/settings_window/apply.rs:200
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick ने अद्यतित सेटिंग्स को सफलतापूर्वक सहेज लिया।"
 
-#: src/settings_window/apply.rs:251
+#: src/settings_window/apply.rs:236
 msgid "Startup Permission Needed"
 msgstr "स्टार्टअप अनुमति आवश्यक है"
 
-#: src/settings_window/apply.rs:252
+#: src/settings_window/apply.rs:237
 msgid "Mimick was not allowed to start automatically at login."
 msgstr "Mimick को लॉगिन पर स्वचालित रूप से शुरू होने की अनुमति नहीं थी।"
 
-#: src/settings_window/apply.rs:254
+#: src/settings_window/apply.rs:239
 msgid "Could Not Update Startup Setting"
 msgstr "स्टार्टअप सेटिंग को अपडेट नहीं किया जा सका"
 
-#: src/settings_window/apply.rs:289
+#: src/settings_window/apply.rs:274
 msgid "Could Not Save Settings"
 msgstr "सेटिंग्स सहेजी नहीं जा सकीं"
 
-#: src/settings_window/apply.rs:290
+#: src/settings_window/apply.rs:275
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick अद्यतित कॉन्फ़िगरेशन को डिस्क पर नहीं लिख सका।"
 
-#: src/settings_window/apply.rs:322
+#: src/settings_window/apply.rs:307
 msgid "Could Not Save API Key"
 msgstr "API कुंजी सहेजी नहीं जा सकी"
 
-#: src/settings_window/apply.rs:341
+#: src/settings_window/apply.rs:326
 msgid "Could Not Save Custom Headers"
 msgstr "कस्टम हेडर सहेजे नहीं जा सके"
 
-#: src/settings_window/behavior.rs:56
+#: src/settings_window/behavior.rs:53
 msgid "Uploads"
 msgstr "अपलोड"
 
-#: src/settings_window/behavior.rs:57
+#: src/settings_window/behavior.rs:54
 msgid "How and when your watched folders are backed up."
 msgstr "आपके वॉच किए गए फ़ोल्डर का बैकअप कैसे और कब लिया जाता है।"
 
-#: src/settings_window/behavior.rs:62
+#: src/settings_window/behavior.rs:59
 msgid "Parallel Uploads"
 msgstr "समानांतर अपलोड"
 
-#: src/settings_window/behavior.rs:63
+#: src/settings_window/behavior.rs:60
 msgid "Higher is faster but uses more bandwidth."
 msgstr "अधिक संख्या तेज़ होती है लेकिन अधिक बैंडविड्थ का उपयोग करती है।"
 
-#: src/settings_window/behavior.rs:68
-#: src/settings_window/watch_folders/rules_dialog.rs:467
+#: src/settings_window/behavior.rs:65
+#: src/settings_window/watch_folders/rules_dialog.rs:476
 msgid "Upload XMP Sidecars"
 msgstr "XMP साइडकार अपलोड करें"
 
-#: src/settings_window/behavior.rs:69
-#: src/settings_window/watch_folders/rules_dialog.rs:468
+#: src/settings_window/behavior.rs:66
+#: src/settings_window/watch_folders/rules_dialog.rs:477
 msgid "Send .xmp edit files along with their photos."
 msgstr "फ़ोटो के साथ उनकी .xmp संपादन फ़ाइलें भी भेजें।"
 
-#: src/settings_window/behavior.rs:73
-#, fuzzy
-msgid "Auto-tag Upload Location"
-msgstr "स्थान जोड़ें"
-
-#: src/settings_window/behavior.rs:75
-msgid ""
-"Tag manual uploads with this device's location, and enable per-folder "
-"location rules."
-msgstr ""
-
-#: src/settings_window/behavior.rs:81
+#: src/settings_window/behavior.rs:71
 msgid "Pause on Metered Networks"
 msgstr "मीटर वाले नेटवर्क पर रोकें"
 
-#: src/settings_window/behavior.rs:82
+#: src/settings_window/behavior.rs:72
 msgid "Wait for an unmetered connection, such as home Wi-Fi."
 msgstr "बिना मीटर वाले कनेक्शन की प्रतीक्षा करें, जैसे कि घरेलू वाई-फ़ाई।"
 
-#: src/settings_window/behavior.rs:86
+#: src/settings_window/behavior.rs:76
 msgid "Pause on Battery"
 msgstr "बैटरी पर रोकें"
 
-#: src/settings_window/behavior.rs:87
+#: src/settings_window/behavior.rs:77
 msgid "Wait until the computer is plugged in."
 msgstr "कंप्यूटर के प्लग इन होने तक प्रतीक्षा करें।"
 
-#: src/settings_window/behavior.rs:112
+#: src/settings_window/behavior.rs:101
 msgid "App"
 msgstr "ऐप"
 
-#: src/settings_window/behavior.rs:117
+#: src/settings_window/behavior.rs:106
 msgid "Run on Startup"
 msgstr "स्टार्टअप पर चलाएँ"
 
-#: src/settings_window/behavior.rs:118
+#: src/settings_window/behavior.rs:107
 msgid "Start Mimick when you log in."
 msgstr "लॉग इन करने पर Mimick प्रारंभ करें।"
 
-#: src/settings_window/behavior.rs:122
+#: src/settings_window/behavior.rs:111
 msgid "Background Sync"
 msgstr "पृष्ठभूमि सिंक"
 
-#: src/settings_window/behavior.rs:123
+#: src/settings_window/behavior.rs:112
 msgid "Keep watching folders after you close this window."
 msgstr "इस विंडो को बंद करने के बाद भी फ़ोल्डरों पर नज़र रखना जारी रखें।"
 
-#: src/settings_window/behavior.rs:128
+#: src/settings_window/behavior.rs:117
 msgid "Tell me when uploads finish or something goes wrong."
 msgstr "अपलोड पूरा होने पर या कोई गड़बड़ी होने पर मुझे सूचित करें।"
 
-#: src/settings_window/behavior.rs:132
+#: src/settings_window/behavior.rs:121
 msgid "Library View"
 msgstr "लाइब्रेरी दृश्य"
 
-#: src/settings_window/behavior.rs:133
+#: src/settings_window/behavior.rs:122
 msgid "The tray menu updates after a restart."
 msgstr "ट्रे मेनू पुनरारंभ के बाद अपडेट होता है।"
 
-#: src/settings_window/behavior.rs:148
+#: src/settings_window/behavior.rs:137
 msgid "Quiet Hours"
 msgstr "शांत घंटे"
 
-#: src/settings_window/behavior.rs:149
+#: src/settings_window/behavior.rs:138
 msgid "Don't upload during these hours each day."
 msgstr "प्रत्येक दिन इन घंटों के दौरान अपलोड न करें।"
 
-#: src/settings_window/behavior.rs:194
+#: src/settings_window/behavior.rs:183
 msgid "Changed in the Last 7 Days"
 msgstr "पिछले 7 दिनों में परिवर्तित"
 
-#: src/settings_window/behavior.rs:195
+#: src/settings_window/behavior.rs:184
 msgid "New Files Only"
 msgstr "केवल नई फ़ाइलें"
 
-#: src/settings_window/behavior.rs:201
-#: src/settings_window/watch_folders/rules_dialog.rs:347
+#: src/settings_window/behavior.rs:190
+#: src/settings_window/watch_folders/rules_dialog.rs:356
 msgid "When Mimick Starts, Check"
 msgstr "जब Mimick शुरू हो, तब जाँचें"
 
-#: src/settings_window/behavior.rs:202
+#: src/settings_window/behavior.rs:191
 msgid "Folders can choose their own in Folder Rules."
 msgstr "फ़ोल्डर अपने स्वयं के फ़ोल्डर नियमों में इसे चुन सकते हैं।"
 
@@ -7684,11 +7685,11 @@ msgstr "LAN URL"
 msgid "WAN URL"
 msgstr "WAN URL"
 
-#: src/settings_window/form.rs:135
+#: src/settings_window/form.rs:134
 msgid "Invalid Internal URL"
 msgstr "अमान्य आंतरिक URL"
 
-#: src/settings_window/form.rs:140
+#: src/settings_window/form.rs:139
 msgid "Invalid External URL"
 msgstr "अमान्य बाहरी URL"
 
@@ -8117,132 +8118,126 @@ msgid "Edit folder rules"
 msgstr "फ़ोल्डर नियम संपादित करें"
 
 #: src/settings_window/watch_folders/rules_dialog.rs:39
-#: src/settings_window/watch_folders/rules_dialog.rs:95
+#: src/settings_window/watch_folders/rules_dialog.rs:108
 msgid "Folder Rules"
 msgstr "फ़ोल्डर नियम"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:169
+#: src/settings_window/watch_folders/rules_dialog.rs:182
 #, fuzzy
 msgid "Upload Location"
 msgstr "स्थान जोड़ें"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:172
+#: src/settings_window/watch_folders/rules_dialog.rs:185
 #, fuzzy
 msgid "Disabled"
 msgstr "सक्षम"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:173
+#: src/settings_window/watch_folders/rules_dialog.rs:186
 #, fuzzy
 msgid "Current Device Location"
 msgstr "स्थान सेट करें"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:174
-#: src/settings_window/watch_folders/rules_dialog.rs:183
+#: src/settings_window/watch_folders/rules_dialog.rs:187
+#: src/settings_window/watch_folders/rules_dialog.rs:196
 #, fuzzy
 msgid "Specific Location"
 msgstr "स्थान सेट करें"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:179
+#: src/settings_window/watch_folders/rules_dialog.rs:192
 #, fuzzy
 msgid "Choose…"
 msgstr "व्यक्ति चुनें…"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:189
+#: src/settings_window/watch_folders/rules_dialog.rs:202
 #, fuzzy
 msgid "Overwrite Existing Location"
 msgstr "स्थान मौजूद नहीं"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:190
+#: src/settings_window/watch_folders/rules_dialog.rs:203
 msgid "Replace GPS coordinates even when a photo already has a location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:208
-msgid ""
-"Turn on Auto-tag Upload Location in Settings → Uploads for this rule to take "
-"effect."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:325
+#: src/settings_window/watch_folders/rules_dialog.rs:334
 msgid "Uploads new photos and downloads new album photos."
 msgstr "नई तस्वीरें अपलोड करता है और नई एल्बम तस्वीरें डाउनलोड करता है।"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:337
+#: src/settings_window/watch_folders/rules_dialog.rs:346
 msgid "Sync Method"
 msgstr "सिंक विधि"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:340
+#: src/settings_window/watch_folders/rules_dialog.rs:349
 msgid "Full Sync"
 msgstr "पूर्ण सिंक"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:341
+#: src/settings_window/watch_folders/rules_dialog.rs:350
 msgid "Upload Only"
 msgstr "केवल अपलोड"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:342
+#: src/settings_window/watch_folders/rules_dialog.rs:351
 msgid "Download Only"
 msgstr "केवल डाउनलोड"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:348
+#: src/settings_window/watch_folders/rules_dialog.rs:357
 msgid "Which files in this folder are checked at startup."
 msgstr "स्टार्टअप पर इस फ़ोल्डर की किन फ़ाइलों की जाँच की जाती है।"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:374
+#: src/settings_window/watch_folders/rules_dialog.rs:383
 msgid "Library uploads can only upload from this folder."
 msgstr "लाइब्रेरी अपलोड केवल इसी फ़ोल्डर से अपलोड कर सकते हैं।"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:378
+#: src/settings_window/watch_folders/rules_dialog.rs:387
 msgid "Not available for library uploads."
 msgstr "लाइब्रेरी अपलोड के लिए उपलब्ध नहीं है।"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:400
+#: src/settings_window/watch_folders/rules_dialog.rs:409
 msgid "Deletions"
 msgstr "विलोपन"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:443
+#: src/settings_window/watch_folders/rules_dialog.rs:452
 msgid "Delete from Immich Too"
 msgstr "Immich से भी हटाएँ"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:444
+#: src/settings_window/watch_folders/rules_dialog.rs:453
 msgid "Moves the Immich copy to the Immich trash."
 msgstr "Immich प्रतिलिपि को Immich ट्रैश में ले जाता है।"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:450
+#: src/settings_window/watch_folders/rules_dialog.rs:459
 msgid "Delete from This Folder Too"
 msgstr "इस फ़ोल्डर से भी हटाएँ"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:451
+#: src/settings_window/watch_folders/rules_dialog.rs:460
 msgid "Waiting on a Flatpak trash portal fix."
 msgstr "Flatpak ट्रैश पोर्टल फ़िक्स की प्रतीक्षा है।"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:461
+#: src/settings_window/watch_folders/rules_dialog.rs:470
 msgid "Skip Hidden Files"
 msgstr "छिपी हुई फ़ाइलें छोड़ें"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:462
+#: src/settings_window/watch_folders/rules_dialog.rs:471
 msgid "Names starting with a dot, like .thumbnails"
 msgstr "डॉट से शुरू होने वाले नाम, जैसे .thumbnails"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:484
+#: src/settings_window/watch_folders/rules_dialog.rs:493
 msgid "Largest File in MB (empty for no limit)"
 msgstr "अधिकतम फ़ाइल आकार MB में (बिना सीमा के लिए खाली रखें)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:488
+#: src/settings_window/watch_folders/rules_dialog.rs:497
 msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
 msgstr "केवल ये प्रकार, जैसे jpg, png, mp4 (सभी के लिए खाली रखें)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:557
+#: src/settings_window/watch_folders/rules_dialog.rs:566
 msgid "Tag newly added files with this device's location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:558
+#: src/settings_window/watch_folders/rules_dialog.rs:567
 msgid "Tag uploads from this folder with a chosen location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:559
+#: src/settings_window/watch_folders/rules_dialog.rs:568
 msgid "Do not automatically tag location for this folder."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:566
+#: src/settings_window/watch_folders/rules_dialog.rs:575
 #, fuzzy
 msgid "Choose a location on the map"
 msgstr "फ़ोटो के लिए सभी क्रियाएँ दिखाएँ या छिपाएँ"
@@ -8373,27 +8368,31 @@ msgstr "फ़ोल्डर जोड़ें…"
 msgid "Select Watch Folder"
 msgstr "वॉच फ़ोल्डर चुनें"
 
-#: src/settings_window/wiring/library_wiring.rs:83
+#: src/settings_window/wiring/library_wiring.rs:69
+msgid "Turn on Cache Files on Disk to save albums offline"
+msgstr ""
+
+#: src/settings_window/wiring/library_wiring.rs:86
 #, fuzzy
 msgid "Clear Offline Albums?"
 msgstr "एल्बम में खोजें"
 
-#: src/settings_window/wiring/library_wiring.rs:85
+#: src/settings_window/wiring/library_wiring.rs:88
 msgid ""
 "Removes all locally saved offline album copies from cache storage. Your "
 "photos on Immich are not affected."
 msgstr ""
 
-#: src/settings_window/wiring/library_wiring.rs:105
+#: src/settings_window/wiring/library_wiring.rs:108
 #, fuzzy
 msgid "Could Not Clear Offline Albums"
 msgstr "एल्बम नहीं बनाया जा सका"
 
-#: src/settings_window/wiring/library_wiring.rs:147
+#: src/settings_window/wiring/library_wiring.rs:150
 msgid "Could Not Clear Cache"
 msgstr "कैश साफ़ नहीं किया जा सका"
 
-#: src/startup_scan/enumeration.rs:160
+#: src/startup_scan/enumeration.rs:154
 msgid "Permission lost or folder missing"
 msgstr "अनुमति समाप्त हो गई या फ़ोल्डर अनुपलब्ध है"
 
@@ -8560,6 +8559,10 @@ msgstr "सेटिंग्स - सर्वर कनेक्शन और 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "सिंक स्थिति डैशबोर्ड के साथ स्थिति पृष्ठ"
+
+#, fuzzy
+#~ msgid "Auto-tag Upload Location"
+#~ msgstr "स्थान जोड़ें"
 
 #~ msgid "Free the space now. Thumbnails reload as you browse."
 #~ msgstr "अभी स्थान खाली करें। जैसे-जैसे आप ब्राउज़ करते हैं थंबनेल पुनः लोड होते हैं।"

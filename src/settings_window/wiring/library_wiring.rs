@@ -65,9 +65,12 @@ fn refresh_offline_usage(row: &adw::ActionRow, btn: &gtk::Button) {
                 .await
                 .unwrap_or((0, 0));
         if let Some(row) = row.upgrade() {
-            row.set_subtitle(&crate::settings_window::library::offline_usage_label(
-                used, count,
-            ));
+            let label = if used == 0 && count == 0 && !crate::cache_manager::is_enabled() {
+                gettext("Turn on Cache Files on Disk to save albums offline")
+            } else {
+                crate::settings_window::library::offline_usage_label(used, count)
+            };
+            row.set_subtitle(&label);
         }
         if let Some(btn) = btn.upgrade() {
             btn.set_sensitive(used > 0 || count > 0);
@@ -251,11 +254,13 @@ fn connect_disk_cache_enabled_row(ctx: &Arc<AppContext>, library: &LibraryWidget
     let enabled = ctx.config.read().data.disk_cache_enabled;
     row.set_active(enabled);
     library.disk_cache_row.set_sensitive(enabled);
-    let (c, limit_row, raw_cache_row, raw_full_row) = (
+    let (c, limit_row, raw_cache_row, raw_full_row, offline_row, offline_btn) = (
         ctx.clone(),
         library.disk_cache_row.clone(),
         library.raw_cache_row.clone(),
         library.raw_full_decode_row.clone(),
+        library.clear_offline_row.clone(),
+        library.clear_offline_btn.clone(),
     );
     row.connect_active_notify(move |row| {
         let active = row.is_active();
@@ -268,6 +273,7 @@ fn connect_disk_cache_enabled_row(ctx: &Arc<AppContext>, library: &LibraryWidget
         save_flag(&c, |d| {
             std::mem::replace(&mut d.disk_cache_enabled, active) != active
         });
+        refresh_offline_usage(&offline_row, &offline_btn);
     });
 }
 

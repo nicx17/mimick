@@ -37,13 +37,12 @@ pub(super) fn refresh_album_link_row(ui: &LibraryWindowUi, source: &LibrarySourc
     }
 
     let entries = ui.ctx.live_watch_paths.lock().clone();
-    let global_location = ui.ctx.config.read().data.auto_tag_upload_location;
     match crate::config::watch_entry_for_album(name, &entries) {
         Some(entry) => {
             ui.album_link.row.set_title(&gettext("Linked folder"));
             ui.album_link
                 .row
-                .set_subtitle(&linked_folder_subtitle(entry, global_location));
+                .set_subtitle(&linked_folder_subtitle(entry));
             ui.album_link.link_button.set_label(&gettext("Unlink"));
             super::controls::show_linked_controls(ui, true);
         }
@@ -80,14 +79,8 @@ pub(super) fn connect_album_link_row(ui: Rc<LibraryWindowUi>, _listbox: gtk::Lis
     ));
 }
 
-fn linked_folder_subtitle(
-    entry: &crate::config::WatchPathEntry,
-    global_location_enabled: bool,
-) -> String {
+fn linked_folder_subtitle(entry: &crate::config::WatchPathEntry) -> String {
     let base = crate::watch_path_display::display_watch_path_inline(entry.path());
-    if !global_location_enabled {
-        return base;
-    }
     let rules = entry.rules();
     match rules.location_mode {
         crate::config::FolderLocationMode::Disabled => base,

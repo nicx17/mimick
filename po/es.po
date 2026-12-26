@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:34+0530\n"
+"POT-Creation-Date: 2026-12-27 00:44+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Spanish\n"
@@ -469,7 +469,7 @@ msgstr ""
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
 #: src/library/admin.rs:235 src/library/album_delete.rs:123
-#: src/library/album_link.rs:274 src/library/album_wiring.rs:35
+#: src/library/album_link.rs:267 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
@@ -477,8 +477,8 @@ msgstr ""
 #: src/library/shared_links_view.rs:381 src/library/sharing_view.rs:405
 #: src/library/tags_view.rs:369 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
-#: src/settings_window/watch_folders/rules_dialog.rs:132
-#: src/settings_window/wiring/library_wiring.rs:88
+#: src/settings_window/watch_folders/rules_dialog.rs:145
+#: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -733,7 +733,7 @@ msgstr ""
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
 #: src/library/lightbox/files.rs:181 src/library/memories_view.rs:284
 #: src/library/shared_links_view.rs:382 src/library/tags_view.rs:203
-#: src/library/tags_view.rs:340 src/library/workflows_view.rs:318
+#: src/library/tags_view.rs:340 src/library/workflows_view.rs:320
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -789,7 +789,7 @@ msgstr "Mostrar etiquetas en la biblioteca"
 msgid "Tags"
 msgstr "Etiquetas"
 
-#: src/library/account/preferences.rs:81 src/library/folders_view.rs:115
+#: src/library/account/preferences.rs:81 src/library/folders_view.rs:114
 #: src/library/navigation.rs:213 src/library/shortcuts_dialog.rs:272
 #: src/library/sidebar/rows.rs:128
 msgid "Folders"
@@ -878,7 +878,7 @@ msgstr "Perfil"
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
-#: src/settings_window/watch_folders/rules_dialog.rs:134
+#: src/settings_window/watch_folders/rules_dialog.rs:147
 msgid "Save"
 msgstr "Guardar"
 
@@ -1103,7 +1103,7 @@ msgstr "No hay elementos marcados."
 msgid "Copy path"
 msgstr "Copiar ruta"
 
-#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:87
+#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:86
 msgid "Path copied"
 msgstr "Ruta copiada"
 
@@ -1410,7 +1410,7 @@ msgstr "Esto elimina las tareas en espera."
 #: src/library/search_filters/choices.rs:164 src/library/search_view.rs:177
 #: src/settings_window/library.rs:248 src/settings_window/library.rs:265
 #: src/settings_window/queue_inspector.rs:43
-#: src/settings_window/wiring/library_wiring.rs:89
+#: src/settings_window/wiring/library_wiring.rs:92
 msgid "Clear"
 msgstr "Limpiar"
 
@@ -1727,72 +1727,72 @@ msgstr "Renombrar"
 msgid "Album Description"
 msgstr "Descripción del álbum"
 
-#: src/library/album_link.rs:43
+#: src/library/album_link.rs:42
 msgid "Linked folder"
 msgstr "Carpeta vinculada"
 
-#: src/library/album_link.rs:47
+#: src/library/album_link.rs:46
 msgid "Unlink"
 msgstr "Desvincular"
 
-#: src/library/album_link.rs:53 src/library/window_layout.rs:501
+#: src/library/album_link.rs:52 src/library/window_layout.rs:501
 msgid "No local folder linked"
 msgstr "No hay ninguna carpeta local vinculada"
 
-#: src/library/album_link.rs:55 src/library/window_layout.rs:503
+#: src/library/album_link.rs:54 src/library/window_layout.rs:503
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Arrastre archivos a la carpeta vinculada para sincronizar este álbum"
 
-#: src/library/album_link.rs:59 src/library/window_layout/responsive.rs:178
+#: src/library/album_link.rs:58 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
 msgstr "Vincular carpeta…"
 
-#: src/library/album_link.rs:95
+#: src/library/album_link.rs:88
 #, fuzzy
 msgid "Device location"
 msgstr "Establecer ubicación"
 
-#: src/library/album_link.rs:271
+#: src/library/album_link.rs:264
 msgid "Sync album"
 msgstr "Sincronizar álbum"
 
-#: src/library/album_link.rs:272
+#: src/library/album_link.rs:265
 msgid "Pick which directions to apply."
 msgstr "Elija qué direcciones aplicar."
 
-#: src/library/album_link.rs:275 src/library/bulk_tags.rs:72
+#: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
 msgid "Apply"
 msgstr "Aplicar"
 
-#: src/library/album_link.rs:287
+#: src/library/album_link.rs:280
 #, rust-format
 msgid "Upload {n} item to album"
 msgid_plural "Upload {n} items to album"
 msgstr[0] "Subir {n} elemento al álbum"
 msgstr[1] "Subir {n} elementos al álbum"
 
-#: src/library/album_link.rs:296
+#: src/library/album_link.rs:289
 #, rust-format
 msgid "Download {n} item to folder"
 msgid_plural "Download {n} items to folder"
 msgstr[0] "Descargar {n} elemento a la carpeta"
 msgstr[1] "Descargar {n} elementos a la carpeta"
 
-#: src/library/album_link.rs:305
+#: src/library/album_link.rs:298
 #, rust-format
 msgid "Move {n} album item to trash"
 msgid_plural "Move {n} album items to trash"
 msgstr[0] "Mover {n} elemento del álbum a la papelera"
 msgstr[1] "Mover {n} elementos del álbum a la papelera"
 
-#: src/library/album_link.rs:314
+#: src/library/album_link.rs:307
 #, rust-format
 msgid "Move {n} local item to trash"
 msgid_plural "Move {n} local items to trash"
 msgstr[0] "Mover {n} elemento local a la papelera"
 msgstr[1] "Mover {n} elementos locales a la papelera"
 
-#: src/library/album_link.rs:379
+#: src/library/album_link.rs:372
 #, rust-format
 msgid ""
 "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
@@ -1805,11 +1805,11 @@ msgstr[1] ""
 "Ya está sincronizado. (No se pudieron hacer coincidir {n} elementos remotos: "
 "falta la suma de comprobación)."
 
-#: src/library/album_link.rs:386
+#: src/library/album_link.rs:379
 msgid "Already in sync."
 msgstr "Ya está sincronizado."
 
-#: src/library/album_link.rs:394
+#: src/library/album_link.rs:387
 #, rust-format
 msgid "{n} remote item couldn't be matched (missing checksum)."
 msgid_plural "{n} remote items couldn't be matched (missing checksum)."
@@ -1820,7 +1820,7 @@ msgstr[1] ""
 "No se pudieron hacer coincidir {n} elementos remotos (falta la suma de "
 "comprobación)."
 
-#: src/library/album_link.rs:517
+#: src/library/album_link.rs:510
 #, rust-format
 msgid "Link folder for album '{album_name}'"
 msgstr "Vincular carpeta para el álbum '{album_name}'"
@@ -2068,8 +2068,8 @@ msgid "Group by year"
 msgstr "Agrupar por año"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
-#: src/library/places_view.rs:191
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
+#: src/library/places_view.rs:190
 msgid "List view"
 msgstr "Vista de lista"
 
@@ -2081,7 +2081,7 @@ msgstr "Expandir todo"
 msgid "Collapse all"
 msgstr "Contraer todo"
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
 msgid "Grid view"
 msgstr "Vista de cuadrícula"
 
@@ -2797,7 +2797,7 @@ msgid "Move to Trash"
 msgstr "Mover a la papelera"
 
 #: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:235
-#: src/library/tags_view.rs:244 src/library/workflows_view.rs:267
+#: src/library/tags_view.rs:244 src/library/workflows_view.rs:269
 msgid "Delete…"
 msgstr "Eliminar…"
 
@@ -3291,15 +3291,15 @@ msgstr "Añadir a favoritos (F)"
 msgid "Couldn't update the favorite"
 msgstr "No se pudo actualizar el favorito"
 
-#: src/library/folders_view.rs:71
+#: src/library/folders_view.rs:70
 msgid "Could Not Load Folders"
 msgstr "No se pudieron cargar las carpetas"
 
-#: src/library/folders_view.rs:135
+#: src/library/folders_view.rs:134
 msgid "No Folders"
 msgstr "No hay carpetas"
 
-#: src/library/folders_view.rs:136
+#: src/library/folders_view.rs:135
 msgid "Folders appear once Immich has photos from them."
 msgstr "Las carpetas aparecerán en cuanto Immich tenga fotos de ellas."
 
@@ -3369,7 +3369,7 @@ msgid "Shared by {owner}"
 msgstr "Compartido por {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:333 src/settings_window/behavior.rs:127
+#: src/library/window_layout.rs:333 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Notificaciones"
 
@@ -3504,7 +3504,7 @@ msgid "Size"
 msgstr "Tamaño"
 
 #: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
-#: src/settings_window/watch_folders/rules_dialog.rs:205
+#: src/settings_window/watch_folders/rules_dialog.rs:219
 msgid "Location"
 msgstr "Ubicación"
 
@@ -3792,7 +3792,7 @@ msgid "Unknown Person"
 msgstr "Persona desconocida"
 
 #: src/library/lightbox/files.rs:25
-#: src/settings_window/watch_folders/rules_dialog.rs:407
+#: src/settings_window/watch_folders/rules_dialog.rs:416
 msgid "Files"
 msgstr "Archivos"
 
@@ -3852,7 +3852,7 @@ msgstr "No se pudo descargar el archivo"
 msgid "Delete file"
 msgstr "Eliminar archivo"
 
-#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:316
+#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:318
 #, rust-format
 msgid "Delete {name}?"
 msgstr "¿Eliminar {name}?"
@@ -4432,12 +4432,12 @@ msgid "Photos in albums shared with you"
 msgstr "Fotos en álbumes compartidos con usted"
 
 #: src/library/map/settings.rs:101 src/library/utilities/controls.rs:108
-#: src/settings_window/behavior.rs:151
+#: src/settings_window/behavior.rs:140
 msgid "From"
 msgstr "Desde"
 
 #: src/library/map/settings.rs:102 src/library/utilities/controls.rs:109
-#: src/settings_window/behavior.rs:152
+#: src/settings_window/behavior.rs:141
 msgid "Until"
 msgstr "Hasta"
 
@@ -4653,7 +4653,7 @@ msgstr "Administración del servidor"
 msgid "Offline — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:145
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "Reintentar"
@@ -4663,64 +4663,76 @@ msgstr "Reintentar"
 msgid "Still unable to reach the Immich server"
 msgstr "No se pudo conectar con el servidor Immich"
 
-#: src/library/offline_ui.rs:141
+#: src/library/offline_ui.rs:143
 msgid "Offline Mode — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:142
+#: src/library/offline_ui.rs:145
+msgid "Offline Mode — disk caching is off"
+msgstr ""
+
+#: src/library/offline_ui.rs:147
 #, fuzzy
 msgid "Go Online"
 msgstr "Sin conexión"
 
-#: src/library/offline_ui.rs:144
+#: src/library/offline_ui.rs:150
 msgid "Server unreachable — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:193
+#: src/library/offline_ui.rs:152
+msgid "Server unreachable — disk caching is off"
+msgstr ""
+
+#: src/library/offline_ui.rs:202
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr ""
 
-#: src/library/offline_ui.rs:200
+#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+msgid "Enable Cache Files on Disk in Settings to save albums offline"
+msgstr ""
+
+#: src/library/offline_ui.rs:215
 msgid "Connect to the server to make this album available offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:207
+#: src/library/offline_ui.rs:222
 #, fuzzy, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "Subiendo {n} archivo…"
 
-#: src/library/offline_ui.rs:222
+#: src/library/offline_ui.rs:237
 #, fuzzy, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "Subiendo {done} de {total}"
 
-#: src/library/offline_ui.rs:225
+#: src/library/offline_ui.rs:240
 msgid "Downloading for offline use…"
 msgstr ""
 
-#: src/library/offline_ui.rs:226
+#: src/library/offline_ui.rs:241
 msgid "Available offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:227
+#: src/library/offline_ui.rs:242
 #, fuzzy
 msgid "Offline sync incomplete"
 msgstr "Sincronización completada"
 
-#: src/library/offline_ui.rs:235
+#: src/library/offline_ui.rs:250
 msgid "Unavailable Offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:237
+#: src/library/offline_ui.rs:252
 #, fuzzy
 msgid ""
 "Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr ""
 "Vuelva a conectarse al servidor Immich antes de actualizar los álbumes."
 
-#: src/library/offline_ui.rs:247 src/library/sharing_view.rs:201
-#: src/library/workflows_view.rs:236 src/library/workflows_view.rs:331
+#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
 msgid ""
@@ -4837,7 +4849,7 @@ msgstr ""
 "Las personas aparecen aquí una vez que Immich ha reconocido caras en sus "
 "fotos."
 
-#: src/library/people_view.rs:220 src/library/places_view.rs:286
+#: src/library/people_view.rs:220 src/library/places_view.rs:285
 msgid "No Matches"
 msgstr "No hay coincidencias"
 
@@ -5052,42 +5064,42 @@ msgstr "Noir"
 msgid "Sepia"
 msgstr "Sepia"
 
-#: src/library/places_view.rs:124
+#: src/library/places_view.rs:123
 msgid "Filter places"
 msgstr "Filtrar lugares"
 
-#: src/library/places_view.rs:128
+#: src/library/places_view.rs:127
 msgid "A – Z"
 msgstr "A – Z"
 
-#: src/library/places_view.rs:128
+#: src/library/places_view.rs:127
 msgid "Z – A"
 msgstr "Z – A"
 
-#: src/library/places_view.rs:131
+#: src/library/places_view.rs:130
 msgid "Sort places"
 msgstr "Ordenar lugares"
 
-#: src/library/places_view.rs:222
+#: src/library/places_view.rs:221
 msgid "Could Not Load Places"
 msgstr "No se pudieron cargar los lugares"
 
-#: src/library/places_view.rs:240
+#: src/library/places_view.rs:239
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} lugar"
 msgstr[1] "{n} lugares"
 
-#: src/library/places_view.rs:281
+#: src/library/places_view.rs:280
 msgid "No Places"
 msgstr "Sin lugares"
 
-#: src/library/places_view.rs:282
+#: src/library/places_view.rs:281
 msgid "Photos with location data appear here grouped by city."
 msgstr "Las fotos con datos de ubicación aparecen aquí agrupadas por ciudad."
 
-#: src/library/places_view.rs:287
+#: src/library/places_view.rs:286
 msgid "No places match your filter."
 msgstr "Ningún lugar coincide con tu filtro."
 
@@ -5625,7 +5637,7 @@ msgstr "No se pudieron cargar los enlaces compartidos"
 msgid "Photos…"
 msgstr "Fotos…"
 
-#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:260
+#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:262
 msgid "Edit…"
 msgstr "Editar…"
 
@@ -6937,7 +6949,7 @@ msgstr "Seleccione fotos y luego «Añadir ubicación»"
 msgid "{size} in all"
 msgstr "{size} en total"
 
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:193
+#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
 msgid "All Files"
 msgstr "Todos los archivos"
 
@@ -7158,7 +7170,7 @@ msgid "Folder rules & upload location"
 msgstr ""
 
 #: src/library/window_layout.rs:516
-#: src/settings_window/watch_folders/rules_dialog.rs:392
+#: src/settings_window/watch_folders/rules_dialog.rs:401
 msgid "Sync"
 msgstr "Sincronizar"
 
@@ -7226,59 +7238,59 @@ msgstr "Automatiza acciones cuando se crean o actualizan fotos."
 msgid "Could Not Load Workflows"
 msgstr "No se pudieron cargar los flujos de trabajo"
 
-#: src/library/workflows_view.rs:159
+#: src/library/workflows_view.rs:161
 msgid "No Workflows"
 msgstr "Sin flujos de trabajo"
 
-#: src/library/workflows_view.rs:161
+#: src/library/workflows_view.rs:163
 msgid "Use + to create a workflow."
 msgstr "Usa + para crear un flujo de trabajo."
 
-#: src/library/workflows_view.rs:183
+#: src/library/workflows_view.rs:185
 #, rust-format
 msgid "{n} step"
 msgid_plural "{n} steps"
 msgstr[0] "{n} paso"
 msgstr[1] "{n} pasos"
 
-#: src/library/workflows_view.rs:197 src/library/workflows_view.rs:312
+#: src/library/workflows_view.rs:199 src/library/workflows_view.rs:314
 #: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "Flujo sin título"
 
-#: src/library/workflows_view.rs:214
+#: src/library/workflows_view.rs:216
 msgid "Enable workflow"
 msgstr "Activar flujo de trabajo"
 
-#: src/library/workflows_view.rs:233
+#: src/library/workflows_view.rs:235
 msgid "Could Not Update Workflow"
 msgstr "No se pudo actualizar el flujo de trabajo"
 
-#: src/library/workflows_view.rs:253
+#: src/library/workflows_view.rs:255
 msgid "Workflow options"
 msgstr "Opciones del flujo"
 
-#: src/library/workflows_view.rs:263
+#: src/library/workflows_view.rs:265
 msgid "View Logs…"
 msgstr "Ver registros…"
 
-#: src/library/workflows_view.rs:264
+#: src/library/workflows_view.rs:266
 msgid "Copy Share JSON"
 msgstr "Copiar JSON compartido"
 
-#: src/library/workflows_view.rs:300
+#: src/library/workflows_view.rs:302
 msgid "Workflow JSON copied"
 msgstr "JSON del flujo copiado"
 
-#: src/library/workflows_view.rs:302
+#: src/library/workflows_view.rs:304
 msgid "Could Not Export Workflow"
 msgstr "No se pudo exportar el flujo de trabajo"
 
-#: src/library/workflows_view.rs:317
+#: src/library/workflows_view.rs:319
 msgid "This workflow will stop running and be removed."
 msgstr "Este flujo dejará de ejecutarse y se eliminará."
 
-#: src/library/workflows_view.rs:329
+#: src/library/workflows_view.rs:331
 msgid "Could Not Delete Workflow"
 msgstr "No se pudo eliminar el flujo de trabajo"
 
@@ -7531,161 +7543,150 @@ msgstr "Tema claro"
 msgid "Dark Theme"
 msgstr "Tema oscuro"
 
-#: src/settings_window/apply.rs:198
+#: src/settings_window/apply.rs:183
 msgid "Secrets Stored in Files"
 msgstr "Secretos guardados en archivos"
 
-#: src/settings_window/apply.rs:202
+#: src/settings_window/apply.rs:187
 msgid "API Key Stored in a File"
 msgstr "Clave de API guardada en un archivo"
 
-#: src/settings_window/apply.rs:206
+#: src/settings_window/apply.rs:191
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "Cabeceras de proxy personalizadas guardadas en un archivo"
 
-#: src/settings_window/apply.rs:214
+#: src/settings_window/apply.rs:199
 msgid "Settings Saved"
 msgstr "Configuración guardada"
 
-#: src/settings_window/apply.rs:215
+#: src/settings_window/apply.rs:200
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick guardó la configuración actualizada correctamente."
 
-#: src/settings_window/apply.rs:251
+#: src/settings_window/apply.rs:236
 msgid "Startup Permission Needed"
 msgstr "Se necesita permiso de inicio"
 
-#: src/settings_window/apply.rs:252
+#: src/settings_window/apply.rs:237
 msgid "Mimick was not allowed to start automatically at login."
 msgstr "No se permitió a Mimick iniciarse automáticamente al iniciar sesión."
 
-#: src/settings_window/apply.rs:254
+#: src/settings_window/apply.rs:239
 msgid "Could Not Update Startup Setting"
 msgstr "No se pudo actualizar la configuración de inicio"
 
-#: src/settings_window/apply.rs:289
+#: src/settings_window/apply.rs:274
 msgid "Could Not Save Settings"
 msgstr "No se pudo guardar la configuración"
 
-#: src/settings_window/apply.rs:290
+#: src/settings_window/apply.rs:275
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick no pudo escribir la configuración actualizada en el disco."
 
-#: src/settings_window/apply.rs:322
+#: src/settings_window/apply.rs:307
 msgid "Could Not Save API Key"
 msgstr "No se pudo guardar la clave de API"
 
-#: src/settings_window/apply.rs:341
+#: src/settings_window/apply.rs:326
 msgid "Could Not Save Custom Headers"
 msgstr "No se pudieron guardar las cabeceras personalizadas"
 
-#: src/settings_window/behavior.rs:56
+#: src/settings_window/behavior.rs:53
 msgid "Uploads"
 msgstr "Subidas"
 
-#: src/settings_window/behavior.rs:57
+#: src/settings_window/behavior.rs:54
 msgid "How and when your watched folders are backed up."
 msgstr "Cómo y cuándo se respaldan sus carpetas vigiladas."
 
-#: src/settings_window/behavior.rs:62
+#: src/settings_window/behavior.rs:59
 msgid "Parallel Uploads"
 msgstr "Subidas paralelas"
 
-#: src/settings_window/behavior.rs:63
+#: src/settings_window/behavior.rs:60
 msgid "Higher is faster but uses more bandwidth."
 msgstr "Un valor mayor es más rápido, pero consume más ancho de banda."
 
-#: src/settings_window/behavior.rs:68
-#: src/settings_window/watch_folders/rules_dialog.rs:467
+#: src/settings_window/behavior.rs:65
+#: src/settings_window/watch_folders/rules_dialog.rs:476
 msgid "Upload XMP Sidecars"
 msgstr "Subir archivos asociados XMP"
 
-#: src/settings_window/behavior.rs:69
-#: src/settings_window/watch_folders/rules_dialog.rs:468
+#: src/settings_window/behavior.rs:66
+#: src/settings_window/watch_folders/rules_dialog.rs:477
 msgid "Send .xmp edit files along with their photos."
 msgstr "Enviar los archivos de edición .xmp junto con sus fotos."
 
-#: src/settings_window/behavior.rs:73
-#, fuzzy
-msgid "Auto-tag Upload Location"
-msgstr "Añadir ubicación"
-
-#: src/settings_window/behavior.rs:75
-msgid ""
-"Tag manual uploads with this device's location, and enable per-folder "
-"location rules."
-msgstr ""
-
-#: src/settings_window/behavior.rs:81
+#: src/settings_window/behavior.rs:71
 msgid "Pause on Metered Networks"
 msgstr "Pausar en redes de uso medido"
 
-#: src/settings_window/behavior.rs:82
+#: src/settings_window/behavior.rs:72
 msgid "Wait for an unmetered connection, such as home Wi-Fi."
 msgstr "Esperar a una conexión de uso no medido, como la red Wi-Fi de casa."
 
-#: src/settings_window/behavior.rs:86
+#: src/settings_window/behavior.rs:76
 msgid "Pause on Battery"
 msgstr "Pausar con batería"
 
-#: src/settings_window/behavior.rs:87
+#: src/settings_window/behavior.rs:77
 msgid "Wait until the computer is plugged in."
 msgstr "Esperar a que el equipo esté conectado a la corriente."
 
-#: src/settings_window/behavior.rs:112
+#: src/settings_window/behavior.rs:101
 msgid "App"
 msgstr "Aplicación"
 
-#: src/settings_window/behavior.rs:117
+#: src/settings_window/behavior.rs:106
 msgid "Run on Startup"
 msgstr "Ejecutar al inicio"
 
-#: src/settings_window/behavior.rs:118
+#: src/settings_window/behavior.rs:107
 msgid "Start Mimick when you log in."
 msgstr "Iniciar Mimick al iniciar sesión."
 
-#: src/settings_window/behavior.rs:122
+#: src/settings_window/behavior.rs:111
 msgid "Background Sync"
 msgstr "Sincronización en segundo plano"
 
-#: src/settings_window/behavior.rs:123
+#: src/settings_window/behavior.rs:112
 msgid "Keep watching folders after you close this window."
 msgstr "Seguir vigilando carpetas después de cerrar esta ventana."
 
-#: src/settings_window/behavior.rs:128
+#: src/settings_window/behavior.rs:117
 msgid "Tell me when uploads finish or something goes wrong."
 msgstr "Avisarme cuando terminen las subidas o si ocurre algún error."
 
-#: src/settings_window/behavior.rs:132
+#: src/settings_window/behavior.rs:121
 msgid "Library View"
 msgstr "Vista de la biblioteca"
 
-#: src/settings_window/behavior.rs:133
+#: src/settings_window/behavior.rs:122
 msgid "The tray menu updates after a restart."
 msgstr "El menú de la bandeja del sistema se actualiza después de reiniciar."
 
-#: src/settings_window/behavior.rs:148
+#: src/settings_window/behavior.rs:137
 msgid "Quiet Hours"
 msgstr "Horas de silencio"
 
-#: src/settings_window/behavior.rs:149
+#: src/settings_window/behavior.rs:138
 msgid "Don't upload during these hours each day."
 msgstr "No subir durante estas horas cada día."
 
-#: src/settings_window/behavior.rs:194
+#: src/settings_window/behavior.rs:183
 msgid "Changed in the Last 7 Days"
 msgstr "Modificados en los últimos 7 días"
 
-#: src/settings_window/behavior.rs:195
+#: src/settings_window/behavior.rs:184
 msgid "New Files Only"
 msgstr "Solo archivos nuevos"
 
-#: src/settings_window/behavior.rs:201
-#: src/settings_window/watch_folders/rules_dialog.rs:347
+#: src/settings_window/behavior.rs:190
+#: src/settings_window/watch_folders/rules_dialog.rs:356
 msgid "When Mimick Starts, Check"
 msgstr "Al iniciar Mimick, comprobar"
 
-#: src/settings_window/behavior.rs:202
+#: src/settings_window/behavior.rs:191
 msgid "Folders can choose their own in Folder Rules."
 msgstr "Las carpetas pueden elegir la suya propia en Reglas de carpeta."
 
@@ -7770,11 +7771,11 @@ msgstr "URL de LAN"
 msgid "WAN URL"
 msgstr "URL de WAN"
 
-#: src/settings_window/form.rs:135
+#: src/settings_window/form.rs:134
 msgid "Invalid Internal URL"
 msgstr "URL interna no válida"
 
-#: src/settings_window/form.rs:140
+#: src/settings_window/form.rs:139
 msgid "Invalid External URL"
 msgstr "URL externa no válida"
 
@@ -8209,132 +8210,126 @@ msgid "Edit folder rules"
 msgstr "Editar reglas de la carpeta"
 
 #: src/settings_window/watch_folders/rules_dialog.rs:39
-#: src/settings_window/watch_folders/rules_dialog.rs:95
+#: src/settings_window/watch_folders/rules_dialog.rs:108
 msgid "Folder Rules"
 msgstr "Reglas de carpeta"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:169
+#: src/settings_window/watch_folders/rules_dialog.rs:182
 #, fuzzy
 msgid "Upload Location"
 msgstr "Añadir ubicación"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:172
+#: src/settings_window/watch_folders/rules_dialog.rs:185
 #, fuzzy
 msgid "Disabled"
 msgstr "Activado"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:173
+#: src/settings_window/watch_folders/rules_dialog.rs:186
 #, fuzzy
 msgid "Current Device Location"
 msgstr "Establecer ubicación"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:174
-#: src/settings_window/watch_folders/rules_dialog.rs:183
+#: src/settings_window/watch_folders/rules_dialog.rs:187
+#: src/settings_window/watch_folders/rules_dialog.rs:196
 #, fuzzy
 msgid "Specific Location"
 msgstr "Establecer ubicación"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:179
+#: src/settings_window/watch_folders/rules_dialog.rs:192
 #, fuzzy
 msgid "Choose…"
 msgstr "Elegir persona…"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:189
+#: src/settings_window/watch_folders/rules_dialog.rs:202
 #, fuzzy
 msgid "Overwrite Existing Location"
 msgstr "Sin ubicación"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:190
+#: src/settings_window/watch_folders/rules_dialog.rs:203
 msgid "Replace GPS coordinates even when a photo already has a location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:208
-msgid ""
-"Turn on Auto-tag Upload Location in Settings → Uploads for this rule to take "
-"effect."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:325
+#: src/settings_window/watch_folders/rules_dialog.rs:334
 msgid "Uploads new photos and downloads new album photos."
 msgstr "Sube fotos nuevas y descarga fotos nuevas del álbum."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:337
+#: src/settings_window/watch_folders/rules_dialog.rs:346
 msgid "Sync Method"
 msgstr "Método de sincronización"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:340
+#: src/settings_window/watch_folders/rules_dialog.rs:349
 msgid "Full Sync"
 msgstr "Sincronización completa"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:341
+#: src/settings_window/watch_folders/rules_dialog.rs:350
 msgid "Upload Only"
 msgstr "Solo subida"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:342
+#: src/settings_window/watch_folders/rules_dialog.rs:351
 msgid "Download Only"
 msgstr "Solo descarga"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:348
+#: src/settings_window/watch_folders/rules_dialog.rs:357
 msgid "Which files in this folder are checked at startup."
 msgstr "Qué archivos de esta carpeta se comprueban al inicio."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:374
+#: src/settings_window/watch_folders/rules_dialog.rs:383
 msgid "Library uploads can only upload from this folder."
 msgstr "Las subidas a la biblioteca solo pueden subir desde esta carpeta."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:378
+#: src/settings_window/watch_folders/rules_dialog.rs:387
 msgid "Not available for library uploads."
 msgstr "No disponible para subidas a la biblioteca."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:400
+#: src/settings_window/watch_folders/rules_dialog.rs:409
 msgid "Deletions"
 msgstr "Eliminaciones"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:443
+#: src/settings_window/watch_folders/rules_dialog.rs:452
 msgid "Delete from Immich Too"
 msgstr "Eliminar también de Immich"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:444
+#: src/settings_window/watch_folders/rules_dialog.rs:453
 msgid "Moves the Immich copy to the Immich trash."
 msgstr "Mueve la copia de Immich a la papelera de Immich."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:450
+#: src/settings_window/watch_folders/rules_dialog.rs:459
 msgid "Delete from This Folder Too"
 msgstr "Eliminar también de esta carpeta"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:451
+#: src/settings_window/watch_folders/rules_dialog.rs:460
 msgid "Waiting on a Flatpak trash portal fix."
 msgstr "Esperando una corrección del portal de papelera de Flatpak."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:461
+#: src/settings_window/watch_folders/rules_dialog.rs:470
 msgid "Skip Hidden Files"
 msgstr "Omitir archivos ocultos"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:462
+#: src/settings_window/watch_folders/rules_dialog.rs:471
 msgid "Names starting with a dot, like .thumbnails"
 msgstr "Nombres que comienzan por un punto, como .thumbnails"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:484
+#: src/settings_window/watch_folders/rules_dialog.rs:493
 msgid "Largest File in MB (empty for no limit)"
 msgstr "Archivo más grande en MB (vacío para sin límite)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:488
+#: src/settings_window/watch_folders/rules_dialog.rs:497
 msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
 msgstr "Solo estos tipos, ej. jpg, png, mp4 (vacío para todos)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:557
+#: src/settings_window/watch_folders/rules_dialog.rs:566
 msgid "Tag newly added files with this device's location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:558
+#: src/settings_window/watch_folders/rules_dialog.rs:567
 msgid "Tag uploads from this folder with a chosen location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:559
+#: src/settings_window/watch_folders/rules_dialog.rs:568
 msgid "Do not automatically tag location for this folder."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:566
+#: src/settings_window/watch_folders/rules_dialog.rs:575
 #, fuzzy
 msgid "Choose a location on the map"
 msgstr "Mostrar u ocultar todas las acciones de la foto"
@@ -8467,27 +8462,31 @@ msgstr "Añadir carpeta…"
 msgid "Select Watch Folder"
 msgstr "Seleccionar carpeta vigilada"
 
-#: src/settings_window/wiring/library_wiring.rs:83
+#: src/settings_window/wiring/library_wiring.rs:69
+msgid "Turn on Cache Files on Disk to save albums offline"
+msgstr ""
+
+#: src/settings_window/wiring/library_wiring.rs:86
 #, fuzzy
 msgid "Clear Offline Albums?"
 msgstr "Buscar en el álbum"
 
-#: src/settings_window/wiring/library_wiring.rs:85
+#: src/settings_window/wiring/library_wiring.rs:88
 msgid ""
 "Removes all locally saved offline album copies from cache storage. Your "
 "photos on Immich are not affected."
 msgstr ""
 
-#: src/settings_window/wiring/library_wiring.rs:105
+#: src/settings_window/wiring/library_wiring.rs:108
 #, fuzzy
 msgid "Could Not Clear Offline Albums"
 msgstr "No se pudo crear el álbum"
 
-#: src/settings_window/wiring/library_wiring.rs:147
+#: src/settings_window/wiring/library_wiring.rs:150
 msgid "Could Not Clear Cache"
 msgstr "No se pudo limpiar la caché"
 
-#: src/startup_scan/enumeration.rs:160
+#: src/startup_scan/enumeration.rs:154
 msgid "Permission lost or folder missing"
 msgstr "Permiso perdido o carpeta no encontrada"
 
@@ -8658,6 +8657,10 @@ msgstr "Configuración: conexión con el servidor y carpetas vigiladas"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Página de estado con panel de salud de la sincronización"
+
+#, fuzzy
+#~ msgid "Auto-tag Upload Location"
+#~ msgstr "Añadir ubicación"
 
 #~ msgid "Free the space now. Thumbnails reload as you browse."
 #~ msgstr ""

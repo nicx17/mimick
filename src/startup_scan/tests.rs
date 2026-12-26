@@ -82,7 +82,6 @@ fn enumerate_candidates_skips_symlink_directory_cycles() {
         0.0,
         &shared_state,
         false,
-        false,
     );
 
     assert_eq!(candidates.len(), 1);
@@ -139,7 +138,6 @@ fn enumerate_candidates_attaches_fixed_location_and_skips_device_mode() {
         0.0,
         &shared_state,
         false,
-        true,
     );
     let fixed_cand = candidates
         .iter()

@@ -191,17 +191,9 @@ impl FolderRules {
 
     /// Resolve automatic location tagging for this folder.
     ///
-    /// Returns `None` when the global master toggle is off, when the folder's
-    /// override is disabled, or when `allow_device` is false for a `Device` rule
-    /// (such as startup catch-up scans of historical files).
-    pub fn resolve_location(
-        &self,
-        global_enabled: bool,
-        allow_device: bool,
-    ) -> ResolvedFolderLocation {
-        if !global_enabled {
-            return ResolvedFolderLocation::None;
-        }
+    /// Returns `None` when the folder's location rule is disabled, or when
+    /// `allow_device` is false for a `Device` rule (such as startup catch-up scans).
+    pub fn resolve_location(&self, allow_device: bool) -> ResolvedFolderLocation {
         let overwrite_existing = self.overwrite_existing_location;
         match self.location_mode {
             FolderLocationMode::Disabled => ResolvedFolderLocation::None,

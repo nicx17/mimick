@@ -550,7 +550,7 @@ fn test_folder_location_rules_defaults_and_resolution() {
     assert!(default_rules.fixed_location.is_none());
     assert!(!default_rules.overwrite_existing_location);
     assert_eq!(
-        default_rules.resolve_location(true, true),
+        default_rules.resolve_location(true),
         ResolvedFolderLocation::None
     );
 
@@ -560,15 +560,11 @@ fn test_folder_location_rules_defaults_and_resolution() {
         ..FolderRules::default()
     };
     assert_eq!(
-        device_rules.resolve_location(false, true),
+        device_rules.resolve_location(false),
         ResolvedFolderLocation::None
     );
     assert_eq!(
-        device_rules.resolve_location(true, false),
-        ResolvedFolderLocation::None
-    );
-    assert_eq!(
-        device_rules.resolve_location(true, true),
+        device_rules.resolve_location(true),
         ResolvedFolderLocation::Device {
             overwrite_existing: false
         }
@@ -582,16 +578,12 @@ fn test_folder_location_rules_defaults_and_resolution() {
         ..FolderRules::default()
     };
     assert_eq!(
-        fixed_rules.resolve_location(true, false),
+        fixed_rules.resolve_location(false),
         ResolvedFolderLocation::Fixed {
             latitude: 35.6762,
             longitude: 139.6503,
             overwrite_existing: true,
         }
-    );
-    assert_eq!(
-        fixed_rules.resolve_location(false, true),
-        ResolvedFolderLocation::None
     );
     // Switching to library-only uploads preserves location settings.
     fixed_rules.restrict_to_library_uploads();

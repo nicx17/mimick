@@ -64,20 +64,13 @@ pub async fn queue_unsynced_files(
         .lock()
         .last_successful_sync_at
         .unwrap_or_default();
-    let (global_xmp_enabled, global_location_enabled) = {
-        let cfg = app_ctx.config.read();
-        (
-            cfg.data.upload_xmp_sidecars,
-            cfg.data.auto_tag_upload_location,
-        )
-    };
+    let global_xmp_enabled = app_ctx.config.read().data.upload_xmp_sidecars;
     let (candidates, mut seen_paths, skipped_enum, enum_errors) = enumerate_candidates(
         &watch_paths,
         catchup_mode,
         last_sync,
         &shared_state,
         global_xmp_enabled,
-        global_location_enabled,
     );
     let (queued, reassociated, skipped, errors) = stage_two_sync(
         candidates,

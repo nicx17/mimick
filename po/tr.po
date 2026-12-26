@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 00:34+0530\n"
+"POT-Creation-Date: 2026-12-27 00:44+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Turkish\n"
@@ -462,7 +462,7 @@ msgstr "Bu yüklenemedi. API anahtarınız “{permission}” iznine gerek duyuy
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
 #: src/library/admin.rs:235 src/library/album_delete.rs:123
-#: src/library/album_link.rs:274 src/library/album_wiring.rs:35
+#: src/library/album_link.rs:267 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
@@ -470,8 +470,8 @@ msgstr "Bu yüklenemedi. API anahtarınız “{permission}” iznine gerek duyuy
 #: src/library/shared_links_view.rs:381 src/library/sharing_view.rs:405
 #: src/library/tags_view.rs:369 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
-#: src/settings_window/watch_folders/rules_dialog.rs:132
-#: src/settings_window/wiring/library_wiring.rs:88
+#: src/settings_window/watch_folders/rules_dialog.rs:145
+#: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
 msgstr "İptal"
 
@@ -724,7 +724,7 @@ msgstr "Bununla oturum açan her şeyin çalışması durur. Bu işlem geri alı
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
 #: src/library/lightbox/files.rs:181 src/library/memories_view.rs:284
 #: src/library/shared_links_view.rs:382 src/library/tags_view.rs:203
-#: src/library/tags_view.rs:340 src/library/workflows_view.rs:318
+#: src/library/tags_view.rs:340 src/library/workflows_view.rs:320
 msgid "Delete"
 msgstr "Sil"
 
@@ -780,7 +780,7 @@ msgstr "Etiketleri kitaplıkta göster"
 msgid "Tags"
 msgstr "Etiketler"
 
-#: src/library/account/preferences.rs:81 src/library/folders_view.rs:115
+#: src/library/account/preferences.rs:81 src/library/folders_view.rs:114
 #: src/library/navigation.rs:213 src/library/shortcuts_dialog.rs:272
 #: src/library/sidebar/rows.rs:128
 msgid "Folders"
@@ -869,7 +869,7 @@ msgstr "Profil"
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
-#: src/settings_window/watch_folders/rules_dialog.rs:134
+#: src/settings_window/watch_folders/rules_dialog.rs:147
 msgid "Save"
 msgstr "Kaydet"
 
@@ -1093,7 +1093,7 @@ msgstr "İşaretlenen öğe yok."
 msgid "Copy path"
 msgstr "Yolu kopyala"
 
-#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:87
+#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:86
 msgid "Path copied"
 msgstr "Yol kopyalandı"
 
@@ -1398,7 +1398,7 @@ msgstr "Bu kuyruktaki bekleyen işleri kaldırır."
 #: src/library/search_filters/choices.rs:164 src/library/search_view.rs:177
 #: src/settings_window/library.rs:248 src/settings_window/library.rs:265
 #: src/settings_window/queue_inspector.rs:43
-#: src/settings_window/wiring/library_wiring.rs:89
+#: src/settings_window/wiring/library_wiring.rs:92
 msgid "Clear"
 msgstr "Temizle"
 
@@ -1712,72 +1712,72 @@ msgstr "Yeniden Adlandır"
 msgid "Album Description"
 msgstr "Albüm Açıklaması"
 
-#: src/library/album_link.rs:43
+#: src/library/album_link.rs:42
 msgid "Linked folder"
 msgstr "Bağlı klasör"
 
-#: src/library/album_link.rs:47
+#: src/library/album_link.rs:46
 msgid "Unlink"
 msgstr "Bağlantıyı Kaldır"
 
-#: src/library/album_link.rs:53 src/library/window_layout.rs:501
+#: src/library/album_link.rs:52 src/library/window_layout.rs:501
 msgid "No local folder linked"
 msgstr "Hiçbir yerel klasör bağlı değil"
 
-#: src/library/album_link.rs:55 src/library/window_layout.rs:503
+#: src/library/album_link.rs:54 src/library/window_layout.rs:503
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Bu albümü eşzamanlamak için bağlı klasöre dosyaları bırakın"
 
-#: src/library/album_link.rs:59 src/library/window_layout/responsive.rs:178
+#: src/library/album_link.rs:58 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
 msgstr "Klasör bağla…"
 
-#: src/library/album_link.rs:95
+#: src/library/album_link.rs:88
 #, fuzzy
 msgid "Device location"
 msgstr "Konum ayarla"
 
-#: src/library/album_link.rs:271
+#: src/library/album_link.rs:264
 msgid "Sync album"
 msgstr "Albümü eşzamanla"
 
-#: src/library/album_link.rs:272
+#: src/library/album_link.rs:265
 msgid "Pick which directions to apply."
 msgstr "Hangi yönlerin uygulanacağını seçin."
 
-#: src/library/album_link.rs:275 src/library/bulk_tags.rs:72
+#: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
 msgid "Apply"
 msgstr "Uygula"
 
-#: src/library/album_link.rs:287
+#: src/library/album_link.rs:280
 #, rust-format
 msgid "Upload {n} item to album"
 msgid_plural "Upload {n} items to album"
 msgstr[0] "Albüme {n} öge yükle"
 msgstr[1] "Albüme {n} öge yükle"
 
-#: src/library/album_link.rs:296
+#: src/library/album_link.rs:289
 #, rust-format
 msgid "Download {n} item to folder"
 msgid_plural "Download {n} items to folder"
 msgstr[0] "Klasöre {n} öge indir"
 msgstr[1] "Klasöre {n} öge indir"
 
-#: src/library/album_link.rs:305
+#: src/library/album_link.rs:298
 #, rust-format
 msgid "Move {n} album item to trash"
 msgid_plural "Move {n} album items to trash"
 msgstr[0] "{n} albüm ögesini çöp kutusuna taşı"
 msgstr[1] "{n} albüm ögesini çöp kutusuna taşı"
 
-#: src/library/album_link.rs:314
+#: src/library/album_link.rs:307
 #, rust-format
 msgid "Move {n} local item to trash"
 msgid_plural "Move {n} local items to trash"
 msgstr[0] "{n} yerel ögeyi çöp kutusuna taşı"
 msgstr[1] "{n} yerel ögeyi çöp kutusuna taşı"
 
-#: src/library/album_link.rs:379
+#: src/library/album_link.rs:372
 #, rust-format
 msgid ""
 "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
@@ -1788,18 +1788,18 @@ msgstr[0] ""
 msgstr[1] ""
 "Zaten eşzamanlanmış. ({n} uzak öge eşleştirilemedi — eksik sağlama toplamı.)"
 
-#: src/library/album_link.rs:386
+#: src/library/album_link.rs:379
 msgid "Already in sync."
 msgstr "Zaten eşzamanlanmış."
 
-#: src/library/album_link.rs:394
+#: src/library/album_link.rs:387
 #, rust-format
 msgid "{n} remote item couldn't be matched (missing checksum)."
 msgid_plural "{n} remote items couldn't be matched (missing checksum)."
 msgstr[0] "{n} uzak öge eşleştirilemedi (eksik sağlama toplamı)."
 msgstr[1] "{n} uzak öge eşleştirilemedi (eksik sağlama toplamı)."
 
-#: src/library/album_link.rs:517
+#: src/library/album_link.rs:510
 #, rust-format
 msgid "Link folder for album '{album_name}'"
 msgstr "'{album_name}' albümü için klasör bağla"
@@ -2046,8 +2046,8 @@ msgid "Group by year"
 msgstr "Yıla göre grupla"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
-#: src/library/places_view.rs:191
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
+#: src/library/places_view.rs:190
 msgid "List view"
 msgstr "Liste görünümü"
 
@@ -2059,7 +2059,7 @@ msgstr "Tümünü genişlet"
 msgid "Collapse all"
 msgstr "Tümünü daralt"
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
 msgid "Grid view"
 msgstr "Izgara görünümü"
 
@@ -2776,7 +2776,7 @@ msgid "Move to Trash"
 msgstr "Çöp Kutusuna Taşı"
 
 #: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:235
-#: src/library/tags_view.rs:244 src/library/workflows_view.rs:267
+#: src/library/tags_view.rs:244 src/library/workflows_view.rs:269
 msgid "Delete…"
 msgstr "Sil…"
 
@@ -3267,15 +3267,15 @@ msgstr "Favorilere ekle (F)"
 msgid "Couldn't update the favorite"
 msgstr "Favori güncellenemedi"
 
-#: src/library/folders_view.rs:71
+#: src/library/folders_view.rs:70
 msgid "Could Not Load Folders"
 msgstr "Klasörler Yüklenemedi"
 
-#: src/library/folders_view.rs:135
+#: src/library/folders_view.rs:134
 msgid "No Folders"
 msgstr "Klasör Yok"
 
-#: src/library/folders_view.rs:136
+#: src/library/folders_view.rs:135
 msgid "Folders appear once Immich has photos from them."
 msgstr "Klasörler, Immich bunlardan fotoğraflar aldığında görünür."
 
@@ -3345,7 +3345,7 @@ msgid "Shared by {owner}"
 msgstr "{owner} tarafından paylaşıldı"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:333 src/settings_window/behavior.rs:127
+#: src/library/window_layout.rs:333 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Bildirimler"
 
@@ -3480,7 +3480,7 @@ msgid "Size"
 msgstr "Boyut"
 
 #: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
-#: src/settings_window/watch_folders/rules_dialog.rs:205
+#: src/settings_window/watch_folders/rules_dialog.rs:219
 msgid "Location"
 msgstr "Konum"
 
@@ -3767,7 +3767,7 @@ msgid "Unknown Person"
 msgstr "Bilinmeyen Kişi"
 
 #: src/library/lightbox/files.rs:25
-#: src/settings_window/watch_folders/rules_dialog.rs:407
+#: src/settings_window/watch_folders/rules_dialog.rs:416
 msgid "Files"
 msgstr "Dosyalar"
 
@@ -3827,7 +3827,7 @@ msgstr "Dosya İndirilemedi"
 msgid "Delete file"
 msgstr "Dosyayı sil"
 
-#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:316
+#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:318
 #, rust-format
 msgid "Delete {name}?"
 msgstr "{name} silinsin mi?"
@@ -4405,12 +4405,12 @@ msgid "Photos in albums shared with you"
 msgstr "Sizinle paylaşılan albümlerdeki fotoğraflar"
 
 #: src/library/map/settings.rs:101 src/library/utilities/controls.rs:108
-#: src/settings_window/behavior.rs:151
+#: src/settings_window/behavior.rs:140
 msgid "From"
 msgstr "Başlangıç"
 
 #: src/library/map/settings.rs:102 src/library/utilities/controls.rs:109
-#: src/settings_window/behavior.rs:152
+#: src/settings_window/behavior.rs:141
 msgid "Until"
 msgstr "Bitiş"
 
@@ -4627,7 +4627,7 @@ msgstr "Sunucu Yönetimi"
 msgid "Offline — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:145
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "Yeniden Dene"
@@ -4637,63 +4637,75 @@ msgstr "Yeniden Dene"
 msgid "Still unable to reach the Immich server"
 msgstr "Immich sunucusuna ulaşılamadı"
 
-#: src/library/offline_ui.rs:141
+#: src/library/offline_ui.rs:143
 msgid "Offline Mode — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:142
+#: src/library/offline_ui.rs:145
+msgid "Offline Mode — disk caching is off"
+msgstr ""
+
+#: src/library/offline_ui.rs:147
 #, fuzzy
 msgid "Go Online"
 msgstr "Çevrim dışı"
 
-#: src/library/offline_ui.rs:144
+#: src/library/offline_ui.rs:150
 msgid "Server unreachable — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:193
+#: src/library/offline_ui.rs:152
+msgid "Server unreachable — disk caching is off"
+msgstr ""
+
+#: src/library/offline_ui.rs:202
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr ""
 
-#: src/library/offline_ui.rs:200
+#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+msgid "Enable Cache Files on Disk in Settings to save albums offline"
+msgstr ""
+
+#: src/library/offline_ui.rs:215
 msgid "Connect to the server to make this album available offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:207
+#: src/library/offline_ui.rs:222
 #, fuzzy, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "{n} dosya yükleniyor…"
 
-#: src/library/offline_ui.rs:222
+#: src/library/offline_ui.rs:237
 #, fuzzy, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "{total} ögeden {done} yükleniyor"
 
-#: src/library/offline_ui.rs:225
+#: src/library/offline_ui.rs:240
 msgid "Downloading for offline use…"
 msgstr ""
 
-#: src/library/offline_ui.rs:226
+#: src/library/offline_ui.rs:241
 msgid "Available offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:227
+#: src/library/offline_ui.rs:242
 #, fuzzy
 msgid "Offline sync incomplete"
 msgstr "Eşzamanlama tamamlandı"
 
-#: src/library/offline_ui.rs:235
+#: src/library/offline_ui.rs:250
 msgid "Unavailable Offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:237
+#: src/library/offline_ui.rs:252
 #, fuzzy
 msgid ""
 "Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr "Albümleri yenilemeden önce Immich sunucusuna yeniden bağlanın."
 
-#: src/library/offline_ui.rs:247 src/library/sharing_view.rs:201
-#: src/library/workflows_view.rs:236 src/library/workflows_view.rs:331
+#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
 msgid ""
@@ -4809,7 +4821,7 @@ msgid "People appear here once Immich has recognized faces in your photos."
 msgstr ""
 "Kişiler, Immich fotoğraflarınızdaki yüzleri tanıdığında burada görünür."
 
-#: src/library/people_view.rs:220 src/library/places_view.rs:286
+#: src/library/people_view.rs:220 src/library/places_view.rs:285
 msgid "No Matches"
 msgstr "Eşleşme Yok"
 
@@ -5024,43 +5036,43 @@ msgstr "Kara Film"
 msgid "Sepia"
 msgstr "Sepya"
 
-#: src/library/places_view.rs:124
+#: src/library/places_view.rs:123
 msgid "Filter places"
 msgstr "Yerleri filtrele"
 
-#: src/library/places_view.rs:128
+#: src/library/places_view.rs:127
 msgid "A – Z"
 msgstr "A – Z"
 
-#: src/library/places_view.rs:128
+#: src/library/places_view.rs:127
 msgid "Z – A"
 msgstr "Z – A"
 
-#: src/library/places_view.rs:131
+#: src/library/places_view.rs:130
 msgid "Sort places"
 msgstr "Yerleri sırala"
 
-#: src/library/places_view.rs:222
+#: src/library/places_view.rs:221
 msgid "Could Not Load Places"
 msgstr "Yerler Yüklenemedi"
 
-#: src/library/places_view.rs:240
+#: src/library/places_view.rs:239
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} yer"
 msgstr[1] "{n} yer"
 
-#: src/library/places_view.rs:281
+#: src/library/places_view.rs:280
 msgid "No Places"
 msgstr "Yer Yok"
 
-#: src/library/places_view.rs:282
+#: src/library/places_view.rs:281
 msgid "Photos with location data appear here grouped by city."
 msgstr ""
 "Konum verisi olan fotoğraflar burada şehre göre gruplanmış olarak görünür."
 
-#: src/library/places_view.rs:287
+#: src/library/places_view.rs:286
 msgid "No places match your filter."
 msgstr "Filtrenizle eşleşen yer yok."
 
@@ -5595,7 +5607,7 @@ msgstr "Paylaşılan Bağlantılar Yüklenemedi"
 msgid "Photos…"
 msgstr "Fotoğraflar…"
 
-#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:260
+#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:262
 msgid "Edit…"
 msgstr "Düzenle…"
 
@@ -6901,7 +6913,7 @@ msgstr "Fotoğrafları seçin, ardından Konum Ekle'ye tıklayın"
 msgid "{size} in all"
 msgstr "Toplamda {size}"
 
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:193
+#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
 msgid "All Files"
 msgstr "Tüm Dosyalar"
 
@@ -7120,7 +7132,7 @@ msgid "Folder rules & upload location"
 msgstr ""
 
 #: src/library/window_layout.rs:516
-#: src/settings_window/watch_folders/rules_dialog.rs:392
+#: src/settings_window/watch_folders/rules_dialog.rs:401
 msgid "Sync"
 msgstr "Eşzamanla"
 
@@ -7189,59 +7201,59 @@ msgstr ""
 msgid "Could Not Load Workflows"
 msgstr "İş Akışları Yüklenemedi"
 
-#: src/library/workflows_view.rs:159
+#: src/library/workflows_view.rs:161
 msgid "No Workflows"
 msgstr "İş Akışı Yok"
 
-#: src/library/workflows_view.rs:161
+#: src/library/workflows_view.rs:163
 msgid "Use + to create a workflow."
 msgstr "İş akışı oluşturmak için + düğmesini kullanın."
 
-#: src/library/workflows_view.rs:183
+#: src/library/workflows_view.rs:185
 #, rust-format
 msgid "{n} step"
 msgid_plural "{n} steps"
 msgstr[0] "{n} adım"
 msgstr[1] "{n} adım"
 
-#: src/library/workflows_view.rs:197 src/library/workflows_view.rs:312
+#: src/library/workflows_view.rs:199 src/library/workflows_view.rs:314
 #: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "Adsız İş Akışı"
 
-#: src/library/workflows_view.rs:214
+#: src/library/workflows_view.rs:216
 msgid "Enable workflow"
 msgstr "İş akışını etkinleştir"
 
-#: src/library/workflows_view.rs:233
+#: src/library/workflows_view.rs:235
 msgid "Could Not Update Workflow"
 msgstr "İş Akışı Güncellenemedi"
 
-#: src/library/workflows_view.rs:253
+#: src/library/workflows_view.rs:255
 msgid "Workflow options"
 msgstr "İş akışı seçenekleri"
 
-#: src/library/workflows_view.rs:263
+#: src/library/workflows_view.rs:265
 msgid "View Logs…"
 msgstr "Günlükleri Görüntüle…"
 
-#: src/library/workflows_view.rs:264
+#: src/library/workflows_view.rs:266
 msgid "Copy Share JSON"
 msgstr "Paylaşım JSON'unu Kopyala"
 
-#: src/library/workflows_view.rs:300
+#: src/library/workflows_view.rs:302
 msgid "Workflow JSON copied"
 msgstr "İş akışı JSON'u kopyalandı"
 
-#: src/library/workflows_view.rs:302
+#: src/library/workflows_view.rs:304
 msgid "Could Not Export Workflow"
 msgstr "İş Akışı Dışa Aktarılamadı"
 
-#: src/library/workflows_view.rs:317
+#: src/library/workflows_view.rs:319
 msgid "This workflow will stop running and be removed."
 msgstr "Bu iş akışı çalışmayı durduracak ve kaldırılacaktır."
 
-#: src/library/workflows_view.rs:329
+#: src/library/workflows_view.rs:331
 msgid "Could Not Delete Workflow"
 msgstr "İş Akışı Silinemedi"
 
@@ -7494,162 +7506,151 @@ msgstr "Açık Tema"
 msgid "Dark Theme"
 msgstr "Koyu Tema"
 
-#: src/settings_window/apply.rs:198
+#: src/settings_window/apply.rs:183
 msgid "Secrets Stored in Files"
 msgstr "Gizli Bilgiler Dosyalarda Saklandı"
 
-#: src/settings_window/apply.rs:202
+#: src/settings_window/apply.rs:187
 msgid "API Key Stored in a File"
 msgstr "API Anahtarı Bir Dosyada Saklandı"
 
-#: src/settings_window/apply.rs:206
+#: src/settings_window/apply.rs:191
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "Özel Proxy Başlıkları Bir Dosyada Saklandı"
 
-#: src/settings_window/apply.rs:214
+#: src/settings_window/apply.rs:199
 msgid "Settings Saved"
 msgstr "Ayarlar Kaydedildi"
 
-#: src/settings_window/apply.rs:215
+#: src/settings_window/apply.rs:200
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick güncellenen ayarları başarıyla kaydetti."
 
-#: src/settings_window/apply.rs:251
+#: src/settings_window/apply.rs:236
 msgid "Startup Permission Needed"
 msgstr "Başlangıç İzni Gerekiyor"
 
-#: src/settings_window/apply.rs:252
+#: src/settings_window/apply.rs:237
 msgid "Mimick was not allowed to start automatically at login."
 msgstr "Mimick'in oturum açılışında kendiliğinden başlamasına izin verilmedi."
 
-#: src/settings_window/apply.rs:254
+#: src/settings_window/apply.rs:239
 msgid "Could Not Update Startup Setting"
 msgstr "Başlangıç Ayarı Güncellenemedi"
 
-#: src/settings_window/apply.rs:289
+#: src/settings_window/apply.rs:274
 msgid "Could Not Save Settings"
 msgstr "Ayarlar Kaydedilemedi"
 
-#: src/settings_window/apply.rs:290
+#: src/settings_window/apply.rs:275
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick güncellenen yapılandırmayı diske yazamadı."
 
-#: src/settings_window/apply.rs:322
+#: src/settings_window/apply.rs:307
 msgid "Could Not Save API Key"
 msgstr "API Anahtarı Kaydedilemedi"
 
-#: src/settings_window/apply.rs:341
+#: src/settings_window/apply.rs:326
 msgid "Could Not Save Custom Headers"
 msgstr "Özel Başlıklar Kaydedilemedi"
 
-#: src/settings_window/behavior.rs:56
+#: src/settings_window/behavior.rs:53
 msgid "Uploads"
 msgstr "Yüklemeler"
 
-#: src/settings_window/behavior.rs:57
+#: src/settings_window/behavior.rs:54
 msgid "How and when your watched folders are backed up."
 msgstr "İzlenen klasörlerinizin nasıl ve ne zaman yedekleneceği."
 
-#: src/settings_window/behavior.rs:62
+#: src/settings_window/behavior.rs:59
 msgid "Parallel Uploads"
 msgstr "Paralel Yüklemeler"
 
-#: src/settings_window/behavior.rs:63
+#: src/settings_window/behavior.rs:60
 msgid "Higher is faster but uses more bandwidth."
 msgstr ""
 "Daha yüksek değer daha hızlıdır ancak daha çok bant genişliği kullanır."
 
-#: src/settings_window/behavior.rs:68
-#: src/settings_window/watch_folders/rules_dialog.rs:467
+#: src/settings_window/behavior.rs:65
+#: src/settings_window/watch_folders/rules_dialog.rs:476
 msgid "Upload XMP Sidecars"
 msgstr "XMP Sepet Dosyalarını Yükle"
 
-#: src/settings_window/behavior.rs:69
-#: src/settings_window/watch_folders/rules_dialog.rs:468
+#: src/settings_window/behavior.rs:66
+#: src/settings_window/watch_folders/rules_dialog.rs:477
 msgid "Send .xmp edit files along with their photos."
 msgstr ".xmp düzenleme dosyalarını fotoğraflarıyla birlikte gönderin."
 
-#: src/settings_window/behavior.rs:73
-#, fuzzy
-msgid "Auto-tag Upload Location"
-msgstr "Konum Ekle"
-
-#: src/settings_window/behavior.rs:75
-msgid ""
-"Tag manual uploads with this device's location, and enable per-folder "
-"location rules."
-msgstr ""
-
-#: src/settings_window/behavior.rs:81
+#: src/settings_window/behavior.rs:71
 msgid "Pause on Metered Networks"
 msgstr "Tarifeli Ağlarda Duraklat"
 
-#: src/settings_window/behavior.rs:82
+#: src/settings_window/behavior.rs:72
 msgid "Wait for an unmetered connection, such as home Wi-Fi."
 msgstr "Ev Wi-Fi ağı gibi tarifesiz bir bağlantı bekleyin."
 
-#: src/settings_window/behavior.rs:86
+#: src/settings_window/behavior.rs:76
 msgid "Pause on Battery"
 msgstr "Pildeyken Duraklat"
 
-#: src/settings_window/behavior.rs:87
+#: src/settings_window/behavior.rs:77
 msgid "Wait until the computer is plugged in."
 msgstr "Bilgisayar prize takılana kadar bekleyin."
 
-#: src/settings_window/behavior.rs:112
+#: src/settings_window/behavior.rs:101
 msgid "App"
 msgstr "Uygulama"
 
-#: src/settings_window/behavior.rs:117
+#: src/settings_window/behavior.rs:106
 msgid "Run on Startup"
 msgstr "Başlangıçta Çalıştır"
 
-#: src/settings_window/behavior.rs:118
+#: src/settings_window/behavior.rs:107
 msgid "Start Mimick when you log in."
 msgstr "Oturum açtığınızda Mimick'i başlatın."
 
-#: src/settings_window/behavior.rs:122
+#: src/settings_window/behavior.rs:111
 msgid "Background Sync"
 msgstr "Arka Planda Eşzamanlama"
 
-#: src/settings_window/behavior.rs:123
+#: src/settings_window/behavior.rs:112
 msgid "Keep watching folders after you close this window."
 msgstr "Bu pencereyi kapattıktan sonra klasörleri izlemeyi sürdürün."
 
-#: src/settings_window/behavior.rs:128
+#: src/settings_window/behavior.rs:117
 msgid "Tell me when uploads finish or something goes wrong."
 msgstr "Yüklemeler bittiğinde veya bir sorun çıktığında bana haber ver."
 
-#: src/settings_window/behavior.rs:132
+#: src/settings_window/behavior.rs:121
 msgid "Library View"
 msgstr "Kitaplık Görünümü"
 
-#: src/settings_window/behavior.rs:133
+#: src/settings_window/behavior.rs:122
 msgid "The tray menu updates after a restart."
 msgstr "Sistem tepsisi menüsü yeniden başlatmanın ardından güncellenir."
 
-#: src/settings_window/behavior.rs:148
+#: src/settings_window/behavior.rs:137
 msgid "Quiet Hours"
 msgstr "Sessiz Saatler"
 
-#: src/settings_window/behavior.rs:149
+#: src/settings_window/behavior.rs:138
 msgid "Don't upload during these hours each day."
 msgstr "Her gün bu saatler arasında yükleme yapmayın."
 
-#: src/settings_window/behavior.rs:194
+#: src/settings_window/behavior.rs:183
 msgid "Changed in the Last 7 Days"
 msgstr "Son 7 Günde Değiştirilenler"
 
-#: src/settings_window/behavior.rs:195
+#: src/settings_window/behavior.rs:184
 msgid "New Files Only"
 msgstr "Yalnızca Yeni Dosyalar"
 
-#: src/settings_window/behavior.rs:201
-#: src/settings_window/watch_folders/rules_dialog.rs:347
+#: src/settings_window/behavior.rs:190
+#: src/settings_window/watch_folders/rules_dialog.rs:356
 msgid "When Mimick Starts, Check"
 msgstr "Mimick Başladığında Denetle"
 
-#: src/settings_window/behavior.rs:202
+#: src/settings_window/behavior.rs:191
 msgid "Folders can choose their own in Folder Rules."
 msgstr "Klasörler Klasör Kuralları altında kendi seçimlerini yapabilir."
 
@@ -7734,11 +7735,11 @@ msgstr "LAN URL'si"
 msgid "WAN URL"
 msgstr "WAN URL'si"
 
-#: src/settings_window/form.rs:135
+#: src/settings_window/form.rs:134
 msgid "Invalid Internal URL"
 msgstr "Geçersiz Dahili URL"
 
-#: src/settings_window/form.rs:140
+#: src/settings_window/form.rs:139
 msgid "Invalid External URL"
 msgstr "Geçersiz Harici URL"
 
@@ -8173,132 +8174,126 @@ msgid "Edit folder rules"
 msgstr "Klasör kurallarını düzenle"
 
 #: src/settings_window/watch_folders/rules_dialog.rs:39
-#: src/settings_window/watch_folders/rules_dialog.rs:95
+#: src/settings_window/watch_folders/rules_dialog.rs:108
 msgid "Folder Rules"
 msgstr "Klasör Kuralları"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:169
+#: src/settings_window/watch_folders/rules_dialog.rs:182
 #, fuzzy
 msgid "Upload Location"
 msgstr "Konum Ekle"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:172
+#: src/settings_window/watch_folders/rules_dialog.rs:185
 #, fuzzy
 msgid "Disabled"
 msgstr "Etkin"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:173
+#: src/settings_window/watch_folders/rules_dialog.rs:186
 #, fuzzy
 msgid "Current Device Location"
 msgstr "Konum Ayarla"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:174
-#: src/settings_window/watch_folders/rules_dialog.rs:183
+#: src/settings_window/watch_folders/rules_dialog.rs:187
+#: src/settings_window/watch_folders/rules_dialog.rs:196
 #, fuzzy
 msgid "Specific Location"
 msgstr "Konum Ayarla"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:179
+#: src/settings_window/watch_folders/rules_dialog.rs:192
 #, fuzzy
 msgid "Choose…"
 msgstr "Kişi Seç…"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:189
+#: src/settings_window/watch_folders/rules_dialog.rs:202
 #, fuzzy
 msgid "Overwrite Existing Location"
 msgstr "Eksik Konum"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:190
+#: src/settings_window/watch_folders/rules_dialog.rs:203
 msgid "Replace GPS coordinates even when a photo already has a location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:208
-msgid ""
-"Turn on Auto-tag Upload Location in Settings → Uploads for this rule to take "
-"effect."
-msgstr ""
-
-#: src/settings_window/watch_folders/rules_dialog.rs:325
+#: src/settings_window/watch_folders/rules_dialog.rs:334
 msgid "Uploads new photos and downloads new album photos."
 msgstr "Yeni fotoğrafları yükler ve yeni albüm fotoğraflarını indirir."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:337
+#: src/settings_window/watch_folders/rules_dialog.rs:346
 msgid "Sync Method"
 msgstr "Eşzamanlama Yöntemi"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:340
+#: src/settings_window/watch_folders/rules_dialog.rs:349
 msgid "Full Sync"
 msgstr "Tam Eşzamanlama"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:341
+#: src/settings_window/watch_folders/rules_dialog.rs:350
 msgid "Upload Only"
 msgstr "Yalnızca Yükle"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:342
+#: src/settings_window/watch_folders/rules_dialog.rs:351
 msgid "Download Only"
 msgstr "Yalnızca İndir"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:348
+#: src/settings_window/watch_folders/rules_dialog.rs:357
 msgid "Which files in this folder are checked at startup."
 msgstr "Başlangıçta bu klasördeki hangi dosyaların denetleneceği."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:374
+#: src/settings_window/watch_folders/rules_dialog.rs:383
 msgid "Library uploads can only upload from this folder."
 msgstr "Kitaplık yüklemeleri yalnızca bu klasörden yükleme yapabilir."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:378
+#: src/settings_window/watch_folders/rules_dialog.rs:387
 msgid "Not available for library uploads."
 msgstr "Kitaplık yüklemeleri için kullanılamaz."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:400
+#: src/settings_window/watch_folders/rules_dialog.rs:409
 msgid "Deletions"
 msgstr "Silmeler"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:443
+#: src/settings_window/watch_folders/rules_dialog.rs:452
 msgid "Delete from Immich Too"
 msgstr "Immich'ten de Sil"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:444
+#: src/settings_window/watch_folders/rules_dialog.rs:453
 msgid "Moves the Immich copy to the Immich trash."
 msgstr "Immich kopyasını Immich çöp kutusuna taşır."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:450
+#: src/settings_window/watch_folders/rules_dialog.rs:459
 msgid "Delete from This Folder Too"
 msgstr "Bu Klasörden de Sil"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:451
+#: src/settings_window/watch_folders/rules_dialog.rs:460
 msgid "Waiting on a Flatpak trash portal fix."
 msgstr "Flatpak çöp portalı düzeltmesi bekleniyor."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:461
+#: src/settings_window/watch_folders/rules_dialog.rs:470
 msgid "Skip Hidden Files"
 msgstr "Gizli Dosyaları Atla"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:462
+#: src/settings_window/watch_folders/rules_dialog.rs:471
 msgid "Names starting with a dot, like .thumbnails"
 msgstr ".thumbnails gibi nokta ile başlayan adlar"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:484
+#: src/settings_window/watch_folders/rules_dialog.rs:493
 msgid "Largest File in MB (empty for no limit)"
 msgstr "MB cinsinden En Büyük Dosya (sınırsız için boş bırakın)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:488
+#: src/settings_window/watch_folders/rules_dialog.rs:497
 msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
 msgstr "Yalnızca Bu Türler, örn. jpg, png, mp4 (tümü için boş bırakın)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:557
+#: src/settings_window/watch_folders/rules_dialog.rs:566
 msgid "Tag newly added files with this device's location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:558
+#: src/settings_window/watch_folders/rules_dialog.rs:567
 msgid "Tag uploads from this folder with a chosen location."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:559
+#: src/settings_window/watch_folders/rules_dialog.rs:568
 msgid "Do not automatically tag location for this folder."
 msgstr ""
 
-#: src/settings_window/watch_folders/rules_dialog.rs:566
+#: src/settings_window/watch_folders/rules_dialog.rs:575
 #, fuzzy
 msgid "Choose a location on the map"
 msgstr "Fotoğraf için tüm eylemleri göster veya gizle"
@@ -8431,27 +8426,31 @@ msgstr "Klasör Ekle…"
 msgid "Select Watch Folder"
 msgstr "İzlenecek Klasörü Seçin"
 
-#: src/settings_window/wiring/library_wiring.rs:83
+#: src/settings_window/wiring/library_wiring.rs:69
+msgid "Turn on Cache Files on Disk to save albums offline"
+msgstr ""
+
+#: src/settings_window/wiring/library_wiring.rs:86
 #, fuzzy
 msgid "Clear Offline Albums?"
 msgstr "Albümde ara"
 
-#: src/settings_window/wiring/library_wiring.rs:85
+#: src/settings_window/wiring/library_wiring.rs:88
 msgid ""
 "Removes all locally saved offline album copies from cache storage. Your "
 "photos on Immich are not affected."
 msgstr ""
 
-#: src/settings_window/wiring/library_wiring.rs:105
+#: src/settings_window/wiring/library_wiring.rs:108
 #, fuzzy
 msgid "Could Not Clear Offline Albums"
 msgstr "Albüm Oluşturulamadı"
 
-#: src/settings_window/wiring/library_wiring.rs:147
+#: src/settings_window/wiring/library_wiring.rs:150
 msgid "Could Not Clear Cache"
 msgstr "Önbellek Temizlenemedi"
 
-#: src/startup_scan/enumeration.rs:160
+#: src/startup_scan/enumeration.rs:154
 msgid "Permission lost or folder missing"
 msgstr "İzin kaybedildi veya klasör eksik"
 
@@ -8622,6 +8621,10 @@ msgstr "Ayarlar - Sunucu bağlantısı ve izlenen klasörler"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Eşzamanlama durumu panosu içeren Durum sayfası"
+
+#, fuzzy
+#~ msgid "Auto-tag Upload Location"
+#~ msgstr "Konum Ekle"
 
 #~ msgid "Free the space now. Thumbnails reload as you browse."
 #~ msgstr ""

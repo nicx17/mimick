@@ -26,6 +26,14 @@ pub fn offline_root() -> Option<PathBuf> {
     crate::profile::cache_dir().map(|dir| dir.join("offline"))
 }
 
+/// Offline directory when disk caching is enabled; `None` in cacheless mode.
+pub fn active_offline_root() -> Option<PathBuf> {
+    if !crate::cache_manager::is_enabled() {
+        return None;
+    }
+    offline_root()
+}
+
 pub fn album_manifest_path(root: &Path, album_id: &str) -> PathBuf {
     root.join("albums")
         .join(format!("{}.json", sanitize_id(album_id)))

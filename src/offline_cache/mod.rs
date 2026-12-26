@@ -198,8 +198,11 @@ impl OfflineManager {
             .map_err(|err| err.to_string())?
     }
 
-    /// Trigger incremental background refresh for all pinned albums when online.
+    /// Trigger incremental background refresh for all pinned albums when online and caching is on.
     pub fn trigger_background_refresh(&self, ctx: Arc<AppContext>) {
+        if !crate::cache_manager::is_enabled() {
+            return;
+        }
         tokio::spawn(sync::sync_all_pinned_albums(ctx));
     }
 
@@ -210,7 +213,7 @@ impl OfflineManager {
         size: ThumbnailSize,
         edited: bool,
     ) -> Option<PathBuf> {
-        let root = pinned::offline_root()?;
+        let root = pinned::active_offline_root()?;
         let exact = pinned::thumb_path(&root, asset_id, size, edited);
         if exact.exists() {
             return Some(exact);
@@ -231,20 +234,20 @@ impl OfflineManager {
         filename: &str,
         edited: bool,
     ) -> Option<PathBuf> {
-        let root = pinned::offline_root()?;
+        let root = pinned::active_offline_root()?;
         let path = pinned::original_path(&root, asset_id, filename, edited);
         path.exists().then_some(path)
     }
 
     /// Lookup a downloaded video from the pinned offline store.
     pub fn pinned_video_path(&self, asset_id: &str, filename: &str) -> Option<PathBuf> {
-        let root = pinned::offline_root()?;
+        let root = pinned::active_offline_root()?;
         let path = pinned::video_path(&root, asset_id, filename);
         path.exists().then_some(path)
     }
 
     pub async fn load_pinned_manifest(&self, album_id: &str) -> Option<PinnedAlbumManifest> {
-        let root = pinned::offline_root()?;
+        let root = pinned::active_offline_root()?;
         let id = album_id.to_string();
         tokio::task::spawn_blocking(move || pinned::load_manifest(&root, &id))
             .await
@@ -253,7 +256,7 @@ impl OfflineManager {
     }
 
     pub async fn load_all_pinned_albums(&self) -> Vec<LibraryAlbum> {
-        let Some(root) = pinned::offline_root() else {
+        let Some(root) = pinned::active_offline_root() else {
             return Vec::new();
         };
         tokio::task::spawn_blocking(move || {
@@ -267,7 +270,7 @@ impl OfflineManager {
     }
 
     pub async fn load_cached_details(&self, asset_id: &str) -> Option<AssetDetails> {
-        if let Some(root) = pinned::offline_root() {
+        if let Some(root) = pinned::active_offline_root() {
             let id = asset_id.to_string();
             let from_pinned = tokio::task::spawn_blocking(move || pinned::load_details(&root, &id))
                 .await

@@ -69,7 +69,6 @@ settings_form! {
     catchup_row: adw::ComboRow,
     concurrency_row: adw::SpinRow,
     xmp_sidecar_row: adw::SwitchRow,
-    auto_location_row: adw::SwitchRow,
     quiet_hours_row: adw::SwitchRow,
     quiet_start_row: adw::SpinRow,
     quiet_end_row: adw::SpinRow,
@@ -159,7 +158,6 @@ pub(super) struct SettingsValues {
     pub quiet_hours_start: Option<u8>,
     pub quiet_hours_end: Option<u8>,
     pub upload_xmp_sidecars: bool,
-    pub auto_tag_upload_location: bool,
     pub grid_border_width: f32,
     pub grid_border_color: String,
     pub catchup_mode: StartupCatchupMode,
@@ -193,7 +191,6 @@ pub(super) fn apply_to_config(
     data.quiet_hours_start = values.quiet_hours_start;
     data.quiet_hours_end = values.quiet_hours_end;
     data.upload_xmp_sidecars = values.upload_xmp_sidecars;
-    data.auto_tag_upload_location = values.auto_tag_upload_location;
     data.grid_border_width = values.grid_border_width;
     data.grid_border_color = values.grid_border_color.clone();
 }
@@ -223,7 +220,6 @@ impl SettingsForm {
             catchup_row: behavior.catchup_row.clone(),
             concurrency_row: behavior.concurrency_row.clone(),
             xmp_sidecar_row: behavior.xmp_sidecar_row.clone(),
-            auto_location_row: behavior.auto_location_row.clone(),
             quiet_hours_row: behavior.quiet_hours_row.clone(),
             quiet_start_row: behavior.quiet_start_row.clone(),
             quiet_end_row: behavior.quiet_end_row.clone(),
@@ -266,7 +262,6 @@ impl SettingsForm {
             quiet_hours_start: quiet_hours_enabled.then(|| self.quiet_start_row.value() as u8),
             quiet_hours_end: quiet_hours_enabled.then(|| self.quiet_end_row.value() as u8),
             upload_xmp_sidecars: self.xmp_sidecar_row.is_active(),
-            auto_tag_upload_location: self.auto_location_row.is_active(),
             grid_border_width: self.border_width_row.value() as f32,
             grid_border_color: self.border_color_btn.rgba().to_string(),
             catchup_mode: catchup_from_index(self.catchup_row.selected()),
@@ -306,8 +301,6 @@ impl SettingsForm {
         self.concurrency_row
             .set_value(data.upload_concurrency as f64);
         self.xmp_sidecar_row.set_active(data.upload_xmp_sidecars);
-        self.auto_location_row
-            .set_active(data.auto_tag_upload_location);
         self.border_width_row
             .set_value(data.grid_border_width as f64);
         if let Ok(color) = data.grid_border_color.parse::<gdk4::RGBA>() {
@@ -355,7 +348,6 @@ mod tests {
             quiet_hours_start: Some(22),
             quiet_hours_end: Some(7),
             upload_xmp_sidecars: true,
-            auto_tag_upload_location: true,
             grid_border_width: 2.5,
             grid_border_color: "rgb(1,2,3)".into(),
             catchup_mode: StartupCatchupMode::RecentOnly,
@@ -388,7 +380,6 @@ mod tests {
         assert_eq!(data.cache_disk_cap_mb, 512);
         assert_eq!(data.upload_concurrency, 4);
         assert_eq!(data.quiet_hours_start, Some(22));
-        assert!(data.auto_tag_upload_location);
         assert_eq!(data.startup_catchup_mode, StartupCatchupMode::RecentOnly);
         assert_eq!(data.grid_border_color, "rgb(1,2,3)");
     }

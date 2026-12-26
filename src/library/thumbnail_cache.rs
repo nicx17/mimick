@@ -469,7 +469,7 @@ impl ThumbnailCache {
 
 /// Construct a cache key string for remote assets; edited renders get their own `-edited` keys.
 fn pinned_offline_thumb(asset_id: &str, size: ThumbnailSize, edited: bool) -> Option<PathBuf> {
-    let root = crate::offline_cache::pinned::offline_root()?;
+    let root = crate::offline_cache::pinned::active_offline_root()?;
     let exact = crate::offline_cache::pinned::thumb_path(&root, asset_id, size, edited);
     if exact.exists() {
         return Some(exact);

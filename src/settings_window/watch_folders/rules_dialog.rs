@@ -56,13 +56,12 @@ pub(crate) fn show_folder_rules_dialog(
 ) {
     let (dialog, content) = rules_dialog_shell(parent, &target.folder_path);
     let current = target.rules.borrow().clone();
-    let global_location_enabled = target.ctx.config.read().data.auto_tag_upload_location;
     let form = RulesForm::new(
         &current,
         target.fallback_catchup_mode.clone(),
         target.uploads_to_library.get(),
     );
-    form.append_to(&content, global_location_enabled);
+    form.append_to(&content);
 
     let (cancel_btn, save_btn) = append_save_cancel(&content);
     form.location
@@ -72,17 +71,31 @@ pub(crate) fn show_folder_rules_dialog(
         dialog,
         move |_| dialog.close()
     ));
+    let parent_win = parent.as_ref().clone();
     save_btn.connect_clicked(clone!(
         #[weak]
         dialog,
         move |_| {
             let updated = form.rules(&target.rules.borrow());
+            let enable_device = updated.location_mode == FolderLocationMode::Device;
             *target.rules.borrow_mut() = updated;
             (target.on_changed)();
             dialog.close();
+            if enable_device {
+                prime_device_location(&parent_win, target.ctx.clone());
+            }
         }
     ));
     dialog.present();
+}
+
+fn prime_device_location(window: &gtk::Window, ctx: Arc<AppContext>) {
+    let window = window.clone();
+    glib::MainContext::default().spawn_local(async move {
+        if let Err(err) = ctx.location_provider.prime_with_window(&window).await {
+            log::info!("Device location permission not primed: {}", err);
+        }
+    });
 }
 
 fn rules_dialog_shell(
@@ -201,14 +214,10 @@ impl LocationRows {
         }
     }
 
-    fn append_to(&self, content: &Box, global_enabled: bool) {
-        let mut builder = adw::PreferencesGroup::builder().title(gettext("Location"));
-        if !global_enabled {
-            builder = builder.description(gettext(
-                "Turn on Auto-tag Upload Location in Settings → Uploads for this rule to take effect.",
-            ));
-        }
-        let group = builder.build();
+    fn append_to(&self, content: &Box) {
+        let group = adw::PreferencesGroup::builder()
+            .title(gettext("Location"))
+            .build();
         group.add(&self.mode);
         group.add(&self.fixed_row);
         group.add(&self.overwrite);
@@ -380,7 +389,7 @@ impl RulesForm {
         self.delete_folder_to_album.set_sensitive(false);
     }
 
-    fn append_to(&self, content: &Box, global_location_enabled: bool) {
+    fn append_to(&self, content: &Box) {
         let section = |title: &str, rows: &[&gtk::Widget]| {
             let group = adw::PreferencesGroup::builder().title(title).build();
             for row in rows {
@@ -395,7 +404,7 @@ impl RulesForm {
                 self.startup_scan.upcast_ref(),
             ],
         );
-        self.location.append_to(content, global_location_enabled);
+        self.location.append_to(content);
         section(
             &gettext("Deletions"),
             &[

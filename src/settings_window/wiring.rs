@@ -317,7 +317,6 @@ pub(super) fn connect_auto_apply(form: &SettingsForm, auto_apply: Rc<dyn Fn()>) 
         &form.quiet_hours_row,
         &form.background_sync_row,
         &form.xmp_sidecar_row,
-        &form.auto_location_row,
     ];
     for row in switches {
         let apply = auto_apply.clone();

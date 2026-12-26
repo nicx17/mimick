@@ -269,7 +269,10 @@ fn now_secs() -> u64 {
 
 /// Incremental refresh for all pinned albums when online (skips on metered/battery if paused).
 pub(super) async fn sync_all_pinned_albums(ctx: Arc<AppContext>) {
-    if ctx.offline.is_offline() || !should_auto_sync_pinned(&ctx) {
+    if ctx.offline.is_offline()
+        || !crate::cache_manager::is_enabled()
+        || !should_auto_sync_pinned(&ctx)
+    {
         return;
     }
     let manifests = tokio::task::spawn_blocking(|| {

@@ -23,7 +23,6 @@ pub(super) fn enumerate_candidates(
     last_sync: f64,
     shared_state: &Arc<Mutex<AppState>>,
     global_xmp_enabled: bool,
-    global_location_enabled: bool,
 ) -> (Vec<ScanCandidate>, HashSet<String>, usize, usize) {
     let tally = ScanTally::default();
 
@@ -36,7 +35,6 @@ pub(super) fn enumerate_candidates(
                 last_sync,
                 shared_state,
                 global_xmp_enabled,
-                global_location_enabled,
                 &tally,
             )
         })
@@ -64,7 +62,6 @@ fn enumerate_entry_candidates(
     last_sync: f64,
     shared_state: &Arc<Mutex<AppState>>,
     global_xmp_enabled: bool,
-    global_location_enabled: bool,
     tally: &ScanTally,
 ) -> Vec<ScanCandidate> {
     if entry.sync_method() == FolderSyncMethod::DownloadOnly {
@@ -85,7 +82,7 @@ fn enumerate_entry_candidates(
         catchup_mode: &catchup_mode,
         last_sync,
         sidecar_enabled: rules.xmp_sidecar_enabled(global_xmp_enabled),
-        fixed_location: fixed_location_for_rules(&rules, global_location_enabled),
+        fixed_location: fixed_location_for_rules(&rules),
         tally,
     };
 
@@ -98,11 +95,8 @@ fn enumerate_entry_candidates(
     candidates
 }
 
-fn fixed_location_for_rules(
-    rules: &crate::config::FolderRules,
-    global_location_enabled: bool,
-) -> Option<UploadLocation> {
-    match rules.resolve_location(global_location_enabled, false) {
+fn fixed_location_for_rules(rules: &crate::config::FolderRules) -> Option<UploadLocation> {
+    match rules.resolve_location(false) {
         ResolvedFolderLocation::Fixed {
             latitude,
             longitude,

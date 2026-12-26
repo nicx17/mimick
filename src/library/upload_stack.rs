@@ -175,7 +175,6 @@ async fn upload_one(ctx: &crate::app_context::AppContext, path: &Path) -> Option
     }
     let sidecar = crate::sidecar::find_sidecar(path);
     let sidecar = sidecar.as_deref().and_then(Path::to_str);
-    let upload_location = crate::upload_location::resolve_for_manual_upload(ctx, path, None).await;
-    api.upload_asset(&path_str, &checksum, sidecar, upload_location, None)
+    api.upload_asset(&path_str, &checksum, sidecar, None, None)
         .await
 }

@@ -137,11 +137,20 @@ fn apply_snapshot(
     }
     let banner = &ui.controls.offline_banner;
     banner.set_revealed(snap.is_offline());
+    let cache_on = crate::cache_manager::is_enabled();
     if snap.manual {
-        banner.set_title(&gettext("Offline Mode — showing cached library"));
+        banner.set_title(&if cache_on {
+            gettext("Offline Mode — showing cached library")
+        } else {
+            gettext("Offline Mode — disk caching is off")
+        });
         banner.set_button_label(Some(&gettext("Go Online")));
     } else if snap.auto_offline {
-        banner.set_title(&gettext("Server unreachable — showing cached library"));
+        banner.set_title(&if cache_on {
+            gettext("Server unreachable — showing cached library")
+        } else {
+            gettext("Server unreachable — disk caching is off")
+        });
         banner.set_button_label(Some(&gettext("Retry")));
     }
     apply_offline_sensitivity(ui, snap.is_offline());
@@ -192,6 +201,12 @@ pub(super) fn toggle_album_offline(ui: &Rc<LibraryWindowUi>, album: LibraryAlbum
         ui.toasts.add_toast(adw::Toast::new(&fill(
             gettext("Removed offline copy of '{name}'"),
             &[("name", &album.album_name)],
+        )));
+        return;
+    }
+    if !crate::cache_manager::is_enabled() {
+        ui.toasts.add_toast(adw::Toast::new(&gettext(
+            "Enable Cache Files on Disk in Settings to save albums offline",
         )));
         return;
     }
@@ -258,6 +273,12 @@ pub(super) fn show_page_load_error(
     err: &str,
     permission: Option<&str>,
 ) {
+    if !crate::cache_manager::is_enabled() {
+        ui.toasts.add_toast(adw::Toast::new(&gettext(
+            "Enable Cache Files on Disk in Settings to save albums offline",
+        )));
+        return;
+    }
     if ui.ctx.offline.is_offline() {
         return;
     }

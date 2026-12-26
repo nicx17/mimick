@@ -159,44 +159,24 @@ pub async fn resolve_for_watch_file(
     rules: &FolderRules,
     allow_device: bool,
 ) -> Option<UploadLocation> {
-    let global_enabled = ctx.config.read().data.auto_tag_upload_location;
-    let resolved = rules.resolve_location(global_enabled, allow_device);
+    let resolved = rules.resolve_location(allow_device);
     resolve_policy(ctx, path, resolved).await
 }
 
-/// Resolve the upload location for a manual upload (Upload button, drag-drop, staging, stack).
+/// Resolve the upload location for a manual upload into an album.
 ///
-/// If uploading into an album that has a linked watch folder configured with a fixed location,
-/// that linked folder's fixed location is used; otherwise the device's current location is used
-/// (when the global auto-tag toggle is enabled).
+/// Applies the location rule configured on the album's linked watch folder, if any.
 pub async fn resolve_for_manual_upload(
     ctx: &AppContext,
     path: &Path,
     album: Option<&(String, String)>,
 ) -> Option<UploadLocation> {
-    let global_enabled = ctx.config.read().data.auto_tag_upload_location;
-    if !global_enabled {
-        return None;
-    }
-    let linked_fixed = album.and_then(|(id, name)| {
+    let (id, name) = album?;
+    let policy = {
         let entries = ctx.live_watch_paths.lock();
         let entry = watch_entry_for_album_target(id, name, &entries)?;
-        match entry.rules().resolve_location(true, false) {
-            ResolvedFolderLocation::Fixed {
-                latitude,
-                longitude,
-                overwrite_existing,
-            } => Some(ResolvedFolderLocation::Fixed {
-                latitude,
-                longitude,
-                overwrite_existing,
-            }),
-            _ => None,
-        }
-    });
-    let policy = linked_fixed.unwrap_or(ResolvedFolderLocation::Device {
-        overwrite_existing: false,
-    });
+        entry.rules().resolve_location(true)
+    };
     resolve_policy(ctx, path, policy).await
 }
 
