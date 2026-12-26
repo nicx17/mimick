@@ -49,18 +49,16 @@ pub(super) async fn stream_to_file(
     progress: Option<&TransferProgressCallback>,
 ) -> Result<(), String> {
     let partial = partial_download_path(output_path);
-    match write_stream_chunks(resp, &partial, progress).await {
+    let result = match write_stream_chunks(resp, &partial, progress).await {
         Ok(()) => tokio::fs::rename(&partial, output_path)
             .await
-            .map_err(|err| {
-                let _ = std::fs::remove_file(&partial);
-                err.to_string()
-            }),
-        Err(err) => {
-            let _ = tokio::fs::remove_file(&partial).await;
-            Err(err)
-        }
+            .map_err(|err| err.to_string()),
+        Err(err) => Err(err),
+    };
+    if result.is_err() {
+        let _ = tokio::fs::remove_file(&partial).await;
     }
+    result
 }
 
 async fn write_stream_chunks(
