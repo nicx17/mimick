@@ -168,7 +168,7 @@ pub(super) const FIXED_ROWS: [FixedRow; 22] = [
     ),
     fixed_row(
         gettext_noop("Server Management"),
-        gettext_noop("Storage, queues, libraries, backups, and users"),
+        gettext_noop("Storage, status, and background queues"),
         "network-server-symbolic",
         "server-admin",
     ),

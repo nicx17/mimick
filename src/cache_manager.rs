@@ -1,7 +1,54 @@
 //! Unified prune + clear over every on-disk cache subdirectory.
 
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::SystemTime;
+
+static DISK_CACHE_ENABLED: AtomicBool = AtomicBool::new(true);
+static EPHEMERAL_DIR: parking_lot::Mutex<Option<tempfile::TempDir>> = parking_lot::Mutex::new(None);
+
+pub fn set_enabled(enabled: bool) {
+    DISK_CACHE_ENABLED.store(enabled, Ordering::Relaxed);
+}
+
+pub fn is_enabled() -> bool {
+    DISK_CACHE_ENABLED.load(Ordering::Relaxed)
+}
+
+fn ephemeral_root() -> Option<PathBuf> {
+    let mut slot = EPHEMERAL_DIR.lock();
+    if let Some(dir) = slot.as_ref() {
+        return Some(dir.path().to_path_buf());
+    }
+    let prefix = format!("{}-ephemeral-", crate::profile::dir_segment());
+    let created = match dirs::runtime_dir() {
+        Some(rt) => tempfile::Builder::new().prefix(&prefix).tempdir_in(rt),
+        None => tempfile::Builder::new().prefix(&prefix).tempdir(),
+    }
+    .ok()?;
+    let path = created.path().to_path_buf();
+    *slot = Some(created);
+    Some(path)
+}
+
+/// Directory for OS handoff files (`video`, `open-in`, `drag_export`).
+/// Uses the persistent cache when enabled, or a secure random temp folder purged on exit.
+pub fn handoff_dir(subdir: &str) -> Option<PathBuf> {
+    handoff_dir_for(is_enabled(), subdir)
+}
+
+fn handoff_dir_for(enabled: bool, subdir: &str) -> Option<PathBuf> {
+    if enabled {
+        crate::profile::cache_dir().map(|dir| dir.join(subdir))
+    } else {
+        ephemeral_root().map(|root| root.join(subdir))
+    }
+}
+
+/// Remove ephemeral handoff files created while disk caching was disabled.
+pub fn cleanup_ephemeral_blocking() {
+    let _ = EPHEMERAL_DIR.lock().take();
+}
 
 /// Cache subdirectories under `profile::cache_dir()`. Append to extend.
 pub const CACHE_SUBDIRS: &[&str] = &[
@@ -138,5 +185,15 @@ mod tests {
         assert!(is_stale(now - 2 * day, now, day));
         assert!(!is_stale(now - day / 2, now, day));
         assert!(!is_stale(now + day, now, day));
+    }
+
+    #[test]
+    fn handoff_dir_uses_ephemeral_temp_when_disabled() {
+        let ephemeral = handoff_dir_for(false, "video").unwrap();
+        assert!(ephemeral.is_absolute());
+        assert!(ephemeral.ends_with("video"));
+        if let Some(persistent) = handoff_dir_for(true, "video") {
+            assert_ne!(persistent, ephemeral);
+        }
     }
 }

@@ -47,6 +47,10 @@ impl HeroMonitor {
         }
     }
 
+    pub(super) fn is_quiet(&self) -> bool {
+        self.history.borrow().is_quiet()
+    }
+
     pub(super) fn update(&self, queues: &[QueueInfo]) {
         let mut active = 0_i64;
         let mut waiting = 0_i64;
@@ -196,6 +200,10 @@ impl QueueCard {
         }
     }
 
+    pub(super) fn has_activity(&self) -> bool {
+        !self.history.borrow().is_quiet()
+    }
+
     pub(super) fn update(&self, queue: &QueueInfo) {
         let s = &queue.statistics;
         self.paused.set(queue.is_paused);
@@ -253,7 +261,25 @@ fn build_actions(
     let (s_p, name_p, paused_p) = (state.clone(), name.to_string(), paused.clone());
     pause_btn.connect_clicked(move |_| toggle_pause(&s_p, &name_p, !paused_p.get()));
     actions.append(&pause_btn);
+    append_start_buttons(&actions, state, name);
 
+    let empty_btn = action_button(&gettext("Empty"), &gettext("Remove waiting jobs"));
+    let (s_e, name_e) = (state.clone(), name.to_string());
+    empty_btn.connect_clicked(move |_| prompt_empty(&s_e, &name_e, false));
+    actions.append(&empty_btn);
+
+    let failed_btn = action_button(
+        &gettext("Clear Failed"),
+        &gettext("Remove waiting and failed jobs"),
+    );
+    let (s_f, name_f) = (state.clone(), name.to_string());
+    failed_btn.connect_clicked(move |_| prompt_empty(&s_f, &name_f, true));
+    actions.append(&failed_btn);
+
+    (actions, pause_btn, empty_btn, failed_btn)
+}
+
+fn append_start_buttons(actions: &libadwaita::WrapBox, state: &QueuesState, name: &str) {
     match start_mode_for(name) {
         StartMode::MissingAndAll => {
             let missing = action_button(&gettext("Missing"), &gettext("Queue unprocessed items"));
@@ -276,21 +302,6 @@ fn build_actions(
         }
         StartMode::None => {}
     }
-
-    let empty_btn = action_button(&gettext("Empty"), &gettext("Remove waiting jobs"));
-    let (s_e, name_e) = (state.clone(), name.to_string());
-    empty_btn.connect_clicked(move |_| prompt_empty(&s_e, &name_e, false));
-    actions.append(&empty_btn);
-
-    let failed_btn = action_button(
-        &gettext("Clear Failed"),
-        &gettext("Remove waiting and failed jobs"),
-    );
-    let (s_f, name_f) = (state.clone(), name.to_string());
-    failed_btn.connect_clicked(move |_| prompt_empty(&s_f, &name_f, true));
-    actions.append(&failed_btn);
-
-    (actions, pause_btn, empty_btn, failed_btn)
 }
 
 fn action_button(label: &str, tooltip: &str) -> gtk::Button {

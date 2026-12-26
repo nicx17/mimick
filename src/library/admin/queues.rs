@@ -2,10 +2,11 @@
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 use std::time::Duration;
 
 use gettextrs::gettext;
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -39,7 +40,7 @@ const MANUAL_JOBS: [(&str, &str); 8] = [
 
 #[derive(Clone)]
 pub(super) struct QueuesState {
-    pub(super) ui: Rc<LibraryWindowUi>,
+    pub(super) ui: Weak<LibraryWindowUi>,
     pub(super) grid: gtk::FlowBox,
     hero: Rc<HeroMonitor>,
     status_list: gtk::ListBox,
@@ -53,6 +54,12 @@ pub(super) struct QueuesState {
 pub(super) struct QueuesTab {
     pub(super) root: gtk::ScrolledWindow,
     state: QueuesState,
+}
+
+impl Drop for QueuesTab {
+    fn drop(&mut self) {
+        stop_polling(&self.state);
+    }
 }
 
 impl QueuesTab {
@@ -72,14 +79,7 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> QueuesTab {
     status_list.append(&note_row(&gettext("Loading…")));
     let slide = Rc::new(Cell::new(1.0));
     let hero = Rc::new(HeroMonitor::build(&slide));
-    let grid = gtk::FlowBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .homogeneous(true)
-        .min_children_per_line(1)
-        .max_children_per_line(2)
-        .column_spacing(12)
-        .row_spacing(12)
-        .build();
+    let grid = build_queues_grid();
     let queues_group = libadwaita::PreferencesGroup::builder()
         .title(gettext("System Activity"))
         .description(gettext("Live throughput sampled every 2 seconds."))
@@ -98,7 +98,7 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> QueuesTab {
         manual.upcast_ref(),
     ]);
     let state = QueuesState {
-        ui: ui.clone(),
+        ui: Rc::downgrade(ui),
         grid,
         hero,
         status_list,
@@ -111,6 +111,17 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> QueuesTab {
     let s_ref = state.clone();
     refresh.connect_clicked(move |_| reload(&s_ref));
     QueuesTab { root, state }
+}
+
+fn build_queues_grid() -> gtk::FlowBox {
+    gtk::FlowBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .homogeneous(true)
+        .min_children_per_line(1)
+        .max_children_per_line(2)
+        .column_spacing(12)
+        .row_spacing(12)
+        .build()
 }
 
 fn build_header_controls() -> (gtk::Box, gtk::ToggleButton, gtk::Button) {
@@ -142,6 +153,9 @@ fn start_polling(state: &QueuesState) {
     }
     let state_poll = state.clone();
     let source = glib::timeout_add_local(Duration::from_secs(POLL_SECS), move || {
+        if state_poll.ui.strong_count() == 0 {
+            return glib::ControlFlow::Break;
+        }
         if state_poll.live_toggle.is_active() {
             reload(&state_poll);
         }
@@ -160,9 +174,12 @@ fn stop_polling(state: &QueuesState) {
 }
 
 pub(super) fn reload(state: &QueuesState) {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
     let state = state.clone();
     glib::MainContext::default().spawn_local(async move {
-        match state.ui.ctx.api_client.fetch_queues().await {
+        match ui.ctx.api_client.fetch_queues().await {
             Ok(queues) => apply_queues(&state, &queues),
             Err(err) => {
                 state.status_list.remove_all();
@@ -196,9 +213,28 @@ fn apply_queues(state: &QueuesState, queues: &[QueueInfo]) {
     trigger_slide_animation(state);
 }
 
+fn should_animate_waveforms(state: &QueuesState) -> bool {
+    if !state.live_toggle.is_active() {
+        return false;
+    }
+    let motion_enabled = gtk::Settings::default().is_none_or(|s| s.is_gtk_enable_animations());
+    if !motion_enabled {
+        return false;
+    }
+    !state.hero.is_quiet() || state.cards.borrow().values().any(QueueCard::has_activity)
+}
+
 fn trigger_slide_animation(state: &QueuesState) {
     if let Some(prev) = state.slide_anim.borrow_mut().take() {
         prev.pause();
+    }
+    if !should_animate_waveforms(state) {
+        state.slide.set(1.0);
+        state.hero.canvas.queue_draw();
+        for card in state.cards.borrow().values() {
+            card.canvas.queue_draw();
+        }
+        return;
     }
     let (slide, cards, hero) = (state.slide.clone(), state.cards.clone(), state.hero.clone());
     let target = libadwaita::CallbackAnimationTarget::new(move |value| {
@@ -221,26 +257,26 @@ fn trigger_slide_animation(state: &QueuesState) {
 }
 
 pub(super) fn toggle_pause(state: &QueuesState, name: &str, paused: bool) {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
     let (state, name) = (state.clone(), name.to_string());
     glib::MainContext::default().spawn_local(async move {
-        if let Err(err) = state
-            .ui
-            .ctx
-            .api_client
-            .set_queue_paused(&name, paused)
-            .await
-        {
-            show_error(&state.ui.window, &gettext("Could Not Update Queue"), &err);
+        if let Err(err) = ui.ctx.api_client.set_queue_paused(&name, paused).await {
+            show_error(&ui.window, &gettext("Could Not Update Queue"), &err);
         }
         reload(&state);
     });
 }
 
 pub(super) fn trigger_start(state: &QueuesState, name: &str, force: bool) {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
     if force {
         let (s_c, name_c) = (state.clone(), name.to_string());
         confirm(
-            &state.ui.window,
+            &ui.window,
             &fill(gettext("Run all {name} jobs?"), &[("name", name)]),
             &gettext("This re-processes every item in this queue and may take a long time."),
             &gettext("Run"),
@@ -253,23 +289,28 @@ pub(super) fn trigger_start(state: &QueuesState, name: &str, force: bool) {
 }
 
 fn spawn_start_job(state: &QueuesState, name: &str, force: bool) {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
     let (state, name) = (state.clone(), name.to_string());
     glib::MainContext::default().spawn_local(async move {
-        match state.ui.ctx.api_client.start_queue_job(&name, force).await {
-            Ok(()) => state
-                .ui
+        match ui.ctx.api_client.start_queue_job(&name, force).await {
+            Ok(()) => ui
                 .toasts
                 .add_toast(libadwaita::Toast::new(&gettext("Job queued"))),
-            Err(err) => show_error(&state.ui.window, &gettext("Could Not Start Job"), &err),
+            Err(err) => show_error(&ui.window, &gettext("Could Not Start Job"), &err),
         }
         reload(&state);
     });
 }
 
 pub(super) fn prompt_empty(state: &QueuesState, name: &str, include_failed: bool) {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
     let (s_c, name_c) = (state.clone(), name.to_string());
     confirm(
-        &state.ui.window,
+        &ui.window,
         &fill(gettext("Clear queue {name}?"), &[("name", name)]),
         &if include_failed {
             gettext("This removes waiting and failed jobs in this queue.")
@@ -279,16 +320,13 @@ pub(super) fn prompt_empty(state: &QueuesState, name: &str, include_failed: bool
         &gettext("Clear"),
         true,
         move || {
+            let Some(ui) = s_c.ui.upgrade() else {
+                return;
+            };
             let (state, name) = (s_c.clone(), name_c.clone());
             glib::MainContext::default().spawn_local(async move {
-                if let Err(err) = state
-                    .ui
-                    .ctx
-                    .api_client
-                    .empty_queue(&name, include_failed)
-                    .await
-                {
-                    show_error(&state.ui.window, &gettext("Could Not Clear Queue"), &err);
+                if let Err(err) = ui.ctx.api_client.empty_queue(&name, include_failed).await {
+                    show_error(&ui.window, &gettext("Could Not Clear Queue"), &err);
                 }
                 reload(&state);
             });
@@ -308,18 +346,21 @@ fn build_manual_jobs(ui: &Rc<LibraryWindowUi>) -> libadwaita::PreferencesGroup {
             .label(gettext("Run"))
             .valign(gtk::Align::Center)
             .build();
-        let ui_j = ui.clone();
-        run.connect_clicked(move |_| {
-            let ui = ui_j.clone();
-            glib::MainContext::default().spawn_local(async move {
-                match ui.ctx.api_client.create_manual_job(id).await {
-                    Ok(()) => ui
-                        .toasts
-                        .add_toast(libadwaita::Toast::new(&gettext("Job queued"))),
-                    Err(err) => show_error(&ui.window, &gettext("Could Not Start Job"), &err),
-                }
-            });
-        });
+        run.connect_clicked(clone!(
+            #[weak]
+            ui,
+            move |_| {
+                let ui = ui.clone();
+                glib::MainContext::default().spawn_local(async move {
+                    match ui.ctx.api_client.create_manual_job(id).await {
+                        Ok(()) => ui
+                            .toasts
+                            .add_toast(libadwaita::Toast::new(&gettext("Job queued"))),
+                        Err(err) => show_error(&ui.window, &gettext("Could Not Start Job"), &err),
+                    }
+                });
+            }
+        ));
         let row = libadwaita::ActionRow::builder()
             .title(gettext(label))
             .use_markup(false)

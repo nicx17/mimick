@@ -12,7 +12,7 @@ use super::{LibraryWindowUi, navigation};
 /// Remote/Local/Unified dropdown.
 pub fn connect_source_controls(ui: &Rc<LibraryWindowUi>) {
     ui.controls.source_mode.connect_selected_notify(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |dropdown| {
             if ui.interaction.source_mode_suppressed.get() {

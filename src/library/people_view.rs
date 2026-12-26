@@ -3,6 +3,7 @@ use gettextrs::gettext;
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 
 use crate::api_client::{Person, PersonUpdate};
@@ -15,7 +16,8 @@ use super::dialogs::{TextPrompt, popover_menu, prompt_text};
 use super::explore_view::spawn_person_thumbnail;
 use super::state::LibrarySource;
 
-const AVATAR_SIZE: i32 = 140;
+const AVATAR_SIZE_WIDE: i32 = 136;
+const AVATAR_SIZE_NARROW: i32 = 112;
 
 pub(super) struct PeopleView {
     pub root: gtk::Box,
@@ -101,28 +103,45 @@ fn scrolled(grid: &gtk::FlowBox, empty: &libadwaita::StatusPage) -> gtk::Scrolle
 }
 
 pub(super) fn connect_people_view(ui: Rc<LibraryWindowUi>) {
-    let ui_search = ui.clone();
-    ui.people.search.connect_search_changed(move |_| {
-        ui_search.people.found.borrow_mut().clear();
-        render(&ui_search);
-        search_server(&ui_search);
-    });
-    let ui_hidden = ui.clone();
-    ui.people.show_hidden.connect_toggled(move |button| {
-        button.set_icon_name(if button.is_active() {
-            "view-conceal-symbolic"
-        } else {
-            "view-reveal-symbolic"
-        });
-        button.set_tooltip_text(Some(&if button.is_active() {
-            gettext("Hide hidden people")
-        } else {
-            gettext("Show hidden people")
-        }));
-        render(&ui_hidden);
-    });
+    ui.people.search.connect_search_changed(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            ui.people.found.borrow_mut().clear();
+            render(&ui);
+            search_server(&ui);
+        }
+    ));
+    ui.people.show_hidden.connect_toggled(clone!(
+        #[weak]
+        ui,
+        move |button| {
+            button.set_icon_name(if button.is_active() {
+                "view-conceal-symbolic"
+            } else {
+                "view-reveal-symbolic"
+            });
+            button.set_tooltip_text(Some(&if button.is_active() {
+                gettext("Hide hidden people")
+            } else {
+                gettext("Show hidden people")
+            }));
+            render(&ui);
+        }
+    ));
     bulk::connect(&ui, &ui.people.select_toggle, &ui.people.sort);
     bulk::connect_unnamed(&ui, &ui.people.show_unnamed);
+    ui.split.connect_collapsed_notify(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            if ui.content_stack.visible_child_name().as_deref() == Some("people")
+                && !ui.people.people.borrow().is_empty()
+            {
+                render(&ui);
+            }
+        }
+    ));
 }
 
 pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
@@ -241,8 +260,13 @@ fn visible_people<'a>(
 }
 
 fn tile_avatar(ui: &LibraryWindowUi, person: &Person) -> gtk::Overlay {
+    let size = if ui.split.is_collapsed() {
+        AVATAR_SIZE_NARROW
+    } else {
+        AVATAR_SIZE_WIDE
+    };
     let overlay = gtk::Overlay::builder()
-        .child(&avatar(ui, person, AVATAR_SIZE))
+        .child(&avatar(ui, person, size))
         .halign(gtk::Align::Center)
         .build();
     if person.is_favorite {
@@ -289,30 +313,30 @@ fn person_tile(ui: &Rc<LibraryWindowUi>, person: &Person) -> gtk::Overlay {
             gettext("Show photos of {name}"),
             &[("name", &display_name(person))],
         ))
-        .css_classes(["flat"])
+        .css_classes(["flat", "mimick-tile-btn"])
         .build();
     if person.is_hidden {
         open.set_opacity(0.5);
     }
-    let (ui_open, id, name) = (
-        ui.clone(),
-        person.id.clone(),
-        display_name(person).to_string(),
-    );
-    open.connect_clicked(move |_| {
-        if ui_open.people.bulk.active.get() {
-            ui_open.people.bulk.toggle_id(&id);
-            render(&ui_open);
-            return;
+    let (id, name) = (person.id.clone(), display_name(person).to_string());
+    open.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            if ui.people.bulk.active.get() {
+                ui.people.bulk.toggle_id(&id);
+                render(&ui);
+                return;
+            }
+            super::navigation::navigate_source(
+                &ui,
+                LibrarySource::Person {
+                    id: id.clone(),
+                    name: name.clone(),
+                },
+            );
         }
-        super::navigation::navigate_source(
-            &ui_open,
-            LibrarySource::Person {
-                id: id.clone(),
-                name: name.clone(),
-            },
-        );
-    });
+    ));
     let tile = gtk::Overlay::builder().child(&open).build();
     if ui.people.bulk.active.get() {
         let selected = ui.people.bulk.selected.borrow().contains(&person.id);
@@ -399,8 +423,15 @@ fn menu_item(
     label: String,
     action: fn(&Rc<LibraryWindowUi>, &Person),
 ) -> (String, Box<dyn Fn()>) {
-    let (ui, person) = (ui.clone(), person.clone());
-    (label, Box::new(move || action(&ui, &person)))
+    let (weak, person) = (Rc::downgrade(ui), person.clone());
+    (
+        label,
+        Box::new(move || {
+            if let Some(ui) = weak.upgrade() {
+                action(&ui, &person);
+            }
+        }),
+    )
 }
 
 fn set_hidden(ui: &Rc<LibraryWindowUi>, person: &Person, hidden: bool) {

@@ -16,10 +16,8 @@ use tokio::sync::{Mutex, Semaphore};
 mod account;
 pub use account::{Account, ApiKey, Session};
 mod admin;
-pub use admin::users::{AdminUser, AdminUserCreate};
 pub use admin::{
-    DatabaseBackup, ExternalLibrary, IntegrityItem, IntegritySummary, LibraryDraft,
-    MaintenanceStatus, QueueInfo, ServerStorage, VersionCheckState,
+    IntegrityItem, IntegritySummary, MaintenanceStatus, QueueInfo, ServerStorage, VersionCheckState,
 };
 mod activities;
 pub use activities::{Activity, ActivityKind, ActivityStatistics, NewActivity};

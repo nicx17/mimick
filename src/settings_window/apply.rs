@@ -257,7 +257,14 @@ fn write_config(
         values,
         request.watch_paths.clone(),
     );
-    crate::library::set_raw_cache_enabled(values.raw_decode_cache_enabled);
+    crate::cache_manager::set_enabled(values.disk_cache_enabled);
+    state
+        .ctx
+        .thumbnail_cache
+        .set_disk_cache_enabled(values.disk_cache_enabled);
+    crate::library::set_raw_cache_enabled(
+        values.disk_cache_enabled && values.raw_decode_cache_enabled,
+    );
     crate::library::set_raw_full_decode(values.raw_full_decode);
 
     let notices = save_connection_secrets(form, &config, request)?;

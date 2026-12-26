@@ -59,32 +59,38 @@ impl ThumbnailCache {
             return Ok(texture);
         }
 
-        let cache_file = self.cache_file_local(asset_id);
-        let texture = match read_cached_texture(cache_file.clone()).await? {
-            Some(texture) => texture,
-            None => {
-                self.decode_local_to_cache(path.to_path_buf(), cache_file)
-                    .await?
+        let texture = if self.disk_cache_enabled() {
+            let cache_file = self.cache_file_local(asset_id);
+            match read_cached_texture(cache_file.clone()).await? {
+                Some(texture) => texture,
+                None => {
+                    self.decode_local_to_cache(path.to_path_buf(), Some(cache_file))
+                        .await?
+                }
             }
+        } else {
+            self.decode_local_to_cache(path.to_path_buf(), None).await?
         };
         self.memory.lock().insert(key.to_string(), texture.clone());
         Ok(texture)
     }
 
-    /// Decode a local file off the main thread and write its thumbnail to `cache_file`.
+    /// Decode a local file off the main thread, persisting it only when `cache_file` is `Some`.
     async fn decode_local_to_cache(
         &self,
         path: std::path::PathBuf,
-        cache_file: std::path::PathBuf,
+        cache_file: Option<std::path::PathBuf>,
     ) -> Result<Texture, String> {
         let decode_started = std::time::Instant::now();
         let log_path = path.clone();
         let cache_dir = self.cache_dir.clone();
         let texture = tokio::task::spawn_blocking(move || -> Result<Texture, String> {
             let pixbuf = decode_local_pixbuf(&path)?;
-            std::fs::create_dir_all(&cache_dir).map_err(|err| err.to_string())?;
-            let encoded = pixbuf_cache_bytes(&pixbuf)?;
-            std::fs::write(&cache_file, encoded).map_err(|err| err.to_string())?;
+            if let Some(cache_file) = cache_file {
+                std::fs::create_dir_all(&cache_dir).map_err(|err| err.to_string())?;
+                let encoded = pixbuf_cache_bytes(&pixbuf)?;
+                std::fs::write(&cache_file, encoded).map_err(|err| err.to_string())?;
+            }
             Ok(pixbuf_to_texture(&pixbuf))
         })
         .await

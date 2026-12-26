@@ -37,7 +37,7 @@ pub(super) fn connect_controls(ui: Rc<LibraryWindowUi>) {
 fn connect_window_actions(ui: &Rc<LibraryWindowUi>) {
     let action_settings = gtk::gio::SimpleAction::new("settings", None);
     action_settings.connect_activate(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_, _| {
             build_settings_window_with_parent(&ui.app, ui.ctx.clone(), Some(&ui.window));
@@ -50,7 +50,7 @@ fn connect_window_actions(ui: &Rc<LibraryWindowUi>) {
 
     let action_queue = gtk::gio::SimpleAction::new("queue", None);
     action_queue.connect_activate(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_, _| {
             show_queue_inspector(&ui.window, ui.ctx.queue_manager.clone());
@@ -60,7 +60,7 @@ fn connect_window_actions(ui: &Rc<LibraryWindowUi>) {
 
     let action_refresh = gtk::gio::SimpleAction::new("refresh", None);
     action_refresh.connect_activate(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_, _| {
             refresh_library_surfaces(ui.clone(), true);
@@ -70,14 +70,14 @@ fn connect_window_actions(ui: &Rc<LibraryWindowUi>) {
 
     // Connection row: usage statistics. Server row: version/build details.
     ui.sidebar.connection_row.connect_activated(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             super::server_stats_dialog::present(ui.ctx.clone(), &ui.window);
         }
     ));
     ui.sidebar.server_row.connect_activated(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             super::about_dialog::present(ui.ctx.clone(), &ui.window);
@@ -89,7 +89,7 @@ fn connect_window_actions(ui: &Rc<LibraryWindowUi>) {
 fn connect_shortcuts_action(ui: &Rc<LibraryWindowUi>) {
     let action = gtk::gio::SimpleAction::new("shortcuts", None);
     action.connect_activate(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_, _| super::shortcuts_dialog::present(&ui.window)
     ));
@@ -97,15 +97,19 @@ fn connect_shortcuts_action(ui: &Rc<LibraryWindowUi>) {
     ui.app
         .set_accels_for_action("win.shortcuts", &["<Control>question"]);
     let about = gtk::gio::SimpleAction::new("about", None);
-    let window = ui.window.clone();
-    about.connect_activate(move |_, _| crate::about::present(&window));
+    let window = ui.window.downgrade();
+    about.connect_activate(move |_, _| {
+        if let Some(window) = window.upgrade() {
+            crate::about::present(&window);
+        }
+    });
     ui.window.add_action(&about);
 }
 
 /// Upload and header search buttons and the F5 shortcut; Back is wired in `connect_back_controls`.
 fn connect_navigation_controls(ui: &Rc<LibraryWindowUi>) {
     ui.controls.upload_button.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             super::upload_picker::pick_and_upload(&ui.window, ui.ctx.clone(), current_album(&ui));
@@ -113,7 +117,7 @@ fn connect_navigation_controls(ui: &Rc<LibraryWindowUi>) {
     ));
     connect_back_controls(ui);
     ui.search_button.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             open_search(&ui);
@@ -122,8 +126,10 @@ fn connect_navigation_controls(ui: &Rc<LibraryWindowUi>) {
 
     let f5_controller = gtk::EventControllerKey::new();
     f5_controller.connect_key_pressed(clone!(
-        #[strong]
+        #[weak]
         ui,
+        #[upgrade_or]
+        glib::Propagation::Proceed,
         move |_, keyval, _, _| {
             if keyval != gtk::gdk::Key::F5 {
                 return glib::Propagation::Proceed;
@@ -142,14 +148,14 @@ pub(super) type NavAction = fn(&Rc<LibraryWindowUi>) -> bool;
 
 fn connect_back_controls(ui: &Rc<LibraryWindowUi>) {
     ui.back_button.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             navigation::back(&ui);
         }
     ));
     ui.select_toggle.connect_toggled(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| navigation::update_back_button(&ui)
     ));
@@ -166,7 +172,7 @@ fn add_mouse_button(ui: &Rc<LibraryWindowUi>, button: u32, action: NavAction) {
         .propagation_phase(gtk::PropagationPhase::Capture)
         .build();
     gesture.connect_pressed(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |gesture, _, _, _| {
             if action(&ui) {
@@ -185,8 +191,10 @@ pub(super) fn add_shortcut(
     let shortcut = gtk::Shortcut::builder()
         .trigger(&gtk::ShortcutTrigger::parse_string(trigger).expect("valid shortcut"))
         .action(&gtk::CallbackAction::new(clone!(
-            #[strong]
+            #[weak]
             ui,
+            #[upgrade_or]
+            glib::Propagation::Proceed,
             move |_, _| {
                 if action(&ui) {
                     glib::Propagation::Stop
@@ -262,8 +270,10 @@ fn select_all(ui: &Rc<LibraryWindowUi>) -> bool {
 fn connect_timeline_keys(ui: &Rc<LibraryWindowUi>) {
     let keys = gtk::EventControllerKey::new();
     keys.connect_key_pressed(clone!(
-        #[strong]
+        #[weak]
         ui,
+        #[upgrade_or]
+        glib::Propagation::Proceed,
         move |_, keyval, _, mods| {
             let held = gtk::gdk::ModifierType::CONTROL_MASK
                 | gtk::gdk::ModifierType::ALT_MASK
@@ -300,7 +310,7 @@ fn connect_swipe_back(ui: &Rc<LibraryWindowUi>) {
         }
     });
     swipe.connect_swipe(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_, vx, vy| {
             if is_back_swipe(start_x.get(), vx, vy) {
@@ -365,7 +375,7 @@ pub(super) fn connect_sidebar_handlers(ui: Rc<LibraryWindowUi>) {
     }
 
     ui.sidebar.albums_list.connect_row_selected(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_, row| {
             if ui.interaction.sidebar_suppressed.get() {
@@ -392,7 +402,7 @@ pub(super) fn connect_sidebar_handlers(ui: Rc<LibraryWindowUi>) {
 
 fn connect_fixed_list(ui: &Rc<LibraryWindowUi>, list: &gtk::ListBox) {
     list.connect_row_selected(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_, row| {
             if ui.interaction.sidebar_suppressed.get() {
@@ -420,14 +430,16 @@ fn auto_hide_sidebar(ui: &Rc<LibraryWindowUi>) {
 }
 
 pub(super) fn connect_grid_handlers(ui: Rc<LibraryWindowUi>) {
-    let ui_for_activate = ui.clone();
+    let weak = Rc::downgrade(&ui);
     ui.grid.canvas.set_activate_handler(move |position| {
-        open_lightbox(ui_for_activate.clone(), position);
+        if let Some(ui) = weak.upgrade() {
+            open_lightbox(ui, position);
+        }
     });
 
     let scroll_pending = Rc::new(std::cell::Cell::new(false));
     ui.grid.scrolled.vadjustment().connect_value_changed(clone!(
-        #[strong]
+        #[weak]
         ui,
         #[strong]
         scroll_pending,

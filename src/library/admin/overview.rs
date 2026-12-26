@@ -1,63 +1,63 @@
-//! Server Management → Overview: Resources-inspired KPI dashboard, features, quotas, and history.
+//! Server Management → Overview: sleek KPI dashboard, integrity report, and storage by user.
 
-use std::collections::BTreeMap;
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 use gettextrs::{gettext, ngettext};
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
 use crate::api_client::{
     IntegritySummary, MaintenanceStatus, ServerAbout, ServerStatistics, ServerStorage,
-    VersionCheckState, VersionHistoryEntry,
+    VersionCheckState,
 };
 use crate::i18n::{fill, plural_n};
 use crate::library::LibraryWindowUi;
-use crate::library::lightbox::format_datetime_display;
 
-use super::{boxed_list, error_row, format_bytes, integrity_dialog, note_row, show_error};
+use super::{boxed_list, error_row, format_bytes, integrity_dialog, note_row};
+
+#[derive(Clone)]
+struct OverviewState {
+    ui: Weak<LibraryWindowUi>,
+    kpi_grid: gtk::FlowBox,
+    usage_list: gtk::ListBox,
+    integrity_list: gtk::ListBox,
+}
 
 pub(super) struct OverviewTab {
     pub(super) root: gtk::ScrolledWindow,
-    ui: Rc<LibraryWindowUi>,
-    kpi_grid: gtk::FlowBox,
-    features_box: libadwaita::WrapBox,
-    usage_list: gtk::ListBox,
-    integrity_list: gtk::ListBox,
-    runtime_list: gtk::ListBox,
-    history_list: gtk::ListBox,
+    state: OverviewState,
 }
 
 impl OverviewTab {
     pub(super) fn reload(&self) {
-        let ui = self.ui.clone();
-        let (kpi, feat, usage, integ, runtime, history) = (
-            self.kpi_grid.clone(),
-            self.features_box.clone(),
-            self.usage_list.clone(),
-            self.integrity_list.clone(),
-            self.runtime_list.clone(),
-            self.history_list.clone(),
-        );
-        glib::MainContext::default().spawn_local(async move {
-            let api = &ui.ctx.api_client;
-            let storage = api.fetch_server_storage().await;
-            let stats = api.fetch_server_statistics().await;
-            let about = api.fetch_server_about().await;
-            let check = api.fetch_version_check().await;
-            let maint = api.fetch_maintenance_status().await;
-            let integ_res = api.fetch_integrity_summary().await;
-            let features = api.fetch_raw_server_features().await;
-            let ver_history = api.fetch_version_history().await;
-
-            render_kpis(&kpi, &storage, &stats, &about, &check, &maint);
-            render_features(&feat, features);
-            render_usage(&usage, stats);
-            render_integrity(&ui, &integ, integ_res);
-            render_runtime(&runtime, about);
-            render_history(&history, ver_history);
-        });
+        reload_overview(&self.state);
     }
+}
+
+fn reload_overview(state: &OverviewState) {
+    let Some(ui) = state.ui.upgrade() else {
+        return;
+    };
+    let (kpi, usage, integ) = (
+        state.kpi_grid.clone(),
+        state.usage_list.clone(),
+        state.integrity_list.clone(),
+    );
+    glib::MainContext::default().spawn_local(async move {
+        let api = &ui.ctx.api_client;
+        let (storage, stats, about, check, maint, integ_res) = tokio::join!(
+            api.fetch_server_storage(),
+            api.fetch_server_statistics(),
+            api.fetch_server_about(),
+            api.fetch_version_check(),
+            api.fetch_maintenance_status(),
+            api.fetch_integrity_summary(),
+        );
+        render_kpis(&kpi, &storage, &stats, &about, &check, &maint);
+        render_integrity(&ui, &integ, integ_res);
+        render_usage(&usage, stats);
+    });
 }
 
 pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> OverviewTab {
@@ -69,87 +69,42 @@ pub(super) fn build(ui: &Rc<LibraryWindowUi>) -> OverviewTab {
         .column_spacing(12)
         .row_spacing(12)
         .build();
-    let features_box = libadwaita::WrapBox::builder()
-        .child_spacing(8)
-        .line_spacing(8)
-        .build();
     let usage_list = boxed_list();
     let integrity_list = boxed_list();
-    let runtime_list = boxed_list();
-    let history_list = boxed_list();
-    for list in [&usage_list, &integrity_list, &runtime_list, &history_list] {
+    for list in [&usage_list, &integrity_list] {
         list.append(&note_row(&gettext("Loading…")));
     }
+    let state = OverviewState {
+        ui: Rc::downgrade(ui),
+        kpi_grid: kpi_grid.clone(),
+        usage_list: usage_list.clone(),
+        integrity_list: integrity_list.clone(),
+    };
+    let refresh = gtk::Button::builder()
+        .icon_name("view-refresh-symbolic")
+        .tooltip_text(gettext("Refresh overview"))
+        .valign(gtk::Align::Center)
+        .css_classes(["flat"])
+        .build();
+    let state_ref = state.clone();
+    refresh.connect_clicked(move |_| reload_overview(&state_ref));
 
-    OverviewTab {
-        root: build_layout(
-            ui,
-            &kpi_grid,
-            &features_box,
-            &usage_list,
-            &integrity_list,
-            &runtime_list,
-            &history_list,
-        ),
-        ui: ui.clone(),
-        kpi_grid,
-        features_box,
-        usage_list,
-        integrity_list,
-        runtime_list,
-        history_list,
-    }
+    let health_group = titled_group(&gettext("Server Health"), &kpi_grid);
+    health_group.set_header_suffix(Some(&refresh));
+    let integ_group = titled_group(&gettext("Integrity Report"), &integrity_list);
+    let usage_group = titled_group(&gettext("Storage by User"), &usage_list);
+    let root = super::tab_scroller(&[
+        health_group.upcast_ref(),
+        integ_group.upcast_ref(),
+        usage_group.upcast_ref(),
+    ]);
+    OverviewTab { root, state }
 }
 
 fn titled_group(title: &str, child: &impl IsA<gtk::Widget>) -> libadwaita::PreferencesGroup {
     let group = libadwaita::PreferencesGroup::builder().title(title).build();
     group.add(child);
     group
-}
-
-fn build_layout(
-    ui: &Rc<LibraryWindowUi>,
-    kpi_grid: &gtk::FlowBox,
-    features_box: &libadwaita::WrapBox,
-    usage_list: &gtk::ListBox,
-    integrity_list: &gtk::ListBox,
-    runtime_list: &gtk::ListBox,
-    history_list: &gtk::ListBox,
-) -> gtk::ScrolledWindow {
-    let test_email = gtk::Button::builder()
-        .label(gettext("Send Test Email"))
-        .valign(gtk::Align::Center)
-        .css_classes(["flat"])
-        .build();
-    let ui_mail = ui.clone();
-    test_email.connect_clicked(move |_| send_test_email(ui_mail.clone()));
-
-    let integ_group = titled_group(&gettext("Integrity Report"), integrity_list);
-    integ_group.set_header_suffix(Some(&test_email));
-    let usage_group = titled_group(&gettext("Storage by User"), usage_list);
-    let feat_group = titled_group(&gettext("Server Features"), features_box);
-    let runtime_group = titled_group(&gettext("Server Runtime"), runtime_list);
-    let history_group = titled_group(&gettext("Version History"), history_list);
-
-    super::tab_scroller(&[
-        kpi_grid.upcast_ref(),
-        integ_group.upcast_ref(),
-        usage_group.upcast_ref(),
-        feat_group.upcast_ref(),
-        runtime_group.upcast_ref(),
-        history_group.upcast_ref(),
-    ])
-}
-
-fn send_test_email(ui: Rc<LibraryWindowUi>) {
-    glib::MainContext::default().spawn_local(async move {
-        match ui.ctx.api_client.send_test_email().await {
-            Ok(()) => ui
-                .toasts
-                .add_toast(libadwaita::Toast::new(&gettext("Test email sent"))),
-            Err(err) => show_error(&ui.window, &gettext("Could Not Send Test Email"), &err),
-        }
-    });
 }
 
 fn render_kpis(
@@ -186,6 +141,7 @@ fn kpi_card(title: &str, headline: &str, subtitle: &str) -> gtk::Box {
         &gtk::Label::builder()
             .label(headline)
             .xalign(0.0)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
             .css_classes(["title-1", "numeric"])
             .build(),
     );
@@ -345,8 +301,12 @@ fn integrity_row(
             .valign(gtk::Align::Center)
             .css_classes(["flat"])
             .build();
-        let (ui_i, title_i) = (ui.clone(), title.to_string());
-        inspect.connect_clicked(move |_| integrity_dialog::present(&ui_i, kind, &title_i));
+        let title_i = title.to_string();
+        inspect.connect_clicked(clone!(
+            #[weak]
+            ui,
+            move |_| integrity_dialog::present(&ui, kind, &title_i)
+        ));
         row.add_suffix(&inspect);
     }
     row
@@ -366,6 +326,8 @@ fn render_usage(list: &gtk::ListBox, res: Result<ServerStatistics, String>) {
                 let row = libadwaita::ActionRow::builder()
                     .title(&user.user_name)
                     .subtitle(sub)
+                    .title_lines(1)
+                    .subtitle_lines(1)
                     .use_markup(false)
                     .build();
                 if let Some(q) = user.quota_size_in_bytes
@@ -375,7 +337,7 @@ fn render_usage(list: &gtk::ListBox, res: Result<ServerStatistics, String>) {
                         &gtk::ProgressBar::builder()
                             .fraction((user.usage as f64 / q as f64).clamp(0.0, 1.0))
                             .valign(gtk::Align::Center)
-                            .width_request(88)
+                            .width_request(72)
                             .build(),
                     );
                 }
@@ -384,70 +346,5 @@ fn render_usage(list: &gtk::ListBox, res: Result<ServerStatistics, String>) {
         }
         Ok(_) => list.append(&note_row(&gettext("No user usage data."))),
         Err(err) => list.append(&error_row(&err, "server.statistics")),
-    }
-}
-
-fn render_features(wrap: &libadwaita::WrapBox, res: Result<BTreeMap<String, bool>, String>) {
-    while let Some(child) = wrap.first_child() {
-        wrap.remove(&child);
-    }
-    let Ok(map) = res else {
-        return;
-    };
-    for (key, enabled) in map {
-        let chip = gtk::Label::builder()
-            .label(super::queue_chart::human_queue_name(&key))
-            .css_classes([
-                "mimick-queue-pill",
-                if enabled { "is-active" } else { "is-idle" },
-            ])
-            .build();
-        wrap.append(&chip);
-    }
-}
-
-fn render_runtime(list: &gtk::ListBox, res: Result<ServerAbout, String>) {
-    list.remove_all();
-    let Ok(about) = res else {
-        list.append(&note_row(&gettext("Runtime versions unavailable.")));
-        return;
-    };
-    let entries = [
-        ("Node.js", about.nodejs),
-        ("FFmpeg", about.ffmpeg),
-        ("ImageMagick", about.imagemagick),
-        ("libvips", about.libvips),
-        ("ExifTool", about.exiftool),
-    ];
-    for (name, ver) in entries {
-        if let Some(v) = ver {
-            let row = libadwaita::ActionRow::builder()
-                .title(name)
-                .use_markup(false)
-                .build();
-            row.add_suffix(&gtk::Label::new(Some(&v)));
-            list.append(&row);
-        }
-    }
-}
-
-fn render_history(list: &gtk::ListBox, res: Result<Vec<VersionHistoryEntry>, String>) {
-    list.remove_all();
-    match res {
-        Ok(entries) if entries.is_empty() => {
-            list.append(&note_row(&gettext("No version history recorded.")));
-        }
-        Ok(entries) => {
-            for entry in entries.iter().take(10) {
-                list.append(
-                    &libadwaita::ActionRow::builder()
-                        .title(&entry.version)
-                        .subtitle(format_datetime_display(&entry.created_at))
-                        .use_markup(false)
-                        .build(),
-                );
-            }
-        }
-        Err(err) => list.append(&note_row(&err)),
     }
 }

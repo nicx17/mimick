@@ -5,6 +5,7 @@ use gettextrs::gettext;
 use std::rc::Rc;
 
 use chrono::NaiveDate;
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -34,24 +35,30 @@ pub(super) fn large_files(ui: &Rc<LibraryWindowUi>, filter: LargeFilesFilter) ->
         .iter()
         .position(|mb| mb * MB == filter.min_bytes);
     let sizes = dropdown(&size_labels, size_at, &gettext("Smallest size"));
-    let ui_kind = ui.clone();
-    kinds.connect_selected_notify(move |kinds| {
-        let kind = KINDS.get(kinds.selected() as usize).copied();
-        let filter = LargeFilesFilter {
-            kind: kind.unwrap_or_default(),
-            ..filter
-        };
-        refilter(&ui_kind, LibrarySource::LargeFiles { filter });
-    });
-    let ui = ui.clone();
-    sizes.connect_selected_notify(move |sizes| {
-        let mb = MIN_SIZES_MB.get(sizes.selected() as usize).copied();
-        let filter = LargeFilesFilter {
-            min_bytes: mb.unwrap_or(0) * MB,
-            ..filter
-        };
-        refilter(&ui, LibrarySource::LargeFiles { filter });
-    });
+    kinds.connect_selected_notify(clone!(
+        #[weak]
+        ui,
+        move |kinds| {
+            let kind = KINDS.get(kinds.selected() as usize).copied();
+            let filter = LargeFilesFilter {
+                kind: kind.unwrap_or_default(),
+                ..filter
+            };
+            refilter(&ui, LibrarySource::LargeFiles { filter });
+        }
+    ));
+    sizes.connect_selected_notify(clone!(
+        #[weak]
+        ui,
+        move |sizes| {
+            let mb = MIN_SIZES_MB.get(sizes.selected() as usize).copied();
+            let filter = LargeFilesFilter {
+                min_bytes: mb.unwrap_or(0) * MB,
+                ..filter
+            };
+            refilter(&ui, LibrarySource::LargeFiles { filter });
+        }
+    ));
     vec![kinds.upcast(), sizes.upcast()]
 }
 
@@ -88,8 +95,12 @@ pub(super) fn dates_button(ui: &Rc<LibraryWindowUi>, range: &DayRange) -> gtk::W
         .tooltip_text(gettext("Show only photos taken between two days"))
         .valign(gtk::Align::Center)
         .build();
-    let (ui, range) = (ui.clone(), range.clone());
-    button.connect_clicked(move |_| present_dates(&ui, &range));
+    let range = range.clone();
+    button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| present_dates(&ui, &range)
+    ));
     button.upcast()
 }
 
@@ -170,14 +181,17 @@ pub(super) fn odd_dates_toggle(ui: &Rc<LibraryWindowUi>, which: OddDates) -> gtk
         OddDates::Early => "early",
     };
     group.set_active_name(Some(active));
-    let ui = ui.clone();
-    group.connect_active_name_notify(move |group| {
-        let which = match group.active_name().as_deref() {
-            Some("early") => OddDates::Early,
-            _ => OddDates::Future,
-        };
-        refilter(&ui, LibrarySource::UnusualDates { which });
-    });
+    group.connect_active_name_notify(clone!(
+        #[weak]
+        ui,
+        move |group| {
+            let which = match group.active_name().as_deref() {
+                Some("early") => OddDates::Early,
+                _ => OddDates::Future,
+            };
+            refilter(&ui, LibrarySource::UnusualDates { which });
+        }
+    ));
     group.upcast()
 }
 

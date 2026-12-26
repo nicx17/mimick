@@ -15,7 +15,7 @@ use crate::library::{LibraryWindowUi, ensure_current_user_id, navigation, search
 /// Connect action handlers to the album creation widgets.
 pub(super) fn connect_albums_create(ui: Rc<LibraryWindowUi>) {
     ui.albums.create_button.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| prompt_create_album(ui.clone())
     ));
@@ -107,14 +107,17 @@ pub(super) fn on_albums_page(ui: &LibraryWindowUi) -> bool {
 }
 
 pub(super) fn album_click_handler(ui: Rc<LibraryWindowUi>) -> AlbumClick {
+    let weak = Rc::downgrade(&ui);
     Rc::new(move |id: &str, name: String| {
-        navigation::navigate_source(
-            &ui,
-            LibrarySource::Album {
-                id: id.to_string(),
-                name,
-            },
-        );
+        if let Some(ui) = weak.upgrade() {
+            navigation::navigate_source(
+                &ui,
+                LibrarySource::Album {
+                    id: id.to_string(),
+                    name,
+                },
+            );
+        }
     })
 }
 

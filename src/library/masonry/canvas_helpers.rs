@@ -76,8 +76,13 @@ pub(super) fn cached_texture(
     bucket: ThumbnailSize,
     fit: Option<u32>,
 ) -> Option<gdk4::Texture> {
-    let get = |size| fit_candidates(fit).find_map(|edge| cache.get_fitted(asset_id, size, edge));
-    get(bucket).or_else(|| fallback_bucket(bucket).and_then(get))
+    let mut buf = [None; 4];
+    let mut len = 0;
+    for edge in fit_candidates(fit).take(buf.len()) {
+        buf[len] = edge;
+        len += 1;
+    }
+    cache.peek_fitted_any(asset_id, bucket, &buf[..len], fallback_bucket(bucket))
 }
 
 pub(super) fn tile_fit(fit_tiles: bool, bucket: ThumbnailSize, edge_px: f32) -> Option<u32> {

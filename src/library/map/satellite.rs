@@ -252,6 +252,9 @@ impl SatelliteData {
 
     /// A tile's WebP from the cache, revalidated once it is old; a stale copy is used when offline.
     async fn imagery(&self, id: TileId) -> Result<Option<glib::Bytes>, glib::Error> {
+        if !crate::cache_manager::is_enabled() {
+            return self.imagery_uncached(id).await;
+        }
         let (x, y, zoom) = id.signed();
         let cached = self.cache().tile_future(x, y, zoom).await.ok();
         let now = glib::DateTime::now_utc().ok();
@@ -271,6 +274,21 @@ impl SatelliteData {
             }
             Ok(TileFetch::Missing) => Ok(None),
             Ok(TileFetch::RetryAfter(_)) | Err(_) if stale.is_some() => Ok(stale),
+            Ok(TileFetch::RetryAfter(wait)) => Err(tile_error(
+                id,
+                &fill(
+                    gettext("VersaTiles asked to wait {seconds} s"),
+                    &[("seconds", &wait.as_secs().to_string())],
+                ),
+            )),
+            Err(err) => Err(tile_error(id, &err)),
+        }
+    }
+
+    async fn imagery_uncached(&self, id: TileId) -> Result<Option<glib::Bytes>, glib::Error> {
+        match self.download(id, None).await {
+            Ok(TileFetch::Found { bytes, .. }) => Ok(Some(glib::Bytes::from_owned(bytes))),
+            Ok(TileFetch::Unchanged | TileFetch::Missing) => Ok(None),
             Ok(TileFetch::RetryAfter(wait)) => Err(tile_error(
                 id,
                 &fill(

@@ -19,7 +19,7 @@ pub(super) struct RatingSection {
     asset_id: Rc<RefCell<String>>,
     rating: Rc<Cell<Option<u8>>>,
     editable: Rc<Cell<bool>>,
-    ui: Rc<RefCell<Option<Rc<LibraryWindowUi>>>>,
+    ui: Rc<RefCell<Option<std::rc::Weak<LibraryWindowUi>>>>,
 }
 
 impl RatingSection {
@@ -54,7 +54,7 @@ impl RatingSection {
     }
 
     pub(super) fn bind(&self, ui: Rc<LibraryWindowUi>) {
-        *self.ui.borrow_mut() = Some(ui);
+        *self.ui.borrow_mut() = Some(Rc::downgrade(&ui));
     }
 
     pub(super) fn clear(&self) {
@@ -110,7 +110,7 @@ impl RatingSection {
     }
 
     fn save(&self, rating: Option<u8>) {
-        let Some(ui) = self.ui.borrow().clone() else {
+        let Some(ui) = self.ui.borrow().as_ref().and_then(std::rc::Weak::upgrade) else {
             return;
         };
         let previous = self.rating.replace(rating);

@@ -129,6 +129,7 @@ fn test_clear_search_restores_previous_non_search_source() {
     });
     state.switch_source(LibrarySource::SmartSearch {
         query: "sunset".into(),
+        filters: Box::default(),
     });
 
     let (_, source, page) = state.clear_search_restore_previous_source().unwrap();

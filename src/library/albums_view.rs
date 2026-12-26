@@ -76,10 +76,10 @@ fn build_albums_shell() -> AlbumsShell {
     let outer = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .spacing(16)
-        .margin_top(16)
+        .margin_top(14)
         .margin_bottom(16)
-        .margin_start(16)
-        .margin_end(16)
+        .margin_start(12)
+        .margin_end(12)
         .build();
     let (header_row, filter_entry, create_button) = build_header();
     let stats = stats::label();
@@ -225,6 +225,17 @@ pub fn set_shared_only(parts: &AlbumsViewParts, shared_only: bool) {
 
 pub fn set_share_handler(parts: &AlbumsViewParts, share: AlbumShare) {
     *parts.cached_share.borrow_mut() = Some(share);
+}
+
+pub fn clear(parts: &AlbumsViewParts) {
+    *parts.cached_share.borrow_mut() = None;
+    *parts.cached_click.borrow_mut() = None;
+    *parts.cached_ctx.borrow_mut() = None;
+    parts.cached_albums.borrow_mut().clear();
+    parts.controls.expanded_years.borrow_mut().clear();
+    while let Some(child) = parts.sections_box.first_child() {
+        parts.sections_box.remove(&child);
+    }
 }
 
 fn shared_by_you(owned: Vec<&LibraryAlbum>) -> Vec<&LibraryAlbum> {

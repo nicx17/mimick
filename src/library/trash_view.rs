@@ -8,6 +8,7 @@ use crate::i18n::{fill, plural_n};
 use gettextrs::{gettext, ngettext};
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -106,26 +107,26 @@ pub(super) fn set_trash_mode(ui: &LibraryWindowUi, active: bool) {
 }
 
 pub(super) fn connect_trash_controls(ui: Rc<LibraryWindowUi>) {
-    let ui_restore_all = ui.clone();
-    ui.bulk
-        .trash
-        .restore_all
-        .connect_clicked(move |_| restore_all(ui_restore_all.clone()));
-    let ui_empty = ui.clone();
-    ui.bulk
-        .trash
-        .empty
-        .connect_clicked(move |_| confirm_empty_trash(ui_empty.clone()));
-    let ui_restore = ui.clone();
-    ui.bulk
-        .trash
-        .restore_selected
-        .connect_clicked(move |_| restore_selected(ui_restore.clone()));
-    let ui_delete = ui.clone();
-    ui.bulk
-        .trash
-        .delete_selected
-        .connect_clicked(move |_| confirm_delete_selected(ui_delete.clone()));
+    ui.bulk.trash.restore_all.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| restore_all(ui.clone())
+    ));
+    ui.bulk.trash.empty.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| confirm_empty_trash(ui.clone())
+    ));
+    ui.bulk.trash.restore_selected.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| restore_selected(ui.clone())
+    ));
+    ui.bulk.trash.delete_selected.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| confirm_delete_selected(ui.clone())
+    ));
 }
 
 fn selected_ids(ui: &Rc<LibraryWindowUi>) -> Vec<String> {

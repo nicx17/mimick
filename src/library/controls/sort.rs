@@ -16,7 +16,7 @@ pub(super) fn connect_sort_controls(ui: &Rc<LibraryWindowUi>) {
     // Rebuild the sort dropdown model when the visible content view changes:
     // each view has its own sort taxonomy.
     ui.content_stack.connect_visible_child_notify(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |stack| {
             let view = stack.visible_child_name();
@@ -45,7 +45,7 @@ pub(super) fn connect_sort_controls(ui: &Rc<LibraryWindowUi>) {
     ));
 
     ui.controls.sort_mode.connect_selected_notify(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |dropdown| apply_sort_selection(&ui, dropdown.selected())
     ));

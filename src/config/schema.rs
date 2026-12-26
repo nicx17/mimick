@@ -148,6 +148,9 @@ pub struct ConfigData {
     /// The editor's last bar colour, as "#rrggbb".
     #[serde(default = "default_bar_colour")]
     pub edit_bar_colour: String,
+    /// Save thumbnails, previews, and local metadata on disk. Turn off for cacheless mode.
+    #[serde(default = "default_true")]
+    pub disk_cache_enabled: bool,
     /// Total on-disk cache cap in megabytes across all subcaches
     /// (thumbnails, raw_decode, exif, video, preview, open-in).
     /// Pruning runs once at startup. Defaults to 2000 MB.
@@ -263,7 +266,7 @@ fn default_cache_disk_cap_mb() -> u32 {
 }
 
 fn default_cache_memory_cap_mb() -> u32 {
-    2048
+    512
 }
 
 fn default_grid_border_color() -> String {
@@ -302,5 +305,18 @@ mod tests {
         assert!(read.edit_copy_stacks);
         assert_eq!(read.edit_redact_style, "bar");
         assert_eq!(read.edit_bar_colour, "#ff8800");
+    }
+
+    #[test]
+    fn disk_cache_defaults_on_and_round_trips_off() {
+        let fresh: ConfigData = serde_json::from_str("{}").unwrap();
+        assert!(fresh.disk_cache_enabled);
+        let changed = ConfigData {
+            disk_cache_enabled: false,
+            ..ConfigData::default()
+        };
+        let saved = serde_json::to_string(&changed).unwrap();
+        let read: ConfigData = serde_json::from_str(&saved).unwrap();
+        assert!(!read.disk_cache_enabled);
     }
 }

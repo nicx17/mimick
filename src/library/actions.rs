@@ -152,7 +152,7 @@ pub(super) fn connect_bulk_actions(
     clear_btn: gtk::Button,
 ) {
     clear_btn.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             ui.grid.selection.unselect_all();
@@ -161,7 +161,7 @@ pub(super) fn connect_bulk_actions(
     ));
 
     download_btn.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             let downloads: Vec<(String, String)> = collect_selected_assets(&ui)
@@ -175,7 +175,7 @@ pub(super) fn connect_bulk_actions(
     ));
 
     delete_btn.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             confirm_and_bulk_delete(ui.clone());
@@ -190,8 +190,10 @@ fn connect_delete_key(ui: Rc<LibraryWindowUi>) {
     // in the search box or while the lightbox page is showing.
     let delete_key = gtk::EventControllerKey::new();
     delete_key.connect_key_pressed(clone!(
-        #[strong]
+        #[weak]
         ui,
+        #[upgrade_or]
+        glib::Propagation::Proceed,
         move |_, keyval, _, _| {
             if keyval != gtk::gdk::Key::Delete || selection_count(&ui.grid.selection) == 0 {
                 return glib::Propagation::Proceed;
@@ -209,34 +211,38 @@ fn connect_delete_key(ui: Rc<LibraryWindowUi>) {
 
 /// Selection-bar button: a menu to make a new link of the selection, or add it to a link.
 pub(super) fn connect_bulk_share_link(ui: Rc<LibraryWindowUi>, button: &gtk::Button) {
-    button.connect_clicked(move |button| {
-        let ids = selected_server_ids(&ui);
-        if ids.is_empty() {
-            return;
+    button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |button| {
+            let ids = selected_server_ids(&ui);
+            if ids.is_empty() {
+                return;
+            }
+            let (x, y) = (f64::from(button.width()) / 2.0, 0.0);
+            let menu = super::context_menu::Menu::new(button, x, y);
+            let (ui_new, ids_new) = (ui.clone(), ids.clone());
+            menu.add_with_icon(
+                "mimick-share-symbolic",
+                &gettext("New Link…"),
+                false,
+                move || create_link_for(&ui_new, ids_new.clone()),
+            );
+            let ui_add = ui.clone();
+            menu.add_with_icon(
+                "insert-link-symbolic",
+                &gettext("Add to Existing Link…"),
+                false,
+                move || super::shared_link_photos::add_to_link(&ui_add, ids.clone()),
+            );
+            // On narrow windows the button sits in "More actions", so there's nothing to point at.
+            if button.is_mapped() {
+                menu.popup();
+            } else {
+                menu.present_sheet(&ui.window);
+            }
         }
-        let (x, y) = (f64::from(button.width()) / 2.0, 0.0);
-        let menu = super::context_menu::Menu::new(button, x, y);
-        let (ui_new, ids_new) = (ui.clone(), ids.clone());
-        menu.add_with_icon(
-            "mimick-share-symbolic",
-            &gettext("New Link…"),
-            false,
-            move || create_link_for(&ui_new, ids_new.clone()),
-        );
-        let ui_add = ui.clone();
-        menu.add_with_icon(
-            "insert-link-symbolic",
-            &gettext("Add to Existing Link…"),
-            false,
-            move || super::shared_link_photos::add_to_link(&ui_add, ids.clone()),
-        );
-        // On narrow windows the button sits in "More actions", so there's nothing to point at.
-        if button.is_mapped() {
-            menu.popup();
-        } else {
-            menu.present_sheet(&ui.window);
-        }
-    });
+    ));
 }
 
 /// A new public link for `ids`; the selection clears once it's made.
@@ -305,25 +311,42 @@ fn clear_selection_after(ui: &Rc<LibraryWindowUi>) -> Rc<dyn Fn()> {
     })
 }
 
+/// Run `on_owned` with owned server IDs, title, and post-fix hook, or alert when none are owned.
+fn connect_owned_bulk(
+    ui: Rc<LibraryWindowUi>,
+    button: &gtk::Button,
+    not_owned_msg: String,
+    on_owned: impl Fn(&Rc<LibraryWindowUi>, Vec<String>, String, Rc<dyn Fn()>) + 'static,
+) {
+    button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let (on_server, ids) = owned_server_selection(&ui);
+            if on_server == 0 {
+                return;
+            }
+            if ids.is_empty() {
+                show_alert_dialog(&ui, &gettext("Not Your Photos"), &not_owned_msg);
+                return;
+            }
+            let title = batch_title(ids.len(), on_server);
+            let on_done =
+                super::utilities::after_fixing(&ui, ids.clone(), clear_selection_after(&ui));
+            on_owned(&ui, ids, title, on_done);
+        }
+    ));
+}
+
 /// Selection-bar button: give every selected server asset the user owns one location.
 pub(super) fn connect_bulk_location(ui: Rc<LibraryWindowUi>, button: &gtk::Button) {
-    button.connect_clicked(move |_| {
-        let (on_server, ids) = owned_server_selection(&ui);
-        if on_server == 0 {
-            return;
-        }
-        if ids.is_empty() {
-            show_alert_dialog(
-                &ui,
-                &gettext("Not Your Photos"),
-                &gettext("Only the owner can change where a photo was taken, and the selected photos belong to other people."),
-            );
-            return;
-        }
-        let on_saved = super::utilities::after_fixing(&ui, ids.clone(), clear_selection_after(&ui));
+    let msg = gettext(
+        "Only the owner can change where a photo was taken, and the selected photos belong to other people.",
+    );
+    connect_owned_bulk(ui, button, msg, |ui, ids, title, on_saved| {
         let target = super::map::LocationTarget {
-            title: batch_title(ids.len(), on_server),
-            around: taken_span(&selected_items(&ui)),
+            title,
+            around: taken_span(&selected_items(ui)),
             ids,
             initial: None,
         };
@@ -340,39 +363,36 @@ fn taken_span(items: &[AssetObject]) -> Option<(String, String)> {
 
 /// Selection-bar button: set or shift the capture date of every selected asset the user owns.
 pub(super) fn connect_bulk_date(ui: Rc<LibraryWindowUi>, button: &gtk::Button) {
-    button.connect_clicked(move |_| {
-        let (on_server, ids) = owned_server_selection(&ui);
-        if on_server == 0 {
-            return;
-        }
-        if ids.is_empty() {
-            show_alert_dialog(
-                &ui,
-                &gettext("Not Your Photos"),
-                &gettext("Only the owner can change when a photo was taken, and the selected photos belong to other people."),
-            );
-            return;
-        }
-        let title = batch_title(ids.len(), on_server);
-        let on_done = super::utilities::after_fixing(&ui, ids.clone(), clear_selection_after(&ui));
-        super::bulk_date::present(&ui, ids, title, on_done);
+    let msg = gettext(
+        "Only the owner can change when a photo was taken, and the selected photos belong to other people.",
+    );
+    connect_owned_bulk(ui, button, msg, |ui, ids, title, on_done| {
+        super::bulk_date::present(ui, ids, title, on_done);
     });
 }
 
 /// Selection-bar button: add every selected server asset to an album.
 pub(super) fn connect_bulk_add_to_album(ui: Rc<LibraryWindowUi>) {
-    ui.bulk.add_to_album.clone().connect_clicked(move |_| {
-        let ids = selected_server_ids(&ui);
-        super::album_picker::present(&ui, ids, clear_selection_after(&ui));
-    });
+    ui.bulk.add_to_album.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let ids = selected_server_ids(&ui);
+            super::album_picker::present(&ui, ids, clear_selection_after(&ui));
+        }
+    ));
 }
 
 /// Selection-bar button: take every selected server asset out of the open album.
 pub(super) fn connect_bulk_remove_from_album(ui: Rc<LibraryWindowUi>) {
-    ui.bulk.remove_from_album.clone().connect_clicked(move |_| {
-        let ids = selected_server_ids(&ui);
-        super::album_assets::remove(&ui, ids, clear_selection_after(&ui));
-    });
+    ui.bulk.remove_from_album.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let ids = selected_server_ids(&ui);
+            super::album_assets::remove(&ui, ids, clear_selection_after(&ui));
+        }
+    ));
 }
 
 fn selected_server_ids(ui: &Rc<LibraryWindowUi>) -> Vec<String> {
@@ -385,22 +405,24 @@ fn selected_server_ids(ui: &Rc<LibraryWindowUi>) -> Vec<String> {
 
 /// "Stack selected": two or more of your own photos, anywhere but the Trash.
 pub(super) fn connect_bulk_stack(ui: Rc<LibraryWindowUi>) {
-    let sync = {
-        let ui = ui.clone();
-        move || {
-            let owned = owned_selection_ids(&ui).len();
-            let trash = super::trash_view::is_trash_active(&ui);
-            ui.bulk.stack.set_visible(owned >= 2 && !trash);
-        }
+    let sync = |ui: &Rc<LibraryWindowUi>| {
+        let owned = owned_selection_ids(ui).len();
+        let trash = super::trash_view::is_trash_active(ui);
+        ui.bulk.stack.set_visible(owned >= 2 && !trash);
     };
-    let on_change = sync.clone();
-    ui.grid
-        .selection
-        .connect_selection_changed(move |_, _, _| on_change());
-    sync();
-    ui.bulk.stack.clone().connect_clicked(move |_| {
-        super::lightbox::stack_selected(&ui, owned_selection_ids(&ui));
-    });
+    ui.grid.selection.connect_selection_changed(clone!(
+        #[weak]
+        ui,
+        move |_, _, _| sync(&ui)
+    ));
+    sync(&ui);
+    ui.bulk.stack.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            super::lightbox::stack_selected(&ui, owned_selection_ids(&ui));
+        }
+    ));
 }
 
 /// Selected photos you own on the server, in grid order; the first becomes a new stack's cover.
@@ -413,17 +435,21 @@ pub(super) fn owned_selection_ids(ui: &Rc<LibraryWindowUi>) -> Vec<String> {
 }
 
 pub(super) fn connect_bulk_archive(ui: Rc<LibraryWindowUi>) {
-    ui.bulk.archive.clone().connect_clicked(move |_| {
-        let archived = !matches!(
-            ui.ctx.library_state.lock().source,
-            super::state::LibrarySource::Archive
-        );
-        let ui_done = ui.clone();
-        super::archive::set_archived(&ui, selected_items(&ui), archived, move |_| {
-            ui_done.grid.selection.unselect_all();
-            ui_done.select_toggle.set_active(false);
-        });
-    });
+    ui.bulk.archive.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let archived = !matches!(
+                ui.ctx.library_state.lock().source,
+                super::state::LibrarySource::Archive
+            );
+            let ui_done = ui.clone();
+            super::archive::set_archived(&ui, selected_items(&ui), archived, move |_| {
+                ui_done.grid.selection.unselect_all();
+                ui_done.select_toggle.set_active(false);
+            });
+        }
+    ));
 }
 
 pub(super) fn selection_count(selection: &gtk::MultiSelection) -> u32 {

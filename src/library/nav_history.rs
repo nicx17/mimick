@@ -175,16 +175,19 @@ mod tests {
         state.navigate_to(Location::Page(LibraryPage::Search));
         state.navigate_to(source(LibrarySource::SmartSearch {
             query: "sun".into(),
+            filters: Box::default(),
         }));
         state.navigate_to(source(LibrarySource::SmartSearch {
             query: "sunset".into(),
+            filters: Box::default(),
         }));
         state.navigate_to(source(LibrarySource::Trash));
 
         assert_eq!(
             state.navigate_back(),
             Some(source(LibrarySource::SmartSearch {
-                query: "sunset".into()
+                query: "sunset".into(),
+                filters: Box::default(),
             }))
         );
         assert_eq!(

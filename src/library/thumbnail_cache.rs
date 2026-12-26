@@ -12,20 +12,22 @@ use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::path::PathBuf;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use gdk4::Texture;
-use gdk4::prelude::TextureExt;
-use lru::LruCache;
 use tokio::sync::{Semaphore, watch};
 
 use crate::api_client::{ImmichApiClient, ThumbnailSize};
 
 mod decode;
 mod local;
+mod memory;
 mod screen;
+pub(in crate::library) use decode::decode_fast_in_process;
 #[cfg(test)]
 use decode::read_cached_texture;
 use decode::{check_cancelled, decode_to_scaled_texture, read_cached_bytes, target_dim_for_bucket};
+use memory::{SizedLruCache, memory_budget, read_meminfo_total_bytes, split_budget};
 
 const FALLBACK_CPUS: usize = 4;
 const SMALL_LOAD_MAX: usize = 16;
@@ -70,145 +72,28 @@ async fn await_inflight(mut rx: InflightRx) -> Result<Texture, String> {
     }
 }
 
-/// LRU Cache that limits memory usage based on estimated byte size.
-struct SizedLruCache {
-    inner: LruCache<String, Texture>,
-    current_bytes: usize,
-    max_bytes: usize,
-    evictions_since_log: usize,
-    hits: u64,
-    misses: u64,
-    evictions: u64,
-    full: bool,
+#[derive(Clone, Copy)]
+enum CacheTier {
+    Grid,
+    Preview,
 }
 
-impl SizedLruCache {
-    /// Construct a new LRU cache with a specific byte limit.
-    fn new(max_bytes: usize) -> Self {
-        Self {
-            inner: LruCache::unbounded(),
-            current_bytes: 0,
-            max_bytes,
-            evictions_since_log: 0,
-            hits: 0,
-            misses: 0,
-            evictions: 0,
-            full: false,
-        }
-    }
-
-    fn stats(&mut self) -> (usize, usize, usize, usize) {
-        let evictions = self.evictions_since_log;
-        self.evictions_since_log = 0;
-        (
-            self.inner.len(),
-            self.current_bytes,
-            self.max_bytes,
-            evictions,
-        )
-    }
-
-    /// Retrieve a texture from the cache if present, updating LRU recency.
-    fn get(&mut self, key: &str) -> Option<Texture> {
-        self.inner.get(key).cloned()
-    }
-
-    fn peek(&self, key: &str) -> Option<Texture> {
-        self.inner.peek(key).cloned()
-    }
-
-    fn lookup(&mut self, key: &str) -> Option<Texture> {
-        let found = self.get(key);
-        if found.is_some() {
-            self.hits += 1;
-        } else {
-            self.misses += 1;
-        }
-        found
-    }
-
-    /// Insert a texture into the cache, evicting entries to respect the byte budget.
-    fn insert(&mut self, key: String, texture: Texture) {
-        let added = estimate_texture_bytes(&texture);
-        if let Some(previous) = self.inner.put(key, texture) {
-            self.current_bytes = self
-                .current_bytes
-                .saturating_sub(estimate_texture_bytes(&previous));
-        }
-        self.current_bytes = self.current_bytes.saturating_add(added);
-        self.evict_to_budget();
-    }
-
-    /// Drops every entry for `asset_id`; all its keys end in `:{asset_id}`.
-    fn remove_asset(&mut self, asset_id: &str) {
-        let suffix = format!(":{asset_id}");
-        let keys: Vec<String> = self
-            .inner
-            .iter()
-            .filter(|(key, _)| key.ends_with(&suffix))
-            .map(|(key, _)| key.clone())
-            .collect();
-        for key in keys {
-            if let Some(texture) = self.inner.pop(&key) {
-                self.current_bytes = self
-                    .current_bytes
-                    .saturating_sub(estimate_texture_bytes(&texture));
-            }
-        }
-    }
-
-    fn set_max_bytes(&mut self, max_bytes: usize) {
-        self.max_bytes = max_bytes;
-        self.evict_to_budget();
-    }
-
-    fn evict_to_budget(&mut self) {
-        let evictions_before = self.evictions;
-        while self.current_bytes > self.max_bytes {
-            if let Some((_key, removed)) = self.inner.pop_lru() {
-                self.current_bytes = self
-                    .current_bytes
-                    .saturating_sub(estimate_texture_bytes(&removed));
-                self.evictions_since_log += 1;
-                self.evictions += 1;
-            } else {
-                break;
-            }
-        }
-        if self.evictions > evictions_before && !self.full {
-            self.full = true;
-            log::info!(
-                "Thumbnail cache reached its budget, evicting least recently used: {}",
-                self.summary()
-            );
-        }
-    }
-
-    /// Clear all cached items and reset the current byte counter.
-    fn clear(&mut self) {
-        self.inner.clear();
-        self.current_bytes = 0;
-        self.full = false;
-    }
-
-    fn summary(&self) -> String {
-        format!(
-            "entries={} used={}MB budget={}MB hits={} misses={} evictions={}",
-            self.inner.len(),
-            self.current_bytes / (1024 * 1024),
-            self.max_bytes / (1024 * 1024),
-            self.hits,
-            self.misses,
-            self.evictions,
-        )
-    }
+struct RemoteThumbReq<'a> {
+    asset_id: &'a str,
+    size: ThumbnailSize,
+    edited: bool,
+    key: String,
+    max_dim: i32,
+    tier: CacheTier,
 }
 
 /// A combined memory (LRU) and disk-based caching manager for remote and local assets.
 pub struct ThumbnailCache {
     api_client: std::sync::Arc<ImmichApiClient>,
     memory: Mutex<SizedLruCache>,
+    previews: Mutex<SizedLruCache>,
     cache_dir: PathBuf,
+    disk_cache_enabled: AtomicBool,
     small_semaphore: Arc<Semaphore>,
     large_semaphore: Arc<Semaphore>,
     inflight: InflightMap,
@@ -217,29 +102,38 @@ pub struct ThumbnailCache {
 impl ThumbnailCache {
     /// Construct a new thumbnail cache manager. Disk pruning is handled
     /// centrally by `cache_manager` at startup, not here.
-    pub fn new(api_client: std::sync::Arc<ImmichApiClient>, memory_limit_mb: u32) -> Self {
+    pub fn new(
+        api_client: std::sync::Arc<ImmichApiClient>,
+        memory_limit_mb: u32,
+        disk_cache_enabled: bool,
+    ) -> Self {
         let cache_dir = crate::profile::cache_dir()
             .unwrap_or_else(|| PathBuf::from("/tmp").join(crate::profile::dir_segment()))
             .join("thumbnails");
 
         let max_bytes = memory_budget(memory_limit_mb, read_meminfo_total_bytes().unwrap_or(0));
+        let (grid_bytes, preview_bytes) = split_budget(max_bytes);
         let cpus = std::thread::available_parallelism()
             .map(std::num::NonZero::get)
             .unwrap_or(FALLBACK_CPUS);
         let small = SMALL_LOAD_MAX.min(cpus.saturating_mul(2)).max(2);
         let large = LARGE_LOAD_MAX.min(cpus).max(2);
         log::info!(
-            "ThumbnailCache memory budget: {} MB (limit {} MB), concurrency small={} large={}",
-            max_bytes / (1024 * 1024),
+            "ThumbnailCache memory budget: grid={} MB preview={} MB (limit {} MB), disk_cache={}, concurrency small={} large={}",
+            grid_bytes / (1024 * 1024),
+            preview_bytes / (1024 * 1024),
             memory_limit_mb,
+            disk_cache_enabled,
             small,
             large,
         );
 
         Self {
             api_client,
-            memory: Mutex::new(SizedLruCache::new(max_bytes)),
+            memory: Mutex::new(SizedLruCache::new("grid", grid_bytes)),
+            previews: Mutex::new(SizedLruCache::new("preview", preview_bytes)),
             cache_dir,
+            disk_cache_enabled: AtomicBool::new(disk_cache_enabled),
             small_semaphore: Arc::new(Semaphore::new(small)),
             large_semaphore: Arc::new(Semaphore::new(large)),
             inflight: Arc::new(Mutex::new(HashMap::new())),
@@ -252,13 +146,31 @@ impl ThumbnailCache {
         cache_dir: PathBuf,
         max_bytes: usize,
     ) -> Self {
+        let (grid_bytes, preview_bytes) = split_budget(max_bytes);
         Self {
             api_client,
-            memory: Mutex::new(SizedLruCache::new(max_bytes)),
+            memory: Mutex::new(SizedLruCache::new("grid", grid_bytes)),
+            previews: Mutex::new(SizedLruCache::new("preview", preview_bytes)),
             cache_dir,
+            disk_cache_enabled: AtomicBool::new(true),
             small_semaphore: Arc::new(Semaphore::new(SMALL_LOAD_MAX)),
             large_semaphore: Arc::new(Semaphore::new(LARGE_LOAD_MAX)),
             inflight: Arc::new(Mutex::new(HashMap::new())),
+        }
+    }
+
+    pub fn set_disk_cache_enabled(&self, enabled: bool) {
+        self.disk_cache_enabled.store(enabled, Ordering::Relaxed);
+    }
+
+    pub fn disk_cache_enabled(&self) -> bool {
+        self.disk_cache_enabled.load(Ordering::Relaxed)
+    }
+
+    fn cache_for(&self, tier: CacheTier) -> &Mutex<SizedLruCache> {
+        match tier {
+            CacheTier::Grid => &self.memory,
+            CacheTier::Preview => &self.previews,
         }
     }
 
@@ -276,6 +188,26 @@ impl ThumbnailCache {
     ) -> Option<Texture> {
         let (key, _) = memory_target(asset_id, size, false, fit);
         self.memory.lock().get(&key)
+    }
+
+    /// Read-only lookup across candidate edges and optional fallback bucket under one lock.
+    pub fn peek_fitted_any(
+        &self,
+        asset_id: &str,
+        bucket: ThumbnailSize,
+        edges: &[Option<u32>],
+        fallback: Option<ThumbnailSize>,
+    ) -> Option<Texture> {
+        let memory = self.memory.lock();
+        for size in std::iter::once(bucket).chain(fallback) {
+            for &edge in edges {
+                let (key, _) = memory_target(asset_id, size, false, edge);
+                if let Some(texture) = memory.peek(&key) {
+                    return Some(texture);
+                }
+            }
+        }
+        None
     }
 
     /// Same as `get_cached` but does not touch LRU order. Use for read-only
@@ -297,7 +229,7 @@ impl ThumbnailCache {
     /// Preview texture from memory; edited renders are cached apart from unedited ones.
     pub fn get_cached_preview(&self, asset_id: &str, edited: bool) -> Option<Texture> {
         let key = cache_key(asset_id, ThumbnailSize::Preview, edited);
-        self.memory.lock().get(&key)
+        self.previews.lock().get(&key)
     }
 
     /// (entries, current_bytes, max_bytes, evictions_since_last_call).
@@ -347,41 +279,50 @@ impl ThumbnailCache {
     where
         F: Fn() -> bool,
     {
-        let target = memory_target(asset_id, size, false, fit);
-        self.load_remote(asset_id, size, false, target, is_cancelled)
-            .await
+        let (key, max_dim) = memory_target(asset_id, size, false, fit);
+        let req = RemoteThumbReq {
+            asset_id,
+            size,
+            edited: false,
+            key,
+            max_dim,
+            tier: CacheTier::Grid,
+        };
+        self.load_remote(req, is_cancelled).await
     }
 
     /// Lightbox preview, or Immich's edited render of it when `edited` is set.
     pub async fn load_preview(&self, asset_id: &str, edited: bool) -> Result<Texture, String> {
-        let target = memory_target(asset_id, ThumbnailSize::Preview, edited, None);
-        self.load_remote(asset_id, ThumbnailSize::Preview, edited, target, || false)
-            .await
+        let (key, max_dim) = memory_target(asset_id, ThumbnailSize::Preview, edited, None);
+        let req = RemoteThumbReq {
+            asset_id,
+            size: ThumbnailSize::Preview,
+            edited,
+            key,
+            max_dim,
+            tier: CacheTier::Preview,
+        };
+        self.load_remote(req, || false).await
     }
 
     /// Memory cache, then in-flight request, then disk cache, then the server.
     async fn load_remote<F>(
         &self,
-        asset_id: &str,
-        size: ThumbnailSize,
-        edited: bool,
-        (key, max_dim): (String, i32),
+        req: RemoteThumbReq<'_>,
         is_cancelled: F,
     ) -> Result<Texture, String>
     where
         F: Fn() -> bool,
     {
-        if let Some(texture) = self.memory.lock().lookup(&key) {
+        if let Some(texture) = self.cache_for(req.tier).lock().lookup(&req.key) {
             return Ok(texture);
         }
 
-        let guard = match self.enter_inflight(&key) {
+        let guard = match self.enter_inflight(&req.key) {
             Ok(guard) => guard,
             Err(rx) => return await_inflight(rx).await,
         };
-        let result = self
-            .fetch_remote_thumbnail(asset_id, size, edited, (&key, max_dim), &is_cancelled)
-            .await;
+        let result = self.fetch_remote_thumbnail(&req, &is_cancelled).await;
         guard.publish(result.clone());
         result
     }
@@ -389,54 +330,64 @@ impl ThumbnailCache {
     /// Internal helper that performs the actual network request and disk backup logic.
     async fn fetch_remote_thumbnail(
         &self,
-        asset_id: &str,
-        size: ThumbnailSize,
-        edited: bool,
-        (key, max_dim): (&str, i32),
+        req: &RemoteThumbReq<'_>,
         is_cancelled: &dyn Fn() -> bool,
     ) -> Result<Texture, String> {
         check_cancelled(is_cancelled)?;
         let _permit = self
-            .semaphore_for(size)
+            .semaphore_for(req.size)
             .acquire_owned()
             .await
             .map_err(|err| err.to_string())?;
         check_cancelled(is_cancelled)?;
-        if let Some(texture) = self.memory.lock().get(key) {
+        if let Some(texture) = self.cache_for(req.tier).lock().get(&req.key) {
             return Ok(texture);
         }
 
-        let cache_file = self.cache_file(asset_id, size, edited);
-        if let Some(bytes) = read_cached_bytes(cache_file.clone()).await? {
-            return self.decode_into_memory(bytes, max_dim, key).await;
+        let cache_file = self
+            .disk_cache_enabled()
+            .then(|| self.cache_file(req.asset_id, req.size, req.edited));
+        if let Some(file) = &cache_file
+            && let Some(bytes) = read_cached_bytes(file.clone()).await?
+        {
+            return self
+                .decode_into_memory(bytes, req.max_dim, &req.key, req.tier)
+                .await;
         }
 
         check_cancelled(is_cancelled)?;
         let bytes = self
             .api_client
-            .fetch_thumbnail(asset_id, size, edited)
+            .fetch_thumbnail(req.asset_id, req.size, req.edited)
             .await?;
-        write_cache_bytes(cache_file, bytes.clone()).await;
-        self.decode_into_memory(bytes, max_dim, key).await
+        if let Some(file) = cache_file {
+            write_cache_bytes(file, bytes.clone()).await;
+        }
+        self.decode_into_memory(bytes, req.max_dim, &req.key, req.tier)
+            .await
     }
 
-    /// Decode thumbnail bytes to fit `max_dim` and keep the texture in the memory cache under `key`.
+    /// Decode thumbnail bytes to fit `max_dim` and keep the texture in `tier` under `key`.
     async fn decode_into_memory(
         &self,
         bytes: Vec<u8>,
         max_dim: i32,
         key: &str,
+        tier: CacheTier,
     ) -> Result<Texture, String> {
         let texture = decode_to_scaled_texture(bytes, max_dim)
             .await
             .map_err(|err| err.to_string())?;
-        self.memory.lock().insert(key.to_string(), texture.clone());
+        self.cache_for(tier)
+            .lock()
+            .insert(key.to_string(), texture.clone());
         Ok(texture)
     }
 
     /// Purge all memory caches and completely delete the disk cache directory.
     pub fn clear(&self) -> Result<(), String> {
         self.memory.lock().clear();
+        self.previews.lock().clear();
         if self.cache_dir.exists() {
             std::fs::remove_dir_all(&self.cache_dir).map_err(|err| err.to_string())?;
         }
@@ -446,6 +397,7 @@ impl ThumbnailCache {
     /// Forgets an asset's thumbnails and previews, in memory and on disk, after Immich re-renders it.
     pub fn forget(&self, asset_id: &str) {
         self.memory.lock().remove_asset(asset_id);
+        self.previews.lock().remove_asset(asset_id);
         let sizes = [
             ThumbnailSize::Thumbnail,
             ThumbnailSize::Preview,
@@ -460,12 +412,15 @@ impl ThumbnailCache {
 
     pub fn set_memory_limit(&self, limit_mb: u32) {
         let max_bytes = memory_budget(limit_mb, read_meminfo_total_bytes().unwrap_or(0));
+        let (grid_bytes, preview_bytes) = split_budget(max_bytes);
         log::info!(
-            "Thumbnail cache limit set to {} MB (budget {} MB)",
+            "Thumbnail cache limit set to {} MB (grid={} MB preview={} MB)",
             limit_mb,
-            max_bytes / (1024 * 1024)
+            grid_bytes / (1024 * 1024),
+            preview_bytes / (1024 * 1024),
         );
-        self.memory.lock().set_max_bytes(max_bytes);
+        self.memory.lock().set_max_bytes(grid_bytes);
+        self.previews.lock().set_max_bytes(preview_bytes);
     }
 
     /// Drop every cached texture from RAM without touching the disk cache.
@@ -473,11 +428,14 @@ impl ThumbnailCache {
     /// released until the user reopens it.
     pub fn clear_memory(&self) {
         let mut memory = self.memory.lock();
+        let mut previews = self.previews.lock();
         log::info!(
-            "Thumbnail cache released on window close: {}",
-            memory.summary()
+            "Thumbnail cache released on window close: grid[{}] preview[{}]",
+            memory.summary(),
+            previews.summary(),
         );
         memory.clear();
+        previews.clear();
     }
 
     /// Return the physical disk cache path for a remote asset thumbnail.
@@ -554,31 +512,6 @@ async fn write_cache_bytes(cache_file: PathBuf, bytes: Vec<u8>) {
         }
     })
     .await;
-}
-
-/// Estimate memory byte size occupied by a texture.
-fn estimate_texture_bytes(texture: &Texture) -> usize {
-    texture.width().max(1) as usize * texture.height().max(1) as usize * 4
-}
-
-/// The user's limit, but never more than half of `total_ram` (when known) so phones stay usable.
-fn memory_budget(limit_mb: u32, total_ram: usize) -> usize {
-    let limit = limit_mb as usize * 1024 * 1024;
-    if total_ram == 0 {
-        return limit;
-    }
-    limit.min(total_ram / 2)
-}
-
-fn read_meminfo_total_bytes() -> Option<usize> {
-    let text = std::fs::read_to_string("/proc/meminfo").ok()?;
-    for line in text.lines() {
-        if let Some(rest) = line.strip_prefix(&gettext("MemTotal:")) {
-            let kb: usize = rest.split_whitespace().next()?.parse().ok()?;
-            return Some(kb.saturating_mul(1024));
-        }
-    }
-    None
 }
 
 #[cfg(test)]

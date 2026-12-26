@@ -41,8 +41,10 @@ impl Lightbox {
     pub(super) fn instant_texture(&self, info: &AssetInfo) -> Option<gdk4::Texture> {
         let cache = &self.ui.ctx.thumbnail_cache;
         let edited = info.edited && !info.is_video();
-        info.decoded_from_disk()
-            .then(|| cache.cached_screen(&info.asset_id, false, self.screen_edge()))
+        let use_screen = !info.is_video()
+            && (info.decoded_from_disk() || self.actions.resolution_toggle.is_active());
+        use_screen
+            .then(|| cache.cached_screen(&info.asset_id, edited, self.screen_edge()))
             .flatten()
             .or_else(|| cache.get_cached_preview(&info.asset_id, edited))
             .or_else(|| cache.get_cached(&info.asset_id, ThumbnailSize::Thumbnail))

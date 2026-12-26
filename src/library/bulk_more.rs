@@ -5,6 +5,7 @@ use crate::i18n::{fill, plural_n};
 use gettextrs::{gettext, ngettext};
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 
 use super::LibraryWindowUi;
@@ -17,33 +18,45 @@ use super::favorites;
 
 pub(super) fn connect(ui: &Rc<LibraryWindowUi>) {
     connect_favorite(ui);
-    let ui_description = ui.clone();
-    ui.bulk
-        .description
-        .connect_clicked(move |_| edit_description(&ui_description));
-    let ui_tags = ui.clone();
-    ui.bulk.tags.connect_clicked(move |_| {
-        if let Some(ids) = owned_ids_or_explain(&ui_tags) {
-            super::bulk_tags::present(&ui_tags, ids);
-        }
-    });
-    let ui_rating = ui.clone();
-    ui.bulk.rating.connect_clicked(move |_| {
-        if let Some(ids) = owned_ids_or_explain(&ui_rating) {
-            super::bulk_rating::present(&ui_rating, ids);
-        }
-    });
-    let ui_live = ui.clone();
-    ui.bulk
-        .link_live
-        .connect_clicked(move |_| link_selected_live_pair(&ui_live));
-    for (job, button) in &ui.bulk.jobs {
-        let (ui, job) = (ui.clone(), *job);
-        button.connect_clicked(move |_| {
+    ui.bulk.description.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| edit_description(&ui)
+    ));
+    ui.bulk.tags.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
             if let Some(ids) = owned_ids_or_explain(&ui) {
-                asset_jobs::run_bulk(&ui, job, ids);
+                super::bulk_tags::present(&ui, ids);
             }
-        });
+        }
+    ));
+    ui.bulk.rating.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            if let Some(ids) = owned_ids_or_explain(&ui) {
+                super::bulk_rating::present(&ui, ids);
+            }
+        }
+    ));
+    ui.bulk.link_live.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| link_selected_live_pair(&ui)
+    ));
+    for (job, button) in &ui.bulk.jobs {
+        let job = *job;
+        button.connect_clicked(clone!(
+            #[weak]
+            ui,
+            move |_| {
+                if let Some(ids) = owned_ids_or_explain(&ui) {
+                    asset_jobs::run_bulk(&ui, job, ids);
+                }
+            }
+        ));
     }
 }
 
@@ -69,14 +82,16 @@ fn all_favorite(ui: &Rc<LibraryWindowUi>) -> bool {
 }
 
 fn connect_favorite(ui: &Rc<LibraryWindowUi>) {
-    let ui_sync = ui.clone();
-    ui.grid
-        .selection
-        .connect_selection_changed(move |_, _, _| sync_favorite(&ui_sync));
-    let ui_click = ui.clone();
-    ui.bulk
-        .favorite
-        .connect_clicked(move |_| toggle_favorite(&ui_click));
+    ui.grid.selection.connect_selection_changed(clone!(
+        #[weak]
+        ui,
+        move |_, _, _| sync_favorite(&ui)
+    ));
+    ui.bulk.favorite.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| toggle_favorite(&ui)
+    ));
 }
 
 /// A filled heart when the selection is all favorites already, an outline otherwise.

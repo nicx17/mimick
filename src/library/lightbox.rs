@@ -123,13 +123,21 @@ impl PictureLoad {
     }
 }
 
+/// Backing data kept for the open photo so zooming past screen resolution can sharpen it.
+pub(super) enum FullSource {
+    Path(std::path::PathBuf),
+    Bytes(std::sync::Arc<[u8]>),
+    Temp(std::sync::Arc<tempfile::NamedTempFile>),
+    Remote { filename: String, edited: bool },
+}
+
 /// What a finished load shows; applied only if the user is still on that asset.
 enum LoadResult {
-    /// A texture, the file drag-out exports, and the file to decode in full when zooming in.
+    /// A texture, the file drag-out exports, and the backing source for zooming in.
     Texture {
         texture: gdk4::Texture,
         drag_path: Option<std::path::PathBuf>,
-        full_source: Option<std::path::PathBuf>,
+        full_source: Option<FullSource>,
     },
     /// "Preview unavailable" card; a path enables "Open in external app".
     Unavailable(Option<String>),
@@ -222,7 +230,7 @@ pub(super) struct Lightbox {
     // Original file exported by drag-out. Updated by the load logic whenever an
     // asset is displayed (from its local path or the preview cache).
     drag_path: RefCell<Option<std::path::PathBuf>>,
-    full_source: RefCell<Option<std::path::PathBuf>>,
+    full_source: RefCell<Option<FullSource>>,
     // A capture date was edited: reload the grid when the lightbox closes, since the
     // asset's timeline position moved (reloading now would shift the open photo).
     reload_on_close: Cell<bool>,
@@ -326,6 +334,8 @@ impl Lightbox {
         self.close_video();
         self.close_live();
         self.leave_panorama();
+        self.film_strip.clear();
+        *self.full_source.borrow_mut() = None;
         self.picture.strip.stop();
         for picture in self.picture.strip.pictures() {
             picture.set_paintable(None::<&gtk::gdk::Paintable>);

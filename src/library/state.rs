@@ -25,6 +25,7 @@ pub enum LibrarySource {
     },
     SmartSearch {
         query: String,
+        filters: Box<MetadataSearchFilters>,
     },
     MetadataSearch {
         query: String,

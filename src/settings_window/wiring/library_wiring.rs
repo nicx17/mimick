@@ -47,6 +47,7 @@ pub(crate) fn connect_library_rows(
     connect_film_strip_row(ctx, &library.film_strip_row);
     connect_date_headings_row(ctx, &library.date_headings_row);
     connect_raw_rows(ctx, library);
+    connect_disk_cache_enabled_row(ctx, library);
     connect_disk_cache_row(ctx, &library.disk_cache_row);
     connect_memory_cache_row(ctx, &library.memory_cache_row);
     connect_clear_cache(ctx, library);
@@ -186,16 +187,43 @@ fn connect_date_headings_row(ctx: &Arc<AppContext>, row: &adw::ComboRow) {
     });
 }
 
+fn connect_disk_cache_enabled_row(ctx: &Arc<AppContext>, library: &LibraryWidgets) {
+    let row = &library.disk_cache_enabled_row;
+    let enabled = ctx.config.read().data.disk_cache_enabled;
+    row.set_active(enabled);
+    library.disk_cache_row.set_sensitive(enabled);
+    let (c, limit_row, raw_cache_row, raw_full_row) = (
+        ctx.clone(),
+        library.disk_cache_row.clone(),
+        library.raw_cache_row.clone(),
+        library.raw_full_decode_row.clone(),
+    );
+    row.connect_active_notify(move |row| {
+        let active = row.is_active();
+        limit_row.set_sensitive(active);
+        raw_cache_row.set_sensitive(active && raw_full_row.is_active());
+        crate::cache_manager::set_enabled(active);
+        c.thumbnail_cache.set_disk_cache_enabled(active);
+        let raw_saved = c.config.read().data.raw_decode_cache_enabled;
+        crate::library::set_raw_cache_enabled(active && raw_saved);
+        save_flag(&c, |d| {
+            std::mem::replace(&mut d.disk_cache_enabled, active) != active
+        });
+    });
+}
+
 fn connect_raw_rows(ctx: &Arc<AppContext>, library: &LibraryWidgets) {
+    let disk_on = ctx.config.read().data.disk_cache_enabled;
     library
         .raw_cache_row
-        .set_sensitive(library.raw_full_decode_row.is_active());
+        .set_sensitive(disk_on && library.raw_full_decode_row.is_active());
     let (c, cache_row) = (ctx.clone(), library.raw_cache_row.clone());
     library
         .raw_full_decode_row
         .connect_active_notify(move |row| {
             let active = row.is_active();
-            cache_row.set_sensitive(active);
+            let disk_on = c.config.read().data.disk_cache_enabled;
+            cache_row.set_sensitive(active && disk_on);
             crate::library::set_raw_full_decode(active);
             save_flag(&c, |d| {
                 std::mem::replace(&mut d.raw_full_decode, active) != active
@@ -204,7 +232,8 @@ fn connect_raw_rows(ctx: &Arc<AppContext>, library: &LibraryWidgets) {
     let c = ctx.clone();
     library.raw_cache_row.connect_active_notify(move |row| {
         let active = row.is_active();
-        crate::library::set_raw_cache_enabled(active);
+        let disk_on = c.config.read().data.disk_cache_enabled;
+        crate::library::set_raw_cache_enabled(disk_on && active);
         save_flag(&c, |d| {
             std::mem::replace(&mut d.raw_decode_cache_enabled, active) != active
         });

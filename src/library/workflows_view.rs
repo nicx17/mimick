@@ -4,6 +4,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use gettextrs::{gettext, ngettext};
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -82,10 +83,11 @@ pub(super) fn build_workflows_view() -> WorkflowsView {
 }
 
 pub(super) fn connect_workflows_view(ui: Rc<LibraryWindowUi>) {
-    let ui_add = ui.clone();
-    ui.workflows
-        .add_btn
-        .connect_clicked(move |_| editor::present(&ui_add, None));
+    ui.workflows.add_btn.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| editor::present(&ui, None)
+    ));
 }
 
 pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
@@ -110,13 +112,18 @@ fn reload(ui: Rc<LibraryWindowUi>) {
 fn load_metadata(ui: Rc<LibraryWindowUi>) {
     glib::MainContext::default().spawn_local(async move {
         let api = &ui.ctx.api_client;
-        if let Ok(triggers) = api.fetch_workflow_triggers().await {
+        let (triggers, methods, templates) = tokio::join!(
+            api.fetch_workflow_triggers(),
+            api.fetch_plugin_methods(),
+            api.fetch_plugin_templates(),
+        );
+        if let Ok(triggers) = triggers {
             *ui.workflows.triggers.borrow_mut() = triggers;
         }
-        if let Ok(methods) = api.fetch_plugin_methods().await {
+        if let Ok(methods) = methods {
             *ui.workflows.methods.borrow_mut() = methods;
         }
-        if let Ok(templates) = api.fetch_plugin_templates().await {
+        if let Ok(templates) = templates {
             *ui.workflows.templates.borrow_mut() = templates;
         }
     });
@@ -204,30 +211,36 @@ fn enabled_switch(ui: &Rc<LibraryWindowUi>, wf: &Workflow) -> gtk::Switch {
         .tooltip_text(gettext("Enable workflow"))
         .valign(gtk::Align::Center)
         .build();
-    let (ui, id) = (ui.clone(), wf.id.clone());
-    switch.connect_active_notify(move |btn| {
-        let enabled = btn.is_active();
-        let (ui, id) = (ui.clone(), id.clone());
-        glib::MainContext::default().spawn_local(async move {
-            let body = serde_json::json!({ "enabled": enabled });
-            match ui.ctx.api_client.update_workflow(&id, body).await {
-                Ok(updated) => {
-                    replace_workflow(&ui, updated);
+    let id = wf.id.clone();
+    switch.connect_active_notify(clone!(
+        #[weak]
+        ui,
+        move |btn| {
+            let enabled = btn.is_active();
+            let (ui, id) = (ui.clone(), id.clone());
+            glib::MainContext::default().spawn_local(async move {
+                let body = serde_json::json!({ "enabled": enabled });
+                match ui.ctx.api_client.update_workflow(&id, body).await {
+                    Ok(updated) => {
+                        replace_workflow(&ui, updated);
+                    }
+                    Err(err) => {
+                        show_alert_dialog(
+                            &ui,
+                            &gettext("Could Not Update Workflow"),
+                            &fill(
+                                gettext(
+                                    "{err}\n\nYour API key needs the '{permission}' permission.",
+                                ),
+                                &[("err", &err), ("permission", "workflow.update")],
+                            ),
+                        );
+                        reload(ui);
+                    }
                 }
-                Err(err) => {
-                    show_alert_dialog(
-                        &ui,
-                        &gettext("Could Not Update Workflow"),
-                        &fill(
-                            gettext("{err}\n\nYour API key needs the '{permission}' permission."),
-                            &[("err", &err), ("permission", "workflow.update")],
-                        ),
-                    );
-                    reload(ui);
-                }
-            }
-        });
-    });
+            });
+        }
+    ));
     switch
 }
 
@@ -238,32 +251,37 @@ fn menu_button(ui: &Rc<LibraryWindowUi>, wf: &Workflow) -> gtk::MenuButton {
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui_edit, wf_edit) = (ui.clone(), wf.clone());
-    let (ui_logs, wf_logs) = (ui.clone(), wf.clone());
-    let (ui_share, wf_share) = (ui.clone(), wf.clone());
-    let (ui_del, wf_del) = (ui.clone(), wf.clone());
     popover_menu(
         &button,
         vec![
-            (
-                gettext("Edit…"),
-                Box::new(move || editor::present(&ui_edit, Some(&wf_edit))),
-            ),
-            (
-                gettext("View Logs…"),
-                Box::new(move || logs::present(&ui_logs, &wf_logs)),
-            ),
-            (
-                gettext("Copy Share JSON"),
-                Box::new(move || copy_share(&ui_share, &wf_share.id)),
-            ),
-            (
-                gettext("Delete…"),
-                Box::new(move || confirm_delete(&ui_del, &wf_del)),
-            ),
+            workflow_menu_item(ui, wf, gettext("Edit…"), |ui, wf| {
+                editor::present(ui, Some(wf))
+            }),
+            workflow_menu_item(ui, wf, gettext("View Logs…"), logs::present),
+            workflow_menu_item(ui, wf, gettext("Copy Share JSON"), |ui, wf| {
+                copy_share(ui, &wf.id)
+            }),
+            workflow_menu_item(ui, wf, gettext("Delete…"), confirm_delete),
         ],
     );
     button
+}
+
+fn workflow_menu_item(
+    ui: &Rc<LibraryWindowUi>,
+    wf: &Workflow,
+    label: String,
+    action: fn(&Rc<LibraryWindowUi>, &Workflow),
+) -> (String, Box<dyn Fn()>) {
+    let (weak, wf) = (Rc::downgrade(ui), wf.clone());
+    (
+        label,
+        Box::new(move || {
+            if let Some(ui) = weak.upgrade() {
+                action(&ui, &wf);
+            }
+        }),
+    )
 }
 
 fn copy_share(ui: &Rc<LibraryWindowUi>, workflow_id: &str) {

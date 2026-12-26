@@ -75,6 +75,7 @@ settings_form! {
     preview_full_row: adw::SwitchRow,
     raw_full_decode_row: adw::SwitchRow,
     raw_cache_row: adw::SwitchRow,
+    disk_cache_enabled_row: adw::SwitchRow,
     disk_cache_row: adw::SpinRow,
     border_width_row: adw::SpinRow,
     border_color_btn: gtk::ColorDialogButton,
@@ -151,6 +152,7 @@ pub(super) struct SettingsValues {
     pub library_preview_full_resolution: bool,
     pub raw_decode_cache_enabled: bool,
     pub raw_full_decode: bool,
+    pub disk_cache_enabled: bool,
     pub cache_disk_cap_mb: u32,
     pub upload_concurrency: u8,
     pub quiet_hours_start: Option<u8>,
@@ -182,6 +184,7 @@ pub(super) fn apply_to_config(
     data.library_preview_full_resolution = values.library_preview_full_resolution;
     data.raw_decode_cache_enabled = values.raw_decode_cache_enabled;
     data.raw_full_decode = values.raw_full_decode;
+    data.disk_cache_enabled = values.disk_cache_enabled;
     data.cache_disk_cap_mb = values.cache_disk_cap_mb;
     data.startup_catchup_mode = values.catchup_mode.clone();
     data.upload_concurrency = values.upload_concurrency;
@@ -223,6 +226,7 @@ impl SettingsForm {
             preview_full_row: library.preview_full_row.clone(),
             raw_full_decode_row: library.raw_full_decode_row.clone(),
             raw_cache_row: library.raw_cache_row.clone(),
+            disk_cache_enabled_row: library.disk_cache_enabled_row.clone(),
             disk_cache_row: library.disk_cache_row.clone(),
             border_width_row: library.border_width_row.clone(),
             border_color_btn: library.border_color_btn.clone(),
@@ -252,6 +256,7 @@ impl SettingsForm {
             library_preview_full_resolution: self.preview_full_row.is_active(),
             raw_decode_cache_enabled: self.raw_cache_row.is_active(),
             raw_full_decode: self.raw_full_decode_row.is_active(),
+            disk_cache_enabled: self.disk_cache_enabled_row.is_active(),
             cache_disk_cap_mb: self.disk_cache_row.value() as u32,
             upload_concurrency: self.concurrency_row.value() as u8,
             quiet_hours_start: quiet_hours_enabled.then(|| self.quiet_start_row.value() as u8),
@@ -284,7 +289,11 @@ impl SettingsForm {
             .set_active(data.library_preview_full_resolution);
         self.raw_cache_row.set_active(data.raw_decode_cache_enabled);
         self.raw_full_decode_row.set_active(data.raw_full_decode);
-        self.raw_cache_row.set_sensitive(data.raw_full_decode);
+        self.disk_cache_enabled_row
+            .set_active(data.disk_cache_enabled);
+        self.raw_cache_row
+            .set_sensitive(data.raw_full_decode && data.disk_cache_enabled);
+        self.disk_cache_row.set_sensitive(data.disk_cache_enabled);
         // 0 means "no cap"; keep the spin row's default rather than showing 0.
         if data.cache_disk_cap_mb > 0 {
             self.disk_cache_row.set_value(data.cache_disk_cap_mb as f64);
@@ -333,6 +342,7 @@ mod tests {
             library_preview_full_resolution: false,
             raw_decode_cache_enabled: true,
             raw_full_decode: false,
+            disk_cache_enabled: false,
             cache_disk_cap_mb: 512,
             upload_concurrency: 4,
             quiet_hours_start: Some(22),
@@ -366,6 +376,7 @@ mod tests {
         assert_eq!(data.watch_paths.len(), 1);
         assert!(data.run_on_startup);
         assert!(!data.background_sync_enabled);
+        assert!(!data.disk_cache_enabled);
         assert_eq!(data.cache_disk_cap_mb, 512);
         assert_eq!(data.upload_concurrency, 4);
         assert_eq!(data.quiet_hours_start, Some(22));

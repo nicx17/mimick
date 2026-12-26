@@ -106,8 +106,11 @@ pub(super) fn card(
         button.set_width_request(WIDE_CARD_MIN);
     }
     show_verdict(&button, &verdict);
-    let (ui, id) = (ui.clone(), asset.id.clone());
+    let (weak, id) = (Rc::downgrade(ui), asset.id.clone());
     button.connect_toggled(move |button| {
+        let Some(ui) = weak.upgrade() else {
+            return;
+        };
         let mut keep = ui.duplicates.keep.borrow_mut();
         if button.is_active() {
             keep.insert(id.clone());

@@ -6,6 +6,7 @@ use gettextrs::gettext;
 use std::collections::BTreeSet;
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 
 use super::super::LibraryWindowUi;
@@ -88,28 +89,40 @@ pub(super) fn connect(ui: &Rc<LibraryWindowUi>) {
     let bar = &ui.folders.path_bar;
     let popover = bar.popover.clone();
     bar.entry.connect_destroy(move |_| popover.unparent());
-    let ui_toggle = ui.clone();
-    bar.toggle
-        .connect_toggled(move |toggle| on_toggled(&ui_toggle, toggle.is_active()));
-    let ui_changed = ui.clone();
-    bar.entry
-        .connect_changed(move |_| refresh_suggestions(&ui_changed));
-    let ui_go = ui.clone();
-    bar.entry
-        .connect_activate(move |entry| go_to(&ui_go, &entry.text()));
+    bar.toggle.connect_toggled(clone!(
+        #[weak]
+        ui,
+        move |toggle| on_toggled(&ui, toggle.is_active())
+    ));
+    bar.entry.connect_changed(clone!(
+        #[weak]
+        ui,
+        move |_| refresh_suggestions(&ui)
+    ));
+    bar.entry.connect_activate(clone!(
+        #[weak]
+        ui,
+        move |entry| go_to(&ui, &entry.text())
+    ));
     bar.entry.add_controller(entry_keys(ui));
-    let ui_pick = ui.clone();
-    bar.suggestions.connect_row_activated(move |_, row| {
-        if let Some(path) = row.child().and_downcast::<gtk::Label>() {
-            go_to(&ui_pick, &path.label());
+    bar.suggestions.connect_row_activated(clone!(
+        #[weak]
+        ui,
+        move |_, row| {
+            if let Some(path) = row.child().and_downcast::<gtk::Label>() {
+                go_to(&ui, &path.label());
+            }
         }
-    });
-    let ui_copy = ui.clone();
-    bar.copy.connect_clicked(move |_| {
-        if let Some(path) = ui_copy.folders.path.borrow().clone() {
-            copy_path(&ui_copy, &path);
+    ));
+    bar.copy.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            if let Some(path) = ui.folders.path.borrow().clone() {
+                copy_path(&ui, &path);
+            }
         }
-    });
+    ));
     super::super::controls::add_shortcut(ui, "<Control>l", open_entry);
 }
 
@@ -144,27 +157,32 @@ fn on_toggled(ui: &Rc<LibraryWindowUi>, active: bool) {
 /// Escape closes the entry, Tab completes as far as the suggestions agree, Down moves into them.
 fn entry_keys(ui: &Rc<LibraryWindowUi>) -> gtk::EventControllerKey {
     let keys = gtk::EventControllerKey::new();
-    let ui = ui.clone();
-    keys.connect_key_pressed(move |_, key, _, _| {
-        let bar = &ui.folders.path_bar;
-        let handled = match key {
-            gtk::gdk::Key::Escape => {
-                bar.toggle.set_active(false);
-                true
+    keys.connect_key_pressed(clone!(
+        #[weak]
+        ui,
+        #[upgrade_or]
+        glib::Propagation::Proceed,
+        move |_, key, _, _| {
+            let bar = &ui.folders.path_bar;
+            let handled = match key {
+                gtk::gdk::Key::Escape => {
+                    bar.toggle.set_active(false);
+                    true
+                }
+                gtk::gdk::Key::Tab => complete(&ui),
+                gtk::gdk::Key::Down => bar
+                    .suggestions
+                    .row_at_index(0)
+                    .is_some_and(|row| row.grab_focus()),
+                _ => false,
+            };
+            if handled {
+                glib::Propagation::Stop
+            } else {
+                glib::Propagation::Proceed
             }
-            gtk::gdk::Key::Tab => complete(&ui),
-            gtk::gdk::Key::Down => bar
-                .suggestions
-                .row_at_index(0)
-                .is_some_and(|row| row.grab_focus()),
-            _ => false,
-        };
-        if handled {
-            glib::Propagation::Stop
-        } else {
-            glib::Propagation::Proceed
         }
-    });
+    ));
     keys
 }
 

@@ -1,5 +1,6 @@
 use super::*;
 use crate::api_client::ImmichApiClient;
+use gdk4::prelude::TextureExt;
 use glib::Bytes;
 use tempfile::tempdir;
 
@@ -88,7 +89,7 @@ fn edited_preview_has_its_own_key() {
 fn edited_preview_is_cached_separately() {
     let cache = cache(1024);
     cache
-        .memory
+        .previews
         .lock()
         .insert("preview:1".into(), texture_from_png());
     assert!(cache.get_cached_preview("1", false).is_some());
@@ -123,10 +124,15 @@ fn test_clear_removes_memory_and_disk() {
         .memory
         .lock()
         .insert("thumbnail:3".into(), texture_from_png());
+    cache
+        .previews
+        .lock()
+        .insert("preview:3".into(), texture_from_png());
 
     cache.clear().unwrap();
 
     assert!(cache.memory.lock().inner.is_empty());
+    assert!(cache.previews.lock().inner.is_empty());
     assert!(!cache.cache_dir.exists());
 }
 
@@ -136,25 +142,31 @@ fn forget_drops_only_that_asset() {
     std::fs::create_dir_all(&cache.cache_dir).unwrap();
     let edited_file = cache.cache_file("4", ThumbnailSize::Preview, true);
     std::fs::write(&edited_file, PNG_BYTES).unwrap();
-    for key in [
-        "thumbnail:4",
-        "preview-edited:4",
-        "screen@1920:4",
-        "thumbnail:44",
-    ] {
+    for key in ["thumbnail:4", "thumbnail:44"] {
         cache.memory.lock().insert(key.into(), texture_from_png());
+    }
+    for key in ["preview-edited:4", "screen@1920:4", "preview:44"] {
+        cache.previews.lock().insert(key.into(), texture_from_png());
     }
 
     cache.forget("4");
 
-    let keys: Vec<String> = cache
+    let grid_keys: Vec<String> = cache
         .memory
         .lock()
         .inner
         .iter()
         .map(|(key, _)| key.clone())
         .collect();
-    assert_eq!(keys, ["thumbnail:44"]);
+    let preview_keys: Vec<String> = cache
+        .previews
+        .lock()
+        .inner
+        .iter()
+        .map(|(key, _)| key.clone())
+        .collect();
+    assert_eq!(grid_keys, ["thumbnail:44"]);
+    assert_eq!(preview_keys, ["preview:44"]);
     assert!(!edited_file.exists());
 }
 
@@ -198,7 +210,7 @@ fn memory_budget_is_the_limit_but_at_most_half_of_ram() {
 
 #[test]
 fn lowering_the_limit_evicts_down_to_it() {
-    let mut memory = SizedLruCache::new(8);
+    let mut memory = SizedLruCache::new("grid", 8);
     memory.insert("thumbnail:1".into(), texture_from_png());
     memory.insert("thumbnail:2".into(), texture_from_png());
     memory.set_max_bytes(4);
@@ -208,7 +220,7 @@ fn lowering_the_limit_evicts_down_to_it() {
 
 #[test]
 fn telemetry_counts_load_lookups_and_the_first_fill() {
-    let mut memory = SizedLruCache::new(4);
+    let mut memory = SizedLruCache::new("grid", 4);
     memory.insert("thumbnail:1".into(), texture_from_png());
     assert!(memory.lookup("thumbnail:1").is_some());
     assert!(memory.lookup("thumbnail:2").is_none());
@@ -270,4 +282,66 @@ async fn screen_loads_fit_the_edge_and_come_back_from_memory() {
 
     assert_eq!((first.width(), first.height()), (500, 250));
     assert_eq!(first, again);
+    assert!(cache.memory.lock().inner.is_empty());
+    assert!(cache.cached_screen("1", false, 500).is_some());
+}
+
+#[test]
+fn split_budget_caps_preview_and_preserves_total() {
+    const MB: usize = 1024 * 1024;
+    assert_eq!(split_budget(512 * MB), (384 * MB, 128 * MB));
+    assert_eq!(split_budget(2048 * MB), (1856 * MB, 192 * MB));
+    assert_eq!(split_budget(128 * MB), (96 * MB, 32 * MB));
+    assert_eq!(split_budget(32 * MB), (16 * MB, 16 * MB));
+    assert_eq!(split_budget(1), (1, 0));
+}
+
+#[test]
+fn oversized_previews_do_not_evict_grid_tiles() {
+    let cache = cache(16);
+    cache
+        .memory
+        .lock()
+        .insert("thumbnail:grid".into(), texture_from_png());
+    for idx in 1..=4 {
+        cache
+            .previews
+            .lock()
+            .insert(format!("screen@1920:{idx}"), texture_from_png());
+    }
+
+    assert!(cache.get_cached("grid", ThumbnailSize::Thumbnail).is_some());
+    assert_eq!(cache.previews.lock().inner.len(), 2);
+    assert!(cache.previews.lock().evictions >= 2);
+    cache.clear_memory();
+    assert!(cache.memory.lock().inner.is_empty());
+    assert!(cache.previews.lock().inner.is_empty());
+}
+
+#[tokio::test]
+async fn disk_cache_disabled_skips_reads_and_writes() {
+    let cache = cache(64 * 1024 * 1024);
+    cache.set_disk_cache_enabled(false);
+    std::fs::create_dir_all(&cache.cache_dir).unwrap();
+    let cached_file = cache.cache_file("offline-1", ThumbnailSize::Thumbnail, false);
+    std::fs::write(&cached_file, PNG_BYTES).unwrap();
+
+    // Even with a valid cached file on disk, remote fetch bypasses disk and fails without a server.
+    assert!(
+        cache
+            .load_thumbnail("offline-1", ThumbnailSize::Thumbnail)
+            .await
+            .is_err()
+    );
+
+    // Local decode still succeeds in RAM without writing a thumbnail file to cache_dir.
+    let img_dir = tempdir().unwrap();
+    let src = img_dir.path().join("local.png");
+    image::RgbImage::new(32, 32).save(&src).unwrap();
+    let tex = cache
+        .load_local_thumbnail_cancellable("local::nocache", &src, || false)
+        .await
+        .unwrap();
+    assert!(tex.width() > 0);
+    assert!(!cache.cache_file_local("local::nocache").exists());
 }

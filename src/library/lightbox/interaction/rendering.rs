@@ -6,19 +6,15 @@ use std::rc::Rc;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
-use super::super::details::truncate_filename;
-use super::super::details::{
-    drag_export_path, edited_original_cache_path, format_datetime_display,
-    original_preview_cache_path,
-};
+use super::super::details::{format_datetime_display, truncate_filename};
 use super::super::strip::Slot;
-use super::super::{AssetInfo, Lightbox, LoadResult, PictureLoad};
+use super::super::{AssetInfo, FullSource, Lightbox, LoadResult, PictureLoad};
 use super::super::{apply_lightbox_zoom, lightbox_title_cap};
+use super::cacheless::decode_zoom_source;
 use crate::library::actions::is_mine;
 use crate::library::asset_object::AssetObject;
-use crate::library::download::{begin_download_session, finish_download_item, track_download_item};
 
-use crate::library::{LOCAL_ID_PREFIX, load_texture_oriented_like, timeline, trash_view};
+use crate::library::{LOCAL_ID_PREFIX, timeline, trash_view};
 
 impl Lightbox {
     pub(in crate::library::lightbox) fn render(self: &Rc<Self>) {
@@ -188,7 +184,7 @@ impl Lightbox {
         edge.ceil() as u32
     }
 
-    async fn load_screen(
+    pub(super) async fn load_screen(
         &self,
         asset_id: &str,
         edited: bool,
@@ -209,7 +205,7 @@ impl Lightbox {
         if content_width * f64::from(picture.scale_factor()) <= f64::from(shown) {
             return;
         }
-        let Some(path) = self.full_source.borrow_mut().take() else {
+        let Some(source) = self.full_source.borrow_mut().take() else {
             return;
         };
         let generation = self.load_gen.get();
@@ -222,9 +218,7 @@ impl Lightbox {
         let ctx = self.ui.ctx.clone();
         glib::MainContext::default().spawn_local(async move {
             let started = std::time::Instant::now();
-            // The same look as the screen-sized picture, so zooming in doesn't change it.
-            let look = ctx.thumbnail_cache.raw_look(&asset_id, false, &path).await;
-            let full = load_texture_oriented_like(&path, look).await;
+            let full = decode_zoom_source(&ctx, &asset_id, source).await;
             cancel_loader.set(true);
             let Some(lb) = lb.upgrade().filter(|lb| lb.load_gen.get() == generation) else {
                 return;
@@ -241,7 +235,7 @@ impl Lightbox {
                     picture.set_paintable(Some(&texture));
                     lb.show_zoom_label();
                 }
-                None => log::warn!("Full-size decode failed for {}", path.display()),
+                None => log::warn!("Full-size decode failed for {asset_id}"),
             }
         });
     }
@@ -300,7 +294,7 @@ impl Lightbox {
                 return LoadResult::Texture {
                     texture,
                     drag_path: Some(local.clone()),
-                    full_source: Some(local),
+                    full_source: Some(FullSource::Path(local)),
                 };
             }
             if load.asset_id.starts_with(LOCAL_ID_PREFIX) {
@@ -329,7 +323,7 @@ impl Lightbox {
             return LoadResult::Texture {
                 texture,
                 drag_path: Some(local.clone()),
-                full_source: Some(local),
+                full_source: Some(FullSource::Path(local)),
             };
         }
         result
@@ -357,88 +351,6 @@ impl Lightbox {
             .thumbnail_cache
             .load_preview(asset_id, edited)
             .await
-    }
-
-    /// Original file from the preview cache, downloaded on a miss.
-    async fn fetch_original(&self, load: &PictureLoad) -> LoadResult {
-        let Some(cache_dir) = crate::profile::cache_dir().map(|p| p.join("preview")) else {
-            return LoadResult::Unavailable(None);
-        };
-        let _ = tokio::fs::create_dir_all(&cache_dir).await;
-        let temp = if load.edited {
-            edited_original_cache_path(&cache_dir, &load.asset_id)
-        } else {
-            original_preview_cache_path(&cache_dir, &load.asset_id, &load.filename)
-        };
-        if temp.exists() {
-            log::debug!(
-                "Lightbox original cache hit for {} at {}",
-                load.asset_id,
-                temp.display(),
-            );
-            crate::cache_manager::mark_used(&temp);
-        } else if let Err(err) = self
-            .download_original(&load.asset_id, &temp, load.edited)
-            .await
-        {
-            log::warn!("Lightbox original fetch failed: {}", err);
-            return LoadResult::Unavailable(None);
-        }
-        let drag_path = if load.edited {
-            load.edited_local_path()
-        } else {
-            drag_export_path(&load.asset_id, &load.filename, &temp)
-        };
-        match self.load_screen(&load.asset_id, load.edited, &temp).await {
-            Some(texture) => LoadResult::Texture {
-                texture,
-                drag_path,
-                full_source: Some(temp),
-            },
-            None if load.edited => LoadResult::Unavailable(None),
-            None => LoadResult::Unavailable(Some(temp.display().to_string())),
-        }
-    }
-
-    /// Download an original, registered with the download progress tracker.
-    async fn download_original(
-        &self,
-        asset_id: &str,
-        temp: &std::path::Path,
-        edited: bool,
-    ) -> Result<(), String> {
-        let ctx = &self.ui.ctx;
-        let download_started = std::time::Instant::now();
-        begin_download_session(ctx, format!("preview {asset_id}"));
-        let progress = track_download_item(
-            ctx,
-            asset_id.to_string(),
-            Some(format!("preview {asset_id}")),
-            None,
-        );
-        let result = if edited {
-            ctx.api_client
-                .download_edited_original_to_file(asset_id, temp, Some(progress))
-                .await
-        } else {
-            ctx.api_client
-                .download_original_to_file(asset_id, temp, Some(progress))
-                .await
-        };
-        finish_download_item(ctx, asset_id);
-        result?;
-        let downloaded_bytes = tokio::fs::metadata(temp)
-            .await
-            .as_ref()
-            .map(std::fs::Metadata::len)
-            .unwrap_or(0);
-        log::debug!(
-            "Lightbox original downloaded for {} in {}ms ({} bytes)",
-            asset_id,
-            download_started.elapsed().as_millis(),
-            downloaded_bytes,
-        );
-        Ok(())
     }
 
     /// Apply a load result, then slide to the target picture.

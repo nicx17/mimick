@@ -284,9 +284,8 @@ pub(super) async fn ensure_original_asset_path(
     } else {
         asset_id
     };
-    let cache_dir = crate::profile::cache_dir()
-        .ok_or_else(|| gettext("Could not locate a cache directory."))?
-        .join("open-in");
+    let cache_dir = crate::cache_manager::handoff_dir("open-in")
+        .ok_or_else(|| gettext("Could not locate a cache directory."))?;
     let _ = tokio::fs::create_dir_all(&cache_dir).await;
     let safe_name =
         crate::sanitize::safe_filename(filename).unwrap_or_else(|| asset_id.to_string());

@@ -11,7 +11,7 @@ use super::{LibraryWindowUi, albums_view, explore_view, navigation, search_view}
 pub(super) fn connect_lightweight_filters(ui: Rc<LibraryWindowUi>) {
     // Albums: live-filter tiles as the user types.
     ui.albums.filter_entry.connect_search_changed(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |entry| {
             let query = entry.text().to_string();
@@ -21,7 +21,7 @@ pub(super) fn connect_lightweight_filters(ui: Rc<LibraryWindowUi>) {
 
     // Explore: live-filter people tiles as the user types.
     ui.explore.filter_entry.connect_search_changed(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |entry| {
             let query = entry.text().to_string();
@@ -40,7 +40,7 @@ pub(super) fn connect_search_view(ui: Rc<LibraryWindowUi>) {
 fn connect_filter_panel_actions(ui: Rc<LibraryWindowUi>) {
     // Clear button resets all fields.
     ui.search_view.clear_button.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             search_view::clear_all_filters(&ui.search_view);
@@ -48,12 +48,12 @@ fn connect_filter_panel_actions(ui: Rc<LibraryWindowUi>) {
     ));
 
     ui.search_view.panel_clear.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| search_view::clear_filter_rows(&ui.search_view)
     ));
     ui.search_view.panel_search.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |_| {
             if ui.filters_split.is_collapsed() {
@@ -63,7 +63,7 @@ fn connect_filter_panel_actions(ui: Rc<LibraryWindowUi>) {
         }
     ));
     ui.search_view.filters_toggle.connect_toggled(clone!(
-        #[strong]
+        #[weak]
         ui,
         move |toggle| {
             if !toggle.is_active() {
@@ -74,31 +74,16 @@ fn connect_filter_panel_actions(ui: Rc<LibraryWindowUi>) {
 }
 
 fn connect_search_submit(ui: &Rc<LibraryWindowUi>) {
-    // Search button (or Enter in the entry) dispatches the search.
-    let do_search = {
-        let ui = ui.clone();
-        move || {
-            dispatch_search_from_view(&ui);
-        }
-    };
-
-    let do_search_btn = do_search.clone();
     ui.search_view.search_button.connect_clicked(clone!(
-        #[strong]
+        #[weak]
         ui,
-        move |_| {
-            let _ = &ui;
-            do_search_btn();
-        }
+        move |_| dispatch_search_from_view(&ui)
     ));
 
     ui.search_view.search_entry.connect_activate(clone!(
-        #[strong]
+        #[weak]
         ui,
-        move |_| {
-            let _ = &ui;
-            do_search();
-        }
+        move |_| dispatch_search_from_view(&ui)
     ));
 }
 
@@ -140,6 +125,7 @@ fn build_search_source(
             } else {
                 Some(LibrarySource::SmartSearch {
                     query: query.to_string(),
+                    filters: Box::new(filters),
                 })
             }
         }
@@ -164,5 +150,44 @@ fn build_search_source(
             })
         }
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::build_search_source;
+    use crate::api_client::MetadataSearchFilters;
+    use crate::library::state::LibrarySource;
+
+    #[test]
+    fn smart_search_preserves_metadata_filters() {
+        let filters = MetadataSearchFilters {
+            city: Some("Tokyo".into()),
+            is_favorite: Some(true),
+            ..Default::default()
+        };
+        let source = build_search_source(0, "ramen", true, filters.clone());
+        assert_eq!(
+            source,
+            Some(LibrarySource::SmartSearch {
+                query: "ramen".into(),
+                filters: Box::new(filters),
+            })
+        );
+    }
+
+    #[test]
+    fn smart_search_without_query_falls_back_to_advanced_search() {
+        let filters = MetadataSearchFilters {
+            is_favorite: Some(true),
+            ..Default::default()
+        };
+        let source = build_search_source(0, "", true, filters.clone());
+        assert_eq!(
+            source,
+            Some(LibrarySource::AdvancedSearch {
+                filters: Box::new(filters),
+            })
+        );
     }
 }

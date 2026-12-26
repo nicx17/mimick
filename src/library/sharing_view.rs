@@ -3,6 +3,7 @@ use gettextrs::gettext;
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -77,10 +78,11 @@ pub(super) fn build_sharing_view() -> SharingView {
 }
 
 pub(super) fn connect_sharing_view(ui: Rc<LibraryWindowUi>) {
-    let ui_add = ui.clone();
-    ui.sharing
-        .add
-        .connect_clicked(move |_| present_add_dialog(&ui_add));
+    ui.sharing.add.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| present_add_dialog(&ui)
+    ));
     people_sharing::connect(ui);
 }
 
@@ -93,8 +95,10 @@ fn reload(ui: Rc<LibraryWindowUi>) {
     people_sharing::reload(&ui);
     glib::MainContext::default().spawn_local(async move {
         let api = &ui.ctx.api_client;
-        let shared_by = api.fetch_partners(PartnerDirection::SharedBy).await;
-        let shared_with = api.fetch_partners(PartnerDirection::SharedWith).await;
+        let (shared_by, shared_with) = tokio::join!(
+            api.fetch_partners(PartnerDirection::SharedBy),
+            api.fetch_partners(PartnerDirection::SharedWith),
+        );
         match (shared_by, shared_with) {
             (Ok(shared_by), Ok(shared_with)) => render(&ui, shared_by, &shared_with),
             (Err(err), _) | (_, Err(err)) => show_alert_dialog(
@@ -157,17 +161,21 @@ fn shared_with_row(ui: &Rc<LibraryWindowUi>, partner: &Partner) -> libadwaita::A
     row.add_suffix(&timeline_switch(ui, partner));
     row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
     row.set_activatable(true);
-    let (ui, id) = (ui.clone(), partner.user.id.clone());
+    let id = partner.user.id.clone();
     let name = display_name(&partner.user.name, &partner.user.email);
-    row.connect_activated(move |_| {
-        super::navigation::navigate_source(
-            &ui,
-            LibrarySource::Partner {
-                id: id.clone(),
-                name: name.clone(),
-            },
-        );
-    });
+    row.connect_activated(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            super::navigation::navigate_source(
+                &ui,
+                LibrarySource::Partner {
+                    id: id.clone(),
+                    name: name.clone(),
+                },
+            );
+        }
+    ));
     row
 }
 
@@ -177,23 +185,27 @@ fn timeline_switch(ui: &Rc<LibraryWindowUi>, partner: &Partner) -> gtk::Switch {
         .tooltip_text(gettext("Show in Photos"))
         .valign(gtk::Align::Center)
         .build();
-    let (ui, id) = (ui.clone(), partner.user.id.clone());
-    switch.connect_active_notify(move |switch| {
-        let (ui, id, show) = (ui.clone(), id.clone(), switch.is_active());
-        glib::MainContext::default().spawn_local(async move {
-            if let Err(err) = ui.ctx.api_client.set_partner_in_timeline(&id, show).await {
-                show_alert_dialog(
-                    &ui,
-                    &gettext("Could Not Change Partner"),
-                    &fill(
-                        gettext("{err}\n\nYour API key needs the '{permission}' permission."),
-                        &[("err", &err.to_string()), ("permission", "partner.update")],
-                    ),
-                );
-                reload(ui);
-            }
-        });
-    });
+    let id = partner.user.id.clone();
+    switch.connect_active_notify(clone!(
+        #[weak]
+        ui,
+        move |switch| {
+            let (ui, id, show) = (ui.clone(), id.clone(), switch.is_active());
+            glib::MainContext::default().spawn_local(async move {
+                if let Err(err) = ui.ctx.api_client.set_partner_in_timeline(&id, show).await {
+                    show_alert_dialog(
+                        &ui,
+                        &gettext("Could Not Change Partner"),
+                        &fill(
+                            gettext("{err}\n\nYour API key needs the '{permission}' permission."),
+                            &[("err", &err.to_string()), ("permission", "partner.update")],
+                        ),
+                    );
+                    reload(ui);
+                }
+            });
+        }
+    ));
     switch
 }
 
@@ -212,28 +224,32 @@ fn remove_button(ui: &Rc<LibraryWindowUi>, partner: &UserSummary) -> gtk::Button
         .valign(gtk::Align::Center)
         .css_classes(["flat"])
         .build();
-    let (ui, partner) = (ui.clone(), partner.clone());
-    button.connect_clicked(move |_| {
-        let name = display_name(&partner.name, &partner.email);
-        let (ui_remove, id) = (ui.clone(), partner.id.clone());
-        confirm(
-            &ui,
-            &fill(
-                gettext("Stop sharing with {name}?"),
-                &[("name", &name.to_string())],
-            ),
-            &gettext("They'll no longer see your photos and videos."),
-            &gettext("Stop Sharing"),
-            move || {
-                change(
-                    &ui_remove,
-                    gettext("Could Not Remove Partner"),
-                    false,
-                    id.clone(),
-                )
-            },
-        );
-    });
+    let partner = partner.clone();
+    button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            let name = display_name(&partner.name, &partner.email);
+            let (ui_remove, id) = (ui.clone(), partner.id.clone());
+            confirm(
+                &ui,
+                &fill(
+                    gettext("Stop sharing with {name}?"),
+                    &[("name", &name.to_string())],
+                ),
+                &gettext("They'll no longer see your photos and videos."),
+                &gettext("Stop Sharing"),
+                move || {
+                    change(
+                        &ui_remove,
+                        gettext("Could Not Remove Partner"),
+                        false,
+                        id.clone(),
+                    )
+                },
+            );
+        }
+    ));
     button
 }
 

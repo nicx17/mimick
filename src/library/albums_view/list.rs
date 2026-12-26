@@ -117,7 +117,7 @@ fn trailing_box(album: &LibraryAlbum) -> gtk::Box {
     if album.is_pinned {
         box_.append(
             &gtk::Image::builder()
-                .icon_name("view-pin-symbolic")
+                .icon_name("mimick-pin-symbolic")
                 .tooltip_text(gettext("Pinned"))
                 .css_classes(["dim-label"])
                 .build(),
@@ -201,7 +201,7 @@ pub(super) fn flow_grid() -> gtk::FlowBox {
         .max_children_per_line(20)
         .min_children_per_line(2)
         .row_spacing(12)
-        .column_spacing(12)
+        .column_spacing(8)
         .homogeneous(true)
         .halign(gtk::Align::Start)
         .build()

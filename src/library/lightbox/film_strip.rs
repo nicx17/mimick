@@ -57,6 +57,8 @@ impl FilmStrip {
             .build();
         let root = gtk::Box::builder()
             .spacing(4)
+            .margin_start(4)
+            .margin_end(4)
             .halign(gtk::Align::Center)
             .visible(false)
             .css_classes(["mimick-film-strip"])

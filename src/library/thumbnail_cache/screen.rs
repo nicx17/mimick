@@ -8,7 +8,15 @@ use super::{ThumbnailCache, await_inflight};
 
 impl ThumbnailCache {
     pub fn cached_screen(&self, asset_id: &str, edited: bool, edge: u32) -> Option<Texture> {
-        self.memory.lock().get(&screen_key(asset_id, edited, edge))
+        self.previews
+            .lock()
+            .get(&screen_key(asset_id, edited, edge))
+    }
+
+    pub fn cache_screen(&self, asset_id: &str, edited: bool, edge: u32, texture: Texture) {
+        self.previews
+            .lock()
+            .insert(screen_key(asset_id, edited, edge), texture);
     }
 
     /// A lightbox picture decoded from `path` to fit `edge` pixels, cached with the previews.
@@ -20,7 +28,7 @@ impl ThumbnailCache {
         edge: u32,
     ) -> Result<Texture, String> {
         let key = screen_key(asset_id, edited, edge);
-        if let Some(texture) = self.memory.lock().lookup(&key) {
+        if let Some(texture) = self.previews.lock().lookup(&key) {
             return Ok(texture);
         }
         let guard = match self.enter_inflight(&key) {
@@ -34,7 +42,7 @@ impl ThumbnailCache {
         .await;
         let result = match decoded {
             Ok(Some(texture)) => {
-                self.memory.lock().insert(key, texture.clone());
+                self.previews.lock().insert(key, texture.clone());
                 Ok(texture)
             }
             Ok(None) => Err(gettext("No decoder could read the file")),

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 03:14+0530\n"
+"POT-Creation-Date: 2026-12-26 12:35+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -118,7 +118,7 @@ msgstr "Immich 無法接受 {subject}"
 
 #: src/api_client/errors.rs:95 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:263 src/library/source_header/enrichment.rs:261
+#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:303
 msgid "Unnamed"
 msgstr "未命名"
 
@@ -171,7 +171,7 @@ msgstr "Immich 請求逾時"
 msgid "Check network quality and server responsiveness, then retry."
 msgstr "請檢查網路連線品質與伺服器回應速度，然後重試。"
 
-#: src/api_client/errors.rs:126 src/api_client/mod.rs:462
+#: src/api_client/errors.rs:126 src/api_client/mod.rs:480
 msgid "Could not reach the Immich server"
 msgstr "無法連線至 Immich 伺服器"
 
@@ -230,11 +230,11 @@ msgstr "媒體庫統計資料請求在完成前失敗"
 msgid "The server version request failed before completion"
 msgstr "伺服器版本請求在完成前失敗"
 
-#: src/api_client/mod.rs:567
+#: src/api_client/mod.rs:585
 msgid "No active connection"
 msgstr "沒有使用中的連線"
 
-#: src/api_client/search.rs:349
+#: src/api_client/search.rs:339
 msgid "Immich can't count by file name or deleted photos"
 msgstr "Immich 無法依檔案名稱或已刪除相片進行統計"
 
@@ -381,9 +381,9 @@ msgstr "組建映像檔"
 
 #. Translators: strftime date, e.g. "9 Oct 2026".
 #: src/library/about_dialog.rs:78 src/library/day_row.rs:63
-#: src/library/duplicates_view/cards.rs:217
+#: src/library/duplicates_view/cards.rs:220
 #: src/library/explore_view/calendar.rs:36 src/library/header_format.rs:64
-#: src/library/header_format.rs:77 src/library/utilities/controls.rs:138
+#: src/library/header_format.rs:77 src/library/utilities/controls.rs:149
 msgid "%-d %b %Y"
 msgstr "%Y年%-m月%-d日"
 
@@ -393,11 +393,11 @@ msgid "Installed {version} on {date}"
 msgstr "已於 {date} 安裝 {version}"
 
 #: src/library/about_dialog.rs:135 src/library/about_dialog.rs:150
-#: src/library/admin/overview.rs:291
+#: src/library/admin/overview.rs:223
 msgid "Immich Server"
 msgstr "Immich 伺服器"
 
-#: src/library/about_dialog.rs:214 src/library/admin/overview.rs:139
+#: src/library/about_dialog.rs:214
 msgid "Version History"
 msgstr "版本歷程"
 
@@ -417,7 +417,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:335
+#: src/library/account.rs:35 src/library/window_layout.rs:331
 msgid "Account"
 msgstr "帳號"
 
@@ -428,14 +428,14 @@ msgstr "無法載入此項目。您的 API 金鑰需要「{permission}」權限�
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
-#: src/library/admin.rs:250 src/library/album_delete.rs:123
+#: src/library/admin.rs:235 src/library/album_delete.rs:123
 #: src/library/album_link.rs:187 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:348
-#: src/library/shared_links_view.rs:360 src/library/sharing_view.rs:388
-#: src/library/tags_view.rs:334 src/library/trash_view.rs:262
+#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:371
+#: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
+#: src/library/tags_view.rs:356 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:120
 msgid "Cancel"
@@ -554,9 +554,8 @@ msgstr "建立 API 金鑰"
 msgid "The secret is shown once after creation."
 msgstr "金鑰建立後僅顯示一次。"
 
-#: src/library/account/keys.rs:99 src/library/admin/libraries.rs:322
-#: src/library/admin/user_editor.rs:109 src/library/album_picker.rs:433
-#: src/library/album_wiring.rs:36 src/library/tags_view.rs:253
+#: src/library/account/keys.rs:99 src/library/album_picker.rs:433
+#: src/library/album_wiring.rs:36 src/library/tags_view.rs:275
 #: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "建立"
@@ -586,7 +585,7 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:152 src/library/admin.rs:232
+#: src/library/account/keys.rs:152 src/library/admin.rs:217
 #: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
 #: src/library/shortcuts_dialog.rs:179
 msgid "Close"
@@ -664,8 +663,8 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:311 src/library/context_menu.rs:321
-#: src/library/context_menu.rs:336 src/library/masonry/canvas_helpers.rs:141
+#: src/library/account/keys.rs:311 src/library/context_menu.rs:320
+#: src/library/context_menu.rs:335 src/library/masonry/canvas_helpers.rs:146
 #: src/settings_window/mod.rs:65
 msgid "OK"
 msgstr "確定"
@@ -683,12 +682,10 @@ msgid "Anything signing in with it stops working. This can't be undone."
 msgstr "任何使用此金鑰登入的程式都將停止運作。此操作無法復原。"
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/admin/backups.rs:133 src/library/admin/libraries.rs:157
-#: src/library/admin/users.rs:256 src/library/album_activity/feed.rs:245
-#: src/library/duplicates_view.rs:334 src/library/lightbox/files.rs:166
-#: src/library/memories_view.rs:240 src/library/shared_links_view.rs:361
-#: src/library/tags_view.rs:184 src/library/tags_view.rs:305
-#: src/library/workflows_view.rs:297
+#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:348
+#: src/library/lightbox/files.rs:166 src/library/memories_view.rs:277
+#: src/library/shared_links_view.rs:377 src/library/tags_view.rs:202
+#: src/library/tags_view.rs:327 src/library/workflows_view.rs:315
 msgid "Delete"
 msgstr "刪除"
 
@@ -701,120 +698,120 @@ msgstr "無法刪除金鑰：{err}"
 msgid "Preferences"
 msgstr "偏好設定"
 
-#: src/library/account/preferences.rs:56
-msgid "Loading preferences…"
-msgstr "正在載入偏好設定…"
+#: src/library/account/preferences.rs:68
+msgid "Default Album Order"
+msgstr "預設相簿排序"
 
-#: src/library/account/preferences.rs:59
+#: src/library/account/preferences.rs:70 src/library/album_options.rs:50
+msgid "Newest First"
+msgstr "最新的排在最前"
+
+#: src/library/account/preferences.rs:71 src/library/album_options.rs:51
+msgid "Oldest First"
+msgstr "最舊的排在最前"
+
+#: src/library/account/preferences.rs:77
 msgid "Features"
 msgstr "功能"
 
-#: src/library/account/preferences.rs:62 src/library/account/preferences.rs:101
+#: src/library/account/preferences.rs:78 src/library/account/preferences.rs:132
 #: src/library/navigation.rs:216 src/library/sidebar/rows.rs:56
 msgid "Memories"
 msgstr "回憶"
 
-#: src/library/account/preferences.rs:62
+#: src/library/account/preferences.rs:78
 msgid "Show “On this day” cards"
 msgstr "顯示「那年今日」卡片"
 
-#: src/library/account/preferences.rs:63
+#: src/library/account/preferences.rs:79
 msgid "Ratings"
 msgstr "評分"
 
-#: src/library/account/preferences.rs:63
+#: src/library/account/preferences.rs:79
 msgid "Show star ratings on photos"
 msgstr "在相片上顯示星級評分"
 
-#: src/library/account/preferences.rs:64
+#: src/library/account/preferences.rs:80
 msgid "Show Tags in the library"
 msgstr "在圖庫中顯示標籤"
 
-#: src/library/account/preferences.rs:64 src/library/asset_tags.rs:51
+#: src/library/account/preferences.rs:80 src/library/asset_tags.rs:51
 #: src/library/navigation.rs:210 src/library/search_filters.rs:87
 #: src/library/sidebar/rows.rs:116
 msgid "Tags"
 msgstr "標籤"
 
-#: src/library/account/preferences.rs:65 src/library/folders_view.rs:115
+#: src/library/account/preferences.rs:81 src/library/folders_view.rs:115
 #: src/library/navigation.rs:211 src/library/shortcuts_dialog.rs:262
 #: src/library/sidebar/rows.rs:122
 msgid "Folders"
 msgstr "資料夾"
 
-#: src/library/account/preferences.rs:65
+#: src/library/account/preferences.rs:81
 msgid "Show Folders in the library"
 msgstr "在圖庫中顯示資料夾"
 
-#: src/library/account/preferences.rs:67
+#: src/library/account/preferences.rs:83
 msgid "Folders in Web Sidebar"
 msgstr "網頁側邊欄中的資料夾"
 
-#: src/library/account/preferences.rs:68
+#: src/library/account/preferences.rs:84
 msgid "Show Folders in Immich's web sidebar"
 msgstr "在 Immich 網頁側邊欄顯示資料夾"
 
-#: src/library/account/preferences.rs:71
+#: src/library/account/preferences.rs:87
 msgid "Recently Added in Web Sidebar"
 msgstr "網頁側邊欄中的最近新增"
 
-#: src/library/account/preferences.rs:72
+#: src/library/account/preferences.rs:88
 msgid "Show Recently Added in Immich's web sidebar"
 msgstr "在 Immich 網頁側邊欄顯示最近新增"
 
-#: src/library/account/preferences.rs:76
-msgid "Default Album Order"
-msgstr "預設相簿排序"
-
-#: src/library/account/preferences.rs:78 src/library/album_options.rs:50
-msgid "Newest First"
-msgstr "最新的排在最前"
-
-#: src/library/account/preferences.rs:79 src/library/album_options.rs:51
-msgid "Oldest First"
-msgstr "最舊的排在最前"
-
-#: src/library/account/preferences.rs:83 src/library/navigation.rs:208
+#: src/library/account/preferences.rs:93 src/library/navigation.rs:208
 #: src/library/sidebar/rows.rs:98
 msgid "Shared Links"
 msgstr "共用連結"
 
-#: src/library/account/preferences.rs:84
+#: src/library/account/preferences.rs:94
 msgid "Show Shared Links in the library"
 msgstr "在圖庫中顯示共用連結"
 
-#: src/library/account/preferences.rs:86 src/library/bottom_nav.rs:14
+#: src/library/account/preferences.rs:96 src/library/bottom_nav.rs:15
 #: src/library/explore_view.rs:217 src/library/lightbox/people.rs:47
 #: src/library/navigation.rs:209 src/library/search_filters.rs:86
 #: src/library/shortcuts_dialog.rs:60 src/library/sidebar/rows.rs:80
 msgid "People"
 msgstr "人物"
 
-#: src/library/account/preferences.rs:86
+#: src/library/account/preferences.rs:96
 msgid "Show People in the library"
 msgstr "在圖庫中顯示人物"
 
-#: src/library/account/preferences.rs:105
+#: src/library/account/preferences.rs:134
 msgid "Duration (seconds)"
 msgstr "顯示時間（秒）"
 
-#: src/library/account/preferences.rs:106
+#: src/library/account/preferences.rs:135
 msgid "How long each memory photo stays on screen"
 msgstr "每張回憶相片在螢幕上顯示的秒數"
 
-#: src/library/account/preferences.rs:109
+#: src/library/account/preferences.rs:141
 msgid "Downloads"
 msgstr "下載"
 
-#: src/library/account/preferences.rs:113
+#: src/library/account/preferences.rs:143
 msgid "Include Embedded Videos"
 msgstr "包含內嵌影片"
 
-#: src/library/account/preferences.rs:114
+#: src/library/account/preferences.rs:144
 msgid "Include motion photo clips in album zip downloads"
 msgstr "在相簿 ZIP 下載中包含動態相片片段"
 
-#: src/library/account/preferences.rs:296
+#: src/library/account/preferences.rs:153
+msgid "Loading preferences…"
+msgstr "正在載入偏好設定…"
+
+#: src/library/account/preferences.rs:337
 msgid "Couldn't save preferences"
 msgstr "無法儲存偏好設定"
 
@@ -826,20 +823,18 @@ msgstr "顯示名稱"
 msgid "Profile"
 msgstr "個人檔案"
 
-#: src/library/account/profile.rs:55 src/library/admin/libraries.rs:320
-#: src/library/admin/user_editor.rs:107 src/library/asset_edit.rs:255
-#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:155
+#: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
+#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:170
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:472
-#: src/library/people_view/bulk.rs:353 src/library/shared_link_dialog.rs:215
-#: src/library/tags_view.rs:335 src/library/workflows_view/editor.rs:196
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:503
+#: src/library/people_view/bulk.rs:376 src/library/shared_link_dialog.rs:220
+#: src/library/tags_view.rs:357 src/library/workflows_view/editor.rs:196
 #: src/settings_window/watch_folders/rules_dialog.rs:122
 msgid "Save"
 msgstr "儲存"
 
-#: src/library/account/profile.rs:60 src/library/admin/libraries.rs:186
-#: src/library/admin/user_editor.rs:62 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:471 src/library/people_view/bulk.rs:196
+#: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
+#: src/library/people_view.rs:502 src/library/people_view/bulk.rs:206
 #: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "名稱"
@@ -861,7 +856,7 @@ msgid "Immich shows your initials instead."
 msgstr "Immich 將改為顯示您的姓名縮寫。"
 
 #: src/library/account/profile.rs:129 src/library/lightbox/edit/pages.rs:138
-#: src/library/people_view/bulk.rs:350
+#: src/library/people_view/bulk.rs:373
 msgid "Remove"
 msgstr "移除"
 
@@ -922,38 +917,38 @@ msgstr "無法變更您的相片"
 msgid "Immich's preview of this photo isn't a JPEG or WebP."
 msgstr "Immich 對此相片的預覽不是 JPEG 或 WebP 格式。"
 
-#: src/library/actions.rs:222
+#: src/library/actions.rs:227
 msgid "New Link…"
 msgstr "新增連結…"
 
-#: src/library/actions.rs:229
+#: src/library/actions.rs:234
 msgid "Add to Existing Link…"
 msgstr "加入至現有連結…"
 
-#: src/library/actions.rs:270 src/library/people_view/bulk.rs:95
-#: src/library/utilities.rs:194
+#: src/library/actions.rs:276 src/library/people_view/bulk.rs:102
+#: src/library/utilities.rs:198
 #, rust-format
 msgid "{n} selected"
 msgid_plural "{n} selected"
 msgstr[0] "已選取 {n} 項"
 
-#: src/library/actions.rs:276
+#: src/library/actions.rs:282
 #, rust-format
 msgid "{owned} of {n} selected, only yours change"
 msgid_plural "{owned} of {n} selected, only yours change"
 msgstr[0] "已選取 {n} 項中的 {owned} 項，僅會修改屬於您的項目"
 
-#: src/library/actions.rs:318 src/library/actions.rs:351
+#: src/library/actions.rs:327 src/library/actions.rs:364
 msgid "Not Your Photos"
 msgstr "不是您的相片"
 
-#: src/library/actions.rs:319
+#: src/library/actions.rs:328
 msgid ""
 "Only the owner can change where a photo was taken, and the selected photos "
 "belong to other people."
 msgstr "只有擁有者才能變更相片的拍攝地點，而所選相片屬於其他人。"
 
-#: src/library/actions.rs:352
+#: src/library/actions.rs:365
 msgid ""
 "Only the owner can change when a photo was taken, and the selected photos "
 "belong to other people."
@@ -975,7 +970,7 @@ msgstr[0] "將 {count} 個項目移至垃圾桶？"
 msgid "Delete “{filename}” permanently?"
 msgstr "永久刪除「{filename}」？"
 
-#: src/library/actions/trash.rs:77 src/library/trash_view.rs:179
+#: src/library/actions/trash.rs:77 src/library/trash_view.rs:180
 #, rust-format
 msgid "Delete {count} item permanently?"
 msgid_plural "Delete {count} items permanently?"
@@ -1015,104 +1010,31 @@ msgstr "Immich 拒絕了請求：{err}"
 msgid "Move to trash"
 msgstr "移至垃圾桶"
 
-#: src/library/admin.rs:126
+#: src/library/admin.rs:110
 msgid "Overview"
 msgstr "概覽"
 
-#: src/library/admin.rs:134 src/library/admin/queues.rs:91
+#: src/library/admin.rs:118 src/library/admin/queues.rs:98
 msgid "Queues"
 msgstr "佇列"
 
-#: src/library/admin.rs:142
-msgid "Libraries"
-msgstr "圖庫"
-
-#: src/library/admin.rs:150
-msgid "Backups"
-msgstr "備份"
-
-#: src/library/admin.rs:158 src/library/admin/users.rs:44
-msgid "Users"
-msgstr "使用者"
-
-#: src/library/admin.rs:222
+#: src/library/admin.rs:207
 #, rust-format
 msgid "{err} — requires the “{permission}” permission."
 msgstr "{err} — 需要「{permission}」權限。"
 
-#: src/library/admin/backups.rs:29
-msgid "Back Up Now"
-msgstr "立即備份"
-
-#: src/library/admin/backups.rs:34
-msgid "Database Backups"
-msgstr "資料庫備份"
-
-#: src/library/admin/backups.rs:55 src/library/admin/integrity_dialog.rs:16
-#: src/library/admin/libraries.rs:59 src/library/admin/overview.rs:81
-#: src/library/admin/queues.rs:72 src/library/admin/users.rs:66
-#: src/library/album_activity/feed.rs:260 src/library/content_state.rs:213
-#: src/library/server_stats_dialog.rs:42
+#: src/library/admin/integrity_dialog.rs:16 src/library/admin/overview.rs:75
+#: src/library/admin/queues.rs:79 src/library/album_activity/feed.rs:260
+#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
 msgid "Loading…"
 msgstr "載入中…"
-
-#: src/library/admin/backups.rs:63
-msgid "Database backup queued"
-msgstr "資料庫備份已加入佇列"
-
-#: src/library/admin/backups.rs:66
-msgid "Could Not Start Backup"
-msgstr "無法開始備份"
-
-#: src/library/admin/backups.rs:86
-msgid "No database backups found."
-msgstr "找不到資料庫備份。"
-
-#: src/library/admin/backups.rs:114
-msgid "Download backup"
-msgstr "下載備份"
-
-#: src/library/admin/backups.rs:122
-msgid "Delete backup"
-msgstr "刪除備份"
-
-#: src/library/admin/backups.rs:131 src/library/admin/libraries.rs:155
-#: src/library/admin/users.rs:254 src/library/lightbox/files.rs:164
-#: src/library/workflows_view.rs:295
-#, rust-format
-msgid "Delete {name}?"
-msgstr "刪除 {name}？"
-
-#: src/library/admin/backups.rs:132
-msgid "This database backup will be permanently removed."
-msgstr "此資料庫備份將被永久移除。"
-
-#: src/library/admin/backups.rs:141
-msgid "Could Not Delete Backup"
-msgstr "無法刪除備份"
-
-#: src/library/admin/backups.rs:155
-msgid "Save Database Backup"
-msgstr "儲存資料庫備份"
-
-#: src/library/admin/backups.rs:172
-msgid "Backup saved"
-msgstr "備份已儲存"
-
-#: src/library/admin/backups.rs:175
-msgid "Could Not Save Backup"
-msgstr "無法儲存備份"
-
-#: src/library/admin/backups.rs:179
-msgid "Could Not Download Backup"
-msgstr "無法下載備份"
 
 #: src/library/admin/integrity_dialog.rs:54
 msgid "No items flagged."
 msgstr "沒有已標記的項目。"
 
 #: src/library/admin/integrity_dialog.rs:82
-#: src/library/folders_view/path_bar.rs:40
+#: src/library/folders_view/path_bar.rs:41
 msgid "Copy path"
 msgstr "複製路徑"
 
@@ -1128,535 +1050,307 @@ msgstr "移除項目"
 msgid "Could Not Remove Entry"
 msgstr "無法移除項目"
 
-#: src/library/admin/libraries.rs:32
-msgid "New external library"
-msgstr "新增外部圖庫"
+#: src/library/admin/overview.rs:85
+msgid "Refresh overview"
+msgstr "重新整理概覽"
 
-#: src/library/admin/libraries.rs:38
-msgid "External Libraries"
-msgstr "外部圖庫"
+#: src/library/admin/overview.rs:92
+msgid "Server Health"
+msgstr "伺服器狀態"
 
-#: src/library/admin/libraries.rs:78
-msgid "No external libraries configured."
-msgstr "未設定外部圖庫。"
-
-#: src/library/admin/libraries.rs:95 src/library/content_state.rs:24
-#, rust-format
-msgid "{n} asset"
-msgid_plural "{n} assets"
-msgstr[0] "{n} 項資產"
-
-#: src/library/admin/libraries.rs:109
-msgid "Scan"
-msgstr "掃描"
-
-#: src/library/admin/libraries.rs:119
-msgid "Library scan started"
-msgstr "圖庫掃描已開始"
-
-#: src/library/admin/libraries.rs:120
-msgid "Could Not Scan Library"
-msgstr "無法掃描圖庫"
-
-#: src/library/admin/libraries.rs:136
-msgid "Library actions"
-msgstr "圖庫操作"
-
-#: src/library/admin/libraries.rs:146 src/library/admin/users.rs:221
-#: src/library/shared_links_view.rs:215 src/library/workflows_view.rs:249
-msgid "Edit…"
-msgstr "編輯…"
-
-#: src/library/admin/libraries.rs:150 src/library/admin/users.rs:226
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:222
-#: src/library/tags_view.rs:213 src/library/workflows_view.rs:261
-msgid "Delete…"
-msgstr "刪除…"
-
-#: src/library/admin/libraries.rs:156
-msgid "Files on disk are kept; Immich removes the library entry."
-msgstr "磁碟檔案會保留；Immich 僅移除圖庫項目。"
-
-#: src/library/admin/libraries.rs:166
-msgid "Could Not Delete Library"
-msgstr "無法刪除圖庫"
-
-#: src/library/admin/libraries.rs:205
-msgid "Invalid Library"
-msgstr "無效的圖庫"
-
-#: src/library/admin/libraries.rs:206
-msgid "Enter a library name."
-msgstr "請輸入圖庫名稱。"
-
-#: src/library/admin/libraries.rs:239 src/library/admin/libraries.rs:252
-msgid "Could Not Save Library"
-msgstr "無法儲存圖庫"
-
-#: src/library/admin/libraries.rs:240
-msgid "Could not determine current user ID."
-msgstr "無法判斷目前的使用者 ID。"
-
-#: src/library/admin/libraries.rs:289
-msgid "Import Paths"
-msgstr "匯入路徑"
-
-#: src/library/admin/libraries.rs:290
-msgid "One path per line."
-msgstr "每行一個路徑。"
-
-#: src/library/admin/libraries.rs:294
-msgid "Exclusion Patterns"
-msgstr "排除樣式"
-
-#: src/library/admin/libraries.rs:295
-msgid "One glob pattern per line."
-msgstr "每行一個 glob 樣式。"
-
-#: src/library/admin/libraries.rs:333
-msgid "Edit Library"
-msgstr "編輯圖庫"
-
-#: src/library/admin/libraries.rs:335
-msgid "New Library"
-msgstr "新增圖庫"
-
-#: src/library/admin/overview.rs:114
-msgid "Send Test Email"
-msgstr "傳送測試電子郵件"
-
-#: src/library/admin/overview.rs:122
+#: src/library/admin/overview.rs:94
 msgid "Integrity Report"
 msgstr "完整性報告"
 
-#: src/library/admin/overview.rs:127
+#: src/library/admin/overview.rs:95
 msgid "Storage by User"
 msgstr "依使用者儲存空間"
 
-#: src/library/admin/overview.rs:131
-msgid "Server Features"
-msgstr "伺服器功能"
-
-#: src/library/admin/overview.rs:135
-msgid "Server Runtime"
-msgstr "伺服器執行環境"
-
-#: src/library/admin/overview.rs:173
-msgid "Test email sent"
-msgstr "測試電子郵件已傳送"
-
-#: src/library/admin/overview.rs:174
-msgid "Could Not Send Test Email"
-msgstr "無法傳送測試電子郵件"
-
-#: src/library/admin/overview.rs:231 src/library/admin/overview.rs:250
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:202
+#: src/library/admin/overview.rs:163 src/library/admin/overview.rs:182
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:197
 msgid "Storage"
 msgstr "儲存空間"
 
-#: src/library/admin/overview.rs:234
+#: src/library/admin/overview.rs:166
 #, rust-format
 msgid "{used} of {total} · {free} free"
 msgstr "{used} / {total} · {free} 可用"
 
-#: src/library/admin/overview.rs:257 src/library/admin/overview.rs:271
+#: src/library/admin/overview.rs:189 src/library/admin/overview.rs:203
 msgid "Library Totals"
 msgstr "圖庫總計"
 
-#: src/library/admin/overview.rs:262 src/library/content_state.rs:119
+#: src/library/admin/overview.rs:194 src/library/content_state.rs:119
 #: src/library/explore_view/calendar.rs:43 src/library/header_format.rs:177
-#: src/library/map/markers.rs:125 src/library/memories.rs:134
-#: src/library/memories_view.rs:203 src/library/server_stats_dialog.rs:227
+#: src/library/map/markers.rs:125 src/library/memories.rs:109
+#: src/library/memories_view.rs:225 src/library/server_stats_dialog.rs:227
 #: src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
 msgstr[0] "{n} 張相片"
 
-#: src/library/admin/overview.rs:266 src/library/content_state.rs:123
+#: src/library/admin/overview.rs:198 src/library/content_state.rs:123
 #: src/library/server_stats_dialog.rs:231 src/library/source_header.rs:273
 #, rust-format
 msgid "{n} video"
 msgid_plural "{n} videos"
 msgstr[0] "{n} 部影片"
 
-#: src/library/admin/overview.rs:283
+#: src/library/admin/overview.rs:215
 #, rust-format
 msgid "Update available: {version}"
 msgstr "有可用更新：{version}"
 
-#: src/library/admin/overview.rs:286 src/settings_window/status_poll.rs:289
+#: src/library/admin/overview.rs:218 src/settings_window/status_poll.rs:289
 #: src/settings_window/status_poll.rs:295
 msgid "Up to date"
 msgstr "已是最新"
 
-#: src/library/admin/overview.rs:287 src/library/admin/overview.rs:289
+#: src/library/admin/overview.rs:219 src/library/admin/overview.rs:221
 msgid "Version check unavailable"
 msgstr "無法檢查版本"
 
-#: src/library/admin/overview.rs:298 src/library/admin/queue_card.rs:85
-#: src/library/admin/queue_card.rs:385
+#: src/library/admin/overview.rs:230 src/library/admin/queue_card.rs:89
+#: src/library/admin/queue_card.rs:396
 msgid "Active"
 msgstr "執行中"
 
-#: src/library/admin/overview.rs:300
+#: src/library/admin/overview.rs:232
 msgid "Healthy"
 msgstr "正常"
 
-#: src/library/admin/overview.rs:303
+#: src/library/admin/overview.rs:235
 msgid "Running normally"
 msgstr "運作正常"
 
-#: src/library/admin/overview.rs:310 src/library/admin/overview.rs:312
+#: src/library/admin/overview.rs:242 src/library/admin/overview.rs:244
 msgid "Maintenance"
 msgstr "維護"
 
-#: src/library/admin/overview.rs:325
+#: src/library/admin/overview.rs:262
 msgid "Missing files"
 msgstr "遺失檔案"
 
-#: src/library/admin/overview.rs:328
+#: src/library/admin/overview.rs:265
 msgid "Untracked files"
 msgstr "未追蹤檔案"
 
-#: src/library/admin/overview.rs:333
+#: src/library/admin/overview.rs:270
 msgid "Checksum mismatches"
 msgstr "總和檢查碼不符"
 
-#: src/library/admin/overview.rs:353
+#: src/library/admin/overview.rs:300
 msgid "Inspect…"
 msgstr "檢視…"
 
-#: src/library/admin/overview.rs:400
+#: src/library/admin/overview.rs:347
 msgid "No user usage data."
 msgstr "尚無使用者使用資料。"
 
-#: src/library/admin/overview.rs:427
-msgid "Runtime versions unavailable."
-msgstr "無法取得執行環境版本。"
-
-#: src/library/admin/overview.rs:453
-msgid "No version history recorded."
-msgstr "沒有版本歷程記錄。"
-
-#: src/library/admin/queue_card.rs:86 src/library/admin/queue_card.rs:389
+#: src/library/admin/queue_card.rs:90 src/library/admin/queue_card.rs:400
 msgid "Waiting"
 msgstr "等待中"
 
-#: src/library/admin/queue_card.rs:87 src/library/admin/queue_card.rs:387
+#: src/library/admin/queue_card.rs:91 src/library/admin/queue_card.rs:398
 msgid "Failed"
 msgstr "失敗"
 
-#: src/library/admin/queue_card.rs:88
+#: src/library/admin/queue_card.rs:92
 msgid "Delayed"
 msgstr "延遲"
 
-#: src/library/admin/queue_card.rs:210
+#: src/library/admin/queue_card.rs:218
 #, rust-format
 msgid ""
 "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
 msgstr "執行中 {active} · 等待 {waiting} · 失敗 {failed} · 延遲 {delayed}"
 
-#: src/library/admin/queue_card.rs:252 src/library/admin/queue_card.rs:313
+#: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
 #: src/settings_window/wiring.rs:261 src/settings_window/wiring.rs:282
 msgid "Pause"
 msgstr "暫停"
 
-#: src/library/admin/queue_card.rs:252
+#: src/library/admin/queue_card.rs:260
 msgid "Pause or resume queue"
 msgstr "暫停或繼續佇列"
 
-#: src/library/admin/queue_card.rs:259
-msgid "Missing"
-msgstr "遺漏項目"
-
-#: src/library/admin/queue_card.rs:259
-msgid "Queue unprocessed items"
-msgstr "將未處理的項目加入佇列"
-
-#: src/library/admin/queue_card.rs:263 src/library/albums_view/controls.rs:183
-#: src/library/memories_view.rs:31 src/library/workflows_view/logs.rs:17
-msgid "All"
-msgstr "全部"
-
-#: src/library/admin/queue_card.rs:264
-msgid "Re-process all items in this queue"
-msgstr "重新處理此佇列中的所有項目"
-
-#: src/library/admin/queue_card.rs:272
-msgid "Start"
-msgstr "啟動"
-
-#: src/library/admin/queue_card.rs:272
-msgid "Start this job queue"
-msgstr "啟動此工作佇列"
-
-#: src/library/admin/queue_card.rs:280 src/library/admin/queue_card.rs:324
+#: src/library/admin/queue_card.rs:266 src/library/admin/queue_card.rs:335
 msgid "Empty"
 msgstr "清空"
 
-#: src/library/admin/queue_card.rs:280
+#: src/library/admin/queue_card.rs:266
 msgid "Remove waiting jobs"
 msgstr "移除等待中的工作"
 
-#: src/library/admin/queue_card.rs:286 src/library/admin/queue_card.rs:336
+#: src/library/admin/queue_card.rs:272 src/library/admin/queue_card.rs:347
 msgid "Clear Failed"
 msgstr "清除失敗項目"
 
-#: src/library/admin/queue_card.rs:287
+#: src/library/admin/queue_card.rs:273
 msgid "Remove waiting and failed jobs"
 msgstr "移除等待中與失敗的工作"
 
-#: src/library/admin/queue_card.rs:311 src/settings_window/status_poll.rs:113
+#: src/library/admin/queue_card.rs:285
+msgid "Missing"
+msgstr "遺漏項目"
+
+#: src/library/admin/queue_card.rs:285
+msgid "Queue unprocessed items"
+msgstr "將未處理的項目加入佇列"
+
+#: src/library/admin/queue_card.rs:289 src/library/albums_view/controls.rs:196
+#: src/library/memories_view.rs:78 src/library/workflows_view/logs.rs:18
+msgid "All"
+msgstr "全部"
+
+#: src/library/admin/queue_card.rs:290
+msgid "Re-process all items in this queue"
+msgstr "重新處理此佇列中的所有項目"
+
+#: src/library/admin/queue_card.rs:298
+msgid "Start"
+msgstr "啟動"
+
+#: src/library/admin/queue_card.rs:298
+msgid "Start this job queue"
+msgstr "啟動此工作佇列"
+
+#: src/library/admin/queue_card.rs:322 src/settings_window/status_poll.rs:113
 #: src/settings_window/wiring.rs:259 src/settings_window/wiring.rs:280
 msgid "Resume"
 msgstr "繼續"
 
-#: src/library/admin/queue_card.rs:319
+#: src/library/admin/queue_card.rs:330
 #, rust-format
 msgid "Empty ({count})"
 msgstr "清空 ({count})"
 
-#: src/library/admin/queue_card.rs:330
+#: src/library/admin/queue_card.rs:341
 #, rust-format
 msgid "Clear Failed ({count})"
 msgstr "清除失敗項目 ({count})"
 
-#: src/library/admin/queue_card.rs:383 src/settings_window/status_poll.rs:210
+#: src/library/admin/queue_card.rs:394 src/settings_window/status_poll.rs:210
 msgid "Paused"
 msgstr "已暫停"
 
-#: src/library/admin/queue_card.rs:391
+#: src/library/admin/queue_card.rs:402
 msgid "Idle"
 msgstr "閒置"
 
-#: src/library/admin/queues.rs:21
+#: src/library/admin/queues.rs:22
 msgid "Backup Database"
 msgstr "備份資料庫"
 
-#: src/library/admin/queues.rs:22
+#: src/library/admin/queues.rs:23
 msgid "Create Memories"
 msgstr "建立回憶"
 
-#: src/library/admin/queues.rs:23
+#: src/library/admin/queues.rs:24
 msgid "Clean Up People"
 msgstr "清理人物"
 
-#: src/library/admin/queues.rs:24
+#: src/library/admin/queues.rs:25
 msgid "Clean Up Tags"
 msgstr "清理標籤"
 
-#: src/library/admin/queues.rs:25
+#: src/library/admin/queues.rs:26
 msgid "Clean Up Users"
 msgstr "清理使用者"
 
-#: src/library/admin/queues.rs:28
+#: src/library/admin/queues.rs:29
 msgid "Check Missing Files"
 msgstr "檢查遺失檔案"
 
-#: src/library/admin/queues.rs:32
+#: src/library/admin/queues.rs:33
 msgid "Check Untracked Files"
 msgstr "檢查未追蹤檔案"
 
-#: src/library/admin/queues.rs:36
+#: src/library/admin/queues.rs:37
 msgid "Check Checksums"
 msgstr "檢查總和檢查碼"
 
-#: src/library/admin/queues.rs:84
+#: src/library/admin/queues.rs:91
 msgid "System Activity"
 msgstr "系統活動"
 
-#: src/library/admin/queues.rs:85
+#: src/library/admin/queues.rs:92
 msgid "Live throughput sampled every 2 seconds."
 msgstr "每 2 秒取樣一次即時吞吐量。"
 
-#: src/library/admin/queues.rs:132 src/library/lightbox/live.rs:16
+#: src/library/admin/queues.rs:125 src/library/lightbox/live.rs:16
 msgid "Live"
 msgstr "原況"
 
-#: src/library/admin/queues.rs:134
+#: src/library/admin/queues.rs:127
 msgid "Auto-refresh queue waveforms"
 msgstr "自動重新整理佇列波形圖"
 
-#: src/library/admin/queues.rs:140
+#: src/library/admin/queues.rs:133
 msgid "Refresh queues"
 msgstr "重新整理佇列"
 
-#: src/library/admin/queues.rs:196
+#: src/library/admin/queues.rs:195
 msgid "No queues returned."
 msgstr "未傳回佇列。"
 
-#: src/library/admin/queues.rs:247
+#: src/library/admin/queues.rs:262
 msgid "Could Not Update Queue"
 msgstr "無法更新佇列"
 
-#: src/library/admin/queues.rs:258
+#: src/library/admin/queues.rs:276
 #, rust-format
 msgid "Run all {name} jobs?"
 msgstr "執行所有 {name} 工作？"
 
-#: src/library/admin/queues.rs:259
+#: src/library/admin/queues.rs:277
 msgid "This re-processes every item in this queue and may take a long time."
 msgstr "這會重新處理此佇列中的每個項目，可能需要較長時間。"
 
-#: src/library/admin/queues.rs:260 src/library/admin/queues.rs:322
+#: src/library/admin/queues.rs:278 src/library/admin/queues.rs:342
 msgid "Run"
 msgstr "執行"
 
-#: src/library/admin/queues.rs:276 src/library/admin/queues.rs:332
+#: src/library/admin/queues.rs:296 src/library/admin/queues.rs:354
 msgid "Job queued"
 msgstr "工作已加入佇列"
 
-#: src/library/admin/queues.rs:277 src/library/admin/queues.rs:333
+#: src/library/admin/queues.rs:297 src/library/admin/queues.rs:355
 msgid "Could Not Start Job"
 msgstr "無法啟動工作"
 
-#: src/library/admin/queues.rs:287
+#: src/library/admin/queues.rs:310
 #, rust-format
 msgid "Clear queue {name}?"
 msgstr "清空佇列 {name}？"
 
-#: src/library/admin/queues.rs:289
+#: src/library/admin/queues.rs:312
 msgid "This removes waiting and failed jobs in this queue."
 msgstr "這將移除等待和失敗的工作。"
 
-#: src/library/admin/queues.rs:291
+#: src/library/admin/queues.rs:314
 msgid "This removes waiting jobs in this queue."
 msgstr "這將移除等待的工作。"
 
-#: src/library/admin/queues.rs:293 src/library/lightbox/rating.rs:28
+#: src/library/admin/queues.rs:316 src/library/lightbox/rating.rs:28
 #: src/library/search_filters/choices.rs:134 src/library/search_view.rs:162
-#: src/settings_window/library.rs:236 src/settings_window/queue_inspector.rs:43
+#: src/settings_window/library.rs:239 src/settings_window/queue_inspector.rs:43
 msgid "Clear"
 msgstr "清除"
 
-#: src/library/admin/queues.rs:305
+#: src/library/admin/queues.rs:325
 msgid "Could Not Clear Queue"
 msgstr "無法清空佇列"
 
-#: src/library/admin/queues.rs:315
+#: src/library/admin/queues.rs:335
 msgid "Manual Jobs"
 msgstr "手動工作"
 
-#: src/library/admin/queues.rs:317
+#: src/library/admin/queues.rs:337
 msgid "Trigger maintenance and integrity jobs immediately."
 msgstr "立即觸發維護與完整性工作。"
-
-#: src/library/admin/user_editor.rs:66
-msgid "Email"
-msgstr "電子郵件"
-
-#: src/library/admin/user_editor.rs:71
-msgid "New password (optional)"
-msgstr "新密碼（選填）"
-
-#: src/library/admin/user_editor.rs:73 src/library/shared_link_dialog.rs:126
-msgid "Password (optional)"
-msgstr "密碼（選填）"
-
-#: src/library/admin/user_editor.rs:77
-msgid "Storage quota in GiB (empty = unlimited)"
-msgstr "儲存配額 GiB（留空 = 不限）"
-
-#: src/library/admin/user_editor.rs:81
-msgid "Storage label (optional)"
-msgstr "儲存標籤（選填）"
-
-#: src/library/admin/user_editor.rs:89
-msgid "Administrator"
-msgstr "管理員"
-
-#: src/library/admin/user_editor.rs:93
-msgid "Require password change"
-msgstr "要求變更密碼"
-
-#: src/library/admin/user_editor.rs:120
-msgid "Edit User"
-msgstr "編輯使用者"
-
-#: src/library/admin/user_editor.rs:122
-msgid "New User"
-msgstr "新增使用者"
-
-#: src/library/admin/user_editor.rs:138
-msgid "Quota must be a number in GiB."
-msgstr "配額必須是 GiB 數值。"
-
-#: src/library/admin/user_editor.rs:140
-msgid "Quota must be zero or positive."
-msgstr "配額必須為零或正數。"
-
-#: src/library/admin/user_editor.rs:161
-msgid "Invalid User"
-msgstr "無效的使用者"
-
-#: src/library/admin/user_editor.rs:162
-msgid "Enter both a name and an email address."
-msgstr "請輸入名稱和電子郵件地址。"
-
-#: src/library/admin/user_editor.rs:169
-msgid "Invalid Quota"
-msgstr "無效的配額"
-
-#: src/library/admin/user_editor.rs:222
-msgid "Could Not Save User"
-msgstr "無法儲存使用者"
-
-#: src/library/admin/users.rs:85
-msgid "Search users"
-msgstr "搜尋使用者"
-
-#: src/library/admin/users.rs:90
-msgid "Show deleted users"
-msgstr "顯示已刪除的使用者"
-
-#: src/library/admin/users.rs:95
-msgid "New user"
-msgstr "新增使用者"
-
-#: src/library/admin/users.rs:155
-msgid "No matching users."
-msgstr "沒有符合的使用者。"
-
-#: src/library/admin/users.rs:174 src/library/people_share_dialog.rs:79
-#: src/library/people_share_dialog.rs:328
-msgid "Admin"
-msgstr "管理員"
-
-#: src/library/admin/users.rs:177
-msgid "Deleted"
-msgstr "已刪除"
-
-#: src/library/admin/users.rs:202
-msgid "User actions"
-msgstr "使用者操作"
-
-#: src/library/admin/users.rs:210 src/library/context_menu/manage.rs:355
-msgid "Restore"
-msgstr "還原"
-
-#: src/library/admin/users.rs:215
-msgid "Delete Permanently…"
-msgstr "永久刪除…"
-
-#: src/library/admin/users.rs:239
-msgid "Could Not Restore User"
-msgstr "無法還原使用者"
-
-#: src/library/admin/users.rs:248
-msgid "This permanently deletes the user and their assets."
-msgstr "將永久刪除該使用者及其媒體。"
-
-#: src/library/admin/users.rs:250
-msgid ""
-"This schedules the user for deletion. You can restore them before cleanup "
-"runs."
-msgstr "將排程刪除。清理執行前可還原。"
-
-#: src/library/admin/users.rs:264
-msgid "Could Not Delete User"
-msgstr "無法刪除使用者"
 
 #: src/library/album_activity.rs:60
 #, rust-format
@@ -1850,7 +1544,7 @@ msgstr "無法刪除相簿"
 msgid "Deleted “{album_name}”"
 msgstr "已刪除「{album_name}」"
 
-#: src/library/album_download.rs:20 src/library/controls.rs:377
+#: src/library/album_download.rs:20 src/library/controls.rs:387
 #: src/library/staging_view.rs:148
 msgid "Album"
 msgstr "相簿"
@@ -1880,7 +1574,7 @@ msgid "Saved {count} zip file"
 msgid_plural "Saved {count} zip files"
 msgstr[0] "已儲存 {count} 個 zip 檔案"
 
-#: src/library/album_download.rs:111 src/library/download.rs:327
+#: src/library/album_download.rs:111 src/library/download.rs:330
 msgid "Open Folder"
 msgstr "開啟資料夾"
 
@@ -1892,12 +1586,12 @@ msgstr "相簿已釘選"
 msgid "Album unpinned"
 msgstr "相簿已取消釘選"
 
-#: src/library/album_edit.rs:70 src/library/albums_view.rs:62
-#: src/library/people_view.rs:359 src/library/tags_view.rs:205
+#: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:29
+#: src/library/people_view.rs:383 src/library/tags_view.rs:227
 msgid "Rename…"
 msgstr "重新命名…"
 
-#: src/library/album_edit.rs:74 src/library/albums_view.rs:64
+#: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:31
 #: src/library/window_layout/bulk_bar.rs:238
 msgid "Edit Description…"
 msgstr "編輯描述…"
@@ -1910,7 +1604,7 @@ msgstr "選項…"
 msgid "Stack RAW+JPEG Pairs…"
 msgstr "堆疊 RAW+JPEG 配對…"
 
-#: src/library/album_edit.rs:86 src/library/albums_view.rs:68
+#: src/library/album_edit.rs:86 src/library/albums_view/menu.rs:35
 msgid "Delete Album…"
 msgstr "刪除相簿…"
 
@@ -1918,8 +1612,8 @@ msgstr "刪除相簿…"
 msgid "Unpin Album"
 msgstr "取消釘選相簿"
 
-#: src/library/album_edit.rs:95 src/library/albums_view.rs:59
-#: src/library/albums_view.rs:72 src/library/albums_view/list.rs:185
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:185
+#: src/library/albums_view/menu.rs:26 src/library/albums_view/menu.rs:39
 msgid "Pin Album"
 msgstr "釘選相簿"
 
@@ -1936,8 +1630,8 @@ msgstr "已連結至此相簿的資料夾仍會保持連結。"
 msgid "Album name"
 msgstr "相簿名稱"
 
-#: src/library/album_edit.rs:114 src/library/download.rs:397
-#: src/library/tags_view.rs:182 src/library/tags_view.rs:277
+#: src/library/album_edit.rs:114 src/library/download.rs:400
+#: src/library/tags_view.rs:200 src/library/tags_view.rs:299
 msgid "Rename"
 msgstr "重新命名"
 
@@ -1953,11 +1647,11 @@ msgstr "已連結的資料夾"
 msgid "Unlink"
 msgstr "取消連結"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:499
+#: src/library/album_link.rs:54 src/library/window_layout.rs:495
 msgid "No local folder linked"
 msgstr "未連結本機資料夾"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:501
+#: src/library/album_link.rs:56 src/library/window_layout.rs:497
 msgid "Drop files in the linked folder to sync this album"
 msgstr "將檔案拖放到已連結的資料夾以同步此相簿"
 
@@ -2090,7 +1784,7 @@ msgstr "無法建立相簿"
 msgid "Immich didn't return the new album."
 msgstr "Immich 未傳回新相簿。"
 
-#: src/library/album_picker.rs:260 src/library/albums_view.rs:202
+#: src/library/album_picker.rs:260 src/library/albums_view.rs:189
 msgid "Filter albums"
 msgstr "篩選相簿"
 
@@ -2147,8 +1841,8 @@ msgstr "沒有相符的相簿"
 msgid "Shared with"
 msgstr "共用對象"
 
-#: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:90
-#: src/library/sharing_view.rs:279
+#: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:95
+#: src/library/sharing_view.rs:295
 msgid "Find people by name or email"
 msgstr "依姓名或電子郵件尋找人員"
 
@@ -2185,7 +1879,7 @@ msgstr "停止與此人共用"
 msgid "Could Not Remove Person"
 msgstr "無法移除成員"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:376
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:392
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "新增"
@@ -2200,7 +1894,7 @@ msgid "{n} album item"
 msgid_plural "{n} album items"
 msgstr[0] "{n} 個相簿項目"
 
-#: src/library/album_wiring.rs:27 src/library/albums_view.rs:198
+#: src/library/album_wiring.rs:27 src/library/albums_view.rs:185
 msgid "Create album"
 msgstr "建立相簿"
 
@@ -2208,111 +1902,112 @@ msgstr "建立相簿"
 msgid "Choose a name for the new album."
 msgstr "為新相簿選擇一個名稱。"
 
-#: src/library/album_wiring.rs:92 src/library/source_loading.rs:96
+#: src/library/album_wiring.rs:92 src/library/source_loading.rs:95
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr "無法載入相簿：{err}"
 
-#: src/library/albums_view.rs:60 src/library/people_view.rs:388
-#: src/library/people_view/bulk.rs:42
-msgid "Share…"
-msgstr "共用…"
-
-#: src/library/albums_view.rs:61 src/library/context_menu/manage.rs:60
-msgid "Create Share Link…"
-msgstr "建立共用連結…"
-
-#: src/library/albums_view.rs:67 src/library/albums_view.rs:73
-#: src/library/context_menu.rs:139 src/library/shared_links_view.rs:415
-#: src/library/shortcuts_dialog.rs:139
-msgid "Download"
-msgstr "下載"
-
-#: src/library/albums_view.rs:74 src/library/source_header/enrichment.rs:240
-msgid "Leave Album…"
-msgstr "退出相簿…"
-
-#: src/library/albums_view.rs:373
+#: src/library/albums_view.rs:379
 msgid "Shared by you"
 msgstr "由您共用"
 
-#: src/library/albums_view.rs:375
+#: src/library/albums_view.rs:381
 msgid "Your albums"
 msgstr "您的相簿"
 
-#: src/library/albums_view.rs:378
+#: src/library/albums_view.rs:384
 msgid "Recent"
 msgstr "最近"
 
-#: src/library/albums_view.rs:380 src/library/albums_view/list.rs:155
+#: src/library/albums_view.rs:386 src/library/albums_view/list.rs:155
 msgid "Shared with you"
 msgstr "與您共用"
 
-#: src/library/albums_view.rs:412
+#: src/library/albums_view.rs:418
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} 個相簿"
 
-#: src/library/albums_view.rs:446
+#: src/library/albums_view.rs:452
 msgid "Couldn't Tell Which Albums Are Yours"
 msgstr "無法判斷哪些相簿屬於您"
 
-#: src/library/albums_view.rs:447
+#: src/library/albums_view.rs:453
 msgid "Your API key needs the 'user.read' permission."
 msgstr "您的 API 金鑰需要「user.read」權限。"
 
-#: src/library/albums_view.rs:451
+#: src/library/albums_view.rs:457
 msgid "No Shared Albums"
 msgstr "沒有共用相簿"
 
-#: src/library/albums_view.rs:452
+#: src/library/albums_view.rs:458
 msgid "Share one of your albums, or ask someone to share one with you."
 msgstr "共用您的其中一個相簿，或請他人與您共用相簿。"
 
-#: src/library/albums_view/controls.rs:56
+#: src/library/albums_view/controls.rs:71
 msgid "Reverse sort order"
 msgstr "反轉排序順序"
 
-#: src/library/albums_view/controls.rs:60
+#: src/library/albums_view/controls.rs:73
 msgid "Group by year"
 msgstr "依年份分組"
 
-#: src/library/albums_view/controls.rs:64
-#: src/library/albums_view/controls.rs:141
+#: src/library/albums_view/controls.rs:74
+#: src/library/albums_view/controls.rs:152
 msgid "List view"
 msgstr "清單檢視"
 
-#: src/library/albums_view/controls.rs:67
+#: src/library/albums_view/controls.rs:75
 msgid "Expand all"
 msgstr "全部展開"
 
-#: src/library/albums_view/controls.rs:72
+#: src/library/albums_view/controls.rs:76
 msgid "Collapse all"
 msgstr "全部摺疊"
 
-#: src/library/albums_view/controls.rs:139
+#: src/library/albums_view/controls.rs:150
 msgid "Grid view"
 msgstr "格狀檢視"
 
-#: src/library/albums_view/controls.rs:187 src/library/albums_view/list.rs:144
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:144
 msgid "Owned"
 msgstr "我的"
 
-#: src/library/albums_view/controls.rs:191 src/library/albums_view/list.rs:142
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:142
 msgid "Shared"
 msgstr "共用"
 
-#: src/library/albums_view/list.rs:121 src/library/albums_view/tile.rs:34
+#: src/library/albums_view/list.rs:121 src/library/albums_view/tile.rs:35
 msgid "Pinned"
 msgstr "已釘選"
 
-#: src/library/albums_view/list.rs:128 src/library/albums_view/tile.rs:73
-#: src/library/download.rs:217 src/library/header_format.rs:34
+#: src/library/albums_view/list.rs:128 src/library/albums_view/tile.rs:74
+#: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} 個項目"
+
+#: src/library/albums_view/menu.rs:27 src/library/people_view.rs:412
+#: src/library/people_view/bulk.rs:69
+msgid "Share…"
+msgstr "共用…"
+
+#: src/library/albums_view/menu.rs:28 src/library/context_menu/manage.rs:60
+msgid "Create Share Link…"
+msgstr "建立共用連結…"
+
+#: src/library/albums_view/menu.rs:34 src/library/albums_view/menu.rs:40
+#: src/library/context_menu.rs:139 src/library/shared_links_view.rs:431
+#: src/library/shortcuts_dialog.rs:139
+msgid "Download"
+msgstr "下載"
+
+#: src/library/albums_view/menu.rs:41
+#: src/library/source_header/enrichment.rs:277
+msgid "Leave Album…"
+msgstr "退出相簿…"
 
 #: src/library/albums_view/stats.rs:40
 #, rust-format
@@ -2323,7 +2018,7 @@ msgstr "{owned} 個自己擁有 · {shared} 個已共用 · {not_shared} 個未�
 msgid "Unarchive"
 msgstr "取消封存"
 
-#: src/library/archive.rs:26 src/library/search_filters.rs:145
+#: src/library/archive.rs:26 src/library/search_filters.rs:141
 #: src/library/shortcuts_dialog.rs:62 src/library/sidebar/rows.rs:128
 #: src/library/source_header.rs:313
 msgid "Archive"
@@ -2365,12 +2060,12 @@ msgstr "拍攝日期"
 msgid "Pick date and time"
 msgstr "選擇日期與時間"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:253
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:277
 msgid "Favorite"
 msgstr "最愛"
 
-#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:154
-#: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:107
+#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:169
+#: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
 msgstr "描述"
@@ -2438,7 +2133,7 @@ msgstr "無法重新整理"
 msgid "Immich didn't start the job: {err}"
 msgstr "Immich 未啟動作業：{err}"
 
-#: src/library/asset_tags.rs:46 src/library/bulk_tags.rs:253
+#: src/library/asset_tags.rs:46 src/library/bulk_tags.rs:262
 msgid "Add tag"
 msgstr "新增標籤"
 
@@ -2460,7 +2155,7 @@ msgstr "移除「{value}」"
 msgid "Couldn't remove the tag"
 msgstr "無法移除標籤"
 
-#: src/library/asset_tags.rs:219 src/library/bulk_tags.rs:299
+#: src/library/asset_tags.rs:219 src/library/bulk_tags.rs:308
 msgid "Couldn't add the tag"
 msgstr "無法新增標籤"
 
@@ -2473,25 +2168,25 @@ msgstr "尋找或建立標籤"
 msgid "Create “{query}”"
 msgstr "建立「{query}」"
 
-#: src/library/bottom_nav.rs:10 src/library/server_stats_dialog.rs:94
+#: src/library/bottom_nav.rs:11 src/library/server_stats_dialog.rs:94
 #: src/library/server_stats_dialog.rs:126 src/library/shortcuts_dialog.rs:57
 #: src/library/sidebar/rows.rs:44 src/library/source_header.rs:277
-#: src/library/utilities/controls.rs:29
+#: src/library/utilities/controls.rs:30
 msgid "Photos"
 msgstr "相片"
 
-#: src/library/bottom_nav.rs:11 src/library/shortcuts_dialog.rs:58
+#: src/library/bottom_nav.rs:12 src/library/shortcuts_dialog.rs:58
 #: src/library/sidebar/rows.rs:68 src/library/source_header.rs:311
 msgid "Explore"
 msgstr "探索"
 
-#: src/library/bottom_nav.rs:12 src/library/navigation.rs:183
+#: src/library/bottom_nav.rs:13 src/library/navigation.rs:183
 #: src/library/shortcuts_dialog.rs:59 src/library/shortcuts_dialog.rs:261
 #: src/library/sidebar/rows.rs:74
 msgid "Map"
 msgstr "地圖"
 
-#: src/library/bottom_nav.rs:13 src/library/navigation.rs:206
+#: src/library/bottom_nav.rs:14 src/library/navigation.rs:206
 #: src/library/search_filters.rs:88 src/library/shortcuts_dialog.rs:64
 #: src/library/sidebar/rows.rs:86
 msgid "Albums"
@@ -2572,53 +2267,53 @@ msgstr "平移"
 msgid "Change Date and Time"
 msgstr "變更日期與時間"
 
-#: src/library/bulk_more.rs:55
+#: src/library/bulk_more.rs:68
 msgid "Only the owner can change these photos"
 msgstr "只有擁有者才能變更這些相片"
 
-#: src/library/bulk_more.rs:87
+#: src/library/bulk_more.rs:102
 msgid "Unfavorite selected"
 msgstr "取消最愛所選項"
 
-#: src/library/bulk_more.rs:92 src/library/window_layout/bulk_bar.rs:234
+#: src/library/bulk_more.rs:107 src/library/window_layout/bulk_bar.rs:234
 msgid "Favorite selected"
 msgstr "設為最愛所選項"
 
-#: src/library/bulk_more.rs:107
+#: src/library/bulk_more.rs:122
 msgid "Couldn't update favorites"
 msgstr "無法更新最愛"
 
-#: src/library/bulk_more.rs:119
+#: src/library/bulk_more.rs:134
 #, rust-format
 msgid "Added {n} photo to favorites"
 msgid_plural "Added {n} photos to favorites"
 msgstr[0] "已將 {n} 張相片加入最愛"
 
-#: src/library/bulk_more.rs:125
+#: src/library/bulk_more.rs:140
 #, rust-format
 msgid "Removed {n} photo from favorites"
 msgid_plural "Removed {n} photos from favorites"
 msgstr[0] "已從最愛中移除 {n} 張相片"
 
-#: src/library/bulk_more.rs:141
+#: src/library/bulk_more.rs:156
 #, rust-format
 msgid "Describe {n} Photo"
 msgid_plural "Describe {n} Photos"
 msgstr[0] "為 {n} 張相片新增描述"
 
-#: src/library/bulk_more.rs:152
+#: src/library/bulk_more.rs:167
 msgid "Each photo gets this description in place of its own."
 msgstr "每張相片都將以此描述取代其原有的描述。"
 
-#: src/library/bulk_more.rs:171
+#: src/library/bulk_more.rs:186
 msgid "Select one photo and one video to link"
 msgstr "請選取一張相片與一段影片以連結"
 
-#: src/library/bulk_more.rs:202
+#: src/library/bulk_more.rs:217
 msgid "Description saved"
 msgstr "描述已儲存"
 
-#: src/library/bulk_more.rs:203
+#: src/library/bulk_more.rs:218
 msgid "Couldn't save the description"
 msgstr "無法儲存描述"
 
@@ -2672,64 +2367,64 @@ msgstr[0] "為 {n} 張相片加上標籤"
 msgid "Loading tags…"
 msgstr "正在載入標籤…"
 
-#: src/library/bulk_tags.rs:195
+#: src/library/bulk_tags.rs:204
 msgid "No tags yet. Type a name to create one."
 msgstr "尚無標籤。輸入名稱即可建立。"
 
-#: src/library/bulk_tags.rs:197
+#: src/library/bulk_tags.rs:206
 msgid "Check tags to add or uncheck to remove, then click Apply."
 msgstr "勾選標籤以新增或取消勾選以移除，然後點擊套用。"
 
-#: src/library/bulk_tags.rs:199
+#: src/library/bulk_tags.rs:208
 msgid "Use Add or Remove on each tag."
 msgstr "在每個標籤上使用新增或移除。"
 
-#: src/library/bulk_tags.rs:205
+#: src/library/bulk_tags.rs:214
 #, rust-format
 msgid "Create “{tag}”"
 msgstr "建立「{tag}」"
 
-#: src/library/bulk_tags.rs:254
+#: src/library/bulk_tags.rs:263
 msgid "Remove tag"
 msgstr "移除標籤"
 
-#: src/library/bulk_tags.rs:295
+#: src/library/bulk_tags.rs:304
 msgid "Couldn't create tag"
 msgstr "無法建立標籤"
 
-#: src/library/bulk_tags.rs:303
+#: src/library/bulk_tags.rs:312
 #, rust-format
 msgid "Added tag “{tag}”"
 msgstr "已新增標籤「{tag}」"
 
-#: src/library/bulk_tags.rs:321 src/library/bulk_tags.rs:343
-#: src/library/bulk_tags.rs:347
+#: src/library/bulk_tags.rs:330 src/library/bulk_tags.rs:352
+#: src/library/bulk_tags.rs:356
 msgid "Couldn't update tags"
 msgstr "無法更新標籤"
 
-#: src/library/bulk_tags.rs:328
+#: src/library/bulk_tags.rs:337
 #, rust-format
 msgid "Added “{tag}” to selected photos"
 msgstr "已將「{tag}」加至所選相片"
 
-#: src/library/bulk_tags.rs:330
+#: src/library/bulk_tags.rs:339
 #, rust-format
 msgid "Removed “{tag}” from selected photos"
 msgstr "已從所選相片移除「{tag}」"
 
-#: src/library/bulk_tags.rs:352
+#: src/library/bulk_tags.rs:361
 #, rust-format
 msgid "Updated tags on {n} photo"
 msgid_plural "Updated tags on {n} photos"
 msgstr[0] "已更新 {n} 張相片的標籤"
 
-#: src/library/clipboard.rs:141
+#: src/library/clipboard.rs:145
 #, rust-format
 msgid "Copied {n} photo"
 msgid_plural "Copied {n} photos"
 msgstr[0] "已複製 {n} 張相片"
 
-#: src/library/clipboard.rs:151
+#: src/library/clipboard.rs:155
 #, rust-format
 msgid ""
 "Pasting into an album here adds all {count}. Only {local} are on this "
@@ -2738,44 +2433,50 @@ msgstr ""
 "在此處貼上至相簿將加入全部 {count} 項。此電腦上只有 {local} 項，因此「檔案」"
 "等其他應用程式只會貼上這些項目；其餘項目請使用「下載」。"
 
-#: src/library/clipboard.rs:162
+#: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
 msgstr "貼上至「相片」或相簿"
 
-#: src/library/clipboard.rs:177 src/library/clipboard.rs:187
+#: src/library/clipboard.rs:181 src/library/clipboard.rs:191
 msgid "Couldn't paste"
 msgstr "無法貼上"
 
-#: src/library/clipboard.rs:186 src/library/clipboard.rs:191
-#: src/library/clipboard.rs:226
+#: src/library/clipboard.rs:190 src/library/clipboard.rs:195
+#: src/library/clipboard.rs:230
 msgid "No photos to paste"
 msgstr "沒有可貼上的相片"
 
-#: src/library/clipboard.rs:233 src/library/upload_stack.rs:74
+#: src/library/clipboard.rs:237 src/library/upload_stack.rs:74
 #, rust-format
 msgid "Uploading {n} file…"
 msgid_plural "Uploading {n} files…"
 msgstr[0] "正在上傳 {n} 個檔案…"
 
-#: src/library/clipboard.rs:262
+#: src/library/clipboard.rs:266
 msgid "Already in your library"
 msgstr "已存在於您的媒體庫中"
 
-#: src/library/clipboard.rs:273
+#: src/library/clipboard.rs:277
 msgid "Uploading pasted image…"
 msgstr "正在上傳貼上的圖片…"
 
-#: src/library/clipboard.rs:279
+#: src/library/clipboard.rs:283
 msgid "Pasted image"
 msgstr "貼上的圖片"
 
-#: src/library/clipboard.rs:290
+#: src/library/clipboard.rs:294
 msgid "Pasted image uploaded"
 msgstr "已上傳貼上的圖片"
 
-#: src/library/clipboard.rs:294
+#: src/library/clipboard.rs:298
 msgid "Couldn't paste the image"
 msgstr "無法貼上圖片"
+
+#: src/library/content_state.rs:24
+#, rust-format
+msgid "{n} asset"
+msgid_plural "{n} assets"
+msgstr[0] "{n} 項資產"
 
 #: src/library/content_state.rs:128 src/library/sidebar.rs:36
 msgid "Statistics unavailable"
@@ -2821,7 +2522,7 @@ msgstr "選取的資產"
 msgid "Fetching library data from the Immich server"
 msgstr "正在從 Immich 伺服器取得媒體庫資料"
 
-#: src/library/content_state.rs:367 src/library/masonry/canvas_helpers.rs:138
+#: src/library/content_state.rs:367 src/library/masonry/canvas_helpers.rs:143
 #: src/library/server_stats_dialog.rs:161
 msgid "Missing API Permissions"
 msgstr "缺少 API 權限"
@@ -2871,7 +2572,7 @@ msgstr "無法開啟檔案"
 msgid "Could not locate a cache directory."
 msgstr "找不到快取目錄。"
 
-#: src/library/context_menu.rs:316 src/library/lightbox/details.rs:205
+#: src/library/context_menu.rs:315 src/library/lightbox/details.rs:205
 msgid "Details"
 msgstr "詳細資訊"
 
@@ -2879,7 +2580,7 @@ msgstr "詳細資訊"
 msgid "Add to Share Link…"
 msgstr "加入至分享連結…"
 
-#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:438
+#: src/library/context_menu/manage.rs:86 src/library/lightbox/widgets.rs:443
 msgid "Add to Album…"
 msgstr "加入相簿…"
 
@@ -2891,7 +2592,7 @@ msgstr "設為相簿封面"
 msgid "Remove from Album"
 msgstr "從相簿中移除"
 
-#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:436
+#: src/library/context_menu/manage.rs:132 src/library/lightbox/widgets.rs:441
 msgid "Edit Info…"
 msgstr "編輯資訊…"
 
@@ -2931,15 +2632,24 @@ msgstr "設定位置…"
 msgid "Move to Trash"
 msgstr "移至垃圾桶"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:367
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:230
+#: src/library/tags_view.rs:235 src/library/workflows_view.rs:264
+msgid "Delete…"
+msgstr "刪除…"
+
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:391
 msgid "Remove from Favorites"
 msgstr "從最愛中移除"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:369
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:393
 msgid "Add to Favorites"
 msgstr "加入最愛"
 
-#: src/library/context_menu/manage.rs:365 src/library/trash_view.rs:207
+#: src/library/context_menu/manage.rs:355
+msgid "Restore"
+msgstr "還原"
+
+#: src/library/context_menu/manage.rs:365 src/library/trash_view.rs:208
 msgid "Delete Permanently"
 msgstr "永久刪除"
 
@@ -2948,7 +2658,7 @@ msgid "Photo Actions"
 msgstr "相片動作"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:367
+#: src/library/window_layout.rs:363
 msgid "Newest"
 msgstr "最新"
 
@@ -2964,8 +2674,8 @@ msgstr "最新相片"
 msgid "Most assets"
 msgstr "資產最多"
 
-#: src/library/controls/sort.rs:64 src/library/search_filters.rs:157
-#: src/library/theme/palettes.rs:54 src/library/theme/palettes.rs:82
+#: src/library/controls/sort.rs:64 src/library/search_filters.rs:153
+#: src/library/theme/palettes.rs:54 src/library/theme/palettes.rs:96
 msgid "Default"
 msgstr "預設"
 
@@ -2973,11 +2683,11 @@ msgstr "預設"
 msgid "Oldest"
 msgstr "最舊"
 
-#: src/library/controls/sort.rs:68 src/library/window_layout.rs:368
+#: src/library/controls/sort.rs:68 src/library/window_layout.rs:364
 msgid "Filename"
 msgstr "檔案名稱"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:369
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:365
 msgid "File Type"
 msgstr "檔案類型"
 
@@ -2998,128 +2708,128 @@ msgstr "已儲存 {safe_name}"
 msgid "Download failed"
 msgstr "下載失敗"
 
-#: src/library/download.rs:197
+#: src/library/download.rs:219
 msgid "Selected files are offline on the Immich server."
 msgstr "所選檔案在 Immich 伺服器上處於離線狀態。"
 
-#: src/library/download.rs:205
+#: src/library/download.rs:227
 #, rust-format
 msgid "Skipped {n} offline file"
 msgid_plural "Skipped {n} offline files"
 msgstr[0] "已略過 {n} 個離線檔案"
 
-#: src/library/download.rs:298
+#: src/library/download.rs:301
 msgid "Nothing downloaded"
 msgstr "未下載任何內容"
 
-#: src/library/download.rs:301
+#: src/library/download.rs:304
 #, rust-format
 msgid "Downloaded {items}"
 msgstr "已下載 {items}"
 
-#: src/library/download.rs:310
+#: src/library/download.rs:313
 #, rust-format
 msgid "{n} skipped"
 msgid_plural "{n} skipped"
 msgstr[0] "{n} 項已略過"
 
-#: src/library/download.rs:316
+#: src/library/download.rs:319
 #, rust-format
 msgid "{n} failed"
 msgid_plural "{n} failed"
 msgstr[0] "{n} 項失敗"
 
-#: src/library/download.rs:361 src/library/download.rs:386
+#: src/library/download.rs:364 src/library/download.rs:389
 msgid "File already exists"
 msgstr "檔案已存在"
 
-#: src/library/download.rs:363
+#: src/library/download.rs:366
 #, rust-format
 msgid "\"{name}\" already exists. Overwrite?"
 msgstr "「{name}」已存在。要覆寫嗎？"
 
-#: src/library/download.rs:367 src/library/download.rs:396
+#: src/library/download.rs:370 src/library/download.rs:399
 msgid "Skip"
 msgstr "略過"
 
-#: src/library/download.rs:368 src/library/download.rs:398
+#: src/library/download.rs:371 src/library/download.rs:401
 msgid "Overwrite"
 msgstr "覆寫"
 
-#: src/library/download.rs:388
+#: src/library/download.rs:391
 #, rust-format
 msgid "\"{name}\" already exists in the download folder."
 msgstr "下載資料夾中已存在「{name}」。"
 
-#: src/library/download.rs:393
+#: src/library/download.rs:396
 msgid "Apply to all remaining conflicts"
 msgstr "套用至所有剩餘的衝突"
 
-#: src/library/download.rs:449 src/settings_window/wiring/folder_wiring.rs:38
+#: src/library/download.rs:452 src/settings_window/wiring/folder_wiring.rs:38
 msgid "Choose Download Folder"
 msgstr "選擇下載資料夾"
 
-#: src/library/download.rs:463
+#: src/library/download.rs:466
 msgid "Save as default?"
 msgstr "要儲存為預設值嗎？"
 
-#: src/library/download.rs:465
+#: src/library/download.rs:468
 #, rust-format
 msgid "Always download to {path}?"
 msgstr "一律下載至 {path} 嗎？"
 
-#: src/library/download.rs:469
+#: src/library/download.rs:472
 msgid "Just Once"
 msgstr "僅此一次"
 
-#: src/library/download.rs:470
+#: src/library/download.rs:473
 msgid "Always"
 msgstr "一律"
 
-#: src/library/drop_target.rs:82
+#: src/library/drop_target.rs:89
 msgid "No supported media files in drop"
 msgstr "拖放的項目中沒有受支援的媒體檔案"
 
-#: src/library/duplicates_view.rs:43
+#: src/library/duplicates_view.rs:44
 msgid "Previous group"
 msgstr "上一組"
 
-#: src/library/duplicates_view.rs:44
+#: src/library/duplicates_view.rs:45
 msgid "Next group"
 msgstr "下一組"
 
-#: src/library/duplicates_view.rs:86
+#: src/library/duplicates_view.rs:87
 msgid "Not Duplicates"
 msgstr "非重複項目"
 
-#: src/library/duplicates_view.rs:87
+#: src/library/duplicates_view.rs:88
 msgid "Keep every photo and stop showing this group"
 msgstr "保留所有相片且不再顯示此組"
 
-#: src/library/duplicates_view.rs:96
+#: src/library/duplicates_view.rs:97
 msgid "No Duplicates"
 msgstr "沒有重複項目"
 
-#: src/library/duplicates_view.rs:98
+#: src/library/duplicates_view.rs:99
 msgid ""
 "Immich hasn't found any duplicate photos. It looks for them when its "
 "duplicate detection job runs."
 msgstr "Immich 未發現任何重複相片。在執行重複相片偵測作業時會尋找它們。"
 
-#: src/library/duplicates_view.rs:123
+#: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
 msgstr "點選相片以保留或移至垃圾桶。"
 
-#: src/library/duplicates_view.rs:212
+#: src/library/duplicates_view.rs:226
 msgid "Could Not Load Duplicates"
 msgstr "無法載入重複項目"
 
-#: src/library/duplicates_view.rs:214 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:128 src/library/people_view.rs:154
-#: src/library/shared_links_view.rs:103 src/library/sharing_view.rs:104
-#: src/library/sharing_view.rs:189 src/library/tags_view.rs:76
-#: src/library/workflows_view.rs:138 src/library/workflows_view.rs:222
-#: src/library/workflows_view.rs:310 src/library/workflows_view/editor.rs:387
+#: src/library/duplicates_view.rs:228 src/library/folders_view.rs:71
+#: src/library/memories_view.rs:140 src/library/people_view.rs:173
+#: src/library/shared_links_view.rs:107 src/library/sharing_view.rs:108
+#: src/library/sharing_view.rs:200 src/library/tags_view.rs:78
+#: src/library/workflows_view.rs:145 src/library/workflows_view.rs:233
+#: src/library/workflows_view.rs:328 src/library/workflows_view/editor.rs:387
 #, rust-format
 msgid ""
 "{err}\n"
@@ -3130,57 +2840,57 @@ msgstr ""
 "\n"
 "您的 API 金鑰需要「{permission}」權限。"
 
-#: src/library/duplicates_view.rs:261
+#: src/library/duplicates_view.rs:275
 #, rust-format
 msgid "Group {n} of {total}"
 msgstr "第 {n} 組，共 {total} 組"
 
-#: src/library/duplicates_view.rs:280
+#: src/library/duplicates_view.rs:294
 #, rust-format
 msgid "Trash {n} Photo"
 msgid_plural "Trash {n} Photos"
 msgstr[0] "將 {n} 張相片移至垃圾桶"
 
-#: src/library/duplicates_view.rs:282
+#: src/library/duplicates_view.rs:296
 #, rust-format
 msgid "Delete {n} Photo"
 msgid_plural "Delete {n} Photos"
 msgstr[0] "刪除 {n} 張相片"
 
-#: src/library/duplicates_view.rs:323
+#: src/library/duplicates_view.rs:337
 #, rust-format
 msgid "Delete {n} photo permanently?"
 msgid_plural "Delete {n} photos permanently?"
 msgstr[0] "要永久刪除 {n} 張相片嗎？"
 
-#: src/library/duplicates_view.rs:333
+#: src/library/duplicates_view.rs:347
 msgid "Trash is turned off on this server, so this can't be undone."
 msgstr "此伺服器已關閉垃圾桶功能，因此此操作無法復原。"
 
-#: src/library/duplicates_view.rs:352
+#: src/library/duplicates_view.rs:366
 #, rust-format
 msgid "Kept {kept}, trashed {n}"
 msgid_plural "Kept {kept}, trashed {n}"
 msgstr[0] "已保留 {kept} 張，已將 {n} 張移至垃圾桶"
 
-#: src/library/duplicates_view.rs:374
+#: src/library/duplicates_view.rs:388
 msgid "Marked as not duplicates"
 msgstr "已標記為非重複項目"
 
-#: src/library/duplicates_view.rs:404
+#: src/library/duplicates_view.rs:418
 msgid "Couldn't update the duplicates"
 msgstr "無法更新重複項目"
 
-#: src/library/duplicates_view/cards.rs:178
+#: src/library/duplicates_view/cards.rs:181
 msgid "Keep"
 msgstr "保留"
 
-#: src/library/duplicates_view/cards.rs:181 src/library/shortcuts_dialog.rs:63
+#: src/library/duplicates_view/cards.rs:184 src/library/shortcuts_dialog.rs:63
 #: src/library/sidebar/rows.rs:134 src/library/source_header.rs:314
 msgid "Trash"
 msgstr "移至垃圾桶"
 
-#: src/library/duplicates_view/cards.rs:202
+#: src/library/duplicates_view/cards.rs:205
 #, rust-format
 msgid "{size}, largest"
 msgstr "{size}，最大"
@@ -3228,7 +2938,7 @@ msgstr "上一年"
 msgid "Later year"
 msgstr "下一年"
 
-#: src/library/explore_view/calendar.rs:86 src/library/lightbox/details.rs:453
+#: src/library/explore_view/calendar.rs:86 src/library/lightbox/details.rs:462
 #: src/library/map/settings.rs:76
 msgid "Taken"
 msgstr "拍攝時間"
@@ -3237,7 +2947,7 @@ msgstr "拍攝時間"
 msgid "By when the photos were taken"
 msgstr "依相片拍攝時間"
 
-#: src/library/explore_view/calendar.rs:92 src/library/folders_view/rows.rs:154
+#: src/library/explore_view/calendar.rs:92 src/library/folders_view/rows.rs:171
 msgid "Show Photos"
 msgstr "顯示相片"
 
@@ -3262,11 +2972,11 @@ msgid "Less"
 msgstr "較少"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:343
-#: src/library/shared_links_view.rs:172
-#: src/library/source_header/enrichment.rs:246
-#: src/library/source_header/enrichment.rs:275
-#: src/library/source_header/enrichment.rs:330
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:367
+#: src/library/shared_links_view.rs:176
+#: src/library/source_header/enrichment.rs:283
+#: src/library/source_header/enrichment.rs:317
+#: src/library/source_header/enrichment.rs:376
 msgid "More"
 msgstr "較多"
 
@@ -3320,48 +3030,48 @@ msgstr "無法更新最愛狀態"
 msgid "Could Not Load Folders"
 msgstr "無法載入資料夾"
 
-#: src/library/folders_view.rs:131
+#: src/library/folders_view.rs:135
 msgid "No Folders"
 msgstr "沒有資料夾"
 
-#: src/library/folders_view.rs:132
+#: src/library/folders_view.rs:136
 msgid "Folders appear once Immich has photos from them."
 msgstr "當 Immich 包含來自這些資料夾的相片時，資料夾便會顯示。"
 
-#: src/library/folders_view/path_bar.rs:30
+#: src/library/folders_view/path_bar.rs:31
 msgid "Folder path"
 msgstr "資料夾路徑"
 
-#: src/library/folders_view/path_bar.rs:36
+#: src/library/folders_view/path_bar.rs:37
 msgid "Enter a path (Ctrl+L)"
 msgstr "輸入路徑 (Ctrl+L)"
 
-#: src/library/folders_view/path_bar.rs:219
+#: src/library/folders_view/path_bar.rs:237
 #, rust-format
 msgid "No folder at {path}"
 msgstr "{path} 處沒有資料夾"
 
-#: src/library/folders_view/rows.rs:32
+#: src/library/folders_view/rows.rs:33
 #, rust-format
 msgid "Photos in {folder}"
 msgstr "{folder} 中的相片"
 
-#: src/library/folders_view/rows.rs:52
+#: src/library/folders_view/rows.rs:57
 msgid "Show photos"
 msgstr "顯示相片"
 
-#: src/library/folders_view/rows.rs:65
+#: src/library/folders_view/rows.rs:74
 #, rust-format
 msgid "{n} folder"
 msgid_plural "{n} folders"
 msgstr[0] "{n} 個資料夾"
 
-#: src/library/folders_view/rows.rs:72 src/library/tags_view.rs:155
+#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:181
 #, rust-format
 msgid "Open {name}"
 msgstr "開啟 {name}"
 
-#: src/library/folders_view/rows.rs:144
+#: src/library/folders_view/rows.rs:161
 msgid "Copy Path"
 msgstr "複製路徑"
 
@@ -3392,7 +3102,7 @@ msgid "Shared by {owner}"
 msgstr "由 {owner} 共用"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:332 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:328 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "通知"
 
@@ -3441,7 +3151,7 @@ msgstr "出現於"
 msgid "Open “{album_name}”"
 msgstr "開啟「{album_name}」"
 
-#: src/library/lightbox/details.rs:156 src/library/search_filters.rs:226
+#: src/library/lightbox/details.rs:156 src/library/search_filters.rs:233
 msgid "Camera"
 msgstr "相機"
 
@@ -3465,7 +3175,7 @@ msgstr "尺寸"
 msgid "Size"
 msgstr "大小"
 
-#: src/library/lightbox/details.rs:245 src/library/search_filters.rs:241
+#: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
 msgid "Location"
 msgstr "位置"
 
@@ -3482,12 +3192,12 @@ msgstr "座標"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:290
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:293
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:295
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:298
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3502,7 +3212,7 @@ msgstr "{size} KB"
 msgid "{size} B"
 msgstr "{size} B"
 
-#: src/library/lightbox/details.rs:451
+#: src/library/lightbox/details.rs:460
 msgid "Modified"
 msgstr "修改時間"
 
@@ -3622,7 +3332,7 @@ msgstr "全部重設"
 msgid "Revert to Original…"
 msgstr "還原為原圖…"
 
-#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:295
+#: src/library/lightbox/edit/panel.rs:111 src/library/lightbox/widgets.rs:297
 msgid "Edit Photo"
 msgstr "編輯相片"
 
@@ -3759,11 +3469,11 @@ msgstr "檔案"
 msgid "Fullsize"
 msgstr "原始尺寸"
 
-#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:110
+#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:104
 msgid "Preview"
 msgstr "預覽圖"
 
-#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:109
+#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:103
 msgid "Thumbnail"
 msgstr "縮圖"
 
@@ -3811,6 +3521,11 @@ msgstr "無法下載檔案"
 msgid "Delete file"
 msgstr "刪除檔案"
 
+#: src/library/lightbox/files.rs:164 src/library/workflows_view.rs:313
+#, rust-format
+msgid "Delete {name}?"
+msgstr "刪除 {name}？"
+
 #: src/library/lightbox/files.rs:165
 msgid "This removes the generated or sidecar file from Immich."
 msgstr "這將從 Immich 移除產生的或附屬檔案。"
@@ -3819,31 +3534,31 @@ msgstr "這將從 Immich 移除產生的或附屬檔案。"
 msgid "Could Not Delete File"
 msgstr "無法刪除檔案"
 
-#: src/library/lightbox/interaction.rs:226 src/library/lightbox/widgets.rs:344
+#: src/library/lightbox/interaction.rs:227 src/library/lightbox/widgets.rs:349
 msgid "Raw"
 msgstr "RAW"
 
-#: src/library/lightbox/interaction.rs:228 src/library/lightbox/widgets.rs:346
+#: src/library/lightbox/interaction.rs:229 src/library/lightbox/widgets.rs:351
 msgid "Prev"
 msgstr "上一張"
 
-#: src/library/lightbox/interaction.rs:330
+#: src/library/lightbox/interaction.rs:331
 msgid "Add a description"
 msgstr "新增描述"
 
-#: src/library/lightbox/interaction/rendering.rs:93
+#: src/library/lightbox/interaction/rendering.rs:89
 msgid "On Immich and locally"
 msgstr "同時存在於 Immich 與本機"
 
-#: src/library/lightbox/interaction/rendering.rs:94
+#: src/library/lightbox/interaction/rendering.rs:90
 msgid "Local only"
 msgstr "僅存於本機"
 
-#: src/library/lightbox/interaction/rendering.rs:95
+#: src/library/lightbox/interaction/rendering.rs:91
 msgid "On Immich only"
 msgstr "僅存於 Immich"
 
-#: src/library/lightbox/interaction/rendering.rs:101
+#: src/library/lightbox/interaction/rendering.rs:97
 #, rust-format
 msgid "Created: {date}"
 msgstr "建立時間：{date}"
@@ -3897,7 +3612,7 @@ msgstr "複製全部文字"
 msgid "Hide recognized text (T)"
 msgstr "隱藏辨識的文字 (T)"
 
-#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:353
+#: src/library/lightbox/ocr.rs:66 src/library/lightbox/widgets.rs:358
 msgid "Show recognized text (T)"
 msgstr "顯示辨識的文字 (T)"
 
@@ -3921,7 +3636,7 @@ msgstr "環顧四周 (P)"
 msgid "No one is tagged yet."
 msgstr "尚未標記任何人。"
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:289
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:313
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "顯示包含 {name} 的相片"
@@ -3951,11 +3666,11 @@ msgstr "評分"
 msgid "Pause (Space)"
 msgstr "暫停 (空白鍵)"
 
-#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:151
+#: src/library/lightbox/slideshow.rs:86 src/library/lightbox/widgets.rs:153
 msgid "Previous (Left)"
 msgstr "上一張 (向左鍵)"
 
-#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:152
+#: src/library/lightbox/slideshow.rs:87 src/library/lightbox/widgets.rs:154
 msgid "Next (Right)"
 msgstr "下一張 (向右鍵)"
 
@@ -4007,64 +3722,64 @@ msgstr "轉場效果"
 msgid "Stack Actions"
 msgstr "堆疊動作"
 
-#: src/library/lightbox/stack.rs:274
+#: src/library/lightbox/stack.rs:293
 msgid "Set as Stack Cover"
 msgstr "設為堆疊封面"
 
-#: src/library/lightbox/stack.rs:281
+#: src/library/lightbox/stack.rs:300
 msgid "Remove from Stack"
 msgstr "從堆疊中移除"
 
-#: src/library/lightbox/stack.rs:289 src/library/lightbox/stack.rs:466
+#: src/library/lightbox/stack.rs:308 src/library/lightbox/stack.rs:485
 msgid "Unstack"
 msgstr "取消堆疊"
 
-#: src/library/lightbox/stack.rs:300
+#: src/library/lightbox/stack.rs:319
 msgid "Keep This, Trash Others"
 msgstr "保留此項，其餘移至垃圾桶"
 
-#: src/library/lightbox/stack.rs:302
+#: src/library/lightbox/stack.rs:321
 msgid "Keep This, Delete Others"
 msgstr "保留此項，其餘刪除"
 
-#: src/library/lightbox/stack.rs:349 src/library/lightbox/stack.rs:389
-#: src/library/lightbox/stack.rs:477
+#: src/library/lightbox/stack.rs:368 src/library/lightbox/stack.rs:408
+#: src/library/lightbox/stack.rs:496
 msgid "Couldn't change the stack"
 msgstr "無法變更堆疊"
 
-#: src/library/lightbox/stack.rs:404
+#: src/library/lightbox/stack.rs:423
 msgid "Stack cover changed"
 msgstr "堆疊封面已變更"
 
-#: src/library/lightbox/stack.rs:409
+#: src/library/lightbox/stack.rs:428
 msgid "Removed from the stack"
 msgstr "已從堆疊中移除"
 
-#: src/library/lightbox/stack.rs:413 src/library/lightbox/stack.rs:474
+#: src/library/lightbox/stack.rs:432 src/library/lightbox/stack.rs:493
 msgid "Unstacked"
 msgstr "已取消堆疊"
 
-#: src/library/lightbox/stack.rs:425
+#: src/library/lightbox/stack.rs:444
 #, rust-format
 msgid "Trashed {n} other photo"
 msgid_plural "Trashed {n} other photos"
 msgstr[0] "已將其他 {n} 張相片移至垃圾桶"
 
-#: src/library/lightbox/stack.rs:431
+#: src/library/lightbox/stack.rs:450
 #, rust-format
 msgid "Deleted {n} other photo"
 msgid_plural "Deleted {n} other photos"
 msgstr[0] "已刪除其他 {n} 張相片"
 
-#: src/library/lightbox/stack.rs:502 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:122
 msgid "Couldn't stack the photos"
 msgstr "無法堆疊相片"
 
-#: src/library/lightbox/stack.rs:511
+#: src/library/lightbox/stack.rs:530
 msgid "Stacked, see the timeline"
 msgstr "已堆疊，可在時間軸中查看"
 
-#: src/library/lightbox/stack.rs:514
+#: src/library/lightbox/stack.rs:533
 #, rust-format
 msgid "Stacked {n} photo"
 msgid_plural "Stacked {n} photos"
@@ -4074,59 +3789,59 @@ msgstr[0] "已堆疊 {n} 張相片"
 msgid "The video file is no longer on disk."
 msgstr "影片檔案已不在磁碟上。"
 
-#: src/library/lightbox/widgets.rs:143
+#: src/library/lightbox/widgets.rs:145
 msgid "Back to library"
 msgstr "返回圖庫"
 
-#: src/library/lightbox/widgets.rs:155
+#: src/library/lightbox/widgets.rs:157
 msgid "Toggle details (I)"
 msgstr "切換詳細資訊 (I)"
 
-#: src/library/lightbox/widgets.rs:162
+#: src/library/lightbox/widgets.rs:164
 msgid "More (Shift+F10)"
 msgstr "更多 (Shift+F10)"
 
-#: src/library/lightbox/widgets.rs:243
+#: src/library/lightbox/widgets.rs:245
 msgid "Preview unavailable"
 msgstr "預覽無法使用"
 
-#: src/library/lightbox/widgets.rs:253
+#: src/library/lightbox/widgets.rs:255
 msgid "Open in external app"
 msgstr "在外部應用程式中開啟"
 
-#: src/library/lightbox/widgets.rs:287
+#: src/library/lightbox/widgets.rs:289
 msgid "Play video (Space)"
 msgstr "播放影片 (空白鍵)"
 
-#: src/library/lightbox/widgets.rs:298
+#: src/library/lightbox/widgets.rs:300
 msgid "Download asset"
 msgstr "下載資產"
 
-#: src/library/lightbox/widgets.rs:299
+#: src/library/lightbox/widgets.rs:301
 msgid "Open with…"
 msgstr "以此開啟…"
 
-#: src/library/lightbox/widgets.rs:300
+#: src/library/lightbox/widgets.rs:302
 msgid "Move to trash (Delete)"
 msgstr "移至垃圾桶 (Delete)"
 
-#: src/library/lightbox/widgets.rs:348
+#: src/library/lightbox/widgets.rs:353
 msgid "Toggle preview vs original full-resolution image"
 msgstr "在預覽圖與原始全解析度圖片之間切換"
 
-#: src/library/lightbox/widgets.rs:360
+#: src/library/lightbox/widgets.rs:365
 msgid "Zoom out (Ctrl+-)"
 msgstr "縮小 (Ctrl+-)"
 
-#: src/library/lightbox/widgets.rs:361
+#: src/library/lightbox/widgets.rs:366
 msgid "Zoom in (Ctrl++)"
 msgstr "放大 (Ctrl++)"
 
-#: src/library/lightbox/widgets.rs:364
+#: src/library/lightbox/widgets.rs:369
 msgid "Reset zoom (Ctrl+0)"
 msgstr "重設縮放 (Ctrl+0)"
 
-#: src/library/lightbox/widgets.rs:456
+#: src/library/lightbox/widgets.rs:461
 msgid "Loading details…"
 msgstr "正在載入詳細資訊…"
 
@@ -4292,7 +4007,7 @@ msgstr "此處無衛星影像"
 msgid "Cancelled"
 msgstr "已取消"
 
-#: src/library/map/satellite.rs:277
+#: src/library/map/satellite.rs:280 src/library/map/satellite.rs:295
 #, rust-format
 msgid "VersaTiles asked to wait {seconds} s"
 msgstr "VersaTiles 要求等待 {seconds} 秒"
@@ -4357,12 +4072,12 @@ msgstr "包含共用相簿"
 msgid "Photos in albums shared with you"
 msgstr "與您共用的相簿中的相片"
 
-#: src/library/map/settings.rs:101 src/library/utilities/controls.rs:97
+#: src/library/map/settings.rs:101 src/library/utilities/controls.rs:108
 #: src/settings_window/behavior.rs:140
 msgid "From"
 msgstr "從"
 
-#: src/library/map/settings.rs:102 src/library/utilities/controls.rs:98
+#: src/library/map/settings.rs:102 src/library/utilities/controls.rs:109
 #: src/settings_window/behavior.rs:141
 msgid "Until"
 msgstr "至"
@@ -4371,7 +4086,7 @@ msgstr "至"
 msgid "Map Settings"
 msgstr "地圖設定"
 
-#: src/library/map/settings.rs:173 src/library/utilities/controls.rs:109
+#: src/library/map/settings.rs:173 src/library/utilities/controls.rs:120
 msgid "Show"
 msgstr "顯示"
 
@@ -4444,104 +4159,104 @@ msgstr "地圖區域"
 msgid "HTTP 403"
 msgstr "HTTP 403"
 
-#: src/library/masonry/canvas/interaction.rs:272
+#: src/library/masonry/canvas/interaction.rs:289
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} 個檔案"
 
-#: src/library/masonry/canvas_helpers.rs:139
+#: src/library/masonry/canvas_helpers.rs:144
 msgid ""
 "Your API key is missing permissions required to view thumbnails. Please "
 "ensure the key has 'asset.view' enabled."
 msgstr ""
 "您的 API 金鑰缺少檢視縮圖所需的權限。請確保該金鑰已啟用「asset.view」。"
 
-#: src/library/memories.rs:154
+#: src/library/memories.rs:161
 #, rust-format
 msgid "{name}'s birthday"
 msgstr "{name} 的生日"
 
-#: src/library/memories.rs:162
+#: src/library/memories.rs:169
 #, rust-format
 msgid "{n} year ago"
 msgid_plural "{n} years ago"
 msgstr[0] "{n} 年前"
 
-#: src/library/memories.rs:165
+#: src/library/memories.rs:172
 msgid "This year"
 msgstr "今年"
 
-#: src/library/memories.rs:166
+#: src/library/memories.rs:173
 msgid "Memory"
 msgstr "回憶"
 
-#: src/library/memories.rs:294
+#: src/library/memories.rs:301
 msgid "Remove from Memory"
 msgstr "從回憶中移除"
 
-#: src/library/memories.rs:323
+#: src/library/memories.rs:330
 msgid "Removed from this memory"
 msgstr "已從此回憶中移除"
 
-#: src/library/memories.rs:325
+#: src/library/memories.rs:332
 msgid "Couldn't change the memory"
 msgstr "無法變更此回憶"
 
-#: src/library/memories_view.rs:35
+#: src/library/memories_view.rs:82
 msgid "Saved"
 msgstr "已儲存"
 
-#: src/library/memories_view.rs:126
+#: src/library/memories_view.rs:138
 msgid "Could Not Load Memories"
 msgstr "無法載入回憶"
 
-#: src/library/memories_view.rs:148
+#: src/library/memories_view.rs:160
 msgid "No Saved Memories"
 msgstr "沒有已儲存的回憶"
 
-#: src/library/memories_view.rs:149
+#: src/library/memories_view.rs:161
 msgid "Save a memory to keep it easy to revisit."
 msgstr "儲存回憶以便日後輕鬆回顧。"
 
-#: src/library/memories_view.rs:153
+#: src/library/memories_view.rs:165
 msgid "No Memories"
 msgstr "沒有回憶"
 
-#: src/library/memories_view.rs:154
+#: src/library/memories_view.rs:166
 msgid "Memories appear here once Immich generates them."
 msgstr "Immich 產生回憶後會顯示在此處。"
 
-#: src/library/memories_view.rs:217
+#: src/library/memories_view.rs:243
 msgid "Unsave memory"
 msgstr "取消儲存回憶"
 
-#: src/library/memories_view.rs:219
+#: src/library/memories_view.rs:245
 msgid "Save memory"
 msgstr "儲存回憶"
 
-#: src/library/memories_view.rs:228
+#: src/library/memories_view.rs:262
 msgid "Delete memory"
 msgstr "刪除回憶"
 
-#: src/library/memories_view.rs:238
+#: src/library/memories_view.rs:275
 #, rust-format
 msgid "Delete “{title}”?"
 msgstr "刪除「{title}」？"
 
-#: src/library/memories_view.rs:239
+#: src/library/memories_view.rs:276
 msgid "Your photos stay in your library."
 msgstr "您的相片仍會保留在媒體庫中。"
 
-#: src/library/memories_view.rs:253
+#: src/library/memories_view.rs:288
 msgid "Couldn't update memory"
 msgstr "無法更新回憶"
 
-#: src/library/memories_view.rs:263
+#: src/library/memories_view.rs:298
 msgid "Couldn't delete memory"
 msgstr "無法刪除回憶"
 
-#: src/library/mod.rs:421
+#: src/library/mod.rs:459
 msgid "Drop files to upload"
 msgstr "拖放檔案以上傳"
 
@@ -4565,12 +4280,12 @@ msgid "Duplicates"
 msgstr "重複項目"
 
 #: src/library/navigation.rs:217 src/library/sidebar/rows.rs:164
-#: src/library/workflows_view.rs:41
+#: src/library/workflows_view.rs:42
 msgid "Workflows"
 msgstr "工作流程"
 
 #: src/library/navigation.rs:218 src/library/sidebar/rows.rs:170
-#: src/library/window_layout.rs:337
+#: src/library/window_layout.rs:333
 msgid "Server Management"
 msgstr "伺服器管理"
 
@@ -4589,157 +4304,161 @@ msgstr[0] "分享 {n} 位人物"
 msgid "Access"
 msgstr "權限"
 
-#: src/library/people_share_dialog.rs:77 src/library/people_share_dialog.rs:326
+#: src/library/people_share_dialog.rs:77 src/library/people_share_dialog.rs:331
 msgid "Read"
 msgstr "唯讀"
 
-#: src/library/people_share_dialog.rs:78 src/library/people_share_dialog.rs:327
+#: src/library/people_share_dialog.rs:78 src/library/people_share_dialog.rs:332
 msgid "Write"
 msgstr "寫入"
 
-#: src/library/people_share_dialog.rs:86
+#: src/library/people_share_dialog.rs:79 src/library/people_share_dialog.rs:333
+msgid "Admin"
+msgstr "管理員"
+
+#: src/library/people_share_dialog.rs:91
 msgid "Currently Shared With"
 msgstr "目前分享給"
 
-#: src/library/people_share_dialog.rs:93
-#: src/library/sharing_view/people_sharing.rs:397
+#: src/library/people_share_dialog.rs:98
+#: src/library/sharing_view/people_sharing.rs:440
 msgid "Loading users…"
 msgstr "正在載入使用者…"
 
-#: src/library/people_share_dialog.rs:156 src/library/sharing_view.rs:389
+#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:405
 msgid "Share"
 msgstr "共用"
 
-#: src/library/people_share_dialog.rs:203
+#: src/library/people_share_dialog.rs:208
 msgid "Sharing people requires Immich v4 or newer."
 msgstr "分享人物需要 Immich v4 或更新版本。"
 
-#: src/library/people_share_dialog.rs:231
-#: src/library/sharing_view/people_sharing.rs:159
+#: src/library/people_share_dialog.rs:236
+#: src/library/sharing_view/people_sharing.rs:158
 msgid "Revoke access"
 msgstr "撤銷存取"
 
-#: src/library/people_share_dialog.rs:247
-#: src/library/sharing_view/people_sharing.rs:174
+#: src/library/people_share_dialog.rs:252
+#: src/library/sharing_view/people_sharing.rs:175
 msgid "Could Not Revoke Access"
 msgstr "無法撤銷存取"
 
-#: src/library/people_share_dialog.rs:266
+#: src/library/people_share_dialog.rs:271
 msgid "No other users found. Listing users needs the 'user.read' permission."
 msgstr "找不到其他使用者。列出使用者需要 'user.read' 權限。"
 
-#: src/library/people_share_dialog.rs:268 src/library/people_view.rs:188
-#: src/library/sharing_view.rs:331
+#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:207
+#: src/library/sharing_view.rs:347
 msgid "No one matches your search."
 msgstr "沒有人符合您的搜尋條件。"
 
-#: src/library/people_share_dialog.rs:317
+#: src/library/people_share_dialog.rs:322
 msgid "People shared"
 msgstr "人物已分享"
 
-#: src/library/people_share_dialog.rs:319
+#: src/library/people_share_dialog.rs:324
 msgid "Could Not Share People"
 msgstr "無法分享人物"
 
-#: src/library/people_view.rs:118
+#: src/library/people_view.rs:125
 msgid "Hide hidden people"
 msgstr "隱藏已隱藏的人物"
 
-#: src/library/people_view.rs:120 src/library/people_view/bulk.rs:169
+#: src/library/people_view.rs:127 src/library/people_view/bulk.rs:179
 msgid "Show hidden people"
 msgstr "顯示隱藏的人物"
 
-#: src/library/people_view.rs:134 src/library/people_view/bulk.rs:135
+#: src/library/people_view.rs:153 src/library/people_view/bulk.rs:144
 msgid "Hide unnamed people"
 msgstr "隱藏未命名人物"
 
-#: src/library/people_view.rs:136 src/library/people_view/bulk.rs:125
-#: src/library/people_view/bulk.rs:137
+#: src/library/people_view.rs:155 src/library/people_view/bulk.rs:132
+#: src/library/people_view/bulk.rs:146
 msgid "Show unnamed people"
 msgstr "顯示未命名人物"
 
-#: src/library/people_view.rs:152 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:171 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "無法載入人物"
 
-#: src/library/people_view.rs:182
+#: src/library/people_view.rs:201
 msgid "No People"
 msgstr "沒有人物"
 
-#: src/library/people_view.rs:183
+#: src/library/people_view.rs:202
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr "當 Immich 辨識出相片中的人臉後，人物就會顯示在此處。"
 
-#: src/library/people_view.rs:187
+#: src/library/people_view.rs:206
 msgid "No Matches"
 msgstr "沒有相符項目"
 
-#: src/library/people_view.rs:357
+#: src/library/people_view.rs:381
 msgid "Add Name…"
 msgstr "新增姓名…"
 
-#: src/library/people_view.rs:362 src/library/people_view/bulk.rs:51
+#: src/library/people_view.rs:386 src/library/people_view/bulk.rs:72
 msgid "Unhide"
 msgstr "取消隱藏"
 
-#: src/library/people_view.rs:364 src/library/people_view/bulk.rs:47
+#: src/library/people_view.rs:388 src/library/people_view/bulk.rs:71
 msgid "Hide"
 msgstr "隱藏"
 
-#: src/library/people_view.rs:376
+#: src/library/people_view.rs:400
 msgid "Set Birthday…"
 msgstr "設定生日…"
 
-#: src/library/people_view.rs:383
+#: src/library/people_view.rs:407
 msgid "Merge People…"
 msgstr "合併人物…"
 
-#: src/library/people_view.rs:418
+#: src/library/people_view.rs:449
 msgid "Could Not Update Person"
 msgstr "無法更新人物"
 
-#: src/library/people_view.rs:465
+#: src/library/people_view.rs:496
 msgid "Add Name"
 msgstr "新增姓名"
 
-#: src/library/people_view.rs:467
+#: src/library/people_view.rs:498
 msgid "Rename Person"
 msgstr "重新命名人物"
 
-#: src/library/people_view.rs:469
+#: src/library/people_view.rs:500
 msgid "This name is used in search and on the People page."
 msgstr "此姓名將用於搜尋以及「人物」頁面中。"
 
-#: src/library/people_view/bulk.rs:56 src/library/window_layout/bulk_bar.rs:256
+#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:256
 msgid "Clear selection"
 msgstr "清除選取"
 
-#: src/library/people_view/bulk.rs:162 src/library/person_merge_dialog.rs:67
+#: src/library/people_view/bulk.rs:172 src/library/person_merge_dialog.rs:67
 msgid "Search people"
 msgstr "搜尋人物"
 
-#: src/library/people_view/bulk.rs:173
+#: src/library/people_view/bulk.rs:183
 msgid "Select people"
 msgstr "選取人物"
 
-#: src/library/people_view/bulk.rs:196 src/library/shortcuts_dialog.rs:61
+#: src/library/people_view/bulk.rs:206 src/library/shortcuts_dialog.rs:61
 #: src/library/sidebar/rows.rs:110 src/library/source_header.rs:312
 msgid "Favorites"
 msgstr "最愛"
 
-#: src/library/people_view/bulk.rs:199
+#: src/library/people_view/bulk.rs:209
 msgid "Sort people"
 msgstr "排序人物"
 
-#: src/library/people_view/bulk.rs:317
+#: src/library/people_view/bulk.rs:340
 msgid "Could Not Update People"
 msgstr "無法更新人物"
 
-#: src/library/people_view/bulk.rs:341
+#: src/library/people_view/bulk.rs:364
 msgid "Set Birthday"
 msgstr "設定生日"
 
-#: src/library/people_view/bulk.rs:343
+#: src/library/people_view/bulk.rs:366
 #, rust-format
 msgid "Immich shows {name}'s age on photos."
 msgstr "Immich 會在相片上顯示 {name} 的年齡。"
@@ -4921,126 +4640,126 @@ msgid "Anyone"
 msgstr "任何人"
 
 #: src/library/search_filters.rs:87 src/library/search_filters.rs:88
-#: src/library/search_filters.rs:129 src/library/search_filters.rs:143
-#: src/library/search_filters.rs:152 src/library/search_filters/suggest.rs:22
+#: src/library/search_filters.rs:131 src/library/search_filters.rs:139
+#: src/library/search_filters.rs:148 src/library/search_filters/suggest.rs:22
 #: src/library/search_filters/suggest.rs:47
 msgid "Any"
 msgstr "任何"
 
-#: src/library/search_filters.rs:124
-msgid "Type and flags"
-msgstr "類型與旗標"
-
-#: src/library/search_filters.rs:127
+#: src/library/search_filters.rs:129
 msgid "Asset type"
 msgstr "資產類型"
 
-#: src/library/search_filters.rs:130
+#: src/library/search_filters.rs:132
 msgid "Image only"
 msgstr "僅限圖片"
 
-#: src/library/search_filters.rs:131
+#: src/library/search_filters.rs:133
 msgid "Video only"
 msgstr "僅限影片"
 
-#: src/library/search_filters.rs:134
-msgid "Favourites only"
-msgstr "僅限最愛"
-
-#: src/library/search_filters.rs:135
-msgid "Motion photos only"
-msgstr "僅限動態相片"
-
-#: src/library/search_filters.rs:136
-msgid "Not in any album"
-msgstr "不在任何相簿中"
-
 #: src/library/search_filters.rs:137
-msgid "Include deleted"
-msgstr "包含已刪除"
-
-#: src/library/search_filters.rs:138
-msgid "Offline only"
-msgstr "僅離線"
-
-#: src/library/search_filters.rs:139
-msgid "Transcoded only"
-msgstr "僅已轉碼"
-
-#: src/library/search_filters.rs:141
 msgid "Visibility"
 msgstr "可見度"
 
-#: src/library/search_filters.rs:144 src/library/shortcuts_dialog.rs:260
+#: src/library/search_filters.rs:140 src/library/shortcuts_dialog.rs:260
 msgid "Timeline"
 msgstr "時間軸"
 
-#: src/library/search_filters.rs:146
-#: src/library/source_header/enrichment.rs:270
+#: src/library/search_filters.rs:142
+#: src/library/source_header/enrichment.rs:312
 msgid "Hidden"
 msgstr "已隱藏"
 
-#: src/library/search_filters.rs:147
+#: src/library/search_filters.rs:143
 msgid "Locked"
 msgstr "已鎖定"
 
-#: src/library/search_filters.rs:151
+#: src/library/search_filters.rs:147
 msgid "Minimum rating"
 msgstr "最低評分"
 
-#: src/library/search_filters.rs:155
+#: src/library/search_filters.rs:151
 msgid "Sort order"
 msgstr "排序順序"
 
-#: src/library/search_filters.rs:158
+#: src/library/search_filters.rs:154
 msgid "Newest first"
 msgstr "最新優先"
 
-#: src/library/search_filters.rs:159
+#: src/library/search_filters.rs:155
 msgid "Oldest first"
 msgstr "最舊優先"
 
-#: src/library/search_filters.rs:195
+#: src/library/search_filters.rs:163
+msgid "Type and flags"
+msgstr "類型與旗標"
+
+#: src/library/search_filters.rs:166
+msgid "Favourites only"
+msgstr "僅限最愛"
+
+#: src/library/search_filters.rs:167
+msgid "Motion photos only"
+msgstr "僅限動態相片"
+
+#: src/library/search_filters.rs:168
+msgid "Not in any album"
+msgstr "不在任何相簿中"
+
+#: src/library/search_filters.rs:169
+msgid "Include deleted"
+msgstr "包含已刪除"
+
+#: src/library/search_filters.rs:170
+msgid "Offline only"
+msgstr "僅離線"
+
+#: src/library/search_filters.rs:171
+msgid "Transcoded only"
+msgstr "僅已轉碼"
+
+#: src/library/search_filters.rs:202
 msgid "Date range"
 msgstr "日期範圍"
 
-#: src/library/search_filters.rs:199
+#: src/library/search_filters.rs:206
 msgid "Taken after"
 msgstr "拍攝時間晚於"
 
-#: src/library/search_filters.rs:202
+#: src/library/search_filters.rs:209
 msgid "Taken before"
 msgstr "拍攝時間早於"
 
-#: src/library/search_filters.rs:205
+#: src/library/search_filters.rs:212
 msgid "Created after"
 msgstr "建立時間晚於"
 
-#: src/library/search_filters.rs:208
+#: src/library/search_filters.rs:215
 msgid "Created before"
 msgstr "建立時間早於"
 
-#: src/library/search_filters.rs:229
+#: src/library/search_filters.rs:236
 msgid "Make"
 msgstr "製造商"
 
-#: src/library/search_filters.rs:230
+#: src/library/search_filters.rs:237
 msgid "Model"
 msgstr "型號"
 
-#: src/library/search_filters.rs:231
+#: src/library/search_filters.rs:238
 msgid "Lens model"
 msgstr "鏡頭型號"
 
-#: src/library/search_filters.rs:244
+#: src/library/search_filters.rs:251
 msgid "Country"
 msgstr "國家/地區"
 
-#: src/library/search_filters.rs:245
+#: src/library/search_filters.rs:252
 msgid "State / region"
 msgstr "州/省/地區"
 
-#: src/library/search_filters.rs:246
+#: src/library/search_filters.rs:253
 msgid "City"
 msgstr "城市"
 
@@ -5076,7 +4795,7 @@ msgstr ""
 "檔案名稱：比對檔案名稱。\n"
 "OCR：比對圖片內的文字。"
 
-#: src/library/search_view.rs:123 src/library/search_view.rs:321
+#: src/library/search_view.rs:123 src/library/search_view.rs:309
 msgid "Describe what you're looking for…"
 msgstr "描述您正在尋找的內容…"
 
@@ -5084,11 +4803,11 @@ msgstr "描述您正在尋找的內容…"
 msgid "Show search filters"
 msgstr "顯示搜尋篩選條件"
 
-#: src/library/search_view.rs:319
+#: src/library/search_view.rs:307
 msgid "Search filenames"
 msgstr "搜尋檔案名稱"
 
-#: src/library/search_view.rs:320
+#: src/library/search_view.rs:308
 msgid "Find words shown inside images"
 msgstr "尋找圖片中顯示的文字"
 
@@ -5105,7 +4824,7 @@ msgid "Server statistics"
 msgstr "伺服器統計資料"
 
 #: src/library/server_stats_dialog.rs:99 src/library/server_stats_dialog.rs:131
-#: src/library/utilities/controls.rs:29
+#: src/library/utilities/controls.rs:30
 msgid "Videos"
 msgstr "影片"
 
@@ -5172,60 +4891,64 @@ msgstr "保持目前設定（{date}）"
 msgid "%-d %b %Y, %H:%M"
 msgstr "%Y年%-m月%-d日 %H:%M"
 
-#: src/library/shared_link_dialog.rs:115
-msgid "Custom URL slug (optional)"
-msgstr "自訂 URL 別名（選填）"
-
-#: src/library/shared_link_dialog.rs:119
-msgid "Expires"
-msgstr "到期日"
-
-#: src/library/shared_link_dialog.rs:124
+#: src/library/shared_link_dialog.rs:104
 msgid "Password (leave empty to keep)"
 msgstr "密碼（留空以保持不變）"
 
+#: src/library/shared_link_dialog.rs:106
+msgid "Password (optional)"
+msgstr "密碼（選填）"
+
+#: src/library/shared_link_dialog.rs:126
+msgid "Custom URL slug (optional)"
+msgstr "自訂 URL 別名（選填）"
+
 #: src/library/shared_link_dialog.rs:130
+msgid "Expires"
+msgstr "到期日"
+
+#: src/library/shared_link_dialog.rs:135
 msgid "Allow downloads"
 msgstr "允許下載"
 
-#: src/library/shared_link_dialog.rs:131
+#: src/library/shared_link_dialog.rs:136
 msgid "Visitors can download originals"
 msgstr "訪客可以下載原始檔案"
 
-#: src/library/shared_link_dialog.rs:135
+#: src/library/shared_link_dialog.rs:140
 msgid "Allow uploads"
 msgstr "允許上傳"
 
-#: src/library/shared_link_dialog.rs:136
+#: src/library/shared_link_dialog.rs:141
 msgid "Visitors can add photos to the album"
 msgstr "訪客可以將相片加入相簿"
 
-#: src/library/shared_link_dialog.rs:140
+#: src/library/shared_link_dialog.rs:145
 msgid "Show metadata"
 msgstr "顯示中繼資料"
 
-#: src/library/shared_link_dialog.rs:141
+#: src/library/shared_link_dialog.rs:146
 msgid "Visitors can see EXIF details and location"
 msgstr "訪客可以查看 EXIF 詳細資訊與位置"
 
-#: src/library/shared_link_dialog.rs:190
+#: src/library/shared_link_dialog.rs:195
 msgid "Create Share Link"
 msgstr "建立共用連結"
 
-#: src/library/shared_link_dialog.rs:191
+#: src/library/shared_link_dialog.rs:196
 msgid "Edit Share Link"
 msgstr "編輯共用連結"
 
-#: src/library/shared_link_dialog.rs:250
+#: src/library/shared_link_dialog.rs:255
 msgid "Share link created and copied"
 msgstr "已建立共用連結並複製"
 
-#: src/library/shared_link_dialog.rs:256
+#: src/library/shared_link_dialog.rs:261
 msgid "Could Not Save Share Link"
 msgstr "無法儲存共用連結"
 
-#: src/library/shared_link_dialog.rs:266 src/library/shared_link_photos.rs:343
-#: src/library/shared_links_view.rs:325
+#: src/library/shared_link_dialog.rs:271 src/library/shared_link_photos.rs:343
+#: src/library/shared_links_view.rs:340
 msgid "Couldn't copy the link"
 msgstr "無法複製連結"
 
@@ -5265,7 +4988,7 @@ msgstr "無法將其移出：{err}"
 msgid "Couldn't load your links"
 msgstr "無法載入您的連結"
 
-#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:384
+#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:400
 msgid "Individual share"
 msgstr "個別共用"
 
@@ -5316,7 +5039,7 @@ msgstr "無法產生 QR 碼"
 msgid "The link is too long for a QR code."
 msgstr "連結過長，無法產生 QR 碼。"
 
-#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:192
+#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:200
 msgid "QR Code"
 msgstr "QR 碼"
 
@@ -5324,272 +5047,276 @@ msgstr "QR 碼"
 msgid "QR code of the link"
 msgstr "該連結的 QR 碼"
 
-#: src/library/shared_links_view.rs:35
+#: src/library/shared_links_view.rs:36
 msgid "Anyone with a link can view what it shares."
 msgstr "任何擁有連結的人都可以查看其分享的內容。"
 
-#: src/library/shared_links_view.rs:44
+#: src/library/shared_links_view.rs:45
 msgid "No Shared Links"
 msgstr "沒有共用連結"
 
-#: src/library/shared_links_view.rs:46
+#: src/library/shared_links_view.rs:47
 msgid ""
 "Create one from an album's or a photo's right-click menu, or from a "
 "selection."
 msgstr "可從相簿或相片的右鍵選單建立，或是從選取項目建立。"
 
-#: src/library/shared_links_view.rs:101
+#: src/library/shared_links_view.rs:105
 msgid "Could Not Load Shared Links"
 msgstr "無法載入共用連結"
 
-#: src/library/shared_links_view.rs:200
+#: src/library/shared_links_view.rs:208
 msgid "Photos…"
 msgstr "相片…"
 
-#: src/library/shared_links_view.rs:311
+#: src/library/shared_links_view.rs:223 src/library/workflows_view.rs:257
+msgid "Edit…"
+msgstr "編輯…"
+
+#: src/library/shared_links_view.rs:319
 msgid "Show QR code"
 msgstr "顯示 QR 碼"
 
-#: src/library/shared_links_view.rs:318
+#: src/library/shared_links_view.rs:330
 msgid "Copy link"
 msgstr "複製連結"
 
-#: src/library/shared_links_view.rs:355
+#: src/library/shared_links_view.rs:371
 msgid "Delete this link?"
 msgstr "要刪除此連結嗎？"
 
-#: src/library/shared_links_view.rs:357
+#: src/library/shared_links_view.rs:373
 msgid "Anyone using it will lose access. This can't be undone."
 msgstr "任何使用此連結的人都將失去存取權限。此操作無法復原。"
 
-#: src/library/shared_links_view.rs:373
+#: src/library/shared_links_view.rs:389
 msgid "Could Not Delete Link"
 msgstr "無法刪除連結"
 
-#: src/library/shared_links_view.rs:404
+#: src/library/shared_links_view.rs:420
 msgid "Expired"
 msgstr "已過期"
 
-#: src/library/shared_links_view.rs:407
+#: src/library/shared_links_view.rs:423
 #, rust-format
 msgid "Expires {date}"
 msgstr "到期時間：{date}"
 
-#: src/library/shared_links_view.rs:408
+#: src/library/shared_links_view.rs:424
 msgid "Never expires"
 msgstr "永不過期"
 
-#: src/library/shared_links_view.rs:414 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:420
+#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:143
+#: src/library/window_layout.rs:416
 msgid "Upload"
 msgstr "上傳"
 
-#: src/library/shared_links_view.rs:416
+#: src/library/shared_links_view.rs:432
 msgid "Exif"
 msgstr "EXIF"
 
-#: src/library/shared_links_view.rs:417
+#: src/library/shared_links_view.rs:433
 msgid "Password"
 msgstr "密碼"
 
-#: src/library/sharing_view.rs:32
+#: src/library/sharing_view.rs:33
 msgid "Add partner"
 msgstr "新增共用夥伴"
 
-#: src/library/sharing_view.rs:37
+#: src/library/sharing_view.rs:38
 msgid "You Share With"
 msgstr "您共用的對象"
 
-#: src/library/sharing_view.rs:38
+#: src/library/sharing_view.rs:39
 msgid "Partners can see all your photos and videos."
 msgstr "共用夥伴可以看到您的所有相片與影片。"
 
-#: src/library/sharing_view.rs:42
+#: src/library/sharing_view.rs:43
 msgid "Sharing With You"
 msgstr "與您共用的對象"
 
-#: src/library/sharing_view.rs:44
+#: src/library/sharing_view.rs:45
 msgid ""
 "People who added you as a partner. Switch one on to see their photos in "
 "Photos."
 msgstr "將您新增為夥伴的人。開啟任一人即可在「相片」中查看其相片。"
 
-#: src/library/sharing_view.rs:102
+#: src/library/sharing_view.rs:106
 msgid "Could Not Load Partners"
 msgstr "無法載入共用夥伴"
 
-#: src/library/sharing_view.rs:125
+#: src/library/sharing_view.rs:129
 msgid "Use + to share your library with someone."
 msgstr "使用 + 與他人共用您的媒體庫。"
 
-#: src/library/sharing_view.rs:135
+#: src/library/sharing_view.rs:139
 msgid "No one is sharing with you."
 msgstr "目前沒有人與您共用。"
 
-#: src/library/sharing_view.rs:177
+#: src/library/sharing_view.rs:185
 msgid "Show in Photos"
 msgstr "在「相片」中顯示"
 
-#: src/library/sharing_view.rs:187
+#: src/library/sharing_view.rs:198
 msgid "Could Not Change Partner"
 msgstr "無法變更共用夥伴"
 
-#: src/library/sharing_view.rs:211
+#: src/library/sharing_view.rs:223
 msgid "Stop sharing"
 msgstr "停止共用"
 
-#: src/library/sharing_view.rs:222
+#: src/library/sharing_view.rs:237
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "要停止與 {name} 共用嗎？"
 
-#: src/library/sharing_view.rs:225
+#: src/library/sharing_view.rs:240
 msgid "They'll no longer see your photos and videos."
 msgstr "他們將無法再看到您的相片與影片。"
 
-#: src/library/sharing_view.rs:226
+#: src/library/sharing_view.rs:241
 msgid "Stop Sharing"
 msgstr "停止共用"
 
-#: src/library/sharing_view.rs:230
+#: src/library/sharing_view.rs:245
 msgid "Could Not Remove Partner"
 msgstr "無法移除共用夥伴"
 
-#: src/library/sharing_view.rs:287
+#: src/library/sharing_view.rs:303
 msgid "Loading people…"
 msgstr "正在載入人物…"
 
-#: src/library/sharing_view.rs:329
+#: src/library/sharing_view.rs:345
 msgid "No other people found. Listing people needs the 'user.read' permission."
 msgstr "未找到其他人物。列出人物需要「user.read」權限。"
 
-#: src/library/sharing_view.rs:362
+#: src/library/sharing_view.rs:378
 msgid "Add Partner"
 msgstr "新增共用夥伴"
 
-#: src/library/sharing_view.rs:385
+#: src/library/sharing_view.rs:401
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "要與 {name} 共用您的媒體庫嗎？"
 
-#: src/library/sharing_view.rs:386
+#: src/library/sharing_view.rs:402
 msgid ""
 "They'll be able to see all your photos and videos. You can stop sharing at "
 "any time."
 msgstr "他們將能看到您的所有相片與影片。您可以隨時停止共用。"
 
-#: src/library/sharing_view.rs:396
+#: src/library/sharing_view.rs:412
 msgid "Could Not Add Partner"
 msgstr "無法新增共用夥伴"
 
-#: src/library/sharing_view/people_sharing.rs:33
+#: src/library/sharing_view/people_sharing.rs:34
 msgid "Shared People"
 msgstr "已分享的人物"
 
-#: src/library/sharing_view/people_sharing.rs:34
+#: src/library/sharing_view/people_sharing.rs:35
 msgid "People shared between you and other users."
 msgstr "您與其他使用者之間分享的人物。"
 
-#: src/library/sharing_view/people_sharing.rs:39
+#: src/library/sharing_view/people_sharing.rs:40
 msgid "Invite user to group"
 msgstr "邀請使用者加入群組"
 
-#: src/library/sharing_view/people_sharing.rs:44
+#: src/library/sharing_view/people_sharing.rs:45
 msgid "People Group"
 msgstr "人物群組"
 
-#: src/library/sharing_view/people_sharing.rs:46
+#: src/library/sharing_view/people_sharing.rs:47
 msgid "Users who share face recognition clustering with you."
 msgstr "與您共用人臉辨識分群的使用者。"
 
-#: src/library/sharing_view/people_sharing.rs:138
+#: src/library/sharing_view/people_sharing.rs:137
 #, rust-format
 msgid "Shared with {name}"
 msgstr "已分享給 {name}"
 
-#: src/library/sharing_view/people_sharing.rs:148
+#: src/library/sharing_view/people_sharing.rs:147
 #, rust-format
 msgid "Shared by {name}"
 msgstr "由 {name} 分享"
 
-#: src/library/sharing_view/people_sharing.rs:248
+#: src/library/sharing_view/people_sharing.rs:249
 msgid "Group Invitation"
 msgstr "群組邀請"
 
-#: src/library/sharing_view/people_sharing.rs:253
+#: src/library/sharing_view/people_sharing.rs:256
 msgid "Accept"
 msgstr "接受"
 
-#: src/library/sharing_view/people_sharing.rs:258
+#: src/library/sharing_view/people_sharing.rs:263
 msgid "Decline"
 msgstr "拒絕"
 
-#: src/library/sharing_view/people_sharing.rs:268
+#: src/library/sharing_view/people_sharing.rs:293
 msgid "Could Not Join Group"
 msgstr "無法加入群組"
 
-#: src/library/sharing_view/people_sharing.rs:278
+#: src/library/sharing_view/people_sharing.rs:298
 msgid "Could Not Decline Invitation"
 msgstr "無法拒絕邀請"
 
-#: src/library/sharing_view/people_sharing.rs:292
+#: src/library/sharing_view/people_sharing.rs:316
 msgid "Pending Invitation"
 msgstr "待處理邀請"
 
-#: src/library/sharing_view/people_sharing.rs:298
+#: src/library/sharing_view/people_sharing.rs:322
 msgid "Cancel invitation"
 msgstr "取消邀請"
 
-#: src/library/sharing_view/people_sharing.rs:308
+#: src/library/sharing_view/people_sharing.rs:336
 msgid "Could Not Cancel Invitation"
 msgstr "無法取消邀請"
 
-#: src/library/sharing_view/people_sharing.rs:322
+#: src/library/sharing_view/people_sharing.rs:352
 msgid "Regenerate People"
 msgstr "重新產生人物"
 
-#: src/library/sharing_view/people_sharing.rs:331
+#: src/library/sharing_view/people_sharing.rs:364
 msgid "People regeneration queued"
 msgstr "已排程重新產生人物"
 
-#: src/library/sharing_view/people_sharing.rs:333
+#: src/library/sharing_view/people_sharing.rs:367
 msgid "Could Not Regenerate People"
 msgstr "無法重新產生人物"
 
-#: src/library/sharing_view/people_sharing.rs:348
-#: src/library/sharing_view/people_sharing.rs:358
+#: src/library/sharing_view/people_sharing.rs:393
+#: src/library/sharing_view/people_sharing.rs:406
 msgid "Leave Group"
 msgstr "離開群組"
 
-#: src/library/sharing_view/people_sharing.rs:356
+#: src/library/sharing_view/people_sharing.rs:404
 msgid "Leave People Group?"
 msgstr "離開人物群組？"
 
-#: src/library/sharing_view/people_sharing.rs:357
+#: src/library/sharing_view/people_sharing.rs:405
 msgid "You will move into a new face clustering group of your own."
 msgstr "您將移入屬於您自己的新人臉分群群組。"
 
-#: src/library/sharing_view/people_sharing.rs:365
+#: src/library/sharing_view/people_sharing.rs:413
 msgid "Could Not Leave Group"
 msgstr "無法離開群組"
 
-#: src/library/sharing_view/people_sharing.rs:420
+#: src/library/sharing_view/people_sharing.rs:437
 msgid "Invite to People Group"
 msgstr "邀請至人物群組"
 
-#: src/library/sharing_view/people_sharing.rs:428
+#: src/library/sharing_view/people_sharing.rs:446
 msgid "Could not load users."
 msgstr "無法載入使用者。"
 
-#: src/library/sharing_view/people_sharing.rs:433
+#: src/library/sharing_view/people_sharing.rs:451
 msgid "No users available to invite."
 msgstr "沒有可邀請的使用者。"
 
-#: src/library/sharing_view/people_sharing.rs:449
+#: src/library/sharing_view/people_sharing.rs:467
 msgid "Invite"
 msgstr "邀請"
 
-#: src/library/sharing_view/people_sharing.rs:477
+#: src/library/sharing_view/people_sharing.rs:495
 msgid "Could Not Send Invitation"
 msgstr "無法傳送邀請"
 
@@ -5605,7 +5332,7 @@ msgstr "開啟設定"
 msgid "Toggle sidebar"
 msgstr "切換側邊欄"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:331
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:327
 msgid "Refresh"
 msgstr "重新整理"
 
@@ -5969,7 +5696,7 @@ msgid "All Albums"
 msgstr "所有相簿"
 
 #: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:98 src/tray_icon.rs:62
+#: src/settings_window/library.rs:92 src/tray_icon.rs:62
 msgid "Library"
 msgstr "圖庫"
 
@@ -6082,18 +5809,18 @@ msgid "Automate actions on photos and videos"
 msgstr "自動執行相片與影片操作"
 
 #: src/library/sidebar/rows.rs:171
-msgid "Storage, queues, libraries, backups, and users"
-msgstr "儲存空間、佇列、圖庫、備份與使用者"
+msgid "Storage, status, and background queues"
+msgstr "儲存空間、狀態與背景佇列"
 
 #: src/library/source_header.rs:77
 msgid "Play Slideshow"
 msgstr "放映投影片"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:456
+#: src/library/source_header.rs:173 src/library/window_layout.rs:452
 msgid "Library data unavailable"
 msgstr "圖庫資料無法使用"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:457
+#: src/library/source_header.rs:174 src/library/window_layout.rs:453
 msgid "Could not load library assets"
 msgstr "無法載入圖庫資產"
 
@@ -6134,53 +5861,53 @@ msgstr "最相似的排在最前"
 msgid "Back to the map"
 msgstr "返回地圖"
 
-#: src/library/source_header/enrichment.rs:82
+#: src/library/source_header/enrichment.rs:86
 msgid "Full Grid"
 msgstr "完整網格"
 
-#: src/library/source_header/enrichment.rs:154
+#: src/library/source_header/enrichment.rs:167
 msgid "Show on Map"
 msgstr "在地圖上顯示"
 
-#: src/library/source_header/enrichment.rs:169
-msgid "Search in album"
-msgstr "在相簿中搜尋"
-
-#: src/library/source_header/enrichment.rs:189
+#: src/library/source_header/enrichment.rs:184
 msgid "Share album"
 msgstr "共用相簿"
 
-#: src/library/source_header/enrichment.rs:199
+#: src/library/source_header/enrichment.rs:200
 msgid "Download album"
 msgstr "下載相簿"
 
-#: src/library/source_header/enrichment.rs:212
+#: src/library/source_header/enrichment.rs:219
 msgid "Create share link"
 msgstr "建立共用連結"
 
-#: src/library/source_header/enrichment.rs:292
+#: src/library/source_header/enrichment.rs:239
+msgid "Search in album"
+msgstr "在相簿中搜尋"
+
+#: src/library/source_header/enrichment.rs:334
 msgid "Remove from favorites"
 msgstr "從最愛中移除"
 
-#: src/library/source_header/enrichment.rs:294
+#: src/library/source_header/enrichment.rs:336
 msgid "Add to favorites"
 msgstr "加入最愛"
 
-#: src/library/source_header/enrichment.rs:309
+#: src/library/source_header/enrichment.rs:355
 #, rust-format
 msgid "In {path}"
 msgstr "位於 {path}"
 
-#: src/library/source_loading.rs:52 src/library/upload_picker.rs:30
+#: src/library/source_loading.rs:51 src/library/upload_picker.rs:30
 msgid "Upload to album"
 msgstr "上傳至相簿"
 
-#: src/library/source_loading.rs:55 src/library/upload_picker.rs:32
-#: src/library/window_layout.rs:429
+#: src/library/source_loading.rs:53 src/library/upload_picker.rs:32
+#: src/library/window_layout.rs:425
 msgid "Upload to library"
 msgstr "上傳至圖庫"
 
-#: src/library/source_loading.rs:414
+#: src/library/source_loading.rs:416
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "無法載入圖庫資產：{err}"
@@ -6280,110 +6007,110 @@ msgid "{n} file queued, {skipped} skipped (hash or path errors)."
 msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
 msgstr[0] "已將 {n} 個檔案加入佇列，略過了 {skipped} 個（雜湊或路徑錯誤）。"
 
-#: src/library/tags_view.rs:38 src/library/tags_view.rs:249
+#: src/library/tags_view.rs:39 src/library/tags_view.rs:271
 msgid "New Tag"
 msgstr "新增標籤"
 
-#: src/library/tags_view.rs:74
+#: src/library/tags_view.rs:76
 msgid "Could Not Load Tags"
 msgstr "無法載入標籤"
 
-#: src/library/tags_view.rs:100
+#: src/library/tags_view.rs:102
 msgid "All Tags"
 msgstr "所有標籤"
 
-#: src/library/tags_view.rs:114
+#: src/library/tags_view.rs:120
 msgid "No Tags"
 msgstr "沒有標籤"
 
-#: src/library/tags_view.rs:115
+#: src/library/tags_view.rs:121
 msgid ""
 "Create a tag with New Tag, or tag photos from the lightbox details pane."
 msgstr "透過「新增標籤」建立標籤，或在燈箱詳細資訊窗格中為相片新增標籤。"
 
-#: src/library/tags_view.rs:118
+#: src/library/tags_view.rs:124
 msgid "No Tags Inside"
 msgstr "內部沒有標籤"
 
-#: src/library/tags_view.rs:119
+#: src/library/tags_view.rs:125
 msgid "Use New Tag to add one here."
 msgstr "使用「新增標籤」在此加入標籤。"
 
-#: src/library/tags_view.rs:137
+#: src/library/tags_view.rs:143
 #, rust-format
 msgid "Show photos tagged {value}"
 msgstr "顯示帶有 {value} 標籤的相片"
 
-#: src/library/tags_view.rs:143
+#: src/library/tags_view.rs:149
 #, rust-format
 msgid "{n} tag inside"
 msgid_plural "{n} tags inside"
 msgstr[0] "內含 {n} 個標籤"
 
-#: src/library/tags_view.rs:183
+#: src/library/tags_view.rs:201
 msgid "Change color"
 msgstr "變更色彩"
 
-#: src/library/tags_view.rs:209
+#: src/library/tags_view.rs:231
 msgid "Change Color…"
 msgstr "變更色彩…"
 
-#: src/library/tags_view.rs:240
+#: src/library/tags_view.rs:262
 #, rust-format
 msgid "The tag is created inside {parent}."
 msgstr "將在 {parent} 內建立該標籤。"
 
-#: src/library/tags_view.rs:252 src/library/tags_view.rs:276
+#: src/library/tags_view.rs:274 src/library/tags_view.rs:298
 msgid "Tag name"
 msgstr "標籤名稱"
 
-#: src/library/tags_view.rs:261
+#: src/library/tags_view.rs:283
 msgid "Could Not Create Tag"
 msgstr "無法建立標籤"
 
-#: src/library/tags_view.rs:273
+#: src/library/tags_view.rs:295
 msgid "Rename Tag"
 msgstr "重新命名標籤"
 
-#: src/library/tags_view.rs:274
+#: src/library/tags_view.rs:296
 msgid "Photos keep the tag under its new name."
 msgstr "相片將保留新名稱下的標籤。"
 
-#: src/library/tags_view.rs:283
+#: src/library/tags_view.rs:305
 msgid "Couldn't rename the tag"
 msgstr "無法重新命名該標籤"
 
-#: src/library/tags_view.rs:289
+#: src/library/tags_view.rs:311
 msgid "Could Not Rename Tag"
 msgstr "無法重新命名標籤"
 
-#: src/library/tags_view.rs:301
+#: src/library/tags_view.rs:323
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "要刪除「{name}」嗎？"
 
-#: src/library/tags_view.rs:304
+#: src/library/tags_view.rs:326
 msgid "The tag is removed from every photo. This can't be undone."
 msgstr "該標籤將從所有相片中移除。此操作無法復原。"
 
-#: src/library/tags_view.rs:309
+#: src/library/tags_view.rs:331
 msgid "Could Not Delete Tag"
 msgstr "無法刪除標籤"
 
-#: src/library/tags_view.rs:330
+#: src/library/tags_view.rs:352
 #, rust-format
 msgid "Color for “{name}”"
 msgstr "「{name}」的顏色"
 
-#: src/library/tags_view.rs:356
+#: src/library/tags_view.rs:378
 msgid "Could Not Change Color"
 msgstr "無法變更顏色"
 
-#: src/library/tags_view.rs:413
+#: src/library/tags_view.rs:435
 msgid "Custom color"
 msgstr "自訂顏色"
 
-#: src/library/tags_view.rs:435
+#: src/library/tags_view.rs:457
 msgid "Custom"
 msgstr "自訂"
 
@@ -6399,25 +6126,37 @@ msgstr "薰衣草紫"
 msgid "Mint"
 msgstr "薄荷綠"
 
-#: src/library/theme/palettes.rs:91
+#: src/library/theme/palettes.rs:82
+msgid "Rose"
+msgstr "玫瑰粉"
+
+#: src/library/theme/palettes.rs:89
+msgid "Sky"
+msgstr "晴空藍"
+
+#: src/library/theme/palettes.rs:105
 msgid "Black"
 msgstr "黑色"
 
-#: src/library/theme/palettes.rs:99
+#: src/library/theme/palettes.rs:113
 msgid "Midnight"
 msgstr "午夜藍"
 
-#: src/library/theme/palettes.rs:106
+#: src/library/theme/palettes.rs:120
 msgid "Mocha"
 msgstr "摩卡棕"
 
-#: src/library/thumbnail_cache.rs:68 src/library/thumbnail_cache.rs:69
+#: src/library/theme/palettes.rs:127
+msgid "Nord"
+msgstr "北歐藍"
+
+#: src/library/theme/palettes.rs:134
+msgid "Forest"
+msgstr "森系綠"
+
+#: src/library/thumbnail_cache.rs:70 src/library/thumbnail_cache.rs:71
 msgid "Thumbnail load cancelled"
 msgstr "縮圖載入已取消"
-
-#: src/library/thumbnail_cache.rs:576
-msgid "MemTotal:"
-msgstr "MemTotal:"
 
 #: src/library/thumbnail_cache/decode.rs:122
 msgid "Failed to scale video thumbnail"
@@ -6432,7 +6171,7 @@ msgstr "沒有解碼器能成功處理 {path}"
 msgid "Failed to scale pixbuf"
 msgstr "縮放 pixbuf 失敗"
 
-#: src/library/thumbnail_cache/screen.rs:40
+#: src/library/thumbnail_cache/screen.rs:48
 msgid "No decoder could read the file"
 msgstr "沒有解碼器能讀取該檔案"
 
@@ -6459,54 +6198,54 @@ msgstr "%Y年%-m月"
 msgid "This photo isn't in your Photos timeline"
 msgstr "此相片不在您的「相片」時間軸中"
 
-#: src/library/trash_view.rs:35
+#: src/library/trash_view.rs:36
 msgid ""
 "Immich permanently deletes trashed items after its retention period (30 days "
 "by default)."
 msgstr "Immich 會在保留期限（預設為 30 天）過後永久刪除垃圾桶中的項目。"
 
-#: src/library/trash_view.rs:66
+#: src/library/trash_view.rs:67
 msgid "Restore All"
 msgstr "全部還原"
 
-#: src/library/trash_view.rs:68 src/library/trash_view.rs:238
+#: src/library/trash_view.rs:69 src/library/trash_view.rs:239
 msgid "Empty Trash"
 msgstr "清理垃圾桶"
 
-#: src/library/trash_view.rs:74
+#: src/library/trash_view.rs:75
 msgid "Restore selected"
 msgstr "還原選取項目"
 
-#: src/library/trash_view.rs:79
+#: src/library/trash_view.rs:80
 msgid "Delete selected permanently"
 msgstr "永久刪除選取項目"
 
-#: src/library/trash_view.rs:167 src/library/trash_view.rs:228
+#: src/library/trash_view.rs:168 src/library/trash_view.rs:229
 msgid "Could Not Restore"
 msgstr "無法還原"
 
-#: src/library/trash_view.rs:175
+#: src/library/trash_view.rs:176
 msgid "Delete this item permanently?"
 msgstr "要永久刪除此項目嗎？"
 
-#: src/library/trash_view.rs:188
+#: src/library/trash_view.rs:189
 msgid "This can't be undone. Local copies in your watch folders are kept."
 msgstr "此操作無法復原。監控資料夾中的本機複本將會保留。"
 
-#: src/library/trash_view.rs:217
+#: src/library/trash_view.rs:218
 msgid "Could Not Delete"
 msgstr "無法刪除"
 
-#: src/library/trash_view.rs:236
+#: src/library/trash_view.rs:237
 msgid "Empty the trash?"
 msgstr "要清空垃圾桶嗎？"
 
-#: src/library/trash_view.rs:237
+#: src/library/trash_view.rs:238
 msgid ""
 "Everything in the Immich trash is deleted permanently. This can't be undone."
 msgstr "Immich 垃圾桶中的所有內容都將被永久刪除。此操作無法復原。"
 
-#: src/library/trash_view.rs:243
+#: src/library/trash_view.rs:244
 msgid "Could Not Empty Trash"
 msgstr "無法清空垃圾桶"
 
@@ -6540,94 +6279,94 @@ msgstr[0] "無法上傳 {n} 個檔案"
 msgid "Immich didn't accept the upload."
 msgstr "Immich 未接受上傳。"
 
-#: src/library/utilities.rs:58
+#: src/library/utilities.rs:59
 msgid "Add Location"
 msgstr "新增位置"
 
-#: src/library/utilities.rs:59
+#: src/library/utilities.rs:60
 msgid "Change Date"
 msgstr "變更日期"
 
-#: src/library/utilities.rs:127
+#: src/library/utilities.rs:128
 msgid "Select photos, then Change Date"
 msgstr "選取相片，然後按「變更日期」"
 
-#: src/library/utilities.rs:128
+#: src/library/utilities.rs:129
 msgid "Select photos, then Add Location"
 msgstr "選取相片，然後按「新增位置」"
 
-#: src/library/utilities.rs:185
+#: src/library/utilities.rs:189
 #, rust-format
 msgid "{size} in all"
 msgstr "總共 {size}"
 
-#: src/library/utilities/controls.rs:29 src/settings_window/behavior.rs:182
+#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
 msgid "All Files"
 msgstr "所有檔案"
 
-#: src/library/utilities/controls.rs:31
+#: src/library/utilities/controls.rs:32
 msgid "Kind of file"
 msgstr "檔案類型"
 
-#: src/library/utilities/controls.rs:36
+#: src/library/utilities/controls.rs:37
 msgid "Smallest size"
 msgstr "最小大小"
 
-#: src/library/utilities/controls.rs:72
+#: src/library/utilities/controls.rs:79
 msgid "Any Size"
 msgstr "任何大小"
 
-#: src/library/utilities/controls.rs:73
+#: src/library/utilities/controls.rs:80
 #, rust-format
 msgid "Over {n} GB"
 msgstr "大於 {n} GB"
 
-#: src/library/utilities/controls.rs:74
+#: src/library/utilities/controls.rs:81
 #, rust-format
 msgid "Over {n} MB"
 msgstr "大於 {n} MB"
 
-#: src/library/utilities/controls.rs:84 src/library/utilities/controls.rs:117
+#: src/library/utilities/controls.rs:91 src/library/utilities/controls.rs:128
 msgid "Dates"
 msgstr "日期"
 
-#: src/library/utilities/controls.rs:88
+#: src/library/utilities/controls.rs:95
 msgid "Show only photos taken between two days"
 msgstr "僅顯示在兩個日期之間拍攝的相片"
 
-#: src/library/utilities/controls.rs:101
+#: src/library/utilities/controls.rs:112
 msgid "Show the photos without a place taken between these days."
 msgstr "顯示在這些日期之間拍攝且沒有記錄地點的相片。"
 
-#: src/library/utilities/controls.rs:142
+#: src/library/utilities/controls.rs:153
 #, rust-format
 msgid "From {from} to {until}"
 msgstr "從 {from} 至 {until}"
 
-#: src/library/utilities/controls.rs:145
+#: src/library/utilities/controls.rs:156
 #, rust-format
 msgid "From {from}"
 msgstr "從 {from} 起"
 
-#: src/library/utilities/controls.rs:146
+#: src/library/utilities/controls.rs:157
 #, rust-format
 msgid "Until {until}"
 msgstr "至 {until}"
 
-#: src/library/utilities/controls.rs:157
+#: src/library/utilities/controls.rs:168
 #, rust-format
 msgid "Before {year}"
 msgstr "{year} 年之前"
 
-#: src/library/utilities/controls.rs:160
+#: src/library/utilities/controls.rs:171
 msgid "Future"
 msgstr "未來"
 
-#: src/library/utilities/controls.rs:187
+#: src/library/utilities/controls.rs:201
 msgid "Dated after today"
 msgstr "日期在今天之後"
 
-#: src/library/utilities/controls.rs:189
+#: src/library/utilities/controls.rs:203
 #, rust-format
 msgid "Dated before {year}"
 msgstr "日期早於 {year} 年"
@@ -6694,7 +6433,7 @@ msgstr "未安裝 GStreamer GTK 4 影片接收端 (gst-plugin-gtk4)。"
 msgid "Audio"
 msgstr "音訊"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:141
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:135
 msgid "Off"
 msgstr "關閉"
 
@@ -6702,85 +6441,85 @@ msgstr "關閉"
 msgid "Subtitles"
 msgstr "字幕"
 
-#: src/library/window_layout.rs:106
+#: src/library/window_layout.rs:107
 msgid "Mimick Library"
 msgstr "Mimick 圖庫"
 
-#: src/library/window_layout.rs:283
+#: src/library/window_layout.rs:279
 msgid "Toggle sidebar (F9)"
 msgstr "切換側邊欄 (F9)"
 
-#: src/library/window_layout.rs:287
+#: src/library/window_layout.rs:283
 msgid "Back (Alt+Left)"
 msgstr "返回 (Alt+Left)"
 
-#: src/library/window_layout.rs:292
+#: src/library/window_layout.rs:288
 msgid "Menu"
 msgstr "選單"
 
-#: src/library/window_layout.rs:300
+#: src/library/window_layout.rs:296
 msgid "Search (Ctrl+K)"
 msgstr "搜尋 (Ctrl+K)"
 
-#: src/library/window_layout.rs:306
+#: src/library/window_layout.rs:302
 msgid "Select assets (Esc to exit)"
 msgstr "選取資產 (按 Esc 退出)"
 
-#: src/library/window_layout.rs:340 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:336 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "佇列檢查器"
 
-#: src/library/window_layout.rs:343 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:339 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:73
 msgid "Settings"
 msgstr "設定"
 
-#: src/library/window_layout.rs:344
+#: src/library/window_layout.rs:340
 msgid "Keyboard Shortcuts"
 msgstr "鍵盤快速鍵"
 
-#: src/library/window_layout.rs:345 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:341 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "關於 Mimick"
 
-#: src/library/window_layout.rs:400
+#: src/library/window_layout.rs:396
 msgid "Remote"
 msgstr "遠端"
 
-#: src/library/window_layout.rs:401
+#: src/library/window_layout.rs:397
 msgid "Local"
 msgstr "本機"
 
-#: src/library/window_layout.rs:402
+#: src/library/window_layout.rs:398
 msgid "Unified"
 msgstr "整合"
 
-#: src/library/window_layout.rs:405
+#: src/library/window_layout.rs:401
 msgid "Asset source"
 msgstr "資產來源"
 
-#: src/library/window_layout.rs:422
+#: src/library/window_layout.rs:418
 msgid "Paste from Clipboard"
 msgstr "從剪貼簿貼上"
 
-#: src/library/window_layout.rs:430
+#: src/library/window_layout.rs:426
 msgid "More ways to upload"
 msgstr "更多上傳方式"
 
-#: src/library/window_layout.rs:451
+#: src/library/window_layout.rs:447
 msgid "Nothing to show"
 msgstr "沒有可顯示的內容"
 
-#: src/library/window_layout.rs:452
+#: src/library/window_layout.rs:448
 msgid "No assets match the current view"
 msgstr "沒有資產符合目前的檢視條件"
 
-#: src/library/window_layout.rs:507
+#: src/library/window_layout.rs:503
 #: src/settings_window/watch_folders/rules_dialog.rs:238
 msgid "Sync"
 msgstr "同步"
 
-#: src/library/window_layout.rs:513
+#: src/library/window_layout.rs:509
 msgid "Link"
 msgstr "連結"
 
@@ -6832,70 +6571,70 @@ msgstr "共用所選項目"
 msgid "Sync…"
 msgstr "同步…"
 
-#: src/library/workflows_view.rs:36
+#: src/library/workflows_view.rs:37
 msgid "New workflow"
 msgstr "新增工作流程"
 
-#: src/library/workflows_view.rs:43
+#: src/library/workflows_view.rs:44
 msgid "Automate actions when photos are created or updated."
 msgstr "建立或更新相片時自動執行操作。"
 
-#: src/library/workflows_view.rs:136
+#: src/library/workflows_view.rs:143
 msgid "Could Not Load Workflows"
 msgstr "無法載入工作流程"
 
-#: src/library/workflows_view.rs:149
+#: src/library/workflows_view.rs:156
 msgid "No Workflows"
 msgstr "沒有工作流程"
 
-#: src/library/workflows_view.rs:151
+#: src/library/workflows_view.rs:158
 msgid "Use + to create a workflow."
 msgstr "按 + 以建立工作流程。"
 
-#: src/library/workflows_view.rs:173
+#: src/library/workflows_view.rs:180
 #, rust-format
 msgid "{n} step"
 msgid_plural "{n} steps"
 msgstr[0] "{n} 個步驟"
 
-#: src/library/workflows_view.rs:187 src/library/workflows_view.rs:291
-#: src/library/workflows_view/logs.rs:82
+#: src/library/workflows_view.rs:194 src/library/workflows_view.rs:309
+#: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "未命名工作流程"
 
-#: src/library/workflows_view.rs:204
+#: src/library/workflows_view.rs:211
 msgid "Enable workflow"
 msgstr "啟用工作流程"
 
-#: src/library/workflows_view.rs:220
+#: src/library/workflows_view.rs:230
 msgid "Could Not Update Workflow"
 msgstr "無法更新工作流程"
 
-#: src/library/workflows_view.rs:237
+#: src/library/workflows_view.rs:250
 msgid "Workflow options"
 msgstr "工作流程選項"
 
-#: src/library/workflows_view.rs:253
+#: src/library/workflows_view.rs:260
 msgid "View Logs…"
 msgstr "檢視記錄…"
 
-#: src/library/workflows_view.rs:257
+#: src/library/workflows_view.rs:261
 msgid "Copy Share JSON"
 msgstr "複製分享 JSON"
 
-#: src/library/workflows_view.rs:279
+#: src/library/workflows_view.rs:297
 msgid "Workflow JSON copied"
 msgstr "已複製工作流程 JSON"
 
-#: src/library/workflows_view.rs:281
+#: src/library/workflows_view.rs:299
 msgid "Could Not Export Workflow"
 msgstr "無法匯出工作流程"
 
-#: src/library/workflows_view.rs:296
+#: src/library/workflows_view.rs:314
 msgid "This workflow will stop running and be removed."
 msgstr "此工作流程將停止執行並被移除。"
 
-#: src/library/workflows_view.rs:308
+#: src/library/workflows_view.rs:326
 msgid "Could Not Delete Workflow"
 msgstr "無法刪除工作流程"
 
@@ -6961,41 +6700,41 @@ msgstr "無效的工作流程"
 msgid "Could Not Save Workflow"
 msgstr "無法儲存工作流程"
 
-#: src/library/workflows_view/logs.rs:18
+#: src/library/workflows_view/logs.rs:19
 msgid "Completed"
 msgstr "已完成"
 
-#: src/library/workflows_view/logs.rs:19
+#: src/library/workflows_view/logs.rs:20
 msgid "Halted"
 msgstr "已中止"
 
-#: src/library/workflows_view/logs.rs:20
+#: src/library/workflows_view/logs.rs:21
 msgid "Error"
 msgstr "錯誤"
 
-#: src/library/workflows_view/logs.rs:30 src/library/workflows_view/logs.rs:107
-msgid "Loading logs…"
-msgstr "正在載入記錄…"
-
-#: src/library/workflows_view/logs.rs:84
+#: src/library/workflows_view/logs.rs:33
 #, rust-format
 msgid "Logs — {name}"
 msgstr "記錄 — {name}"
 
-#: src/library/workflows_view/logs.rs:118
+#: src/library/workflows_view/logs.rs:36 src/library/workflows_view/logs.rs:77
+msgid "Loading logs…"
+msgstr "正在載入記錄…"
+
+#: src/library/workflows_view/logs.rs:88
 msgid "No workflow runs recorded yet."
 msgstr "尚無執行記錄。"
 
-#: src/library/workflows_view/logs.rs:127
+#: src/library/workflows_view/logs.rs:97
 msgid "Workflow logs require Immich v4 or newer."
 msgstr "工作流程記錄需要 Immich v4 或更新版本。"
 
-#: src/library/workflows_view/logs.rs:131
+#: src/library/workflows_view/logs.rs:101
 #, rust-format
 msgid "Could not load logs: {err}"
 msgstr "無法載入記錄：{err}"
 
-#: src/library/workflows_view/logs.rs:150
+#: src/library/workflows_view/logs.rs:120
 #, rust-format
 msgid "Step {index}: {method}"
 msgstr "步驟 {index}：{method}"
@@ -7174,19 +6913,19 @@ msgstr "Mimick 未獲允許在登入時自動啟動。"
 msgid "Could Not Update Startup Setting"
 msgstr "無法更新自動啟動設定"
 
-#: src/settings_window/apply.rs:267
+#: src/settings_window/apply.rs:274
 msgid "Could Not Save Settings"
 msgstr "無法儲存設定"
 
-#: src/settings_window/apply.rs:268
+#: src/settings_window/apply.rs:275
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick 無法將更新的設定寫入磁碟。"
 
-#: src/settings_window/apply.rs:300
+#: src/settings_window/apply.rs:307
 msgid "Could Not Save API Key"
 msgstr "無法儲存 API 金鑰"
 
-#: src/settings_window/apply.rs:319
+#: src/settings_window/apply.rs:326
 msgid "Could Not Save Custom Headers"
 msgstr "無法儲存自訂標頭"
 
@@ -7369,103 +7108,103 @@ msgstr "區域網路 (LAN) 網址"
 msgid "WAN URL"
 msgstr "廣域網路 (WAN) 網址"
 
-#: src/settings_window/form.rs:133
+#: src/settings_window/form.rs:134
 msgid "Invalid Internal URL"
 msgstr "無效的內部網址"
 
-#: src/settings_window/form.rs:138
+#: src/settings_window/form.rs:139
 msgid "Invalid External URL"
 msgstr "無效的外部網址"
 
-#: src/settings_window/library.rs:73
+#: src/settings_window/library.rs:67
 msgid "Open Map Places in a Full Grid"
 msgstr "在完整網格中開啟地圖地點"
 
-#: src/settings_window/library.rs:74
+#: src/settings_window/library.rs:68
 msgid "Otherwise their photos open beside the map."
 msgstr "否則其相片將在地圖旁開啟。"
 
-#: src/settings_window/library.rs:82
+#: src/settings_window/library.rs:76
 msgid "Film Strip in Lightbox"
 msgstr "燈箱底片條"
 
-#: src/settings_window/library.rs:83
+#: src/settings_window/library.rs:77
 msgid "Show thumbnails beneath the current photo."
 msgstr "在目前相片下方顯示縮圖。"
 
-#: src/settings_window/library.rs:100
+#: src/settings_window/library.rs:94
 msgid "Open Originals in Lightbox"
 msgstr "在燈箱中開啟原圖"
 
-#: src/settings_window/library.rs:101
+#: src/settings_window/library.rs:95
 msgid "Slower to open."
 msgstr "開啟速度較慢。"
 
-#: src/settings_window/library.rs:105
+#: src/settings_window/library.rs:99
 msgid "Thumbnail Quality"
 msgstr "縮圖品質"
 
-#: src/settings_window/library.rs:106
+#: src/settings_window/library.rs:100
 msgid "Sharper thumbnails use more memory."
 msgstr "更清晰的縮圖會使用更多記憶體。"
 
-#: src/settings_window/library.rs:108
+#: src/settings_window/library.rs:102
 msgid "Automatic"
 msgstr "自動"
 
-#: src/settings_window/library.rs:111
+#: src/settings_window/library.rs:105
 msgid "Full Size"
 msgstr "完整尺寸"
 
-#: src/settings_window/library.rs:116
+#: src/settings_window/library.rs:110
 msgid "Fit Thumbnails to Tiles"
 msgstr "讓縮圖符合圖塊大小"
 
-#: src/settings_window/library.rs:118
+#: src/settings_window/library.rs:112
 msgid "Preview and Full Size thumbnails use far less memory."
 msgstr "預覽圖與完整尺寸縮圖所使用的記憶體少得多。"
 
-#: src/settings_window/library.rs:134
+#: src/settings_window/library.rs:128
 msgid "Date Headings"
 msgstr "日期標題"
 
-#: src/settings_window/library.rs:136
+#: src/settings_window/library.rs:130
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr "在「相片」、相簿與其他時間軸中，相片之間顯示的日期。"
 
-#: src/settings_window/library.rs:139
+#: src/settings_window/library.rs:133
 msgid "By Day"
 msgstr "依日期"
 
-#: src/settings_window/library.rs:140
+#: src/settings_window/library.rs:134
 msgid "By Month"
 msgstr "依月份"
 
-#: src/settings_window/library.rs:151
+#: src/settings_window/library.rs:145
 msgid "Grid Appearance"
 msgstr "網格外觀"
 
-#: src/settings_window/library.rs:153
+#: src/settings_window/library.rs:147
 msgid "Border Width"
 msgstr "邊框寬度"
 
-#: src/settings_window/library.rs:154
+#: src/settings_window/library.rs:148
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "相片之間的間距（像素）。0 代表無間距。"
 
-#: src/settings_window/library.rs:160
+#: src/settings_window/library.rs:154
 msgid "Border Color"
 msgstr "邊框顏色"
 
-#: src/settings_window/library.rs:175
+#: src/settings_window/library.rs:169
 msgid "RAW Files"
 msgstr "RAW 檔案"
 
-#: src/settings_window/library.rs:177
+#: src/settings_window/library.rs:171
 msgid "Full RAW Decoding"
 msgstr "完整 RAW 解碼"
 
-#: src/settings_window/library.rs:179
+#: src/settings_window/library.rs:173
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -7473,52 +7212,62 @@ msgstr ""
 "使用感光元件資料而非內嵌預覽圖，以呈現相機記錄的每一種色彩。速度較慢，且使用"
 "更多記憶體。"
 
-#: src/settings_window/library.rs:184
+#: src/settings_window/library.rs:178
 msgid "Keep Decoded RAW Files"
 msgstr "保留已解碼的 RAW 檔案"
 
-#: src/settings_window/library.rs:185
+#: src/settings_window/library.rs:179
 msgid "Reopen instantly, using disk space."
 msgstr "可即時重新開啟，但會占用磁碟空間。"
 
-#: src/settings_window/library.rs:204
+#: src/settings_window/library.rs:199
+msgid "Cache Files on Disk"
+msgstr "在磁碟上快取檔案"
+
+#: src/settings_window/library.rs:201
+msgid ""
+"Save thumbnails, previews, and local metadata. Turn off to load directly "
+"from the server."
+msgstr "儲存縮圖、預覽圖與本機中繼資料。關閉後將直接從伺服器載入。"
+
+#: src/settings_window/library.rs:206
 msgid "Cache Limit (MB)"
 msgstr "快取上限 (MB)"
 
-#: src/settings_window/library.rs:205
+#: src/settings_window/library.rs:207
 msgid "Trimmed when Mimick starts."
 msgstr "在 Mimick 啟動時清理。"
 
-#: src/settings_window/library.rs:212
+#: src/settings_window/library.rs:214
 msgid "Memory Limit (MB)"
 msgstr "記憶體上限 (MB)"
 
-#: src/settings_window/library.rs:213
+#: src/settings_window/library.rs:215
 msgid "At most half your RAM."
 msgstr "最多為您記憶體的一半。"
 
-#: src/settings_window/library.rs:240
+#: src/settings_window/library.rs:243
 msgid "Clear Cache"
 msgstr "清除快取"
 
-#: src/settings_window/library.rs:242
+#: src/settings_window/library.rs:245
 msgid "Free the space now. Thumbnails reload as you browse."
 msgstr "立即釋放空間。縮圖將在您瀏覽時重新載入。"
 
-#: src/settings_window/library.rs:255
+#: src/settings_window/library.rs:258
 msgid "Download Folder"
 msgstr "下載資料夾"
 
-#: src/settings_window/library.rs:256 src/settings_window/library.rs:265
+#: src/settings_window/library.rs:259 src/settings_window/library.rs:268
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "每次詢問"
 
-#: src/settings_window/library.rs:260
+#: src/settings_window/library.rs:263
 msgid "Change…"
 msgstr "變更…"
 
-#: src/settings_window/library.rs:279
+#: src/settings_window/library.rs:282
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "已使用 {used}，上限為 {limit}"
@@ -7971,7 +7720,7 @@ msgstr "新增資料夾…"
 msgid "Select Watch Folder"
 msgstr "選取監控資料夾"
 
-#: src/settings_window/wiring/library_wiring.rs:87
+#: src/settings_window/wiring/library_wiring.rs:88
 msgid "Could Not Clear Cache"
 msgstr "無法清除快取"
 
@@ -8103,6 +7852,209 @@ msgstr "設定 - 伺服器連線與監控資料夾"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "帶有同步健康狀態儀表板的狀態頁面"
+
+#~ msgid "Libraries"
+#~ msgstr "圖庫"
+
+#~ msgid "Backups"
+#~ msgstr "備份"
+
+#~ msgid "Users"
+#~ msgstr "使用者"
+
+#~ msgid "Back Up Now"
+#~ msgstr "立即備份"
+
+#~ msgid "Database Backups"
+#~ msgstr "資料庫備份"
+
+#~ msgid "Database backup queued"
+#~ msgstr "資料庫備份已加入佇列"
+
+#~ msgid "Could Not Start Backup"
+#~ msgstr "無法開始備份"
+
+#~ msgid "No database backups found."
+#~ msgstr "找不到資料庫備份。"
+
+#~ msgid "Download backup"
+#~ msgstr "下載備份"
+
+#~ msgid "Delete backup"
+#~ msgstr "刪除備份"
+
+#~ msgid "This database backup will be permanently removed."
+#~ msgstr "此資料庫備份將被永久移除。"
+
+#~ msgid "Could Not Delete Backup"
+#~ msgstr "無法刪除備份"
+
+#~ msgid "Save Database Backup"
+#~ msgstr "儲存資料庫備份"
+
+#~ msgid "Backup saved"
+#~ msgstr "備份已儲存"
+
+#~ msgid "Could Not Save Backup"
+#~ msgstr "無法儲存備份"
+
+#~ msgid "Could Not Download Backup"
+#~ msgstr "無法下載備份"
+
+#~ msgid "New external library"
+#~ msgstr "新增外部圖庫"
+
+#~ msgid "External Libraries"
+#~ msgstr "外部圖庫"
+
+#~ msgid "No external libraries configured."
+#~ msgstr "未設定外部圖庫。"
+
+#~ msgid "Scan"
+#~ msgstr "掃描"
+
+#~ msgid "Library scan started"
+#~ msgstr "圖庫掃描已開始"
+
+#~ msgid "Could Not Scan Library"
+#~ msgstr "無法掃描圖庫"
+
+#~ msgid "Library actions"
+#~ msgstr "圖庫操作"
+
+#~ msgid "Files on disk are kept; Immich removes the library entry."
+#~ msgstr "磁碟檔案會保留；Immich 僅移除圖庫項目。"
+
+#~ msgid "Could Not Delete Library"
+#~ msgstr "無法刪除圖庫"
+
+#~ msgid "Edit Library"
+#~ msgstr "編輯圖庫"
+
+#~ msgid "New Library"
+#~ msgstr "新增圖庫"
+
+#~ msgid "Invalid Library"
+#~ msgstr "無效的圖庫"
+
+#~ msgid "Enter a library name."
+#~ msgstr "請輸入圖庫名稱。"
+
+#~ msgid "Could Not Save Library"
+#~ msgstr "無法儲存圖庫"
+
+#~ msgid "Could not determine current user ID."
+#~ msgstr "無法判斷目前的使用者 ID。"
+
+#~ msgid "Import Paths"
+#~ msgstr "匯入路徑"
+
+#~ msgid "One path per line."
+#~ msgstr "每行一個路徑。"
+
+#~ msgid "Exclusion Patterns"
+#~ msgstr "排除樣式"
+
+#~ msgid "One glob pattern per line."
+#~ msgstr "每行一個 glob 樣式。"
+
+#~ msgid "Send Test Email"
+#~ msgstr "傳送測試電子郵件"
+
+#~ msgid "Server Runtime"
+#~ msgstr "伺服器執行環境"
+
+#~ msgid "Test email sent"
+#~ msgstr "測試電子郵件已傳送"
+
+#~ msgid "Could Not Send Test Email"
+#~ msgstr "無法傳送測試電子郵件"
+
+#~ msgid "Runtime versions unavailable."
+#~ msgstr "無法取得執行環境版本。"
+
+#~ msgid "No version history recorded."
+#~ msgstr "沒有版本歷程記錄。"
+
+#~ msgid "Edit User"
+#~ msgstr "編輯使用者"
+
+#~ msgid "New User"
+#~ msgstr "新增使用者"
+
+#~ msgid "Email"
+#~ msgstr "電子郵件"
+
+#~ msgid "New password (optional)"
+#~ msgstr "新密碼（選填）"
+
+#~ msgid "Storage quota in GiB (empty = unlimited)"
+#~ msgstr "儲存配額 GiB（留空 = 不限）"
+
+#~ msgid "Storage label (optional)"
+#~ msgstr "儲存標籤（選填）"
+
+#~ msgid "Administrator"
+#~ msgstr "管理員"
+
+#~ msgid "Require password change"
+#~ msgstr "要求變更密碼"
+
+#~ msgid "Quota must be a number in GiB."
+#~ msgstr "配額必須是 GiB 數值。"
+
+#~ msgid "Quota must be zero or positive."
+#~ msgstr "配額必須為零或正數。"
+
+#~ msgid "Invalid User"
+#~ msgstr "無效的使用者"
+
+#~ msgid "Enter both a name and an email address."
+#~ msgstr "請輸入名稱和電子郵件地址。"
+
+#~ msgid "Invalid Quota"
+#~ msgstr "無效的配額"
+
+#~ msgid "Could Not Save User"
+#~ msgstr "無法儲存使用者"
+
+#~ msgid "Search users"
+#~ msgstr "搜尋使用者"
+
+#~ msgid "Show deleted users"
+#~ msgstr "顯示已刪除的使用者"
+
+#~ msgid "New user"
+#~ msgstr "新增使用者"
+
+#~ msgid "No matching users."
+#~ msgstr "沒有符合的使用者。"
+
+#~ msgid "Deleted"
+#~ msgstr "已刪除"
+
+#~ msgid "User actions"
+#~ msgstr "使用者操作"
+
+#~ msgid "Delete Permanently…"
+#~ msgstr "永久刪除…"
+
+#~ msgid "Could Not Restore User"
+#~ msgstr "無法還原使用者"
+
+#~ msgid "This permanently deletes the user and their assets."
+#~ msgstr "將永久刪除該使用者及其媒體。"
+
+#~ msgid ""
+#~ "This schedules the user for deletion. You can restore them before cleanup "
+#~ "runs."
+#~ msgstr "將排程刪除。清理執行前可還原。"
+
+#~ msgid "Could Not Delete User"
+#~ msgstr "無法刪除使用者"
+
+#~ msgid "MemTotal:"
+#~ msgstr "MemTotal:"
 
 #~ msgid "Run queue"
 #~ msgstr "執行佇列"

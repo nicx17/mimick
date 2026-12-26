@@ -1,13 +1,9 @@
-//! Admin server management endpoints: storage, integrity, maintenance, queues, libraries, backups.
+//! Admin server management endpoints: storage, integrity, maintenance, version check, and queues.
 
-use std::collections::BTreeMap;
-
-use serde::{Deserialize, Serialize};
-use serde_json::{Value, json};
+use serde::Deserialize;
+use serde_json::json;
 
 use super::ImmichApiClient;
-
-pub mod users;
 
 /// Disk usage returned by `GET /api/server/storage`.
 #[derive(Debug, Clone, Default, PartialEq, Deserialize)]
@@ -63,49 +59,6 @@ pub struct QueueInfo {
     pub is_paused: bool,
     #[serde(default)]
     pub statistics: QueueStats,
-}
-
-/// External library returned by `GET /api/libraries`.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ExternalLibrary {
-    pub id: String,
-    pub name: String,
-    pub owner_id: String,
-    #[serde(default)]
-    pub import_paths: Vec<String>,
-    #[serde(default)]
-    pub exclusion_patterns: Vec<String>,
-    #[serde(default)]
-    pub asset_count: u64,
-    #[serde(default)]
-    pub refreshed_at: Option<String>,
-}
-
-/// Fields sent when creating or updating an external library.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct LibraryDraft {
-    pub name: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub owner_id: Option<String>,
-    pub import_paths: Vec<String>,
-    pub exclusion_patterns: Vec<String>,
-}
-
-/// One database backup returned by `GET /api/admin/database-backups`.
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
-pub struct DatabaseBackup {
-    pub filename: String,
-    #[serde(default)]
-    pub filesize: u64,
-    #[serde(default)]
-    pub timezone: String,
-}
-
-#[derive(Deserialize)]
-struct BackupListDto {
-    backups: Vec<DatabaseBackup>,
 }
 
 /// Latest release check returned by `GET /api/server/version-check`.
@@ -238,66 +191,6 @@ impl ImmichApiClient {
         .map(|_| ())
     }
 
-    pub async fn fetch_libraries(&self) -> Result<Vec<ExternalLibrary>, String> {
-        let resp = self
-            .send_json(reqwest::Method::GET, "/api/libraries", None)
-            .await?;
-        resp.json().await.map_err(|err| err.to_string())
-    }
-
-    pub async fn create_library(&self, draft: &LibraryDraft) -> Result<ExternalLibrary, String> {
-        let body = serde_json::to_value(draft).map_err(|err| err.to_string())?;
-        let resp = self
-            .send_json(reqwest::Method::POST, "/api/libraries", Some(body))
-            .await?;
-        resp.json().await.map_err(|err| err.to_string())
-    }
-
-    /// Update an external library (`PATCH /api/libraries/{id}` on v4+, `PUT` on v3).
-    pub async fn update_library(&self, id: &str, body: Value) -> Result<ExternalLibrary, String> {
-        let path = format!("/api/libraries/{id}");
-        let resp = self.send_patch_or_put(&path, body).await?;
-        resp.json().await.map_err(|err| err.to_string())
-    }
-
-    pub async fn delete_library(&self, id: &str) -> Result<(), String> {
-        let path = format!("/api/libraries/{id}");
-        self.send_json(reqwest::Method::DELETE, &path, None)
-            .await
-            .map(|_| ())
-    }
-
-    pub async fn scan_library(&self, id: &str) -> Result<(), String> {
-        let path = format!("/api/libraries/{id}/scan");
-        self.send_json(reqwest::Method::POST, &path, None)
-            .await
-            .map(|_| ())
-    }
-
-    pub async fn fetch_database_backups(&self) -> Result<Vec<DatabaseBackup>, String> {
-        let resp = self
-            .send_json(reqwest::Method::GET, "/api/admin/database-backups", None)
-            .await?;
-        let list: BackupListDto = resp.json().await.map_err(|err| err.to_string())?;
-        Ok(list.backups)
-    }
-
-    pub async fn download_database_backup(&self, filename: &str) -> Result<Vec<u8>, String> {
-        let encoded = urlencoding_segment(filename);
-        self.download_bytes(&format!("/api/admin/database-backups/{encoded}"), 300)
-            .await
-    }
-
-    pub async fn delete_database_backups(&self, filenames: &[String]) -> Result<(), String> {
-        self.send_json(
-            reqwest::Method::DELETE,
-            "/api/admin/database-backups",
-            Some(json!({ "backups": filenames })),
-        )
-        .await
-        .map(|_| ())
-    }
-
     pub async fn fetch_version_check(&self) -> Result<VersionCheckState, String> {
         let resp = self
             .send_json(reqwest::Method::GET, "/api/server/version-check", None)
@@ -325,32 +218,12 @@ impl ImmichApiClient {
             .await
             .map(|_| ())
     }
-
-    pub async fn fetch_raw_server_features(&self) -> Result<BTreeMap<String, bool>, String> {
-        let resp = self
-            .send_json(reqwest::Method::GET, "/api/server/features", None)
-            .await?;
-        resp.json().await.map_err(|err| err.to_string())
-    }
-
-    pub async fn send_test_email(&self) -> Result<(), String> {
-        self.send_json(
-            reqwest::Method::POST,
-            "/api/admin/notifications/test-email",
-            None,
-        )
-        .await
-        .map(|_| ())
-    }
-}
-
-fn urlencoding_segment(raw: &str) -> String {
-    url::form_urlencoded::byte_serialize(raw.as_bytes()).collect()
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::{IntegritySummary, QueueInfo, ServerStorage};
+    use serde_json::json;
 
     #[test]
     fn deserializes_queue_and_storage_payloads() {
@@ -377,7 +250,7 @@ mod tests {
     }
 
     #[test]
-    fn deserializes_integrity_and_backups() {
+    fn deserializes_integrity_summary() {
         let summary: IntegritySummary = serde_json::from_value(json!({
             "checksum_mismatch": 1,
             "missing_file": 2,
@@ -385,10 +258,5 @@ mod tests {
         }))
         .unwrap();
         assert_eq!(summary.missing_file, 2);
-        let list: BackupListDto = serde_json::from_value(json!({
-            "backups": [{"filename": "immich.sql.gz", "filesize": 4096, "timezone": "UTC"}]
-        }))
-        .unwrap();
-        assert_eq!(list.backups[0].filename, "immich.sql.gz");
     }
 }

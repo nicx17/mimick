@@ -6,6 +6,7 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
 
@@ -134,25 +135,28 @@ pub(super) fn unnamed_toggle() -> gtk::ToggleButton {
 }
 
 pub(super) fn connect_unnamed(ui: &Rc<LibraryWindowUi>, toggle: &gtk::ToggleButton) {
-    let ui = ui.clone();
-    toggle.connect_toggled(move |btn| {
-        let active = btn.is_active();
-        btn.set_tooltip_text(Some(&if active {
-            gettext("Hide unnamed people")
-        } else {
-            gettext("Show unnamed people")
-        }));
-        {
-            let mut config = ui.ctx.config.write();
-            if config.data.show_unnamed_faces != active {
-                config.data.show_unnamed_faces = active;
-                if !config.save() {
-                    log::error!("Failed to save config after toggling show_unnamed_faces");
+    toggle.connect_toggled(clone!(
+        #[weak]
+        ui,
+        move |btn| {
+            let active = btn.is_active();
+            btn.set_tooltip_text(Some(&if active {
+                gettext("Hide unnamed people")
+            } else {
+                gettext("Show unnamed people")
+            }));
+            {
+                let mut config = ui.ctx.config.write();
+                if config.data.show_unnamed_faces != active {
+                    config.data.show_unnamed_faces = active;
+                    if !config.save() {
+                        log::error!("Failed to save config after toggling show_unnamed_faces");
+                    }
                 }
             }
+            super::render(&ui);
         }
-        super::render(&ui);
-    });
+    ));
 }
 
 pub(super) fn build_toolbar(
@@ -251,46 +255,59 @@ pub(super) fn connect(
     select_toggle: &gtk::ToggleButton,
     sort: &gtk::DropDown,
 ) {
-    let ui_sel = ui.clone();
-    select_toggle.connect_toggled(move |btn| {
-        ui_sel.people.bulk.active.set(btn.is_active());
-        if !btn.is_active() {
-            ui_sel.people.bulk.clear();
-        } else {
-            ui_sel.people.bulk.sync();
+    select_toggle.connect_toggled(clone!(
+        #[weak]
+        ui,
+        move |btn| {
+            ui.people.bulk.active.set(btn.is_active());
+            if !btn.is_active() {
+                ui.people.bulk.clear();
+            } else {
+                ui.people.bulk.sync();
+            }
+            super::render(&ui);
         }
-        super::render(&ui_sel);
-    });
-    let ui_sort = ui.clone();
-    sort.connect_selected_notify(move |dd| {
-        let mode = if dd.selected() == 1 {
-            PeopleSort::Name
-        } else {
-            PeopleSort::Favorites
-        };
-        ui_sort.people.bulk.sort.set(mode);
-        super::render(&ui_sort);
-    });
-    let ui_clear = ui.clone();
-    ui.people.bulk.clear_btn.connect_clicked(move |_| {
-        ui_clear.people.bulk.clear();
-        super::render(&ui_clear);
-    });
-    let ui_share = ui.clone();
-    ui.people
-        .bulk
-        .share_btn
-        .connect_clicked(move |_| share_selected(&ui_share));
-    let ui_hide = ui.clone();
-    ui.people
-        .bulk
-        .hide_btn
-        .connect_clicked(move |_| apply_hidden(&ui_hide, true));
-    let ui_unhide = ui.clone();
-    ui.people
-        .bulk
-        .unhide_btn
-        .connect_clicked(move |_| apply_hidden(&ui_unhide, false));
+    ));
+    sort.connect_selected_notify(clone!(
+        #[weak]
+        ui,
+        move |dd| {
+            let mode = if dd.selected() == 1 {
+                PeopleSort::Name
+            } else {
+                PeopleSort::Favorites
+            };
+            ui.people.bulk.sort.set(mode);
+            super::render(&ui);
+        }
+    ));
+    ui.people.bulk.clear_btn.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| {
+            ui.people.bulk.clear();
+            super::render(&ui);
+        }
+    ));
+    connect_bulk_buttons(ui);
+}
+
+fn connect_bulk_buttons(ui: &Rc<LibraryWindowUi>) {
+    ui.people.bulk.share_btn.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| share_selected(&ui)
+    ));
+    ui.people.bulk.hide_btn.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| apply_hidden(&ui, true)
+    ));
+    ui.people.bulk.unhide_btn.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| apply_hidden(&ui, false)
+    ));
 }
 
 fn share_selected(ui: &Rc<LibraryWindowUi>) {

@@ -2,6 +2,7 @@ use crate::i18n::gettext_noop;
 use gettextrs::gettext;
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 
 use super::LibraryWindowUi;
@@ -83,12 +84,16 @@ pub(super) fn connect_bottom_nav(ui: &Rc<LibraryWindowUi>) {
         .sync_create()
         .build();
     for (key, button) in &ui.bottom_nav.buttons {
-        let (ui, key) = (ui.clone(), key.clone());
-        button.connect_clicked(move |_| {
-            if let Some(location) = super::navigation::location_for_key(&key) {
-                super::navigation::switch_tab(&ui, location);
+        let key = key.clone();
+        button.connect_clicked(clone!(
+            #[weak]
+            ui,
+            move |_| {
+                if let Some(location) = super::navigation::location_for_key(&key) {
+                    super::navigation::switch_tab(&ui, location);
+                }
             }
-        });
+        ));
     }
 }
 

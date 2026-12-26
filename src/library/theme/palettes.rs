@@ -48,7 +48,7 @@ const fn palette(
     }
 }
 
-pub(crate) const PALETTES: [Palette; 8] = [
+pub(crate) const PALETTES: [Palette; 12] = [
     palette(
         DEFAULT,
         gettext_noop("Default"),
@@ -76,6 +76,20 @@ pub(crate) const PALETTES: [Palette; 8] = [
         false,
         ["#eff6f2", "#fafdfb", "#e3efe8", "#e3efe8"],
         Some("#263330"),
+    ),
+    palette(
+        "rose",
+        gettext_noop("Rose"),
+        false,
+        ["#faf2f4", "#fffcfd", "#f3e4e8", "#f3e4e8"],
+        Some("#3b272e"),
+    ),
+    palette(
+        "sky",
+        gettext_noop("Sky"),
+        false,
+        ["#eff4fa", "#fafcff", "#e3ecf6", "#e3ecf6"],
+        Some("#23303d"),
     ),
     palette(
         DEFAULT,
@@ -107,6 +121,20 @@ pub(crate) const PALETTES: [Palette; 8] = [
         true,
         ["#231f1c", "#1b1816", "#2c2622", "#29231f"],
         Some("#f0e9e2"),
+    ),
+    palette(
+        "nord",
+        gettext_noop("Nord"),
+        true,
+        ["#2e3440", "#242933", "#3b4252", "#353c4a"],
+        Some("#eceff4"),
+    ),
+    palette(
+        "forest",
+        gettext_noop("Forest"),
+        true,
+        ["#151d19", "#101713", "#1d2822", "#19231e"],
+        Some("#e4efe8"),
     ),
 ];
 
@@ -201,7 +229,7 @@ mod tests {
     fn each_style_starts_with_libadwaitas_own_palette() {
         for dark in [false, true] {
             assert_eq!(of_style(dark).next().map(|p| p.id), Some(DEFAULT));
-            assert_eq!(of_style(dark).count(), 4);
+            assert_eq!(of_style(dark).count(), 6);
         }
     }
 

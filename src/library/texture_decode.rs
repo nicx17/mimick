@@ -10,9 +10,11 @@ use super::color;
 
 mod codecs;
 mod heif_thumbnail;
+mod in_process;
 mod raw_develop;
 mod raw_tone;
 pub(super) use heif_thumbnail::{decode_heif_thumbnail, is_heif_path};
+pub(super) use in_process::{decode_png_bytes, decode_webp_bytes};
 
 /// Runtime flag controlling the on-disk RAW decode cache.
 /// Initialised from config at startup; toggled live from the settings UI.
@@ -1217,15 +1219,17 @@ fn decode_jpeg(path: &std::path::Path, max_edge: Option<u32>) -> Option<gdk4::Te
             return None;
         }
     };
-    let orient = read_jpeg_exif_orientation(&bytes).filter(|&o| o != 1);
-    let icc = color::icc_profile(&bytes);
-    let image = match decompress_jpeg(&bytes, max_edge) {
-        Ok(image) => image,
-        Err(err) => {
-            log::debug!("turbojpeg decode failed for {}: {}", path.display(), err);
-            return None;
-        }
-    };
+    decode_jpeg_bytes(&bytes, max_edge).or_else(|| {
+        log::debug!("turbojpeg decode failed for {}", path.display());
+        None
+    })
+}
+
+/// Decode JPEG bytes in-process with turbojpeg DCT scaling, EXIF orientation, and ICC colour.
+pub(super) fn decode_jpeg_bytes(bytes: &[u8], max_edge: Option<u32>) -> Option<gdk4::Texture> {
+    let orient = read_jpeg_exif_orientation(bytes).filter(|&o| o != 1);
+    let icc = color::icc_profile(bytes);
+    let image = decompress_jpeg(bytes, max_edge).ok()?;
     let width: i32 = image.width.try_into().ok()?;
     let height: i32 = image.height.try_into().ok()?;
     let oversized = max_edge.is_some_and(|edge| fitted_size(width, height, edge).is_some());
@@ -1300,31 +1304,9 @@ fn decode_webp_texture(path: &std::path::Path) -> Option<gdk4::Texture> {
             return None;
         }
     };
-    let decoder = webp::Decoder::new(&bytes);
-    let image = match decoder.decode() {
-        Some(image) => image,
-        None => {
-            log::debug!("libwebp decode failed for {}", path.display());
-            return None;
-        }
-    };
-    let layout = webp_layout(&image)?;
-    let icc = color::icc_profile(&bytes);
-    let pixels = glib::Bytes::from_owned(image.to_vec());
-    Some(color::texture(pixels, &layout, icc.as_deref()))
-}
-
-fn webp_layout(image: &webp::WebPImage) -> Option<color::Layout> {
-    let (format, bpp) = if image.is_alpha() {
-        (gdk4::MemoryFormat::R8g8b8a8, 4)
-    } else {
-        (gdk4::MemoryFormat::R8g8b8, 3)
-    };
-    Some(color::Layout {
-        width: i32::try_from(image.width()).ok()?,
-        height: i32::try_from(image.height()).ok()?,
-        stride: usize::try_from(image.width()).ok()?.checked_mul(bpp)?,
-        format,
+    decode_webp_bytes(&bytes, None).or_else(|| {
+        log::debug!("libwebp decode failed for {}", path.display());
+        None
     })
 }
 

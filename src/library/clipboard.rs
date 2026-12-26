@@ -6,6 +6,7 @@ use gettextrs::{gettext, ngettext};
 use std::path::PathBuf;
 use std::rc::Rc;
 
+use glib::clone;
 use gtk::prelude::*;
 use gtk::{gdk, gio};
 
@@ -66,8 +67,11 @@ enum Pasted {
 /// `win.paste` for the Upload button's menu; Ctrl+V, and Ctrl+C on a selection.
 pub(super) fn connect_clipboard(ui: &Rc<LibraryWindowUi>) {
     let action = gio::SimpleAction::new("paste", None);
-    let ui_action = ui.clone();
-    action.connect_activate(move |_, _| paste(&ui_action));
+    action.connect_activate(clone!(
+        #[weak]
+        ui,
+        move |_, _| paste(&ui)
+    ));
     ui.window.add_action(&action);
     // Text fields take these keys before they bubble up to the window, so they keep theirs.
     super::controls::add_shortcut(ui, "<Control>v", |ui| {

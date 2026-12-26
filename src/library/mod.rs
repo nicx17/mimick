@@ -5,12 +5,10 @@
 //! explore dashboard, album grids, lightbox, sidebar, and thumbnail
 //! caching independently.
 
-use gettextrs::gettext;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 
-use glib::clone;
 use gtk::prelude::*;
 
 use crate::api_client::SharedLinkTarget;
@@ -112,7 +110,7 @@ use content_state::{
     build_loading_view, build_status_view, immich_checksum_to_hex, sync_content_state,
     update_footer, update_transfer_ui,
 };
-use drop_target::{connect_drop_target, handle_album_drop_upload, show_unsupported_drop_toast};
+use drop_target::{build_drop_overlay, connect_drop_target, setup_album_drop_target};
 use source_loading::{
     apply_source_ui_state, load_albums, load_explore_landing, load_pages, load_source_page,
     load_status,
@@ -245,6 +243,12 @@ struct WindowInteractionState {
     copied: RefCell<Option<clipboard::Copied>>,
 }
 
+impl Drop for LibraryWindowUi {
+    fn drop(&mut self) {
+        log::info!("LibraryWindowUi dropped");
+    }
+}
+
 /// Build and display the main library window application layout.
 pub fn build_library_window(app: &libadwaita::Application, ctx: Arc<AppContext>) {
     style::ensure_registered();
@@ -315,19 +319,50 @@ fn connect_window_controls(ui: &Rc<LibraryWindowUi>) {
 fn install_close_handler(ui: &Rc<LibraryWindowUi>, window: &libadwaita::ApplicationWindow) {
     let (close_ctx, app) = (ui.ctx.clone(), ui.app.clone());
     let weak = Rc::downgrade(ui);
+    // Single root owner keeps `LibraryWindowUi` alive while the window is open;
+    // all widget signals and timers hold `Weak`s so closing drops it immediately.
+    let owner = Rc::new(RefCell::new(Some(ui.clone())));
+    let owner_close = owner.clone();
     window.connect_close_request(move |_| {
         log::info!("Library window closing");
-        if let Some(ui) = weak.upgrade() {
+        if let Some(ui) = owner_close.borrow_mut().take() {
             lightbox::close_lightbox(&ui);
+            if !crate::ui_lifecycle::quits_on_close(&app, &close_ctx) {
+                release_window_state(&ui);
+            }
+            drop(ui);
         }
         if crate::ui_lifecycle::quits_on_close(&app, &close_ctx) {
             app.quit();
             return glib::Propagation::Stop;
         }
         close_ctx.thumbnail_cache.clear_memory();
-        glib::timeout_add_seconds_local_once(3, release_freed_memory);
+        let weak_diag = weak.clone();
+        glib::timeout_add_seconds_local_once(3, move || {
+            let count = weak_diag.strong_count();
+            if count > 0 {
+                log::debug!(
+                    "LibraryWindowUi still has {} strong ref(s) after close",
+                    count
+                );
+            }
+            release_freed_memory();
+        });
         glib::Propagation::Proceed
     });
+    window.connect_destroy(move |_| {
+        owner.borrow_mut().take();
+    });
+}
+
+fn release_window_state(ui: &LibraryWindowUi) {
+    admin::on_leave(ui);
+    *ui.grid.context_menu_handler.borrow_mut() = None;
+    ui.grid.canvas.clear_for_close();
+    ui.grid.model.reset_with_objects(Vec::new());
+    albums_view::clear(&ui.albums);
+    ui.interaction.timeline.take();
+    ui.interaction.lightbox.take();
 }
 
 #[cfg(target_env = "gnu")]
@@ -343,10 +378,9 @@ fn release_freed_memory() {}
 
 /// Wire the grid right-click menu and the album tile sharing actions.
 fn connect_menus(ui: Rc<LibraryWindowUi>) {
-    *ui.grid.context_menu_handler.borrow_mut() = Some(Box::new(clone!(
-        #[strong]
-        ui,
-        move |position, x, y| {
+    let weak_grid = Rc::downgrade(&ui);
+    *ui.grid.context_menu_handler.borrow_mut() = Some(Box::new(move |position, x, y| {
+        if let Some(ui) = weak_grid.upgrade() {
             show_asset_context_menu(
                 ui.clone(),
                 &ui.grid.canvas,
@@ -356,32 +390,40 @@ fn connect_menus(ui: Rc<LibraryWindowUi>) {
                 AssetMenuHooks::for_grid(&ui),
             );
         }
-    )));
+    }));
 
-    let ui_for_share = ui.clone();
+    let weak_share = Rc::downgrade(&ui);
     albums_view::set_share_handler(
         &ui.albums,
-        Rc::new(move |album, action| match action {
-            albums_view::AlbumAction::TogglePin => album_edit::toggle_pin(&ui_for_share, &album),
-            albums_view::AlbumAction::Share => {
-                album_share_dialog::present(ui_for_share.clone(), album)
+        Rc::new(move |album, action| {
+            if let Some(ui) = weak_share.upgrade() {
+                run_album_action(&ui, album, action);
             }
-            albums_view::AlbumAction::Rename => album_edit::rename(&ui_for_share, &album),
-            albums_view::AlbumAction::EditDescription => {
-                album_edit::edit_description(&ui_for_share, &album)
-            }
-            albums_view::AlbumAction::Leave => album_assets::confirm_leave(&ui_for_share, album),
-            albums_view::AlbumAction::Delete => album_delete::confirm_delete(&ui_for_share, album),
-            albums_view::AlbumAction::Download => {
-                album_download::download_album(ui_for_share.clone(), album.id, album.album_name)
-            }
-            albums_view::AlbumAction::CreateLink => shared_link_dialog::present(
-                ui_for_share.clone(),
-                shared_link_dialog::LinkDialogMode::Create(SharedLinkTarget::Album(album.id)),
-                Rc::new(|| {}),
-            ),
         }),
     );
+}
+
+fn run_album_action(
+    ui: &Rc<LibraryWindowUi>,
+    album: crate::api_client::LibraryAlbum,
+    action: albums_view::AlbumAction,
+) {
+    match action {
+        albums_view::AlbumAction::TogglePin => album_edit::toggle_pin(ui, &album),
+        albums_view::AlbumAction::Share => album_share_dialog::present(ui.clone(), album),
+        albums_view::AlbumAction::Rename => album_edit::rename(ui, &album),
+        albums_view::AlbumAction::EditDescription => album_edit::edit_description(ui, &album),
+        albums_view::AlbumAction::Leave => album_assets::confirm_leave(ui, album),
+        albums_view::AlbumAction::Delete => album_delete::confirm_delete(ui, album),
+        albums_view::AlbumAction::Download => {
+            album_download::download_album(ui.clone(), album.id, album.album_name)
+        }
+        albums_view::AlbumAction::CreateLink => shared_link_dialog::present(
+            ui.clone(),
+            shared_link_dialog::LinkDialogMode::Create(SharedLinkTarget::Album(album.id)),
+            Rc::new(|| {}),
+        ),
+    }
 }
 
 /// Bootstrap initial data loading and background tasks for the library window.
@@ -402,58 +444,6 @@ fn bootstrap_window(ui: Rc<LibraryWindowUi>) {
     navigation::restore(&ui);
 }
 
-/// Build a drop overlay widget and wrap `content` in a `gtk::Overlay`.
-///
-/// Returns the overlay wrapper (to be used as the content widget) and the
-/// revealer handle for toggling visibility from the `DropTarget` handlers.
-fn build_drop_overlay(content: gtk::Box) -> (gtk::Overlay, gtk::Revealer) {
-    let drop_icon = gtk::Image::builder()
-        .icon_name("document-send-symbolic")
-        .pixel_size(48)
-        .halign(gtk::Align::Center)
-        .build();
-    let drop_label = gtk::Label::builder()
-        .label(gettext("Drop files to upload"))
-        .halign(gtk::Align::Center)
-        .build();
-    // Inner box centers the icon+label; outer box provides the full-window tint.
-    let inner = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(12)
-        .halign(gtk::Align::Center)
-        .valign(gtk::Align::Center)
-        .vexpand(true)
-        .build();
-    inner.append(&drop_icon);
-    inner.append(&drop_label);
-
-    let drop_box = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .halign(gtk::Align::Fill)
-        .valign(gtk::Align::Fill)
-        .vexpand(true)
-        .hexpand(true)
-        .css_classes(["mimick-drop-overlay"])
-        .build();
-    drop_box.append(&inner);
-
-    let revealer = gtk::Revealer::builder()
-        .transition_type(gtk::RevealerTransitionType::Crossfade)
-        .transition_duration(180)
-        .reveal_child(false)
-        .can_target(false)
-        .vexpand(true)
-        .hexpand(true)
-        .child(&drop_box)
-        .build();
-
-    let overlay = gtk::Overlay::builder().build();
-    overlay.set_child(Some(&content));
-    overlay.add_overlay(&revealer);
-
-    (overlay, revealer)
-}
-
 /// Wire the lightweight filter entries embedded in Albums and Explore views.
 fn stop_timers_on_close(window: &libadwaita::ApplicationWindow, timers: Vec<glib::SourceId>) {
     let timers = RefCell::new(timers);
@@ -466,8 +456,11 @@ fn stop_timers_on_close(window: &libadwaita::ApplicationWindow, timers: Vec<glib
 }
 
 fn spawn_server_ping_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
+    let weak = Rc::downgrade(&ui);
     glib::timeout_add_seconds_local(5, move || {
-        let ui_for_tick = ui.clone();
+        let Some(ui_for_tick) = weak.upgrade() else {
+            return glib::ControlFlow::Break;
+        };
         glib::MainContext::default().spawn_local(async move {
             let _ = ui_for_tick.ctx.api_client.check_connection().await;
             let route = ui_for_tick.ctx.api_client.active_route_label().await;
@@ -479,8 +472,10 @@ fn spawn_server_ping_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
                     state.status.stats.is_none() || state.status.about.is_none()
                 };
                 if missing_stats {
-                    let stats = ui_for_tick.ctx.api_client.fetch_server_stats().await.ok();
-                    let about = ui_for_tick.ctx.api_client.fetch_server_about().await.ok();
+                    let api = &ui_for_tick.ctx.api_client;
+                    let (stats, about) =
+                        tokio::join!(api.fetch_server_stats(), api.fetch_server_about());
+                    let (stats, about) = (stats.ok(), about.ok());
                     if stats.is_some() || about.is_some() {
                         let mut state = ui_for_tick.ctx.library_state.lock();
                         state.set_status(stats, about);
@@ -496,7 +491,11 @@ fn spawn_server_ping_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
 
 /// Start a quick periodic polling loop updating the transfer progress bar UI.
 fn spawn_transfer_poll_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
+    let weak = Rc::downgrade(&ui);
     glib::timeout_add_local(std::time::Duration::from_millis(250), move || {
+        let Some(ui) = weak.upgrade() else {
+            return glib::ControlFlow::Break;
+        };
         let completed_batches = ui.ctx.state.lock().completed_upload_batches;
         if completed_batches != ui.interaction.last_seen_upload_batch.get() {
             ui.interaction.last_seen_upload_batch.set(completed_batches);
@@ -534,54 +533,4 @@ async fn ensure_current_user_id(ctx: &AppContext) -> Option<String> {
             None
         }
     }
-}
-
-fn setup_album_drop_target(
-    ui: &Rc<LibraryWindowUi>,
-    row: &gtk::ListBoxRow,
-    album_id: String,
-    album_name: String,
-) {
-    let row_drop = gtk::DropTarget::new(
-        gtk::gdk::FileList::static_type(),
-        gtk::gdk::DragAction::COPY,
-    );
-    let row_ref_enter = row.clone();
-    row_drop.connect_enter(move |target, _x, _y| {
-        if target.current_drop().is_some_and(|d| d.drag().is_some()) {
-            return gtk::gdk::DragAction::empty();
-        }
-        row_ref_enter.add_css_class("mimick-album-drop-hover");
-        gtk::gdk::DragAction::COPY
-    });
-    let row_ref_leave = row.clone();
-    row_drop.connect_leave(move |_target| {
-        row_ref_leave.remove_css_class("mimick-album-drop-hover");
-    });
-    let row_ref_drop = row.clone();
-    let ui_drop = ui.clone();
-    row_drop.connect_drop(move |target, value, _x, _y| {
-        row_ref_drop.remove_css_class("mimick-album-drop-hover");
-
-        if target.current_drop().is_some_and(|d| d.drag().is_some()) {
-            return false;
-        }
-        let file_list = match value.get::<gtk::gdk::FileList>() {
-            Ok(fl) => fl,
-            Err(_) => return false,
-        };
-        let paths: Vec<std::path::PathBuf> = file_list
-            .files()
-            .iter()
-            .filter_map(gtk::gio::prelude::FileExt::path)
-            .filter(|p| crate::media_kinds::is_supported_path(p))
-            .collect();
-        if paths.is_empty() {
-            show_unsupported_drop_toast(&ui_drop);
-            return true;
-        }
-        handle_album_drop_upload(&ui_drop, (album_id.clone(), album_name.clone()), paths);
-        true
-    });
-    row.add_controller(row_drop);
 }

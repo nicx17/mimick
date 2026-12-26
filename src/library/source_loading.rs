@@ -47,15 +47,14 @@ pub(super) fn apply_source_ui_state(ui: &LibraryWindowUi, source: &LibrarySource
     trash_view::set_trash_mode(ui, matches!(source, LibrarySource::Trash));
     archive::sync_bulk_button(&ui.bulk.archive, source);
 
-    if in_album {
-        ui.controls
-            .upload_button
-            .set_tooltip_text(Some(&gettext("Upload to album")));
+    let upload_tip = if in_album {
+        gettext("Upload to album")
     } else {
-        ui.controls
-            .upload_button
-            .set_tooltip_text(Some(&gettext("Upload to library")));
-    }
+        gettext("Upload to library")
+    };
+    ui.controls
+        .upload_button
+        .set_tooltip_text(Some(&upload_tip));
 
     // Keep source dropdown visually consistent with the active source so
     // sidebar selections don't leave it showing the wrong tab.
@@ -112,9 +111,10 @@ pub(super) fn load_status(ui: Rc<LibraryWindowUi>) {
         #[strong]
         ui,
         async move {
-            let stats = ui.ctx.api_client.fetch_server_stats().await.ok();
-            let about = ui.ctx.api_client.fetch_server_about().await.ok();
-            let route = ui.ctx.api_client.active_route_label().await;
+            let api = &ui.ctx.api_client;
+            let (stats, about) = tokio::join!(api.fetch_server_stats(), api.fetch_server_about());
+            let (stats, about) = (stats.ok(), about.ok());
+            let route = api.active_route_label().await;
 
             {
                 let mut state = ui.ctx.library_state.lock();
@@ -279,9 +279,11 @@ async fn fetch_remote_api_page(
         LibrarySource::Album { id, .. } => {
             api.fetch_album_assets(&id, page, PAGE_SIZE, order).await
         }
-        LibrarySource::SmartSearch { query } | LibrarySource::Thing { query } => {
-            api.search_smart(&query, page, PAGE_SIZE).await
+        LibrarySource::SmartSearch { query, filters } => {
+            api.search_smart_filtered(&query, &filters, page, PAGE_SIZE)
+                .await
         }
+        LibrarySource::Thing { query } => api.search_smart(&query, page, PAGE_SIZE).await,
         LibrarySource::OcrSearch { query } => api.search_ocr(&query, page, PAGE_SIZE, order).await,
         LibrarySource::Similar { asset_id, .. } => {
             api.search_similar(&asset_id, page, PAGE_SIZE).await
