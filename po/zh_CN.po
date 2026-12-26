@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 23:51+0530\n"
+"POT-Creation-Date: 2026-12-27 00:20+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -56,7 +56,7 @@ msgid ""
 "after confirming the current configuration."
 msgstr "服务器返回了 HTTP {status}。请检查服务器日志并在确认当前配置后重试。"
 
-#: src/api_client/errors.rs:48 src/api_client/upload.rs:444
+#: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich 拒绝了该 API 密钥"
 
@@ -76,7 +76,7 @@ msgstr "相册引用已失效"
 msgid "Refresh the album list or choose a different album before retrying."
 msgstr "在重试前请刷新相册列表或选择其他相册。"
 
-#: src/api_client/errors.rs:64 src/api_client/upload.rs:434
+#: src/api_client/errors.rs:64 src/api_client/upload.rs:443
 msgid "Immich rejected a file as too large"
 msgstr "Immich 因文件过大而拒绝了该文件"
 
@@ -96,7 +96,7 @@ msgid ""
 "check reverse proxy limits."
 msgstr "请稍候重试。如果经常出现此情况，请调低并发上传数或检查反向代理限制。"
 
-#: src/api_client/errors.rs:76 src/api_client/upload.rs:453
+#: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich 暂时不可用"
 
@@ -117,7 +117,7 @@ msgstr "Immich 无法接收 {subject}"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:303
+#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:360
 msgid "Unnamed"
 msgstr "未命名"
 
@@ -170,7 +170,7 @@ msgstr "Immich 请求超时"
 msgid "Check network quality and server responsiveness, then retry."
 msgstr "请检查网络状况和服务器响应速度，然后重试。"
 
-#: src/api_client/errors.rs:133 src/api_client/mod.rs:483
+#: src/api_client/errors.rs:133 src/api_client/mod.rs:503
 msgid "Could not reach the Immich server"
 msgstr "无法访问 Immich 服务器"
 
@@ -229,7 +229,12 @@ msgstr "媒体库统计请求在完成前失败"
 msgid "The server version request failed before completion"
 msgstr "服务器版本请求在完成前失败"
 
-#: src/api_client/mod.rs:589
+#: src/api_client/mod.rs:611
+#, fuzzy
+msgid "Offline Mode is enabled"
+msgstr "仅离线"
+
+#: src/api_client/mod.rs:615
 msgid "No active connection"
 msgstr "无活动连接"
 
@@ -251,52 +256,52 @@ msgstr "重命名标签需要较新版本的 Immich。"
 msgid "Invalid month {month}"
 msgstr "无效的月份 {month}"
 
-#: src/api_client/upload.rs:296
+#: src/api_client/upload.rs:303
 msgid "A queued file is no longer available"
 msgstr "队列中的文件已不可用"
 
-#: src/api_client/upload.rs:298
+#: src/api_client/upload.rs:305
 msgid "Mimick could not read a queued file"
 msgstr "Mimick 无法读取队列中的文件"
 
-#: src/api_client/upload.rs:301
+#: src/api_client/upload.rs:308
 msgid ""
 "Check that the watched folder still exists and that the file was not moved "
 "or deleted before upload."
 msgstr "请检查监控的文件夹是否仍然存在，且文件在上传前未被移动或删除。"
 
-#: src/api_client/upload.rs:303
+#: src/api_client/upload.rs:310
 msgid ""
 "Verify folder permissions and make sure the file is still accessible to the "
 "app."
 msgstr "请验证文件夹权限，并确保应用程序仍可访问该文件。"
 
-#: src/api_client/upload.rs:318
+#: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick 无法打开队列中的文件"
 
-#: src/api_client/upload.rs:319
+#: src/api_client/upload.rs:326
 msgid ""
 "The file may be locked, deleted, or outside the app's allowed folder access."
 msgstr "该文件可能已被锁定、删除或超出了应用程序允许访问的文件夹范围。"
 
-#: src/api_client/upload.rs:333
+#: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "无活动服务器连接"
 
-#: src/api_client/upload.rs:334
+#: src/api_client/upload.rs:341
 msgid ""
 "Test the server connection in Settings and confirm at least one Immich URL "
 "is reachable."
 msgstr "请在“设置”中测试服务器连接，并确认至少有一个 Immich URL 可连通。"
 
-#: src/api_client/upload.rs:436
+#: src/api_client/upload.rs:445
 msgid ""
 "Reduce the file size, raise the server's upload limits, or use a folder rule "
 "to skip oversized files."
 msgstr "请减小文件大小、调高服务器的上传限制，或使用文件夹规则跳过超大文件。"
 
-#: src/api_client/upload.rs:455
+#: src/api_client/upload.rs:464
 msgid ""
 "Wait a moment and retry. If it keeps happening, check the server logs and "
 "reverse proxy."
@@ -416,7 +421,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:333
+#: src/library/account.rs:35 src/library/window_layout.rs:336
 msgid "Account"
 msgstr "账户"
 
@@ -432,11 +437,12 @@ msgstr "无法加载此项。您的 API 密钥需要“{permission}”权限。"
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:156 src/library/people_view/bulk.rs:371
+#: src/library/map/location_dialog.rs:160 src/library/people_view/bulk.rs:371
 #: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
 #: src/library/tags_view.rs:368 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:132
+#: src/settings_window/wiring/library_wiring.rs:88
 msgid "Cancel"
 msgstr "取消"
 
@@ -585,7 +591,7 @@ msgstr ""
 "{secret}"
 
 #: src/library/account/keys.rs:152 src/library/admin.rs:217
-#: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
+#: src/library/content_state.rs:374 src/library/server_stats_dialog.rs:27
 #: src/library/shortcuts_dialog.rs:189
 msgid "Close"
 msgstr "关闭"
@@ -662,8 +668,8 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:311 src/library/context_menu.rs:377
-#: src/library/context_menu.rs:392 src/library/masonry/canvas_helpers.rs:146
+#: src/library/account/keys.rs:311 src/library/context_menu.rs:384
+#: src/library/context_menu.rs:399 src/library/masonry/canvas_helpers.rs:146
 #: src/settings_window/mod.rs:66
 msgid "OK"
 msgstr "确定"
@@ -1029,7 +1035,7 @@ msgstr "{err} — 需要“{permission}”权限。"
 
 #: src/library/admin/integrity_dialog.rs:16 src/library/admin/overview.rs:75
 #: src/library/admin/queues.rs:79 src/library/album_activity/feed.rs:260
-#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
+#: src/library/content_state.rs:217 src/library/server_stats_dialog.rs:42
 msgid "Loading…"
 msgstr "正在加载…"
 
@@ -1071,7 +1077,7 @@ msgid "Storage by User"
 msgstr "按用户存储"
 
 #: src/library/admin/overview.rs:163 src/library/admin/overview.rs:182
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:197
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
 msgid "Storage"
 msgstr "存储"
 
@@ -1341,7 +1347,9 @@ msgstr "这将移除等待的任务。"
 
 #: src/library/admin/queues.rs:320 src/library/lightbox/rating.rs:28
 #: src/library/search_filters/choices.rs:164 src/library/search_view.rs:177
-#: src/settings_window/library.rs:239 src/settings_window/queue_inspector.rs:43
+#: src/settings_window/library.rs:248 src/settings_window/library.rs:265
+#: src/settings_window/queue_inspector.rs:43
+#: src/settings_window/wiring/library_wiring.rs:89
 msgid "Clear"
 msgstr "清除"
 
@@ -1592,13 +1600,13 @@ msgstr "相册已置顶"
 msgid "Album unpinned"
 msgstr "相册已取消置顶"
 
-#: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:29
+#: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:34
 #: src/library/people_view.rs:383 src/library/saved_searches.rs:77
 #: src/library/tags_view.rs:227
 msgid "Rename…"
 msgstr "重命名…"
 
-#: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:31
+#: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:36
 #: src/library/window_layout/bulk_bar.rs:251
 msgid "Edit Description…"
 msgstr "编辑描述…"
@@ -1611,16 +1619,16 @@ msgstr "选项…"
 msgid "Stack RAW+JPEG Pairs…"
 msgstr "堆叠 RAW+JPEG 配对…"
 
-#: src/library/album_edit.rs:86 src/library/albums_view/menu.rs:35
+#: src/library/album_edit.rs:86 src/library/albums_view/menu.rs:40
 msgid "Delete Album…"
 msgstr "删除相册…"
 
-#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:184
+#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:195
 msgid "Unpin Album"
 msgstr "取消置顶相册"
 
-#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:185
-#: src/library/albums_view/menu.rs:26 src/library/albums_view/menu.rs:39
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:196
+#: src/library/albums_view/menu.rs:27 src/library/albums_view/menu.rs:44
 msgid "Pin Album"
 msgstr "置顶相册"
 
@@ -1655,11 +1663,11 @@ msgstr "关联文件夹"
 msgid "Unlink"
 msgstr "取消关联"
 
-#: src/library/album_link.rs:53 src/library/window_layout.rs:497
+#: src/library/album_link.rs:53 src/library/window_layout.rs:501
 msgid "No local folder linked"
 msgstr "未关联本地文件夹"
 
-#: src/library/album_link.rs:55 src/library/window_layout.rs:499
+#: src/library/album_link.rs:55 src/library/window_layout.rs:503
 msgid "Drop files in the linked folder to sync this album"
 msgstr "将文件放入关联文件夹以同步此相册"
 
@@ -1797,7 +1805,7 @@ msgstr "无法创建相册"
 msgid "Immich didn't return the new album."
 msgstr "Immich 未返回新相册。"
 
-#: src/library/album_picker.rs:260 src/library/albums_view.rs:189
+#: src/library/album_picker.rs:260 src/library/albums_view.rs:190
 msgid "Filter albums"
 msgstr "筛选相册"
 
@@ -1907,7 +1915,7 @@ msgid "{n} album item"
 msgid_plural "{n} album items"
 msgstr[0] "{n} 个相册项目"
 
-#: src/library/album_wiring.rs:27 src/library/albums_view.rs:185
+#: src/library/album_wiring.rs:27 src/library/albums_view.rs:186
 msgid "Create album"
 msgstr "创建相册"
 
@@ -1915,46 +1923,46 @@ msgstr "创建相册"
 msgid "Choose a name for the new album."
 msgstr "为新相册选择一个名称。"
 
-#: src/library/album_wiring.rs:92 src/library/source_loading.rs:97
+#: src/library/album_wiring.rs:94 src/library/source_loading.rs:94
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr "无法加载相册：{err}"
 
-#: src/library/albums_view.rs:379
+#: src/library/albums_view.rs:388
 msgid "Shared by you"
 msgstr "由您共享"
 
-#: src/library/albums_view.rs:381
+#: src/library/albums_view.rs:390
 msgid "Your albums"
 msgstr "您的相册"
 
-#: src/library/albums_view.rs:384
+#: src/library/albums_view.rs:393
 msgid "Recent"
 msgstr "最近"
 
-#: src/library/albums_view.rs:386 src/library/albums_view/list.rs:155
+#: src/library/albums_view.rs:395 src/library/albums_view/list.rs:166
 msgid "Shared with you"
 msgstr "与您共享"
 
-#: src/library/albums_view.rs:418
+#: src/library/albums_view.rs:427 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} 个相册"
 
-#: src/library/albums_view.rs:452
+#: src/library/albums_view.rs:461
 msgid "Couldn't Tell Which Albums Are Yours"
 msgstr "无法确定哪些相册属于您"
 
-#: src/library/albums_view.rs:453
+#: src/library/albums_view.rs:462
 msgid "Your API key needs the 'user.read' permission."
 msgstr "您的 API 密钥需要“user.read”权限。"
 
-#: src/library/albums_view.rs:457
+#: src/library/albums_view.rs:466
 msgid "No Shared Albums"
 msgstr "没有共享相册"
 
-#: src/library/albums_view.rs:458
+#: src/library/albums_view.rs:467
 msgid "Share one of your albums, or ask someone to share one with you."
 msgstr "共享您的某个相册，或请他人与您共享相册。"
 
@@ -1984,44 +1992,56 @@ msgstr "全部折叠"
 msgid "Grid view"
 msgstr "网格视图"
 
-#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:144
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:155
 msgid "Owned"
 msgstr "我的"
 
-#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:142
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:153
 msgid "Shared"
 msgstr "共享"
 
-#: src/library/albums_view/list.rs:121 src/library/albums_view/tile.rs:35
+#: src/library/albums_view/list.rs:132 src/library/albums_view/tile.rs:62
 msgid "Pinned"
 msgstr "已置顶"
 
-#: src/library/albums_view/list.rs:128 src/library/albums_view/tile.rs:74
+#: src/library/albums_view/list.rs:139 src/library/albums_view/tile.rs:96
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} 个项目"
 
-#: src/library/albums_view/menu.rs:27 src/library/people_view.rs:412
+#: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
+#: src/library/albums_view/menu.rs:140
+#: src/library/source_header/enrichment.rs:221
+msgid "Make Available Offline"
+msgstr ""
+
+#: src/library/albums_view/menu.rs:32 src/library/people_view.rs:412
 #: src/library/people_view/bulk.rs:69
 msgid "Share…"
 msgstr "共享…"
 
-#: src/library/albums_view/menu.rs:28 src/library/context_menu/manage.rs:60
+#: src/library/albums_view/menu.rs:33 src/library/context_menu/manage.rs:60
 msgid "Create Share Link…"
 msgstr "创建共享链接…"
 
-#: src/library/albums_view/menu.rs:34 src/library/albums_view/menu.rs:40
-#: src/library/context_menu.rs:154 src/library/shared_links_view.rs:431
+#: src/library/albums_view/menu.rs:39 src/library/albums_view/menu.rs:49
+#: src/library/context_menu.rs:161 src/library/shared_links_view.rs:431
 #: src/library/shortcuts_dialog.rs:139
 msgid "Download"
 msgstr "下载"
 
-#: src/library/albums_view/menu.rs:41
-#: src/library/source_header/enrichment.rs:277
+#: src/library/albums_view/menu.rs:50
+#: src/library/source_header/enrichment.rs:334
 msgid "Leave Album…"
 msgstr "退出相册…"
+
+#: src/library/albums_view/menu.rs:77 src/library/albums_view/menu.rs:139
+#: src/library/source_header/enrichment.rs:219
+#, fuzzy
+msgid "Remove Offline Copy"
+msgstr "仅离线"
 
 #: src/library/albums_view/stats.rs:40
 #, rust-format
@@ -2092,7 +2112,7 @@ msgstr "编辑信息"
 msgid "Could Not Save Info"
 msgstr "无法保存信息"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:210
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:214
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich 拒绝了更新：{err}"
@@ -2509,43 +2529,49 @@ msgstr "Immich {version}"
 msgid "Version unavailable"
 msgstr "版本信息不可用"
 
-#: src/library/content_state.rs:140 src/settings_window/status_poll.rs:181
+#: src/library/content_state.rs:138 src/library/window_layout.rs:332
+#: src/offline_cache/mod.rs:113
+#, fuzzy
+msgid "Offline Mode"
+msgstr "仅离线"
+
+#: src/library/content_state.rs:143 src/settings_window/status_poll.rs:181
 #: src/settings_window/wiring/connectivity_wiring.rs:34
 msgid "Connected through LAN"
 msgstr "已通过局域网连接"
 
-#: src/library/content_state.rs:141 src/settings_window/status_poll.rs:182
+#: src/library/content_state.rs:144 src/settings_window/status_poll.rs:182
 #: src/settings_window/wiring/connectivity_wiring.rs:36
 msgid "Connected through WAN"
 msgstr "已通过广域网连接"
 
-#: src/library/content_state.rs:142 src/settings_window/status_poll.rs:183
+#: src/library/content_state.rs:145 src/settings_window/status_poll.rs:183
 msgid "Connected through configured server"
 msgstr "已通过配置的服务器连接"
 
-#: src/library/content_state.rs:144 src/library/masonry/canvas/size_badge.rs:48
+#: src/library/content_state.rs:147 src/library/masonry/canvas/size_badge.rs:48
 #: src/library/sidebar.rs:37 src/tray_icon.rs:76
 msgid "Offline"
 msgstr "离线"
 
-#: src/library/content_state.rs:175
+#: src/library/content_state.rs:179
 msgid "queued asset"
 msgstr "队列中的资源"
 
-#: src/library/content_state.rs:176
+#: src/library/content_state.rs:180
 msgid "selected asset"
 msgstr "选中的资源"
 
-#: src/library/content_state.rs:217
+#: src/library/content_state.rs:221
 msgid "Fetching library data from the Immich server"
 msgstr "正在从 Immich 服务器获取媒体库数据"
 
-#: src/library/content_state.rs:367 src/library/masonry/canvas_helpers.rs:143
+#: src/library/content_state.rs:371 src/library/masonry/canvas_helpers.rs:143
 #: src/library/server_stats_dialog.rs:161
 msgid "Missing API Permissions"
 msgstr "缺少 API 权限"
 
-#: src/library/content_state.rs:368
+#: src/library/content_state.rs:372
 msgid ""
 "Your API key is missing permissions required for the Library view. Please "
 "ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
@@ -2554,51 +2580,51 @@ msgstr ""
 "您的 API 密钥缺少媒体库视图所需的权限。请确保密钥已启用 "
 "'asset.read'、'asset.view'、'asset.download' 和 'person.read'。"
 
-#: src/library/context_menu.rs:145
+#: src/library/context_menu.rs:152
 msgid "Copy Image"
 msgstr "复制图像"
 
-#: src/library/context_menu.rs:163 src/library/window_layout/bulk_bar.rs:74
+#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:74
 msgid "Export for Sharing…"
 msgstr "导出以供分享…"
 
-#: src/library/context_menu.rs:172
+#: src/library/context_menu.rs:179
 msgid "Open In"
 msgstr "在应用中打开"
 
-#: src/library/context_menu.rs:190 src/library/shortcuts_dialog.rs:274
+#: src/library/context_menu.rs:197 src/library/shortcuts_dialog.rs:274
 msgid "Slideshow"
 msgstr "幻灯片放映"
 
-#: src/library/context_menu.rs:197
+#: src/library/context_menu.rs:204
 msgid "Leave Fullscreen"
 msgstr "退出全屏"
 
-#: src/library/context_menu.rs:199
+#: src/library/context_menu.rs:206
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/library/context_menu.rs:247
+#: src/library/context_menu.rs:254
 msgid "Couldn't copy the photo"
 msgstr "无法复制照片"
 
-#: src/library/context_menu.rs:263
+#: src/library/context_menu.rs:270
 msgid "Image copied"
 msgstr "已复制图像"
 
-#: src/library/context_menu.rs:300
+#: src/library/context_menu.rs:307
 msgid "Could not decode the original image."
 msgstr "无法解码原始图像。"
 
-#: src/library/context_menu.rs:313
+#: src/library/context_menu.rs:320
 msgid "Couldn't open the file"
 msgstr "无法打开文件"
 
-#: src/library/context_menu.rs:345
+#: src/library/context_menu.rs:352
 msgid "Could not locate a cache directory."
 msgstr "无法定位缓存目录。"
 
-#: src/library/context_menu.rs:372 src/library/lightbox/details.rs:205
+#: src/library/context_menu.rs:379 src/library/lightbox/details.rs:205
 msgid "Details"
 msgstr "详细信息"
 
@@ -2684,7 +2710,7 @@ msgid "Photo Actions"
 msgstr "照片操作"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:365
+#: src/library/window_layout.rs:368
 msgid "Newest"
 msgstr "最新"
 
@@ -2710,11 +2736,11 @@ msgid "Oldest"
 msgstr "最旧"
 
 #: src/library/controls/sort.rs:68 src/library/saved_searches.rs:206
-#: src/library/window_layout.rs:366
+#: src/library/window_layout.rs:369
 msgid "Filename"
 msgstr "文件名"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:367
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:370
 msgid "File Type"
 msgstr "文件类型"
 
@@ -3006,9 +3032,9 @@ msgstr "较少"
 #: src/library/explore_view/calendar.rs:336
 #: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:367
 #: src/library/shared_links_view.rs:176
-#: src/library/source_header/enrichment.rs:283
-#: src/library/source_header/enrichment.rs:317
-#: src/library/source_header/enrichment.rs:376
+#: src/library/source_header/enrichment.rs:340
+#: src/library/source_header/enrichment.rs:374
+#: src/library/source_header/enrichment.rs:433
 msgid "More"
 msgstr "较多"
 
@@ -3227,7 +3253,7 @@ msgid "Shared by {owner}"
 msgstr "由 {owner} 共享"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:330 src/settings_window/behavior.rs:127
+#: src/library/window_layout.rs:333 src/settings_window/behavior.rs:127
 msgid "Notifications"
 msgstr "通知"
 
@@ -3366,7 +3392,7 @@ msgstr "大小"
 msgid "Location"
 msgstr "位置"
 
-#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:603
+#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:607
 msgid "Place"
 msgstr "地点"
 
@@ -3379,12 +3405,12 @@ msgstr "坐标"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:293
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:336
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} GB"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:298
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:341
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} MB"
@@ -3652,11 +3678,11 @@ msgstr "文件"
 msgid "Fullsize"
 msgstr "原始尺寸"
 
-#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:104
+#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:108
 msgid "Preview"
 msgstr "预览图"
 
-#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:103
+#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:107
 msgid "Thumbnail"
 msgstr "缩略图"
 
@@ -3741,19 +3767,19 @@ msgstr "筛选模式"
 msgid "Compare Side by Side"
 msgstr "并排对比"
 
-#: src/library/lightbox/interaction/rendering.rs:90
+#: src/library/lightbox/interaction/rendering.rs:96
 msgid "On Immich and locally"
 msgstr "在 Immich 及本地均有"
 
-#: src/library/lightbox/interaction/rendering.rs:91
+#: src/library/lightbox/interaction/rendering.rs:97
 msgid "Local only"
 msgstr "仅本地"
 
-#: src/library/lightbox/interaction/rendering.rs:92
+#: src/library/lightbox/interaction/rendering.rs:98
 msgid "On Immich only"
 msgstr "仅在 Immich"
 
-#: src/library/lightbox/interaction/rendering.rs:98
+#: src/library/lightbox/interaction/rendering.rs:104
 #, rust-format
 msgid "Created: {date}"
 msgstr "创建时间：{date}"
@@ -3771,7 +3797,7 @@ msgstr "无法播放"
 msgid "Playback failed"
 msgstr "播放失败"
 
-#: src/library/lightbox/live.rs:111 src/library/lightbox/video.rs:128
+#: src/library/lightbox/live.rs:111 src/library/lightbox/video.rs:140
 msgid "Not connected to the Immich server."
 msgstr "未连接到 Immich 服务器。"
 
@@ -4121,46 +4147,46 @@ msgid ""
 "Location services are unavailable ({err}). Check that they are turned on."
 msgstr "定位服务不可用（{err}）。请检查其是否已开启。"
 
-#: src/library/map/location_dialog.rs:128
+#: src/library/map/location_dialog.rs:132
 msgid "Choose"
 msgstr ""
 
-#: src/library/map/location_dialog.rs:161
-#: src/library/map/location_dialog.rs:170
+#: src/library/map/location_dialog.rs:165
+#: src/library/map/location_dialog.rs:174
 msgid "Set Location"
 msgstr "设置位置"
 
-#: src/library/map/location_dialog.rs:208
+#: src/library/map/location_dialog.rs:212
 msgid "Could Not Set Location"
 msgstr "无法设置位置"
 
-#: src/library/map/location_dialog.rs:249 src/library/map/search.rs:34
+#: src/library/map/location_dialog.rs:253 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "搜索地点"
 
-#: src/library/map/location_dialog.rs:340
+#: src/library/map/location_dialog.rs:344
 msgid "Looking up…"
 msgstr "正在查询…"
 
-#: src/library/map/location_dialog.rs:362
+#: src/library/map/location_dialog.rs:366
 msgid "No place name here"
 msgstr "此处无地名"
 
-#: src/library/map/location_dialog.rs:366
+#: src/library/map/location_dialog.rs:370
 msgid "Place name unavailable"
 msgstr "地名不可用"
 
-#: src/library/map/location_dialog.rs:581
+#: src/library/map/location_dialog.rs:585
 msgid "Latitude, Longitude"
 msgstr "纬度，经度"
 
-#: src/library/map/location_dialog.rs:585
+#: src/library/map/location_dialog.rs:589
 #, fuzzy
 msgid "Use current location"
 msgstr "设置位置"
 
-#: src/library/map/location_dialog.rs:591
+#: src/library/map/location_dialog.rs:595
 msgid "Paste coordinates"
 msgstr "粘贴坐标"
 
@@ -4484,9 +4510,68 @@ msgid "Workflows"
 msgstr "工作流"
 
 #: src/library/navigation.rs:220 src/library/sidebar/rows.rs:176
-#: src/library/window_layout.rs:335
+#: src/library/window_layout.rs:338
 msgid "Server Management"
 msgstr "服务器管理"
+
+#: src/library/offline_ui.rs:18
+msgid "Offline — showing cached library"
+msgstr ""
+
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:145
+#: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
+msgid "Retry"
+msgstr "重试"
+
+#: src/library/offline_ui.rs:85
+#, fuzzy
+msgid "Still unable to reach the Immich server"
+msgstr "无法访问 Immich 服务器"
+
+#: src/library/offline_ui.rs:141
+msgid "Offline Mode — showing cached library"
+msgstr ""
+
+#: src/library/offline_ui.rs:142
+#, fuzzy
+msgid "Go Online"
+msgstr "离线"
+
+#: src/library/offline_ui.rs:144
+msgid "Server unreachable — showing cached library"
+msgstr ""
+
+#: src/library/offline_ui.rs:193
+#, rust-format
+msgid "Removed offline copy of '{name}'"
+msgstr ""
+
+#: src/library/offline_ui.rs:200
+msgid "Connect to the server to make this album available offline"
+msgstr ""
+
+#: src/library/offline_ui.rs:207
+#, fuzzy, rust-format
+msgid "Downloading '{name}' for offline use…"
+msgstr "正在上传 {n} 个文件…"
+
+#: src/library/offline_ui.rs:222
+#, fuzzy, rust-format
+msgid "Downloading offline ({done}/{total})…"
+msgstr "正在上传 {done} / {total}"
+
+#: src/library/offline_ui.rs:225
+msgid "Downloading for offline use…"
+msgstr ""
+
+#: src/library/offline_ui.rs:226
+msgid "Available offline"
+msgstr ""
+
+#: src/library/offline_ui.rs:227
+#, fuzzy
+msgid "Offline sync incomplete"
+msgstr "同步完成"
 
 #: src/library/people_share_dialog.rs:60
 #, rust-format
@@ -4959,7 +5044,7 @@ msgid "Timeline"
 msgstr "时间线"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:312
+#: src/library/source_header/enrichment.rs:369
 msgid "Hidden"
 msgstr "隐藏"
 
@@ -5402,7 +5487,7 @@ msgid "Never expires"
 msgstr "永不过期"
 
 #: src/library/shared_links_view.rs:430 src/library/staging_view.rs:153
-#: src/library/window_layout.rs:418
+#: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "上传"
 
@@ -5627,7 +5712,7 @@ msgstr "打开设置"
 msgid "Toggle sidebar"
 msgstr "切换侧边栏"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:329
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:331
 msgid "Refresh"
 msgstr "刷新"
 
@@ -6011,7 +6096,7 @@ msgid "Show recent albums"
 msgstr "显示最近相册"
 
 #: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:92 src/tray_icon.rs:191
+#: src/settings_window/library.rs:96 src/tray_icon.rs:191
 msgid "Library"
 msgstr "媒体库"
 
@@ -6135,11 +6220,11 @@ msgstr "存储、状态与后台队列"
 msgid "Play Slideshow"
 msgstr "放映幻灯片"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:454
+#: src/library/source_header.rs:173 src/library/window_layout.rs:458
 msgid "Library data unavailable"
 msgstr "图库数据不可用"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:455
+#: src/library/source_header.rs:174 src/library/window_layout.rs:459
 msgid "Could not load library assets"
 msgstr "无法加载图库资源"
 
@@ -6184,35 +6269,35 @@ msgstr "返回地图"
 msgid "Full Grid"
 msgstr "完整网格"
 
-#: src/library/source_header/enrichment.rs:167
+#: src/library/source_header/enrichment.rs:198
 msgid "Show on Map"
 msgstr "在地图上显示"
 
-#: src/library/source_header/enrichment.rs:184
+#: src/library/source_header/enrichment.rs:241
 msgid "Share album"
 msgstr "共享相册"
 
-#: src/library/source_header/enrichment.rs:200
+#: src/library/source_header/enrichment.rs:257
 msgid "Download album"
 msgstr "下载相册"
 
-#: src/library/source_header/enrichment.rs:219
+#: src/library/source_header/enrichment.rs:276
 msgid "Create share link"
 msgstr "创建共享链接"
 
-#: src/library/source_header/enrichment.rs:239
+#: src/library/source_header/enrichment.rs:296
 msgid "Search in album"
 msgstr "在相册中搜索"
 
-#: src/library/source_header/enrichment.rs:334
+#: src/library/source_header/enrichment.rs:391
 msgid "Remove from favorites"
 msgstr "从收藏中移除"
 
-#: src/library/source_header/enrichment.rs:336
+#: src/library/source_header/enrichment.rs:393
 msgid "Add to favorites"
 msgstr "添加到收藏"
 
-#: src/library/source_header/enrichment.rs:355
+#: src/library/source_header/enrichment.rs:412
 #, rust-format
 msgid "In {path}"
 msgstr "位于 {path}"
@@ -6222,11 +6307,20 @@ msgid "Upload to album"
 msgstr "上传到相册"
 
 #: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
-#: src/library/window_layout.rs:427
+#: src/library/window_layout.rs:431
 msgid "Upload to library"
 msgstr "上传到图库"
 
-#: src/library/source_loading.rs:418
+#: src/library/source_loading.rs:248
+msgid "Search is unavailable while offline."
+msgstr ""
+
+#: src/library/source_loading.rs:273
+msgid ""
+"Not available offline. Open while online or make album available offline."
+msgstr ""
+
+#: src/library/source_loading.rs:512
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "无法加载图库资源：{err}"
@@ -6517,6 +6611,15 @@ msgstr "%Y年%-m月"
 msgid "This photo isn't in your Photos timeline"
 msgstr "此照片不在您的“照片”时间线中"
 
+#: src/library/timeline/scope.rs:169
+msgid "No cached timeline available offline"
+msgstr ""
+
+#: src/library/timeline/scope.rs:285
+#, fuzzy
+msgid "No cached photos for this month"
+msgstr "该区域没有照片"
+
 #: src/library/trash_view.rs:36
 msgid ""
 "Immich permanently deletes trashed items after its retention period (30 days "
@@ -6752,7 +6855,7 @@ msgstr "未安装 GStreamer GTK 4 视频接收组件 (gst-plugin-gtk4)。"
 msgid "Audio"
 msgstr "音频"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:135
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:139
 msgid "Off"
 msgstr "关闭"
 
@@ -6760,89 +6863,89 @@ msgstr "关闭"
 msgid "Subtitles"
 msgstr "字幕"
 
-#: src/library/window_layout.rs:108
+#: src/library/window_layout.rs:109
 msgid "Mimick Library"
 msgstr "Mimick 图库"
 
-#: src/library/window_layout.rs:281
+#: src/library/window_layout.rs:283
 msgid "Toggle sidebar (F9)"
 msgstr "切换侧边栏 (F9)"
 
-#: src/library/window_layout.rs:285
+#: src/library/window_layout.rs:287
 msgid "Back (Alt+Left)"
 msgstr "返回 (Alt+Left)"
 
-#: src/library/window_layout.rs:290
+#: src/library/window_layout.rs:292
 msgid "Menu"
 msgstr "菜单"
 
-#: src/library/window_layout.rs:298
+#: src/library/window_layout.rs:300
 msgid "Search (Ctrl+K)"
 msgstr "搜索 (Ctrl+K)"
 
-#: src/library/window_layout.rs:304
+#: src/library/window_layout.rs:306
 msgid "Select assets (Esc to exit)"
 msgstr "选择资源 (Esc 退出)"
 
-#: src/library/window_layout.rs:338 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:341 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "队列检查器"
 
-#: src/library/window_layout.rs:341 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:344 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:202
 msgid "Settings"
 msgstr "设置"
 
-#: src/library/window_layout.rs:342
+#: src/library/window_layout.rs:345
 msgid "Keyboard Shortcuts"
 msgstr "键盘快捷键"
 
-#: src/library/window_layout.rs:343 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:346 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "关于 Mimick"
 
-#: src/library/window_layout.rs:398
+#: src/library/window_layout.rs:402
 msgid "Remote"
 msgstr "远程"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:403
 msgid "Local"
 msgstr "本地"
 
-#: src/library/window_layout.rs:400
+#: src/library/window_layout.rs:404
 msgid "Unified"
 msgstr "统一"
 
-#: src/library/window_layout.rs:403
+#: src/library/window_layout.rs:407
 msgid "Asset source"
 msgstr "资源来源"
 
-#: src/library/window_layout.rs:420
+#: src/library/window_layout.rs:424
 msgid "Paste from Clipboard"
 msgstr "从剪贴板粘贴"
 
-#: src/library/window_layout.rs:428
+#: src/library/window_layout.rs:432
 msgid "More ways to upload"
 msgstr "更多上传方式"
 
-#: src/library/window_layout.rs:449
+#: src/library/window_layout.rs:453
 msgid "Nothing to show"
 msgstr "暂无内容"
 
-#: src/library/window_layout.rs:450
+#: src/library/window_layout.rs:454
 msgid "No assets match the current view"
 msgstr "没有与当前视图匹配的资源"
 
-#: src/library/window_layout.rs:506
+#: src/library/window_layout.rs:510
 msgid "Folder rules & upload location"
 msgstr ""
 
-#: src/library/window_layout.rs:512
+#: src/library/window_layout.rs:516
 #: src/settings_window/watch_folders/rules_dialog.rs:392
 msgid "Sync"
 msgstr "同步"
 
-#: src/library/window_layout.rs:518
+#: src/library/window_layout.rs:522
 msgid "Link"
 msgstr "关联"
 
@@ -7446,95 +7549,95 @@ msgstr "内部 URL 无效"
 msgid "Invalid External URL"
 msgstr "外部 URL 无效"
 
-#: src/settings_window/library.rs:67
+#: src/settings_window/library.rs:71
 msgid "Open Map Places in a Full Grid"
 msgstr "在完整网格中打开地图地点"
 
-#: src/settings_window/library.rs:68
+#: src/settings_window/library.rs:72
 msgid "Otherwise their photos open beside the map."
 msgstr "否则其照片将在地图旁打开。"
 
-#: src/settings_window/library.rs:76
+#: src/settings_window/library.rs:80
 msgid "Film Strip in Lightbox"
 msgstr "灯箱胶片条"
 
-#: src/settings_window/library.rs:77
+#: src/settings_window/library.rs:81
 msgid "Show thumbnails beneath the current photo."
 msgstr "在当前照片下方显示缩略图。"
 
-#: src/settings_window/library.rs:94
+#: src/settings_window/library.rs:98
 msgid "Open Originals in Lightbox"
 msgstr "在灯箱中打开原图"
 
-#: src/settings_window/library.rs:95
+#: src/settings_window/library.rs:99
 msgid "Slower to open."
 msgstr "打开速度较慢。"
 
-#: src/settings_window/library.rs:99
+#: src/settings_window/library.rs:103
 msgid "Thumbnail Quality"
 msgstr "缩略图质量"
 
-#: src/settings_window/library.rs:100
+#: src/settings_window/library.rs:104
 msgid "Sharper thumbnails use more memory."
 msgstr "更清晰的缩略图会占用更多内存。"
 
-#: src/settings_window/library.rs:102
+#: src/settings_window/library.rs:106
 msgid "Automatic"
 msgstr "自动"
 
-#: src/settings_window/library.rs:105
+#: src/settings_window/library.rs:109
 msgid "Full Size"
 msgstr "完整尺寸"
 
-#: src/settings_window/library.rs:110
+#: src/settings_window/library.rs:114
 msgid "Fit Thumbnails to Tiles"
 msgstr "使缩略图适应图块"
 
-#: src/settings_window/library.rs:112
+#: src/settings_window/library.rs:116
 msgid "Preview and Full Size thumbnails use far less memory."
 msgstr "预览图和完整尺寸缩略图所占用的内存要少得多。"
 
-#: src/settings_window/library.rs:128
+#: src/settings_window/library.rs:132
 msgid "Date Headings"
 msgstr "日期标题"
 
-#: src/settings_window/library.rs:130
+#: src/settings_window/library.rs:134
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr "在“照片”、相册和其他时间线中，照片之间显示的日期。"
 
-#: src/settings_window/library.rs:133
+#: src/settings_window/library.rs:137
 msgid "By Day"
 msgstr "按天"
 
-#: src/settings_window/library.rs:134
+#: src/settings_window/library.rs:138
 msgid "By Month"
 msgstr "按月"
 
-#: src/settings_window/library.rs:145
+#: src/settings_window/library.rs:149
 msgid "Grid Appearance"
 msgstr "网格外观"
 
-#: src/settings_window/library.rs:147
+#: src/settings_window/library.rs:151
 msgid "Border Width"
 msgstr "边框宽度"
 
-#: src/settings_window/library.rs:148
+#: src/settings_window/library.rs:152
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "照片之间的间距（以像素为单位）。0 表示无间距。"
 
-#: src/settings_window/library.rs:154
+#: src/settings_window/library.rs:158
 msgid "Border Color"
 msgstr "边框颜色"
 
-#: src/settings_window/library.rs:169
+#: src/settings_window/library.rs:173
 msgid "RAW Files"
 msgstr "RAW 文件"
 
-#: src/settings_window/library.rs:171
+#: src/settings_window/library.rs:175
 msgid "Full RAW Decoding"
 msgstr "完整 RAW 解码"
 
-#: src/settings_window/library.rs:173
+#: src/settings_window/library.rs:177
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -7542,62 +7645,76 @@ msgstr ""
 "使用传感器数据而非内嵌预览图，还原相机记录的全部色彩。速度较慢且占用更多内"
 "存。"
 
-#: src/settings_window/library.rs:178
+#: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
 msgstr "保留已解码的 RAW 文件"
 
-#: src/settings_window/library.rs:179
+#: src/settings_window/library.rs:183
 msgid "Reopen instantly, using disk space."
 msgstr "可即时重新打开，但会占用磁盘空间。"
 
-#: src/settings_window/library.rs:199
+#: src/settings_window/library.rs:205
 msgid "Cache Files on Disk"
 msgstr "在磁盘上缓存文件"
 
-#: src/settings_window/library.rs:201
+#: src/settings_window/library.rs:207
 msgid ""
 "Save thumbnails, previews, and local metadata. Turn off to load directly "
 "from the server."
 msgstr "保存缩略图、预览图和本地元数据。关闭后将直接从服务器加载。"
 
-#: src/settings_window/library.rs:206
+#: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
 msgstr "缓存上限 (MB)"
 
-#: src/settings_window/library.rs:207
+#: src/settings_window/library.rs:213
 msgid "Trimmed when Mimick starts."
 msgstr "将在 Mimick 启动时清理缩减。"
 
-#: src/settings_window/library.rs:214
+#: src/settings_window/library.rs:220
 msgid "Memory Limit (MB)"
 msgstr "内存上限 (MB)"
 
-#: src/settings_window/library.rs:215
+#: src/settings_window/library.rs:221
 msgid "At most half your RAM."
 msgstr "最多为您物理内存的一半。"
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:252
 msgid "Clear Cache"
 msgstr "清除缓存"
 
-#: src/settings_window/library.rs:245
-msgid "Free the space now. Thumbnails reload as you browse."
-msgstr "立即释放空间。缩略图将在您浏览时重新加载。"
+#: src/settings_window/library.rs:254
+msgid "Free cached thumbnails and metadata. Offline albums are kept."
+msgstr ""
 
-#: src/settings_window/library.rs:258
+#: src/settings_window/library.rs:270
+#, fuzzy
+msgid "Offline Albums"
+msgstr "置顶相册"
+
+#: src/settings_window/library.rs:271 src/settings_window/library.rs:307
+msgid "No offline albums saved"
+msgstr ""
+
+#: src/settings_window/library.rs:283
 msgid "Download Folder"
 msgstr "下载文件夹"
 
-#: src/settings_window/library.rs:259 src/settings_window/library.rs:268
+#: src/settings_window/library.rs:284 src/settings_window/library.rs:293
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "每次询问"
 
-#: src/settings_window/library.rs:263
+#: src/settings_window/library.rs:288
 msgid "Change…"
 msgstr "更改…"
 
-#: src/settings_window/library.rs:282
+#: src/settings_window/library.rs:314
+#, fuzzy, rust-format
+msgid "Using {used} across {albums}"
+msgstr "已使用 {used}，共 {limit}"
+
+#: src/settings_window/library.rs:325
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "已使用 {used}，共 {limit}"
@@ -7695,10 +7812,6 @@ msgstr "无失败项"
 #: src/settings_window/queue_inspector.rs:234
 msgid "The retry queue is currently empty."
 msgstr "重试队列当前为空。"
-
-#: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
-msgid "Retry"
-msgstr "重试"
 
 #: src/settings_window/queue_inspector.rs:258
 msgid "Retrying…"
@@ -8108,7 +8221,23 @@ msgstr "添加文件夹…"
 msgid "Select Watch Folder"
 msgstr "选择监控文件夹"
 
-#: src/settings_window/wiring/library_wiring.rs:88
+#: src/settings_window/wiring/library_wiring.rs:83
+#, fuzzy
+msgid "Clear Offline Albums?"
+msgstr "在相册中搜索"
+
+#: src/settings_window/wiring/library_wiring.rs:85
+msgid ""
+"Removes all locally saved offline album copies from cache storage. Your "
+"photos on Immich are not affected."
+msgstr ""
+
+#: src/settings_window/wiring/library_wiring.rs:105
+#, fuzzy
+msgid "Could Not Clear Offline Albums"
+msgstr "无法创建相册"
+
+#: src/settings_window/wiring/library_wiring.rs:147
 msgid "Could Not Clear Cache"
 msgstr "无法清除缓存"
 
@@ -8274,6 +8403,9 @@ msgstr "设置 - 服务器连接与监控文件夹"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "带有同步健康状况仪表盘的状态页面"
+
+#~ msgid "Free the space now. Thumbnails reload as you browse."
+#~ msgstr "立即释放空间。缩略图将在您浏览时重新加载。"
 
 #~ msgid "Copy"
 #~ msgstr "复制"

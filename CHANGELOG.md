@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added **Offline Mode** (`#386`) (automatic fallback when the server is unreachable plus a manual **Offline Mode** toggle in the main menu with an offline banner) backed by an on-disk metadata cache for Albums, Photos, Favorites, Archive, and Lightbox details/EXIF, disabling search and server-mutating actions while offline.
+- Added per-album **Make Available Offline** / **Remove Offline Copy** (owned and shared albums, in both album menus and album headers) with background full-quality media + settings-matched thumbnail downloads under cache storage, protected from normal **Clear Cache** and LRU pruning with a separate **Offline Albums → Clear** control in **Settings → Storage**.
 - Added automatic upload location tagging (`#88`): a global **Auto-tag Upload Location** toggle in **Settings → Uploads** (disabled by default) for tagging manual uploads with the device's current location via the XDG Location portal, plus per-folder / linked-album **Upload Location** overrides (**Disabled** by default, **Current Device Location**, or **Specific Location** chosen via the full searchable map picker even when Library View is disabled) with an **Overwrite Existing Location** switch (off by default to preserve existing GPS).
 - Added **Edit Tags…** to the selection bar's **More actions** menu, with Immich `v4.0.0` `POST /api/tags/assets/search` tri-state pre-checking (`All` / `Some` / `None`) and `PUT`/`DELETE /api/tags/assets` bulk apply (plus Add/Remove fallback on `v3.x`).
 - Added **Set Rating…** to the selection bar's **More actions** menu to rate or clear ratings across selected owned photos (`PATCH`/`PUT /api/assets`).

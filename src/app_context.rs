@@ -14,6 +14,7 @@ use crate::config::{Config, ConfigData, DateHeadings, WatchPathEntry};
 use crate::library::state::LibraryState;
 use crate::library::thumbnail_cache::ThumbnailCache;
 use crate::monitor::MonitorHandle;
+use crate::offline_cache::OfflineManager;
 use crate::queue_manager::QueueManager;
 use crate::state_manager::AppState;
 use crate::sync_index::ShardedSyncIndex;
@@ -180,4 +181,6 @@ pub struct AppContext {
     pub pending_deletions: Arc<PendingDeletions>,
     /// Cached device location provider for automatic upload geotagging.
     pub location_provider: Arc<LocationProvider>,
+    /// Offline mode state and pinned offline albums manager.
+    pub offline: Arc<OfflineManager>,
 }

@@ -121,6 +121,18 @@ impl Lightbox {
         if info.is_local() {
             return Err(gettext("The video file is no longer on disk."));
         }
+        if let Some(offline_video) = self
+            .ui
+            .ctx
+            .offline
+            .pinned_video_path(&info.asset_id, &info.filename)
+        {
+            return Ok(VideoSource {
+                uri: gtk::gio::File::for_path(&offline_video).uri().to_string(),
+                headers: Vec::new(),
+                fallback_uri: None,
+            });
+        }
         let api = &self.ui.ctx.api_client;
         let (uri, headers) = api
             .video_playback_source(&info.asset_id)

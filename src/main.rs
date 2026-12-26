@@ -40,6 +40,7 @@ mod logging;
 mod media_kinds;
 mod monitor;
 mod notifications;
+mod offline_cache;
 mod profile;
 mod queue_manager;
 mod remote_sync;
@@ -320,6 +321,7 @@ fn build_app_context(
         reconcile_locks: Arc::new(app_context::ReconcileLocks::default()),
         pending_deletions: Arc::new(app_context::PendingDeletions::default()),
         location_provider: Arc::new(upload_location::LocationProvider::new()),
+        offline: Arc::new(offline_cache::OfflineManager::new()),
     })
 }
 

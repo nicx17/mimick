@@ -175,6 +175,14 @@ fn tile_actions_follow_album_owner() {
         Some(SHARED_ALBUM_ACTIONS[1..].to_vec())
     );
     assert_eq!(tile_actions(&items[0], "", true), None);
+    assert_eq!(
+        tile_actions_for_state(&items[0], "me", true, true, false),
+        None
+    );
+    assert_eq!(
+        tile_actions_for_state(&items[0], "me", true, true, true),
+        Some(vec![("Remove Offline Copy", AlbumAction::ToggleOffline)])
+    );
 }
 
 #[test]

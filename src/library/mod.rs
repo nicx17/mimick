@@ -91,6 +91,7 @@ mod memories;
 mod memories_view;
 mod nav_history;
 mod navigation;
+mod offline_ui;
 mod people_share_dialog;
 mod people_view;
 mod person_merge_dialog;
@@ -325,6 +326,7 @@ fn connect_window_controls(ui: &Rc<LibraryWindowUi>) {
     connect_search_view(ui.clone());
     connect_lightweight_filters(ui.clone());
     connect_drop_target(ui.clone());
+    offline_ui::connect(ui);
 }
 
 /// Closing the library frees its memory; as the last window with background sync off, it
@@ -426,6 +428,7 @@ fn run_album_action(
 ) {
     match action {
         albums_view::AlbumAction::TogglePin => album_edit::toggle_pin(ui, &album),
+        albums_view::AlbumAction::ToggleOffline => offline_ui::toggle_album_offline(ui, album),
         albums_view::AlbumAction::Share => album_share_dialog::present(ui.clone(), album),
         albums_view::AlbumAction::Rename => album_edit::rename(ui, &album),
         albums_view::AlbumAction::EditDescription => album_edit::edit_description(ui, &album),
@@ -478,31 +481,44 @@ fn spawn_server_ping_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
             return glib::ControlFlow::Break;
         };
         glib::MainContext::default().spawn_local(async move {
-            let _ = ui_for_tick.ctx.api_client.check_connection().await;
-            let route = ui_for_tick.ctx.api_client.active_route_label().await;
-
-            // If we are online but missing stats (e.g. from an initial network failure), re-fetch them.
-            if route.is_some() {
-                let missing_stats = {
-                    let state = ui_for_tick.ctx.library_state.lock();
-                    state.status.stats.is_none() || state.status.about.is_none()
-                };
-                if missing_stats {
-                    let api = &ui_for_tick.ctx.api_client;
-                    let (stats, about) =
-                        tokio::join!(api.fetch_server_stats(), api.fetch_server_about());
-                    let (stats, about) = (stats.ok(), about.ok());
-                    if stats.is_some() || about.is_some() {
-                        let mut state = ui_for_tick.ctx.library_state.lock();
-                        state.set_status(stats, about);
-                    }
-                }
-            }
-
-            update_footer(&ui_for_tick, route);
+            poll_server_connection(&ui_for_tick).await;
         });
         glib::ControlFlow::Continue
     })
+}
+
+async fn poll_server_connection(ui: &Rc<LibraryWindowUi>) {
+    if ui.ctx.offline.is_manual_offline() {
+        update_footer(ui, None);
+        return;
+    }
+    let was_offline = ui.ctx.offline.is_offline();
+    let connected = ui.ctx.api_client.check_connection().await;
+    ui.ctx.offline.set_auto_offline(!connected);
+    let route = ui.ctx.api_client.active_route_label().await;
+    if was_offline && connected {
+        offline_ui::on_reconnected(ui);
+    } else if route.is_some() {
+        refetch_missing_stats(ui).await;
+    }
+    update_footer(ui, route);
+}
+
+async fn refetch_missing_stats(ui: &LibraryWindowUi) {
+    let missing_stats = {
+        let state = ui.ctx.library_state.lock();
+        state.status.stats.is_none() || state.status.about.is_none()
+    };
+    if !missing_stats {
+        return;
+    }
+    let api = &ui.ctx.api_client;
+    let (stats, about) = tokio::join!(api.fetch_server_stats(), api.fetch_server_about());
+    let (stats, about) = (stats.ok(), about.ok());
+    if stats.is_some() || about.is_some() {
+        let mut state = ui.ctx.library_state.lock();
+        state.set_status(stats, about);
+    }
 }
 
 /// Start a quick periodic polling loop updating the transfer progress bar UI.
@@ -526,27 +542,36 @@ fn spawn_transfer_poll_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
 fn fetch_current_user(ui: Rc<LibraryWindowUi>) {
     glib::MainContext::default().spawn_local(async move {
         if let Ok(account) = ui.ctx.api_client.fetch_account().await {
+            crate::offline_cache::metadata::save_current_user_id(&account.id);
             *ui.ctx.current_user_id.lock() = Some(account.id);
             admin::set_enabled(&ui, account.is_admin);
+            if !ui.ctx.offline.is_offline() {
+                ui.ctx.offline.trigger_background_refresh(ui.ctx.clone());
+            }
         } else {
             ensure_current_user_id(&ui.ctx).await;
         }
     });
 }
 
-/// The API key's user id, fetched and cached on first use.
+/// The API key's user id, fetched and cached on first use (falls back to disk offline).
 async fn ensure_current_user_id(ctx: &AppContext) -> Option<String> {
     if let Some(id) = ctx.current_user_id.lock().clone() {
         return Some(id);
     }
     match ctx.api_client.fetch_current_user_id().await {
         Ok(id) => {
+            crate::offline_cache::metadata::save_current_user_id(&id);
             *ctx.current_user_id.lock() = Some(id.clone());
             Some(id)
         }
         Err(err) => {
             log::warn!("Could not fetch current user id: {}", err);
-            None
+            let cached = crate::offline_cache::metadata::load_current_user_id().await;
+            if let Some(id) = cached.clone() {
+                *ctx.current_user_id.lock() = Some(id);
+            }
+            cached
         }
     }
 }

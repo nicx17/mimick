@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 23:51+0530\n"
+"POT-Creation-Date: 2026-12-27 00:20+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: French\n"
@@ -58,7 +58,7 @@ msgstr ""
 "Le serveur a répondu avec le code HTTP {status}. Vérifiez les journaux du "
 "serveur et réessayez après avoir confirmé la configuration actuelle."
 
-#: src/api_client/errors.rs:48 src/api_client/upload.rs:444
+#: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich a rejeté la clé d’API"
 
@@ -81,7 +81,7 @@ msgstr ""
 "Actualisez la liste des albums ou choisissez un autre album avant de "
 "réessayer."
 
-#: src/api_client/errors.rs:64 src/api_client/upload.rs:434
+#: src/api_client/errors.rs:64 src/api_client/upload.rs:443
 msgid "Immich rejected a file as too large"
 msgstr "Immich a rejeté un fichier jugé trop volumineux"
 
@@ -105,7 +105,7 @@ msgstr ""
 "Attendez un instant et réessayez. Si cela se produit fréquemment, réduisez "
 "le nombre d’envois simultanés ou vérifiez les limites du proxy inverse."
 
-#: src/api_client/errors.rs:76 src/api_client/upload.rs:453
+#: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich est temporairement indisponible"
 
@@ -128,7 +128,7 @@ msgstr "Immich n’a pas pu accepter {subject}"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:303
+#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:360
 msgid "Unnamed"
 msgstr "Sans nom"
 
@@ -184,7 +184,7 @@ msgid "Check network quality and server responsiveness, then retry."
 msgstr ""
 "Vérifiez la qualité du réseau et la réactivité du serveur, puis réessayez."
 
-#: src/api_client/errors.rs:133 src/api_client/mod.rs:483
+#: src/api_client/errors.rs:133 src/api_client/mod.rs:503
 msgid "Could not reach the Immich server"
 msgstr "Impossible de joindre le serveur Immich"
 
@@ -249,7 +249,12 @@ msgstr ""
 msgid "The server version request failed before completion"
 msgstr "La requête de version du serveur a échoué avant de se terminer"
 
-#: src/api_client/mod.rs:589
+#: src/api_client/mod.rs:611
+#, fuzzy
+msgid "Offline Mode is enabled"
+msgstr "Hors ligne uniquement"
+
+#: src/api_client/mod.rs:615
 msgid "No active connection"
 msgstr "Aucune connexion active"
 
@@ -272,15 +277,15 @@ msgstr ""
 msgid "Invalid month {month}"
 msgstr "Mois non valide : {month}"
 
-#: src/api_client/upload.rs:296
+#: src/api_client/upload.rs:303
 msgid "A queued file is no longer available"
 msgstr "Un fichier en file d’attente n’est plus disponible"
 
-#: src/api_client/upload.rs:298
+#: src/api_client/upload.rs:305
 msgid "Mimick could not read a queued file"
 msgstr "Mimick n’a pas pu lire un fichier en file d’attente"
 
-#: src/api_client/upload.rs:301
+#: src/api_client/upload.rs:308
 msgid ""
 "Check that the watched folder still exists and that the file was not moved "
 "or deleted before upload."
@@ -288,7 +293,7 @@ msgstr ""
 "Vérifiez que le dossier surveillé existe toujours et que le fichier n’a pas "
 "été déplacé ou supprimé avant le téléversement."
 
-#: src/api_client/upload.rs:303
+#: src/api_client/upload.rs:310
 msgid ""
 "Verify folder permissions and make sure the file is still accessible to the "
 "app."
@@ -296,22 +301,22 @@ msgstr ""
 "Vérifiez les permissions du dossier et assurez-vous que le fichier est "
 "toujours accessible par l’application."
 
-#: src/api_client/upload.rs:318
+#: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick n’a pas pu ouvrir un fichier en file d’attente"
 
-#: src/api_client/upload.rs:319
+#: src/api_client/upload.rs:326
 msgid ""
 "The file may be locked, deleted, or outside the app's allowed folder access."
 msgstr ""
 "Le fichier est peut-être verrouillé, supprimé ou situé hors des dossiers "
 "autorisés pour l’application."
 
-#: src/api_client/upload.rs:333
+#: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "Aucune connexion active au serveur"
 
-#: src/api_client/upload.rs:334
+#: src/api_client/upload.rs:341
 msgid ""
 "Test the server connection in Settings and confirm at least one Immich URL "
 "is reachable."
@@ -319,7 +324,7 @@ msgstr ""
 "Testez la connexion au serveur dans les Paramètres et confirmez qu’au moins "
 "une URL Immich est joignable."
 
-#: src/api_client/upload.rs:436
+#: src/api_client/upload.rs:445
 msgid ""
 "Reduce the file size, raise the server's upload limits, or use a folder rule "
 "to skip oversized files."
@@ -328,7 +333,7 @@ msgstr ""
 "serveur ou utilisez une règle de dossier pour ignorer les fichiers trop "
 "volumineux."
 
-#: src/api_client/upload.rs:455
+#: src/api_client/upload.rs:464
 msgid ""
 "Wait a moment and retry. If it keeps happening, check the server logs and "
 "reverse proxy."
@@ -455,7 +460,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:333
+#: src/library/account.rs:35 src/library/window_layout.rs:336
 msgid "Account"
 msgstr "Compte"
 
@@ -473,11 +478,12 @@ msgstr ""
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:156 src/library/people_view/bulk.rs:371
+#: src/library/map/location_dialog.rs:160 src/library/people_view/bulk.rs:371
 #: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
 #: src/library/tags_view.rs:368 src/library/trash_view.rs:263
 #: src/settings_window/connectivity.rs:334
 #: src/settings_window/watch_folders/rules_dialog.rs:132
+#: src/settings_window/wiring/library_wiring.rs:88
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -630,7 +636,7 @@ msgstr ""
 "{secret}"
 
 #: src/library/account/keys.rs:152 src/library/admin.rs:217
-#: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
+#: src/library/content_state.rs:374 src/library/server_stats_dialog.rs:27
 #: src/library/shortcuts_dialog.rs:189
 msgid "Close"
 msgstr "Fermer"
@@ -710,8 +716,8 @@ msgstr ""
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:311 src/library/context_menu.rs:377
-#: src/library/context_menu.rs:392 src/library/masonry/canvas_helpers.rs:146
+#: src/library/account/keys.rs:311 src/library/context_menu.rs:384
+#: src/library/context_menu.rs:399 src/library/masonry/canvas_helpers.rs:146
 #: src/settings_window/mod.rs:66
 msgid "OK"
 msgstr "OK"
@@ -1096,7 +1102,7 @@ msgstr "{err} — nécessite l'autorisation « {permission} »."
 
 #: src/library/admin/integrity_dialog.rs:16 src/library/admin/overview.rs:75
 #: src/library/admin/queues.rs:79 src/library/album_activity/feed.rs:260
-#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
+#: src/library/content_state.rs:217 src/library/server_stats_dialog.rs:42
 msgid "Loading…"
 msgstr "Chargement…"
 
@@ -1138,7 +1144,7 @@ msgid "Storage by User"
 msgstr "Stockage par utilisateur"
 
 #: src/library/admin/overview.rs:163 src/library/admin/overview.rs:182
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:197
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
 msgid "Storage"
 msgstr "Stockage"
 
@@ -1413,7 +1419,9 @@ msgstr "Supprime les tâches en attente de cette file."
 
 #: src/library/admin/queues.rs:320 src/library/lightbox/rating.rs:28
 #: src/library/search_filters/choices.rs:164 src/library/search_view.rs:177
-#: src/settings_window/library.rs:239 src/settings_window/queue_inspector.rs:43
+#: src/settings_window/library.rs:248 src/settings_window/library.rs:265
+#: src/settings_window/queue_inspector.rs:43
+#: src/settings_window/wiring/library_wiring.rs:89
 msgid "Clear"
 msgstr "Effacer"
 
@@ -1677,13 +1685,13 @@ msgstr "Album épinglé"
 msgid "Album unpinned"
 msgstr "Album désépinglé"
 
-#: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:29
+#: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:34
 #: src/library/people_view.rs:383 src/library/saved_searches.rs:77
 #: src/library/tags_view.rs:227
 msgid "Rename…"
 msgstr "Renommer…"
 
-#: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:31
+#: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:36
 #: src/library/window_layout/bulk_bar.rs:251
 msgid "Edit Description…"
 msgstr "Modifier la description…"
@@ -1696,16 +1704,16 @@ msgstr "Options…"
 msgid "Stack RAW+JPEG Pairs…"
 msgstr "Empiler les paires RAW+JPEG…"
 
-#: src/library/album_edit.rs:86 src/library/albums_view/menu.rs:35
+#: src/library/album_edit.rs:86 src/library/albums_view/menu.rs:40
 msgid "Delete Album…"
 msgstr "Supprimer l’album…"
 
-#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:184
+#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:195
 msgid "Unpin Album"
 msgstr "Désépingler l'album"
 
-#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:185
-#: src/library/albums_view/menu.rs:26 src/library/albums_view/menu.rs:39
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:196
+#: src/library/albums_view/menu.rs:27 src/library/albums_view/menu.rs:44
 msgid "Pin Album"
 msgstr "Épingler l'album"
 
@@ -1740,11 +1748,11 @@ msgstr "Dossier associé"
 msgid "Unlink"
 msgstr "Dissocier"
 
-#: src/library/album_link.rs:53 src/library/window_layout.rs:497
+#: src/library/album_link.rs:53 src/library/window_layout.rs:501
 msgid "No local folder linked"
 msgstr "Aucun dossier local associé"
 
-#: src/library/album_link.rs:55 src/library/window_layout.rs:499
+#: src/library/album_link.rs:55 src/library/window_layout.rs:503
 msgid "Drop files in the linked folder to sync this album"
 msgstr ""
 "Déposez des fichiers dans le dossier associé pour synchroniser cet album"
@@ -1898,7 +1906,7 @@ msgstr "Impossible de créer l’album"
 msgid "Immich didn't return the new album."
 msgstr "Immich n’a pas renvoyé le nouvel album."
 
-#: src/library/album_picker.rs:260 src/library/albums_view.rs:189
+#: src/library/album_picker.rs:260 src/library/albums_view.rs:190
 msgid "Filter albums"
 msgstr "Filtrer les albums"
 
@@ -2011,7 +2019,7 @@ msgid_plural "{n} album items"
 msgstr[0] "{n} élément de l’album"
 msgstr[1] "{n} éléments de l’album"
 
-#: src/library/album_wiring.rs:27 src/library/albums_view.rs:185
+#: src/library/album_wiring.rs:27 src/library/albums_view.rs:186
 msgid "Create album"
 msgstr "Créer un album"
 
@@ -2019,47 +2027,47 @@ msgstr "Créer un album"
 msgid "Choose a name for the new album."
 msgstr "Choisissez un nom pour le nouvel album."
 
-#: src/library/album_wiring.rs:92 src/library/source_loading.rs:97
+#: src/library/album_wiring.rs:94 src/library/source_loading.rs:94
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr "Impossible de charger les albums : {err}"
 
-#: src/library/albums_view.rs:379
+#: src/library/albums_view.rs:388
 msgid "Shared by you"
 msgstr "Partagés par vous"
 
-#: src/library/albums_view.rs:381
+#: src/library/albums_view.rs:390
 msgid "Your albums"
 msgstr "Vos albums"
 
-#: src/library/albums_view.rs:384
+#: src/library/albums_view.rs:393
 msgid "Recent"
 msgstr "Récents"
 
-#: src/library/albums_view.rs:386 src/library/albums_view/list.rs:155
+#: src/library/albums_view.rs:395 src/library/albums_view/list.rs:166
 msgid "Shared with you"
 msgstr "Partagés avec vous"
 
-#: src/library/albums_view.rs:418
+#: src/library/albums_view.rs:427 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} album"
 msgstr[1] "{n} albums"
 
-#: src/library/albums_view.rs:452
+#: src/library/albums_view.rs:461
 msgid "Couldn't Tell Which Albums Are Yours"
 msgstr "Impossible de déterminer quels albums vous appartiennent"
 
-#: src/library/albums_view.rs:453
+#: src/library/albums_view.rs:462
 msgid "Your API key needs the 'user.read' permission."
 msgstr "Votre clé d’API nécessite l’autorisation « user.read »."
 
-#: src/library/albums_view.rs:457
+#: src/library/albums_view.rs:466
 msgid "No Shared Albums"
 msgstr "Aucun album partagé"
 
-#: src/library/albums_view.rs:458
+#: src/library/albums_view.rs:467
 msgid "Share one of your albums, or ask someone to share one with you."
 msgstr ""
 "Partagez l’un de vos albums ou demandez à quelqu’un d’en partager un avec "
@@ -2091,19 +2099,19 @@ msgstr "Tout réduire"
 msgid "Grid view"
 msgstr "Vue grille"
 
-#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:144
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:155
 msgid "Owned"
 msgstr "Personnels"
 
-#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:142
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:153
 msgid "Shared"
 msgstr "Partagés"
 
-#: src/library/albums_view/list.rs:121 src/library/albums_view/tile.rs:35
+#: src/library/albums_view/list.rs:132 src/library/albums_view/tile.rs:62
 msgid "Pinned"
 msgstr "Épinglé"
 
-#: src/library/albums_view/list.rs:128 src/library/albums_view/tile.rs:74
+#: src/library/albums_view/list.rs:139 src/library/albums_view/tile.rs:96
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
@@ -2111,25 +2119,37 @@ msgid_plural "{n} items"
 msgstr[0] "{n} élément"
 msgstr[1] "{n} éléments"
 
-#: src/library/albums_view/menu.rs:27 src/library/people_view.rs:412
+#: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
+#: src/library/albums_view/menu.rs:140
+#: src/library/source_header/enrichment.rs:221
+msgid "Make Available Offline"
+msgstr ""
+
+#: src/library/albums_view/menu.rs:32 src/library/people_view.rs:412
 #: src/library/people_view/bulk.rs:69
 msgid "Share…"
 msgstr "Partager…"
 
-#: src/library/albums_view/menu.rs:28 src/library/context_menu/manage.rs:60
+#: src/library/albums_view/menu.rs:33 src/library/context_menu/manage.rs:60
 msgid "Create Share Link…"
 msgstr "Créer un lien de partage…"
 
-#: src/library/albums_view/menu.rs:34 src/library/albums_view/menu.rs:40
-#: src/library/context_menu.rs:154 src/library/shared_links_view.rs:431
+#: src/library/albums_view/menu.rs:39 src/library/albums_view/menu.rs:49
+#: src/library/context_menu.rs:161 src/library/shared_links_view.rs:431
 #: src/library/shortcuts_dialog.rs:139
 msgid "Download"
 msgstr "Télécharger"
 
-#: src/library/albums_view/menu.rs:41
-#: src/library/source_header/enrichment.rs:277
+#: src/library/albums_view/menu.rs:50
+#: src/library/source_header/enrichment.rs:334
 msgid "Leave Album…"
 msgstr "Quitter l’album…"
+
+#: src/library/albums_view/menu.rs:77 src/library/albums_view/menu.rs:139
+#: src/library/source_header/enrichment.rs:219
+#, fuzzy
+msgid "Remove Offline Copy"
+msgstr "Hors ligne uniquement"
 
 #: src/library/albums_view/stats.rs:40
 #, rust-format
@@ -2200,7 +2220,7 @@ msgstr "Modifier les informations"
 msgid "Could Not Save Info"
 msgstr "Impossible d'enregistrer les informations"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:210
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:214
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich a rejeté la mise à jour : {err}"
@@ -2635,43 +2655,49 @@ msgstr "Immich {version}"
 msgid "Version unavailable"
 msgstr "Version indisponible"
 
-#: src/library/content_state.rs:140 src/settings_window/status_poll.rs:181
+#: src/library/content_state.rs:138 src/library/window_layout.rs:332
+#: src/offline_cache/mod.rs:113
+#, fuzzy
+msgid "Offline Mode"
+msgstr "Hors ligne uniquement"
+
+#: src/library/content_state.rs:143 src/settings_window/status_poll.rs:181
 #: src/settings_window/wiring/connectivity_wiring.rs:34
 msgid "Connected through LAN"
 msgstr "Connecté via le LAN"
 
-#: src/library/content_state.rs:141 src/settings_window/status_poll.rs:182
+#: src/library/content_state.rs:144 src/settings_window/status_poll.rs:182
 #: src/settings_window/wiring/connectivity_wiring.rs:36
 msgid "Connected through WAN"
 msgstr "Connecté via le WAN"
 
-#: src/library/content_state.rs:142 src/settings_window/status_poll.rs:183
+#: src/library/content_state.rs:145 src/settings_window/status_poll.rs:183
 msgid "Connected through configured server"
 msgstr "Connecté via le serveur configuré"
 
-#: src/library/content_state.rs:144 src/library/masonry/canvas/size_badge.rs:48
+#: src/library/content_state.rs:147 src/library/masonry/canvas/size_badge.rs:48
 #: src/library/sidebar.rs:37 src/tray_icon.rs:76
 msgid "Offline"
 msgstr "Hors ligne"
 
-#: src/library/content_state.rs:175
+#: src/library/content_state.rs:179
 msgid "queued asset"
 msgstr "élément en file d'attente"
 
-#: src/library/content_state.rs:176
+#: src/library/content_state.rs:180
 msgid "selected asset"
 msgstr "élément sélectionné"
 
-#: src/library/content_state.rs:217
+#: src/library/content_state.rs:221
 msgid "Fetching library data from the Immich server"
 msgstr "Récupération des données de la bibliothèque depuis le serveur Immich"
 
-#: src/library/content_state.rs:367 src/library/masonry/canvas_helpers.rs:143
+#: src/library/content_state.rs:371 src/library/masonry/canvas_helpers.rs:143
 #: src/library/server_stats_dialog.rs:161
 msgid "Missing API Permissions"
 msgstr "Permissions d'API manquantes"
 
-#: src/library/content_state.rs:368
+#: src/library/content_state.rs:372
 msgid ""
 "Your API key is missing permissions required for the Library view. Please "
 "ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
@@ -2681,51 +2707,51 @@ msgstr ""
 "Bibliothèque. Veuillez vérifier que la clé a activé « asset.read », "
 "« asset.view », « asset.download » et « person.read »."
 
-#: src/library/context_menu.rs:145
+#: src/library/context_menu.rs:152
 msgid "Copy Image"
 msgstr "Copier l’image"
 
-#: src/library/context_menu.rs:163 src/library/window_layout/bulk_bar.rs:74
+#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:74
 msgid "Export for Sharing…"
 msgstr "Exporter pour le partage…"
 
-#: src/library/context_menu.rs:172
+#: src/library/context_menu.rs:179
 msgid "Open In"
 msgstr "Ouvrir dans"
 
-#: src/library/context_menu.rs:190 src/library/shortcuts_dialog.rs:274
+#: src/library/context_menu.rs:197 src/library/shortcuts_dialog.rs:274
 msgid "Slideshow"
 msgstr "Diaporama"
 
-#: src/library/context_menu.rs:197
+#: src/library/context_menu.rs:204
 msgid "Leave Fullscreen"
 msgstr "Quitter le plein écran"
 
-#: src/library/context_menu.rs:199
+#: src/library/context_menu.rs:206
 msgid "Fullscreen"
 msgstr "Plein écran"
 
-#: src/library/context_menu.rs:247
+#: src/library/context_menu.rs:254
 msgid "Couldn't copy the photo"
 msgstr "Impossible de copier la photo"
 
-#: src/library/context_menu.rs:263
+#: src/library/context_menu.rs:270
 msgid "Image copied"
 msgstr "Image copiée"
 
-#: src/library/context_menu.rs:300
+#: src/library/context_menu.rs:307
 msgid "Could not decode the original image."
 msgstr "Impossible de décoder l'image d'origine."
 
-#: src/library/context_menu.rs:313
+#: src/library/context_menu.rs:320
 msgid "Couldn't open the file"
 msgstr "Impossible d'ouvrir le fichier"
 
-#: src/library/context_menu.rs:345
+#: src/library/context_menu.rs:352
 msgid "Could not locate a cache directory."
 msgstr "Impossible de trouver un répertoire de cache."
 
-#: src/library/context_menu.rs:372 src/library/lightbox/details.rs:205
+#: src/library/context_menu.rs:379 src/library/lightbox/details.rs:205
 msgid "Details"
 msgstr "Détails"
 
@@ -2811,7 +2837,7 @@ msgid "Photo Actions"
 msgstr "Actions sur la photo"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:365
+#: src/library/window_layout.rs:368
 msgid "Newest"
 msgstr "Plus récent"
 
@@ -2837,11 +2863,11 @@ msgid "Oldest"
 msgstr "Plus ancien"
 
 #: src/library/controls/sort.rs:68 src/library/saved_searches.rs:206
-#: src/library/window_layout.rs:366
+#: src/library/window_layout.rs:369
 msgid "Filename"
 msgstr "Nom de fichier"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:367
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:370
 msgid "File Type"
 msgstr "Type de fichier"
 
@@ -3144,9 +3170,9 @@ msgstr "Moins"
 #: src/library/explore_view/calendar.rs:336
 #: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:367
 #: src/library/shared_links_view.rs:176
-#: src/library/source_header/enrichment.rs:283
-#: src/library/source_header/enrichment.rs:317
-#: src/library/source_header/enrichment.rs:376
+#: src/library/source_header/enrichment.rs:340
+#: src/library/source_header/enrichment.rs:374
+#: src/library/source_header/enrichment.rs:433
 msgid "More"
 msgstr "Plus"
 
@@ -3374,7 +3400,7 @@ msgid "Shared by {owner}"
 msgstr "Partagé par {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:330 src/settings_window/behavior.rs:127
+#: src/library/window_layout.rs:333 src/settings_window/behavior.rs:127
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -3513,7 +3539,7 @@ msgstr "Taille"
 msgid "Location"
 msgstr "Emplacement"
 
-#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:603
+#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:607
 msgid "Place"
 msgstr "Lieu"
 
@@ -3526,12 +3552,12 @@ msgstr "Coordonnées"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:293
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:336
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} Go"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:298
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:341
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} Mo"
@@ -3809,11 +3835,11 @@ msgstr "Fichiers"
 msgid "Fullsize"
 msgstr "Taille réelle"
 
-#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:104
+#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:108
 msgid "Preview"
 msgstr "Aperçu"
 
-#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:103
+#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:107
 msgid "Thumbnail"
 msgstr "Miniature"
 
@@ -3898,19 +3924,19 @@ msgstr "Mode tri"
 msgid "Compare Side by Side"
 msgstr "Comparer côte à côte"
 
-#: src/library/lightbox/interaction/rendering.rs:90
+#: src/library/lightbox/interaction/rendering.rs:96
 msgid "On Immich and locally"
 msgstr "Sur Immich et en local"
 
-#: src/library/lightbox/interaction/rendering.rs:91
+#: src/library/lightbox/interaction/rendering.rs:97
 msgid "Local only"
 msgstr "Local uniquement"
 
-#: src/library/lightbox/interaction/rendering.rs:92
+#: src/library/lightbox/interaction/rendering.rs:98
 msgid "On Immich only"
 msgstr "Sur Immich uniquement"
 
-#: src/library/lightbox/interaction/rendering.rs:98
+#: src/library/lightbox/interaction/rendering.rs:104
 #, rust-format
 msgid "Created: {date}"
 msgstr "Créé : {date}"
@@ -3928,7 +3954,7 @@ msgstr "La lecture n'est pas disponible"
 msgid "Playback failed"
 msgstr "Échec de la lecture"
 
-#: src/library/lightbox/live.rs:111 src/library/lightbox/video.rs:128
+#: src/library/lightbox/live.rs:111 src/library/lightbox/video.rs:140
 msgid "Not connected to the Immich server."
 msgstr "Non connecté au serveur Immich."
 
@@ -4284,46 +4310,46 @@ msgstr ""
 "Les services de localisation sont indisponibles ({err}). Vérifiez qu'ils "
 "sont activés."
 
-#: src/library/map/location_dialog.rs:128
+#: src/library/map/location_dialog.rs:132
 msgid "Choose"
 msgstr ""
 
-#: src/library/map/location_dialog.rs:161
-#: src/library/map/location_dialog.rs:170
+#: src/library/map/location_dialog.rs:165
+#: src/library/map/location_dialog.rs:174
 msgid "Set Location"
 msgstr "Définir l'emplacement"
 
-#: src/library/map/location_dialog.rs:208
+#: src/library/map/location_dialog.rs:212
 msgid "Could Not Set Location"
 msgstr "Impossible de définir l'emplacement"
 
-#: src/library/map/location_dialog.rs:249 src/library/map/search.rs:34
+#: src/library/map/location_dialog.rs:253 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "Rechercher des lieux"
 
-#: src/library/map/location_dialog.rs:340
+#: src/library/map/location_dialog.rs:344
 msgid "Looking up…"
 msgstr "Recherche en cours…"
 
-#: src/library/map/location_dialog.rs:362
+#: src/library/map/location_dialog.rs:366
 msgid "No place name here"
 msgstr "Aucun nom de lieu ici"
 
-#: src/library/map/location_dialog.rs:366
+#: src/library/map/location_dialog.rs:370
 msgid "Place name unavailable"
 msgstr "Nom de lieu indisponible"
 
-#: src/library/map/location_dialog.rs:581
+#: src/library/map/location_dialog.rs:585
 msgid "Latitude, Longitude"
 msgstr "Latitude, Longitude"
 
-#: src/library/map/location_dialog.rs:585
+#: src/library/map/location_dialog.rs:589
 #, fuzzy
 msgid "Use current location"
 msgstr "Définir l'emplacement"
 
-#: src/library/map/location_dialog.rs:591
+#: src/library/map/location_dialog.rs:595
 msgid "Paste coordinates"
 msgstr "Coller les coordonnées"
 
@@ -4653,9 +4679,68 @@ msgid "Workflows"
 msgstr "Flux de travail"
 
 #: src/library/navigation.rs:220 src/library/sidebar/rows.rs:176
-#: src/library/window_layout.rs:335
+#: src/library/window_layout.rs:338
 msgid "Server Management"
 msgstr "Gestion du serveur"
+
+#: src/library/offline_ui.rs:18
+msgid "Offline — showing cached library"
+msgstr ""
+
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:145
+#: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
+msgid "Retry"
+msgstr "Réessayer"
+
+#: src/library/offline_ui.rs:85
+#, fuzzy
+msgid "Still unable to reach the Immich server"
+msgstr "Impossible de joindre le serveur Immich"
+
+#: src/library/offline_ui.rs:141
+msgid "Offline Mode — showing cached library"
+msgstr ""
+
+#: src/library/offline_ui.rs:142
+#, fuzzy
+msgid "Go Online"
+msgstr "Hors ligne"
+
+#: src/library/offline_ui.rs:144
+msgid "Server unreachable — showing cached library"
+msgstr ""
+
+#: src/library/offline_ui.rs:193
+#, rust-format
+msgid "Removed offline copy of '{name}'"
+msgstr ""
+
+#: src/library/offline_ui.rs:200
+msgid "Connect to the server to make this album available offline"
+msgstr ""
+
+#: src/library/offline_ui.rs:207
+#, fuzzy, rust-format
+msgid "Downloading '{name}' for offline use…"
+msgstr "Téléversement de {n} fichier…"
+
+#: src/library/offline_ui.rs:222
+#, fuzzy, rust-format
+msgid "Downloading offline ({done}/{total})…"
+msgstr "Téléversement de {done} sur {total}"
+
+#: src/library/offline_ui.rs:225
+msgid "Downloading for offline use…"
+msgstr ""
+
+#: src/library/offline_ui.rs:226
+msgid "Available offline"
+msgstr ""
+
+#: src/library/offline_ui.rs:227
+#, fuzzy
+msgid "Offline sync incomplete"
+msgstr "Synchronisation terminée"
 
 #: src/library/people_share_dialog.rs:60
 #, rust-format
@@ -5139,7 +5224,7 @@ msgid "Timeline"
 msgstr "Chronologie"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:312
+#: src/library/source_header/enrichment.rs:369
 msgid "Hidden"
 msgstr "Masqué"
 
@@ -5593,7 +5678,7 @@ msgid "Never expires"
 msgstr "N’expire jamais"
 
 #: src/library/shared_links_view.rs:430 src/library/staging_view.rs:153
-#: src/library/window_layout.rs:418
+#: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "Téléverser"
 
@@ -5826,7 +5911,7 @@ msgstr "Ouvrir les paramètres"
 msgid "Toggle sidebar"
 msgstr "Afficher/masquer le panneau latéral"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:329
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:331
 msgid "Refresh"
 msgstr "Actualiser"
 
@@ -6224,7 +6309,7 @@ msgid "Show recent albums"
 msgstr "Afficher les albums récents"
 
 #: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:92 src/tray_icon.rs:191
+#: src/settings_window/library.rs:96 src/tray_icon.rs:191
 msgid "Library"
 msgstr "Bibliothèque"
 
@@ -6348,11 +6433,11 @@ msgstr "Stockage, état et files d’attente en arrière-plan"
 msgid "Play Slideshow"
 msgstr "Lancer le diaporama"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:454
+#: src/library/source_header.rs:173 src/library/window_layout.rs:458
 msgid "Library data unavailable"
 msgstr "Données de la bibliothèque indisponibles"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:455
+#: src/library/source_header.rs:174 src/library/window_layout.rs:459
 msgid "Could not load library assets"
 msgstr "Impossible de charger les éléments de la bibliothèque"
 
@@ -6397,35 +6482,35 @@ msgstr "Retour à la carte"
 msgid "Full Grid"
 msgstr "Grille complète"
 
-#: src/library/source_header/enrichment.rs:167
+#: src/library/source_header/enrichment.rs:198
 msgid "Show on Map"
 msgstr "Afficher sur la carte"
 
-#: src/library/source_header/enrichment.rs:184
+#: src/library/source_header/enrichment.rs:241
 msgid "Share album"
 msgstr "Partager l’album"
 
-#: src/library/source_header/enrichment.rs:200
+#: src/library/source_header/enrichment.rs:257
 msgid "Download album"
 msgstr "Télécharger l’album"
 
-#: src/library/source_header/enrichment.rs:219
+#: src/library/source_header/enrichment.rs:276
 msgid "Create share link"
 msgstr "Créer un lien de partage"
 
-#: src/library/source_header/enrichment.rs:239
+#: src/library/source_header/enrichment.rs:296
 msgid "Search in album"
 msgstr "Rechercher dans l'album"
 
-#: src/library/source_header/enrichment.rs:334
+#: src/library/source_header/enrichment.rs:391
 msgid "Remove from favorites"
 msgstr "Retirer des favoris"
 
-#: src/library/source_header/enrichment.rs:336
+#: src/library/source_header/enrichment.rs:393
 msgid "Add to favorites"
 msgstr "Ajouter aux favoris"
 
-#: src/library/source_header/enrichment.rs:355
+#: src/library/source_header/enrichment.rs:412
 #, rust-format
 msgid "In {path}"
 msgstr "Dans {path}"
@@ -6435,11 +6520,20 @@ msgid "Upload to album"
 msgstr "Téléverser vers l’album"
 
 #: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
-#: src/library/window_layout.rs:427
+#: src/library/window_layout.rs:431
 msgid "Upload to library"
 msgstr "Téléverser vers la bibliothèque"
 
-#: src/library/source_loading.rs:418
+#: src/library/source_loading.rs:248
+msgid "Search is unavailable while offline."
+msgstr ""
+
+#: src/library/source_loading.rs:273
+msgid ""
+"Not available offline. Open while online or make album available offline."
+msgstr ""
+
+#: src/library/source_loading.rs:512
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "Impossible de charger les éléments de la bibliothèque : {err}"
@@ -6753,6 +6847,15 @@ msgstr "%OB %Y"
 msgid "This photo isn't in your Photos timeline"
 msgstr "Cette photo ne figure pas dans votre chronologie Photos"
 
+#: src/library/timeline/scope.rs:169
+msgid "No cached timeline available offline"
+msgstr ""
+
+#: src/library/timeline/scope.rs:285
+#, fuzzy
+msgid "No cached photos for this month"
+msgstr "Aucune photo dans cette zone"
+
 #: src/library/trash_view.rs:36
 msgid ""
 "Immich permanently deletes trashed items after its retention period (30 days "
@@ -6996,7 +7099,7 @@ msgstr ""
 msgid "Audio"
 msgstr "Audio"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:135
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:139
 msgid "Off"
 msgstr "Désactivé"
 
@@ -7004,89 +7107,89 @@ msgstr "Désactivé"
 msgid "Subtitles"
 msgstr "Sous-titres"
 
-#: src/library/window_layout.rs:108
+#: src/library/window_layout.rs:109
 msgid "Mimick Library"
 msgstr "Bibliothèque Mimick"
 
-#: src/library/window_layout.rs:281
+#: src/library/window_layout.rs:283
 msgid "Toggle sidebar (F9)"
 msgstr "Afficher/masquer le panneau latéral (F9)"
 
-#: src/library/window_layout.rs:285
+#: src/library/window_layout.rs:287
 msgid "Back (Alt+Left)"
 msgstr "Retour (Alt+Gauche)"
 
-#: src/library/window_layout.rs:290
+#: src/library/window_layout.rs:292
 msgid "Menu"
 msgstr "Menu"
 
-#: src/library/window_layout.rs:298
+#: src/library/window_layout.rs:300
 msgid "Search (Ctrl+K)"
 msgstr "Rechercher (Ctrl+K)"
 
-#: src/library/window_layout.rs:304
+#: src/library/window_layout.rs:306
 msgid "Select assets (Esc to exit)"
 msgstr "Sélectionner des éléments (Échap pour quitter)"
 
-#: src/library/window_layout.rs:338 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:341 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Inspecteur de file d'attente"
 
-#: src/library/window_layout.rs:341 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:344 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:202
 msgid "Settings"
 msgstr "Paramètres"
 
-#: src/library/window_layout.rs:342
+#: src/library/window_layout.rs:345
 msgid "Keyboard Shortcuts"
 msgstr "Raccourcis clavier"
 
-#: src/library/window_layout.rs:343 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:346 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "À propos de Mimick"
 
-#: src/library/window_layout.rs:398
+#: src/library/window_layout.rs:402
 msgid "Remote"
 msgstr "Distant"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:403
 msgid "Local"
 msgstr "Local"
 
-#: src/library/window_layout.rs:400
+#: src/library/window_layout.rs:404
 msgid "Unified"
 msgstr "Unifié"
 
-#: src/library/window_layout.rs:403
+#: src/library/window_layout.rs:407
 msgid "Asset source"
 msgstr "Source des éléments"
 
-#: src/library/window_layout.rs:420
+#: src/library/window_layout.rs:424
 msgid "Paste from Clipboard"
 msgstr "Coller depuis le presse-papiers"
 
-#: src/library/window_layout.rs:428
+#: src/library/window_layout.rs:432
 msgid "More ways to upload"
 msgstr "Autres méthodes de téléversement"
 
-#: src/library/window_layout.rs:449
+#: src/library/window_layout.rs:453
 msgid "Nothing to show"
 msgstr "Rien à afficher"
 
-#: src/library/window_layout.rs:450
+#: src/library/window_layout.rs:454
 msgid "No assets match the current view"
 msgstr "Aucun élément ne correspond à la vue actuelle"
 
-#: src/library/window_layout.rs:506
+#: src/library/window_layout.rs:510
 msgid "Folder rules & upload location"
 msgstr ""
 
-#: src/library/window_layout.rs:512
+#: src/library/window_layout.rs:516
 #: src/settings_window/watch_folders/rules_dialog.rs:392
 msgid "Sync"
 msgstr "Synchroniser"
 
-#: src/library/window_layout.rs:518
+#: src/library/window_layout.rs:522
 msgid "Link"
 msgstr "Lier"
 
@@ -7707,97 +7810,97 @@ msgstr "URL interne non valide"
 msgid "Invalid External URL"
 msgstr "URL externe non valide"
 
-#: src/settings_window/library.rs:67
+#: src/settings_window/library.rs:71
 msgid "Open Map Places in a Full Grid"
 msgstr "Ouvrir les lieux de la carte dans une grille complète"
 
-#: src/settings_window/library.rs:68
+#: src/settings_window/library.rs:72
 msgid "Otherwise their photos open beside the map."
 msgstr "Sinon, leurs photos s'ouvrent à côté de la carte."
 
-#: src/settings_window/library.rs:76
+#: src/settings_window/library.rs:80
 msgid "Film Strip in Lightbox"
 msgstr "Pellicule dans la visionneuse"
 
-#: src/settings_window/library.rs:77
+#: src/settings_window/library.rs:81
 msgid "Show thumbnails beneath the current photo."
 msgstr "Afficher les miniatures sous la photo actuelle."
 
-#: src/settings_window/library.rs:94
+#: src/settings_window/library.rs:98
 msgid "Open Originals in Lightbox"
 msgstr "Ouvrir les originaux dans la visionneuse"
 
-#: src/settings_window/library.rs:95
+#: src/settings_window/library.rs:99
 msgid "Slower to open."
 msgstr "Plus lent à ouvrir."
 
-#: src/settings_window/library.rs:99
+#: src/settings_window/library.rs:103
 msgid "Thumbnail Quality"
 msgstr "Qualité des miniatures"
 
-#: src/settings_window/library.rs:100
+#: src/settings_window/library.rs:104
 msgid "Sharper thumbnails use more memory."
 msgstr "Des miniatures plus nettes utilisent davantage de mémoire."
 
-#: src/settings_window/library.rs:102
+#: src/settings_window/library.rs:106
 msgid "Automatic"
 msgstr "Automatique"
 
-#: src/settings_window/library.rs:105
+#: src/settings_window/library.rs:109
 msgid "Full Size"
 msgstr "Taille réelle"
 
-#: src/settings_window/library.rs:110
+#: src/settings_window/library.rs:114
 msgid "Fit Thumbnails to Tiles"
 msgstr "Ajuster les miniatures aux vignettes"
 
-#: src/settings_window/library.rs:112
+#: src/settings_window/library.rs:116
 msgid "Preview and Full Size thumbnails use far less memory."
 msgstr ""
 "Les miniatures Aperçu et Taille réelle consomment beaucoup moins de mémoire."
 
-#: src/settings_window/library.rs:128
+#: src/settings_window/library.rs:132
 msgid "Date Headings"
 msgstr "En-têtes de date"
 
-#: src/settings_window/library.rs:130
+#: src/settings_window/library.rs:134
 msgid "Dates between photos in Photos, albums, and other timelines."
 msgstr ""
 "Dates entre les photos dans Photos, les albums et les autres chronologies."
 
-#: src/settings_window/library.rs:133
+#: src/settings_window/library.rs:137
 msgid "By Day"
 msgstr "Par jour"
 
-#: src/settings_window/library.rs:134
+#: src/settings_window/library.rs:138
 msgid "By Month"
 msgstr "Par mois"
 
-#: src/settings_window/library.rs:145
+#: src/settings_window/library.rs:149
 msgid "Grid Appearance"
 msgstr "Apparence de la grille"
 
-#: src/settings_window/library.rs:147
+#: src/settings_window/library.rs:151
 msgid "Border Width"
 msgstr "Largeur de bordure"
 
-#: src/settings_window/library.rs:148
+#: src/settings_window/library.rs:152
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "Espacement entre les photos, en pixels. 0 pour aucun."
 
-#: src/settings_window/library.rs:154
+#: src/settings_window/library.rs:158
 msgid "Border Color"
 msgstr "Couleur de bordure"
 
-#: src/settings_window/library.rs:169
+#: src/settings_window/library.rs:173
 msgid "RAW Files"
 msgstr "Fichiers RAW"
 
-#: src/settings_window/library.rs:171
+#: src/settings_window/library.rs:175
 msgid "Full RAW Decoding"
 msgstr "Décodage RAW complet"
 
-#: src/settings_window/library.rs:173
+#: src/settings_window/library.rs:177
 msgid ""
 "Uses the sensor data, not the embedded preview, with every colour the camera "
 "recorded. Slower, and uses more memory."
@@ -7805,19 +7908,19 @@ msgstr ""
 "Utilise les données du capteur et non l'aperçu intégré, avec toutes les "
 "couleurs enregistrées par l'appareil. Plus lent et consomme plus de mémoire."
 
-#: src/settings_window/library.rs:178
+#: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
 msgstr "Conserver les fichiers RAW décodés"
 
-#: src/settings_window/library.rs:179
+#: src/settings_window/library.rs:183
 msgid "Reopen instantly, using disk space."
 msgstr "Rouvre instantanément, en occupant de l'espace disque."
 
-#: src/settings_window/library.rs:199
+#: src/settings_window/library.rs:205
 msgid "Cache Files on Disk"
 msgstr "Mettre les fichiers en cache sur le disque"
 
-#: src/settings_window/library.rs:201
+#: src/settings_window/library.rs:207
 msgid ""
 "Save thumbnails, previews, and local metadata. Turn off to load directly "
 "from the server."
@@ -7825,46 +7928,58 @@ msgstr ""
 "Enregistre les miniatures, aperçus et métadonnées locales. Désactivez pour "
 "charger directement depuis le serveur."
 
-#: src/settings_window/library.rs:206
+#: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
 msgstr "Limite du cache (Mo)"
 
-#: src/settings_window/library.rs:207
+#: src/settings_window/library.rs:213
 msgid "Trimmed when Mimick starts."
 msgstr "Réduit au démarrage de Mimick."
 
-#: src/settings_window/library.rs:214
+#: src/settings_window/library.rs:220
 msgid "Memory Limit (MB)"
 msgstr "Limite de mémoire (Mo)"
 
-#: src/settings_window/library.rs:215
+#: src/settings_window/library.rs:221
 msgid "At most half your RAM."
 msgstr "Au maximum la moitié de votre mémoire vive."
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:252
 msgid "Clear Cache"
 msgstr "Vider le cache"
 
-#: src/settings_window/library.rs:245
-msgid "Free the space now. Thumbnails reload as you browse."
+#: src/settings_window/library.rs:254
+msgid "Free cached thumbnails and metadata. Offline albums are kept."
 msgstr ""
-"Libérer l'espace immédiatement. Les miniatures se rechargeront au fil de la "
-"navigation."
 
-#: src/settings_window/library.rs:258
+#: src/settings_window/library.rs:270
+#, fuzzy
+msgid "Offline Albums"
+msgstr "Épingler l'album"
+
+#: src/settings_window/library.rs:271 src/settings_window/library.rs:307
+msgid "No offline albums saved"
+msgstr ""
+
+#: src/settings_window/library.rs:283
 msgid "Download Folder"
 msgstr "Dossier de téléchargement"
 
-#: src/settings_window/library.rs:259 src/settings_window/library.rs:268
+#: src/settings_window/library.rs:284 src/settings_window/library.rs:293
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "Demander à chaque fois"
 
-#: src/settings_window/library.rs:263
+#: src/settings_window/library.rs:288
 msgid "Change…"
 msgstr "Modifier…"
 
-#: src/settings_window/library.rs:282
+#: src/settings_window/library.rs:314
+#, fuzzy, rust-format
+msgid "Using {used} across {albums}"
+msgstr "Utilise {used} sur {limit}"
+
+#: src/settings_window/library.rs:325
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "Utilise {used} sur {limit}"
@@ -7970,10 +8085,6 @@ msgstr "Aucun élément en échec"
 #: src/settings_window/queue_inspector.rs:234
 msgid "The retry queue is currently empty."
 msgstr "La file de réessai est actuellement vide."
-
-#: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
-msgid "Retry"
-msgstr "Réessayer"
 
 #: src/settings_window/queue_inspector.rs:258
 msgid "Retrying…"
@@ -8394,7 +8505,23 @@ msgstr "Ajouter un dossier…"
 msgid "Select Watch Folder"
 msgstr "Sélectionner un dossier à surveiller"
 
-#: src/settings_window/wiring/library_wiring.rs:88
+#: src/settings_window/wiring/library_wiring.rs:83
+#, fuzzy
+msgid "Clear Offline Albums?"
+msgstr "Rechercher dans l'album"
+
+#: src/settings_window/wiring/library_wiring.rs:85
+msgid ""
+"Removes all locally saved offline album copies from cache storage. Your "
+"photos on Immich are not affected."
+msgstr ""
+
+#: src/settings_window/wiring/library_wiring.rs:105
+#, fuzzy
+msgid "Could Not Clear Offline Albums"
+msgstr "Impossible de créer l’album"
+
+#: src/settings_window/wiring/library_wiring.rs:147
 msgid "Could Not Clear Cache"
 msgstr "Impossible de vider le cache"
 
@@ -8573,6 +8700,11 @@ msgstr "Paramètres - Connexion au serveur et dossiers surveillés"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Page État avec tableau de bord de santé de la synchronisation"
+
+#~ msgid "Free the space now. Thumbnails reload as you browse."
+#~ msgstr ""
+#~ "Libérer l'espace immédiatement. Les miniatures se rechargeront au fil de "
+#~ "la navigation."
 
 #~ msgid "Copy"
 #~ msgstr "Copier"

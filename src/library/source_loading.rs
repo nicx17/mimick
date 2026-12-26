@@ -81,16 +81,13 @@ pub(super) fn load_albums(ui: Rc<LibraryWindowUi>) {
         #[strong]
         ui,
         async move {
-            match ui.ctx.api_client.fetch_library_albums().await {
+            let result = fetch_or_cached_albums(&ui.ctx).await;
+            match result {
                 Ok(albums) => {
                     ui.ctx.library_state.lock().load_albums(albums);
                     reload_sidebar(&ui);
                 }
                 Err(err) => {
-                    // Sidebar-list refresh: never hijack the user's current
-                    // tab with an error page just because the albums list
-                    // couldn't reload. Only surface the error view when the
-                    // user is actively waiting on something.
                     log::warn!("Albums sidebar refresh failed: {}", err);
                     if ui.content_stack.visible_child_name().as_deref() == Some("loading") {
                         ui.error_label.set_label(&fill(
@@ -103,6 +100,36 @@ pub(super) fn load_albums(ui: Rc<LibraryWindowUi>) {
             }
         }
     ));
+}
+
+/// Fetch albums online (updating disk cache), or fall back to cached + pinned offline albums.
+pub(super) async fn fetch_or_cached_albums(
+    ctx: &crate::app_context::AppContext,
+) -> Result<Vec<crate::api_client::LibraryAlbum>, String> {
+    if !ctx.offline.is_offline() {
+        match ctx.api_client.fetch_library_albums().await {
+            Ok(albums) => {
+                crate::offline_cache::metadata::save_albums(&albums);
+                return Ok(albums);
+            }
+            Err(err) => {
+                let fallback = load_offline_albums(ctx).await;
+                if !fallback.is_empty() {
+                    return Ok(fallback);
+                }
+                return Err(err);
+            }
+        }
+    }
+    Ok(load_offline_albums(ctx).await)
+}
+
+async fn load_offline_albums(
+    ctx: &crate::app_context::AppContext,
+) -> Vec<crate::api_client::LibraryAlbum> {
+    let cached = crate::offline_cache::metadata::load_albums().await;
+    let pinned = ctx.offline.load_all_pinned_albums().await;
+    crate::offline_cache::merge_offline_albums(cached, pinned)
 }
 
 /// Fetch and populate active server version details and stats into the UI.
@@ -195,8 +222,77 @@ pub(super) async fn fetch_source_page(
             Ok((super::memories::assets(ui, &id).await?, false))
         }
         LibrarySource::Memory { .. } => Ok((Vec::new(), false)),
-        remote => fetch_remote_page(&ui.ctx.api_client, remote, page, order).await,
+        remote => fetch_remote_page_cached(&ui.ctx, remote, page, order).await,
     }
+}
+
+fn is_search_source(source: &LibrarySource) -> bool {
+    matches!(
+        source,
+        LibrarySource::SmartSearch { .. }
+            | LibrarySource::MetadataSearch { .. }
+            | LibrarySource::OcrSearch { .. }
+            | LibrarySource::Thing { .. }
+            | LibrarySource::Similar { .. }
+            | LibrarySource::AdvancedSearch { .. }
+    )
+}
+
+async fn fetch_remote_page_cached(
+    ctx: &crate::app_context::AppContext,
+    source: LibrarySource,
+    page: u32,
+    order: Option<SortOrder>,
+) -> PageResult {
+    if is_search_source(&source) && ctx.offline.is_offline() {
+        return Err(gettext("Search is unavailable while offline."));
+    }
+    let cache_key = format!("{source:?}|{order:?}");
+    if !ctx.offline.is_offline() {
+        match fetch_remote_page(&ctx.api_client, source.clone(), page, order).await {
+            Ok((assets, has_more)) => {
+                if !is_search_source(&source) {
+                    crate::offline_cache::metadata::save_source_page(
+                        &cache_key, page, &assets, has_more,
+                    );
+                }
+                return Ok((assets, has_more));
+            }
+            Err(err) => {
+                if let Some(fallback) =
+                    offline_source_page(ctx, &source, &cache_key, page, order).await
+                {
+                    return Ok(fallback);
+                }
+                return Err(err);
+            }
+        }
+    }
+    offline_source_page(ctx, &source, &cache_key, page, order)
+        .await
+        .ok_or_else(|| {
+            gettext("Not available offline. Open while online or make album available offline.")
+        })
+}
+
+async fn offline_source_page(
+    ctx: &crate::app_context::AppContext,
+    source: &LibrarySource,
+    cache_key: &str,
+    page: u32,
+    order: Option<SortOrder>,
+) -> Option<(Vec<LibraryAsset>, bool)> {
+    if let LibrarySource::Album { id, .. } = source
+        && let Some(manifest) = ctx.offline.load_pinned_manifest(id).await
+    {
+        if page > 1 {
+            return Some((Vec::new(), false));
+        }
+        let mut assets = manifest.assets;
+        folders_view::sort_by_date(&mut assets, order);
+        return Some((assets, false));
+    }
+    crate::offline_cache::metadata::load_source_page(cache_key, page).await
 }
 
 pub(super) async fn fetch_remote_page(

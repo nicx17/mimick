@@ -204,6 +204,8 @@ pub struct ImmichApiClient {
     /// Semaphore guarding maximum concurrent thumbnail downloads.
     thumbnail_semaphore: Arc<Semaphore>,
     preview_semaphore: Arc<Semaphore>,
+    /// True when the user explicitly turned on Offline Mode.
+    manual_offline: std::sync::atomic::AtomicBool,
 }
 
 const THUMBNAIL_DOWNLOADS: usize = 16;
@@ -254,7 +256,22 @@ impl ImmichApiClient {
             search_cursors: Mutex::new(HashMap::new()),
             thumbnail_semaphore: Arc::new(Semaphore::new(THUMBNAIL_DOWNLOADS)),
             preview_semaphore: Arc::new(Semaphore::new(PREVIEW_DOWNLOADS)),
+            manual_offline: std::sync::atomic::AtomicBool::new(false),
         }
+    }
+
+    /// Enable or disable manual Offline Mode; turning it on drops any cached active URL.
+    pub fn set_manual_offline(&self, offline: bool) {
+        self.manual_offline
+            .store(offline, std::sync::atomic::Ordering::Relaxed);
+        if offline {
+            *self.active_connection.write() = None;
+        }
+    }
+
+    pub fn is_manual_offline(&self) -> bool {
+        self.manual_offline
+            .load(std::sync::atomic::Ordering::Relaxed)
     }
 
     /// Invalidate the active connection, forcing subsequent requests to reconnect.
@@ -444,6 +461,9 @@ impl ImmichApiClient {
 
     /// Determine which base URL to use, preferring the internal address when reachable.
     pub async fn check_connection(&self) -> bool {
+        if self.is_manual_offline() {
+            return false;
+        }
         let _check_guard = self.connection_check_lock.lock().await;
 
         if self.active_connection.read().is_some()
@@ -569,6 +589,9 @@ impl ImmichApiClient {
 
     /// Return the cached active base URL, resolving connectivity first if needed.
     pub(super) async fn get_active_url(&self) -> Option<String> {
+        if self.is_manual_offline() {
+            return None;
+        }
         {
             let conn = self.active_connection.read();
             if let Some(c) = conn.as_ref() {
@@ -584,6 +607,9 @@ impl ImmichApiClient {
 
     /// The active base URL, or a "No active connection" error for the user.
     pub(super) async fn require_active_url(&self) -> Result<String, String> {
+        if self.is_manual_offline() {
+            return Err(gettext("Offline Mode is enabled"));
+        }
         self.get_active_url()
             .await
             .ok_or_else(|| gettext("No active connection"))

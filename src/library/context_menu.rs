@@ -125,19 +125,26 @@ pub(super) fn item_menu(
     let is_image = item
         .property::<String>("asset-type")
         .eq_ignore_ascii_case("IMAGE");
+    let online = !ui.ctx.offline.is_offline();
     let menu = Menu::new(parent, x, y);
-    append_file_buttons(&menu, &ui, &asset, is_image);
+    append_file_buttons(&menu, &ui, &asset, is_image, online);
     append_viewing_buttons(&menu, &ui, position, &hooks);
-    if asset.on_server() && !trash_view::is_trash_active(&ui) {
+    if online && asset.on_server() && !trash_view::is_trash_active(&ui) {
         super::related::append_related_buttons(&menu, &ui, &item);
     }
-    if asset.on_server() {
+    if online && asset.on_server() {
         append_manage_buttons(&menu, &ui, &item, hooks);
     }
     menu
 }
 
-fn append_file_buttons(menu: &Menu, ui: &Rc<LibraryWindowUi>, asset: &MenuAsset, is_image: bool) {
+fn append_file_buttons(
+    menu: &Menu,
+    ui: &Rc<LibraryWindowUi>,
+    asset: &MenuAsset,
+    is_image: bool,
+    online: bool,
+) {
     if is_image {
         let (ui, asset) = (ui.clone(), asset.clone());
         menu.add_with_icon(
@@ -147,7 +154,7 @@ fn append_file_buttons(menu: &Menu, ui: &Rc<LibraryWindowUi>, asset: &MenuAsset,
             move || copy_asset_to_clipboard(ui.clone(), asset.clone()),
         );
     }
-    if asset.on_server() {
+    if online && asset.on_server() {
         let (ui, asset) = (ui.clone(), asset.clone());
         menu.add_with_icon(
             "mimick-download-symbolic",

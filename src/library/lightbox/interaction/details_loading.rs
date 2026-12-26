@@ -46,24 +46,29 @@ impl Lightbox {
         });
     }
 
-    /// Fetch EXIF from the server; dropped if the user has moved to another asset.
+    /// Fetch EXIF from the server (or disk cache offline); dropped if moved to another asset.
     pub(super) fn load_remote_details(self: &Rc<Self>, pos: u32, asset_id: String, mine: bool) {
+        let offline = self.ui.ctx.offline.is_offline();
         let on_server =
             !asset_id.starts_with(LOCAL_ID_PREFIX) && !trash_view::is_trash_active(&self.ui);
         if on_server {
             self.load_albums(pos, asset_id.clone());
-            self.load_files(pos, asset_id.clone(), mine);
-            self.show_activity(&asset_id);
+            if !offline {
+                self.load_files(pos, asset_id.clone(), mine);
+                self.show_activity(&asset_id);
+            }
         }
         let lb = self.clone();
         glib::MainContext::default().spawn_local(async move {
-            let result = lb.ui.ctx.api_client.fetch_asset_details(&asset_id).await;
+            let details = fetch_or_cached_details(&lb.ui.ctx, &asset_id).await;
             if lb.pos.get() != pos {
                 return;
             }
             lb.details.loading.set_visible(false);
-            if let Ok(details) = result {
-                lb.show_remote_details(&asset_id, details, mine, on_server);
+            if let Some(details) = details {
+                let can_edit = mine && !lb.ui.ctx.offline.is_offline();
+                let show_online = on_server && !lb.ui.ctx.offline.is_offline();
+                lb.show_remote_details(&asset_id, details, can_edit, show_online);
             }
         });
     }
@@ -135,11 +140,11 @@ impl Lightbox {
     fn load_albums(self: &Rc<Self>, pos: u32, asset_id: String) {
         let lb = self.clone();
         glib::MainContext::default().spawn_local(async move {
-            let result = lb.ui.ctx.api_client.albums_containing(&asset_id).await;
+            let albums = fetch_or_cached_asset_albums(&lb.ui.ctx, &asset_id).await;
             if lb.pos.get() != pos {
                 return;
             }
-            if let Ok(albums) = result {
+            if let Some(albums) = albums {
                 lb.details.albums.show(&lb.ui, &albums);
             }
         });
@@ -161,4 +166,30 @@ impl Lightbox {
             lb.details.files.show(&lb.ui, &files, mine, on_deleted);
         });
     }
+}
+
+async fn fetch_or_cached_details(
+    ctx: &crate::app_context::AppContext,
+    asset_id: &str,
+) -> Option<AssetDetails> {
+    if !ctx.offline.is_offline()
+        && let Ok(details) = ctx.api_client.fetch_asset_details(asset_id).await
+    {
+        crate::offline_cache::metadata::save_asset_details(asset_id, &details);
+        return Some(details);
+    }
+    ctx.offline.load_cached_details(asset_id).await
+}
+
+async fn fetch_or_cached_asset_albums(
+    ctx: &crate::app_context::AppContext,
+    asset_id: &str,
+) -> Option<Vec<crate::api_client::LibraryAlbum>> {
+    if !ctx.offline.is_offline()
+        && let Ok(albums) = ctx.api_client.albums_containing(asset_id).await
+    {
+        crate::offline_cache::metadata::save_asset_albums(asset_id, &albums);
+        return Some(albums);
+    }
+    crate::offline_cache::metadata::load_asset_albums(asset_id).await
 }

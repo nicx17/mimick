@@ -23,19 +23,15 @@ pub(super) fn album_tile(
         .spacing(4)
         .build();
     let (thumb, picture) = cover_frame();
-    if album.is_pinned {
+    let offline_tip = super::super::offline_ui::album_offline_detail(&ctx, &album.id);
+    if album.is_pinned || offline_tip.is_some() {
         let overlay = gtk::Overlay::builder().child(&thumb).build();
-        let pin = gtk::Image::builder()
-            .icon_name("mimick-pin-symbolic")
-            .pixel_size(14)
-            .halign(gtk::Align::End)
-            .valign(gtk::Align::Start)
-            .margin_top(6)
-            .margin_end(6)
-            .tooltip_text(gettext("Pinned"))
-            .css_classes(["osd", "circular", "mimick-pin-badge"])
-            .build();
-        overlay.add_overlay(&pin);
+        if album.is_pinned {
+            overlay.add_overlay(&pin_badge());
+        }
+        if let Some(tip) = offline_tip {
+            overlay.add_overlay(&offline_badge(&tip));
+        }
         tile_box.append(&overlay);
     } else {
         tile_box.append(&thumb);
@@ -53,6 +49,32 @@ pub(super) fn album_tile(
     let name = album.album_name.clone();
     button.connect_clicked(move |_| on_click(&id, name.clone()));
     button
+}
+
+fn pin_badge() -> gtk::Image {
+    gtk::Image::builder()
+        .icon_name("mimick-pin-symbolic")
+        .pixel_size(14)
+        .halign(gtk::Align::End)
+        .valign(gtk::Align::Start)
+        .margin_top(6)
+        .margin_end(6)
+        .tooltip_text(gettext("Pinned"))
+        .css_classes(["osd", "circular", "mimick-pin-badge"])
+        .build()
+}
+
+fn offline_badge(tooltip: &str) -> gtk::Image {
+    gtk::Image::builder()
+        .icon_name("folder-download-symbolic")
+        .pixel_size(14)
+        .halign(gtk::Align::Start)
+        .valign(gtk::Align::End)
+        .margin_bottom(6)
+        .margin_start(6)
+        .tooltip_text(tooltip)
+        .css_classes(["osd", "circular", "mimick-pin-badge"])
+        .build()
 }
 
 fn build_album_metadata(album: &LibraryAlbum) -> gtk::Box {

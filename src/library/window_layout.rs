@@ -45,6 +45,7 @@ pub(super) struct HeaderParts {
 
 /// Source and sort/upload controls above the grid.
 pub(super) struct ControlsParts {
+    pub(super) offline_banner: libadwaita::Banner,
     pub(super) root: gtk::Box,
     pub(super) source_mode: gtk::DropDown,
     pub(super) source_revealer: gtk::Revealer,
@@ -202,6 +203,7 @@ impl ContentParts {
         let column = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
             .build();
+        column.append(&self.controls.offline_banner);
         column.append(&self.controls.root);
         column.append(&self.search_view.root);
         column.append(&self.filters_split);
@@ -327,6 +329,7 @@ fn main_menu() -> gtk::gio::Menu {
     // Library, then account, then the app's own entries last, as GNOME apps order them.
     let library = gtk::gio::Menu::new();
     library.append(Some(&gettext("Refresh")), Some("win.refresh"));
+    library.append(Some(&gettext("Offline Mode")), Some("win.offline-mode"));
     library.append(Some(&gettext("Notifications")), Some("win.notifications"));
     menu.append_section(None, &library);
     let account = gtk::gio::Menu::new();
@@ -381,6 +384,7 @@ fn build_controls(slideshow: &gtk::Button) -> ControlsParts {
     root.set_margin_start(8);
     root.set_margin_end(8);
     ControlsParts {
+        offline_banner: super::offline_ui::build_banner(),
         root,
         source_mode,
         source_revealer,
