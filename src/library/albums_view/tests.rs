@@ -195,3 +195,36 @@ fn pinned_albums_float_first_and_group_by_year() {
     let groups = controls::group_albums_by_year(&owned);
     assert_eq!(groups[0].0, "2026");
 }
+
+#[test]
+fn shared_filter_keeps_shared_by_you_and_shared_with_you_including_shared_links() {
+    let mut items = fixture();
+    // a1: owned by me, shared with a member
+    items[0].album_users.push(AlbumUser {
+        user: AlbumUserInfo {
+            id: "friend".into(),
+            name: "Friend".into(),
+            email: String::new(),
+        },
+        role: "viewer".into(),
+    });
+    // a2: owned by friend (shared with me)
+    // a3: owned by me, shared only via public shared link (`hasSharedLink: true`, `shared: false`)
+    items[2].has_shared_link = true;
+    // a4: owned by me, private (not shared)
+
+    let (mut recent, mut owned, mut shared) = project_albums(&items, "me", "", AlbumsSort::Newest);
+    filter_projected_albums(
+        false,
+        AlbumsFilter::Shared,
+        &mut recent,
+        &mut owned,
+        &mut shared,
+    );
+
+    assert!(recent.is_empty());
+    let owned_ids: Vec<&str> = owned.iter().map(|a| a.id.as_str()).collect();
+    assert_eq!(owned_ids, ["a1", "a3"]);
+    let shared_ids: Vec<&str> = shared.iter().map(|a| a.id.as_str()).collect();
+    assert_eq!(shared_ids, ["a2"]);
+}

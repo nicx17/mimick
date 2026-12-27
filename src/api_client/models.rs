@@ -57,7 +57,7 @@ impl LibraryAlbum {
 
     /// Whether the album is shared with other users or through a shared link.
     pub fn is_shared(&self) -> bool {
-        self.shared || self.album_users.len() > 1
+        self.shared || self.has_shared_link || self.album_users.len() > 1
     }
 
     pub fn role_of(&self, user_id: &str) -> Option<&str> {
