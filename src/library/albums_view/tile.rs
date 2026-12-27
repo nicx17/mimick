@@ -66,7 +66,7 @@ fn pin_badge() -> gtk::Image {
 
 fn offline_badge(tooltip: &str) -> gtk::Image {
     gtk::Image::builder()
-        .icon_name("folder-download-symbolic")
+        .icon_name("mimick-offline-symbolic")
         .pixel_size(14)
         .halign(gtk::Align::Start)
         .valign(gtk::Align::End)

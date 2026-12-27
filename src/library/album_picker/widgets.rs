@@ -96,13 +96,14 @@ pub(super) fn no_matches_row() -> gtk::ListBoxRow {
         .build()
 }
 
-fn cover_frame() -> gtk::Overlay {
+fn cover_frame(size: i32) -> gtk::Overlay {
     let spacer = gtk::Box::builder()
-        .width_request(COVER_SIZE)
-        .height_request(COVER_SIZE)
+        .width_request(size)
+        .height_request(size)
         .build();
     gtk::Overlay::builder()
         .child(&spacer)
+        .halign(gtk::Align::Center)
         .valign(gtk::Align::Center)
         .overflow(gtk::Overflow::Hidden)
         .css_classes(["mimick-picker-cover"])
@@ -110,23 +111,50 @@ fn cover_frame() -> gtk::Overlay {
 }
 
 pub(super) fn cover_placeholder(icon: &str) -> gtk::Overlay {
-    let frame = cover_frame();
-    frame.add_overlay(&gtk::Image::from_icon_name(icon));
+    cover_placeholder_sized(icon, COVER_SIZE)
+}
+
+fn cover_placeholder_sized(icon: &str, size: i32) -> gtk::Overlay {
+    let frame = cover_frame(size);
+    frame.add_overlay(
+        &gtk::Image::builder()
+            .icon_name(icon)
+            .css_classes(["dim-label"])
+            .build(),
+    );
     frame
 }
 
 pub(in crate::library) fn album_cover(ctx: &Arc<AppContext>, album: &LibraryAlbum) -> gtk::Overlay {
+    album_cover_sized(ctx, album, COVER_SIZE)
+}
+
+pub(in crate::library) fn album_cover_sized(
+    ctx: &Arc<AppContext>,
+    album: &LibraryAlbum,
+    size: i32,
+) -> gtk::Overlay {
     match album.thumbnail_asset_id.clone() {
-        Some(thumb_id) => asset_cover(ctx, thumb_id),
-        None => cover_placeholder("folder-pictures-symbolic"),
+        Some(thumb_id) => asset_cover_sized(ctx, thumb_id, size),
+        None => cover_placeholder_sized("folder-pictures-symbolic", size),
     }
 }
 
 pub(in crate::library) fn asset_cover(ctx: &Arc<AppContext>, asset_id: String) -> gtk::Overlay {
-    let frame = cover_frame();
+    asset_cover_sized(ctx, asset_id, COVER_SIZE)
+}
+
+pub(in crate::library) fn asset_cover_sized(
+    ctx: &Arc<AppContext>,
+    asset_id: String,
+    size: i32,
+) -> gtk::Overlay {
+    let frame = cover_frame(size);
     let picture = gtk::Picture::builder()
         .content_fit(gtk::ContentFit::Cover)
         .can_shrink(true)
+        .hexpand(true)
+        .vexpand(true)
         .build();
     frame.add_overlay(&picture);
     spawn_thumbnail(ctx.clone(), asset_id, picture);

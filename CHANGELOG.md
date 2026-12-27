@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed the **Albums → Shared** filter dropping albums shared by you (and albums shared via public shared links with `hasSharedLink`), and showed the empty state when no shared albums exist instead of a blank page.
+- Fixed inconsistent thumbnail aspect ratios in **Albums** and **Places** list view by locking cover thumbnails inside a fixed-size square `GtkOverlay` spacer, and refined the **Pinned** (`mimick-pin-symbolic`) and **Available Offline** (`mimick-offline-symbolic`) symbolic icons.
 
 ## [9.15.4] - 2026-12-19
 

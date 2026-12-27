@@ -25,7 +25,7 @@ mod tests;
 mod widgets;
 
 use several::{OnSeveral, Several};
-pub(super) use widgets::{album_cover, asset_cover};
+pub(super) use widgets::{album_cover, album_cover_sized, asset_cover, asset_cover_sized};
 use widgets::{cover_placeholder, no_matches_row, picker_dialog};
 
 type OnChosen = Rc<dyn Fn(String, String)>;

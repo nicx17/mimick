@@ -8,8 +8,8 @@ use gtk::prelude::*;
 
 use crate::api_client::LibraryAlbum;
 use crate::app_context::AppContext;
+use crate::library::album_picker::album_cover_sized;
 
-use super::tile::spawn_thumbnail;
 use super::{AlbumAction, AlbumClick, TileMenu, attach_menu_to_widget};
 
 const THUMB_SIZE: i32 = 48;
@@ -31,12 +31,12 @@ pub(super) fn build_list_row(
         .build();
     let is_offline_pinned = ctx.offline.is_album_pinned(&album.id);
     let offline_tip = super::super::offline_ui::album_offline_detail(&ctx, &album.id);
-    inner.append(&cover_thumb(ctx, album));
+    inner.append(&album_cover_sized(&ctx, album, THUMB_SIZE));
     inner.append(&text_column(album, current_user));
     let trailing = trailing_box(album);
     if let Some(tip) = offline_tip {
         let badge = gtk::Image::builder()
-            .icon_name("folder-download-symbolic")
+            .icon_name("mimick-offline-symbolic")
             .pixel_size(14)
             .tooltip_text(&tip)
             .css_classes(["dim-label"])
@@ -54,36 +54,6 @@ pub(super) fn build_list_row(
         attach_menu_to_widget(&row, album, share, actions, is_offline_pinned);
     }
     row
-}
-
-fn cover_thumb(ctx: Arc<AppContext>, album: &LibraryAlbum) -> gtk::Frame {
-    let frame = gtk::Frame::builder()
-        .width_request(THUMB_SIZE)
-        .height_request(THUMB_SIZE)
-        .overflow(gtk::Overflow::Hidden)
-        .valign(gtk::Align::Center)
-        .build();
-    match album.thumbnail_asset_id.clone() {
-        Some(thumb_id) => {
-            let picture = gtk::Picture::builder()
-                .content_fit(gtk::ContentFit::Cover)
-                .can_shrink(true)
-                .width_request(THUMB_SIZE)
-                .height_request(THUMB_SIZE)
-                .build();
-            frame.set_child(Some(&picture));
-            spawn_thumbnail(ctx, thumb_id, picture);
-        }
-        None => {
-            let icon = gtk::Image::builder()
-                .icon_name("folder-pictures-symbolic")
-                .pixel_size(20)
-                .css_classes(["dim-label"])
-                .build();
-            frame.set_child(Some(&icon));
-        }
-    }
-    frame
 }
 
 fn text_column(album: &LibraryAlbum, current_user: &str) -> gtk::Box {
