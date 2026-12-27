@@ -50,7 +50,9 @@ pub fn cleanup_ephemeral_blocking() {
     let _ = EPHEMERAL_DIR.lock().take();
 }
 
-/// Cache subdirectories under `profile::cache_dir()`. Append to extend.
+/// Cache subdirectories managed by normal LRU pruning and "Clear Cache".
+/// Pinned offline albums live in a sibling `offline/` subdir under `cache_dir()`
+/// so external OS cache clears include them, while in-app Clear Cache / pruning keeps them.
 pub const CACHE_SUBDIRS: &[&str] = &[
     "thumbnails",
     "raw_decode",
@@ -59,6 +61,7 @@ pub const CACHE_SUBDIRS: &[&str] = &[
     "preview",
     "open-in",
     "drag_export",
+    "metadata",
 ];
 
 /// Yield to the scheduler every N file ops during a prune sweep.

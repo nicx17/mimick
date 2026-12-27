@@ -65,19 +65,20 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>, path: Option<String>) {
 }
 
 fn reload(ui: Rc<LibraryWindowUi>) {
+    if ui.ctx.offline.is_offline() {
+        return;
+    }
     glib::MainContext::default().spawn_local(async move {
         match ui.ctx.api_client.fetch_tags().await {
             Ok(tags) => {
                 *ui.tags.tags.borrow_mut() = tags;
                 render(&ui);
             }
-            Err(err) => show_alert_dialog(
+            Err(err) => super::offline_ui::show_page_load_error(
                 &ui,
                 &gettext("Could Not Load Tags"),
-                &fill(
-                    gettext("{err}\n\nYour API key needs the '{permission}' permission."),
-                    &[("err", &err.to_string()), ("permission", "tag.read")],
-                ),
+                &err,
+                Some("tag.read"),
             ),
         }
     });

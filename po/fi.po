@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:57+0530\n"
+"POT-Creation-Date: 2026-12-27 01:07+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Finnish\n"
@@ -39,8 +39,7 @@ msgstr "Albumiluettelo ei ole saatavilla"
 
 #: src/api_client/albums.rs:71
 msgid "Reconnect to the Immich server before refreshing albums."
-msgstr ""
-"Muodosta yhteys Immich-palvelimeen uudelleen ennen albumien päivittämistä."
+msgstr "Muodosta yhteys Immich-palvelimeen uudelleen ennen albumien päivittämistä."
 
 #: src/api_client/albums.rs:177
 msgid "Failed to fetch albums"
@@ -50,26 +49,30 @@ msgstr "Albumien noutaminen epäonnistui"
 msgid "Cannot fetch albums to verify existence"
 msgstr "Albumeja ei voi noutaa olemassaolon tarkistamiseksi"
 
+#: src/api_client/connectivity.rs:50 src/api_client/errors.rs:133
+msgid "Could not reach the Immich server"
+msgstr "Immich-palvelimeen ei saatu yhteyttä"
+
+#: src/api_client/connectivity.rs:158 src/library/masonry/canvas.rs:537
+msgid "Offline Mode is enabled"
+msgstr "Offline-tila on käytössä"
+
+#: src/api_client/connectivity.rs:162 src/library/masonry/canvas.rs:537
+msgid "No active connection"
+msgstr "Ei aktiivista yhteyttä"
+
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid ""
-"The server responded with HTTP {status}. Check the server logs and retry "
-"after confirming the current configuration."
-msgstr ""
-"Palvelin vastasi HTTP-tilakoodilla {status}. Tarkista palvelimen lokit ja "
-"yritä uudelleen nykyisen määrityksen vahvistamisen jälkeen."
+msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
+msgstr "Palvelin vastasi HTTP-tilakoodilla {status}. Tarkista palvelimen lokit ja yritä uudelleen nykyisen määrityksen vahvistamisen jälkeen."
 
-#: src/api_client/errors.rs:48 src/api_client/upload.rs:436
+#: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich hylkäsi API-avaimen"
 
 #: src/api_client/errors.rs:50
-msgid ""
-"Update the API key in Settings and confirm it still has the required Asset "
-"and Album permissions (see README for the full list)."
-msgstr ""
-"Päivitä API-avain asetuksissa ja varmista, että sillä on edelleen vaaditut "
-"kohde- ja albumioikeudet (katso koko luettelo README-tiedostosta)."
+msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
+msgstr "Päivitä API-avain asetuksissa ja varmista, että sillä on edelleen vaaditut kohde- ja albumioikeudet (katso koko luettelo README-tiedostosta)."
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -77,45 +80,31 @@ msgstr "Albumin viite ei ole enää kelvollinen"
 
 #: src/api_client/errors.rs:60
 msgid "Refresh the album list or choose a different album before retrying."
-msgstr ""
-"Päivitä albumiluettelo tai valitse toinen albumi ennen kuin yrität uudelleen."
+msgstr "Päivitä albumiluettelo tai valitse toinen albumi ennen kuin yrität uudelleen."
 
-#: src/api_client/errors.rs:64 src/api_client/upload.rs:426
+#: src/api_client/errors.rs:64 src/api_client/upload.rs:443
 msgid "Immich rejected a file as too large"
 msgstr "Immich hylkäsi tiedoston liian suurena"
 
 #: src/api_client/errors.rs:66
-msgid ""
-"Reduce the file size, raise the server upload limit, or skip oversized files "
-"with folder rules."
-msgstr ""
-"Pienennä tiedostokokoa, korota palvelimen lähetysrajoitusta tai ohita liian "
-"suuret tiedostot kansiosäännöillä."
+msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
+msgstr "Pienennä tiedostokokoa, korota palvelimen lähetysrajoitusta tai ohita liian suuret tiedostot kansiosäännöillä."
 
 #: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich rajoitti pyyntönopeutta"
 
 #: src/api_client/errors.rs:72
-msgid ""
-"Wait a moment and retry. If this happens often, lower upload concurrency or "
-"check reverse proxy limits."
-msgstr ""
-"Odota hetki ja yritä uudelleen. Jos tämä toistuu usein, vähennä "
-"samanaikaisten lähetysten määrää tai tarkista käänteisvälityspalvelimen "
-"rajoitukset."
+msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
+msgstr "Odota hetki ja yritä uudelleen. Jos tämä toistuu usein, vähennä samanaikaisten lähetysten määrää tai tarkista käänteisvälityspalvelimen rajoitukset."
 
-#: src/api_client/errors.rs:76 src/api_client/upload.rs:445
+#: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich ei ole tilapäisesti saatavilla"
 
 #: src/api_client/errors.rs:78
-msgid ""
-"Wait a moment and retry. If it keeps happening, inspect the server and "
-"reverse proxy logs."
-msgstr ""
-"Odota hetki ja yritä uudelleen. Jos ongelma toistuu, tarkista palvelimen ja "
-"käänteisvälityspalvelimen lokit."
+msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
+msgstr "Odota hetki ja yritä uudelleen. Jos ongelma toistuu, tarkista palvelimen ja käänteisvälityspalvelimen lokit."
 
 #: src/api_client/errors.rs:94
 msgid "the upload"
@@ -128,7 +117,7 @@ msgstr "Immich ei voinut ottaa vastaan kohdetta {subject}"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:303
+#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:362
 msgid "Unnamed"
 msgstr "Nimetön"
 
@@ -179,26 +168,15 @@ msgstr "Immich-pyyntö aikakatkaistiin"
 
 #: src/api_client/errors.rs:128
 msgid "Check network quality and server responsiveness, then retry."
-msgstr ""
-"Tarkista verkon laatu ja palvelimen vasteaika, ja yritä sitten uudelleen."
-
-#: src/api_client/errors.rs:133 src/api_client/mod.rs:483
-msgid "Could not reach the Immich server"
-msgstr "Immich-palvelimeen ei saatu yhteyttä"
+msgstr "Tarkista verkon laatu ja palvelimen vasteaika, ja yritä sitten uudelleen."
 
 #: src/api_client/errors.rs:135
-msgid ""
-"Check the configured URLs, your network connection, and whether the server "
-"is online."
-msgstr ""
-"Tarkista määritetyt URL-osoitteet, verkkoyhteys ja se, onko palvelin "
-"verkossa."
+msgid "Check the configured URLs, your network connection, and whether the server is online."
+msgstr "Tarkista määritetyt URL-osoitteet, verkkoyhteys ja se, onko palvelin verkossa."
 
 #: src/api_client/errors.rs:143
-msgid ""
-"Retry the request after checking network connectivity and server health."
-msgstr ""
-"Yritä pyyntöä uudelleen tarkistettuasi verkkoyhteyden ja palvelimen tilan."
+msgid "Retry the request after checking network connectivity and server health."
+msgstr "Yritä pyyntöä uudelleen tarkistettuasi verkkoyhteyden ja palvelimen tilan."
 
 #: src/api_client/errors.rs:153
 msgid "The upload request failed before completion"
@@ -244,14 +222,9 @@ msgstr "Kirjastotilastojen pyyntö epäonnistui ennen valmistumistaan"
 msgid "The server version request failed before completion"
 msgstr "Palvelinversion pyyntö epäonnistui ennen valmistumistaan"
 
-#: src/api_client/mod.rs:589
-msgid "No active connection"
-msgstr "Ei aktiivista yhteyttä"
-
 #: src/api_client/search.rs:339
 msgid "Immich can't count by file name or deleted photos"
-msgstr ""
-"Immich ei voi laskea tiedostonimen tai poistettujen valokuvien perusteella"
+msgstr "Immich ei voi laskea tiedostonimen tai poistettujen valokuvien perusteella"
 
 #: src/api_client/tags.rs:81
 #, rust-format
@@ -267,76 +240,49 @@ msgstr "Tunnisteiden nimeäminen uudelleen vaatii uudemman Immich-version."
 msgid "Invalid month {month}"
 msgstr "Virheellinen kuukausi {month}"
 
-#: src/api_client/upload.rs:315
+#: src/api_client/upload.rs:303
 msgid "A queued file is no longer available"
 msgstr "Jonossa oleva tiedosto ei ole enää saatavilla"
 
-#: src/api_client/upload.rs:317
+#: src/api_client/upload.rs:305
 msgid "Mimick could not read a queued file"
 msgstr "Mimick ei voinut lukea jonossa olevaa tiedostoa"
 
-#: src/api_client/upload.rs:320
-msgid ""
-"Check that the watched folder still exists and that the file was not moved "
-"or deleted before upload."
-msgstr ""
-"Varmista, että valvottu kansio on edelleen olemassa ja että tiedostoa ei "
-"siirretty tai poistettu ennen lähetystä."
+#: src/api_client/upload.rs:308
+msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
+msgstr "Varmista, että valvottu kansio on edelleen olemassa ja että tiedostoa ei siirretty tai poistettu ennen lähetystä."
 
-#: src/api_client/upload.rs:322
-msgid ""
-"Verify folder permissions and make sure the file is still accessible to the "
-"app."
-msgstr ""
-"Tarkista kansion käyttöoikeudet ja varmista, että sovellus pääsee edelleen "
-"tiedostoon käsiksi."
+#: src/api_client/upload.rs:310
+msgid "Verify folder permissions and make sure the file is still accessible to the app."
+msgstr "Tarkista kansion käyttöoikeudet ja varmista, että sovellus pääsee edelleen tiedostoon käsiksi."
 
-#: src/api_client/upload.rs:337
+#: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick ei voinut avata jonossa olevaa tiedostoa"
 
-#: src/api_client/upload.rs:338
-msgid ""
-"The file may be locked, deleted, or outside the app's allowed folder access."
-msgstr ""
-"Tiedosto saattaa olla lukittu, poistettu tai sovelluksen sallitun "
-"kansiopääsyn ulkopuolella."
+#: src/api_client/upload.rs:326
+msgid "The file may be locked, deleted, or outside the app's allowed folder access."
+msgstr "Tiedosto saattaa olla lukittu, poistettu tai sovelluksen sallitun kansiopääsyn ulkopuolella."
 
-#: src/api_client/upload.rs:352
+#: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "Ei aktiivista palvelinyhteyttä"
 
-#: src/api_client/upload.rs:353
-msgid ""
-"Test the server connection in Settings and confirm at least one Immich URL "
-"is reachable."
-msgstr ""
-"Testaa palvelinyhteyttä asetuksissa ja varmista, että vähintään yksi "
-"Immichin URL-osoite on tavoitettavissa."
+#: src/api_client/upload.rs:341
+msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
+msgstr "Testaa palvelinyhteyttä asetuksissa ja varmista, että vähintään yksi Immichin URL-osoite on tavoitettavissa."
 
-#: src/api_client/upload.rs:428
-msgid ""
-"Reduce the file size, raise the server's upload limits, or use a folder rule "
-"to skip oversized files."
-msgstr ""
-"Pienennä tiedostokokoa, korota palvelimen lähetysrajoituksia tai ohita liian "
-"suuret tiedostot kansiosäännöllä."
+#: src/api_client/upload.rs:445
+msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
+msgstr "Pienennä tiedostokokoa, korota palvelimen lähetysrajoituksia tai ohita liian suuret tiedostot kansiosäännöllä."
 
-#: src/api_client/upload.rs:447
-msgid ""
-"Wait a moment and retry. If it keeps happening, check the server logs and "
-"reverse proxy."
-msgstr ""
-"Odota hetki ja yritä uudelleen. Jos ongelma toistuu, tarkista palvelimen ja "
-"käänteisvälityspalvelimen lokit."
+#: src/api_client/upload.rs:464
+msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
+msgstr "Odota hetki ja yritä uudelleen. Jos ongelma toistuu, tarkista palvelimen ja käänteisvälityspalvelimen lokit."
 
 #: src/autostart.rs:50
-msgid ""
-"Reason for requesting background access: Mimick must run in the background "
-"to automatically sync media to Immich."
-msgstr ""
-"Syy taustakäyttöoikeuden pyytämiseen: Mimickin on toimittava taustalla, "
-"jotta se voi automaattisesti synkronoida median Immichiin."
+msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
+msgstr "Syy taustakäyttöoikeuden pyytämiseen: Mimickin on toimittava taustalla, jotta se voi automaattisesti synkronoida median Immichiin."
 
 #: src/autostart.rs:58
 #, rust-format
@@ -436,38 +382,36 @@ msgstr "Palvelimen tiedot eivät ole saatavilla"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' "
-"permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
 "\n"
 "{err}"
 msgstr ""
-"API-avaimesi tarvitsee käyttöoikeudet 'server.about' ja "
-"'server.versionCheck'.\n"
+"API-avaimesi tarvitsee käyttöoikeudet 'server.about' ja 'server.versionCheck'.\n"
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:332
+#: src/library/account.rs:35 src/library/window_layout.rs:336
 msgid "Account"
 msgstr "Tili"
 
 #: src/library/account.rs:68
 #, rust-format
 msgid "Couldn't load this. Your API key needs the “{permission}” permission."
-msgstr ""
-"Tätä ei voitu ladata. API-avaimesi tarvitsee käyttöoikeuden ”{permission}”."
+msgstr "Tätä ei voitu ladata. API-avaimesi tarvitsee käyttöoikeuden ”{permission}”."
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
 #: src/library/admin.rs:235 src/library/album_delete.rs:123
-#: src/library/album_link.rs:187 src/library/album_wiring.rs:35
+#: src/library/album_link.rs:267 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:371
-#: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
-#: src/library/tags_view.rs:368 src/library/trash_view.rs:263
-#: src/settings_window/connectivity.rs:334
-#: src/settings_window/watch_folders/rules_dialog.rs:120
+#: src/library/map/location_dialog_widgets.rs:19
+#: src/library/people_view/bulk.rs:371 src/library/shared_links_view.rs:381
+#: src/library/sharing_view.rs:405 src/library/tags_view.rs:369
+#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:334
+#: src/settings_window/watch_folders/rules_dialog.rs:143
+#: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
 msgstr "Peru"
 
@@ -492,12 +436,8 @@ msgid "Signed-in Devices"
 msgstr "Sisäänkirjautuneet laitteet"
 
 #: src/library/account/devices.rs:22
-msgid ""
-"Browsers and apps signed in to your account. Mimick uses an API key, so it "
-"isn't listed."
-msgstr ""
-"Tiliisi sisäänkirjautuneet selaimet ja sovellukset. Mimick käyttää API-"
-"avainta, joten sitä ei ole luettelossa."
+msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
+msgstr "Tiliisi sisäänkirjautuneet selaimet ja sovellukset. Mimick käyttää API-avainta, joten sitä ei ole luettelossa."
 
 #: src/library/account/devices.rs:28
 msgid "Devices"
@@ -587,7 +527,7 @@ msgid "The secret is shown once after creation."
 msgstr "Salaisuus näytetään vain kerran luomisen jälkeen."
 
 #: src/library/account/keys.rs:99 src/library/album_picker.rs:433
-#: src/library/album_wiring.rs:36 src/library/tags_view.rs:287
+#: src/library/album_wiring.rs:36 src/library/tags_view.rs:288
 #: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "Luo"
@@ -618,8 +558,8 @@ msgstr ""
 "{secret}"
 
 #: src/library/account/keys.rs:152 src/library/admin.rs:217
-#: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
-#: src/library/shortcuts_dialog.rs:189
+#: src/library/content_state.rs:374 src/library/server_stats_dialog.rs:27
+#: src/library/shortcuts_dialog.rs:189 src/library/staging_view/layout.rs:172
 msgid "Close"
 msgstr "Sulje"
 
@@ -660,12 +600,8 @@ msgid "Get a new secret for this key?"
 msgstr "Haetaanko tälle avaimelle uusi salaisuus?"
 
 #: src/library/account/keys.rs:269
-msgid ""
-"Mimick saves the new secret and keeps working. Anything else using this key "
-"stops working until you give it the new secret."
-msgstr ""
-"Mimick tallentaa uuden salaisuuden ja jatkaa toimintaansa. Kaikki muu tätä "
-"avainta käyttävä lakkaa toimimasta, kunnes annat sille uuden salaisuuden."
+msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
+msgstr "Mimick tallentaa uuden salaisuuden ja jatkaa toimintaansa. Kaikki muu tätä avainta käyttävä lakkaa toimimasta, kunnes annat sille uuden salaisuuden."
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -687,19 +623,17 @@ msgstr "Kopioi uusi salaisuutesi"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
-"it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
-"Mimick käyttää sitä nyt, mutta ei voinut tallentaa sitä ({err}). Liitä se "
-"asetuksiin, jotta se säilyy:\n"
+"Mimick käyttää sitä nyt, mutta ei voinut tallentaa sitä ({err}). Liitä se asetuksiin, jotta se säilyy:\n"
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:311 src/library/context_menu.rs:377
-#: src/library/context_menu.rs:392 src/library/masonry/canvas_helpers.rs:146
-#: src/settings_window/mod.rs:65
+#: src/library/account/keys.rs:311 src/library/context_menu.rs:384
+#: src/library/context_menu.rs:399 src/library/masonry/canvas_helpers.rs:146
+#: src/settings_window/mod.rs:66
 msgid "OK"
 msgstr "OK"
 
@@ -716,10 +650,10 @@ msgid "Anything signing in with it stops working. This can't be undone."
 msgstr "Kaikki sillä kirjautuvat lakkaavat toimimasta. Tätä ei voi kumota."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:348
-#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:277
-#: src/library/shared_links_view.rs:377 src/library/tags_view.rs:202
-#: src/library/tags_view.rs:339 src/library/workflows_view.rs:315
+#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
+#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:284
+#: src/library/shared_links_view.rs:382 src/library/tags_view.rs:203
+#: src/library/tags_view.rs:340 src/library/workflows_view.rs:320
 msgid "Delete"
 msgstr "Poista"
 
@@ -775,7 +709,7 @@ msgstr "Näytä tunnisteet kirjastossa"
 msgid "Tags"
 msgstr "Tunnisteet"
 
-#: src/library/account/preferences.rs:81 src/library/folders_view.rs:115
+#: src/library/account/preferences.rs:81 src/library/folders_view.rs:114
 #: src/library/navigation.rs:213 src/library/shortcuts_dialog.rs:272
 #: src/library/sidebar/rows.rs:128
 msgid "Folders"
@@ -860,16 +794,16 @@ msgstr "Profiili"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:503
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
-#: src/library/tags_view.rs:369 src/library/workflows_view/editor.rs:196
-#: src/settings_window/watch_folders/rules_dialog.rs:122
+#: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
+#: src/settings_window/watch_folders/rules_dialog.rs:145
 msgid "Save"
 msgstr "Tallenna"
 
 #: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:502 src/library/people_view/bulk.rs:206
+#: src/library/people_view.rs:516 src/library/people_view/bulk.rs:206
 #: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "Nimi"
@@ -912,9 +846,7 @@ msgstr "Tiliäsi ei voitu ladata: {err}"
 
 #: src/library/account/profile.rs:195
 msgid "To use one of your photos, choose Set as Profile Picture in its menu."
-msgstr ""
-"Jos haluat käyttää jotakin valokuvistasi, valitse sen valikosta ”Aseta "
-"profiilikuvaksi”."
+msgstr "Jos haluat käyttää jotakin valokuvistasi, valitse sen valikosta ”Aseta profiilikuvaksi”."
 
 #: src/library/account/profile.rs:206
 msgid "Images"
@@ -982,20 +914,12 @@ msgid "Not Your Photos"
 msgstr "Valokuvat eivät ole omiasi"
 
 #: src/library/actions.rs:345
-msgid ""
-"Only the owner can change where a photo was taken, and the selected photos "
-"belong to other people."
-msgstr ""
-"Vain omistaja voi muuttaa valokuvan ottopaikkaa, ja valitut valokuvat "
-"kuuluvat muille."
+msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
+msgstr "Vain omistaja voi muuttaa valokuvan ottopaikkaa, ja valitut valokuvat kuuluvat muille."
 
 #: src/library/actions.rs:368
-msgid ""
-"Only the owner can change when a photo was taken, and the selected photos "
-"belong to other people."
-msgstr ""
-"Vain omistaja voi muuttaa valokuvan ottoaikaa, ja valitut valokuvat kuuluvat "
-"muille."
+msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
+msgstr "Vain omistaja voi muuttaa valokuvan ottoaikaa, ja valitut valokuvat kuuluvat muille."
 
 #: src/library/actions/trash.rs:60
 #, rust-format
@@ -1075,7 +999,7 @@ msgstr "{err} — vaatii oikeuden ”{permission}”."
 
 #: src/library/admin/integrity_dialog.rs:16 src/library/admin/overview.rs:75
 #: src/library/admin/queues.rs:79 src/library/album_activity/feed.rs:260
-#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
+#: src/library/content_state.rs:217 src/library/server_stats_dialog.rs:42
 msgid "Loading…"
 msgstr "Ladataan…"
 
@@ -1088,7 +1012,7 @@ msgstr "Ei merkittyjä kohteita."
 msgid "Copy path"
 msgstr "Kopioi polku"
 
-#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:87
+#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:86
 msgid "Path copied"
 msgstr "Polku kopioitu"
 
@@ -1117,7 +1041,7 @@ msgid "Storage by User"
 msgstr "Tallennustila käyttäjittäin"
 
 #: src/library/admin/overview.rs:163 src/library/admin/overview.rs:182
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:197
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
 msgid "Storage"
 msgstr "Tallennustila"
 
@@ -1133,7 +1057,7 @@ msgstr "Kirjasto yhteensä"
 #: src/library/admin/overview.rs:194 src/library/content_state.rs:119
 #: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:109 src/library/memories_view.rs:225
+#: src/library/memories.rs:109 src/library/memories_view.rs:232
 #: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
@@ -1214,11 +1138,8 @@ msgstr "Viivästetyt"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid ""
-"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-msgstr ""
-"Aktiiviset {active} · Odottavat {waiting} · Epäonnistuneet {failed} · "
-"Viivästetyt {delayed}"
+msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr "Aktiiviset {active} · Odottavat {waiting} · Epäonnistuneet {failed} · Viivästetyt {delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
@@ -1362,8 +1283,7 @@ msgstr "Suoritetaanko kaikki {name}-työt?"
 
 #: src/library/admin/queues.rs:281
 msgid "This re-processes every item in this queue and may take a long time."
-msgstr ""
-"Tämä käsittelee uudelleen jokaisen tämän jonon kohteen ja voi kestää kauan."
+msgstr "Tämä käsittelee uudelleen jokaisen tämän jonon kohteen ja voi kestää kauan."
 
 #: src/library/admin/queues.rs:282 src/library/admin/queues.rs:346
 msgid "Run"
@@ -1392,7 +1312,9 @@ msgstr "Tämä poistaa odottavat työt jonosta."
 
 #: src/library/admin/queues.rs:320 src/library/lightbox/rating.rs:28
 #: src/library/search_filters/choices.rs:164 src/library/search_view.rs:177
-#: src/settings_window/library.rs:239 src/settings_window/queue_inspector.rs:43
+#: src/settings_window/library.rs:248 src/settings_window/library.rs:265
+#: src/settings_window/queue_inspector.rs:43
+#: src/settings_window/wiring/library_wiring.rs:92
 msgid "Clear"
 msgstr "Tyhjennä"
 
@@ -1506,8 +1428,7 @@ msgid "Leave “{album_name}”?"
 msgstr "Poistutaanko albumista ”{album_name}”?"
 
 #: src/library/album_assets.rs:200
-msgid ""
-"You'll stop seeing its photos unless the owner shares it with you again."
+msgid "You'll stop seeing its photos unless the owner shares it with you again."
 msgstr "Et näe enää sen valokuvia, ellei omistaja jaa sitä kanssasi uudelleen."
 
 #: src/library/album_assets.rs:201
@@ -1525,12 +1446,8 @@ msgstr "Albumista poistuminen epäonnistui"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid ""
-"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
-"they don't create it again."
-msgstr ""
-"Mimick lähettää vielä. Poista ”{album_name}”, kun lähetykset valmistuvat, "
-"jotta sitä ei luoda uudelleen."
+msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
+msgstr "Mimick lähettää vielä. Poista ”{album_name}”, kun lähetykset valmistuvat, jotta sitä ei luoda uudelleen."
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1541,13 +1458,8 @@ msgid "Close Settings First"
 msgstr "Sulje asetukset ensin"
 
 #: src/library/album_delete.rs:36
-msgid ""
-"Deleting this album changes your watch folders, and saving the open Settings "
-"window would undo that. Close Settings, then delete the album."
-msgstr ""
-"Tämän albumin poistaminen muuttaa valvottuja kansioitasi, ja avoimen "
-"asetusikkunan tallentaminen kumoaisi sen. Sulje asetukset ja poista albumi "
-"sitten."
+msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
+msgstr "Tämän albumin poistaminen muuttaa valvottuja kansioitasi, ja avoimen asetusikkunan tallentaminen kumoaisi sen. Sulje asetukset ja poista albumi sitten."
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1562,8 +1474,7 @@ msgstr "Se poistetaan myös siltä henkilöltä, jonka kanssa se on jaettu."
 msgid "It's also removed for the {n} person it's shared with."
 msgid_plural "It's also removed for the {n} people it's shared with."
 msgstr[0] "Se poistetaan myös siltä {n} henkilöltä, jonka kanssa se on jaettu."
-msgstr[1] ""
-"Se poistetaan myös niiltä {n} henkilöltä, joiden kanssa se on jaettu."
+msgstr[1] "Se poistetaan myös niiltä {n} henkilöltä, joiden kanssa se on jaettu."
 
 #: src/library/album_delete.rs:61
 msgid "Its shared links stop working."
@@ -1591,12 +1502,8 @@ msgid "Stop watching these folders"
 msgstr "Lopeta näiden kansioiden valvonta"
 
 #: src/library/album_delete.rs:169
-msgid ""
-"So the album doesn't come back, photos in these folders go to your library "
-"instead of an album named after the folder:"
-msgstr ""
-"Jotta albumi ei palaa takaisin, näiden kansioiden valokuvat menevät "
-"kirjastoosi kansion mukaan nimetyn albumin sijaan:"
+msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
+msgstr "Jotta albumi ei palaa takaisin, näiden kansioiden valokuvat menevät kirjastoosi kansion mukaan nimetyn albumin sijaan:"
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1608,7 +1515,6 @@ msgid "Deleted “{album_name}”"
 msgstr "Poistettu ”{album_name}”"
 
 #: src/library/album_download.rs:20 src/library/controls.rs:387
-#: src/library/staging_view.rs:148
 msgid "Album"
 msgstr "Albumi"
 
@@ -1651,13 +1557,13 @@ msgstr "Albumi kiinnitetty"
 msgid "Album unpinned"
 msgstr "Albumin kiinnitys poistettu"
 
-#: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:29
-#: src/library/people_view.rs:383 src/library/saved_searches.rs:77
-#: src/library/tags_view.rs:227
+#: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:34
+#: src/library/people_view.rs:397 src/library/saved_searches.rs:77
+#: src/library/tags_view.rs:228
 msgid "Rename…"
 msgstr "Nimeä uudelleen…"
 
-#: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:31
+#: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:36
 #: src/library/window_layout/bulk_bar.rs:251
 msgid "Edit Description…"
 msgstr "Muokkaa kuvausta…"
@@ -1670,16 +1576,16 @@ msgstr "Valinnat…"
 msgid "Stack RAW+JPEG Pairs…"
 msgstr "Pinoa RAW+JPEG-parit…"
 
-#: src/library/album_edit.rs:86 src/library/albums_view/menu.rs:35
+#: src/library/album_edit.rs:86 src/library/albums_view/menu.rs:40
 msgid "Delete Album…"
 msgstr "Poista albumi…"
 
-#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:184
+#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:195
 msgid "Unpin Album"
 msgstr "Poista kiinnitys"
 
-#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:185
-#: src/library/albums_view/menu.rs:26 src/library/albums_view/menu.rs:39
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:196
+#: src/library/albums_view/menu.rs:27 src/library/albums_view/menu.rs:44
 msgid "Pin Album"
 msgstr "Kiinnitä albumi"
 
@@ -1697,8 +1603,8 @@ msgid "Album name"
 msgstr "Albumin nimi"
 
 #: src/library/album_edit.rs:114 src/library/download.rs:400
-#: src/library/saved_searches.rs:159 src/library/tags_view.rs:200
-#: src/library/tags_view.rs:311
+#: src/library/saved_searches.rs:159 src/library/tags_view.rs:201
+#: src/library/tags_view.rs:312
 msgid "Rename"
 msgstr "Nimeä uudelleen"
 
@@ -1710,87 +1616,85 @@ msgstr "Albumin kuvaus"
 msgid "Linked folder"
 msgstr "Linkitetty kansio"
 
-#: src/library/album_link.rs:48
+#: src/library/album_link.rs:46
 msgid "Unlink"
 msgstr "Poista linkitys"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:496
+#: src/library/album_link.rs:52 src/library/window_layout.rs:501
 msgid "No local folder linked"
 msgstr "Ei linkitettyä paikallista kansiota"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:498
+#: src/library/album_link.rs:54 src/library/window_layout.rs:503
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Pudota tiedostoja linkitettyyn kansioon synkronoidaksesi tämän albumin"
 
-#: src/library/album_link.rs:60 src/library/window_layout/responsive.rs:178
+#: src/library/album_link.rs:58 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
 msgstr "Linkitä kansio…"
 
-#: src/library/album_link.rs:184
+#: src/library/album_link.rs:88
+msgid "Device location"
+msgstr "Laitteen sijainti"
+
+#: src/library/album_link.rs:264
 msgid "Sync album"
 msgstr "Synkronoi albumi"
 
-#: src/library/album_link.rs:185
+#: src/library/album_link.rs:265
 msgid "Pick which directions to apply."
 msgstr "Valitse sovellettavat suunnat."
 
-#: src/library/album_link.rs:188 src/library/bulk_tags.rs:72
+#: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
 msgid "Apply"
 msgstr "Toteuta"
 
-#: src/library/album_link.rs:200
+#: src/library/album_link.rs:280
 #, rust-format
 msgid "Upload {n} item to album"
 msgid_plural "Upload {n} items to album"
 msgstr[0] "Lähetä {n} kohde albumiin"
 msgstr[1] "Lähetä {n} kohdetta albumiin"
 
-#: src/library/album_link.rs:209
+#: src/library/album_link.rs:289
 #, rust-format
 msgid "Download {n} item to folder"
 msgid_plural "Download {n} items to folder"
 msgstr[0] "Lataa {n} kohde kansioon"
 msgstr[1] "Lataa {n} kohdetta kansioon"
 
-#: src/library/album_link.rs:218
+#: src/library/album_link.rs:298
 #, rust-format
 msgid "Move {n} album item to trash"
 msgid_plural "Move {n} album items to trash"
 msgstr[0] "Siirrä {n} albumin kohde roskakoriin"
 msgstr[1] "Siirrä {n} albumin kohdetta roskakoriin"
 
-#: src/library/album_link.rs:227
+#: src/library/album_link.rs:307
 #, rust-format
 msgid "Move {n} local item to trash"
 msgid_plural "Move {n} local items to trash"
 msgstr[0] "Siirrä {n} paikallinen kohde roskakoriin"
 msgstr[1] "Siirrä {n} paikallista kohdetta roskakoriin"
 
-#: src/library/album_link.rs:292
+#: src/library/album_link.rs:372
 #, rust-format
-msgid ""
-"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural ""
-"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
-msgstr[0] ""
-"Jo synkronoitu. ({n} etäkohdetta ei voitu täsmäyttää — puuttuva "
-"tarkistussumma.)"
-msgstr[1] ""
-"Jo synkronoitu. ({n} etäkohdetta ei voitu täsmäyttää — puuttuva "
-"tarkistussumma.)"
+msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgstr[0] "Jo synkronoitu. ({n} etäkohdetta ei voitu täsmäyttää — puuttuva tarkistussumma.)"
+msgstr[1] "Jo synkronoitu. ({n} etäkohdetta ei voitu täsmäyttää — puuttuva tarkistussumma.)"
 
-#: src/library/album_link.rs:299
+#: src/library/album_link.rs:379
 msgid "Already in sync."
 msgstr "Jo synkronoitu."
 
-#: src/library/album_link.rs:307
+#: src/library/album_link.rs:387
 #, rust-format
 msgid "{n} remote item couldn't be matched (missing checksum)."
 msgid_plural "{n} remote items couldn't be matched (missing checksum)."
 msgstr[0] "{n} etäkohdetta ei voitu täsmäyttää (puuttuva tarkistussumma)."
 msgstr[1] "{n} etäkohdetta ei voitu täsmäyttää (puuttuva tarkistussumma)."
 
-#: src/library/album_link.rs:430
+#: src/library/album_link/actions.rs:125
 #, rust-format
 msgid "Link folder for album '{album_name}'"
 msgstr "Linkitä kansio albumille '{album_name}'"
@@ -1862,7 +1766,7 @@ msgstr "Albumia ei voitu luoda"
 msgid "Immich didn't return the new album."
 msgstr "Immich ei palauttanut uutta albumia."
 
-#: src/library/album_picker.rs:260 src/library/albums_view.rs:189
+#: src/library/album_picker.rs:260 src/library/albums_view.rs:190
 msgid "Filter albums"
 msgstr "Suodata albumeja"
 
@@ -1922,7 +1826,7 @@ msgid "Shared with"
 msgstr "Jaettu kohteelle"
 
 #: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:95
-#: src/library/sharing_view.rs:295
+#: src/library/sharing_view.rs:296
 msgid "Find people by name or email"
 msgstr "Etsi henkilöitä nimen tai sähköpostiosoitteen perusteella"
 
@@ -1959,7 +1863,7 @@ msgstr "Lopeta jakaminen tämän henkilön kanssa"
 msgid "Could Not Remove Person"
 msgstr "Henkilöä ei voitu poistaa"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:392
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "Lisää"
@@ -1968,14 +1872,14 @@ msgstr "Lisää"
 msgid "Could Not Share Album"
 msgstr "Albumia ei voitu jakaa"
 
-#: src/library/album_sync.rs:85
+#: src/library/album_sync.rs:96
 #, rust-format
 msgid "{n} album item"
 msgid_plural "{n} album items"
 msgstr[0] "{n} albumin kohde"
 msgstr[1] "{n} albumin kohdetta"
 
-#: src/library/album_wiring.rs:27 src/library/albums_view.rs:185
+#: src/library/album_wiring.rs:27 src/library/albums_view.rs:186
 msgid "Create album"
 msgstr "Luo albumi"
 
@@ -1983,47 +1887,47 @@ msgstr "Luo albumi"
 msgid "Choose a name for the new album."
 msgstr "Valitse nimi uudelle albumille."
 
-#: src/library/album_wiring.rs:92 src/library/source_loading.rs:97
+#: src/library/album_wiring.rs:94 src/library/source_loading.rs:90
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr "Albumeja ei voitu ladata: {err}"
 
-#: src/library/albums_view.rs:379
+#: src/library/albums_view.rs:400
 msgid "Shared by you"
 msgstr "Jakamasi"
 
-#: src/library/albums_view.rs:381
+#: src/library/albums_view.rs:402
 msgid "Your albums"
 msgstr "Omat albumit"
 
-#: src/library/albums_view.rs:384
+#: src/library/albums_view.rs:405
 msgid "Recent"
 msgstr "Viimeisimmät"
 
-#: src/library/albums_view.rs:386 src/library/albums_view/list.rs:155
+#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
 msgid "Shared with you"
 msgstr "Jaettu kanssasi"
 
-#: src/library/albums_view.rs:418
+#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} albumi"
 msgstr[1] "{n} albumia"
 
-#: src/library/albums_view.rs:452
+#: src/library/albums_view.rs:473
 msgid "Couldn't Tell Which Albums Are Yours"
 msgstr "Ei voitu selvittää, mitkä albumit ovat omiasi"
 
-#: src/library/albums_view.rs:453
+#: src/library/albums_view.rs:474
 msgid "Your API key needs the 'user.read' permission."
 msgstr "API-avaimesi tarvitsee käyttöoikeuden 'user.read'."
 
-#: src/library/albums_view.rs:457
+#: src/library/albums_view.rs:478
 msgid "No Shared Albums"
 msgstr "Ei jaettuja albumeja"
 
-#: src/library/albums_view.rs:458
+#: src/library/albums_view.rs:479
 msgid "Share one of your albums, or ask someone to share one with you."
 msgstr "Jaa jokin albumeistasi tai pyydä jotakuta jakamaan albumi kanssasi."
 
@@ -2036,8 +1940,8 @@ msgid "Group by year"
 msgstr "Ryhmittele vuoden mukaan"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
-#: src/library/places_view.rs:191
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
+#: src/library/places_view.rs:190
 msgid "List view"
 msgstr "Luettelonäkymä"
 
@@ -2049,23 +1953,23 @@ msgstr "Laajenna kaikki"
 msgid "Collapse all"
 msgstr "Supista kaikki"
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
 msgid "Grid view"
 msgstr "Ruudukkonäkymä"
 
-#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:144
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:155
 msgid "Owned"
 msgstr "Omat"
 
-#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:142
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:153
 msgid "Shared"
 msgstr "Jaetut"
 
-#: src/library/albums_view/list.rs:121 src/library/albums_view/tile.rs:35
+#: src/library/albums_view/list.rs:132 src/library/albums_view/tile.rs:62
 msgid "Pinned"
 msgstr "Kiinnitetty"
 
-#: src/library/albums_view/list.rs:128 src/library/albums_view/tile.rs:74
+#: src/library/albums_view/list.rs:139 src/library/albums_view/tile.rs:96
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
@@ -2073,25 +1977,36 @@ msgid_plural "{n} items"
 msgstr[0] "{n} kohde"
 msgstr[1] "{n} kohdetta"
 
-#: src/library/albums_view/menu.rs:27 src/library/people_view.rs:412
+#: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
+#: src/library/albums_view/menu.rs:145
+#: src/library/source_header/enrichment.rs:223
+msgid "Make Available Offline"
+msgstr "Tallenna offline-käyttöön"
+
+#: src/library/albums_view/menu.rs:32 src/library/people_view.rs:426
 #: src/library/people_view/bulk.rs:69
 msgid "Share…"
 msgstr "Jaa…"
 
-#: src/library/albums_view/menu.rs:28 src/library/context_menu/manage.rs:60
+#: src/library/albums_view/menu.rs:33 src/library/context_menu/manage.rs:60
 msgid "Create Share Link…"
 msgstr "Luo jakolinkki…"
 
-#: src/library/albums_view/menu.rs:34 src/library/albums_view/menu.rs:40
-#: src/library/context_menu.rs:154 src/library/shared_links_view.rs:431
+#: src/library/albums_view/menu.rs:39 src/library/albums_view/menu.rs:49
+#: src/library/context_menu.rs:161 src/library/shared_links_view.rs:436
 #: src/library/shortcuts_dialog.rs:139
 msgid "Download"
 msgstr "Lataa"
 
-#: src/library/albums_view/menu.rs:41
-#: src/library/source_header/enrichment.rs:277
+#: src/library/albums_view/menu.rs:50
+#: src/library/source_header/enrichment.rs:336
 msgid "Leave Album…"
 msgstr "Poistu albumista…"
+
+#: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
+#: src/library/source_header/enrichment.rs:221
+msgid "Remove Offline Copy"
+msgstr "Poista offline-kopio"
 
 #: src/library/albums_view/stats.rs:40
 #, rust-format
@@ -2144,7 +2059,7 @@ msgstr "Kuvauspäivämäärä"
 msgid "Pick date and time"
 msgstr "Valitse päivämäärä ja aika"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:277
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:291
 msgid "Favorite"
 msgstr "Suosikki"
 
@@ -2162,7 +2077,7 @@ msgstr "Muokkaa tietoja"
 msgid "Could Not Save Info"
 msgstr "Tietojen tallentaminen epäonnistui"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:167
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:185
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich hylkäsi päivityksen: {err}"
@@ -2472,9 +2387,7 @@ msgstr "Ei tunnisteita vielä. Kirjoita nimi luodaksesi uuden."
 
 #: src/library/bulk_tags.rs:206
 msgid "Check tags to add or uncheck to remove, then click Apply."
-msgstr ""
-"Valitse lisättävät tai poista valinta poistettavista tunnisteista ja "
-"napsauta Käytä."
+msgstr "Valitse lisättävät tai poista valinta poistettavista tunnisteista ja napsauta Käytä."
 
 #: src/library/bulk_tags.rs:208
 msgid "Use Add or Remove on each tag."
@@ -2529,13 +2442,8 @@ msgstr[1] "Kopioitu {n} valokuvaa"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid ""
-"Pasting into an album here adds all {count}. Only {local} are on this "
-"computer, so other apps such as Files paste those; use Download for the rest."
-msgstr ""
-"Liittäminen albumiin tässä lisää kaikki {count}. Vain {local} on tällä "
-"tietokoneella, joten muut sovellukset kuten Tiedostot liittävät ne; käytä "
-"lataustoimintoa muihin."
+msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
+msgstr "Liittäminen albumiin tässä lisää kaikki {count}. Vain {local} on tällä tietokoneella, joten muut sovellukset kuten Tiedostot liittävät ne; käytä lataustoimintoa muihin."
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2597,97 +2505,96 @@ msgstr "Immich {version}"
 msgid "Version unavailable"
 msgstr "Versio ei ole saatavilla"
 
-#: src/library/content_state.rs:140 src/settings_window/status_poll.rs:181
+#: src/library/content_state.rs:138 src/library/window_layout.rs:332
+#: src/offline_cache/mod.rs:113
+msgid "Offline Mode"
+msgstr "Offline-tila"
+
+#: src/library/content_state.rs:143 src/settings_window/status_poll.rs:181
 #: src/settings_window/wiring/connectivity_wiring.rs:34
 msgid "Connected through LAN"
 msgstr "Yhdistetty lähiverkon kautta"
 
-#: src/library/content_state.rs:141 src/settings_window/status_poll.rs:182
+#: src/library/content_state.rs:144 src/settings_window/status_poll.rs:182
 #: src/settings_window/wiring/connectivity_wiring.rs:36
 msgid "Connected through WAN"
 msgstr "Yhdistetty WAN-verkon kautta"
 
-#: src/library/content_state.rs:142 src/settings_window/status_poll.rs:183
+#: src/library/content_state.rs:145 src/settings_window/status_poll.rs:183
 msgid "Connected through configured server"
 msgstr "Yhdistetty määritetyn palvelimen kautta"
 
-#: src/library/content_state.rs:144 src/library/masonry/canvas/size_badge.rs:48
+#: src/library/content_state.rs:147 src/library/masonry/canvas/size_badge.rs:48
 #: src/library/sidebar.rs:37 src/tray_icon.rs:76
 msgid "Offline"
 msgstr "Offline-tilassa"
 
-#: src/library/content_state.rs:175
+#: src/library/content_state.rs:179
 msgid "queued asset"
 msgstr "jonossa oleva kohde"
 
-#: src/library/content_state.rs:176
+#: src/library/content_state.rs:180
 msgid "selected asset"
 msgstr "valittu kohde"
 
-#: src/library/content_state.rs:217
+#: src/library/content_state.rs:221
 msgid "Fetching library data from the Immich server"
 msgstr "Noudetaan kirjaston tietoja Immich-palvelimelta"
 
-#: src/library/content_state.rs:367 src/library/masonry/canvas_helpers.rs:143
+#: src/library/content_state.rs:371 src/library/masonry/canvas_helpers.rs:143
 #: src/library/server_stats_dialog.rs:161
 msgid "Missing API Permissions"
 msgstr "Puuttuvat API-käyttöoikeudet"
 
-#: src/library/content_state.rs:368
-msgid ""
-"Your API key is missing permissions required for the Library view. Please "
-"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
-"'person.read' enabled."
-msgstr ""
-"API-avaimeltasi puuttuu kirjastonäkymän vaatimia käyttöoikeuksia. Varmista, "
-"että avaimella on käytössä 'asset.read', 'asset.view', 'asset.download' ja "
-"'person.read'."
+#: src/library/content_state.rs:372
+msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
+msgstr "API-avaimeltasi puuttuu kirjastonäkymän vaatimia käyttöoikeuksia. Varmista, että avaimella on käytössä 'asset.read', 'asset.view', 'asset.download' ja 'person.read'."
 
-#: src/library/context_menu.rs:145
+#: src/library/context_menu.rs:152
 msgid "Copy Image"
 msgstr "Kopioi kuva"
 
-#: src/library/context_menu.rs:163 src/library/window_layout/bulk_bar.rs:74
+#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:74
 msgid "Export for Sharing…"
 msgstr "Vie jakamista varten…"
 
-#: src/library/context_menu.rs:172
+#: src/library/context_menu.rs:179
 msgid "Open In"
 msgstr "Avaa sovelluksessa"
 
-#: src/library/context_menu.rs:190 src/library/shortcuts_dialog.rs:274
+#: src/library/context_menu.rs:197 src/library/shortcuts_dialog.rs:274
 msgid "Slideshow"
 msgstr "Diaesitys"
 
-#: src/library/context_menu.rs:197
+#: src/library/context_menu.rs:204
 msgid "Leave Fullscreen"
 msgstr "Poistu koko näytön tilasta"
 
-#: src/library/context_menu.rs:199
+#: src/library/context_menu.rs:206
 msgid "Fullscreen"
 msgstr "Koko näyttö"
 
-#: src/library/context_menu.rs:247
+#: src/library/context_menu.rs:254
 msgid "Couldn't copy the photo"
 msgstr "Valokuvan kopioiminen epäonnistui"
 
-#: src/library/context_menu.rs:263
+#: src/library/context_menu.rs:270
 msgid "Image copied"
 msgstr "Kuva kopioitu"
 
-#: src/library/context_menu.rs:300
+#: src/library/context_menu.rs:307
 msgid "Could not decode the original image."
 msgstr "Alkuperäisen kuvan purkaminen epäonnistui."
 
-#: src/library/context_menu.rs:313
+#: src/library/context_menu.rs:320
 msgid "Couldn't open the file"
 msgstr "Tiedoston avaaminen epäonnistui"
 
-#: src/library/context_menu.rs:345
+#: src/library/context_menu.rs:352
 msgid "Could not locate a cache directory."
 msgstr "Välimuistihakemistoa ei löytynyt."
 
-#: src/library/context_menu.rs:372 src/library/lightbox/details.rs:205
+#: src/library/context_menu.rs:379 src/library/lightbox/details.rs:205
 msgid "Details"
 msgstr "Tiedot"
 
@@ -2747,16 +2654,16 @@ msgstr "Aseta sijainti…"
 msgid "Move to Trash"
 msgstr "Siirrä roskakoriin"
 
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:230
-#: src/library/tags_view.rs:243 src/library/workflows_view.rs:264
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:235
+#: src/library/tags_view.rs:244 src/library/workflows_view.rs:269
 msgid "Delete…"
 msgstr "Poista…"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:391
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:405
 msgid "Remove from Favorites"
 msgstr "Poista suosikeista"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:393
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:407
 msgid "Add to Favorites"
 msgstr "Lisää suosikkeihin"
 
@@ -2768,12 +2675,12 @@ msgstr "Palauta"
 msgid "Delete Permanently"
 msgstr "Poista pysyvästi"
 
-#: src/library/context_menu/menu.rs:62
+#: src/library/context_menu/menu.rs:83
 msgid "Photo Actions"
 msgstr "Valokuvatoiminnot"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:364
+#: src/library/window_layout.rs:368
 msgid "Newest"
 msgstr "Uusin"
 
@@ -2799,11 +2706,11 @@ msgid "Oldest"
 msgstr "Vanhin"
 
 #: src/library/controls/sort.rs:68 src/library/saved_searches.rs:206
-#: src/library/window_layout.rs:365
+#: src/library/window_layout.rs:369
 msgid "Filename"
 msgstr "Tiedostonimi"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:366
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:370
 msgid "File Type"
 msgstr "Tiedostotyyppi"
 
@@ -2934,81 +2841,59 @@ msgid "No Duplicates"
 msgstr "Ei kaksoiskappaleita"
 
 #: src/library/duplicates_view.rs:99
-msgid ""
-"Immich hasn't found any duplicate photos. It looks for them when its "
-"duplicate detection job runs."
-msgstr ""
-"Immich ei ole löytänyt kaksoiskappaleita. Se etsii niitä, kun "
-"kaksoiskappaleiden tunnistustyö suoritetaan."
+msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
+msgstr "Immich ei ole löytänyt kaksoiskappaleita. Se etsii niitä, kun kaksoiskappaleiden tunnistustyö suoritetaan."
 
 #: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
-msgstr ""
-"Napsauta valokuvaa säilyttääksesi sen tai siirtääksesi sen roskakoriin."
+msgstr "Napsauta valokuvaa säilyttääksesi sen tai siirtääksesi sen roskakoriin."
 
-#: src/library/duplicates_view.rs:226
+#: src/library/duplicates_view.rs:236
 msgid "Could Not Load Duplicates"
 msgstr "Kaksoiskappaleita ei voitu ladata"
 
-#: src/library/duplicates_view.rs:228 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:140 src/library/people_view.rs:173
-#: src/library/shared_links_view.rs:107 src/library/sharing_view.rs:108
-#: src/library/sharing_view.rs:200 src/library/tags_view.rs:78
-#: src/library/workflows_view.rs:145 src/library/workflows_view.rs:233
-#: src/library/workflows_view.rs:328 src/library/workflows_view/editor.rs:387
-#, rust-format
-msgid ""
-"{err}\n"
-"\n"
-"Your API key needs the '{permission}' permission."
-msgstr ""
-"{err}\n"
-"\n"
-"API-avaimesi tarvitsee käyttöoikeuden '{permission}'."
-
-#: src/library/duplicates_view.rs:275
+#: src/library/duplicates_view.rs:285
 #, rust-format
 msgid "Group {n} of {total}"
 msgstr "Ryhmä {n} / {total}"
 
-#: src/library/duplicates_view.rs:294
+#: src/library/duplicates_view.rs:304
 #, rust-format
 msgid "Trash {n} Photo"
 msgid_plural "Trash {n} Photos"
 msgstr[0] "Siirrä {n} valokuva roskakoriin"
 msgstr[1] "Siirrä {n} valokuvaa roskakoriin"
 
-#: src/library/duplicates_view.rs:296
+#: src/library/duplicates_view.rs:306
 #, rust-format
 msgid "Delete {n} Photo"
 msgid_plural "Delete {n} Photos"
 msgstr[0] "Poista {n} valokuva"
 msgstr[1] "Poista {n} valokuvaa"
 
-#: src/library/duplicates_view.rs:337
+#: src/library/duplicates_view.rs:347
 #, rust-format
 msgid "Delete {n} photo permanently?"
 msgid_plural "Delete {n} photos permanently?"
 msgstr[0] "Poistetaanko {n} valokuva pysyvästi?"
 msgstr[1] "Poistetaanko {n} valokuvaa pysyvästi?"
 
-#: src/library/duplicates_view.rs:347
+#: src/library/duplicates_view.rs:357
 msgid "Trash is turned off on this server, so this can't be undone."
-msgstr ""
-"Roskakori on poistettu käytöstä tällä palvelimella, joten tätä ei voi kumota."
+msgstr "Roskakori on poistettu käytöstä tällä palvelimella, joten tätä ei voi kumota."
 
-#: src/library/duplicates_view.rs:366
+#: src/library/duplicates_view.rs:376
 #, rust-format
 msgid "Kept {kept}, trashed {n}"
 msgid_plural "Kept {kept}, trashed {n}"
 msgstr[0] "Säilytetty {kept}, siirretty {n} roskakoriin"
 msgstr[1] "Säilytetty {kept}, siirretty {n} roskakoriin"
 
-#: src/library/duplicates_view.rs:388
+#: src/library/duplicates_view.rs:398
 msgid "Marked as not duplicates"
 msgstr "Merkitty, etteivät ole kaksoiskappaleita"
 
-#: src/library/duplicates_view.rs:418
+#: src/library/duplicates_view.rs:428
 msgid "Couldn't update the duplicates"
 msgstr "Kaksoiskappaleiden päivittäminen epäonnistui"
 
@@ -3104,11 +2989,11 @@ msgid "Less"
 msgstr "Vähemmän"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:367
-#: src/library/shared_links_view.rs:176
-#: src/library/source_header/enrichment.rs:283
-#: src/library/source_header/enrichment.rs:317
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:381
+#: src/library/shared_links_view.rs:181
+#: src/library/source_header/enrichment.rs:342
 #: src/library/source_header/enrichment.rs:376
+#: src/library/source_header/enrichment.rs:435
 msgid "More"
 msgstr "Enemmän"
 
@@ -3169,10 +3054,8 @@ msgid "Export Options"
 msgstr "Vientiasetukset"
 
 #: src/library/export_dialog.rs:94
-msgid ""
-"GPS location, camera info, and EXIF metadata are stripped automatically."
-msgstr ""
-"GPS-sijainti, kameratiedot ja EXIF-metatiedot poistetaan automaattisesti."
+msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
+msgstr "GPS-sijainti, kameratiedot ja EXIF-metatiedot poistetaan automaattisesti."
 
 #: src/library/export_dialog.rs:97
 msgid "Format"
@@ -3257,15 +3140,15 @@ msgstr "Lisää suosikkeihin (F)"
 msgid "Couldn't update the favorite"
 msgstr "Suosikin päivittäminen epäonnistui"
 
-#: src/library/folders_view.rs:69
+#: src/library/folders_view.rs:70
 msgid "Could Not Load Folders"
 msgstr "Kansioita ei voitu ladata"
 
-#: src/library/folders_view.rs:135
+#: src/library/folders_view.rs:134
 msgid "No Folders"
 msgstr "Ei kansioita"
 
-#: src/library/folders_view.rs:136
+#: src/library/folders_view.rs:135
 msgid "Folders appear once Immich has photos from them."
 msgstr "Kansiot tulevat näkyviin, kun Immichissä on niistä valokuvia."
 
@@ -3298,7 +3181,7 @@ msgid_plural "{n} folders"
 msgstr[0] "{n} kansio"
 msgstr[1] "{n} kansiota"
 
-#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:181
+#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:182
 #, rust-format
 msgid "Open {name}"
 msgstr "Avaa {name}"
@@ -3335,7 +3218,7 @@ msgid "Shared by {owner}"
 msgstr "Jakanut {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:329 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:333 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Ilmoitukset"
 
@@ -3470,10 +3353,14 @@ msgid "Size"
 msgstr "Koko"
 
 #: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
+#: src/library/staging_view/actions.rs:102
+#: src/library/staging_view/layout.rs:201
+#: src/settings_window/watch_folders/location_rows.rs:71
 msgid "Location"
 msgstr "Sijainti"
 
-#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:512
+#: src/library/lightbox/details.rs:252
+#: src/library/map/location_dialog_widgets.rs:103
 msgid "Place"
 msgstr "Paikka"
 
@@ -3486,12 +3373,12 @@ msgstr "Koordinaatit"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:293
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:336
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} Gt"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:298
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:341
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} Mt"
@@ -3579,9 +3466,7 @@ msgstr "Voimakkuus"
 
 #: src/library/lightbox/edit/pages.rs:125
 msgid "Drag over what to hide. Tap a box to move, resize, or change it."
-msgstr ""
-"Vedä piilotettavan alueen yli. Siirrä, muuta kokoa tai muokkaa ruutua "
-"napauttamalla sitä."
+msgstr "Vedä piilotettavan alueen yli. Siirrä, muuta kokoa tai muokkaa ruutua napauttamalla sitä."
 
 #: src/library/lightbox/edit/pages.rs:135
 msgid "Hide Faces"
@@ -3637,13 +3522,8 @@ msgid "Keep Original Details"
 msgstr "Säilytä alkuperäiset tiedot"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid ""
-"A saved copy keeps the original's camera details, date, place, caption, "
-"rating, and albums. Off, the copy is a new photo of its own."
-msgstr ""
-"Tallennettu kopio säilyttää alkuperäisen kameratiedot, päivämäärän, paikan, "
-"kuvatekstin, arvosanan ja albumit. Pois päältä ollessa kopio on täysin oma "
-"uusi valokuvansa."
+msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
+msgstr "Tallennettu kopio säilyttää alkuperäisen kameratiedot, päivämäärän, paikan, kuvatekstin, arvosanan ja albumit. Pois päältä ollessa kopio on täysin oma uusi valokuvansa."
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -3651,8 +3531,7 @@ msgstr "Pinoa alkuperäisen kanssa"
 
 #: src/library/lightbox/edit/panel.rs:177
 msgid "A saved copy becomes the cover of a stack, with the original under it."
-msgstr ""
-"Tallennetusta kopiosta tulee pinon kansi, ja alkuperäinen jää sen alle."
+msgstr "Tallennetusta kopiosta tulee pinon kansi, ja alkuperäinen jää sen alle."
 
 #: src/library/lightbox/edit/saving.rs:73
 msgid "Revert to the Original?"
@@ -3755,7 +3634,7 @@ msgid "Unknown Person"
 msgstr "Tuntematon henkilö"
 
 #: src/library/lightbox/files.rs:25
-#: src/settings_window/watch_folders/rules_dialog.rs:252
+#: src/settings_window/watch_folders/rules_dialog.rs:288
 msgid "Files"
 msgstr "Tiedostot"
 
@@ -3763,11 +3642,12 @@ msgstr "Tiedostot"
 msgid "Fullsize"
 msgstr "Täysikokoinen"
 
-#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:104
+#: src/library/lightbox/files.rs:84 src/library/staging_view/actions.rs:332
+#: src/settings_window/library.rs:108
 msgid "Preview"
 msgstr "Esikatselu"
 
-#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:103
+#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:107
 msgid "Thumbnail"
 msgstr "Pikkukuva"
 
@@ -3815,7 +3695,7 @@ msgstr "Tiedostoa ei voitu ladata"
 msgid "Delete file"
 msgstr "Poista tiedosto"
 
-#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:313
+#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:318
 #, rust-format
 msgid "Delete {name}?"
 msgstr "Poistetaanko {name}?"
@@ -3852,19 +3732,19 @@ msgstr "Karsintatila"
 msgid "Compare Side by Side"
 msgstr "Vertaa rinnakkain"
 
-#: src/library/lightbox/interaction/rendering.rs:90
+#: src/library/lightbox/interaction/rendering.rs:96
 msgid "On Immich and locally"
 msgstr "Immichissä ja paikallisesti"
 
-#: src/library/lightbox/interaction/rendering.rs:91
+#: src/library/lightbox/interaction/rendering.rs:97
 msgid "Local only"
 msgstr "Vain paikallinen"
 
-#: src/library/lightbox/interaction/rendering.rs:92
+#: src/library/lightbox/interaction/rendering.rs:98
 msgid "On Immich only"
 msgstr "Vain Immichissä"
 
-#: src/library/lightbox/interaction/rendering.rs:98
+#: src/library/lightbox/interaction/rendering.rs:104
 #, rust-format
 msgid "Created: {date}"
 msgstr "Luotu: {date}"
@@ -3882,7 +3762,7 @@ msgstr "Toisto ei ole saatavilla"
 msgid "Playback failed"
 msgstr "Toisto epäonnistui"
 
-#: src/library/lightbox/live.rs:111 src/library/lightbox/video.rs:128
+#: src/library/lightbox/live.rs:111 src/library/lightbox/video.rs:140
 msgid "Not connected to the Immich server."
 msgstr "Ei yhteyttä Immich-palvelimeen."
 
@@ -3942,7 +3822,7 @@ msgstr "Katsele ympärille (P)"
 msgid "No one is tagged yet."
 msgstr "Ketään ei ole vielä merkitty."
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:313
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:327
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "Näytä valokuvat henkilöstä {name}"
@@ -4080,7 +3960,7 @@ msgid_plural "Deleted {n} other photos"
 msgstr[0] "Poistettu {n} muu valokuva"
 msgstr[1] "Poistettu {n} muuta valokuvaa"
 
-#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:126
 msgid "Couldn't stack the photos"
 msgstr "Valokuvia ei voitu pinota"
 
@@ -4115,7 +3995,7 @@ msgstr "Lisää (Shift+F10)"
 msgid "Preview unavailable"
 msgstr "Esikatselu ei ole saatavilla"
 
-#: src/library/lightbox/widgets.rs:255
+#: src/library/lightbox/widgets.rs:255 src/library/staging_view/preview.rs:55
 msgid "Open in external app"
 msgstr "Avaa ulkoisessa sovelluksessa"
 
@@ -4213,62 +4093,67 @@ msgstr "Ei valokuvia tällä alueella"
 msgid "Your location isn't available"
 msgstr "Sijaintisi ei ole saatavilla"
 
-#: src/library/map/locate.rs:19
+#: src/library/map/locate.rs:23 src/library/map/locate.rs:30
 msgid "The location service did not answer in time."
 msgstr "Sijaintipalvelu ei vastannut ajoissa."
 
-#: src/library/map/locate.rs:43
+#: src/library/map/locate.rs:50
 #, rust-format
 msgid "Location access was not allowed ({err})."
 msgstr "Sijainnin käyttöä ei sallittu ({err})."
 
-#: src/library/map/locate.rs:49
+#: src/library/map/locate.rs:56
 msgid "The location service stopped before finding you."
 msgstr "Sijaintipalvelu pysähtyi ennen sijaintisi löytämistä."
 
-#: src/library/map/locate.rs:51
+#: src/library/map/locate.rs:58
 msgid "The location service returned an invalid position."
 msgstr "Sijaintipalvelu palautti virheellisen sijainnin."
 
-#: src/library/map/locate.rs:56
+#: src/library/map/locate.rs:63
 #, rust-format
-msgid ""
-"Location services are unavailable ({err}). Check that they are turned on."
-msgstr ""
-"Sijaintipalvelut eivät ole käytettävissä ({err}). Tarkista, että ne ovat "
-"päällä."
+msgid "Location services are unavailable ({err}). Check that they are turned on."
+msgstr "Sijaintipalvelut eivät ole käytettävissä ({err}). Tarkista, että ne ovat päällä."
 
-#: src/library/map/location_dialog.rs:118
-#: src/library/map/location_dialog.rs:127
-msgid "Set Location"
-msgstr "Aseta sijainti"
+#: src/library/map/location_dialog.rs:130
+msgid "Choose"
+msgstr "Valitse"
 
-#: src/library/map/location_dialog.rs:165
+#: src/library/map/location_dialog.rs:183
 msgid "Could Not Set Location"
 msgstr "Sijaintia ei voitu asettaa"
 
-#: src/library/map/location_dialog.rs:204 src/library/map/search.rs:34
+#: src/library/map/location_dialog.rs:224 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "Etsi paikkoja"
 
-#: src/library/map/location_dialog.rs:287
+#: src/library/map/location_dialog.rs:315
 msgid "Looking up…"
 msgstr "Haetaan…"
 
-#: src/library/map/location_dialog.rs:309
+#: src/library/map/location_dialog.rs:337
 msgid "No place name here"
 msgstr "Täällä ei ole paikan nimeä"
 
-#: src/library/map/location_dialog.rs:312
+#: src/library/map/location_dialog.rs:341
 msgid "Place name unavailable"
 msgstr "Paikan nimi ei ole saatavilla"
 
-#: src/library/map/location_dialog.rs:497
+#: src/library/map/location_dialog_widgets.rs:24
+#: src/library/map/location_dialog_widgets.rs:33
+msgid "Set Location"
+msgstr "Aseta sijainti"
+
+#: src/library/map/location_dialog_widgets.rs:81
 msgid "Latitude, Longitude"
 msgstr "Leveysaste, pituusaste"
 
-#: src/library/map/location_dialog.rs:501
+#: src/library/map/location_dialog_widgets.rs:85
+msgid "Use current location"
+msgstr "Käytä nykyistä sijaintia"
+
+#: src/library/map/location_dialog_widgets.rs:91
 msgid "Paste coordinates"
 msgstr "Liitä koordinaatit"
 
@@ -4417,8 +4302,7 @@ msgstr "Ei valokuvia, joissa on sijainti"
 
 #: src/library/map/status.rs:32
 msgid "Photos with GPS data, or a location you set, appear here"
-msgstr ""
-"Valokuvat, joissa on GPS-tietoja tai määrittämäsi sijainti, näkyvät täällä"
+msgstr "Valokuvat, joissa on GPS-tietoja tai määrittämäsi sijainti, näkyvät täällä"
 
 #: src/library/map/status.rs:34
 msgid "Could Not Load the Map"
@@ -4474,6 +4358,7 @@ msgid "HTTP 403"
 msgstr "HTTP 403"
 
 #: src/library/masonry/canvas/interaction.rs:292
+#: src/library/staging_view/model_helpers.rs:120
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -4481,12 +4366,8 @@ msgstr[0] "{n} tiedosto"
 msgstr[1] "{n} tiedostoa"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid ""
-"Your API key is missing permissions required to view thumbnails. Please "
-"ensure the key has 'asset.view' enabled."
-msgstr ""
-"API-avaimeltasi puuttuu pikkukuvien katseluun vaadittavia käyttöoikeuksia. "
-"Varmista, että avaimella on käytössä 'asset.view'."
+msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
+msgstr "API-avaimeltasi puuttuu pikkukuvien katseluun vaadittavia käyttöoikeuksia. Varmista, että avaimella on käytössä 'asset.view'."
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4524,52 +4405,52 @@ msgstr "Muistoa ei voitu muuttaa"
 msgid "Saved"
 msgstr "Tallennetut"
 
-#: src/library/memories_view.rs:138
+#: src/library/memories_view.rs:147
 msgid "Could Not Load Memories"
 msgstr "Muistojen lataus epäonnistui"
 
-#: src/library/memories_view.rs:160
+#: src/library/memories_view.rs:167
 msgid "No Saved Memories"
 msgstr "Ei tallennettuja muistoja"
 
-#: src/library/memories_view.rs:161
+#: src/library/memories_view.rs:168
 msgid "Save a memory to keep it easy to revisit."
 msgstr "Tallenna muisto, jotta löydät sen helposti uudelleen."
 
-#: src/library/memories_view.rs:165
+#: src/library/memories_view.rs:172
 msgid "No Memories"
 msgstr "Ei muistoja"
 
-#: src/library/memories_view.rs:166
+#: src/library/memories_view.rs:173
 msgid "Memories appear here once Immich generates them."
 msgstr "Muistot näkyvät täällä, kun Immich luo niitä."
 
-#: src/library/memories_view.rs:243
+#: src/library/memories_view.rs:250
 msgid "Unsave memory"
 msgstr "Poista muiston tallennus"
 
-#: src/library/memories_view.rs:245
+#: src/library/memories_view.rs:252
 msgid "Save memory"
 msgstr "Tallenna muisto"
 
-#: src/library/memories_view.rs:262
+#: src/library/memories_view.rs:269
 msgid "Delete memory"
 msgstr "Poista muisto"
 
-#: src/library/memories_view.rs:275
+#: src/library/memories_view.rs:282
 #, rust-format
 msgid "Delete “{title}”?"
 msgstr "Poistetaanko ”{title}”?"
 
-#: src/library/memories_view.rs:276
+#: src/library/memories_view.rs:283
 msgid "Your photos stay in your library."
 msgstr "Kuvasi pysyvät kirjastossasi."
 
-#: src/library/memories_view.rs:288
+#: src/library/memories_view.rs:295
 msgid "Couldn't update memory"
 msgstr "Muiston päivitys epäonnistui"
 
-#: src/library/memories_view.rs:298
+#: src/library/memories_view.rs:305
 msgid "Couldn't delete memory"
 msgstr "Muiston poisto epäonnistui"
 
@@ -4598,9 +4479,98 @@ msgid "Workflows"
 msgstr "Työnkulut"
 
 #: src/library/navigation.rs:220 src/library/sidebar/rows.rs:176
-#: src/library/window_layout.rs:334
+#: src/library/window_layout.rs:338
 msgid "Server Management"
 msgstr "Palvelimen hallinta"
+
+#: src/library/offline_ui.rs:18
+msgid "Offline — showing cached library"
+msgstr "Offline-tilassa — näytetään välimuistissa oleva kirjasto"
+
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
+#: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
+msgid "Retry"
+msgstr "Yritä uudelleen"
+
+#: src/library/offline_ui.rs:85
+msgid "Still unable to reach the Immich server"
+msgstr "Immich-palvelimeen ei vieläkään saada yhteyttä"
+
+#: src/library/offline_ui.rs:143
+msgid "Offline Mode — showing cached library"
+msgstr "Offline-tila — näytetään välimuistissa oleva kirjasto"
+
+#: src/library/offline_ui.rs:145
+msgid "Offline Mode — disk caching is off"
+msgstr "Offline-tila — levyn välimuisti on pois päältä"
+
+#: src/library/offline_ui.rs:147
+msgid "Go Online"
+msgstr "Siirry verkkotilaan"
+
+#: src/library/offline_ui.rs:150
+msgid "Server unreachable — showing cached library"
+msgstr "Palvelimeen ei saada yhteyttä — näytetään välimuistissa oleva kirjasto"
+
+#: src/library/offline_ui.rs:152
+msgid "Server unreachable — disk caching is off"
+msgstr "Palvelimeen ei saada yhteyttä — levyn välimuisti on pois päältä"
+
+#: src/library/offline_ui.rs:202
+#, rust-format
+msgid "Removed offline copy of '{name}'"
+msgstr "Albumin ”{name}” offline-kopio poistettu"
+
+#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+msgid "Enable Cache Files on Disk in Settings to save albums offline"
+msgstr "Ota asetuksista käyttöön ”Tallenna tiedostot levyn välimuistiin” tallentaaksesi albumeja offline-käyttöön"
+
+#: src/library/offline_ui.rs:215
+msgid "Connect to the server to make this album available offline"
+msgstr "Yhdistä palvelimeen tallentaaksesi tämän albumin offline-käyttöön"
+
+#: src/library/offline_ui.rs:222
+#, rust-format
+msgid "Downloading '{name}' for offline use…"
+msgstr "Ladataan albumia ”{name}” offline-käyttöön…"
+
+#: src/library/offline_ui.rs:237
+#, rust-format
+msgid "Downloading offline ({done}/{total})…"
+msgstr "Ladataan offline-käyttöön ({done}/{total})…"
+
+#: src/library/offline_ui.rs:240
+msgid "Downloading for offline use…"
+msgstr "Ladataan offline-käyttöön…"
+
+#: src/library/offline_ui.rs:241
+msgid "Available offline"
+msgstr "Saatavilla offline-tilassa"
+
+#: src/library/offline_ui.rs:242
+msgid "Offline sync incomplete"
+msgstr "Offline-synkronointi keskeneräinen"
+
+#: src/library/offline_ui.rs:250
+msgid "Unavailable Offline"
+msgstr "Ei saatavilla offline-tilassa"
+
+#: src/library/offline_ui.rs:252
+msgid "Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr "Yhdistä Immich-palvelimeen tai poista offline-tila käytöstä nähdäksesi tämän sivun."
+
+#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
+#: src/library/workflows_view/editor.rs:387
+#, rust-format
+msgid ""
+"{err}\n"
+"\n"
+"Your API key needs the '{permission}' permission."
+msgstr ""
+"{err}\n"
+"\n"
+"API-avaimesi tarvitsee käyttöoikeuden '{permission}'."
 
 #: src/library/people_share_dialog.rs:60
 #, rust-format
@@ -4639,7 +4609,7 @@ msgstr "Jaettu tällä hetkellä käyttäjille"
 msgid "Loading users…"
 msgstr "Ladataan käyttäjiä…"
 
-#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:405
+#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:406
 msgid "Share"
 msgstr "Jaa"
 
@@ -4659,11 +4629,10 @@ msgstr "Käyttöoikeutta ei voitu perua"
 
 #: src/library/people_share_dialog.rs:271
 msgid "No other users found. Listing users needs the 'user.read' permission."
-msgstr ""
-"Muita käyttäjiä ei löytynyt. Käyttäjien listaus vaatii oikeuden 'user.read'."
+msgstr "Muita käyttäjiä ei löytynyt. Käyttäjien listaus vaatii oikeuden 'user.read'."
 
-#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:207
-#: src/library/sharing_view.rs:347
+#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
+#: src/library/sharing_view.rs:348
 msgid "No one matches your search."
 msgstr "Kukaan ei vastaa hakuasi."
 
@@ -4692,57 +4661,55 @@ msgstr "Piilota nimeämättömät ihmiset"
 msgid "Show unnamed people"
 msgstr "Näytä nimeämättömät ihmiset"
 
-#: src/library/people_view.rs:171 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:185 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "Ihmisiä ei voitu ladata"
 
-#: src/library/people_view.rs:201
+#: src/library/people_view.rs:215
 msgid "No People"
 msgstr "Ei ihmisiä"
 
-#: src/library/people_view.rs:202
+#: src/library/people_view.rs:216
 msgid "People appear here once Immich has recognized faces in your photos."
-msgstr ""
-"Ihmiset tulevat näkyviin tänne, kun Immich on tunnistanut kasvoja "
-"valokuvissasi."
+msgstr "Ihmiset tulevat näkyviin tänne, kun Immich on tunnistanut kasvoja valokuvissasi."
 
-#: src/library/people_view.rs:206 src/library/places_view.rs:271
+#: src/library/people_view.rs:220 src/library/places_view.rs:285
 msgid "No Matches"
 msgstr "Ei osumia"
 
-#: src/library/people_view.rs:381
+#: src/library/people_view.rs:395
 msgid "Add Name…"
 msgstr "Lisää nimi…"
 
-#: src/library/people_view.rs:386 src/library/people_view/bulk.rs:72
+#: src/library/people_view.rs:400 src/library/people_view/bulk.rs:72
 msgid "Unhide"
 msgstr "Tuo näkyviin"
 
-#: src/library/people_view.rs:388 src/library/people_view/bulk.rs:71
+#: src/library/people_view.rs:402 src/library/people_view/bulk.rs:71
 msgid "Hide"
 msgstr "Piilota"
 
-#: src/library/people_view.rs:400
+#: src/library/people_view.rs:414
 msgid "Set Birthday…"
 msgstr "Aseta syntymäpäivä…"
 
-#: src/library/people_view.rs:407
+#: src/library/people_view.rs:421
 msgid "Merge People…"
 msgstr "Yhdistä ihmisiä…"
 
-#: src/library/people_view.rs:449
+#: src/library/people_view.rs:463
 msgid "Could Not Update Person"
 msgstr "Henkilöä ei voitu päivittää"
 
-#: src/library/people_view.rs:496
+#: src/library/people_view.rs:510
 msgid "Add Name"
 msgstr "Lisää nimi"
 
-#: src/library/people_view.rs:498
+#: src/library/people_view.rs:512
 msgid "Rename Person"
 msgstr "Nimeä henkilö uudelleen"
 
-#: src/library/people_view.rs:500
+#: src/library/people_view.rs:514
 msgid "This name is used in search and on the People page."
 msgstr "Tätä nimeä käytetään haussa ja Ihmiset-sivulla."
 
@@ -4786,13 +4753,8 @@ msgstr "Yhdistä"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid ""
-"Pick the people who are really {name}. Their faces move to {name} and "
-"they're removed. This can't be undone."
-msgstr ""
-"Valitse henkilöt, jotka ovat todellisuudessa {name}. Heidän kasvonsa "
-"siirretään henkilölle {name} ja heidät poistetaan. Tätä toimintoa ei voi "
-"kumota."
+msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
+msgstr "Valitse henkilöt, jotka ovat todellisuudessa {name}. Heidän kasvonsa siirretään henkilölle {name} ja heidät poistetaan. Tätä toimintoa ei voi kumota."
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -4922,44 +4884,42 @@ msgstr "Noir"
 msgid "Sepia"
 msgstr "Seepia"
 
-#: src/library/places_view.rs:124
+#: src/library/places_view.rs:123
 msgid "Filter places"
 msgstr "Suodata paikkoja"
 
-#: src/library/places_view.rs:128
+#: src/library/places_view.rs:127
 msgid "A – Z"
 msgstr "A – Ö"
 
-#: src/library/places_view.rs:128
+#: src/library/places_view.rs:127
 msgid "Z – A"
 msgstr "Ö – A"
 
-#: src/library/places_view.rs:131
+#: src/library/places_view.rs:130
 msgid "Sort places"
 msgstr "Lajittele paikat"
 
-#: src/library/places_view.rs:210
+#: src/library/places_view.rs:221
 msgid "Could Not Load Places"
 msgstr "Paikkoja ei voitu ladata"
 
-#: src/library/places_view.rs:225
+#: src/library/places_view.rs:239
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} paikka"
 msgstr[1] "{n} paikkaa"
 
-#: src/library/places_view.rs:266
+#: src/library/places_view.rs:280
 msgid "No Places"
 msgstr "Ei paikkoja"
 
-#: src/library/places_view.rs:267
+#: src/library/places_view.rs:281
 msgid "Photos with location data appear here grouped by city."
-msgstr ""
-"Sijaintitiedolla varustetut kuvat näkyvät täällä kaupungeittain "
-"ryhmiteltyinä."
+msgstr "Sijaintitiedolla varustetut kuvat näkyvät täällä kaupungeittain ryhmiteltyinä."
 
-#: src/library/places_view.rs:272
+#: src/library/places_view.rs:286
 msgid "No places match your filter."
 msgstr "Yksikään paikka ei vastaa suodatinta."
 
@@ -5083,7 +5043,7 @@ msgid "Timeline"
 msgstr "Aikajana"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:312
+#: src/library/source_header/enrichment.rs:371
 msgid "Hidden"
 msgstr "Piilotettu"
 
@@ -5261,13 +5221,8 @@ msgid "Server-wide statistics require administrator access."
 msgstr "Koko palvelimen laajuiset tilastot vaativat ylläpitäjän oikeudet."
 
 #: src/library/server_stats_dialog.rs:163
-msgid ""
-"Your API key must include the 'server.about', 'server.versionCheck', "
-"'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr ""
-"API-avaimesi on sisällettävä käyttöoikeudet 'server.about', "
-"'server.versionCheck', 'server.statistics' ja 'asset.statistics' tilastojen "
-"katseluun."
+msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr "API-avaimesi on sisällettävä käyttöoikeudet 'server.about', 'server.versionCheck', 'server.statistics' ja 'asset.statistics' tilastojen katseluun."
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5369,7 +5324,7 @@ msgid "Could Not Save Share Link"
 msgstr "Jakolinkkiä ei voitu tallentaa"
 
 #: src/library/shared_link_dialog.rs:271 src/library/shared_link_photos.rs:343
-#: src/library/shared_links_view.rs:340
+#: src/library/shared_links_view.rs:345
 msgid "Couldn't copy the link"
 msgstr "Linkkiä ei voitu kopioida"
 
@@ -5378,12 +5333,8 @@ msgid "Photos in Link"
 msgstr "Linkin valokuvat"
 
 #: src/library/shared_link_photos.rs:77
-msgid ""
-"Tap photos to take them out. To add some, select them in your library and "
-"choose Add to Share Link."
-msgstr ""
-"Poista valokuvia napauttamalla niitä. Lisää valokuvia valitsemalla ne "
-"kirjastossasi ja valitsemalla ”Lisää jakolinkkiin”."
+msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
+msgstr "Poista valokuvia napauttamalla niitä. Lisää valokuvia valitsemalla ne kirjastossasi ja valitsemalla ”Lisää jakolinkkiin”."
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5391,6 +5342,7 @@ msgid "Couldn't load the photos: {err}"
 msgstr "Valokuvia ei voitu ladata: {err}"
 
 #: src/library/shared_link_photos.rs:154
+#: src/library/staging_view/actions.rs:361
 msgid "Select"
 msgstr "Valitse"
 
@@ -5410,7 +5362,7 @@ msgstr "Niitä ei voitu poistaa: {err}"
 msgid "Couldn't load your links"
 msgstr "Linkkejäsi ei voitu ladata"
 
-#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:400
+#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:405
 msgid "Individual share"
 msgstr "Yksittäinen jako"
 
@@ -5423,12 +5375,8 @@ msgid "No Links to Add To"
 msgstr "Ei linkkejä, joihin lisätä"
 
 #: src/library/shared_link_photos.rs:320
-msgid ""
-"Albums' links always show the whole album. Make a link for some photos with "
-"Create Share Link first."
-msgstr ""
-"Albumien linkit näyttävät aina koko albumin. Luo ensin linkki tietyille "
-"valokuville valitsemalla ”Luo jakolinkki”."
+msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
+msgstr "Albumien linkit näyttävät aina koko albumin. Luo ensin linkki tietyille valokuville valitsemalla ”Luo jakolinkki”."
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5463,7 +5411,7 @@ msgstr "QR-koodia ei voitu luoda"
 msgid "The link is too long for a QR code."
 msgstr "Linkki on liian pitkä QR-koodille."
 
-#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:200
+#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:205
 msgid "QR Code"
 msgstr "QR-koodi"
 
@@ -5480,66 +5428,65 @@ msgid "No Shared Links"
 msgstr "Ei jaettuja linkkejä"
 
 #: src/library/shared_links_view.rs:47
-msgid ""
-"Create one from an album's or a photo's right-click menu, or from a "
-"selection."
+msgid "Create one from an album's or a photo's right-click menu, or from a selection."
 msgstr "Luo linkki albumin tai valokuvan pikavalikosta tai valinnasta."
 
-#: src/library/shared_links_view.rs:105
+#: src/library/shared_links_view.rs:112
 msgid "Could Not Load Shared Links"
 msgstr "Jaettuja linkkejä ei voitu ladata"
 
-#: src/library/shared_links_view.rs:208
+#: src/library/shared_links_view.rs:213
 msgid "Photos…"
 msgstr "Valokuvat…"
 
-#: src/library/shared_links_view.rs:223 src/library/workflows_view.rs:257
+#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:262
 msgid "Edit…"
 msgstr "Muokkaa…"
 
-#: src/library/shared_links_view.rs:319
+#: src/library/shared_links_view.rs:324
 msgid "Show QR code"
 msgstr "Näytä QR-koodi"
 
-#: src/library/shared_links_view.rs:330
+#: src/library/shared_links_view.rs:335
 msgid "Copy link"
 msgstr "Kopioi linkki"
 
-#: src/library/shared_links_view.rs:371
+#: src/library/shared_links_view.rs:376
 msgid "Delete this link?"
 msgstr "Poistetaanko tämä linkki?"
 
-#: src/library/shared_links_view.rs:373
+#: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
 msgstr "Kaikki sitä käyttävät menettävät pääsyn. Tätä ei voi kumota."
 
-#: src/library/shared_links_view.rs:389
+#: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
 msgstr "Linkkiä ei voitu poistaa"
 
-#: src/library/shared_links_view.rs:420
+#: src/library/shared_links_view.rs:425
 msgid "Expired"
 msgstr "Vanhentunut"
 
-#: src/library/shared_links_view.rs:423
+#: src/library/shared_links_view.rs:428
 #, rust-format
 msgid "Expires {date}"
 msgstr "Vanhenee {date}"
 
-#: src/library/shared_links_view.rs:424
+#: src/library/shared_links_view.rs:429
 msgid "Never expires"
 msgstr "Ei vanhene koskaan"
 
-#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:417
+#: src/library/shared_links_view.rs:435 src/library/staging_view/layout.rs:276
+#: src/library/staging_view/model_helpers.rs:159
+#: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "Lähetä"
 
-#: src/library/shared_links_view.rs:432
+#: src/library/shared_links_view.rs:437
 msgid "Exif"
 msgstr "Exif"
 
-#: src/library/shared_links_view.rs:433
+#: src/library/shared_links_view.rs:438
 msgid "Password"
 msgstr "Salasana"
 
@@ -5560,82 +5507,72 @@ msgid "Sharing With You"
 msgstr "Jakaa kanssasi"
 
 #: src/library/sharing_view.rs:45
-msgid ""
-"People who added you as a partner. Switch one on to see their photos in "
-"Photos."
-msgstr ""
-"Ihmiset, jotka ovat lisänneet sinut kumppanikseen. Ota käyttöön nähdäksesi "
-"heidän valokuvansa Valokuvat-näkymässä."
+msgid "People who added you as a partner. Switch one on to see their photos in Photos."
+msgstr "Ihmiset, jotka ovat lisänneet sinut kumppanikseen. Ota käyttöön nähdäksesi heidän valokuvansa Valokuvat-näkymässä."
 
-#: src/library/sharing_view.rs:106
+#: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
 msgstr "Kumppaneita ei voitu ladata"
 
-#: src/library/sharing_view.rs:129
+#: src/library/sharing_view.rs:130
 msgid "Use + to share your library with someone."
 msgstr "Käytä +-painiketta jakaaksesi kirjastosi jonkun kanssa."
 
-#: src/library/sharing_view.rs:139
+#: src/library/sharing_view.rs:140
 msgid "No one is sharing with you."
 msgstr "Kukaan ei jaa kanssasi."
 
-#: src/library/sharing_view.rs:185
+#: src/library/sharing_view.rs:186
 msgid "Show in Photos"
 msgstr "Näytä Valokuvissa"
 
-#: src/library/sharing_view.rs:198
+#: src/library/sharing_view.rs:199
 msgid "Could Not Change Partner"
 msgstr "Kumppania ei voitu muuttaa"
 
-#: src/library/sharing_view.rs:223
+#: src/library/sharing_view.rs:224
 msgid "Stop sharing"
 msgstr "Lopeta jakaminen"
 
-#: src/library/sharing_view.rs:237
+#: src/library/sharing_view.rs:238
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "Lopetetaanko jakaminen henkilön {name} kanssa?"
 
-#: src/library/sharing_view.rs:240
+#: src/library/sharing_view.rs:241
 msgid "They'll no longer see your photos and videos."
 msgstr "Hän ei enää näe valokuviasi ja videoitasi."
 
-#: src/library/sharing_view.rs:241
+#: src/library/sharing_view.rs:242
 msgid "Stop Sharing"
 msgstr "Lopeta jakaminen"
 
-#: src/library/sharing_view.rs:245
+#: src/library/sharing_view.rs:246
 msgid "Could Not Remove Partner"
 msgstr "Kumppania ei voitu poistaa"
 
-#: src/library/sharing_view.rs:303
+#: src/library/sharing_view.rs:304
 msgid "Loading people…"
 msgstr "Ladataan ihmisiä…"
 
-#: src/library/sharing_view.rs:345
+#: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
-msgstr ""
-"Muita ihmisiä ei löytynyt. Ihmisten luetteleminen vaatii käyttöoikeuden "
-"'user.read'."
+msgstr "Muita ihmisiä ei löytynyt. Ihmisten luetteleminen vaatii käyttöoikeuden 'user.read'."
 
-#: src/library/sharing_view.rs:378
+#: src/library/sharing_view.rs:379
 msgid "Add Partner"
 msgstr "Lisää kumppani"
 
-#: src/library/sharing_view.rs:401
+#: src/library/sharing_view.rs:402
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "Jaetaanko kirjastosi henkilön {name} kanssa?"
 
-#: src/library/sharing_view.rs:402
-msgid ""
-"They'll be able to see all your photos and videos. You can stop sharing at "
-"any time."
-msgstr ""
-"Hän näkee kaikki valokuvasi ja videosi. Voit lopettaa jakamisen milloin "
-"tahansa."
+#: src/library/sharing_view.rs:403
+msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
+msgstr "Hän näkee kaikki valokuvasi ja videosi. Voit lopettaa jakamisen milloin tahansa."
 
-#: src/library/sharing_view.rs:412
+#: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
 msgstr "Kumppania ei voitu lisätä"
 
@@ -5762,7 +5699,7 @@ msgstr "Avaa asetukset"
 msgid "Toggle sidebar"
 msgstr "Näytä/piilota sivupalkki"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:328
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:331
 msgid "Refresh"
 msgstr "Päivitä"
 
@@ -5842,7 +5779,8 @@ msgstr "Siirrä valinta roskakoriin"
 msgid "Deletes permanently in the Trash view"
 msgstr "Poistaa pysyvästi Roskakori-näkymässä"
 
-#: src/library/shortcuts_dialog.rs:96 src/library/staging_view.rs:193
+#: src/library/shortcuts_dialog.rs:96 src/library/staging_view/actions.rs:69
+#: src/library/staging_view/layout.rs:67
 msgid "Select all"
 msgstr "Valitse kaikki"
 
@@ -5855,11 +5793,8 @@ msgid "Select a whole day"
 msgstr "Valitse koko päivä"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid ""
-"The focused photo's day or month; or tap its date heading while selecting"
-msgstr ""
-"Kohdistetun valokuvan päivä tai kuukausi; tai napauta sen päivämääräotsikkoa "
-"valinnan aikana"
+msgid "The focused photo's day or month; or tap its date heading while selecting"
+msgstr "Kohdistetun valokuvan päivä tai kuukausi; tai napauta sen päivämääräotsikkoa valinnan aikana"
 
 #: src/library/shortcuts_dialog.rs:106
 msgid "Copy selection"
@@ -5947,8 +5882,7 @@ msgstr "Valitse kaikki tunnistettu teksti"
 
 #: src/library/shortcuts_dialog.rs:153
 msgid "Drag across text to select it; Ctrl-click adds or removes a box"
-msgstr ""
-"Valitse teksti vetämällä sen yli; Ctrl-napsautus lisää tai poistaa laatikon"
+msgstr "Valitse teksti vetämällä sen yli; Ctrl-napsautus lisää tai poistaa laatikon"
 
 #: src/library/shortcuts_dialog.rs:156
 msgid "Copy recognized text"
@@ -5992,9 +5926,7 @@ msgstr "Karsintatila"
 
 #: src/library/shortcuts_dialog.rs:182
 msgid "Auto-advances on Favorite (F), Reject to trash (X), or 1–5 star rating"
-msgstr ""
-"Siirtyy automaattisesti Suosikki (F), Roskakori (X) tai 1–5 tähden "
-"arvioinnilla"
+msgstr "Siirtyy automaattisesti Suosikki (F), Roskakori (X) tai 1–5 tähden arvioinnilla"
 
 #: src/library/shortcuts_dialog.rs:185
 msgid "Compare side by side"
@@ -6002,9 +5934,7 @@ msgstr "Vertaa rinnakkain"
 
 #: src/library/shortcuts_dialog.rs:187
 msgid "Left/Right switch candidate, S swaps, +/- zoom in sync, 1/2 favorite"
-msgstr ""
-"Vasen/Oikea vaihtaa ehdokasta, S vaihtaa paikkaa, +/- synkronoitu zoom, 1/2 "
-"suosikki"
+msgstr "Vasen/Oikea vaihtaa ehdokasta, S vaihtaa paikkaa, +/- synkronoitu zoom, 1/2 suosikki"
 
 #: src/library/shortcuts_dialog.rs:193
 msgid "Pause or resume"
@@ -6152,8 +6082,10 @@ msgstr "Kaikki albumit"
 msgid "Show recent albums"
 msgstr "Näytä viimeisimmät albumit"
 
-#: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:92 src/tray_icon.rs:191
+#: src/library/sidebar/rows.rs:8 src/library/staging_view/actions.rs:88
+#: src/library/staging_view/layout.rs:195
+#: src/library/window_layout/responsive.rs:83 src/settings_window/library.rs:96
+#: src/tray_icon.rs:191
 msgid "Library"
 msgstr "Kirjasto"
 
@@ -6277,11 +6209,11 @@ msgstr "Tallennustila, tila ja taustajonot"
 msgid "Play Slideshow"
 msgstr "Toista diaesitys"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:453
+#: src/library/source_header.rs:173 src/library/window_layout.rs:458
 msgid "Library data unavailable"
 msgstr "Kirjaston tiedot eivät ole saatavilla"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:454
+#: src/library/source_header.rs:174 src/library/window_layout.rs:459
 msgid "Could not load library assets"
 msgstr "Kirjaston kohteita ei voitu ladata"
 
@@ -6326,49 +6258,57 @@ msgstr "Takaisin kartalle"
 msgid "Full Grid"
 msgstr "Koko ruudukko"
 
-#: src/library/source_header/enrichment.rs:167
+#: src/library/source_header/enrichment.rs:198
 msgid "Show on Map"
 msgstr "Näytä kartalla"
 
-#: src/library/source_header/enrichment.rs:184
+#: src/library/source_header/enrichment.rs:243
 msgid "Share album"
 msgstr "Jaa albumi"
 
-#: src/library/source_header/enrichment.rs:200
+#: src/library/source_header/enrichment.rs:259
 msgid "Download album"
 msgstr "Lataa albumi"
 
-#: src/library/source_header/enrichment.rs:219
+#: src/library/source_header/enrichment.rs:278
 msgid "Create share link"
 msgstr "Luo jakolinkki"
 
-#: src/library/source_header/enrichment.rs:239
+#: src/library/source_header/enrichment.rs:298
 msgid "Search in album"
 msgstr "Etsi albumista"
 
-#: src/library/source_header/enrichment.rs:334
+#: src/library/source_header/enrichment.rs:393
 msgid "Remove from favorites"
 msgstr "Poista suosikeista"
 
-#: src/library/source_header/enrichment.rs:336
+#: src/library/source_header/enrichment.rs:395
 msgid "Add to favorites"
 msgstr "Lisää suosikkeihin"
 
-#: src/library/source_header/enrichment.rs:355
+#: src/library/source_header/enrichment.rs:414
 #, rust-format
 msgid "In {path}"
 msgstr "Kohteessa {path}"
 
-#: src/library/source_loading.rs:51 src/library/upload_picker.rs:35
+#: src/library/source_loading.rs:47 src/library/upload_picker.rs:35
 msgid "Upload to album"
 msgstr "Lähetä albumiin"
 
-#: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
-#: src/library/window_layout.rs:426
+#: src/library/source_loading.rs:49 src/library/upload_picker.rs:37
+#: src/library/window_layout.rs:431
 msgid "Upload to library"
 msgstr "Lähetä kirjastoon"
 
-#: src/library/source_loading.rs:418
+#: src/library/source_loading.rs:244
+msgid "Search is unavailable while offline."
+msgstr "Haku ei ole käytettävissä offline-tilassa."
+
+#: src/library/source_loading.rs:270
+msgid "Not available offline. Open while online or make album available offline."
+msgstr "Ei saatavilla offline-tilassa. Avaa verkkotilassa tai tallenna albumi offline-käyttöön."
+
+#: src/library/source_loading/pages.rs:95
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "Kirjaston kohteita ei voitu ladata: {err}"
@@ -6403,39 +6343,52 @@ msgid_plural "Stacked {n} pairs"
 msgstr[0] "Pinottiin {n} pari"
 msgstr[1] "Pinottiin {n} paria"
 
-#: src/library/staging_view.rs:44
-msgid "Mimick - Upload"
-msgstr "Mimick – Lähetys"
+#: src/library/staging_view.rs:64 src/library/staging_view/layout.rs:51
+msgid "Upload to Immich"
+msgstr "Lähetä Immichiin"
 
-#: src/library/staging_view.rs:144
-msgid "Upload selected files to library"
-msgstr "Lähetä valitut tiedostot kirjastoon"
-
-#: src/library/staging_view.rs:149
-msgid "Upload selected files to an album"
-msgstr "Lähetä valitut tiedostot albumiin"
-
-#: src/library/staging_view.rs:154
-msgid "Select all / Deselect all"
-msgstr "Valitse kaikki / Poista kaikkien valinta"
-
-#: src/library/staging_view.rs:199
+#: src/library/staging_view/actions.rs:67
 msgid "Deselect all"
 msgstr "Poista kaikkien valinta"
 
-#: src/library/staging_view.rs:220
-#, rust-format
-msgid "{n} file staged"
-msgid_plural "{n} files staged"
-msgstr[0] "{n} tiedosto valmisteltu"
-msgstr[1] "{n} tiedostoa valmisteltu"
+#: src/library/staging_view/actions.rs:143
+msgid "No supported media files to add"
+msgstr "Ei tuettuja mediatiedostoja lisättäväksi"
 
-#: src/library/staging_view.rs:226
+#: src/library/staging_view/actions.rs:145
+msgid "Already staged for upload"
+msgstr "Jo valmiina lähetettäväksi"
+
+#: src/library/staging_view/actions.rs:149
 #, rust-format
-msgid "{selected} of {n} selected"
-msgid_plural "{selected} of {n} selected"
-msgstr[0] "{selected} / {n} valittu"
-msgstr[1] "{selected} / {n} valittua"
+msgid "Added {n} file ({skipped} unsupported skipped)"
+msgid_plural "Added {n} files ({skipped} unsupported skipped)"
+msgstr[0] "Lisättiin {n} tiedosto ({skipped} ei-tuettua ohitettiin)"
+msgstr[1] "Lisättiin {n} tiedostoa ({skipped} ei-tuettua ohitettiin)"
+
+#: src/library/staging_view/actions.rs:166
+msgid "Add Files to Upload"
+msgstr "Lisää lähetettäviä tiedostoja"
+
+#: src/library/staging_view/actions.rs:221
+msgid "Choose Destination Album"
+msgstr "Valitse kohdealbumi"
+
+#: src/library/staging_view/actions.rs:237
+msgid "Optional location for staged uploads"
+msgstr "Valinnainen sijainti lähetettäville tiedostoille"
+
+#: src/library/staging_view/actions.rs:343
+msgid "Open in External App"
+msgstr "Avaa ulkoisessa sovelluksessa"
+
+#: src/library/staging_view/actions.rs:350
+msgid "Remove from Upload"
+msgstr "Poista lähetyksestä"
+
+#: src/library/staging_view/actions.rs:359
+msgid "Deselect"
+msgstr "Poista valinta"
 
 #: src/library/staging_view/album_picker.rs:28
 msgid "Upload to Album"
@@ -6448,12 +6401,9 @@ msgstr "Lähetys jonossa"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural ""
-"{n} files queued for upload. Progress is visible in the queue inspector."
-msgstr[0] ""
-"{n} tiedosto lisätty lähetysjonoon. Edistyminen näkyy jonotarkastimessa."
-msgstr[1] ""
-"{n} tiedostoa lisätty lähetysjonoon. Edistyminen näkyy jonotarkastimessa."
+msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
+msgstr[0] "{n} tiedosto lisätty lähetysjonoon. Edistyminen näkyy jonotarkastimessa."
+msgstr[1] "{n} tiedostoa lisätty lähetysjonoon. Edistyminen näkyy jonotarkastimessa."
 
 #: src/library/staging_view/album_picker.rs:62
 msgid "Upload Failed"
@@ -6463,11 +6413,8 @@ msgstr "Lähetys epäonnistui"
 #, rust-format
 msgid "{n} file failed to enqueue. Check the logs for details."
 msgid_plural "All {n} files failed to enqueue. Check the logs for details."
-msgstr[0] ""
-"{n} tiedoston lisääminen jonoon epäonnistui. Tarkista lisätiedot lokeista."
-msgstr[1] ""
-"Kaikkien {n} tiedoston lisääminen jonoon epäonnistui. Tarkista lisätiedot "
-"lokeista."
+msgstr[0] "{n} tiedoston lisääminen jonoon epäonnistui. Tarkista lisätiedot lokeista."
+msgstr[1] "Kaikkien {n} tiedoston lisääminen jonoon epäonnistui. Tarkista lisätiedot lokeista."
 
 #: src/library/staging_view/album_picker.rs:74
 msgid "Upload Partially Queued"
@@ -6477,120 +6424,271 @@ msgstr "Lähetys osittain jonossa"
 #, rust-format
 msgid "{n} file queued, {skipped} skipped (hash or path errors)."
 msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
-msgstr[0] ""
-"{n} tiedosto lisätty jonoon, {skipped} ohitettu (tarkistussumma- tai "
-"polkuvirheitä)."
-msgstr[1] ""
-"{n} tiedostoa lisätty jonoon, {skipped} ohitettu (tarkistussumma- tai "
-"polkuvirheitä)."
+msgstr[0] "{n} tiedosto lisätty jonoon, {skipped} ohitettu (tarkistussumma- tai polkuvirheitä)."
+msgstr[1] "{n} tiedostoa lisätty jonoon, {skipped} ohitettu (tarkistussumma- tai polkuvirheitä)."
 
-#: src/library/tags_view.rs:39 src/library/tags_view.rs:283
+#: src/library/staging_view/layout.rs:59 src/library/staging_view/layout.rs:151
+msgid "Add Files…"
+msgstr "Lisää tiedostoja…"
+
+#: src/library/staging_view/layout.rs:63
+msgid "Select files"
+msgstr "Valitse tiedostot"
+
+#: src/library/staging_view/layout.rs:72
+msgid "Remove selected from upload"
+msgstr "Poista valitut lähetyksestä"
+
+#: src/library/staging_view/layout.rs:104
+msgid "Server offline — uploads will queue until reconnected"
+msgstr "Palvelin ei ole tavoitettavissa — lähetykset asetetaan jonoon yhteyden palautumiseen asti"
+
+#: src/library/staging_view/layout.rs:157
+msgid "No Files Staged"
+msgstr "Ei valmisteltuja tiedostoja"
+
+#: src/library/staging_view/layout.rs:159
+msgid "Drop photos or videos here, or choose files to upload."
+msgstr "Pudota valokuvia tai videoita tähän, tai valitse lähetettävät tiedostot."
+
+#: src/library/staging_view/layout.rs:168
+msgid "Add More Files…"
+msgstr "Lisää lisää tiedostoja…"
+
+#: src/library/staging_view/layout.rs:185
+msgid "Uploads Queued"
+msgstr "Lähetykset asetettu jonoon"
+
+#: src/library/staging_view/layout.rs:186
+msgid "Progress is visible in the queue inspector."
+msgstr "Edistyminen näkyy jonotarkastimessa."
+
+#: src/library/staging_view/layout.rs:196
+msgid "Choose destination album"
+msgstr "Valitse kohdealbumi"
+
+#: src/library/staging_view/layout.rs:197
+msgid "Upload to Library (no album)"
+msgstr "Lähetä kirjastoon (ei albumia)"
+
+#: src/library/staging_view/layout.rs:202
+msgid "Tag staged uploads with a specific location"
+msgstr "Merkitse valmistellut lähetykset tietyllä sijainnilla"
+
+#: src/library/staging_view/layout.rs:203
+msgid "Clear upload location"
+msgstr "Tyhjennä lähetyksen sijainti"
+
+#: src/library/staging_view/model_helpers.rs:116
+msgid "No files staged"
+msgstr "Ei valmisteltuja tiedostoja"
+
+#: src/library/staging_view/model_helpers.rs:125
+#, rust-format
+msgid "{selected} of {n} selected"
+msgstr "{selected} / {n} valittu"
+
+#: src/library/staging_view/model_helpers.rs:142
+msgid "Queuing…"
+msgstr "Lisätään jonoon…"
+
+#: src/library/staging_view/model_helpers.rs:147
+#, rust-format
+msgid "Upload {n} Selected"
+msgid_plural "Upload {n} Selected"
+msgstr[0] "Lähetä {n} valittu"
+msgstr[1] "Lähetä {n} valittua"
+
+#: src/library/staging_view/model_helpers.rs:155
+#, rust-format
+msgid "Upload {n} File"
+msgid_plural "Upload {n} Files"
+msgstr[0] "Lähetä {n} tiedosto"
+msgstr[1] "Lähetä {n} tiedostoa"
+
+#: src/library/staging_view/model_helpers.rs:180
+#, rust-format
+msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
+msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
+msgstr[0] "{n} tiedosto asetettu jonoon lähetettäväksi albumiin ”{album}”. Edistyminen näkyy jonotarkastimessa."
+msgstr[1] "{n} tiedostoa asetettu jonoon lähetettäväksi albumiin ”{album}”. Edistyminen näkyy jonotarkastimessa."
+
+#: src/library/staging_view/model_helpers.rs:188
+#, rust-format
+msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
+msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
+msgstr[0] "{n} tiedosto asetettu jonoon lähetettäväksi kirjastoosi. Edistyminen näkyy jonotarkastimessa."
+msgstr[1] "{n} tiedostoa asetettu jonoon lähetettäväksi kirjastoosi. Edistyminen näkyy jonotarkastimessa."
+
+#: src/library/staging_view/model_helpers.rs:198
+#, rust-format
+msgid "{skipped} file skipped."
+msgid_plural "{skipped} files skipped."
+msgstr[0] "{skipped} tiedosto ohitettiin."
+msgstr[1] "{skipped} tiedostoa ohitettiin."
+
+#: src/library/staging_view/model_helpers.rs:212
+msgid "Could not queue selected files for upload"
+msgstr "Valittuja tiedostoja ei voitu lisätä lähetysjonoon"
+
+#: src/library/staging_view/model_helpers.rs:217
+#, rust-format
+msgid "Queued {n} file for “{album}”"
+msgid_plural "Queued {n} files for “{album}”"
+msgstr[0] "{n} tiedosto jonossa albumiin ”{album}”"
+msgstr[1] "{n} tiedostoa jonossa albumiin ”{album}”"
+
+#: src/library/staging_view/model_helpers.rs:225
+#, rust-format
+msgid "Queued {n} file for upload"
+msgid_plural "Queued {n} files for upload"
+msgstr[0] "{n} tiedosto jonossa lähetettäväksi"
+msgstr[1] "{n} tiedostoa jonossa lähetettäväksi"
+
+#: src/library/staging_view/model_helpers.rs:233
+#, rust-format
+msgid "Queued {n} file ({skipped} skipped)"
+msgid_plural "Queued {n} files ({skipped} skipped)"
+msgstr[0] "{n} tiedosto jonossa ({skipped} ohitettu)"
+msgstr[1] "{n} tiedostoa jonossa ({skipped} ohitettu)"
+
+#: src/library/staging_view/preview.rs:51
+msgid "Select for upload"
+msgstr "Valitse lähetettäväksi"
+
+#: src/library/staging_view/preview.rs:59
+msgid "Remove from upload"
+msgstr "Poista lähetyksestä"
+
+#: src/library/staging_view/preview.rs:116
+msgid "Open in External Player"
+msgstr "Avaa ulkoisessa soittimessa"
+
+#: src/library/staging_view/preview.rs:122
+msgid "Video File"
+msgstr "Videotiedosto"
+
+#: src/library/staging_view/preview.rs:127
+msgid "Preview Unavailable"
+msgstr "Esikatselu ei saatavilla"
+
+#: src/library/staging_view/preview.rs:141
+msgid "Previous file"
+msgstr "Edellinen tiedosto"
+
+#: src/library/staging_view/preview.rs:145
+msgid "Next file"
+msgstr "Seuraava tiedosto"
+
+#: src/library/staging_view/preview.rs:271
+#, rust-format
+msgid "{pos} of {total} · {size}"
+msgstr "{pos} / {total} · {size}"
+
+#: src/library/tags_view.rs:39 src/library/tags_view.rs:284
 msgid "New Tag"
 msgstr "Uusi tunniste"
 
-#: src/library/tags_view.rs:76
+#: src/library/tags_view.rs:79
 msgid "Could Not Load Tags"
 msgstr "Tunnisteita ei voitu ladata"
 
-#: src/library/tags_view.rs:102
+#: src/library/tags_view.rs:103
 msgid "All Tags"
 msgstr "Kaikki tunnisteet"
 
-#: src/library/tags_view.rs:120
+#: src/library/tags_view.rs:121
 msgid "No Tags"
 msgstr "Ei tunnisteita"
 
-#: src/library/tags_view.rs:121
-msgid ""
-"Create a tag with New Tag, or tag photos from the lightbox details pane."
-msgstr ""
-"Luo tunniste valitsemalla ”Uusi tunniste” tai lisää valokuviin tunnisteita "
-"katseluohjelman lisätietoruudusta."
+#: src/library/tags_view.rs:122
+msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgstr "Luo tunniste valitsemalla ”Uusi tunniste” tai lisää valokuviin tunnisteita katseluohjelman lisätietoruudusta."
 
-#: src/library/tags_view.rs:124
+#: src/library/tags_view.rs:125
 msgid "No Tags Inside"
 msgstr "Ei tunnisteita sisällä"
 
-#: src/library/tags_view.rs:125
+#: src/library/tags_view.rs:126
 msgid "Use New Tag to add one here."
 msgstr "Lisää sellainen tähän valitsemalla ”Uusi tunniste”."
 
-#: src/library/tags_view.rs:143
+#: src/library/tags_view.rs:144
 #, rust-format
 msgid "Show photos tagged {value}"
 msgstr "Näytä valokuvat, joilla on tunniste {value}"
 
-#: src/library/tags_view.rs:149
+#: src/library/tags_view.rs:150
 #, rust-format
 msgid "{n} tag inside"
 msgid_plural "{n} tags inside"
 msgstr[0] "{n} tunniste sisällä"
 msgstr[1] "{n} tunnistetta sisällä"
 
-#: src/library/tags_view.rs:201
+#: src/library/tags_view.rs:202
 msgid "Change color"
 msgstr "Vaihda väriä"
 
-#: src/library/tags_view.rs:235
+#: src/library/tags_view.rs:236
 msgid "Change Color…"
 msgstr "Vaihda väriä…"
 
-#: src/library/tags_view.rs:274
+#: src/library/tags_view.rs:275
 #, rust-format
 msgid "The tag is created inside {parent}."
 msgstr "Tunniste luodaan kohteeseen {parent}."
 
-#: src/library/tags_view.rs:286 src/library/tags_view.rs:310
+#: src/library/tags_view.rs:287 src/library/tags_view.rs:311
 msgid "Tag name"
 msgstr "Tunnisteen nimi"
 
-#: src/library/tags_view.rs:295
+#: src/library/tags_view.rs:296
 msgid "Could Not Create Tag"
 msgstr "Tunnistetta ei voitu luoda"
 
-#: src/library/tags_view.rs:307
+#: src/library/tags_view.rs:308
 msgid "Rename Tag"
 msgstr "Nimeä tunniste uudelleen"
 
-#: src/library/tags_view.rs:308
+#: src/library/tags_view.rs:309
 msgid "Photos keep the tag under its new name."
 msgstr "Valokuvat säilyttävät tunnisteen uudella nimellä."
 
-#: src/library/tags_view.rs:317
+#: src/library/tags_view.rs:318
 msgid "Couldn't rename the tag"
 msgstr "Tunnistetta ei voitu nimetä uudelleen"
 
-#: src/library/tags_view.rs:323
+#: src/library/tags_view.rs:324
 msgid "Could Not Rename Tag"
 msgstr "Tunnistetta ei voitu nimetä uudelleen"
 
-#: src/library/tags_view.rs:335
+#: src/library/tags_view.rs:336
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "Poistetaanko ”{name}”?"
 
-#: src/library/tags_view.rs:338
+#: src/library/tags_view.rs:339
 msgid "The tag is removed from every photo. This can't be undone."
 msgstr "Tunniste poistetaan kaikista valokuvista. Tätä ei voi kumota."
 
-#: src/library/tags_view.rs:343
+#: src/library/tags_view.rs:344
 msgid "Could Not Delete Tag"
 msgstr "Tunnistetta ei voitu poistaa"
 
-#: src/library/tags_view.rs:364
+#: src/library/tags_view.rs:365
 #, rust-format
 msgid "Color for “{name}”"
 msgstr "Väri kohteelle ”{name}”"
 
-#: src/library/tags_view.rs:390
+#: src/library/tags_view.rs:391
 msgid "Could Not Change Color"
 msgstr "Väriä ei voitu vaihtaa"
 
-#: src/library/tags_view.rs:447
+#: src/library/tags_view.rs:448
 msgid "Custom color"
 msgstr "Mukautettu väri"
 
-#: src/library/tags_view.rs:469
+#: src/library/tags_view.rs:470
 msgid "Custom"
 msgstr "Mukautettu"
 
@@ -6678,13 +6776,17 @@ msgstr "%B %Y"
 msgid "This photo isn't in your Photos timeline"
 msgstr "Tämä valokuva ei ole Kuvat-aikajanallasi"
 
+#: src/library/timeline/scope.rs:169
+msgid "No cached timeline available offline"
+msgstr "Välimuistissa olevaa aikajanaa ei ole saatavilla offline-tilassa"
+
+#: src/library/timeline/scope.rs:285
+msgid "No cached photos for this month"
+msgstr "Ei välimuistissa olevia valokuvia tältä kuukaudelta"
+
 #: src/library/trash_view.rs:36
-msgid ""
-"Immich permanently deletes trashed items after its retention period (30 days "
-"by default)."
-msgstr ""
-"Immich poistaa roskakorissa olevat kohteet pysyvästi säilytysajan jälkeen "
-"(oletuksena 30 päivää)."
+msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
+msgstr "Immich poistaa roskakorissa olevat kohteet pysyvästi säilytysajan jälkeen (oletuksena 30 päivää)."
 
 #: src/library/trash_view.rs:67
 msgid "Restore All"
@@ -6712,8 +6814,7 @@ msgstr "Poistetaanko tämä kohde pysyvästi?"
 
 #: src/library/trash_view.rs:189
 msgid "This can't be undone. Local copies in your watch folders are kept."
-msgstr ""
-"Tätä ei voi kumota. Paikalliset kopiot valvotuissa kansioissa säilytetään."
+msgstr "Tätä ei voi kumota. Paikalliset kopiot valvotuissa kansioissa säilytetään."
 
 #: src/library/trash_view.rs:218
 msgid "Could Not Delete"
@@ -6724,10 +6825,8 @@ msgid "Empty the trash?"
 msgstr "Tyhjennetäänkö roskakori?"
 
 #: src/library/trash_view.rs:238
-msgid ""
-"Everything in the Immich trash is deleted permanently. This can't be undone."
-msgstr ""
-"Kaikki Immichin roskakorissa oleva poistetaan pysyvästi. Tätä ei voi kumota."
+msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
+msgstr "Kaikki Immichin roskakorissa oleva poistetaan pysyvästi. Tätä ei voi kumota."
 
 #: src/library/trash_view.rs:244
 msgid "Could Not Empty Trash"
@@ -6745,22 +6844,22 @@ msgstr "Lähetä ja lisää pinoon…"
 msgid "Upload and Stack"
 msgstr "Lähetä ja pinoa"
 
-#: src/library/upload_stack.rs:107
+#: src/library/upload_stack.rs:111
 msgid "Stack created"
 msgstr "Pino luotu"
 
-#: src/library/upload_stack.rs:109
+#: src/library/upload_stack.rs:113
 msgid "Added to the stack"
 msgstr "Lisätty pinoon"
 
-#: src/library/upload_stack.rs:130
+#: src/library/upload_stack.rs:134
 #, rust-format
 msgid "Couldn't upload {n} file"
 msgid_plural "Couldn't upload {n} files"
 msgstr[0] "{n} tiedoston lähetys epäonnistui"
 msgstr[1] "{n} tiedoston lähetys epäonnistui"
 
-#: src/library/upload_stack.rs:138
+#: src/library/upload_stack.rs:142
 msgid "Immich didn't accept the upload."
 msgstr "Immich ei hyväksynyt lähetystä."
 
@@ -6821,9 +6920,7 @@ msgstr "Näytä vain kahden päivän välillä otetut valokuvat"
 
 #: src/library/utilities/controls.rs:112
 msgid "Show the photos without a place taken between these days."
-msgstr ""
-"Näytä ilman sijaintia olevat valokuvat, jotka on otettu näiden päivien "
-"välillä."
+msgstr "Näytä ilman sijaintia olevat valokuvat, jotka on otettu näiden päivien välillä."
 
 #: src/library/utilities/controls.rs:153
 #, rust-format
@@ -6920,7 +7017,7 @@ msgstr "GStreamer GTK 4 -videonielua (gst-plugin-gtk4) ei ole asennettu."
 msgid "Audio"
 msgstr "Ääni"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:135
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:139
 msgid "Off"
 msgstr "Pois"
 
@@ -6928,85 +7025,89 @@ msgstr "Pois"
 msgid "Subtitles"
 msgstr "Tekstitykset"
 
-#: src/library/window_layout.rs:107
+#: src/library/window_layout.rs:109
 msgid "Mimick Library"
 msgstr "Mimick-kirjasto"
 
-#: src/library/window_layout.rs:280
+#: src/library/window_layout.rs:283
 msgid "Toggle sidebar (F9)"
 msgstr "Sivupalkki päälle/pois (F9)"
 
-#: src/library/window_layout.rs:284
+#: src/library/window_layout.rs:287
 msgid "Back (Alt+Left)"
 msgstr "Takaisin (Alt+Vasen)"
 
-#: src/library/window_layout.rs:289
+#: src/library/window_layout.rs:292
 msgid "Menu"
 msgstr "Valikko"
 
-#: src/library/window_layout.rs:297
+#: src/library/window_layout.rs:300
 msgid "Search (Ctrl+K)"
 msgstr "Etsi (Ctrl+K)"
 
-#: src/library/window_layout.rs:303
+#: src/library/window_layout.rs:306
 msgid "Select assets (Esc to exit)"
 msgstr "Valitse kohteet (Esc poistuu)"
 
-#: src/library/window_layout.rs:337 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:341 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Jonotarkastin"
 
-#: src/library/window_layout.rs:340 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:344 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:202
 msgid "Settings"
 msgstr "Asetukset"
 
-#: src/library/window_layout.rs:341
+#: src/library/window_layout.rs:345
 msgid "Keyboard Shortcuts"
 msgstr "Pikanäppäimet"
 
-#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:346 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Tietoja – Mimick"
 
-#: src/library/window_layout.rs:397
+#: src/library/window_layout.rs:402
 msgid "Remote"
 msgstr "Palvelimella"
 
-#: src/library/window_layout.rs:398
+#: src/library/window_layout.rs:403
 msgid "Local"
 msgstr "Paikallinen"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:404
 msgid "Unified"
 msgstr "Yhdistetty"
 
-#: src/library/window_layout.rs:402
+#: src/library/window_layout.rs:407
 msgid "Asset source"
 msgstr "Kohteiden lähde"
 
-#: src/library/window_layout.rs:419
+#: src/library/window_layout.rs:424
 msgid "Paste from Clipboard"
 msgstr "Liitä leikepöydältä"
 
-#: src/library/window_layout.rs:427
+#: src/library/window_layout.rs:432
 msgid "More ways to upload"
 msgstr "Lisää tapoja lähettää"
 
-#: src/library/window_layout.rs:448
+#: src/library/window_layout.rs:453
 msgid "Nothing to show"
 msgstr "Ei näytettävää"
 
-#: src/library/window_layout.rs:449
+#: src/library/window_layout.rs:454
 msgid "No assets match the current view"
 msgstr "Mikään kohde ei vastaa nykyistä näkymää"
 
-#: src/library/window_layout.rs:504
-#: src/settings_window/watch_folders/rules_dialog.rs:238
+#: src/library/window_layout.rs:510
+msgid "Folder rules & upload location"
+msgstr "Kansiosäännöt ja lähetyksen sijainti"
+
+#: src/library/window_layout.rs:516
+#: src/settings_window/watch_folders/rules_dialog.rs:273
 msgid "Sync"
 msgstr "Synkronoi"
 
-#: src/library/window_layout.rs:510
+#: src/library/window_layout.rs:522
 msgid "Link"
 msgstr "Linkitä"
 
@@ -7066,63 +7167,63 @@ msgstr "Uusi työnkulku"
 msgid "Automate actions when photos are created or updated."
 msgstr "Automatisoi toimintoja kuvia luotaessa tai päivitettäessä."
 
-#: src/library/workflows_view.rs:143
+#: src/library/workflows_view.rs:147
 msgid "Could Not Load Workflows"
 msgstr "Työnkulkuja ei voitu ladata"
 
-#: src/library/workflows_view.rs:156
+#: src/library/workflows_view.rs:161
 msgid "No Workflows"
 msgstr "Ei työnkulkuja"
 
-#: src/library/workflows_view.rs:158
+#: src/library/workflows_view.rs:163
 msgid "Use + to create a workflow."
 msgstr "Luo työnkulku painamalla +."
 
-#: src/library/workflows_view.rs:180
+#: src/library/workflows_view.rs:185
 #, rust-format
 msgid "{n} step"
 msgid_plural "{n} steps"
 msgstr[0] "{n} vaihe"
 msgstr[1] "{n} vaihetta"
 
-#: src/library/workflows_view.rs:194 src/library/workflows_view.rs:309
+#: src/library/workflows_view.rs:199 src/library/workflows_view.rs:314
 #: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "Nimetön työnkulku"
 
-#: src/library/workflows_view.rs:211
+#: src/library/workflows_view.rs:216
 msgid "Enable workflow"
 msgstr "Ota työnkulku käyttöön"
 
-#: src/library/workflows_view.rs:230
+#: src/library/workflows_view.rs:235
 msgid "Could Not Update Workflow"
 msgstr "Työnkulkua ei voitu päivittää"
 
-#: src/library/workflows_view.rs:250
+#: src/library/workflows_view.rs:255
 msgid "Workflow options"
 msgstr "Työnkulun asetukset"
 
-#: src/library/workflows_view.rs:260
+#: src/library/workflows_view.rs:265
 msgid "View Logs…"
 msgstr "Näytä lokit…"
 
-#: src/library/workflows_view.rs:261
+#: src/library/workflows_view.rs:266
 msgid "Copy Share JSON"
 msgstr "Kopioi jako-JSON"
 
-#: src/library/workflows_view.rs:297
+#: src/library/workflows_view.rs:302
 msgid "Workflow JSON copied"
 msgstr "Työnkulun JSON kopioitu"
 
-#: src/library/workflows_view.rs:299
+#: src/library/workflows_view.rs:304
 msgid "Could Not Export Workflow"
 msgstr "Työnkulkua ei voitu viedä"
 
-#: src/library/workflows_view.rs:314
+#: src/library/workflows_view.rs:319
 msgid "This workflow will stop running and be removed."
 msgstr "Tämä työnkulku pysäytetään ja poistetaan."
 
-#: src/library/workflows_view.rs:326
+#: src/library/workflows_view.rs:331
 msgid "Could Not Delete Workflow"
 msgstr "Työnkulkua ei voitu poistaa"
 
@@ -7247,7 +7348,7 @@ msgstr "Valitse metodi…"
 msgid "Step config must be a JSON object or empty."
 msgstr "Vaiheen asetuksen on oltava JSON-objekti tai tyhjä."
 
-#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:522
+#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:525
 msgid "Paused by user"
 msgstr "Käyttäjän keskeyttämä"
 
@@ -7274,35 +7375,31 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick: Yhteys katkesi"
 
 #: src/notifications.rs:57
-msgid ""
-"Could not reach the Immich server. Uploads will resume automatically when "
-"connectivity is restored."
-msgstr ""
-"Immich-palvelimeen ei saatu yhteyttä. Lähetykset jatkuvat automaattisesti, "
-"kun yhteys palautuu."
+msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
+msgstr "Immich-palvelimeen ei saatu yhteyttä. Lähetykset jatkuvat automaattisesti, kun yhteys palautuu."
 
-#: src/queue_manager.rs:265
+#: src/queue_manager.rs:268
 #, rust-format
 msgid "Target album: {name}"
 msgstr "Kohdealbumi: {name}"
 
-#: src/queue_manager.rs:363
+#: src/queue_manager.rs:366
 msgid "Removed from retry queue"
 msgstr "Poistettu uudelleenyritysjonosta"
 
-#: src/queue_manager.rs:376 src/queue_manager.rs:387
+#: src/queue_manager.rs:379 src/queue_manager.rs:390
 msgid "Manual retry"
 msgstr "Manuaalinen uudelleenyritys"
 
-#: src/queue_manager.rs:525
+#: src/queue_manager.rs:528
 msgid "Deferred on metered network"
 msgstr "Lykätty käytön mukaan laskutettavassa verkossa"
 
-#: src/queue_manager.rs:527
+#: src/queue_manager.rs:530
 msgid "Deferred while on battery power"
 msgstr "Lykätty akkuvirralla ollessa"
 
-#: src/queue_manager.rs:529
+#: src/queue_manager.rs:532
 msgid "Deferred during quiet hours"
 msgstr "Lykätty hiljaisina tunteina"
 
@@ -7317,11 +7414,8 @@ msgid "Upload failed for {path}"
 msgstr "Lähetys epäonnistui kohteelle {path}"
 
 #: src/queue_manager/progress.rs:274
-msgid ""
-"Review the latest server and permission settings, then retry the failed item."
-msgstr ""
-"Tarkista uusimmat palvelin- ja käyttöoikeusasetukset ja yritä sitten "
-"epäonnistunutta kohdetta uudelleen."
+msgid "Review the latest server and permission settings, then retry the failed item."
+msgstr "Tarkista uusimmat palvelin- ja käyttöoikeusasetukset ja yritä sitten epäonnistunutta kohdetta uudelleen."
 
 #: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
@@ -7345,23 +7439,16 @@ msgid "Detailed Logs"
 msgstr "Yksityiskohtaiset lokit"
 
 #: src/settings_window/actions_ui.rs:23
-msgid ""
-"Record more while you reproduce a problem, then export. The log grows faster."
-msgstr ""
-"Tallenna enemmän toistaessasi ongelmaa ja vie loki sitten. Lokitiedosto "
-"kasvaa nopeammin."
+msgid "Record more while you reproduce a problem, then export. The log grows faster."
+msgstr "Tallenna enemmän toistaessasi ongelmaa ja vie loki sitten. Lokitiedosto kasvaa nopeammin."
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
 msgstr "Vie diagnostiikka"
 
 #: src/settings_window/actions_ui.rs:34
-msgid ""
-"For bug reports: settings, status, and the end of the log, with private "
-"details removed."
-msgstr ""
-"Virheraportteja varten: asetukset, tila ja lokin loppuosa ilman yksityisiä "
-"tietoja."
+msgid "For bug reports: settings, status, and the end of the log, with private details removed."
+msgstr "Virheraportteja varten: asetukset, tila ja lokin loppuosa ilman yksityisiä tietoja."
 
 #: src/settings_window/appearance.rs:22
 msgid "Style"
@@ -7401,9 +7488,7 @@ msgstr "Automaattisen käynnistyksen lupa tarvitaan"
 
 #: src/settings_window/apply.rs:237
 msgid "Mimick was not allowed to start automatically at login."
-msgstr ""
-"Mimickin ei sallittu käynnistyä automaattisesti sisäänkirjautumisen "
-"yhteydessä."
+msgstr "Mimickin ei sallittu käynnistyä automaattisesti sisäänkirjautumisen yhteydessä."
 
 #: src/settings_window/apply.rs:239
 msgid "Could Not Update Startup Setting"
@@ -7442,12 +7527,12 @@ msgid "Higher is faster but uses more bandwidth."
 msgstr "Suurempi on nopeampi, mutta käyttää enemmän kaistanleveyttä."
 
 #: src/settings_window/behavior.rs:65
-#: src/settings_window/watch_folders/rules_dialog.rs:304
+#: src/settings_window/watch_folders/rules_dialog.rs:344
 msgid "Upload XMP Sidecars"
 msgstr "Lähetä XMP-aputiedostot"
 
 #: src/settings_window/behavior.rs:66
-#: src/settings_window/watch_folders/rules_dialog.rs:305
+#: src/settings_window/watch_folders/rules_dialog.rs:345
 msgid "Send .xmp edit files along with their photos."
 msgstr "Lähetä .xmp-muokkaustiedostot valokuvien mukana."
 
@@ -7516,7 +7601,7 @@ msgid "New Files Only"
 msgstr "Vain uudet tiedostot"
 
 #: src/settings_window/behavior.rs:190
-#: src/settings_window/watch_folders/rules_dialog.rs:194
+#: src/settings_window/watch_folders/rules_dialog.rs:228
 msgid "When Mimick Starts, Check"
 msgstr "Kun Mimick käynnistyy, tarkista"
 
@@ -7558,9 +7643,7 @@ msgstr "Mukautetut välityspalvelimen otsakkeet"
 
 #: src/settings_window/connectivity.rs:174
 msgid "Optional HTTP headers for reverse proxies (e.g. Cloudflare Access)"
-msgstr ""
-"Valinnaiset HTTP-otsakkeet käänteisille välityspalvelimille (esim. "
-"Cloudflare Access)"
+msgstr "Valinnaiset HTTP-otsakkeet käänteisille välityspalvelimille (esim. Cloudflare Access)"
 
 #: src/settings_window/connectivity.rs:177
 msgid "1 header configured"
@@ -7614,234 +7697,230 @@ msgstr "Virheellinen sisäinen URL"
 msgid "Invalid External URL"
 msgstr "Virheellinen ulkoinen URL"
 
-#: src/settings_window/library.rs:67
+#: src/settings_window/library.rs:71
 msgid "Open Map Places in a Full Grid"
 msgstr "Avaa karttapaikat koko ruudukossa"
 
-#: src/settings_window/library.rs:68
+#: src/settings_window/library.rs:72
 msgid "Otherwise their photos open beside the map."
 msgstr "Muutoin niiden valokuvat avataan kartan vieressä."
 
-#: src/settings_window/library.rs:76
+#: src/settings_window/library.rs:80
 msgid "Film Strip in Lightbox"
 msgstr "Filminauha katselutilassa"
 
-#: src/settings_window/library.rs:77
+#: src/settings_window/library.rs:81
 msgid "Show thumbnails beneath the current photo."
 msgstr "Näytä pikkukuvat nykyisen kuvan alla."
 
-#: src/settings_window/library.rs:94
+#: src/settings_window/library.rs:98
 msgid "Open Originals in Lightbox"
 msgstr "Avaa alkuperäiset katseluohjelmassa"
 
-#: src/settings_window/library.rs:95
+#: src/settings_window/library.rs:99
 msgid "Slower to open."
 msgstr "Hitaampi avata."
 
-#: src/settings_window/library.rs:99
+#: src/settings_window/library.rs:103
 msgid "Thumbnail Quality"
 msgstr "Pikkukuvien laatu"
 
-#: src/settings_window/library.rs:100
+#: src/settings_window/library.rs:104
 msgid "Sharper thumbnails use more memory."
 msgstr "Terävämmät pikkukuvat käyttävät enemmän muistia."
 
-#: src/settings_window/library.rs:102
+#: src/settings_window/library.rs:106
 msgid "Automatic"
 msgstr "Automaattinen"
 
-#: src/settings_window/library.rs:105
+#: src/settings_window/library.rs:109
 msgid "Full Size"
 msgstr "Täysi koko"
 
-#: src/settings_window/library.rs:110
+#: src/settings_window/library.rs:114
 msgid "Fit Thumbnails to Tiles"
 msgstr "Sovita pikkukuvat ruutuihin"
 
-#: src/settings_window/library.rs:112
+#: src/settings_window/library.rs:116
 msgid "Preview and Full Size thumbnails use far less memory."
-msgstr ""
-"Esikatselu- ja täysikokoiset pikkukuvat käyttävät huomattavasti vähemmän "
-"muistia."
+msgstr "Esikatselu- ja täysikokoiset pikkukuvat käyttävät huomattavasti vähemmän muistia."
 
-#: src/settings_window/library.rs:128
+#: src/settings_window/library.rs:132
 msgid "Date Headings"
 msgstr "Päivämääräotsikot"
 
-#: src/settings_window/library.rs:130
+#: src/settings_window/library.rs:134
 msgid "Dates between photos in Photos, albums, and other timelines."
-msgstr ""
-"Päivämäärät valokuvien välissä Kuvat-näkymässä, albumeissa ja muilla "
-"aikajanoilla."
+msgstr "Päivämäärät valokuvien välissä Kuvat-näkymässä, albumeissa ja muilla aikajanoilla."
 
-#: src/settings_window/library.rs:133
+#: src/settings_window/library.rs:137
 msgid "By Day"
 msgstr "Päivän mukaan"
 
-#: src/settings_window/library.rs:134
+#: src/settings_window/library.rs:138
 msgid "By Month"
 msgstr "Kuukauden mukaan"
 
-#: src/settings_window/library.rs:145
+#: src/settings_window/library.rs:149
 msgid "Grid Appearance"
 msgstr "Ruudukon ulkoasu"
 
-#: src/settings_window/library.rs:147
+#: src/settings_window/library.rs:151
 msgid "Border Width"
 msgstr "Reunan leveys"
 
-#: src/settings_window/library.rs:148
+#: src/settings_window/library.rs:152
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "Valokuvien välinen etäisyys pikseleinä. 0 tarkoittaa ei etäisyyttä."
 
-#: src/settings_window/library.rs:154
+#: src/settings_window/library.rs:158
 msgid "Border Color"
 msgstr "Reunan väri"
 
-#: src/settings_window/library.rs:169
+#: src/settings_window/library.rs:173
 msgid "RAW Files"
 msgstr "RAW-tiedostot"
 
-#: src/settings_window/library.rs:171
+#: src/settings_window/library.rs:175
 msgid "Full RAW Decoding"
 msgstr "Täysi RAW-purku"
 
-#: src/settings_window/library.rs:173
-msgid ""
-"Uses the sensor data, not the embedded preview, with every colour the camera "
-"recorded. Slower, and uses more memory."
-msgstr ""
-"Käyttää kennon tietoja upotetun esikatselun sijaan kaikkien kameran "
-"tallentamien värien kera. Hitaampi ja käyttää enemmän muistia."
+#: src/settings_window/library.rs:177
+msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
+msgstr "Käyttää kennon tietoja upotetun esikatselun sijaan kaikkien kameran tallentamien värien kera. Hitaampi ja käyttää enemmän muistia."
 
-#: src/settings_window/library.rs:178
+#: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
 msgstr "Säilytä puretut RAW-tiedostot"
 
-#: src/settings_window/library.rs:179
+#: src/settings_window/library.rs:183
 msgid "Reopen instantly, using disk space."
 msgstr "Avaa uudelleen välittömästi levytilaa käyttäen."
 
-#: src/settings_window/library.rs:199
+#: src/settings_window/library.rs:205
 msgid "Cache Files on Disk"
 msgstr "Tallenna tiedostot levyn välimuistiin"
 
-#: src/settings_window/library.rs:201
-msgid ""
-"Save thumbnails, previews, and local metadata. Turn off to load directly "
-"from the server."
-msgstr ""
-"Tallentaa pienoiskuvat, esikatselut ja paikalliset metatiedot. Poista "
-"käytöstä ladataksesi suoraan palvelimelta."
+#: src/settings_window/library.rs:207
+msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
+msgstr "Tallentaa pienoiskuvat, esikatselut ja paikalliset metatiedot. Poista käytöstä ladataksesi suoraan palvelimelta."
 
-#: src/settings_window/library.rs:206
+#: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
 msgstr "Välimuistin raja (Mt)"
 
-#: src/settings_window/library.rs:207
+#: src/settings_window/library.rs:213
 msgid "Trimmed when Mimick starts."
 msgstr "Karsitaan Mimickin käynnistyessä."
 
-#: src/settings_window/library.rs:214
+#: src/settings_window/library.rs:220
 msgid "Memory Limit (MB)"
 msgstr "Muistiraja (Mt)"
 
-#: src/settings_window/library.rs:215
+#: src/settings_window/library.rs:221
 msgid "At most half your RAM."
 msgstr "Enintään puolet keskusmuistista."
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:252
 msgid "Clear Cache"
 msgstr "Tyhjennä välimuisti"
 
-#: src/settings_window/library.rs:245
-msgid "Free the space now. Thumbnails reload as you browse."
-msgstr "Vapauta tila nyt. Pikkukuvat ladataan uudelleen selaamisen aikana."
+#: src/settings_window/library.rs:254
+msgid "Free cached thumbnails and metadata. Offline albums are kept."
+msgstr "Vapauta välimuistissa olevat pikkukuvat ja metatiedot. Offline-albumit säilytetään."
 
-#: src/settings_window/library.rs:258
+#: src/settings_window/library.rs:270
+msgid "Offline Albums"
+msgstr "Offline-albumit"
+
+#: src/settings_window/library.rs:271 src/settings_window/library.rs:307
+msgid "No offline albums saved"
+msgstr "Ei tallennettuja offline-albumeja"
+
+#: src/settings_window/library.rs:283
 msgid "Download Folder"
 msgstr "Latauskansio"
 
-#: src/settings_window/library.rs:259 src/settings_window/library.rs:268
+#: src/settings_window/library.rs:284 src/settings_window/library.rs:293
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "Kysy joka kerta"
 
-#: src/settings_window/library.rs:263
+#: src/settings_window/library.rs:288
 msgid "Change…"
 msgstr "Vaihda…"
 
-#: src/settings_window/library.rs:282
+#: src/settings_window/library.rs:314
+#, rust-format
+msgid "Using {used} across {albums}"
+msgstr "Käytössä {used} ({albums})"
+
+#: src/settings_window/library.rs:325
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "Käytössä {used} / {limit}"
 
-#: src/settings_window/mod.rs:52
+#: src/settings_window/mod.rs:53
 msgid "Default (Folder Name)"
 msgstr "Oletus (kansion nimi)"
 
-#: src/settings_window/mod.rs:56
+#: src/settings_window/mod.rs:57
 msgid "Library (No Album)"
 msgstr "Kirjasto (ei albumia)"
 
-#: src/settings_window/mod.rs:127
+#: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key "
-"was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Asetukset tallennettiin, mutta järjestelmän avainnippu ei ole käytettävissä, "
-"joten API-avain tallennettiin kohteeseen {path}.\n"
+"Asetukset tallennettiin, mutta järjestelmän avainnippu ei ole käytettävissä, joten API-avain tallennettiin kohteeseen {path}.\n"
 "\n"
 "Tiedosto on vain käyttäjätilisi luettavissa, mutta sitä ei ole salattu.\n"
 "\n"
 "Katso: {url}"
 
-#: src/settings_window/mod.rs:142
+#: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy "
-"headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Asetukset tallennettiin, mutta järjestelmän avainnippu ei ole käytettävissä, "
-"joten mukautetut välityspalvelimen otsakkeet tallennettiin kohteeseen "
-"{path}.\n"
+"Asetukset tallennettiin, mutta järjestelmän avainnippu ei ole käytettävissä, joten mukautetut välityspalvelimen otsakkeet tallennettiin kohteeseen {path}.\n"
 "\n"
 "Tiedosto on vain käyttäjätilisi luettavissa, mutta sitä ei ole salattu.\n"
 "\n"
 "Katso: {url}"
 
-#: src/settings_window/mod.rs:156
+#: src/settings_window/mod.rs:152
 msgid "No successful sync yet"
 msgstr "Ei onnistunutta synkronointia vielä"
 
-#: src/settings_window/mod.rs:166
+#: src/settings_window/mod.rs:162
 msgid "Less than a minute ago"
 msgstr "Alle minuutti sitten"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:168
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "{n} minuutti sitten"
 msgstr[1] "{n} minuuttia sitten"
 
-#: src/settings_window/mod.rs:176
+#: src/settings_window/mod.rs:172
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "{n} tunti sitten"
 msgstr[1] "{n} tuntia sitten"
 
-#: src/settings_window/mod.rs:179
+#: src/settings_window/mod.rs:175
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -7875,10 +7954,6 @@ msgstr "Ei epäonnistuneita kohteita"
 #: src/settings_window/queue_inspector.rs:234
 msgid "The retry queue is currently empty."
 msgstr "Uudelleenyritysjono on tällä hetkellä tyhjä."
-
-#: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
-msgid "Retry"
-msgstr "Yritä uudelleen"
 
 #: src/settings_window/queue_inspector.rs:258
 msgid "Retrying…"
@@ -7969,9 +8044,7 @@ msgstr "Odotetaan Immichiä"
 
 #: src/settings_window/status_poll.rs:237
 msgid "Failed uploads retry when the server is reachable."
-msgstr ""
-"Epäonnistuneita lähetyksiä yritetään uudelleen, kun palvelin on "
-"tavoitettavissa."
+msgstr "Epäonnistuneita lähetyksiä yritetään uudelleen, kun palvelin on tavoitettavissa."
 
 #: src/settings_window/status_poll.rs:246
 #, rust-format
@@ -8000,15 +8073,15 @@ msgstr[1] "{n} odottaa lähetystä"
 msgid "last upload {when}"
 msgstr "edellinen lähetys {when}"
 
-#: src/settings_window/watch_folders.rs:123
+#: src/settings_window/watch_folders.rs:128
 msgid "Upload Target"
 msgstr "Lähetyksen kohde"
 
-#: src/settings_window/watch_folders.rs:156
+#: src/settings_window/watch_folders.rs:161
 msgid "Select a library or album upload target"
 msgstr "Valitse kirjasto tai albumi lähetyksen kohteeksi"
 
-#: src/settings_window/watch_folders.rs:192
+#: src/settings_window/watch_folders.rs:197
 msgid "Remove Folder"
 msgstr "Poista kansio"
 
@@ -8029,84 +8102,129 @@ msgstr "Luo albumin dynaamisesti kansion mukaan"
 msgid "Select Upload Target"
 msgstr "Valitse lähetyskohde"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:29
+#: src/settings_window/watch_folders/location_rows.rs:34
+msgid "Upload Location"
+msgstr "Lähetyksen sijainti"
+
+#: src/settings_window/watch_folders/location_rows.rs:37
+msgid "Disabled"
+msgstr "Ei käytössä"
+
+#: src/settings_window/watch_folders/location_rows.rs:38
+msgid "Current Device Location"
+msgstr "Laitteen nykyinen sijainti"
+
+#: src/settings_window/watch_folders/location_rows.rs:39
+#: src/settings_window/watch_folders/location_rows.rs:48
+msgid "Specific Location"
+msgstr "Tietty sijainti"
+
+#: src/settings_window/watch_folders/location_rows.rs:44
+msgid "Choose…"
+msgstr "Valitse…"
+
+#: src/settings_window/watch_folders/location_rows.rs:54
+msgid "Overwrite Existing Location"
+msgstr "Korvaa olemassa oleva sijainti"
+
+#: src/settings_window/watch_folders/location_rows.rs:55
+msgid "Replace GPS coordinates even when a photo already has a location."
+msgstr "Korvaa GPS-koordinaatit myös silloin, kun valokuvassa on jo sijainti."
+
+#: src/settings_window/watch_folders/location_rows.rs:184
+msgid "Tag newly added files with this device's location."
+msgstr "Merkitse uudet lisätyt tiedostot tämän laitteen sijainnilla."
+
+#: src/settings_window/watch_folders/location_rows.rs:185
+msgid "Tag uploads from this folder with a chosen location."
+msgstr "Merkitse tästä kansiosta lähetettävät tiedostot valitulla sijainnilla."
+
+#: src/settings_window/watch_folders/location_rows.rs:186
+msgid "Do not automatically tag location for this folder."
+msgstr "Älä merkitse sijaintia automaattisesti tälle kansiolle."
+
+#: src/settings_window/watch_folders/location_rows.rs:193
+msgid "Choose a location on the map"
+msgstr "Valitse sijainti kartalta"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:33
 msgid "Rules"
 msgstr "Säännöt"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:30
+#: src/settings_window/watch_folders/rules_dialog.rs:34
 msgid "Edit folder rules"
 msgstr "Muokkaa kansiosääntöjä"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:33
-#: src/settings_window/watch_folders/rules_dialog.rs:83
+#: src/settings_window/watch_folders/rules_dialog.rs:37
+#: src/settings_window/watch_folders/rules_dialog.rs:106
 msgid "Folder Rules"
 msgstr "Kansiosäännöt"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:172
+#: src/settings_window/watch_folders/rules_dialog.rs:206
 msgid "Uploads new photos and downloads new album photos."
 msgstr "Lähettää uudet valokuvat ja lataa uudet albumin valokuvat."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:184
+#: src/settings_window/watch_folders/rules_dialog.rs:218
 msgid "Sync Method"
 msgstr "Synkronointitapa"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:187
+#: src/settings_window/watch_folders/rules_dialog.rs:221
 msgid "Full Sync"
 msgstr "Täysi synkronointi"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:188
+#: src/settings_window/watch_folders/rules_dialog.rs:222
 msgid "Upload Only"
 msgstr "Vain lähetys"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:189
+#: src/settings_window/watch_folders/rules_dialog.rs:223
 msgid "Download Only"
 msgstr "Vain lataus"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:195
+#: src/settings_window/watch_folders/rules_dialog.rs:229
 msgid "Which files in this folder are checked at startup."
 msgstr "Mitkä tämän kansion tiedostot tarkistetaan käynnistyksen yhteydessä."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:220
+#: src/settings_window/watch_folders/rules_dialog.rs:255
 msgid "Library uploads can only upload from this folder."
 msgstr "Kirjastolähetykset voivat vain lähettää tästä kansiosta."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:224
+#: src/settings_window/watch_folders/rules_dialog.rs:259
 msgid "Not available for library uploads."
 msgstr "Ei käytettävissä kirjastolähetyksille."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:245
+#: src/settings_window/watch_folders/rules_dialog.rs:281
 msgid "Deletions"
 msgstr "Poistot"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:280
+#: src/settings_window/watch_folders/rules_dialog.rs:320
 msgid "Delete from Immich Too"
 msgstr "Poista myös Immichistä"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:281
+#: src/settings_window/watch_folders/rules_dialog.rs:321
 msgid "Moves the Immich copy to the Immich trash."
 msgstr "Siirtää Immich-kopion Immichin roskakoriin."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:287
+#: src/settings_window/watch_folders/rules_dialog.rs:327
 msgid "Delete from This Folder Too"
 msgstr "Poista myös tästä kansiosta"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:288
+#: src/settings_window/watch_folders/rules_dialog.rs:328
 msgid "Waiting on a Flatpak trash portal fix."
 msgstr "Odotetaan Flatpak-roskakoriportaalin korjausta."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:298
+#: src/settings_window/watch_folders/rules_dialog.rs:338
 msgid "Skip Hidden Files"
 msgstr "Ohita piilotiedostot"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:299
+#: src/settings_window/watch_folders/rules_dialog.rs:339
 msgid "Names starting with a dot, like .thumbnails"
 msgstr "Pisteellä alkavat nimet, kuten .thumbnails"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:321
+#: src/settings_window/watch_folders/rules_dialog.rs:361
 msgid "Largest File in MB (empty for no limit)"
 msgstr "Suurin tiedosto megatavuina (tyhjä tarkoittaa ei rajaa)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:325
+#: src/settings_window/watch_folders/rules_dialog.rs:365
 msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
 msgstr "Vain nämä tyypit, esim. jpg, png, mp4 (tyhjä tarkoittaa kaikkia)"
 
@@ -8143,21 +8261,16 @@ msgid "2. Add an API key"
 msgstr "2. Lisää API-avain"
 
 #: src/settings_window/wiring.rs:168
-msgid ""
-"In Immich: Account Settings → API Keys. The guide lists the permissions."
-msgstr ""
-"Immichissä: Tilin asetukset → API-avaimet. Ohjeessa luetellaan oikeudet."
+msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgstr "Immichissä: Tilin asetukset → API-avaimet. Ohjeessa luetellaan oikeudet."
 
 #: src/settings_window/wiring.rs:171
 msgid "3. Save and Connect"
 msgstr "3. Tallenna ja yhdistä"
 
 #: src/settings_window/wiring.rs:173
-msgid ""
-"Your library opens next. To back up a folder too, add it under Watch Folders."
-msgstr ""
-"Kirjastosi avautuu seuraavaksi. Jos haluat myös varmuuskopioida kansion, "
-"lisää se kohdassa Valvotut kansiot."
+msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
+msgstr "Kirjastosi avautuu seuraavaksi. Jos haluat myös varmuuskopioida kansion, lisää se kohdassa Valvotut kansiot."
 
 #: src/settings_window/wiring.rs:193
 msgid "Guide"
@@ -8191,8 +8304,7 @@ msgstr "Virheellinen valinta"
 
 #: src/settings_window/wiring/connectivity_wiring.rs:176
 msgid "At least one URL (Internal or External) must be enabled."
-msgstr ""
-"Vähintään yhden URL-osoitteen (sisäisen tai ulkoisen) on oltava käytössä."
+msgstr "Vähintään yhden URL-osoitteen (sisäisen tai ulkoisen) on oltava käytössä."
 
 #: src/settings_window/wiring/diagnostics_wiring.rs:16
 msgid "Choose Diagnostics Export Folder"
@@ -8234,15 +8346,31 @@ msgstr "Laajenna kansio valitaksesi sen albumin ja säännöt."
 msgid "Add Folder…"
 msgstr "Lisää kansio…"
 
-#: src/settings_window/wiring/folder_wiring.rs:152
+#: src/settings_window/wiring/folder_wiring.rs:153
 msgid "Select Watch Folder"
 msgstr "Valitse valvottu kansio"
 
+#: src/settings_window/wiring/library_wiring.rs:69
+msgid "Turn on Cache Files on Disk to save albums offline"
+msgstr "Ota ”Tallenna tiedostot levyn välimuistiin” käyttöön tallentaaksesi albumeja offline-käyttöön"
+
+#: src/settings_window/wiring/library_wiring.rs:86
+msgid "Clear Offline Albums?"
+msgstr "Tyhjennetäänkö offline-albumit?"
+
 #: src/settings_window/wiring/library_wiring.rs:88
+msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
+msgstr "Poistaa kaikki paikallisesti tallennetut offline-albumien kopiot välimuistista. Valokuviisi Immichissä ei kosketa."
+
+#: src/settings_window/wiring/library_wiring.rs:108
+msgid "Could Not Clear Offline Albums"
+msgstr "Offline-albumeja ei voitu tyhjentää"
+
+#: src/settings_window/wiring/library_wiring.rs:150
 msgid "Could Not Clear Cache"
 msgstr "Välimuistia ei voitu tyhjentää"
 
-#: src/startup_scan/enumeration.rs:136
+#: src/startup_scan/enumeration.rs:154
 msgid "Permission lost or folder missing"
 msgstr "Käyttöoikeus menetetty tai kansio puuttuu"
 
@@ -8305,13 +8433,10 @@ msgstr "Mimick"
 
 #: setup/dev.nicx.mimick.desktop:3
 msgid "Unofficial Immich desktop client and auto-sync agent"
-msgstr ""
-"Epävirallinen Immich-työpöytäsovellus ja automaattisen synkronoinnin "
-"taustaohjelma"
+msgstr "Epävirallinen Immich-työpöytäsovellus ja automaattisen synkronoinnin taustaohjelma"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid ""
-"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
 msgstr "Valokuva;Valokuvat;Kuva;Kuvat;Video;Videot;Synkronointi;Sync;Varmuuskopio;Varmuuskopiointi;Lähetä;Lataus;Immich;Galleria;Itseisännöity;"
 
 #: setup/dev.nicx.mimick.desktop:24
@@ -8323,64 +8448,32 @@ msgid "Back up and browse your photos"
 msgstr "Varmuuskopioi ja selaa valokuviasi"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid ""
-"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
-"monitors your folders in the background and automatically syncs photos and "
-"videos to your server."
-msgstr ""
-"Mimick on natiivi Linux-työpöytäsovellus itseisännöidyille Immich-"
-"palvelimille. Se valvoo kansioitasi taustalla ja synkronoi valokuvat ja "
-"videot automaattisesti palvelimellesi."
+msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
+msgstr "Mimick on natiivi Linux-työpöytäsovellus itseisännöidyille Immich-palvelimille. Se valvoo kansioitasi taustalla ja synkronoi valokuvat ja videot automaattisesti palvelimellesi."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid ""
-"Per-folder sync methods: upload only, download only, or full bidirectional "
-"sync with optional deletion mirroring."
-msgstr ""
-"Kansiokohtaiset synkronointitavat: vain lähetys, vain lataus tai täysi "
-"kaksisuuntainen synkronointi valinnaisella poistojen peilauksella."
+msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
+msgstr "Kansiokohtaiset synkronointitavat: vain lähetys, vain lataus tai täysi kaksisuuntainen synkronointi valinnaisella poistojen peilauksella."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid ""
-"Built-in Library View for browsing your timeline, managing albums, and "
-"searching with Smart Search, OCR, and metadata filters."
-msgstr ""
-"Sisäänrakennettu kirjastonäkymä aikajanan selaamiseen, albumien hallintaan "
-"ja hakuun älykkään haun, OCR-tekstintunnistuksen ja metatietosuodattimien "
-"avulla."
+msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
+msgstr "Sisäänrakennettu kirjastonäkymä aikajanan selaamiseen, albumien hallintaan ja hakuun älykkään haun, OCR-tekstintunnistuksen ja metatietosuodattimien avulla."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid ""
-"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
-"reliable transfers."
-msgstr ""
-"SHA-1-kaksoiskappaleiden poisto, rinnakkaiset lähetyssäikeet ja "
-"yhteydettömän tilan uudelleenyritysjono luotettavia siirtoja varten."
+msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
+msgstr "SHA-1-kaksoiskappaleiden poisto, rinnakkaiset lähetyssäikeet ja yhteydettömän tilan uudelleenyritysjono luotettavia siirtoja varten."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid ""
-"Environment-aware: automatically pauses on battery or metered connections. "
-"Configurable quiet hours and per-folder rules."
-msgstr ""
-"Ympäristötietoinen: keskeyttää toiminnan automaattisesti akkuvirralla tai "
-"käytön mukaan laskutettavassa verkossa. Mukautettavat hiljaiset tunnit ja "
-"kansiokohtaiset säännöt."
+msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
+msgstr "Ympäristötietoinen: keskeyttää toiminnan automaattisesti akkuvirralla tai käytön mukaan laskutettavassa verkossa. Mukautettavat hiljaiset tunnit ja kansiokohtaiset säännöt."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid ""
-"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
-"sandbox support."
-msgstr ""
-"Rakennettu Rustilla hyödyntäen GTK4- ja Libadwaita-kirjastoja. "
-"Ilmoitusalueen integraatio ja Flatpak-hiekkalaatikon tuki."
+msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
+msgstr "Rakennettu Rustilla hyödyntäen GTK4- ja Libadwaita-kirjastoja. Ilmoitusalueen integraatio ja Flatpak-hiekkalaatikon tuki."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid ""
-"Mimick is a community-developed client and is not affiliated with or "
-"endorsed by the Immich project."
-msgstr ""
-"Mimick on yhteisön kehittämä sovellus, eikä se ole sidoksissa Immich-"
-"projektiin tai sen tukema."
+msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
+msgstr "Mimick on yhteisön kehittämä sovellus, eikä se ole sidoksissa Immich-projektiin tai sen tukema."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8413,6 +8506,22 @@ msgstr "Asetukset – Palvelinyhteys ja valvotut kansiot"
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Tilasivu ja synkronoinnin kuntopaneeli"
+
+#~ msgid "Mimick - Upload"
+#~ msgstr "Mimick – Lähetys"
+
+#~ msgid "Upload selected files to an album"
+#~ msgstr "Lähetä valitut tiedostot albumiin"
+
+#~ msgid "Select all / Deselect all"
+#~ msgstr "Valitse kaikki / Poista kaikkien valinta"
+
+#, fuzzy
+#~ msgid "Auto-tag Upload Location"
+#~ msgstr "Lisää sijainti"
+
+#~ msgid "Free the space now. Thumbnails reload as you browse."
+#~ msgstr "Vapauta tila nyt. Pikkukuvat ladataan uudelleen selaamisen aikana."
 
 #~ msgid "Copy"
 #~ msgstr "Kopioi"
@@ -8612,11 +8721,8 @@ msgstr "Tilasivu ja synkronoinnin kuntopaneeli"
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "Tämä poistaa käyttäjän ja hänen mediansa pysyvästi."
 
-#~ msgid ""
-#~ "This schedules the user for deletion. You can restore them before cleanup "
-#~ "runs."
-#~ msgstr ""
-#~ "Tämä ajoittaa käyttäjän poiston. Voit palauttaa hänet ennen siivousta."
+#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
+#~ msgstr "Tämä ajoittaa käyttäjän poiston. Voit palauttaa hänet ennen siivousta."
 
 #~ msgid "Could Not Delete User"
 #~ msgstr "Käyttäjää ei voitu poistaa"

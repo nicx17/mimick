@@ -67,17 +67,23 @@ impl Lightbox {
             .resolution_toggle
             .set_visible(show_remote_actions);
         self.actions.download.set_visible(show_remote_actions);
+        let offline = self.ui.ctx.offline.is_offline();
         let on_server = !info.asset_id.starts_with(LOCAL_ID_PREFIX);
+        let online_server = on_server && !offline;
         let in_trash = trash_view::is_trash_active(&self.ui);
-        self.actions.trash.set_visible(on_server && !in_trash);
-        self.actions.favorite.set_visible(on_server && !in_trash);
+        self.actions.trash.set_visible(online_server && !in_trash);
+        self.actions
+            .favorite
+            .set_visible(online_server && !in_trash);
         self.show_heart(info.favorite);
-        self.actions.archive.set_visible(on_server && !in_trash);
+        self.actions.archive.set_visible(online_server && !in_trash);
         self.show_archive(info.archived);
-        let editable = on_server && !in_trash && is_mine(&self.ui, item);
+        let editable = online_server && !in_trash && is_mine(&self.ui, item);
         self.details.edit_btn.set_visible(editable);
         self.actions.edit.set_visible(editable && !info.is_video());
-        self.details.album_btn.set_visible(on_server && !in_trash);
+        self.details
+            .album_btn
+            .set_visible(online_server && !in_trash);
         self.actions.zoom_group.set_visible(!info.is_video());
         self.actions.open_with.set_visible(info.is_video());
         editable
@@ -303,19 +309,14 @@ impl Lightbox {
             }
         }
         let result = if load.full_res {
-            self.fetch_original(load).await
-        } else {
-            match self
-                .load_preview_thumbnail(&load.asset_id, load.edited)
-                .await
-            {
-                Ok(texture) => LoadResult::Texture {
-                    texture,
-                    drag_path: load.edited_local_path(),
-                    full_source: None,
-                },
-                Err(_) => LoadResult::Unavailable(None),
+            match self.fetch_original(load).await {
+                LoadResult::Unavailable(_) if self.ui.ctx.offline.is_offline() => {
+                    self.fetch_preview_result(load).await
+                }
+                other => other,
             }
+        } else {
+            self.fetch_preview_result(load).await
         };
         if let LoadResult::Unavailable(_) = result
             && let Some(local) = load.edited_local_path()
@@ -328,6 +329,20 @@ impl Lightbox {
             };
         }
         result
+    }
+
+    async fn fetch_preview_result(&self, load: &PictureLoad) -> LoadResult {
+        match self
+            .load_preview_thumbnail(&load.asset_id, load.edited)
+            .await
+        {
+            Ok(texture) => LoadResult::Texture {
+                texture,
+                drag_path: load.edited_local_path(),
+                full_source: None,
+            },
+            Err(_) => LoadResult::Unavailable(None),
+        }
     }
 
     /// A video's poster: the grid's preview thumbnail.

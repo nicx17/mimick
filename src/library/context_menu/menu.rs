@@ -23,6 +23,31 @@ struct Entry {
     action: Rc<dyn Fn()>,
 }
 
+/// Attach a popover to `parent` and ensure it is unparented both on close and if `parent` unmaps
+/// before the close idle runs (preventing "Finalizing GtkButton, still has children left" warnings).
+pub(in crate::library) fn attach_popover(
+    parent: &impl gtk::prelude::IsA<gtk::Widget>,
+    popover: &gtk::Popover,
+) {
+    popover.set_parent(parent);
+    let pop_weak = popover.downgrade();
+    parent.connect_unmap(move |_| {
+        if let Some(popover) = pop_weak.upgrade()
+            && popover.parent().is_some()
+        {
+            popover.unparent();
+        }
+    });
+    popover.connect_closed(|popover| {
+        let popover = popover.clone();
+        glib::idle_add_local_once(move || {
+            if popover.parent().is_some() {
+                popover.unparent();
+            }
+        });
+    });
+}
+
 impl Menu {
     pub(in crate::library) fn new(
         parent: &impl gtk::prelude::IsA<gtk::Widget>,
@@ -33,11 +58,7 @@ impl Menu {
             .has_arrow(true)
             .autohide(true)
             .build();
-        popover.set_parent(parent);
-        popover.connect_closed(|popover| {
-            let popover = popover.clone();
-            glib::idle_add_local_once(move || popover.unparent());
-        });
+        attach_popover(parent, &popover);
         popover.set_pointing_to(Some(&gtk::gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
         let content = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)

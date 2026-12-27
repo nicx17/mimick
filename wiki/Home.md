@@ -67,11 +67,12 @@ Mimick is a Linux background app that watches selected folders and syncs photos 
 - Your Immich account: profile picture with cropping and display name editing, editable user preferences, signed-in devices, API keys with Create and Rotate, and a notifications inbox that also reaches the desktop
 - Edit asset info (description, date taken, favorite), favorite, describe, tag, rate, refresh, or change the date and time zone of many photos at once (**Ctrl+A** selects the whole view), rate assets with stars, archive, show an Offline badge on offline external-library files, and move assets to the Immich trash from the library
 - RAW previews and decoding, and every media format Immich supports
-- Drag files in to upload, drag photos out to export, and **Open With Mimick** from your file manager
+- Drag files in to upload, drag photos out to export, and **Open With Mimick** from your file manager into a full upload staging window with local preview, album and optional map location pickers, selection/removal, and file-size badges
 - Works on Linux phones, down to 360 px wide, with a bottom navigation bar
 - Keyboard Shortcuts dialog (**Ctrl+?** or the main menu)
 - Queue inspector with retry actions
-- Per-folder rules for hidden paths, size limits, and extension filters
+- Per-folder rules for hidden paths, size limits, extension filters, and automatic upload location tagging (current device location via the XDG Location portal or a specific location picked on the searchable map, with optional overwrite protection)
+- Offline Mode (automatic fallback and manual toggle) with per-album **Make Available Offline** for full-quality offline viewing, protected from normal cache clearing with its own **Offline Albums → Clear** control in Settings → Storage
 - Diagnostics bundle export for support and bug reports, with detailed logs on demand and the log's private details removed
 - Follow System, Light, or Dark style with light palettes (Warm White, Lavender, Mint) and dark ones (Black, Midnight, Mocha), and an About dialog with what's new and debug info
 - Quiet hours, and metered-network and battery-aware upload deferral

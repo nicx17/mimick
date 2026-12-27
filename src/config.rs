@@ -107,4 +107,6 @@ impl Config {
 }
 
 #[cfg(test)]
+mod location_tests;
+#[cfg(test)]
 mod tests;

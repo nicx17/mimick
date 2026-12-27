@@ -29,9 +29,20 @@ pub(super) fn build_list_row(
         .margin_start(8)
         .margin_end(8)
         .build();
+    let is_offline_pinned = ctx.offline.is_album_pinned(&album.id);
+    let offline_tip = super::super::offline_ui::album_offline_detail(&ctx, &album.id);
     inner.append(&cover_thumb(ctx, album));
     inner.append(&text_column(album, current_user));
     let trailing = trailing_box(album);
+    if let Some(tip) = offline_tip {
+        let badge = gtk::Image::builder()
+            .icon_name("folder-download-symbolic")
+            .pixel_size(14)
+            .tooltip_text(&tip)
+            .css_classes(["dim-label"])
+            .build();
+        trailing.prepend(&badge);
+    }
     inner.append(&trailing);
     let row = gtk::ListBoxRow::builder()
         .activatable(true)
@@ -40,7 +51,7 @@ pub(super) fn build_list_row(
     let (id, name) = (album.id.clone(), album.album_name.clone());
     row.connect_activate(move |_| on_click(&id, name.clone()));
     if let Some((share, actions)) = menu {
-        attach_menu_to_widget(&row, album, share, actions);
+        attach_menu_to_widget(&row, album, share, actions, is_offline_pinned);
     }
     row
 }
@@ -230,9 +241,10 @@ pub(super) fn items_widget(
     }
     let grid = flow_grid();
     for album in albums {
+        let is_offline_pinned = ctx.offline.is_album_pinned(&album.id);
         let widget = super::tile::album_tile(ctx.clone(), album, on_click.clone());
         if let Some((share, actions)) = menu_for(album) {
-            attach_menu_to_widget(&widget, album, share, actions);
+            attach_menu_to_widget(&widget, album, share, actions, is_offline_pinned);
         }
         grid.insert(&widget, -1);
     }

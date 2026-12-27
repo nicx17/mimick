@@ -534,7 +534,11 @@ fn apply_masonry_load_result(
             if e.contains("HTTP 401") || e.contains(&gettext("HTTP 403")) {
                 warn_missing_permission(widget);
             }
-            log::warn!("masonry load ERR id={} err={}", asset_id, e);
+            if *e == gettext("Offline Mode is enabled") || *e == gettext("No active connection") {
+                log::debug!("masonry load skipped offline id={}", asset_id);
+            } else {
+                log::warn!("masonry load ERR id={} err={}", asset_id, e);
+            }
             false
         }
     }

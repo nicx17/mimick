@@ -11,8 +11,9 @@ use crate::library::context_menu::{Menu, connect_context_menu, menu_key};
 
 use super::{AlbumAction, AlbumShare, list};
 
-const ACTION_ICONS: [(AlbumAction, &str); 8] = [
+const ACTION_ICONS: [(AlbumAction, &str); 9] = [
     (AlbumAction::TogglePin, "mimick-pin-symbolic"),
+    (AlbumAction::ToggleOffline, "folder-download-symbolic"),
     (AlbumAction::Share, "mimick-share-symbolic"),
     (AlbumAction::CreateLink, "insert-link-symbolic"),
     (AlbumAction::Rename, "document-edit-symbolic"),
@@ -24,6 +25,10 @@ const ACTION_ICONS: [(AlbumAction, &str); 8] = [
 
 pub(super) const OWN_ALBUM_ACTIONS: &[(&str, AlbumAction)] = &[
     (gettext_noop("Pin Album"), AlbumAction::TogglePin),
+    (
+        gettext_noop("Make Available Offline"),
+        AlbumAction::ToggleOffline,
+    ),
     (gettext_noop("Share…"), AlbumAction::Share),
     (gettext_noop("Create Share Link…"), AlbumAction::CreateLink),
     (gettext_noop("Rename…"), AlbumAction::Rename),
@@ -37,6 +42,10 @@ pub(super) const OWN_ALBUM_ACTIONS: &[(&str, AlbumAction)] = &[
 
 pub(super) const SHARED_ALBUM_ACTIONS: &[(&str, AlbumAction)] = &[
     (gettext_noop("Pin Album"), AlbumAction::TogglePin),
+    (
+        gettext_noop("Make Available Offline"),
+        AlbumAction::ToggleOffline,
+    ),
     (gettext_noop("Download"), AlbumAction::Download),
     (gettext_noop("Leave Album…"), AlbumAction::Leave),
 ];
@@ -48,11 +57,30 @@ fn action_icon(action: AlbumAction) -> &'static str {
         .map_or("view-more-symbolic", |(_, icon)| icon)
 }
 
+#[cfg(test)]
 pub(super) fn tile_actions(
     album: &LibraryAlbum,
     current_user: &str,
     pin_supported: bool,
 ) -> Option<Vec<(&'static str, AlbumAction)>> {
+    tile_actions_for_state(album, current_user, pin_supported, false, false)
+}
+
+pub(super) fn tile_actions_for_state(
+    album: &LibraryAlbum,
+    current_user: &str,
+    pin_supported: bool,
+    offline_mode: bool,
+    is_offline_pinned: bool,
+) -> Option<Vec<(&'static str, AlbumAction)>> {
+    if offline_mode {
+        return is_offline_pinned.then(|| {
+            vec![(
+                gettext_noop("Remove Offline Copy"),
+                AlbumAction::ToggleOffline,
+            )]
+        });
+    }
     let base = if current_user.is_empty() {
         return None;
     } else if album.owner_id() == current_user {
@@ -73,11 +101,20 @@ pub(in crate::library) fn attach_menu_to_widget(
     album: &LibraryAlbum,
     share: AlbumShare,
     actions: Vec<(&'static str, AlbumAction)>,
+    is_offline_pinned: bool,
 ) {
     let (weak, album) = (widget.downgrade(), album.clone());
     let open = Rc::new(move |x, y| {
         if let Some(w) = weak.upgrade() {
-            show_tile_menu(w.upcast_ref(), &album, &share, &actions, x, y);
+            show_tile_menu(
+                w.upcast_ref(),
+                &album,
+                &share,
+                &actions,
+                is_offline_pinned,
+                x,
+                y,
+            );
         }
     });
     let on_secondary = open.clone();
@@ -95,6 +132,7 @@ fn show_tile_menu(
     album: &LibraryAlbum,
     share: &AlbumShare,
     actions: &[(&'static str, AlbumAction)],
+    is_offline_pinned: bool,
     x: f64,
     y: f64,
 ) {
@@ -103,6 +141,8 @@ fn show_tile_menu(
         let destructive = matches!(action, AlbumAction::Delete | AlbumAction::Leave);
         let label = match action {
             AlbumAction::TogglePin => list::menu_label(album, action),
+            AlbumAction::ToggleOffline if is_offline_pinned => gettext("Remove Offline Copy"),
+            AlbumAction::ToggleOffline => gettext("Make Available Offline"),
             _ => gettext(raw_label),
         };
         let (share, album) = (share.clone(), album.clone());

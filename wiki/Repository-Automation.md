@@ -8,7 +8,6 @@ Mimick uses a small, focused automation stack for repository hygiene and release
 - CODEOWNERS for default repository ownership
 - Cargo vendor guard for `cargo-sources.json`
 - Docs link checking for README, docs, and wiki pages
-- Release Drafter for a rolling draft release page
 - Dependabot auto-merge workflow for approved dependency PRs
 
 ## Why It Exists
@@ -33,5 +32,4 @@ The important GitHub-side settings are now in place on `main`:
 - [`.github/CODEOWNERS`](../.github/CODEOWNERS)
 - [`.github/workflows/cargo-sources-guard.yml`](../.github/workflows/cargo-sources-guard.yml)
 - [`.github/workflows/docs-links.yml`](../.github/workflows/docs-links.yml)
-- [`.github/workflows/release-drafter.yml`](../.github/workflows/release-drafter.yml)
 - [`.github/workflows/dependabot-auto-merge.yml`](../.github/workflows/dependabot-auto-merge.yml)

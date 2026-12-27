@@ -12,7 +12,7 @@ use gtk::prelude::*;
 use crate::api_client::Memory;
 
 use super::LibraryWindowUi;
-use super::context_menu::{show_alert_dialog, show_error_toast};
+use super::context_menu::show_error_toast;
 use super::dialogs::confirm;
 use super::explore_view::cover_frame;
 use super::memories::memory_title;
@@ -126,6 +126,15 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
 }
 
 fn reload(ui: Rc<LibraryWindowUi>) {
+    if ui.ctx.offline.is_offline() {
+        if ui.memories_page.memories.borrow().is_empty() {
+            ui.memories_page.grid.set_visible(false);
+            super::offline_ui::show_offline_status(&ui.memories_page.empty);
+        } else {
+            render(&ui);
+        }
+        return;
+    }
     let saved_only = ui.memories_page.saved_only.get().then_some(true);
     glib::MainContext::default().spawn_local(async move {
         match ui.ctx.api_client.fetch_all_memories(saved_only).await {
@@ -133,13 +142,11 @@ fn reload(ui: Rc<LibraryWindowUi>) {
                 *ui.memories_page.memories.borrow_mut() = memories;
                 render(&ui);
             }
-            Err(err) => show_alert_dialog(
+            Err(err) => super::offline_ui::show_page_load_error(
                 &ui,
                 &gettext("Could Not Load Memories"),
-                &fill(
-                    gettext("{err}\n\nYour API key needs the '{permission}' permission."),
-                    &[("err", &err), ("permission", "memory.read")],
-                ),
+                &err,
+                Some("memory.read"),
             ),
         }
     });

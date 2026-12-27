@@ -27,6 +27,7 @@ pub fn connect_source_controls(ui: &Rc<LibraryWindowUi>) {
 /// Sync and the Remote/Local/Unified switch beside the album's ⋯ menu only mean
 /// something once the album has a linked folder.
 pub fn show_linked_controls(ui: &LibraryWindowUi, linked: bool) {
+    ui.album_link.location_button.set_visible(linked);
     ui.album_link.sync_button.set_visible(linked);
     ui.controls.source_revealer.set_visible(linked);
     ui.controls.source_revealer.set_reveal_child(linked);

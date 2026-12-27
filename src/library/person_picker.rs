@@ -37,7 +37,7 @@ pub(super) fn present(
         }
         let named = named_people(&ui.people.people.borrow());
         let popover = build(&ui, named, on_pick);
-        popover.set_parent(&parent);
+        super::context_menu::attach_popover(&parent, &popover);
         popover.set_pointing_to(Some(&at));
         popover.popup();
     });

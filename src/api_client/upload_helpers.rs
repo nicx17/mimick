@@ -5,14 +5,41 @@
 //! formatting, and filesystem timestamp normalization.
 
 use std::path::Path;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use chrono::{SecondsFormat, TimeZone, Utc};
 use reqwest::Client;
 
+use crate::upload_location::{UploadLocation, is_valid_non_null_island};
+
 /// Resolve the standard MIME type for a given local file path.
 pub(super) fn mime_for_path(path: &Path) -> &'static str {
     crate::media_kinds::mime_for_path(path)
+}
+
+/// Send PATCH (Immich v4+) with PUT fallback (Immich v3) to `/api/assets`.
+async fn patch_or_put_assets(
+    client: &Client,
+    api_key: &str,
+    custom_headers: &[(String, String)],
+    base_url: &str,
+    body: &serde_json::Value,
+) -> Result<reqwest::Response, reqwest::Error> {
+    let url = format!("{base_url}/api/assets");
+    let send = |method: reqwest::Method| {
+        let mut req = client
+            .request(method, &url)
+            .header("x-api-key", api_key)
+            .header("Accept", "application/json");
+        for (name, val) in custom_headers {
+            req = req.header(name, val);
+        }
+        req.json(body).send()
+    };
+    match send(reqwest::Method::PATCH).await {
+        Ok(resp) if matches!(resp.status().as_u16(), 404 | 405) => send(reqwest::Method::PUT).await,
+        other => other,
+    }
 }
 
 /// Make a PATCH (Immich v4+) or fallback PUT (Immich v3) request to update an asset's timezone.
@@ -24,29 +51,11 @@ pub(super) async fn apply_asset_timezone_fixup(
     asset_id: &str,
     time_zone: &str,
 ) {
-    let url = format!("{}/api/assets", base_url);
     let body = serde_json::json!({
         "ids": [asset_id],
         "timeZone": time_zone,
     });
-
-    let send = |method: reqwest::Method| {
-        let mut req = client
-            .request(method, &url)
-            .header("x-api-key", api_key)
-            .header("Accept", "application/json");
-        for (name, val) in custom_headers {
-            req = req.header(name, val);
-        }
-        req.json(&body).send()
-    };
-
-    let result = match send(reqwest::Method::PATCH).await {
-        Ok(resp) if matches!(resp.status().as_u16(), 404 | 405) => send(reqwest::Method::PUT).await,
-        other => other,
-    };
-
-    match result {
+    match patch_or_put_assets(client, api_key, custom_headers, base_url, &body).await {
         Ok(resp) if resp.status().is_success() => {
             log::debug!("Updated timezone for asset {} to {}", asset_id, time_zone);
         }
@@ -148,4 +157,192 @@ pub(crate) fn local_timezone_name() -> Option<String> {
 /// Check if the timezone name string strictly matches IANA zone style.
 pub(super) fn looks_like_iana_timezone(value: &str) -> bool {
     !value.is_empty() && value.contains('/') && !value.contains(' ')
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum AssetGpsState {
+    HasValidGps,
+    MissingGps,
+    ExifNotReady,
+    FetchFailed,
+}
+
+struct LocationPatchCtx<'a> {
+    client: &'a Client,
+    api_key: &'a str,
+    custom_headers: &'a [(String, String)],
+    base_url: &'a str,
+    asset_id: &'a str,
+    location: &'a UploadLocation,
+}
+
+/// Apply post-upload GPS coordinates to a newly uploaded asset.
+///
+/// When `overwrite_existing` is false (default), waits briefly for Immich's async
+/// metadata-extraction job so GPS extracted from RAW files or XMP sidecars is preserved.
+pub(super) async fn apply_asset_location_tag(
+    client: &Client,
+    api_key: &str,
+    custom_headers: &[(String, String)],
+    base_url: &str,
+    asset_id: &str,
+    location: &UploadLocation,
+) {
+    let ctx = LocationPatchCtx {
+        client,
+        api_key,
+        custom_headers,
+        base_url,
+        asset_id,
+        location,
+    };
+    if location.overwrite_existing {
+        apply_overwrite_location(&ctx).await;
+    } else {
+        apply_missing_location(&ctx).await;
+    }
+}
+
+async fn apply_overwrite_location(ctx: &LocationPatchCtx<'_>) {
+    for delay_secs in [2_u64, 8] {
+        tokio::time::sleep(Duration::from_secs(delay_secs)).await;
+        send_asset_location_patch(ctx).await;
+    }
+}
+
+async fn apply_missing_location(ctx: &LocationPatchCtx<'_>) {
+    let mut saw_exif_null = false;
+    for delay_secs in [3_u64, 7, 15] {
+        tokio::time::sleep(Duration::from_secs(delay_secs)).await;
+        match fetch_asset_gps_state(ctx).await {
+            AssetGpsState::HasValidGps => {
+                log::debug!(
+                    "Asset {} already has GPS coordinates on server; keeping existing location",
+                    ctx.asset_id
+                );
+                return;
+            }
+            AssetGpsState::MissingGps => {
+                send_asset_location_patch(ctx).await;
+                return;
+            }
+            AssetGpsState::ExifNotReady => saw_exif_null = true,
+            AssetGpsState::FetchFailed => saw_exif_null = false,
+        }
+    }
+    if saw_exif_null {
+        send_asset_location_patch(ctx).await;
+    }
+}
+
+async fn fetch_asset_gps_state(ctx: &LocationPatchCtx<'_>) -> AssetGpsState {
+    let url = format!("{}/api/assets/{}", ctx.base_url, ctx.asset_id);
+    let mut req = ctx
+        .client
+        .get(&url)
+        .header("x-api-key", ctx.api_key)
+        .header("Accept", "application/json");
+    for (name, val) in ctx.custom_headers {
+        req = req.header(name, val);
+    }
+    let Ok(resp) = req.send().await else {
+        return AssetGpsState::FetchFailed;
+    };
+    if !resp.status().is_success() {
+        return AssetGpsState::FetchFailed;
+    }
+    match resp.json::<serde_json::Value>().await {
+        Ok(json) => parse_asset_gps_state(&json),
+        Err(_) => AssetGpsState::FetchFailed,
+    }
+}
+
+fn parse_asset_gps_state(json: &serde_json::Value) -> AssetGpsState {
+    let Some(exif) = json.get("exifInfo").and_then(serde_json::Value::as_object) else {
+        return AssetGpsState::ExifNotReady;
+    };
+    let lat = exif.get("latitude").and_then(serde_json::Value::as_f64);
+    let lon = exif.get("longitude").and_then(serde_json::Value::as_f64);
+    match lat.zip(lon) {
+        Some((lat, lon)) if is_valid_non_null_island(lat, lon) => AssetGpsState::HasValidGps,
+        _ => AssetGpsState::MissingGps,
+    }
+}
+
+async fn send_asset_location_patch(ctx: &LocationPatchCtx<'_>) {
+    let body = serde_json::json!({
+        "ids": [ctx.asset_id],
+        "latitude": ctx.location.latitude,
+        "longitude": ctx.location.longitude,
+    });
+    match patch_or_put_assets(
+        ctx.client,
+        ctx.api_key,
+        ctx.custom_headers,
+        ctx.base_url,
+        &body,
+    )
+    .await
+    {
+        Ok(resp) if resp.status().is_success() => {
+            log::debug!(
+                "Tagged uploaded asset {} with location ({:.6}, {:.6})",
+                ctx.asset_id,
+                ctx.location.latitude,
+                ctx.location.longitude
+            );
+        }
+        Ok(resp) => {
+            let status = resp.status();
+            let body = resp.text().await.unwrap_or_default();
+            log::warn!(
+                "Uploaded asset {} but failed to set location [{}]: {}",
+                ctx.asset_id,
+                status,
+                body
+            );
+        }
+        Err(err) => {
+            log::warn!(
+                "Uploaded asset {} but location update request failed: {}",
+                ctx.asset_id,
+                err
+            );
+        }
+    }
+}
+
+#[cfg(test)]
+mod location_tests {
+    use super::*;
+
+    #[test]
+    fn parse_asset_gps_state_distinguishes_valid_missing_null_island_and_pending() {
+        assert_eq!(
+            parse_asset_gps_state(&serde_json::json!({
+                "exifInfo": { "latitude": 35.6762, "longitude": 139.6503 }
+            })),
+            AssetGpsState::HasValidGps
+        );
+        assert_eq!(
+            parse_asset_gps_state(&serde_json::json!({
+                "exifInfo": { "latitude": 0.0, "longitude": 0.0 }
+            })),
+            AssetGpsState::MissingGps
+        );
+        assert_eq!(
+            parse_asset_gps_state(&serde_json::json!({
+                "exifInfo": { "latitude": null, "longitude": null }
+            })),
+            AssetGpsState::MissingGps
+        );
+        assert_eq!(
+            parse_asset_gps_state(&serde_json::json!({ "exifInfo": null })),
+            AssetGpsState::ExifNotReady
+        );
+        assert_eq!(
+            parse_asset_gps_state(&serde_json::json!({})),
+            AssetGpsState::ExifNotReady
+        );
+    }
 }

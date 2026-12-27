@@ -74,6 +74,7 @@ The window follows your desktop appearance preference, so it can render in eithe
     * **Sync**: **Sync Method** (**Full Sync**, **Upload Only**, or **Download Only**) and the folder's own **When Mimick Starts, Check**
     * **Deletions**: **Delete from Immich Too** and **Delete from This Folder Too** (not available yet)
     * **Files**: **Skip Hidden Files**, **Upload XMP Sidecars**, **Largest File in MB**, and **Only These Types**, a comma-separated allowlist like `jpg, png, mp4`
+    * **Location**: **Upload Location** (**Disabled** by default, **Current Device Location** via the desktop's XDG Location service for live uploads and manual uploads into linked albums, or **Specific Location** chosen with the full searchable map picker — works even when Library View is turned off) and **Overwrite Existing Location** (off by default so files that already carry GPS/XMP coordinates keep them)
 
 | Watch Folders List | Upload Target | Upload Target Search |
 | :---: | :---: | :---: |

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:57+0530\n"
+"POT-Creation-Date: 2026-12-27 01:07+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Ukrainian\n"
@@ -15,8 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/about.rs:49
 msgid "Documentation"
@@ -50,26 +49,30 @@ msgstr "Не вдалося отримати альбоми"
 msgid "Cannot fetch albums to verify existence"
 msgstr "Не вдалося отримати альбоми для перевірки їхнього існування"
 
+#: src/api_client/connectivity.rs:50 src/api_client/errors.rs:133
+msgid "Could not reach the Immich server"
+msgstr "Не вдалося зв'язатися з сервером Immich"
+
+#: src/api_client/connectivity.rs:158 src/library/masonry/canvas.rs:537
+msgid "Offline Mode is enabled"
+msgstr "Увімкнено офлайн-режим"
+
+#: src/api_client/connectivity.rs:162 src/library/masonry/canvas.rs:537
+msgid "No active connection"
+msgstr "Немає активного з'єднання"
+
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid ""
-"The server responded with HTTP {status}. Check the server logs and retry "
-"after confirming the current configuration."
-msgstr ""
-"Сервер відповів кодом HTTP {status}. Перевірте журнали сервера та повторіть "
-"спробу після перевірки поточної конфігурації."
+msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
+msgstr "Сервер відповів кодом HTTP {status}. Перевірте журнали сервера та повторіть спробу після перевірки поточної конфігурації."
 
-#: src/api_client/errors.rs:48 src/api_client/upload.rs:436
+#: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich відхилив ключ API"
 
 #: src/api_client/errors.rs:50
-msgid ""
-"Update the API key in Settings and confirm it still has the required Asset "
-"and Album permissions (see README for the full list)."
-msgstr ""
-"Оновіть ключ API у «Параметрах» і переконайтеся, що він досі має необхідні "
-"дозволи для ресурсів і альбомів (повний список див. у файлі README)."
+msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
+msgstr "Оновіть ключ API у «Параметрах» і переконайтеся, що він досі має необхідні дозволи для ресурсів і альбомів (повний список див. у файлі README)."
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -77,44 +80,31 @@ msgstr "Посилання на альбом більше не дійсне"
 
 #: src/api_client/errors.rs:60
 msgid "Refresh the album list or choose a different album before retrying."
-msgstr ""
-"Оновіть список альбомів або виберіть інший альбом перед повторною спробою."
+msgstr "Оновіть список альбомів або виберіть інший альбом перед повторною спробою."
 
-#: src/api_client/errors.rs:64 src/api_client/upload.rs:426
+#: src/api_client/errors.rs:64 src/api_client/upload.rs:443
 msgid "Immich rejected a file as too large"
 msgstr "Immich відхилив файл як завеликий"
 
 #: src/api_client/errors.rs:66
-msgid ""
-"Reduce the file size, raise the server upload limit, or skip oversized files "
-"with folder rules."
-msgstr ""
-"Зменшіть розмір файлу, збільште обмеження на вивантаження на сервері або "
-"налаштуйте пропуск файлів великого розміру правилами тек."
+msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
+msgstr "Зменшіть розмір файлу, збільште обмеження на вивантаження на сервері або налаштуйте пропуск файлів великого розміру правилами тек."
 
 #: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich обмежив частоту запитів"
 
 #: src/api_client/errors.rs:72
-msgid ""
-"Wait a moment and retry. If this happens often, lower upload concurrency or "
-"check reverse proxy limits."
-msgstr ""
-"Зачекайте трохи та повторіть спробу. Якщо це трапляється часто, зменшіть "
-"кількість одночасних вивантажень або перевірте обмеження зворотного проксі."
+msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
+msgstr "Зачекайте трохи та повторіть спробу. Якщо це трапляється часто, зменшіть кількість одночасних вивантажень або перевірте обмеження зворотного проксі."
 
-#: src/api_client/errors.rs:76 src/api_client/upload.rs:445
+#: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich тимчасово недоступний"
 
 #: src/api_client/errors.rs:78
-msgid ""
-"Wait a moment and retry. If it keeps happening, inspect the server and "
-"reverse proxy logs."
-msgstr ""
-"Зачекайте трохи та повторіть спробу. Якщо це повторюється, перевірте журнали "
-"сервера та зворотного проксі."
+msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
+msgstr "Зачекайте трохи та повторіть спробу. Якщо це повторюється, перевірте журнали сервера та зворотного проксі."
 
 #: src/api_client/errors.rs:94
 msgid "the upload"
@@ -127,7 +117,7 @@ msgstr "Immich не вдалося прийняти {subject}"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:287 src/library/source_header/enrichment.rs:303
+#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:362
 msgid "Unnamed"
 msgstr "Без назви"
 
@@ -178,24 +168,14 @@ msgstr "Вичерпано час очікування запиту до Immich"
 
 #: src/api_client/errors.rs:128
 msgid "Check network quality and server responsiveness, then retry."
-msgstr ""
-"Перевірте якість мережі та швидкість відповіді сервера, а потім повторіть "
-"спробу."
-
-#: src/api_client/errors.rs:133 src/api_client/mod.rs:483
-msgid "Could not reach the Immich server"
-msgstr "Не вдалося зв'язатися з сервером Immich"
+msgstr "Перевірте якість мережі та швидкість відповіді сервера, а потім повторіть спробу."
 
 #: src/api_client/errors.rs:135
-msgid ""
-"Check the configured URLs, your network connection, and whether the server "
-"is online."
-msgstr ""
-"Перевірте налаштовані URL-адреси, з'єднання з мережею та доступність сервера."
+msgid "Check the configured URLs, your network connection, and whether the server is online."
+msgstr "Перевірте налаштовані URL-адреси, з'єднання з мережею та доступність сервера."
 
 #: src/api_client/errors.rs:143
-msgid ""
-"Retry the request after checking network connectivity and server health."
+msgid "Retry the request after checking network connectivity and server health."
 msgstr "Повторіть запит після перевірки з'єднання з мережею та стану сервера."
 
 #: src/api_client/errors.rs:153
@@ -242,14 +222,9 @@ msgstr "Запит статистики бібліотеки зазнав збо
 msgid "The server version request failed before completion"
 msgstr "Запит версії сервера зазнав збою до завершення"
 
-#: src/api_client/mod.rs:589
-msgid "No active connection"
-msgstr "Немає активного з'єднання"
-
 #: src/api_client/search.rs:339
 msgid "Immich can't count by file name or deleted photos"
-msgstr ""
-"Immich не може вести підрахунок за назвою файлу або вилученими фотографіями"
+msgstr "Immich не може вести підрахунок за назвою файлу або вилученими фотографіями"
 
 #: src/api_client/tags.rs:81
 #, rust-format
@@ -265,75 +240,49 @@ msgstr "Для перейменування міток потрібна нові
 msgid "Invalid month {month}"
 msgstr "Неприпустимий місяць {month}"
 
-#: src/api_client/upload.rs:315
+#: src/api_client/upload.rs:303
 msgid "A queued file is no longer available"
 msgstr "Файл у черзі більше недоступний"
 
-#: src/api_client/upload.rs:317
+#: src/api_client/upload.rs:305
 msgid "Mimick could not read a queued file"
 msgstr "Mimick не вдалося прочитати файл із черги"
 
-#: src/api_client/upload.rs:320
-msgid ""
-"Check that the watched folder still exists and that the file was not moved "
-"or deleted before upload."
-msgstr ""
-"Переконайтеся, що відстежувана тека досі існує, а файл не було переміщено "
-"або вилучено перед вивантаженням."
+#: src/api_client/upload.rs:308
+msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
+msgstr "Переконайтеся, що відстежувана тека досі існує, а файл не було переміщено або вилучено перед вивантаженням."
 
-#: src/api_client/upload.rs:322
-msgid ""
-"Verify folder permissions and make sure the file is still accessible to the "
-"app."
-msgstr ""
-"Перевірте права доступу до теки та переконайтеся, що файл доступний програмі."
+#: src/api_client/upload.rs:310
+msgid "Verify folder permissions and make sure the file is still accessible to the app."
+msgstr "Перевірте права доступу до теки та переконайтеся, що файл доступний програмі."
 
-#: src/api_client/upload.rs:337
+#: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick не вдалося відкрити файл із черги"
 
-#: src/api_client/upload.rs:338
-msgid ""
-"The file may be locked, deleted, or outside the app's allowed folder access."
-msgstr ""
-"Можливо, файл заблоковано, вилучено або він знаходиться поза межами "
-"дозволеного для програми доступу до тек."
+#: src/api_client/upload.rs:326
+msgid "The file may be locked, deleted, or outside the app's allowed folder access."
+msgstr "Можливо, файл заблоковано, вилучено або він знаходиться поза межами дозволеного для програми доступу до тек."
 
-#: src/api_client/upload.rs:352
+#: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "Немає активного з'єднання з сервером"
 
-#: src/api_client/upload.rs:353
-msgid ""
-"Test the server connection in Settings and confirm at least one Immich URL "
-"is reachable."
-msgstr ""
-"Перевірте з'єднання з сервером у «Параметрах» і переконайтеся, що принаймні "
-"одна URL-адреса Immich є досяжною."
+#: src/api_client/upload.rs:341
+msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
+msgstr "Перевірте з'єднання з сервером у «Параметрах» і переконайтеся, що принаймні одна URL-адреса Immich є досяжною."
 
-#: src/api_client/upload.rs:428
-msgid ""
-"Reduce the file size, raise the server's upload limits, or use a folder rule "
-"to skip oversized files."
-msgstr ""
-"Зменшіть розмір файлу, збільште обмеження на вивантаження на сервері або "
-"використайте правило теки для пропуску завеликих файлів."
+#: src/api_client/upload.rs:445
+msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
+msgstr "Зменшіть розмір файлу, збільште обмеження на вивантаження на сервері або використайте правило теки для пропуску завеликих файлів."
 
-#: src/api_client/upload.rs:447
-msgid ""
-"Wait a moment and retry. If it keeps happening, check the server logs and "
-"reverse proxy."
-msgstr ""
-"Зачекайте трохи та повторіть спробу. Якщо це повторюється, перевірте журнали "
-"сервера та зворотного проксі."
+#: src/api_client/upload.rs:464
+msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
+msgstr "Зачекайте трохи та повторіть спробу. Якщо це повторюється, перевірте журнали сервера та зворотного проксі."
 
 #: src/autostart.rs:50
-msgid ""
-"Reason for requesting background access: Mimick must run in the background "
-"to automatically sync media to Immich."
-msgstr ""
-"Причина запиту на доступ у фоновому режимі: Mimick має працювати у фоновому "
-"режимі для автоматичної синхронізації медіафайлів з Immich."
+msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
+msgstr "Причина запиту на доступ у фоновому режимі: Mimick має працювати у фоновому режимі для автоматичної синхронізації медіафайлів з Immich."
 
 #: src/autostart.rs:58
 #, rust-format
@@ -433,47 +382,42 @@ msgstr "Відомості про сервер недоступні"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' "
-"permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
 "\n"
 "{err}"
 msgstr ""
-"Для вашого ключа API потрібні дозволи «server.about» та "
-"«server.versionCheck».\n"
+"Для вашого ключа API потрібні дозволи «server.about» та «server.versionCheck».\n"
 "\n"
 "{err}"
 
-#: src/library/account.rs:35 src/library/window_layout.rs:332
+#: src/library/account.rs:35 src/library/window_layout.rs:336
 msgid "Account"
 msgstr "Обліковий запис"
 
 #: src/library/account.rs:68
 #, rust-format
 msgid "Couldn't load this. Your API key needs the “{permission}” permission."
-msgstr ""
-"Не вдалося завантажити це. Для вашого ключа API потрібен дозвіл "
-"«{permission}»."
+msgstr "Не вдалося завантажити це. Для вашого ключа API потрібен дозвіл «{permission}»."
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
 #: src/library/admin.rs:235 src/library/album_delete.rs:123
-#: src/library/album_link.rs:187 src/library/album_wiring.rs:35
+#: src/library/album_link.rs:267 src/library/album_wiring.rs:35
 #: src/library/asset_edit.rs:253 src/library/bulk_date.rs:316
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
-#: src/library/map/location_dialog.rs:113 src/library/people_view/bulk.rs:371
-#: src/library/shared_links_view.rs:376 src/library/sharing_view.rs:404
-#: src/library/tags_view.rs:368 src/library/trash_view.rs:263
-#: src/settings_window/connectivity.rs:334
-#: src/settings_window/watch_folders/rules_dialog.rs:120
+#: src/library/map/location_dialog_widgets.rs:19
+#: src/library/people_view/bulk.rs:371 src/library/shared_links_view.rs:381
+#: src/library/sharing_view.rs:405 src/library/tags_view.rs:369
+#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:334
+#: src/settings_window/watch_folders/rules_dialog.rs:143
+#: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
 msgstr "Скасувати"
 
 #: src/library/account/avatar_crop.rs:130
 msgid "Picture to crop; drag or use the arrow keys to move it"
-msgstr ""
-"Зображення для кадрування; перетягуйте або використовуйте клавіші зі "
-"стрілками для переміщення"
+msgstr "Зображення для кадрування; перетягуйте або використовуйте клавіші зі стрілками для переміщення"
 
 #: src/library/account/avatar_crop.rs:407 src/library/bulk_date.rs:274
 msgid "Set"
@@ -492,12 +436,8 @@ msgid "Signed-in Devices"
 msgstr "Під'єднані пристрої"
 
 #: src/library/account/devices.rs:22
-msgid ""
-"Browsers and apps signed in to your account. Mimick uses an API key, so it "
-"isn't listed."
-msgstr ""
-"Браузери та програми, що увійшли до вашого облікового запису. Mimick "
-"використовує ключ API, тому його немає у списку."
+msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
+msgstr "Браузери та програми, що увійшли до вашого облікового запису. Mimick використовує ключ API, тому його немає у списку."
 
 #: src/library/account/devices.rs:28
 msgid "Devices"
@@ -587,7 +527,7 @@ msgid "The secret is shown once after creation."
 msgstr "Секрет показується лише один раз після створення."
 
 #: src/library/account/keys.rs:99 src/library/album_picker.rs:433
-#: src/library/album_wiring.rs:36 src/library/tags_view.rs:287
+#: src/library/album_wiring.rs:36 src/library/tags_view.rs:288
 #: src/library/workflows_view/editor.rs:198
 msgid "Create"
 msgstr "Створити"
@@ -618,8 +558,8 @@ msgstr ""
 "{secret}"
 
 #: src/library/account/keys.rs:152 src/library/admin.rs:217
-#: src/library/content_state.rs:370 src/library/server_stats_dialog.rs:27
-#: src/library/shortcuts_dialog.rs:189
+#: src/library/content_state.rs:374 src/library/server_stats_dialog.rs:27
+#: src/library/shortcuts_dialog.rs:189 src/library/staging_view/layout.rs:172
 msgid "Close"
 msgstr "Закрити"
 
@@ -661,13 +601,8 @@ msgid "Get a new secret for this key?"
 msgstr "Отримати новий секрет для цього ключа?"
 
 #: src/library/account/keys.rs:269
-msgid ""
-"Mimick saves the new secret and keeps working. Anything else using this key "
-"stops working until you give it the new secret."
-msgstr ""
-"Mimick збереже новий секрет і продовжить роботу. Будь-які інші програми, що "
-"використовують цей ключ, перестануть працювати, доки ви не надасте їм новий "
-"секрет."
+msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
+msgstr "Mimick збереже новий секрет і продовжить роботу. Будь-які інші програми, що використовують цей ключ, перестануть працювати, доки ви не надасте їм новий секрет."
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -689,19 +624,17 @@ msgstr "Скопіюйте свій новий секрет"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
-"it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
-"Mimick зараз використовує його, але не зміг зберегти ({err}). Вставте його у "
-"«Параметрах», щоб зберегти:\n"
+"Mimick зараз використовує його, але не зміг зберегти ({err}). Вставте його у «Параметрах», щоб зберегти:\n"
 "\n"
 "{secret}"
 
-#: src/library/account/keys.rs:311 src/library/context_menu.rs:377
-#: src/library/context_menu.rs:392 src/library/masonry/canvas_helpers.rs:146
-#: src/settings_window/mod.rs:65
+#: src/library/account/keys.rs:311 src/library/context_menu.rs:384
+#: src/library/context_menu.rs:399 src/library/masonry/canvas_helpers.rs:146
+#: src/settings_window/mod.rs:66
 msgid "OK"
 msgstr "Гаразд"
 
@@ -715,15 +648,13 @@ msgstr "Вилучити цей ключ?"
 
 #: src/library/account/keys.rs:336
 msgid "Anything signing in with it stops working. This can't be undone."
-msgstr ""
-"Усе, що входить за його допомогою, перестане працювати. Цю дію не можна "
-"скасувати."
+msgstr "Усе, що входить за його допомогою, перестане працювати. Цю дію не можна скасувати."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
-#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:348
-#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:277
-#: src/library/shared_links_view.rs:377 src/library/tags_view.rs:202
-#: src/library/tags_view.rs:339 src/library/workflows_view.rs:315
+#: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
+#: src/library/lightbox/files.rs:181 src/library/memories_view.rs:284
+#: src/library/shared_links_view.rs:382 src/library/tags_view.rs:203
+#: src/library/tags_view.rs:340 src/library/workflows_view.rs:320
 msgid "Delete"
 msgstr "Вилучити"
 
@@ -779,7 +710,7 @@ msgstr "Показувати мітки в бібліотеці"
 msgid "Tags"
 msgstr "Мітки"
 
-#: src/library/account/preferences.rs:81 src/library/folders_view.rs:115
+#: src/library/account/preferences.rs:81 src/library/folders_view.rs:114
 #: src/library/navigation.rs:213 src/library/shortcuts_dialog.rs:272
 #: src/library/sidebar/rows.rs:128
 msgid "Folders"
@@ -864,16 +795,16 @@ msgstr "Профіль"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:503
+#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
-#: src/library/tags_view.rs:369 src/library/workflows_view/editor.rs:196
-#: src/settings_window/watch_folders/rules_dialog.rs:122
+#: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
+#: src/settings_window/watch_folders/rules_dialog.rs:145
 msgid "Save"
 msgstr "Зберегти"
 
 #: src/library/account/profile.rs:60 src/library/controls/sort.rs:61
-#: src/library/people_view.rs:502 src/library/people_view/bulk.rs:206
+#: src/library/people_view.rs:516 src/library/people_view/bulk.rs:206
 #: src/library/person_picker.rs:163 src/library/workflows_view/editor.rs:120
 msgid "Name"
 msgstr "Назва"
@@ -916,9 +847,7 @@ msgstr "Не вдалося завантажити ваш обліковий з�
 
 #: src/library/account/profile.rs:195
 msgid "To use one of your photos, choose Set as Profile Picture in its menu."
-msgstr ""
-"Щоб використати одну зі своїх фотографій, виберіть «Встановити як зображення "
-"профілю» в її меню."
+msgstr "Щоб використати одну зі своїх фотографій, виберіть «Встановити як зображення профілю» в її меню."
 
 #: src/library/account/profile.rs:206
 msgid "Images"
@@ -956,8 +885,7 @@ msgstr "Не вдалося змінити ваше зображення"
 
 #: src/library/account/profile.rs:341
 msgid "Immich's preview of this photo isn't a JPEG or WebP."
-msgstr ""
-"Попередній перегляд цієї фотографії в Immich не у форматі JPEG або WebP."
+msgstr "Попередній перегляд цієї фотографії в Immich не у форматі JPEG або WebP."
 
 #: src/library/actions.rs:228
 msgid "New Link…"
@@ -989,20 +917,12 @@ msgid "Not Your Photos"
 msgstr "Не ваші фотографії"
 
 #: src/library/actions.rs:345
-msgid ""
-"Only the owner can change where a photo was taken, and the selected photos "
-"belong to other people."
-msgstr ""
-"Лише власник може змінювати місце зйомки фотографії, а вибрані фотографії "
-"належать іншим людям."
+msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
+msgstr "Лише власник може змінювати місце зйомки фотографії, а вибрані фотографії належать іншим людям."
 
 #: src/library/actions.rs:368
-msgid ""
-"Only the owner can change when a photo was taken, and the selected photos "
-"belong to other people."
-msgstr ""
-"Лише власник може змінювати дату зйомки фотографії, а вибрані фотографії "
-"належать іншим людям."
+msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
+msgstr "Лише власник може змінювати дату зйомки фотографії, а вибрані фотографії належать іншим людям."
 
 #: src/library/actions/trash.rs:60
 #, rust-format
@@ -1048,8 +968,7 @@ msgid "{n} local-only item is not on the server and will be skipped."
 msgid_plural "{n} local-only items are not on the server and will be skipped."
 msgstr[0] "{n} суто локальний елемент відсутній на сервері й буде пропущений."
 msgstr[1] "{n} суто локальні елементи відсутні на сервері й будуть пропущені."
-msgstr[2] ""
-"{n} суто локальних елементів відсутні на сервері й будуть пропущені."
+msgstr[2] "{n} суто локальних елементів відсутні на сервері й будуть пропущені."
 
 #: src/library/actions/trash.rs:159 src/library/actions/trash.rs:213
 msgid "Could Not Move to Trash"
@@ -1086,7 +1005,7 @@ msgstr "{err} — потрібен дозвіл «{permission}»."
 
 #: src/library/admin/integrity_dialog.rs:16 src/library/admin/overview.rs:75
 #: src/library/admin/queues.rs:79 src/library/album_activity/feed.rs:260
-#: src/library/content_state.rs:213 src/library/server_stats_dialog.rs:42
+#: src/library/content_state.rs:217 src/library/server_stats_dialog.rs:42
 msgid "Loading…"
 msgstr "Завантаження…"
 
@@ -1099,7 +1018,7 @@ msgstr "Немає позначених елементів."
 msgid "Copy path"
 msgstr "Скопіювати шлях"
 
-#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:87
+#: src/library/admin/integrity_dialog.rs:94 src/library/folders_view.rs:86
 msgid "Path copied"
 msgstr "Шлях скопійовано"
 
@@ -1128,7 +1047,7 @@ msgid "Storage by User"
 msgstr "Сховище за користувачами"
 
 #: src/library/admin/overview.rs:163 src/library/admin/overview.rs:182
-#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:197
+#: src/library/server_stats_dialog.rs:104 src/settings_window/library.rs:203
 msgid "Storage"
 msgstr "Сховище"
 
@@ -1144,7 +1063,7 @@ msgstr "Разом по бібліотеці"
 #: src/library/admin/overview.rs:194 src/library/content_state.rs:119
 #: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
 #: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:109 src/library/memories_view.rs:225
+#: src/library/memories.rs:109 src/library/memories_view.rs:232
 #: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
@@ -1227,11 +1146,8 @@ msgstr "Відкладені"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid ""
-"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-msgstr ""
-"Активні {active} · Очікують {waiting} · Помилки {failed} · Відкладені "
-"{delayed}"
+msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr "Активні {active} · Очікують {waiting} · Помилки {failed} · Відкладені {delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
@@ -1375,8 +1291,7 @@ msgstr "Запустити всі завдання {name}?"
 
 #: src/library/admin/queues.rs:281
 msgid "This re-processes every item in this queue and may take a long time."
-msgstr ""
-"Це повторно обробить кожен елемент у цій черзі та може зайняти багато часу."
+msgstr "Це повторно обробить кожен елемент у цій черзі та може зайняти багато часу."
 
 #: src/library/admin/queues.rs:282 src/library/admin/queues.rs:346
 msgid "Run"
@@ -1405,7 +1320,9 @@ msgstr "Видалить очікувані завдання черги."
 
 #: src/library/admin/queues.rs:320 src/library/lightbox/rating.rs:28
 #: src/library/search_filters/choices.rs:164 src/library/search_view.rs:177
-#: src/settings_window/library.rs:239 src/settings_window/queue_inspector.rs:43
+#: src/settings_window/library.rs:248 src/settings_window/library.rs:265
+#: src/settings_window/queue_inspector.rs:43
+#: src/settings_window/wiring/library_wiring.rs:92
 msgid "Clear"
 msgstr "Очистити"
 
@@ -1522,11 +1439,8 @@ msgid "Leave “{album_name}”?"
 msgstr "Покинути «{album_name}»?"
 
 #: src/library/album_assets.rs:200
-msgid ""
-"You'll stop seeing its photos unless the owner shares it with you again."
-msgstr ""
-"Ви перестанете бачити фотографії з нього, доки власник знову не поділиться "
-"ним із вами."
+msgid "You'll stop seeing its photos unless the owner shares it with you again."
+msgstr "Ви перестанете бачити фотографії з нього, доки власник знову не поділиться ним із вами."
 
 #: src/library/album_assets.rs:201
 msgid "Leave"
@@ -1543,12 +1457,8 @@ msgstr "Не вдалося покинути альбом"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid ""
-"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
-"they don't create it again."
-msgstr ""
-"Mimick досі вивантажує файли. Вилучіть «{album_name}» після завершення "
-"вивантаження, щоб він не створився знову."
+msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
+msgstr "Mimick досі вивантажує файли. Вилучіть «{album_name}» після завершення вивантаження, щоб він не створився знову."
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1559,13 +1469,8 @@ msgid "Close Settings First"
 msgstr "Спочатку закрийте «Параметри»"
 
 #: src/library/album_delete.rs:36
-msgid ""
-"Deleting this album changes your watch folders, and saving the open Settings "
-"window would undo that. Close Settings, then delete the album."
-msgstr ""
-"Вилучення цього альбому змінить ваші відстежувані теки, а збереження у "
-"відкритому вікні «Параметри» скасує ці зміни. Закрийте «Параметри», а потім "
-"вилучіть альбом."
+msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
+msgstr "Вилучення цього альбому змінить ваші відстежувані теки, а збереження у відкритому вікні «Параметри» скасує ці зміни. Закрийте «Параметри», а потім вилучіть альбом."
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1609,12 +1514,8 @@ msgid "Stop watching these folders"
 msgstr "Припинити відстеження цих тек"
 
 #: src/library/album_delete.rs:169
-msgid ""
-"So the album doesn't come back, photos in these folders go to your library "
-"instead of an album named after the folder:"
-msgstr ""
-"Щоб альбом не з'явився знову, фотографії з цих тек надходитимуть до вашої "
-"бібліотеки, а не до альбому з назвою теки:"
+msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
+msgstr "Щоб альбом не з'явився знову, фотографії з цих тек надходитимуть до вашої бібліотеки, а не до альбому з назвою теки:"
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1626,7 +1527,6 @@ msgid "Deleted “{album_name}”"
 msgstr "Вилучено «{album_name}»"
 
 #: src/library/album_download.rs:20 src/library/controls.rs:387
-#: src/library/staging_view.rs:148
 msgid "Album"
 msgstr "Альбом"
 
@@ -1670,13 +1570,13 @@ msgstr "Альбом закріплено"
 msgid "Album unpinned"
 msgstr "Альбом відкріплено"
 
-#: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:29
-#: src/library/people_view.rs:383 src/library/saved_searches.rs:77
-#: src/library/tags_view.rs:227
+#: src/library/album_edit.rs:70 src/library/albums_view/menu.rs:34
+#: src/library/people_view.rs:397 src/library/saved_searches.rs:77
+#: src/library/tags_view.rs:228
 msgid "Rename…"
 msgstr "Перейменувати…"
 
-#: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:31
+#: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:36
 #: src/library/window_layout/bulk_bar.rs:251
 msgid "Edit Description…"
 msgstr "Змінити опис…"
@@ -1689,16 +1589,16 @@ msgstr "Параметри…"
 msgid "Stack RAW+JPEG Pairs…"
 msgstr "Згрупувати пари RAW+JPEG…"
 
-#: src/library/album_edit.rs:86 src/library/albums_view/menu.rs:35
+#: src/library/album_edit.rs:86 src/library/albums_view/menu.rs:40
 msgid "Delete Album…"
 msgstr "Вилучити альбом…"
 
-#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:184
+#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:195
 msgid "Unpin Album"
 msgstr "Відкріпити альбом"
 
-#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:185
-#: src/library/albums_view/menu.rs:26 src/library/albums_view/menu.rs:39
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:196
+#: src/library/albums_view/menu.rs:27 src/library/albums_view/menu.rs:44
 msgid "Pin Album"
 msgstr "Закріпити альбом"
 
@@ -1716,8 +1616,8 @@ msgid "Album name"
 msgstr "Назва альбому"
 
 #: src/library/album_edit.rs:114 src/library/download.rs:400
-#: src/library/saved_searches.rs:159 src/library/tags_view.rs:200
-#: src/library/tags_view.rs:311
+#: src/library/saved_searches.rs:159 src/library/tags_view.rs:201
+#: src/library/tags_view.rs:312
 msgid "Rename"
 msgstr "Перейменувати"
 
@@ -1729,35 +1629,39 @@ msgstr "Опис альбому"
 msgid "Linked folder"
 msgstr "Пов'язана тека"
 
-#: src/library/album_link.rs:48
+#: src/library/album_link.rs:46
 msgid "Unlink"
 msgstr "Відв'язати"
 
-#: src/library/album_link.rs:54 src/library/window_layout.rs:496
+#: src/library/album_link.rs:52 src/library/window_layout.rs:501
 msgid "No local folder linked"
 msgstr "Немає пов'язаної локальної теки"
 
-#: src/library/album_link.rs:56 src/library/window_layout.rs:498
+#: src/library/album_link.rs:54 src/library/window_layout.rs:503
 msgid "Drop files in the linked folder to sync this album"
 msgstr "Перетягніть файли до пов'язаної теки, щоб синхронізувати цей альбом"
 
-#: src/library/album_link.rs:60 src/library/window_layout/responsive.rs:178
+#: src/library/album_link.rs:58 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
 msgstr "Пов'язати теку…"
 
-#: src/library/album_link.rs:184
+#: src/library/album_link.rs:88
+msgid "Device location"
+msgstr "Місцеположення пристрою"
+
+#: src/library/album_link.rs:264
 msgid "Sync album"
 msgstr "Синхронізувати альбом"
 
-#: src/library/album_link.rs:185
+#: src/library/album_link.rs:265
 msgid "Pick which directions to apply."
 msgstr "Виберіть напрямки для застосування."
 
-#: src/library/album_link.rs:188 src/library/bulk_tags.rs:72
+#: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
 msgid "Apply"
 msgstr "Застосувати"
 
-#: src/library/album_link.rs:200
+#: src/library/album_link.rs:280
 #, rust-format
 msgid "Upload {n} item to album"
 msgid_plural "Upload {n} items to album"
@@ -1765,7 +1669,7 @@ msgstr[0] "Вивантажити {n} елемент до альбому"
 msgstr[1] "Вивантажити {n} елементи до альбому"
 msgstr[2] "Вивантажити {n} елементів до альбому"
 
-#: src/library/album_link.rs:209
+#: src/library/album_link.rs:289
 #, rust-format
 msgid "Download {n} item to folder"
 msgid_plural "Download {n} items to folder"
@@ -1773,7 +1677,7 @@ msgstr[0] "Завантажити {n} елемент до теки"
 msgstr[1] "Завантажити {n} елементи до теки"
 msgstr[2] "Завантажити {n} елементів до теки"
 
-#: src/library/album_link.rs:218
+#: src/library/album_link.rs:298
 #, rust-format
 msgid "Move {n} album item to trash"
 msgid_plural "Move {n} album items to trash"
@@ -1781,7 +1685,7 @@ msgstr[0] "Перемістити {n} елемент альбому до смі�
 msgstr[1] "Перемістити {n} елементи альбому до смітника"
 msgstr[2] "Перемістити {n} елементів альбому до смітника"
 
-#: src/library/album_link.rs:227
+#: src/library/album_link.rs:307
 #, rust-format
 msgid "Move {n} local item to trash"
 msgid_plural "Move {n} local items to trash"
@@ -1789,38 +1693,27 @@ msgstr[0] "Перемістити {n} локальний елемент до с�
 msgstr[1] "Перемістити {n} локальні елементи до смітника"
 msgstr[2] "Перемістити {n} локальних елементів до смітника"
 
-#: src/library/album_link.rs:292
+#: src/library/album_link.rs:372
 #, rust-format
-msgid ""
-"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural ""
-"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
-msgstr[0] ""
-"Уже синхронізовано ({n} віддалений елемент не вдалося зіставити — відсутня "
-"контрольна сума)."
-msgstr[1] ""
-"Уже синхронізовано ({n} віддалені елементи не вдалося зіставити — відсутня "
-"контрольна сума)."
-msgstr[2] ""
-"Уже синхронізовано ({n} віддалених елементів не вдалося зіставити — відсутня "
-"контрольна сума)."
+msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgstr[0] "Уже синхронізовано ({n} віддалений елемент не вдалося зіставити — відсутня контрольна сума)."
+msgstr[1] "Уже синхронізовано ({n} віддалені елементи не вдалося зіставити — відсутня контрольна сума)."
+msgstr[2] "Уже синхронізовано ({n} віддалених елементів не вдалося зіставити — відсутня контрольна сума)."
 
-#: src/library/album_link.rs:299
+#: src/library/album_link.rs:379
 msgid "Already in sync."
 msgstr "Уже синхронізовано."
 
-#: src/library/album_link.rs:307
+#: src/library/album_link.rs:387
 #, rust-format
 msgid "{n} remote item couldn't be matched (missing checksum)."
 msgid_plural "{n} remote items couldn't be matched (missing checksum)."
-msgstr[0] ""
-"{n} віддалений елемент не вдалося зіставити (відсутня контрольна сума)."
-msgstr[1] ""
-"{n} віддалені елементи не вдалося зіставити (відсутня контрольна сума)."
-msgstr[2] ""
-"{n} віддалених елементів не вдалося зіставити (відсутня контрольна сума)."
+msgstr[0] "{n} віддалений елемент не вдалося зіставити (відсутня контрольна сума)."
+msgstr[1] "{n} віддалені елементи не вдалося зіставити (відсутня контрольна сума)."
+msgstr[2] "{n} віддалених елементів не вдалося зіставити (відсутня контрольна сума)."
 
-#: src/library/album_link.rs:430
+#: src/library/album_link/actions.rs:125
 #, rust-format
 msgid "Link folder for album '{album_name}'"
 msgstr "Пов'язати теку для альбому «{album_name}»"
@@ -1835,8 +1728,7 @@ msgstr "Коментарі та вподобання"
 
 #: src/library/album_options.rs:26
 msgid "Let people in this album like and comment"
-msgstr ""
-"Дозволити користувачам у цьому альбомі ставити вподобання та коментувати"
+msgstr "Дозволити користувачам у цьому альбомі ставити вподобання та коментувати"
 
 #: src/library/album_options.rs:30
 msgid "Display"
@@ -1894,7 +1786,7 @@ msgstr "Не вдалося створити альбом"
 msgid "Immich didn't return the new album."
 msgstr "Immich не повернув новий альбом."
 
-#: src/library/album_picker.rs:260 src/library/albums_view.rs:189
+#: src/library/album_picker.rs:260 src/library/albums_view.rs:190
 msgid "Filter albums"
 msgstr "Фільтрувати альбоми"
 
@@ -1956,7 +1848,7 @@ msgid "Shared with"
 msgstr "Спільний доступ надано"
 
 #: src/library/album_share_dialog.rs:40 src/library/people_share_dialog.rs:95
-#: src/library/sharing_view.rs:295
+#: src/library/sharing_view.rs:296
 msgid "Find people by name or email"
 msgstr "Знайти людей за ім'ям або ел. поштою"
 
@@ -1993,7 +1885,7 @@ msgstr "Припинити спільний доступ для цієї осо�
 msgid "Could Not Remove Person"
 msgstr "Не вдалося вилучити особу"
 
-#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:392
+#: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
 #: src/settings_window/connectivity.rs:336
 msgid "Add"
 msgstr "Додати"
@@ -2002,7 +1894,7 @@ msgstr "Додати"
 msgid "Could Not Share Album"
 msgstr "Не вдалося поділитися альбомом"
 
-#: src/library/album_sync.rs:85
+#: src/library/album_sync.rs:96
 #, rust-format
 msgid "{n} album item"
 msgid_plural "{n} album items"
@@ -2010,7 +1902,7 @@ msgstr[0] "{n} елемент альбому"
 msgstr[1] "{n} елементи альбому"
 msgstr[2] "{n} елементів альбому"
 
-#: src/library/album_wiring.rs:27 src/library/albums_view.rs:185
+#: src/library/album_wiring.rs:27 src/library/albums_view.rs:186
 msgid "Create album"
 msgstr "Створити альбом"
 
@@ -2018,28 +1910,28 @@ msgstr "Створити альбом"
 msgid "Choose a name for the new album."
 msgstr "Виберіть назву для нового альбому."
 
-#: src/library/album_wiring.rs:92 src/library/source_loading.rs:97
+#: src/library/album_wiring.rs:94 src/library/source_loading.rs:90
 #, rust-format
 msgid "Could not load albums: {err}"
 msgstr "Не вдалося завантажити альбоми: {err}"
 
-#: src/library/albums_view.rs:379
+#: src/library/albums_view.rs:400
 msgid "Shared by you"
 msgstr "Ви поділилися"
 
-#: src/library/albums_view.rs:381
+#: src/library/albums_view.rs:402
 msgid "Your albums"
 msgstr "Ваші альбоми"
 
-#: src/library/albums_view.rs:384
+#: src/library/albums_view.rs:405
 msgid "Recent"
 msgstr "Нещодавні"
 
-#: src/library/albums_view.rs:386 src/library/albums_view/list.rs:155
+#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
 msgid "Shared with you"
 msgstr "Поділилися з вами"
 
-#: src/library/albums_view.rs:418
+#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
@@ -2047,23 +1939,21 @@ msgstr[0] "{n} альбом"
 msgstr[1] "{n} альбоми"
 msgstr[2] "{n} альбомів"
 
-#: src/library/albums_view.rs:452
+#: src/library/albums_view.rs:473
 msgid "Couldn't Tell Which Albums Are Yours"
 msgstr "Не вдалося визначити, які альбоми належать вам"
 
-#: src/library/albums_view.rs:453
+#: src/library/albums_view.rs:474
 msgid "Your API key needs the 'user.read' permission."
 msgstr "Для вашого ключа API потрібен дозвіл «user.read»."
 
-#: src/library/albums_view.rs:457
+#: src/library/albums_view.rs:478
 msgid "No Shared Albums"
 msgstr "Немає спільних альбомів"
 
-#: src/library/albums_view.rs:458
+#: src/library/albums_view.rs:479
 msgid "Share one of your albums, or ask someone to share one with you."
-msgstr ""
-"Поділіться одним зі своїх альбомів або попросіть когось поділитися альбомом "
-"із вами."
+msgstr "Поділіться одним зі своїх альбомів або попросіть когось поділитися альбомом із вами."
 
 #: src/library/albums_view/controls.rs:71
 msgid "Reverse sort order"
@@ -2074,8 +1964,8 @@ msgid "Group by year"
 msgstr "Групувати за роками"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
-#: src/library/places_view.rs:191
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
+#: src/library/places_view.rs:190
 msgid "List view"
 msgstr "Список"
 
@@ -2087,23 +1977,23 @@ msgstr "Розгорнути все"
 msgid "Collapse all"
 msgstr "Згорнути все"
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
 msgid "Grid view"
 msgstr "Сітка"
 
-#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:144
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:155
 msgid "Owned"
 msgstr "Власні"
 
-#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:142
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:153
 msgid "Shared"
 msgstr "Спільні"
 
-#: src/library/albums_view/list.rs:121 src/library/albums_view/tile.rs:35
+#: src/library/albums_view/list.rs:132 src/library/albums_view/tile.rs:62
 msgid "Pinned"
 msgstr "Закріплено"
 
-#: src/library/albums_view/list.rs:128 src/library/albums_view/tile.rs:74
+#: src/library/albums_view/list.rs:139 src/library/albums_view/tile.rs:96
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
@@ -2112,25 +2002,36 @@ msgstr[0] "{n} елемент"
 msgstr[1] "{n} елементи"
 msgstr[2] "{n} елементів"
 
-#: src/library/albums_view/menu.rs:27 src/library/people_view.rs:412
+#: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
+#: src/library/albums_view/menu.rs:145
+#: src/library/source_header/enrichment.rs:223
+msgid "Make Available Offline"
+msgstr "Зробити доступним офлайн"
+
+#: src/library/albums_view/menu.rs:32 src/library/people_view.rs:426
 #: src/library/people_view/bulk.rs:69
 msgid "Share…"
 msgstr "Поділитися…"
 
-#: src/library/albums_view/menu.rs:28 src/library/context_menu/manage.rs:60
+#: src/library/albums_view/menu.rs:33 src/library/context_menu/manage.rs:60
 msgid "Create Share Link…"
 msgstr "Створити спільне посилання…"
 
-#: src/library/albums_view/menu.rs:34 src/library/albums_view/menu.rs:40
-#: src/library/context_menu.rs:154 src/library/shared_links_view.rs:431
+#: src/library/albums_view/menu.rs:39 src/library/albums_view/menu.rs:49
+#: src/library/context_menu.rs:161 src/library/shared_links_view.rs:436
 #: src/library/shortcuts_dialog.rs:139
 msgid "Download"
 msgstr "Завантажити"
 
-#: src/library/albums_view/menu.rs:41
-#: src/library/source_header/enrichment.rs:277
+#: src/library/albums_view/menu.rs:50
+#: src/library/source_header/enrichment.rs:336
 msgid "Leave Album…"
 msgstr "Покинути альбом…"
+
+#: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
+#: src/library/source_header/enrichment.rs:221
+msgid "Remove Offline Copy"
+msgstr "Видалити офлайн-копію"
 
 #: src/library/albums_view/stats.rs:40
 #, rust-format
@@ -2183,7 +2084,7 @@ msgstr "Дата зйомки"
 msgid "Pick date and time"
 msgstr "Виберіть дату та час"
 
-#: src/library/asset_edit.rs:182 src/library/people_view.rs:277
+#: src/library/asset_edit.rs:182 src/library/people_view.rs:291
 msgid "Favorite"
 msgstr "Вибране"
 
@@ -2201,7 +2102,7 @@ msgstr "Змінити відомості"
 msgid "Could Not Save Info"
 msgstr "Не вдалося зберегти відомості"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:167
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:185
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich відхилив оновлення: {err}"
@@ -2522,9 +2423,7 @@ msgstr "Міток ще немає. Введіть назву, щоб створ
 
 #: src/library/bulk_tags.rs:206
 msgid "Check tags to add or uncheck to remove, then click Apply."
-msgstr ""
-"Позначте мітки для додавання або зніміть позначку для видалення, потім "
-"натисніть Застосувати."
+msgstr "Позначте мітки для додавання або зніміть позначку для видалення, потім натисніть Застосувати."
 
 #: src/library/bulk_tags.rs:208
 msgid "Use Add or Remove on each tag."
@@ -2581,13 +2480,8 @@ msgstr[2] "Скопійовано {n} фотографій"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid ""
-"Pasting into an album here adds all {count}. Only {local} are on this "
-"computer, so other apps such as Files paste those; use Download for the rest."
-msgstr ""
-"Вставлення в альбом тут додає всі {count}. Лише {local} є на цьому "
-"комп'ютері, тому інші програми, такі як «Файли», вставляють тільки їх; для "
-"решти скористайтеся завантаженням."
+msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
+msgstr "Вставлення в альбом тут додає всі {count}. Лише {local} є на цьому комп'ютері, тому інші програми, такі як «Файли», вставляють тільки їх; для решти скористайтеся завантаженням."
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2651,97 +2545,96 @@ msgstr "Immich {version}"
 msgid "Version unavailable"
 msgstr "Версія недоступна"
 
-#: src/library/content_state.rs:140 src/settings_window/status_poll.rs:181
+#: src/library/content_state.rs:138 src/library/window_layout.rs:332
+#: src/offline_cache/mod.rs:113
+msgid "Offline Mode"
+msgstr "Офлайн-режим"
+
+#: src/library/content_state.rs:143 src/settings_window/status_poll.rs:181
 #: src/settings_window/wiring/connectivity_wiring.rs:34
 msgid "Connected through LAN"
 msgstr "Під'єднано через LAN"
 
-#: src/library/content_state.rs:141 src/settings_window/status_poll.rs:182
+#: src/library/content_state.rs:144 src/settings_window/status_poll.rs:182
 #: src/settings_window/wiring/connectivity_wiring.rs:36
 msgid "Connected through WAN"
 msgstr "Під'єднано через WAN"
 
-#: src/library/content_state.rs:142 src/settings_window/status_poll.rs:183
+#: src/library/content_state.rs:145 src/settings_window/status_poll.rs:183
 msgid "Connected through configured server"
 msgstr "Під'єднано через налаштований сервер"
 
-#: src/library/content_state.rs:144 src/library/masonry/canvas/size_badge.rs:48
+#: src/library/content_state.rs:147 src/library/masonry/canvas/size_badge.rs:48
 #: src/library/sidebar.rs:37 src/tray_icon.rs:76
 msgid "Offline"
 msgstr "Поза мережею"
 
-#: src/library/content_state.rs:175
+#: src/library/content_state.rs:179
 msgid "queued asset"
 msgstr "елемент у черзі"
 
-#: src/library/content_state.rs:176
+#: src/library/content_state.rs:180
 msgid "selected asset"
 msgstr "вибраний елемент"
 
-#: src/library/content_state.rs:217
+#: src/library/content_state.rs:221
 msgid "Fetching library data from the Immich server"
 msgstr "Отримання даних бібліотеки з сервера Immich"
 
-#: src/library/content_state.rs:367 src/library/masonry/canvas_helpers.rs:143
+#: src/library/content_state.rs:371 src/library/masonry/canvas_helpers.rs:143
 #: src/library/server_stats_dialog.rs:161
 msgid "Missing API Permissions"
 msgstr "Відсутні дозволи API"
 
-#: src/library/content_state.rs:368
-msgid ""
-"Your API key is missing permissions required for the Library view. Please "
-"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
-"'person.read' enabled."
-msgstr ""
-"У вашому ключі API відсутні дозволи, необхідні для перегляду бібліотеки. "
-"Переконайтеся, що для ключа ввімкнено 'asset.read', 'asset.view', "
-"'asset.download' та 'person.read'."
+#: src/library/content_state.rs:372
+msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
+msgstr "У вашому ключі API відсутні дозволи, необхідні для перегляду бібліотеки. Переконайтеся, що для ключа ввімкнено 'asset.read', 'asset.view', 'asset.download' та 'person.read'."
 
-#: src/library/context_menu.rs:145
+#: src/library/context_menu.rs:152
 msgid "Copy Image"
 msgstr "Копіювати зображення"
 
-#: src/library/context_menu.rs:163 src/library/window_layout/bulk_bar.rs:74
+#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:74
 msgid "Export for Sharing…"
 msgstr "Експортувати для надсилання…"
 
-#: src/library/context_menu.rs:172
+#: src/library/context_menu.rs:179
 msgid "Open In"
 msgstr "Відкрити в"
 
-#: src/library/context_menu.rs:190 src/library/shortcuts_dialog.rs:274
+#: src/library/context_menu.rs:197 src/library/shortcuts_dialog.rs:274
 msgid "Slideshow"
 msgstr "Слайд-шоу"
 
-#: src/library/context_menu.rs:197
+#: src/library/context_menu.rs:204
 msgid "Leave Fullscreen"
 msgstr "Вийти з повноекранного режиму"
 
-#: src/library/context_menu.rs:199
+#: src/library/context_menu.rs:206
 msgid "Fullscreen"
 msgstr "Повноекранний режим"
 
-#: src/library/context_menu.rs:247
+#: src/library/context_menu.rs:254
 msgid "Couldn't copy the photo"
 msgstr "Не вдалося скопіювати фотографію"
 
-#: src/library/context_menu.rs:263
+#: src/library/context_menu.rs:270
 msgid "Image copied"
 msgstr "Зображення скопійовано"
 
-#: src/library/context_menu.rs:300
+#: src/library/context_menu.rs:307
 msgid "Could not decode the original image."
 msgstr "Не вдалося декодувати початкове зображення."
 
-#: src/library/context_menu.rs:313
+#: src/library/context_menu.rs:320
 msgid "Couldn't open the file"
 msgstr "Не вдалося відкрити файл"
 
-#: src/library/context_menu.rs:345
+#: src/library/context_menu.rs:352
 msgid "Could not locate a cache directory."
 msgstr "Не вдалося знайти каталог кешу."
 
-#: src/library/context_menu.rs:372 src/library/lightbox/details.rs:205
+#: src/library/context_menu.rs:379 src/library/lightbox/details.rs:205
 msgid "Details"
 msgstr "Подробиці"
 
@@ -2801,16 +2694,16 @@ msgstr "Вказати місцеположення…"
 msgid "Move to Trash"
 msgstr "Перемістити до смітника"
 
-#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:230
-#: src/library/tags_view.rs:243 src/library/workflows_view.rs:264
+#: src/library/context_menu/manage.rs:282 src/library/shared_links_view.rs:235
+#: src/library/tags_view.rs:244 src/library/workflows_view.rs:269
 msgid "Delete…"
 msgstr "Вилучити…"
 
-#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:391
+#: src/library/context_menu/manage.rs:303 src/library/people_view.rs:405
 msgid "Remove from Favorites"
 msgstr "Вилучити з вибраного"
 
-#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:393
+#: src/library/context_menu/manage.rs:305 src/library/people_view.rs:407
 msgid "Add to Favorites"
 msgstr "Додати до вибраного"
 
@@ -2822,12 +2715,12 @@ msgstr "Відновити"
 msgid "Delete Permanently"
 msgstr "Остаточно вилучити"
 
-#: src/library/context_menu/menu.rs:62
+#: src/library/context_menu/menu.rs:83
 msgid "Photo Actions"
 msgstr "Дії з фотографією"
 
 #: src/library/controls/sort.rs:58 src/library/controls/sort.rs:66
-#: src/library/window_layout.rs:364
+#: src/library/window_layout.rs:368
 msgid "Newest"
 msgstr "Спочатку нові"
 
@@ -2853,11 +2746,11 @@ msgid "Oldest"
 msgstr "Спочатку старі"
 
 #: src/library/controls/sort.rs:68 src/library/saved_searches.rs:206
-#: src/library/window_layout.rs:365
+#: src/library/window_layout.rs:369
 msgid "Filename"
 msgstr "Назва файлу"
 
-#: src/library/controls/sort.rs:69 src/library/window_layout.rs:366
+#: src/library/controls/sort.rs:69 src/library/window_layout.rs:370
 msgid "File Type"
 msgstr "Тип файлу"
 
@@ -2991,43 +2884,23 @@ msgid "No Duplicates"
 msgstr "Немає дублікатів"
 
 #: src/library/duplicates_view.rs:99
-msgid ""
-"Immich hasn't found any duplicate photos. It looks for them when its "
-"duplicate detection job runs."
-msgstr ""
-"Immich не знайшов дублікатів фотографій. Їхній пошук виконується під час "
-"запуску завдання виявлення дублікатів."
+msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
+msgstr "Immich не знайшов дублікатів фотографій. Їхній пошук виконується під час запуску завдання виявлення дублікатів."
 
 #: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
 msgstr "Натисніть на фотографію, щоб залишити її або перемістити до смітника."
 
-#: src/library/duplicates_view.rs:226
+#: src/library/duplicates_view.rs:236
 msgid "Could Not Load Duplicates"
 msgstr "Не вдалося завантажити дублікати"
 
-#: src/library/duplicates_view.rs:228 src/library/folders_view.rs:71
-#: src/library/memories_view.rs:140 src/library/people_view.rs:173
-#: src/library/shared_links_view.rs:107 src/library/sharing_view.rs:108
-#: src/library/sharing_view.rs:200 src/library/tags_view.rs:78
-#: src/library/workflows_view.rs:145 src/library/workflows_view.rs:233
-#: src/library/workflows_view.rs:328 src/library/workflows_view/editor.rs:387
-#, rust-format
-msgid ""
-"{err}\n"
-"\n"
-"Your API key needs the '{permission}' permission."
-msgstr ""
-"{err}\n"
-"\n"
-"Для вашого ключа API потрібен дозвіл «{permission}»."
-
-#: src/library/duplicates_view.rs:275
+#: src/library/duplicates_view.rs:285
 #, rust-format
 msgid "Group {n} of {total}"
 msgstr "Група {n} із {total}"
 
-#: src/library/duplicates_view.rs:294
+#: src/library/duplicates_view.rs:304
 #, rust-format
 msgid "Trash {n} Photo"
 msgid_plural "Trash {n} Photos"
@@ -3035,7 +2908,7 @@ msgstr[0] "Перемістити {n} фотографію до смітника
 msgstr[1] "Перемістити {n} фотографії до смітника"
 msgstr[2] "Перемістити {n} фотографій до смітника"
 
-#: src/library/duplicates_view.rs:296
+#: src/library/duplicates_view.rs:306
 #, rust-format
 msgid "Delete {n} Photo"
 msgid_plural "Delete {n} Photos"
@@ -3043,7 +2916,7 @@ msgstr[0] "Вилучити {n} фотографію"
 msgstr[1] "Вилучити {n} фотографії"
 msgstr[2] "Вилучити {n} фотографій"
 
-#: src/library/duplicates_view.rs:337
+#: src/library/duplicates_view.rs:347
 #, rust-format
 msgid "Delete {n} photo permanently?"
 msgid_plural "Delete {n} photos permanently?"
@@ -3051,11 +2924,11 @@ msgstr[0] "Остаточно вилучити {n} фотографію?"
 msgstr[1] "Остаточно вилучити {n} фотографії?"
 msgstr[2] "Остаточно вилучити {n} фотографій?"
 
-#: src/library/duplicates_view.rs:347
+#: src/library/duplicates_view.rs:357
 msgid "Trash is turned off on this server, so this can't be undone."
 msgstr "Смітник на цьому сервері вимкнено, тому цю дію не можна скасувати."
 
-#: src/library/duplicates_view.rs:366
+#: src/library/duplicates_view.rs:376
 #, rust-format
 msgid "Kept {kept}, trashed {n}"
 msgid_plural "Kept {kept}, trashed {n}"
@@ -3063,11 +2936,11 @@ msgstr[0] "Збережено {kept}, переміщено до смітника
 msgstr[1] "Збережено {kept}, переміщено до смітника {n}"
 msgstr[2] "Збережено {kept}, переміщено до смітника {n}"
 
-#: src/library/duplicates_view.rs:388
+#: src/library/duplicates_view.rs:398
 msgid "Marked as not duplicates"
 msgstr "Позначено як не дублікати"
 
-#: src/library/duplicates_view.rs:418
+#: src/library/duplicates_view.rs:428
 msgid "Couldn't update the duplicates"
 msgstr "Не вдалося оновити дублікати"
 
@@ -3163,19 +3036,17 @@ msgid "Less"
 msgstr "Менше"
 
 #: src/library/explore_view/calendar.rs:336
-#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:367
-#: src/library/shared_links_view.rs:176
-#: src/library/source_header/enrichment.rs:283
-#: src/library/source_header/enrichment.rs:317
+#: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:381
+#: src/library/shared_links_view.rs:181
+#: src/library/source_header/enrichment.rs:342
 #: src/library/source_header/enrichment.rs:376
+#: src/library/source_header/enrichment.rs:435
 msgid "More"
 msgstr "Більше"
 
 #: src/library/explore_view/calendar/grid.rs:106
 msgid "Photos per day; use the arrow keys to pick a day"
-msgstr ""
-"Кількість фотографій за днями; використовуйте клавіші зі стрілками для "
-"вибору дня"
+msgstr "Кількість фотографій за днями; використовуйте клавіші зі стрілками для вибору дня"
 
 #: src/library/explore_view/people.rs:119
 msgid "Show unnamed"
@@ -3234,8 +3105,7 @@ msgid "Export Options"
 msgstr "Параметри експорту"
 
 #: src/library/export_dialog.rs:94
-msgid ""
-"GPS location, camera info, and EXIF metadata are stripped automatically."
+msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
 msgstr "GPS-координати, дані камери та метадані EXIF видаляються автоматично."
 
 #: src/library/export_dialog.rs:97
@@ -3322,15 +3192,15 @@ msgstr "Додати до вибраного (F)"
 msgid "Couldn't update the favorite"
 msgstr "Не вдалося оновити вибране"
 
-#: src/library/folders_view.rs:69
+#: src/library/folders_view.rs:70
 msgid "Could Not Load Folders"
 msgstr "Не вдалося завантажити теки"
 
-#: src/library/folders_view.rs:135
+#: src/library/folders_view.rs:134
 msgid "No Folders"
 msgstr "Немає тек"
 
-#: src/library/folders_view.rs:136
+#: src/library/folders_view.rs:135
 msgid "Folders appear once Immich has photos from them."
 msgstr "Теки з'являться, щойно Immich отримає фотографії з них."
 
@@ -3364,7 +3234,7 @@ msgstr[0] "{n} тека"
 msgstr[1] "{n} теки"
 msgstr[2] "{n} тек"
 
-#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:181
+#: src/library/folders_view/rows.rs:81 src/library/tags_view.rs:182
 #, rust-format
 msgid "Open {name}"
 msgstr "Відкрити {name}"
@@ -3402,7 +3272,7 @@ msgid "Shared by {owner}"
 msgstr "Поділився {owner}"
 
 #: src/library/inbox.rs:56 src/library/inbox.rs:364
-#: src/library/window_layout.rs:329 src/settings_window/behavior.rs:116
+#: src/library/window_layout.rs:333 src/settings_window/behavior.rs:116
 msgid "Notifications"
 msgstr "Сповіщення"
 
@@ -3537,10 +3407,14 @@ msgid "Size"
 msgstr "Розмір"
 
 #: src/library/lightbox/details.rs:245 src/library/search_filters.rs:248
+#: src/library/staging_view/actions.rs:102
+#: src/library/staging_view/layout.rs:201
+#: src/settings_window/watch_folders/location_rows.rs:71
 msgid "Location"
 msgstr "Місцеположення"
 
-#: src/library/lightbox/details.rs:252 src/library/map/location_dialog.rs:512
+#: src/library/lightbox/details.rs:252
+#: src/library/map/location_dialog_widgets.rs:103
 msgid "Place"
 msgstr "Місце"
 
@@ -3553,12 +3427,12 @@ msgstr "Координати"
 msgid "ISO {iso}"
 msgstr "ISO {iso}"
 
-#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:293
+#: src/library/lightbox/details.rs:358 src/settings_window/library.rs:336
 #, rust-format
 msgid "{size} GB"
 msgstr "{size} ГБ"
 
-#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:298
+#: src/library/lightbox/details.rs:363 src/settings_window/library.rs:341
 #, rust-format
 msgid "{size} MB"
 msgstr "{size} МБ"
@@ -3646,9 +3520,7 @@ msgstr "Інтенсивність"
 
 #: src/library/lightbox/edit/pages.rs:125
 msgid "Drag over what to hide. Tap a box to move, resize, or change it."
-msgstr ""
-"Виділіть область, яку слід приховати. Натисніть на рамку, щоб перемістити, "
-"змінити розмір або налаштувати її."
+msgstr "Виділіть область, яку слід приховати. Натисніть на рамку, щоб перемістити, змінити розмір або налаштувати її."
 
 #: src/library/lightbox/edit/pages.rs:135
 msgid "Hide Faces"
@@ -3704,12 +3576,8 @@ msgid "Keep Original Details"
 msgstr "Зберігати початкові відомості"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid ""
-"A saved copy keeps the original's camera details, date, place, caption, "
-"rating, and albums. Off, the copy is a new photo of its own."
-msgstr ""
-"Збережена копія зберігає дані камери, дату, місце, підпис, оцінку та альбоми "
-"оригіналу. Якщо вимкнено, копія буде окремою новою фотографією."
+msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
+msgstr "Збережена копія зберігає дані камери, дату, місце, підпис, оцінку та альбоми оригіналу. Якщо вимкнено, копія буде окремою новою фотографією."
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -3717,8 +3585,7 @@ msgstr "Об'єднати в стопку з оригіналом"
 
 #: src/library/lightbox/edit/panel.rs:177
 msgid "A saved copy becomes the cover of a stack, with the original under it."
-msgstr ""
-"Збережена копія стає обкладинкою стопки, а оригінал розміщується під нею."
+msgstr "Збережена копія стає обкладинкою стопки, а оригінал розміщується під нею."
 
 #: src/library/lightbox/edit/saving.rs:73
 msgid "Revert to the Original?"
@@ -3726,8 +3593,7 @@ msgstr "Повернути до оригіналу?"
 
 #: src/library/lightbox/edit/saving.rs:74
 msgid "Every crop, turn, and flip made in Immich is removed."
-msgstr ""
-"Усі кадрування, повороти та віддзеркалення, зроблені в Immich, буде вилучено."
+msgstr "Усі кадрування, повороти та віддзеркалення, зроблені в Immich, буде вилучено."
 
 #: src/library/lightbox/edit/saving.rs:75
 msgid "Revert"
@@ -3822,7 +3688,7 @@ msgid "Unknown Person"
 msgstr "Невідома особа"
 
 #: src/library/lightbox/files.rs:25
-#: src/settings_window/watch_folders/rules_dialog.rs:252
+#: src/settings_window/watch_folders/rules_dialog.rs:288
 msgid "Files"
 msgstr "Файли"
 
@@ -3830,11 +3696,12 @@ msgstr "Файли"
 msgid "Fullsize"
 msgstr "Повний розмір"
 
-#: src/library/lightbox/files.rs:84 src/settings_window/library.rs:104
+#: src/library/lightbox/files.rs:84 src/library/staging_view/actions.rs:332
+#: src/settings_window/library.rs:108
 msgid "Preview"
 msgstr "Попередній перегляд"
 
-#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:103
+#: src/library/lightbox/files.rs:85 src/settings_window/library.rs:107
 msgid "Thumbnail"
 msgstr "Мініатюра"
 
@@ -3882,7 +3749,7 @@ msgstr "Не вдалося завантажити файл"
 msgid "Delete file"
 msgstr "Видалити файл"
 
-#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:313
+#: src/library/lightbox/files.rs:179 src/library/workflows_view.rs:318
 #, rust-format
 msgid "Delete {name}?"
 msgstr "Видалити {name}?"
@@ -3919,19 +3786,19 @@ msgstr "Режим відбору"
 msgid "Compare Side by Side"
 msgstr "Порівняти поруч"
 
-#: src/library/lightbox/interaction/rendering.rs:90
+#: src/library/lightbox/interaction/rendering.rs:96
 msgid "On Immich and locally"
 msgstr "В Immich і локально"
 
-#: src/library/lightbox/interaction/rendering.rs:91
+#: src/library/lightbox/interaction/rendering.rs:97
 msgid "Local only"
 msgstr "Лише локально"
 
-#: src/library/lightbox/interaction/rendering.rs:92
+#: src/library/lightbox/interaction/rendering.rs:98
 msgid "On Immich only"
 msgstr "Лише в Immich"
 
-#: src/library/lightbox/interaction/rendering.rs:98
+#: src/library/lightbox/interaction/rendering.rs:104
 #, rust-format
 msgid "Created: {date}"
 msgstr "Створено: {date}"
@@ -3949,7 +3816,7 @@ msgstr "Відтворення недоступне"
 msgid "Playback failed"
 msgstr "Збій відтворення"
 
-#: src/library/lightbox/live.rs:111 src/library/lightbox/video.rs:128
+#: src/library/lightbox/live.rs:111 src/library/lightbox/video.rs:140
 msgid "Not connected to the Immich server."
 msgstr "Немає під'єднання до сервера Immich."
 
@@ -4009,7 +3876,7 @@ msgstr "Озирнутися (P)"
 msgid "No one is tagged yet."
 msgstr "Ще нікого не позначено."
 
-#: src/library/lightbox/people.rs:215 src/library/people_view.rs:313
+#: src/library/lightbox/people.rs:215 src/library/people_view.rs:327
 #, rust-format
 msgid "Show photos of {name}"
 msgstr "Показати фотографії з {name}"
@@ -4150,7 +4017,7 @@ msgstr[0] "Вилучено {n} іншу фотографію"
 msgstr[1] "Вилучено {n} інші фотографії"
 msgstr[2] "Вилучено {n} інших фотографій"
 
-#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:122
+#: src/library/lightbox/stack.rs:521 src/library/upload_stack.rs:126
 msgid "Couldn't stack the photos"
 msgstr "Не вдалося об'єднати фотографії в стопку"
 
@@ -4186,7 +4053,7 @@ msgstr "Більше (Shift+F10)"
 msgid "Preview unavailable"
 msgstr "Попередній перегляд недоступний"
 
-#: src/library/lightbox/widgets.rs:255
+#: src/library/lightbox/widgets.rs:255 src/library/staging_view/preview.rs:55
 msgid "Open in external app"
 msgstr "Відкрити у зовнішній програмі"
 
@@ -4208,8 +4075,7 @@ msgstr "Перемістити до смітника (Delete)"
 
 #: src/library/lightbox/widgets.rs:356
 msgid "Toggle preview vs original full-resolution image"
-msgstr ""
-"Перемкнути між попереднім переглядом і початковим повнорозмірним зображенням"
+msgstr "Перемкнути між попереднім переглядом і початковим повнорозмірним зображенням"
 
 #: src/library/lightbox/widgets.rs:368
 msgid "Zoom out (Ctrl+-)"
@@ -4285,60 +4151,67 @@ msgstr "У цій області немає фотографій"
 msgid "Your location isn't available"
 msgstr "Ваше місцеположення недоступне"
 
-#: src/library/map/locate.rs:19
+#: src/library/map/locate.rs:23 src/library/map/locate.rs:30
 msgid "The location service did not answer in time."
 msgstr "Служба геолокації не відповіла вчасно."
 
-#: src/library/map/locate.rs:43
+#: src/library/map/locate.rs:50
 #, rust-format
 msgid "Location access was not allowed ({err})."
 msgstr "Доступ до геолокації заборонено ({err})."
 
-#: src/library/map/locate.rs:49
+#: src/library/map/locate.rs:56
 msgid "The location service stopped before finding you."
 msgstr "Служба геолокації зупинилася до визначення вашого місцеположення."
 
-#: src/library/map/locate.rs:51
+#: src/library/map/locate.rs:58
 msgid "The location service returned an invalid position."
 msgstr "Служба геолокації повернула некоректні координати."
 
-#: src/library/map/locate.rs:56
+#: src/library/map/locate.rs:63
 #, rust-format
-msgid ""
-"Location services are unavailable ({err}). Check that they are turned on."
+msgid "Location services are unavailable ({err}). Check that they are turned on."
 msgstr "Служби геолокації недоступні ({err}). Переконайтеся, що їх увімкнено."
 
-#: src/library/map/location_dialog.rs:118
-#: src/library/map/location_dialog.rs:127
-msgid "Set Location"
-msgstr "Вказати місцеположення"
+#: src/library/map/location_dialog.rs:130
+msgid "Choose"
+msgstr "Вибрати"
 
-#: src/library/map/location_dialog.rs:165
+#: src/library/map/location_dialog.rs:183
 msgid "Could Not Set Location"
 msgstr "Не вдалося вказати місцеположення"
 
-#: src/library/map/location_dialog.rs:204 src/library/map/search.rs:34
+#: src/library/map/location_dialog.rs:224 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "Пошук місць"
 
-#: src/library/map/location_dialog.rs:287
+#: src/library/map/location_dialog.rs:315
 msgid "Looking up…"
 msgstr "Пошук…"
 
-#: src/library/map/location_dialog.rs:309
+#: src/library/map/location_dialog.rs:337
 msgid "No place name here"
 msgstr "Тут немає назви місця"
 
-#: src/library/map/location_dialog.rs:312
+#: src/library/map/location_dialog.rs:341
 msgid "Place name unavailable"
 msgstr "Назва місця недоступна"
 
-#: src/library/map/location_dialog.rs:497
+#: src/library/map/location_dialog_widgets.rs:24
+#: src/library/map/location_dialog_widgets.rs:33
+msgid "Set Location"
+msgstr "Вказати місцеположення"
+
+#: src/library/map/location_dialog_widgets.rs:81
 msgid "Latitude, Longitude"
 msgstr "Широта, довгота"
 
-#: src/library/map/location_dialog.rs:501
+#: src/library/map/location_dialog_widgets.rs:85
+msgid "Use current location"
+msgstr "Використати поточне місцеположення"
+
+#: src/library/map/location_dialog_widgets.rs:91
 msgid "Paste coordinates"
 msgstr "Вставити координати"
 
@@ -4488,8 +4361,7 @@ msgstr "Немає фотографій із місцеположенням"
 
 #: src/library/map/status.rs:32
 msgid "Photos with GPS data, or a location you set, appear here"
-msgstr ""
-"Фотографії з даними GPS або вказаним вами місцеположенням з'являться тут"
+msgstr "Фотографії з даними GPS або вказаним вами місцеположенням з'являться тут"
 
 #: src/library/map/status.rs:34
 msgid "Could Not Load the Map"
@@ -4545,6 +4417,7 @@ msgid "HTTP 403"
 msgstr "HTTP 403"
 
 #: src/library/masonry/canvas/interaction.rs:292
+#: src/library/staging_view/model_helpers.rs:120
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -4553,12 +4426,8 @@ msgstr[1] "{n} файли"
 msgstr[2] "{n} файлів"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid ""
-"Your API key is missing permissions required to view thumbnails. Please "
-"ensure the key has 'asset.view' enabled."
-msgstr ""
-"У вашому ключі API відсутні дозволи, необхідні для перегляду мініатюр. "
-"Переконайтеся, що для ключа ввімкнено дозвіл 'asset.view'."
+msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
+msgstr "У вашому ключі API відсутні дозволи, необхідні для перегляду мініатюр. Переконайтеся, що для ключа ввімкнено дозвіл 'asset.view'."
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4597,52 +4466,52 @@ msgstr "Не вдалося змінити спогад"
 msgid "Saved"
 msgstr "Збережені"
 
-#: src/library/memories_view.rs:138
+#: src/library/memories_view.rs:147
 msgid "Could Not Load Memories"
 msgstr "Не вдалося завантажити спогади"
 
-#: src/library/memories_view.rs:160
+#: src/library/memories_view.rs:167
 msgid "No Saved Memories"
 msgstr "Немає збережених спогадів"
 
-#: src/library/memories_view.rs:161
+#: src/library/memories_view.rs:168
 msgid "Save a memory to keep it easy to revisit."
 msgstr "Збережіть спогад, щоб легко до нього повертатися."
 
-#: src/library/memories_view.rs:165
+#: src/library/memories_view.rs:172
 msgid "No Memories"
 msgstr "Немає спогадів"
 
-#: src/library/memories_view.rs:166
+#: src/library/memories_view.rs:173
 msgid "Memories appear here once Immich generates them."
 msgstr "Спогади з'являться тут, щойно Immich їх створить."
 
-#: src/library/memories_view.rs:243
+#: src/library/memories_view.rs:250
 msgid "Unsave memory"
 msgstr "Прибрати зі збережених"
 
-#: src/library/memories_view.rs:245
+#: src/library/memories_view.rs:252
 msgid "Save memory"
 msgstr "Зберегти спогад"
 
-#: src/library/memories_view.rs:262
+#: src/library/memories_view.rs:269
 msgid "Delete memory"
 msgstr "Видалити спогад"
 
-#: src/library/memories_view.rs:275
+#: src/library/memories_view.rs:282
 #, rust-format
 msgid "Delete “{title}”?"
 msgstr "Видалити «{title}»?"
 
-#: src/library/memories_view.rs:276
+#: src/library/memories_view.rs:283
 msgid "Your photos stay in your library."
 msgstr "Ваші фото залишаться в бібліотеці."
 
-#: src/library/memories_view.rs:288
+#: src/library/memories_view.rs:295
 msgid "Couldn't update memory"
 msgstr "Не вдалося оновити спогад"
 
-#: src/library/memories_view.rs:298
+#: src/library/memories_view.rs:305
 msgid "Couldn't delete memory"
 msgstr "Не вдалося видалити спогад"
 
@@ -4671,9 +4540,98 @@ msgid "Workflows"
 msgstr "Робочі процеси"
 
 #: src/library/navigation.rs:220 src/library/sidebar/rows.rs:176
-#: src/library/window_layout.rs:334
+#: src/library/window_layout.rs:338
 msgid "Server Management"
 msgstr "Керування сервером"
+
+#: src/library/offline_ui.rs:18
+msgid "Offline — showing cached library"
+msgstr "Поза мережею — показано кешовану бібліотеку"
+
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
+#: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
+msgid "Retry"
+msgstr "Повторити"
+
+#: src/library/offline_ui.rs:85
+msgid "Still unable to reach the Immich server"
+msgstr "Досі не вдається підключитися до сервера Immich"
+
+#: src/library/offline_ui.rs:143
+msgid "Offline Mode — showing cached library"
+msgstr "Офлайн-режим — показано кешовану бібліотеку"
+
+#: src/library/offline_ui.rs:145
+msgid "Offline Mode — disk caching is off"
+msgstr "Офлайн-режим — кешування на диску вимкнено"
+
+#: src/library/offline_ui.rs:147
+msgid "Go Online"
+msgstr "Вийти в мережу"
+
+#: src/library/offline_ui.rs:150
+msgid "Server unreachable — showing cached library"
+msgstr "Сервер недоступний — показано кешовану бібліотеку"
+
+#: src/library/offline_ui.rs:152
+msgid "Server unreachable — disk caching is off"
+msgstr "Сервер недоступний — кешування на диску вимкнено"
+
+#: src/library/offline_ui.rs:202
+#, rust-format
+msgid "Removed offline copy of '{name}'"
+msgstr "Офлайн-копію «{name}» видалено"
+
+#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+msgid "Enable Cache Files on Disk in Settings to save albums offline"
+msgstr "Увімкніть «Кешувати файли на диску» у «Параметрах», щоб зберігати альбоми офлайн"
+
+#: src/library/offline_ui.rs:215
+msgid "Connect to the server to make this album available offline"
+msgstr "Підключіться до сервера, щоб зробити цей альбом доступним офлайн"
+
+#: src/library/offline_ui.rs:222
+#, rust-format
+msgid "Downloading '{name}' for offline use…"
+msgstr "Завантаження «{name}» для роботи офлайн…"
+
+#: src/library/offline_ui.rs:237
+#, rust-format
+msgid "Downloading offline ({done}/{total})…"
+msgstr "Завантаження для роботи офлайн ({done}/{total})…"
+
+#: src/library/offline_ui.rs:240
+msgid "Downloading for offline use…"
+msgstr "Завантаження для роботи офлайн…"
+
+#: src/library/offline_ui.rs:241
+msgid "Available offline"
+msgstr "Доступно офлайн"
+
+#: src/library/offline_ui.rs:242
+msgid "Offline sync incomplete"
+msgstr "Офлайн-синхронізацію не завершено"
+
+#: src/library/offline_ui.rs:250
+msgid "Unavailable Offline"
+msgstr "Недоступно офлайн"
+
+#: src/library/offline_ui.rs:252
+msgid "Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr "Підключіться до сервера Immich або вимкніть офлайн-режим, щоб переглянути цю сторінку."
+
+#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
+#: src/library/workflows_view/editor.rs:387
+#, rust-format
+msgid ""
+"{err}\n"
+"\n"
+"Your API key needs the '{permission}' permission."
+msgstr ""
+"{err}\n"
+"\n"
+"Для вашого ключа API потрібен дозвіл «{permission}»."
 
 #: src/library/people_share_dialog.rs:60
 #, rust-format
@@ -4713,7 +4671,7 @@ msgstr "Зараз надано доступ для"
 msgid "Loading users…"
 msgstr "Завантаження користувачів…"
 
-#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:405
+#: src/library/people_share_dialog.rs:161 src/library/sharing_view.rs:406
 msgid "Share"
 msgstr "Поділитися"
 
@@ -4733,11 +4691,10 @@ msgstr "Не вдалося відкликати доступ"
 
 #: src/library/people_share_dialog.rs:271
 msgid "No other users found. Listing users needs the 'user.read' permission."
-msgstr ""
-"Інших користувачів не знайдено. Для списку потрібен дозвіл 'user.read'."
+msgstr "Інших користувачів не знайдено. Для списку потрібен дозвіл 'user.read'."
 
-#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:207
-#: src/library/sharing_view.rs:347
+#: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
+#: src/library/sharing_view.rs:348
 msgid "No one matches your search."
 msgstr "За вашим запитом нікого не знайдено."
 
@@ -4766,56 +4723,55 @@ msgstr "Ховати безіменних людей"
 msgid "Show unnamed people"
 msgstr "Показувати безіменних людей"
 
-#: src/library/people_view.rs:171 src/library/person_merge_dialog.rs:31
+#: src/library/people_view.rs:185 src/library/person_merge_dialog.rs:31
 msgid "Could Not Load People"
 msgstr "Не вдалося завантажити людей"
 
-#: src/library/people_view.rs:201
+#: src/library/people_view.rs:215
 msgid "No People"
 msgstr "Немає людей"
 
-#: src/library/people_view.rs:202
+#: src/library/people_view.rs:216
 msgid "People appear here once Immich has recognized faces in your photos."
-msgstr ""
-"Люди з'являться тут, коли Immich розпізнає обличчя на ваших фотографіях."
+msgstr "Люди з'являться тут, коли Immich розпізнає обличчя на ваших фотографіях."
 
-#: src/library/people_view.rs:206 src/library/places_view.rs:271
+#: src/library/people_view.rs:220 src/library/places_view.rs:285
 msgid "No Matches"
 msgstr "Збігів не знайдено"
 
-#: src/library/people_view.rs:381
+#: src/library/people_view.rs:395
 msgid "Add Name…"
 msgstr "Додати ім'я…"
 
-#: src/library/people_view.rs:386 src/library/people_view/bulk.rs:72
+#: src/library/people_view.rs:400 src/library/people_view/bulk.rs:72
 msgid "Unhide"
 msgstr "Показати"
 
-#: src/library/people_view.rs:388 src/library/people_view/bulk.rs:71
+#: src/library/people_view.rs:402 src/library/people_view/bulk.rs:71
 msgid "Hide"
 msgstr "Приховати"
 
-#: src/library/people_view.rs:400
+#: src/library/people_view.rs:414
 msgid "Set Birthday…"
 msgstr "Вказати дату народження…"
 
-#: src/library/people_view.rs:407
+#: src/library/people_view.rs:421
 msgid "Merge People…"
 msgstr "Об'єднати людей…"
 
-#: src/library/people_view.rs:449
+#: src/library/people_view.rs:463
 msgid "Could Not Update Person"
 msgstr "Не вдалося оновити особу"
 
-#: src/library/people_view.rs:496
+#: src/library/people_view.rs:510
 msgid "Add Name"
 msgstr "Додати ім'я"
 
-#: src/library/people_view.rs:498
+#: src/library/people_view.rs:512
 msgid "Rename Person"
 msgstr "Перейменувати особу"
 
-#: src/library/people_view.rs:500
+#: src/library/people_view.rs:514
 msgid "This name is used in search and on the People page."
 msgstr "Це ім'я використовується в пошуку та на сторінці «Люди»."
 
@@ -4859,12 +4815,8 @@ msgstr "Об'єднати"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid ""
-"Pick the people who are really {name}. Their faces move to {name} and "
-"they're removed. This can't be undone."
-msgstr ""
-"Виберіть людей, які насправді є {name}. Їхні обличчя перейдуть до {name}, а "
-"самі вони будуть вилучені. Цю дію не можна скасувати."
+msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
+msgstr "Виберіть людей, які насправді є {name}. Їхні обличчя перейдуть до {name}, а самі вони будуть вилучені. Цю дію не можна скасувати."
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -4995,27 +4947,27 @@ msgstr "Нуар"
 msgid "Sepia"
 msgstr "Сепія"
 
-#: src/library/places_view.rs:124
+#: src/library/places_view.rs:123
 msgid "Filter places"
 msgstr "Фільтрувати місця"
 
-#: src/library/places_view.rs:128
+#: src/library/places_view.rs:127
 msgid "A – Z"
 msgstr "А – Я"
 
-#: src/library/places_view.rs:128
+#: src/library/places_view.rs:127
 msgid "Z – A"
 msgstr "Я – А"
 
-#: src/library/places_view.rs:131
+#: src/library/places_view.rs:130
 msgid "Sort places"
 msgstr "Сортувати місця"
 
-#: src/library/places_view.rs:210
+#: src/library/places_view.rs:221
 msgid "Could Not Load Places"
 msgstr "Не вдалося завантажити місця"
 
-#: src/library/places_view.rs:225
+#: src/library/places_view.rs:239
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
@@ -5023,15 +4975,15 @@ msgstr[0] "{n} місце"
 msgstr[1] "{n} місця"
 msgstr[2] "{n} місць"
 
-#: src/library/places_view.rs:266
+#: src/library/places_view.rs:280
 msgid "No Places"
 msgstr "Немає місць"
 
-#: src/library/places_view.rs:267
+#: src/library/places_view.rs:281
 msgid "Photos with location data appear here grouped by city."
 msgstr "Тут відображаються фото з геолокацією, згруповані за містами."
 
-#: src/library/places_view.rs:272
+#: src/library/places_view.rs:286
 msgid "No places match your filter."
 msgstr "Жодне місце не відповідає фільтру."
 
@@ -5156,7 +5108,7 @@ msgid "Timeline"
 msgstr "Часова шкала"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:312
+#: src/library/source_header/enrichment.rs:371
 msgid "Hidden"
 msgstr "Приховані"
 
@@ -5334,12 +5286,8 @@ msgid "Server-wide statistics require administrator access."
 msgstr "Для перегляду статистики сервера потрібен доступ адміністратора."
 
 #: src/library/server_stats_dialog.rs:163
-msgid ""
-"Your API key must include the 'server.about', 'server.versionCheck', "
-"'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr ""
-"Ваш ключ API повинен містити дозволи 'server.about', 'server.versionCheck', "
-"'server.statistics' та 'asset.statistics' для перегляду статистики."
+msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr "Ваш ключ API повинен містити дозволи 'server.about', 'server.versionCheck', 'server.statistics' та 'asset.statistics' для перегляду статистики."
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5441,7 +5389,7 @@ msgid "Could Not Save Share Link"
 msgstr "Не вдалося зберегти спільне посилання"
 
 #: src/library/shared_link_dialog.rs:271 src/library/shared_link_photos.rs:343
-#: src/library/shared_links_view.rs:340
+#: src/library/shared_links_view.rs:345
 msgid "Couldn't copy the link"
 msgstr "Не вдалося скопіювати посилання"
 
@@ -5450,12 +5398,8 @@ msgid "Photos in Link"
 msgstr "Фотографії в посиланні"
 
 #: src/library/shared_link_photos.rs:77
-msgid ""
-"Tap photos to take them out. To add some, select them in your library and "
-"choose Add to Share Link."
-msgstr ""
-"Натисніть на фотографії, щоб вилучити їх. Щоб додати фотографії, виберіть їх "
-"у бібліотеці та натисніть «Додати до спільного посилання»."
+msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
+msgstr "Натисніть на фотографії, щоб вилучити їх. Щоб додати фотографії, виберіть їх у бібліотеці та натисніть «Додати до спільного посилання»."
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5463,6 +5407,7 @@ msgid "Couldn't load the photos: {err}"
 msgstr "Не вдалося завантажити фотографії: {err}"
 
 #: src/library/shared_link_photos.rs:154
+#: src/library/staging_view/actions.rs:361
 msgid "Select"
 msgstr "Вибрати"
 
@@ -5483,7 +5428,7 @@ msgstr "Не вдалося вилучити їх: {err}"
 msgid "Couldn't load your links"
 msgstr "Не вдалося завантажити ваші посилання"
 
-#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:400
+#: src/library/shared_link_photos.rs:293 src/library/shared_links_view.rs:405
 msgid "Individual share"
 msgstr "Окремий спільний доступ"
 
@@ -5496,12 +5441,8 @@ msgid "No Links to Add To"
 msgstr "Немає посилань для додавання"
 
 #: src/library/shared_link_photos.rs:320
-msgid ""
-"Albums' links always show the whole album. Make a link for some photos with "
-"Create Share Link first."
-msgstr ""
-"Посилання на альбоми завжди показують увесь альбом. Спочатку створіть "
-"посилання для окремих фотографій за допомогою «Створити спільне посилання»."
+msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
+msgstr "Посилання на альбоми завжди показують увесь альбом. Спочатку створіть посилання для окремих фотографій за допомогою «Створити спільне посилання»."
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5537,7 +5478,7 @@ msgstr "Не вдалося створити QR-код"
 msgid "The link is too long for a QR code."
 msgstr "Посилання занадто довге для QR-коду."
 
-#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:200
+#: src/library/shared_link_qr.rs:64 src/library/shared_links_view.rs:205
 msgid "QR Code"
 msgstr "QR-код"
 
@@ -5554,68 +5495,65 @@ msgid "No Shared Links"
 msgstr "Немає спільних посилань"
 
 #: src/library/shared_links_view.rs:47
-msgid ""
-"Create one from an album's or a photo's right-click menu, or from a "
-"selection."
-msgstr ""
-"Створіть посилання через контекстне меню альбому або фотографії чи з "
-"вибраного."
+msgid "Create one from an album's or a photo's right-click menu, or from a selection."
+msgstr "Створіть посилання через контекстне меню альбому або фотографії чи з вибраного."
 
-#: src/library/shared_links_view.rs:105
+#: src/library/shared_links_view.rs:112
 msgid "Could Not Load Shared Links"
 msgstr "Не вдалося завантажити спільні посилання"
 
-#: src/library/shared_links_view.rs:208
+#: src/library/shared_links_view.rs:213
 msgid "Photos…"
 msgstr "Фотографії…"
 
-#: src/library/shared_links_view.rs:223 src/library/workflows_view.rs:257
+#: src/library/shared_links_view.rs:228 src/library/workflows_view.rs:262
 msgid "Edit…"
 msgstr "Змінити…"
 
-#: src/library/shared_links_view.rs:319
+#: src/library/shared_links_view.rs:324
 msgid "Show QR code"
 msgstr "Показати QR-код"
 
-#: src/library/shared_links_view.rs:330
+#: src/library/shared_links_view.rs:335
 msgid "Copy link"
 msgstr "Скопіювати посилання"
 
-#: src/library/shared_links_view.rs:371
+#: src/library/shared_links_view.rs:376
 msgid "Delete this link?"
 msgstr "Вилучити це посилання?"
 
-#: src/library/shared_links_view.rs:373
+#: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
 msgstr "Усі користувачі втратять доступ. Цю дію не можна скасувати."
 
-#: src/library/shared_links_view.rs:389
+#: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
 msgstr "Не вдалося вилучити посилання"
 
-#: src/library/shared_links_view.rs:420
+#: src/library/shared_links_view.rs:425
 msgid "Expired"
 msgstr "Термін дії минув"
 
-#: src/library/shared_links_view.rs:423
+#: src/library/shared_links_view.rs:428
 #, rust-format
 msgid "Expires {date}"
 msgstr "Дійсне до {date}"
 
-#: src/library/shared_links_view.rs:424
+#: src/library/shared_links_view.rs:429
 msgid "Never expires"
 msgstr "Безстроково"
 
-#: src/library/shared_links_view.rs:430 src/library/staging_view.rs:143
-#: src/library/window_layout.rs:417
+#: src/library/shared_links_view.rs:435 src/library/staging_view/layout.rs:276
+#: src/library/staging_view/model_helpers.rs:159
+#: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "Вивантажити"
 
-#: src/library/shared_links_view.rs:432
+#: src/library/shared_links_view.rs:437
 msgid "Exif"
 msgstr "EXIF"
 
-#: src/library/shared_links_view.rs:433
+#: src/library/shared_links_view.rs:438
 msgid "Password"
 msgstr "Пароль"
 
@@ -5636,81 +5574,72 @@ msgid "Sharing With You"
 msgstr "Діляться з вами"
 
 #: src/library/sharing_view.rs:45
-msgid ""
-"People who added you as a partner. Switch one on to see their photos in "
-"Photos."
-msgstr ""
-"Користувачі, які додали вас як партнера. Увімкніть користувача, щоб бачити "
-"його знімки у «Фотографіях»."
+msgid "People who added you as a partner. Switch one on to see their photos in Photos."
+msgstr "Користувачі, які додали вас як партнера. Увімкніть користувача, щоб бачити його знімки у «Фотографіях»."
 
-#: src/library/sharing_view.rs:106
+#: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
 msgstr "Не вдалося завантажити партнерів"
 
-#: src/library/sharing_view.rs:129
+#: src/library/sharing_view.rs:130
 msgid "Use + to share your library with someone."
 msgstr "Використовуйте «+», щоб поділитися своєю бібліотекою з кимось."
 
-#: src/library/sharing_view.rs:139
+#: src/library/sharing_view.rs:140
 msgid "No one is sharing with you."
 msgstr "Ніхто не ділиться з вами."
 
-#: src/library/sharing_view.rs:185
+#: src/library/sharing_view.rs:186
 msgid "Show in Photos"
 msgstr "Показувати у «Фотографіях»"
 
-#: src/library/sharing_view.rs:198
+#: src/library/sharing_view.rs:199
 msgid "Could Not Change Partner"
 msgstr "Не вдалося змінити партнера"
 
-#: src/library/sharing_view.rs:223
+#: src/library/sharing_view.rs:224
 msgid "Stop sharing"
 msgstr "Припинити спільний доступ"
 
-#: src/library/sharing_view.rs:237
+#: src/library/sharing_view.rs:238
 #, rust-format
 msgid "Stop sharing with {name}?"
 msgstr "Припинити спільний доступ із {name}?"
 
-#: src/library/sharing_view.rs:240
+#: src/library/sharing_view.rs:241
 msgid "They'll no longer see your photos and videos."
 msgstr "Вони більше не бачитимуть ваші фотографії та відео."
 
-#: src/library/sharing_view.rs:241
+#: src/library/sharing_view.rs:242
 msgid "Stop Sharing"
 msgstr "Припинити спільний доступ"
 
-#: src/library/sharing_view.rs:245
+#: src/library/sharing_view.rs:246
 msgid "Could Not Remove Partner"
 msgstr "Не вдалося вилучити партнера"
 
-#: src/library/sharing_view.rs:303
+#: src/library/sharing_view.rs:304
 msgid "Loading people…"
 msgstr "Завантаження людей…"
 
-#: src/library/sharing_view.rs:345
+#: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
-msgstr ""
-"Інших людей не знайдено. Для відображення списку потрібен дозвіл 'user.read'."
+msgstr "Інших людей не знайдено. Для відображення списку потрібен дозвіл 'user.read'."
 
-#: src/library/sharing_view.rs:378
+#: src/library/sharing_view.rs:379
 msgid "Add Partner"
 msgstr "Додати партнера"
 
-#: src/library/sharing_view.rs:401
+#: src/library/sharing_view.rs:402
 #, rust-format
 msgid "Share your library with {name}?"
 msgstr "Поділитися бібліотекою з {name}?"
 
-#: src/library/sharing_view.rs:402
-msgid ""
-"They'll be able to see all your photos and videos. You can stop sharing at "
-"any time."
-msgstr ""
-"Вони зможуть бачити всі ваші фотографії та відео. Ви можете припинити "
-"спільний доступ будь-коли."
+#: src/library/sharing_view.rs:403
+msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
+msgstr "Вони зможуть бачити всі ваші фотографії та відео. Ви можете припинити спільний доступ будь-коли."
 
-#: src/library/sharing_view.rs:412
+#: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
 msgstr "Не вдалося додати партнера"
 
@@ -5837,7 +5766,7 @@ msgstr "Відкрити параметри"
 msgid "Toggle sidebar"
 msgstr "Показати/приховати бічну панель"
 
-#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:328
+#: src/library/shortcuts_dialog.rs:32 src/library/window_layout.rs:331
 msgid "Refresh"
 msgstr "Оновити"
 
@@ -5917,7 +5846,8 @@ msgstr "Перемістити вибране до смітника"
 msgid "Deletes permanently in the Trash view"
 msgstr "Остаточно вилучає під час перегляду смітника"
 
-#: src/library/shortcuts_dialog.rs:96 src/library/staging_view.rs:193
+#: src/library/shortcuts_dialog.rs:96 src/library/staging_view/actions.rs:69
+#: src/library/staging_view/layout.rs:67
 msgid "Select all"
 msgstr "Вибрати все"
 
@@ -5930,11 +5860,8 @@ msgid "Select a whole day"
 msgstr "Вибрати цілий день"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid ""
-"The focused photo's day or month; or tap its date heading while selecting"
-msgstr ""
-"День або місяць фотографії у фокусі; або натисніть на заголовок дати під час "
-"вибору"
+msgid "The focused photo's day or month; or tap its date heading while selecting"
+msgstr "День або місяць фотографії у фокусі; або натисніть на заголовок дати під час вибору"
 
 #: src/library/shortcuts_dialog.rs:106
 msgid "Copy selection"
@@ -5942,8 +5869,7 @@ msgstr "Скопіювати вибране"
 
 #: src/library/shortcuts_dialog.rs:108
 msgid "Paste into an album to add them; one photo copies as a picture"
-msgstr ""
-"Вставте в альбом, щоб додати їх; одна фотографія копіюється як зображення"
+msgstr "Вставте в альбом, щоб додати їх; одна фотографія копіюється як зображення"
 
 #: src/library/shortcuts_dialog.rs:110
 msgid "Exit selection mode"
@@ -6023,8 +5949,7 @@ msgstr "Виділити весь розпізнаний текст"
 
 #: src/library/shortcuts_dialog.rs:153
 msgid "Drag across text to select it; Ctrl-click adds or removes a box"
-msgstr ""
-"Проведіть по тексту для виділення; Ctrl+клацання додає або вилучає рамку"
+msgstr "Проведіть по тексту для виділення; Ctrl+клацання додає або вилучає рамку"
 
 #: src/library/shortcuts_dialog.rs:156
 msgid "Copy recognized text"
@@ -6076,9 +6001,7 @@ msgstr "Порівняти поруч"
 
 #: src/library/shortcuts_dialog.rs:187
 msgid "Left/Right switch candidate, S swaps, +/- zoom in sync, 1/2 favorite"
-msgstr ""
-"Ліворуч/Праворуч змінює кандидата, S міняє місцями, +/- синхронний зум, 1/2 "
-"обране"
+msgstr "Ліворуч/Праворуч змінює кандидата, S міняє місцями, +/- синхронний зум, 1/2 обране"
 
 #: src/library/shortcuts_dialog.rs:193
 msgid "Pause or resume"
@@ -6226,8 +6149,10 @@ msgstr "Усі альбоми"
 msgid "Show recent albums"
 msgstr "Показати нещодавні альбоми"
 
-#: src/library/sidebar/rows.rs:8 src/library/window_layout/responsive.rs:83
-#: src/settings_window/library.rs:92 src/tray_icon.rs:191
+#: src/library/sidebar/rows.rs:8 src/library/staging_view/actions.rs:88
+#: src/library/staging_view/layout.rs:195
+#: src/library/window_layout/responsive.rs:83 src/settings_window/library.rs:96
+#: src/tray_icon.rs:191
 msgid "Library"
 msgstr "Бібліотека"
 
@@ -6351,11 +6276,11 @@ msgstr "Сховище, стан і фонові черги"
 msgid "Play Slideshow"
 msgstr "Запустити слайд-шоу"
 
-#: src/library/source_header.rs:173 src/library/window_layout.rs:453
+#: src/library/source_header.rs:173 src/library/window_layout.rs:458
 msgid "Library data unavailable"
 msgstr "Дані бібліотеки недоступні"
 
-#: src/library/source_header.rs:174 src/library/window_layout.rs:454
+#: src/library/source_header.rs:174 src/library/window_layout.rs:459
 msgid "Could not load library assets"
 msgstr "Не вдалося завантажити елементи бібліотеки"
 
@@ -6400,49 +6325,57 @@ msgstr "Назад до карти"
 msgid "Full Grid"
 msgstr "Повна сітка"
 
-#: src/library/source_header/enrichment.rs:167
+#: src/library/source_header/enrichment.rs:198
 msgid "Show on Map"
 msgstr "Показати на карті"
 
-#: src/library/source_header/enrichment.rs:184
+#: src/library/source_header/enrichment.rs:243
 msgid "Share album"
 msgstr "Поділитися альбомом"
 
-#: src/library/source_header/enrichment.rs:200
+#: src/library/source_header/enrichment.rs:259
 msgid "Download album"
 msgstr "Завантажити альбом"
 
-#: src/library/source_header/enrichment.rs:219
+#: src/library/source_header/enrichment.rs:278
 msgid "Create share link"
 msgstr "Створити спільне посилання"
 
-#: src/library/source_header/enrichment.rs:239
+#: src/library/source_header/enrichment.rs:298
 msgid "Search in album"
 msgstr "Шукати в альбомі"
 
-#: src/library/source_header/enrichment.rs:334
+#: src/library/source_header/enrichment.rs:393
 msgid "Remove from favorites"
 msgstr "Вилучити з вибраного"
 
-#: src/library/source_header/enrichment.rs:336
+#: src/library/source_header/enrichment.rs:395
 msgid "Add to favorites"
 msgstr "Додати до вибраного"
 
-#: src/library/source_header/enrichment.rs:355
+#: src/library/source_header/enrichment.rs:414
 #, rust-format
 msgid "In {path}"
 msgstr "У {path}"
 
-#: src/library/source_loading.rs:51 src/library/upload_picker.rs:35
+#: src/library/source_loading.rs:47 src/library/upload_picker.rs:35
 msgid "Upload to album"
 msgstr "Вивантажити до альбому"
 
-#: src/library/source_loading.rs:53 src/library/upload_picker.rs:37
-#: src/library/window_layout.rs:426
+#: src/library/source_loading.rs:49 src/library/upload_picker.rs:37
+#: src/library/window_layout.rs:431
 msgid "Upload to library"
 msgstr "Вивантажити до бібліотеки"
 
-#: src/library/source_loading.rs:418
+#: src/library/source_loading.rs:244
+msgid "Search is unavailable while offline."
+msgstr "Пошук недоступний в офлайн-режимі."
+
+#: src/library/source_loading.rs:270
+msgid "Not available offline. Open while online or make album available offline."
+msgstr "Недоступно офлайн. Відкрийте в мережі або зробіть альбом доступним офлайн."
+
+#: src/library/source_loading/pages.rs:95
 #, rust-format
 msgid "Could not load library assets: {err}"
 msgstr "Не вдалося завантажити елементи бібліотеки: {err}"
@@ -6479,41 +6412,53 @@ msgstr[0] "Згруповано {n} пару"
 msgstr[1] "Згруповано {n} пари"
 msgstr[2] "Згруповано {n} пар"
 
-#: src/library/staging_view.rs:44
-msgid "Mimick - Upload"
-msgstr "Mimick — Вивантаження"
+#: src/library/staging_view.rs:64 src/library/staging_view/layout.rs:51
+msgid "Upload to Immich"
+msgstr "Вивантажити в Immich"
 
-#: src/library/staging_view.rs:144
-msgid "Upload selected files to library"
-msgstr "Вивантажити вибрані файли до бібліотеки"
-
-#: src/library/staging_view.rs:149
-msgid "Upload selected files to an album"
-msgstr "Вивантажити вибрані файли до альбому"
-
-#: src/library/staging_view.rs:154
-msgid "Select all / Deselect all"
-msgstr "Вибрати все / Зняти вибір"
-
-#: src/library/staging_view.rs:199
+#: src/library/staging_view/actions.rs:67
 msgid "Deselect all"
 msgstr "Зняти вибір з усього"
 
-#: src/library/staging_view.rs:220
-#, rust-format
-msgid "{n} file staged"
-msgid_plural "{n} files staged"
-msgstr[0] "{n} файл підготовлено"
-msgstr[1] "{n} файли підготовлено"
-msgstr[2] "{n} файлів підготовлено"
+#: src/library/staging_view/actions.rs:143
+msgid "No supported media files to add"
+msgstr "Немає підтримуваних медіафайлів для додавання"
 
-#: src/library/staging_view.rs:226
+#: src/library/staging_view/actions.rs:145
+msgid "Already staged for upload"
+msgstr "Уже підготовлено до вивантаження"
+
+#: src/library/staging_view/actions.rs:149
 #, rust-format
-msgid "{selected} of {n} selected"
-msgid_plural "{selected} of {n} selected"
-msgstr[0] "Вибрано {selected} із {n}"
-msgstr[1] "Вибрано {selected} із {n}"
-msgstr[2] "Вибрано {selected} із {n}"
+msgid "Added {n} file ({skipped} unsupported skipped)"
+msgid_plural "Added {n} files ({skipped} unsupported skipped)"
+msgstr[0] "Додано {n} файл (пропущено непідтримуваних: {skipped})"
+msgstr[1] "Додано {n} файли (пропущено непідтримуваних: {skipped})"
+msgstr[2] "Додано {n} файлів (пропущено непідтримуваних: {skipped})"
+
+#: src/library/staging_view/actions.rs:166
+msgid "Add Files to Upload"
+msgstr "Додати файли для вивантаження"
+
+#: src/library/staging_view/actions.rs:221
+msgid "Choose Destination Album"
+msgstr "Виберіть цільовий альбом"
+
+#: src/library/staging_view/actions.rs:237
+msgid "Optional location for staged uploads"
+msgstr "Необов'язкове місцеположення для підготовлених вивантажень"
+
+#: src/library/staging_view/actions.rs:343
+msgid "Open in External App"
+msgstr "Відкрити у зовнішній програмі"
+
+#: src/library/staging_view/actions.rs:350
+msgid "Remove from Upload"
+msgstr "Прибрати з вивантаження"
+
+#: src/library/staging_view/actions.rs:359
+msgid "Deselect"
+msgstr "Зняти виділення"
 
 #: src/library/staging_view/album_picker.rs:28
 msgid "Upload to Album"
@@ -6526,14 +6471,10 @@ msgstr "Вивантаження додано до черги"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural ""
-"{n} files queued for upload. Progress is visible in the queue inspector."
-msgstr[0] ""
-"{n} файл додано до черги вивантаження. Перебіг видно в інспекторі черги."
-msgstr[1] ""
-"{n} файли додано до черги вивантаження. Перебіг видно в інспекторі черги."
-msgstr[2] ""
-"{n} файлів додано до черги вивантаження. Перебіг видно в інспекторі черги."
+msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
+msgstr[0] "{n} файл додано до черги вивантаження. Перебіг видно в інспекторі черги."
+msgstr[1] "{n} файли додано до черги вивантаження. Перебіг видно в інспекторі черги."
+msgstr[2] "{n} файлів додано до черги вивантаження. Перебіг видно в інспекторі черги."
 
 #: src/library/staging_view/album_picker.rs:62
 msgid "Upload Failed"
@@ -6545,8 +6486,7 @@ msgid "{n} file failed to enqueue. Check the logs for details."
 msgid_plural "All {n} files failed to enqueue. Check the logs for details."
 msgstr[0] "Не вдалося додати {n} файл до черги. Подробиці див. у журналі."
 msgstr[1] "Не вдалося додати всі {n} файли до черги. Подробиці див. у журналі."
-msgstr[2] ""
-"Не вдалося додати всі {n} файлів до черги. Подробиці див. у журналі."
+msgstr[2] "Не вдалося додати всі {n} файлів до черги. Подробиці див. у журналі."
 
 #: src/library/staging_view/album_picker.rs:74
 msgid "Upload Partially Queued"
@@ -6556,50 +6496,210 @@ msgstr "Вивантаження частково додано до черги"
 #, rust-format
 msgid "{n} file queued, {skipped} skipped (hash or path errors)."
 msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
-msgstr[0] ""
-"{n} файл додано до черги, {skipped} пропущено (помилки хешу або шляху)."
-msgstr[1] ""
-"{n} файли додано до черги, {skipped} пропущено (помилки хешу або шляху)."
-msgstr[2] ""
-"{n} файлів додано до черги, {skipped} пропущено (помилки хешу або шляху)."
+msgstr[0] "{n} файл додано до черги, {skipped} пропущено (помилки хешу або шляху)."
+msgstr[1] "{n} файли додано до черги, {skipped} пропущено (помилки хешу або шляху)."
+msgstr[2] "{n} файлів додано до черги, {skipped} пропущено (помилки хешу або шляху)."
 
-#: src/library/tags_view.rs:39 src/library/tags_view.rs:283
+#: src/library/staging_view/layout.rs:59 src/library/staging_view/layout.rs:151
+msgid "Add Files…"
+msgstr "Додати файли…"
+
+#: src/library/staging_view/layout.rs:63
+msgid "Select files"
+msgstr "Вибрати файли"
+
+#: src/library/staging_view/layout.rs:72
+msgid "Remove selected from upload"
+msgstr "Прибрати вибрані з вивантаження"
+
+#: src/library/staging_view/layout.rs:104
+msgid "Server offline — uploads will queue until reconnected"
+msgstr "Сервер поза мережею — вивантаження стануть у чергу до відновлення з'єднання"
+
+#: src/library/staging_view/layout.rs:157
+msgid "No Files Staged"
+msgstr "Немає підготовлених файлів"
+
+#: src/library/staging_view/layout.rs:159
+msgid "Drop photos or videos here, or choose files to upload."
+msgstr "Перетягніть сюди фотографії чи відео або виберіть файли для вивантаження."
+
+#: src/library/staging_view/layout.rs:168
+msgid "Add More Files…"
+msgstr "Додати ще файли…"
+
+#: src/library/staging_view/layout.rs:185
+msgid "Uploads Queued"
+msgstr "Вивантаження додано в чергу"
+
+#: src/library/staging_view/layout.rs:186
+msgid "Progress is visible in the queue inspector."
+msgstr "Перебіг видно в інспекторі черги."
+
+#: src/library/staging_view/layout.rs:196
+msgid "Choose destination album"
+msgstr "Виберіть цільовий альбом"
+
+#: src/library/staging_view/layout.rs:197
+msgid "Upload to Library (no album)"
+msgstr "Вивантажити до бібліотеки (без альбому)"
+
+#: src/library/staging_view/layout.rs:202
+msgid "Tag staged uploads with a specific location"
+msgstr "Позначити підготовлені вивантаження конкретним місцеположенням"
+
+#: src/library/staging_view/layout.rs:203
+msgid "Clear upload location"
+msgstr "Очистити місцеположення вивантаження"
+
+#: src/library/staging_view/model_helpers.rs:116
+msgid "No files staged"
+msgstr "Немає підготовлених файлів"
+
+#: src/library/staging_view/model_helpers.rs:125
+#, rust-format
+msgid "{selected} of {n} selected"
+msgstr "Вибрано {selected} із {n}"
+
+#: src/library/staging_view/model_helpers.rs:142
+msgid "Queuing…"
+msgstr "Додавання в чергу…"
+
+#: src/library/staging_view/model_helpers.rs:147
+#, rust-format
+msgid "Upload {n} Selected"
+msgid_plural "Upload {n} Selected"
+msgstr[0] "Вивантажити {n} вибраний"
+msgstr[1] "Вивантажити {n} вибрані"
+msgstr[2] "Вивантажити {n} вибраних"
+
+#: src/library/staging_view/model_helpers.rs:155
+#, rust-format
+msgid "Upload {n} File"
+msgid_plural "Upload {n} Files"
+msgstr[0] "Вивантажити {n} файл"
+msgstr[1] "Вивантажити {n} файли"
+msgstr[2] "Вивантажити {n} файлів"
+
+#: src/library/staging_view/model_helpers.rs:180
+#, rust-format
+msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
+msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
+msgstr[0] "{n} файл додано в чергу вивантаження до «{album}». Перебіг видно в інспекторі черги."
+msgstr[1] "{n} файли додано в чергу вивантаження до «{album}». Перебіг видно в інспекторі черги."
+msgstr[2] "{n} файлів додано в чергу вивантаження до «{album}». Перебіг видно в інспекторі черги."
+
+#: src/library/staging_view/model_helpers.rs:188
+#, rust-format
+msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
+msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
+msgstr[0] "{n} файл додано в чергу вивантаження до вашої бібліотеки. Перебіг видно в інспекторі черги."
+msgstr[1] "{n} файли додано в чергу вивантаження до вашої бібліотеки. Перебіг видно в інспекторі черги."
+msgstr[2] "{n} файлів додано в чергу вивантаження до вашої бібліотеки. Перебіг видно в інспекторі черги."
+
+#: src/library/staging_view/model_helpers.rs:198
+#, rust-format
+msgid "{skipped} file skipped."
+msgid_plural "{skipped} files skipped."
+msgstr[0] "Пропущено {skipped} файл."
+msgstr[1] "Пропущено {skipped} файли."
+msgstr[2] "Пропущено {skipped} файлів."
+
+#: src/library/staging_view/model_helpers.rs:212
+msgid "Could not queue selected files for upload"
+msgstr "Не вдалося додати вибрані файли в чергу вивантаження"
+
+#: src/library/staging_view/model_helpers.rs:217
+#, rust-format
+msgid "Queued {n} file for “{album}”"
+msgid_plural "Queued {n} files for “{album}”"
+msgstr[0] "У черзі {n} файл для «{album}»"
+msgstr[1] "У черзі {n} файли для «{album}»"
+msgstr[2] "У черзі {n} файлів для «{album}»"
+
+#: src/library/staging_view/model_helpers.rs:225
+#, rust-format
+msgid "Queued {n} file for upload"
+msgid_plural "Queued {n} files for upload"
+msgstr[0] "У черзі {n} файл на вивантаження"
+msgstr[1] "У черзі {n} файли на вивантаження"
+msgstr[2] "У черзі {n} файлів на вивантаження"
+
+#: src/library/staging_view/model_helpers.rs:233
+#, rust-format
+msgid "Queued {n} file ({skipped} skipped)"
+msgid_plural "Queued {n} files ({skipped} skipped)"
+msgstr[0] "У черзі {n} файл (пропущено: {skipped})"
+msgstr[1] "У черзі {n} файли (пропущено: {skipped})"
+msgstr[2] "У черзі {n} файлів (пропущено: {skipped})"
+
+#: src/library/staging_view/preview.rs:51
+msgid "Select for upload"
+msgstr "Вибрати для вивантаження"
+
+#: src/library/staging_view/preview.rs:59
+msgid "Remove from upload"
+msgstr "Прибрати з вивантаження"
+
+#: src/library/staging_view/preview.rs:116
+msgid "Open in External Player"
+msgstr "Відкрити у зовнішньому плеєрі"
+
+#: src/library/staging_view/preview.rs:122
+msgid "Video File"
+msgstr "Відеофайл"
+
+#: src/library/staging_view/preview.rs:127
+msgid "Preview Unavailable"
+msgstr "Попередній перегляд недоступний"
+
+#: src/library/staging_view/preview.rs:141
+msgid "Previous file"
+msgstr "Попередній файл"
+
+#: src/library/staging_view/preview.rs:145
+msgid "Next file"
+msgstr "Наступний файл"
+
+#: src/library/staging_view/preview.rs:271
+#, rust-format
+msgid "{pos} of {total} · {size}"
+msgstr "{pos} із {total} · {size}"
+
+#: src/library/tags_view.rs:39 src/library/tags_view.rs:284
 msgid "New Tag"
 msgstr "Нова мітка"
 
-#: src/library/tags_view.rs:76
+#: src/library/tags_view.rs:79
 msgid "Could Not Load Tags"
 msgstr "Не вдалося завантажити мітки"
 
-#: src/library/tags_view.rs:102
+#: src/library/tags_view.rs:103
 msgid "All Tags"
 msgstr "Усі мітки"
 
-#: src/library/tags_view.rs:120
+#: src/library/tags_view.rs:121
 msgid "No Tags"
 msgstr "Немає міток"
 
-#: src/library/tags_view.rs:121
-msgid ""
-"Create a tag with New Tag, or tag photos from the lightbox details pane."
-msgstr ""
-"Створіть мітку за допомогою «Нова мітка» або призначте мітки фотографіям на "
-"панелі відомостей переглядача."
+#: src/library/tags_view.rs:122
+msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgstr "Створіть мітку за допомогою «Нова мітка» або призначте мітки фотографіям на панелі відомостей переглядача."
 
-#: src/library/tags_view.rs:124
+#: src/library/tags_view.rs:125
 msgid "No Tags Inside"
 msgstr "Усередині немає міток"
 
-#: src/library/tags_view.rs:125
+#: src/library/tags_view.rs:126
 msgid "Use New Tag to add one here."
 msgstr "Використайте «Нова мітка», щоб додати її сюди."
 
-#: src/library/tags_view.rs:143
+#: src/library/tags_view.rs:144
 #, rust-format
 msgid "Show photos tagged {value}"
 msgstr "Показати фотографії з міткою {value}"
 
-#: src/library/tags_view.rs:149
+#: src/library/tags_view.rs:150
 #, rust-format
 msgid "{n} tag inside"
 msgid_plural "{n} tags inside"
@@ -6607,70 +6707,70 @@ msgstr[0] "{n} мітка всередині"
 msgstr[1] "{n} мітки всередині"
 msgstr[2] "{n} міток всередині"
 
-#: src/library/tags_view.rs:201
+#: src/library/tags_view.rs:202
 msgid "Change color"
 msgstr "Змінити колір"
 
-#: src/library/tags_view.rs:235
+#: src/library/tags_view.rs:236
 msgid "Change Color…"
 msgstr "Змінити колір…"
 
-#: src/library/tags_view.rs:274
+#: src/library/tags_view.rs:275
 #, rust-format
 msgid "The tag is created inside {parent}."
 msgstr "Мітку буде створено всередині {parent}."
 
-#: src/library/tags_view.rs:286 src/library/tags_view.rs:310
+#: src/library/tags_view.rs:287 src/library/tags_view.rs:311
 msgid "Tag name"
 msgstr "Назва мітки"
 
-#: src/library/tags_view.rs:295
+#: src/library/tags_view.rs:296
 msgid "Could Not Create Tag"
 msgstr "Не вдалося створити мітку"
 
-#: src/library/tags_view.rs:307
+#: src/library/tags_view.rs:308
 msgid "Rename Tag"
 msgstr "Перейменувати мітку"
 
-#: src/library/tags_view.rs:308
+#: src/library/tags_view.rs:309
 msgid "Photos keep the tag under its new name."
 msgstr "Фотографії збережуть мітку під новою назвою."
 
-#: src/library/tags_view.rs:317
+#: src/library/tags_view.rs:318
 msgid "Couldn't rename the tag"
 msgstr "Не вдалося перейменувати мітку"
 
-#: src/library/tags_view.rs:323
+#: src/library/tags_view.rs:324
 msgid "Could Not Rename Tag"
 msgstr "Не вдалося перейменувати мітку"
 
-#: src/library/tags_view.rs:335
+#: src/library/tags_view.rs:336
 #, rust-format
 msgid "Delete “{name}”?"
 msgstr "Вилучити «{name}»?"
 
-#: src/library/tags_view.rs:338
+#: src/library/tags_view.rs:339
 msgid "The tag is removed from every photo. This can't be undone."
 msgstr "Мітку буде вилучено з кожної фотографії. Цю дію не можна скасувати."
 
-#: src/library/tags_view.rs:343
+#: src/library/tags_view.rs:344
 msgid "Could Not Delete Tag"
 msgstr "Не вдалося вилучити мітку"
 
-#: src/library/tags_view.rs:364
+#: src/library/tags_view.rs:365
 #, rust-format
 msgid "Color for “{name}”"
 msgstr "Колір для «{name}»"
 
-#: src/library/tags_view.rs:390
+#: src/library/tags_view.rs:391
 msgid "Could Not Change Color"
 msgstr "Не вдалося змінити колір"
 
-#: src/library/tags_view.rs:447
+#: src/library/tags_view.rs:448
 msgid "Custom color"
 msgstr "Власний колір"
 
-#: src/library/tags_view.rs:469
+#: src/library/tags_view.rs:470
 msgid "Custom"
 msgstr "Власний"
 
@@ -6758,13 +6858,17 @@ msgstr "%B %Y"
 msgid "This photo isn't in your Photos timeline"
 msgstr "Цієї фотографії немає на часовій шкалі «Фотографій»"
 
+#: src/library/timeline/scope.rs:169
+msgid "No cached timeline available offline"
+msgstr "Немає кешованої часової шкали для роботи офлайн"
+
+#: src/library/timeline/scope.rs:285
+msgid "No cached photos for this month"
+msgstr "Немає кешованих фотографій за цей місяць"
+
 #: src/library/trash_view.rs:36
-msgid ""
-"Immich permanently deletes trashed items after its retention period (30 days "
-"by default)."
-msgstr ""
-"Immich остаточно вилучає елементи зі смітника після завершення терміну "
-"зберігання (типово 30 днів)."
+msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
+msgstr "Immich остаточно вилучає елементи зі смітника після завершення терміну зберігання (типово 30 днів)."
 
 #: src/library/trash_view.rs:67
 msgid "Restore All"
@@ -6792,9 +6896,7 @@ msgstr "Остаточно вилучити цей елемент?"
 
 #: src/library/trash_view.rs:189
 msgid "This can't be undone. Local copies in your watch folders are kept."
-msgstr ""
-"Цю дію не можна скасувати. Локальні копії у ваших відстежуваних теках буде "
-"збережено."
+msgstr "Цю дію не можна скасувати. Локальні копії у ваших відстежуваних теках буде збережено."
 
 #: src/library/trash_view.rs:218
 msgid "Could Not Delete"
@@ -6805,10 +6907,8 @@ msgid "Empty the trash?"
 msgstr "Очистити смітник?"
 
 #: src/library/trash_view.rs:238
-msgid ""
-"Everything in the Immich trash is deleted permanently. This can't be undone."
-msgstr ""
-"Усе в смітнику Immich буде остаточно вилучено. Цю дію не можна скасувати."
+msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
+msgstr "Усе в смітнику Immich буде остаточно вилучено. Цю дію не можна скасувати."
 
 #: src/library/trash_view.rs:244
 msgid "Could Not Empty Trash"
@@ -6826,15 +6926,15 @@ msgstr "Вивантажити та додати до стопки…"
 msgid "Upload and Stack"
 msgstr "Вивантажити та об'єднати в стопку"
 
-#: src/library/upload_stack.rs:107
+#: src/library/upload_stack.rs:111
 msgid "Stack created"
 msgstr "Стопку створено"
 
-#: src/library/upload_stack.rs:109
+#: src/library/upload_stack.rs:113
 msgid "Added to the stack"
 msgstr "Додано до стопки"
 
-#: src/library/upload_stack.rs:130
+#: src/library/upload_stack.rs:134
 #, rust-format
 msgid "Couldn't upload {n} file"
 msgid_plural "Couldn't upload {n} files"
@@ -6842,7 +6942,7 @@ msgstr[0] "Не вдалося вивантажити {n} файл"
 msgstr[1] "Не вдалося вивантажити {n} файли"
 msgstr[2] "Не вдалося вивантажити {n} файлів"
 
-#: src/library/upload_stack.rs:138
+#: src/library/upload_stack.rs:142
 msgid "Immich didn't accept the upload."
 msgstr "Immich не прийняв вивантаження."
 
@@ -6994,14 +7094,13 @@ msgstr "Гучність"
 
 #: src/library/video_player/pipeline.rs:51
 msgid "The GStreamer GTK 4 video sink (gst-plugin-gtk4) is not installed."
-msgstr ""
-"Модуль приймача відео GStreamer GTK 4 (gst-plugin-gtk4) не встановлено."
+msgstr "Модуль приймача відео GStreamer GTK 4 (gst-plugin-gtk4) не встановлено."
 
 #: src/library/video_player/tracks.rs:34
 msgid "Audio"
 msgstr "Аудіо"
 
-#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:135
+#: src/library/video_player/tracks.rs:49 src/settings_window/library.rs:139
 msgid "Off"
 msgstr "Вимкнено"
 
@@ -7009,85 +7108,89 @@ msgstr "Вимкнено"
 msgid "Subtitles"
 msgstr "Субтитри"
 
-#: src/library/window_layout.rs:107
+#: src/library/window_layout.rs:109
 msgid "Mimick Library"
 msgstr "Бібліотека Mimick"
 
-#: src/library/window_layout.rs:280
+#: src/library/window_layout.rs:283
 msgid "Toggle sidebar (F9)"
 msgstr "Показати/приховати бічну панель (F9)"
 
-#: src/library/window_layout.rs:284
+#: src/library/window_layout.rs:287
 msgid "Back (Alt+Left)"
 msgstr "Назад (Alt+Вліво)"
 
-#: src/library/window_layout.rs:289
+#: src/library/window_layout.rs:292
 msgid "Menu"
 msgstr "Меню"
 
-#: src/library/window_layout.rs:297
+#: src/library/window_layout.rs:300
 msgid "Search (Ctrl+K)"
 msgstr "Пошук (Ctrl+K)"
 
-#: src/library/window_layout.rs:303
+#: src/library/window_layout.rs:306
 msgid "Select assets (Esc to exit)"
 msgstr "Вибрати елементи (Esc для виходу)"
 
-#: src/library/window_layout.rs:337 src/settings_window/queue_inspector.rs:61
+#: src/library/window_layout.rs:341 src/settings_window/queue_inspector.rs:61
 msgid "Queue Inspector"
 msgstr "Інспектор черги"
 
-#: src/library/window_layout.rs:340 src/settings_window/wiring.rs:71
+#: src/library/window_layout.rs:344 src/settings_window/wiring.rs:71
 #: src/tray_icon.rs:202
 msgid "Settings"
 msgstr "Параметри"
 
-#: src/library/window_layout.rs:341
+#: src/library/window_layout.rs:345
 msgid "Keyboard Shortcuts"
 msgstr "Комбінації клавіш"
 
-#: src/library/window_layout.rs:342 src/settings_window/wiring.rs:105
+#: src/library/window_layout.rs:346 src/settings_window/wiring.rs:105
 msgid "About Mimick"
 msgstr "Про Mimick"
 
-#: src/library/window_layout.rs:397
+#: src/library/window_layout.rs:402
 msgid "Remote"
 msgstr "Віддалені"
 
-#: src/library/window_layout.rs:398
+#: src/library/window_layout.rs:403
 msgid "Local"
 msgstr "Локальні"
 
-#: src/library/window_layout.rs:399
+#: src/library/window_layout.rs:404
 msgid "Unified"
 msgstr "Об'єднані"
 
-#: src/library/window_layout.rs:402
+#: src/library/window_layout.rs:407
 msgid "Asset source"
 msgstr "Джерело елементів"
 
-#: src/library/window_layout.rs:419
+#: src/library/window_layout.rs:424
 msgid "Paste from Clipboard"
 msgstr "Вставити з буфера обміну"
 
-#: src/library/window_layout.rs:427
+#: src/library/window_layout.rs:432
 msgid "More ways to upload"
 msgstr "Інші способи вивантаження"
 
-#: src/library/window_layout.rs:448
+#: src/library/window_layout.rs:453
 msgid "Nothing to show"
 msgstr "Немає чого показувати"
 
-#: src/library/window_layout.rs:449
+#: src/library/window_layout.rs:454
 msgid "No assets match the current view"
 msgstr "Жоден елемент не відповідає поточному перегляду"
 
-#: src/library/window_layout.rs:504
-#: src/settings_window/watch_folders/rules_dialog.rs:238
+#: src/library/window_layout.rs:510
+msgid "Folder rules & upload location"
+msgstr "Правила теки та місцеположення вивантаження"
+
+#: src/library/window_layout.rs:516
+#: src/settings_window/watch_folders/rules_dialog.rs:273
 msgid "Sync"
 msgstr "Синхронізувати"
 
-#: src/library/window_layout.rs:510
+#: src/library/window_layout.rs:522
 msgid "Link"
 msgstr "Посилання"
 
@@ -7147,19 +7250,19 @@ msgstr "Новий робочий процес"
 msgid "Automate actions when photos are created or updated."
 msgstr "Автоматизуйте дії під час створення або оновлення фото."
 
-#: src/library/workflows_view.rs:143
+#: src/library/workflows_view.rs:147
 msgid "Could Not Load Workflows"
 msgstr "Не вдалося завантажити робочі процеси"
 
-#: src/library/workflows_view.rs:156
+#: src/library/workflows_view.rs:161
 msgid "No Workflows"
 msgstr "Немає робочих процесів"
 
-#: src/library/workflows_view.rs:158
+#: src/library/workflows_view.rs:163
 msgid "Use + to create a workflow."
 msgstr "Натисніть +, щоб створити процес."
 
-#: src/library/workflows_view.rs:180
+#: src/library/workflows_view.rs:185
 #, rust-format
 msgid "{n} step"
 msgid_plural "{n} steps"
@@ -7167,44 +7270,44 @@ msgstr[0] "{n} крок"
 msgstr[1] "{n} кроки"
 msgstr[2] "{n} кроків"
 
-#: src/library/workflows_view.rs:194 src/library/workflows_view.rs:309
+#: src/library/workflows_view.rs:199 src/library/workflows_view.rs:314
 #: src/library/workflows_view/logs.rs:31
 msgid "Untitled Workflow"
 msgstr "Процес без назви"
 
-#: src/library/workflows_view.rs:211
+#: src/library/workflows_view.rs:216
 msgid "Enable workflow"
 msgstr "Увімкнути процес"
 
-#: src/library/workflows_view.rs:230
+#: src/library/workflows_view.rs:235
 msgid "Could Not Update Workflow"
 msgstr "Не вдалося оновити процес"
 
-#: src/library/workflows_view.rs:250
+#: src/library/workflows_view.rs:255
 msgid "Workflow options"
 msgstr "Параметри процесу"
 
-#: src/library/workflows_view.rs:260
+#: src/library/workflows_view.rs:265
 msgid "View Logs…"
 msgstr "Переглянути журнали…"
 
-#: src/library/workflows_view.rs:261
+#: src/library/workflows_view.rs:266
 msgid "Copy Share JSON"
 msgstr "Копіювати JSON для обміну"
 
-#: src/library/workflows_view.rs:297
+#: src/library/workflows_view.rs:302
 msgid "Workflow JSON copied"
 msgstr "JSON процесу скопійовано"
 
-#: src/library/workflows_view.rs:299
+#: src/library/workflows_view.rs:304
 msgid "Could Not Export Workflow"
 msgstr "Не вдалося експортувати процес"
 
-#: src/library/workflows_view.rs:314
+#: src/library/workflows_view.rs:319
 msgid "This workflow will stop running and be removed."
 msgstr "Цей процес припинить роботу та буде видалений."
 
-#: src/library/workflows_view.rs:326
+#: src/library/workflows_view.rs:331
 msgid "Could Not Delete Workflow"
 msgstr "Не вдалося видалити процес"
 
@@ -7329,7 +7432,7 @@ msgstr "Вибрати метод…"
 msgid "Step config must be a JSON object or empty."
 msgstr "Конфігурація кроку має бути JSON-об'єктом або порожньою."
 
-#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:522
+#: src/main/ui_lifecycle.rs:56 src/queue_manager.rs:525
 msgid "Paused by user"
 msgstr "Призупинено користувачем"
 
@@ -7358,35 +7461,31 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick: з'єднання втрачено"
 
 #: src/notifications.rs:57
-msgid ""
-"Could not reach the Immich server. Uploads will resume automatically when "
-"connectivity is restored."
-msgstr ""
-"Не вдалося зв'язатися з сервером Immich. Вивантаження відновиться "
-"автоматично після відновлення з'єднання."
+msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
+msgstr "Не вдалося зв'язатися з сервером Immich. Вивантаження відновиться автоматично після відновлення з'єднання."
 
-#: src/queue_manager.rs:265
+#: src/queue_manager.rs:268
 #, rust-format
 msgid "Target album: {name}"
 msgstr "Цільовий альбом: {name}"
 
-#: src/queue_manager.rs:363
+#: src/queue_manager.rs:366
 msgid "Removed from retry queue"
 msgstr "Вилучено з черги повторних спроб"
 
-#: src/queue_manager.rs:376 src/queue_manager.rs:387
+#: src/queue_manager.rs:379 src/queue_manager.rs:390
 msgid "Manual retry"
 msgstr "Повторити вручну"
 
-#: src/queue_manager.rs:525
+#: src/queue_manager.rs:528
 msgid "Deferred on metered network"
 msgstr "Відкладено в мережі з тарифікацією трафіку"
 
-#: src/queue_manager.rs:527
+#: src/queue_manager.rs:530
 msgid "Deferred while on battery power"
 msgstr "Відкладено під час роботи від батареї"
 
-#: src/queue_manager.rs:529
+#: src/queue_manager.rs:532
 msgid "Deferred during quiet hours"
 msgstr "Відкладено в години тиші"
 
@@ -7401,11 +7500,8 @@ msgid "Upload failed for {path}"
 msgstr "Збій вивантаження для {path}"
 
 #: src/queue_manager/progress.rs:274
-msgid ""
-"Review the latest server and permission settings, then retry the failed item."
-msgstr ""
-"Перевірте останні параметри сервера та дозволів, потім повторіть спробу для "
-"цього елемента."
+msgid "Review the latest server and permission settings, then retry the failed item."
+msgstr "Перевірте останні параметри сервера та дозволів, потім повторіть спробу для цього елемента."
 
 #: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
@@ -7429,23 +7525,16 @@ msgid "Detailed Logs"
 msgstr "Докладні журнали"
 
 #: src/settings_window/actions_ui.rs:23
-msgid ""
-"Record more while you reproduce a problem, then export. The log grows faster."
-msgstr ""
-"Записувати більше відомостей під час відтворення проблеми, а потім "
-"експортувати. Журнал зростатиме швидше."
+msgid "Record more while you reproduce a problem, then export. The log grows faster."
+msgstr "Записувати більше відомостей під час відтворення проблеми, а потім експортувати. Журнал зростатиме швидше."
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
 msgstr "Експортувати діагностику"
 
 #: src/settings_window/actions_ui.rs:34
-msgid ""
-"For bug reports: settings, status, and the end of the log, with private "
-"details removed."
-msgstr ""
-"Для звітів про помилки: параметри, стан і кінець журналу з вилученням "
-"конфіденційних даних."
+msgid "For bug reports: settings, status, and the end of the log, with private details removed."
+msgstr "Для звітів про помилки: параметри, стан і кінець журналу з вилученням конфіденційних даних."
 
 #: src/settings_window/appearance.rs:22
 msgid "Style"
@@ -7521,17 +7610,15 @@ msgstr "Паралельні вивантаження"
 
 #: src/settings_window/behavior.rs:60
 msgid "Higher is faster but uses more bandwidth."
-msgstr ""
-"Що більше значення, то швидше вивантаження, але використовується більше "
-"пропускної здатності."
+msgstr "Що більше значення, то швидше вивантаження, але використовується більше пропускної здатності."
 
 #: src/settings_window/behavior.rs:65
-#: src/settings_window/watch_folders/rules_dialog.rs:304
+#: src/settings_window/watch_folders/rules_dialog.rs:344
 msgid "Upload XMP Sidecars"
 msgstr "Вивантажувати супутні файли XMP"
 
 #: src/settings_window/behavior.rs:66
-#: src/settings_window/watch_folders/rules_dialog.rs:305
+#: src/settings_window/watch_folders/rules_dialog.rs:345
 msgid "Send .xmp edit files along with their photos."
 msgstr "Надсилати файли змін .xmp разом із фотографіями."
 
@@ -7600,7 +7687,7 @@ msgid "New Files Only"
 msgstr "Лише нові файли"
 
 #: src/settings_window/behavior.rs:190
-#: src/settings_window/watch_folders/rules_dialog.rs:194
+#: src/settings_window/watch_folders/rules_dialog.rs:228
 msgid "When Mimick Starts, Check"
 msgstr "Під час запуску Mimick перевіряти"
 
@@ -7642,9 +7729,7 @@ msgstr "Користувацькі заголовки проксі"
 
 #: src/settings_window/connectivity.rs:174
 msgid "Optional HTTP headers for reverse proxies (e.g. Cloudflare Access)"
-msgstr ""
-"Необов'язкові заголовки HTTP для зворотних проксі (наприклад, Cloudflare "
-"Access)"
+msgstr "Необов'язкові заголовки HTTP для зворотних проксі (наприклад, Cloudflare Access)"
 
 #: src/settings_window/connectivity.rs:177
 msgid "1 header configured"
@@ -7698,221 +7783,216 @@ msgstr "Неприпустима внутрішня URL-адреса"
 msgid "Invalid External URL"
 msgstr "Неприпустима зовнішня URL-адреса"
 
-#: src/settings_window/library.rs:67
+#: src/settings_window/library.rs:71
 msgid "Open Map Places in a Full Grid"
 msgstr "Відкривати місця на карті у повній сітці"
 
-#: src/settings_window/library.rs:68
+#: src/settings_window/library.rs:72
 msgid "Otherwise their photos open beside the map."
 msgstr "Інакше їхні фотографії відкриватимуться поруч із картою."
 
-#: src/settings_window/library.rs:76
+#: src/settings_window/library.rs:80
 msgid "Film Strip in Lightbox"
 msgstr "Стрічка мініатюр у переглядачі"
 
-#: src/settings_window/library.rs:77
+#: src/settings_window/library.rs:81
 msgid "Show thumbnails beneath the current photo."
 msgstr "Показувати мініатюри під поточним фото."
 
-#: src/settings_window/library.rs:94
+#: src/settings_window/library.rs:98
 msgid "Open Originals in Lightbox"
 msgstr "Відкривати оригінали у переглядачі"
 
-#: src/settings_window/library.rs:95
+#: src/settings_window/library.rs:99
 msgid "Slower to open."
 msgstr "Відкривається повільніше."
 
-#: src/settings_window/library.rs:99
+#: src/settings_window/library.rs:103
 msgid "Thumbnail Quality"
 msgstr "Якість мініатюр"
 
-#: src/settings_window/library.rs:100
+#: src/settings_window/library.rs:104
 msgid "Sharper thumbnails use more memory."
 msgstr "Чіткіші мініатюри використовують більше пам'яті."
 
-#: src/settings_window/library.rs:102
+#: src/settings_window/library.rs:106
 msgid "Automatic"
 msgstr "Автоматично"
 
-#: src/settings_window/library.rs:105
+#: src/settings_window/library.rs:109
 msgid "Full Size"
 msgstr "Повний розмір"
 
-#: src/settings_window/library.rs:110
+#: src/settings_window/library.rs:114
 msgid "Fit Thumbnails to Tiles"
 msgstr "Підганяти мініатюри під розмір плиток"
 
-#: src/settings_window/library.rs:112
+#: src/settings_window/library.rs:116
 msgid "Preview and Full Size thumbnails use far less memory."
-msgstr ""
-"Мініатюри попереднього перегляду та повного розміру використовують значно "
-"менше пам'яті."
+msgstr "Мініатюри попереднього перегляду та повного розміру використовують значно менше пам'яті."
 
-#: src/settings_window/library.rs:128
+#: src/settings_window/library.rs:132
 msgid "Date Headings"
 msgstr "Заголовки дат"
 
-#: src/settings_window/library.rs:130
+#: src/settings_window/library.rs:134
 msgid "Dates between photos in Photos, albums, and other timelines."
-msgstr ""
-"Дати між фотографіями у «Фотографіях», альбомах та інших часових шкалах."
+msgstr "Дати між фотографіями у «Фотографіях», альбомах та інших часових шкалах."
 
-#: src/settings_window/library.rs:133
+#: src/settings_window/library.rs:137
 msgid "By Day"
 msgstr "За днями"
 
-#: src/settings_window/library.rs:134
+#: src/settings_window/library.rs:138
 msgid "By Month"
 msgstr "За місяцями"
 
-#: src/settings_window/library.rs:145
+#: src/settings_window/library.rs:149
 msgid "Grid Appearance"
 msgstr "Вигляд сітки"
 
-#: src/settings_window/library.rs:147
+#: src/settings_window/library.rs:151
 msgid "Border Width"
 msgstr "Ширина рамки"
 
-#: src/settings_window/library.rs:148
+#: src/settings_window/library.rs:152
 msgid "Gap between photos, in pixels. 0 for none."
 msgstr "Відстань між фотографіями у пікселях. 0 — без відступу."
 
-#: src/settings_window/library.rs:154
+#: src/settings_window/library.rs:158
 msgid "Border Color"
 msgstr "Колір рамки"
 
-#: src/settings_window/library.rs:169
+#: src/settings_window/library.rs:173
 msgid "RAW Files"
 msgstr "Файли RAW"
 
-#: src/settings_window/library.rs:171
+#: src/settings_window/library.rs:175
 msgid "Full RAW Decoding"
 msgstr "Повне декодування RAW"
 
-#: src/settings_window/library.rs:173
-msgid ""
-"Uses the sensor data, not the embedded preview, with every colour the camera "
-"recorded. Slower, and uses more memory."
-msgstr ""
-"Використовує дані сенсора, а не вбудований попередній перегляд, зберігаючи "
-"всі зафіксовані камерою кольори. Повільніше та використовує більше пам'яті."
+#: src/settings_window/library.rs:177
+msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
+msgstr "Використовує дані сенсора, а не вбудований попередній перегляд, зберігаючи всі зафіксовані камерою кольори. Повільніше та використовує більше пам'яті."
 
-#: src/settings_window/library.rs:178
+#: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
 msgstr "Зберігати декодовані файли RAW"
 
-#: src/settings_window/library.rs:179
+#: src/settings_window/library.rs:183
 msgid "Reopen instantly, using disk space."
 msgstr "Відкриваються миттєво, використовуючи місце на диску."
 
-#: src/settings_window/library.rs:199
+#: src/settings_window/library.rs:205
 msgid "Cache Files on Disk"
 msgstr "Кешувати файли на диску"
 
-#: src/settings_window/library.rs:201
-msgid ""
-"Save thumbnails, previews, and local metadata. Turn off to load directly "
-"from the server."
-msgstr ""
-"Зберігає мініатюри, попередній перегляд і локальні метадані. Вимкніть, щоб "
-"завантажувати напряму з сервера."
+#: src/settings_window/library.rs:207
+msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
+msgstr "Зберігає мініатюри, попередній перегляд і локальні метадані. Вимкніть, щоб завантажувати напряму з сервера."
 
-#: src/settings_window/library.rs:206
+#: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
 msgstr "Обмеження кешу (МБ)"
 
-#: src/settings_window/library.rs:207
+#: src/settings_window/library.rs:213
 msgid "Trimmed when Mimick starts."
 msgstr "Очищається під час запуску Mimick."
 
-#: src/settings_window/library.rs:214
+#: src/settings_window/library.rs:220
 msgid "Memory Limit (MB)"
 msgstr "Обмеження пам'яті (МБ)"
 
-#: src/settings_window/library.rs:215
+#: src/settings_window/library.rs:221
 msgid "At most half your RAM."
 msgstr "Не більше ніж половина вашої оперативної пам'яті."
 
-#: src/settings_window/library.rs:243
+#: src/settings_window/library.rs:252
 msgid "Clear Cache"
 msgstr "Очистити кеш"
 
-#: src/settings_window/library.rs:245
-msgid "Free the space now. Thumbnails reload as you browse."
-msgstr ""
-"Звільнити місце зараз. Мініатюри перезавантажуватимуться під час перегляду."
+#: src/settings_window/library.rs:254
+msgid "Free cached thumbnails and metadata. Offline albums are kept."
+msgstr "Звільняє кешовані мініатюри та метадані. Офлайн-альбоми зберігаються."
 
-#: src/settings_window/library.rs:258
+#: src/settings_window/library.rs:270
+msgid "Offline Albums"
+msgstr "Офлайн-альбоми"
+
+#: src/settings_window/library.rs:271 src/settings_window/library.rs:307
+msgid "No offline albums saved"
+msgstr "Немає збережених офлайн-альбомів"
+
+#: src/settings_window/library.rs:283
 msgid "Download Folder"
 msgstr "Тека для завантаження"
 
-#: src/settings_window/library.rs:259 src/settings_window/library.rs:268
+#: src/settings_window/library.rs:284 src/settings_window/library.rs:293
 #: src/settings_window/wiring/folder_wiring.rs:58
 msgid "Ask each time"
 msgstr "Запитувати щоразу"
 
-#: src/settings_window/library.rs:263
+#: src/settings_window/library.rs:288
 msgid "Change…"
 msgstr "Змінити…"
 
-#: src/settings_window/library.rs:282
+#: src/settings_window/library.rs:314
+#, rust-format
+msgid "Using {used} across {albums}"
+msgstr "Використано {used} ({albums})"
+
+#: src/settings_window/library.rs:325
 #, rust-format
 msgid "Using {used} of {limit}"
 msgstr "Використано {used} із {limit}"
 
-#: src/settings_window/mod.rs:52
+#: src/settings_window/mod.rs:53
 msgid "Default (Folder Name)"
 msgstr "Типово (назва теки)"
 
-#: src/settings_window/mod.rs:56
+#: src/settings_window/mod.rs:57
 msgid "Library (No Album)"
 msgstr "Бібліотека (без альбому)"
 
-#: src/settings_window/mod.rs:127
+#: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key "
-"was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Параметри збережено, але системна зв'язка ключів недоступна, тому ключ API "
-"збережено в {path}.\n"
+"Параметри збережено, але системна зв'язка ключів недоступна, тому ключ API збережено в {path}.\n"
 "\n"
-"Файл доступний для читання лише вашому обліковому запису, але не "
-"зашифрований.\n"
+"Файл доступний для читання лише вашому обліковому запису, але не зашифрований.\n"
 "\n"
 "Див.: {url}"
 
-#: src/settings_window/mod.rs:142
+#: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy "
-"headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Параметри збережено, але системна зв'язка ключів недоступна, тому "
-"користувацькі заголовки проксі збережено в {path}.\n"
+"Параметри збережено, але системна зв'язка ключів недоступна, тому користувацькі заголовки проксі збережено в {path}.\n"
 "\n"
-"Файл доступний для читання лише вашому обліковому запису, але не "
-"зашифрований.\n"
+"Файл доступний для читання лише вашому обліковому запису, але не зашифрований.\n"
 "\n"
 "Див.: {url}"
 
-#: src/settings_window/mod.rs:156
+#: src/settings_window/mod.rs:152
 msgid "No successful sync yet"
 msgstr "Успішної синхронізації ще не було"
 
-#: src/settings_window/mod.rs:166
+#: src/settings_window/mod.rs:162
 msgid "Less than a minute ago"
 msgstr "Менше ніж хвилину тому"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:168
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
@@ -7920,7 +8000,7 @@ msgstr[0] "{n} хвилину тому"
 msgstr[1] "{n} хвилини тому"
 msgstr[2] "{n} хвилин тому"
 
-#: src/settings_window/mod.rs:176
+#: src/settings_window/mod.rs:172
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
@@ -7928,7 +8008,7 @@ msgstr[0] "{n} годину тому"
 msgstr[1] "{n} години тому"
 msgstr[2] "{n} годин тому"
 
-#: src/settings_window/mod.rs:179
+#: src/settings_window/mod.rs:175
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -7963,10 +8043,6 @@ msgstr "Немає невдалих елементів"
 #: src/settings_window/queue_inspector.rs:234
 msgid "The retry queue is currently empty."
 msgstr "Черга повторних спроб зараз порожня."
-
-#: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
-msgid "Retry"
-msgstr "Повторити"
 
 #: src/settings_window/queue_inspector.rs:258
 msgid "Retrying…"
@@ -8088,15 +8164,15 @@ msgstr[2] "{n} очікують на вивантаження"
 msgid "last upload {when}"
 msgstr "останнє вивантаження: {when}"
 
-#: src/settings_window/watch_folders.rs:123
+#: src/settings_window/watch_folders.rs:128
 msgid "Upload Target"
 msgstr "Призначення вивантаження"
 
-#: src/settings_window/watch_folders.rs:156
+#: src/settings_window/watch_folders.rs:161
 msgid "Select a library or album upload target"
 msgstr "Виберіть бібліотеку чи альбом для вивантаження"
 
-#: src/settings_window/watch_folders.rs:192
+#: src/settings_window/watch_folders.rs:197
 msgid "Remove Folder"
 msgstr "Вилучити теку"
 
@@ -8117,84 +8193,129 @@ msgstr "Створює альбом динамічно для кожної те�
 msgid "Select Upload Target"
 msgstr "Виберіть призначення вивантаження"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:29
+#: src/settings_window/watch_folders/location_rows.rs:34
+msgid "Upload Location"
+msgstr "Місцеположення вивантаження"
+
+#: src/settings_window/watch_folders/location_rows.rs:37
+msgid "Disabled"
+msgstr "Вимкнено"
+
+#: src/settings_window/watch_folders/location_rows.rs:38
+msgid "Current Device Location"
+msgstr "Поточне місцеположення пристрою"
+
+#: src/settings_window/watch_folders/location_rows.rs:39
+#: src/settings_window/watch_folders/location_rows.rs:48
+msgid "Specific Location"
+msgstr "Конкретне місцеположення"
+
+#: src/settings_window/watch_folders/location_rows.rs:44
+msgid "Choose…"
+msgstr "Вибрати…"
+
+#: src/settings_window/watch_folders/location_rows.rs:54
+msgid "Overwrite Existing Location"
+msgstr "Перезаписати наявне місцеположення"
+
+#: src/settings_window/watch_folders/location_rows.rs:55
+msgid "Replace GPS coordinates even when a photo already has a location."
+msgstr "Замінювати GPS-координати, навіть якщо у фотографії вже вказано місцеположення."
+
+#: src/settings_window/watch_folders/location_rows.rs:184
+msgid "Tag newly added files with this device's location."
+msgstr "Позначати щойно додані файли місцеположенням цього пристрою."
+
+#: src/settings_window/watch_folders/location_rows.rs:185
+msgid "Tag uploads from this folder with a chosen location."
+msgstr "Позначати вивантаження з цієї теки вибраним місцеположенням."
+
+#: src/settings_window/watch_folders/location_rows.rs:186
+msgid "Do not automatically tag location for this folder."
+msgstr "Не позначати місцеположення автоматично для цієї теки."
+
+#: src/settings_window/watch_folders/location_rows.rs:193
+msgid "Choose a location on the map"
+msgstr "Виберіть місцеположення на карті"
+
+#: src/settings_window/watch_folders/rules_dialog.rs:33
 msgid "Rules"
 msgstr "Правила"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:30
+#: src/settings_window/watch_folders/rules_dialog.rs:34
 msgid "Edit folder rules"
 msgstr "Змінити правила теки"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:33
-#: src/settings_window/watch_folders/rules_dialog.rs:83
+#: src/settings_window/watch_folders/rules_dialog.rs:37
+#: src/settings_window/watch_folders/rules_dialog.rs:106
 msgid "Folder Rules"
 msgstr "Правила теки"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:172
+#: src/settings_window/watch_folders/rules_dialog.rs:206
 msgid "Uploads new photos and downloads new album photos."
 msgstr "Вивантажує нові фотографії та завантажує нові фотографії з альбому."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:184
+#: src/settings_window/watch_folders/rules_dialog.rs:218
 msgid "Sync Method"
 msgstr "Спосіб синхронізації"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:187
+#: src/settings_window/watch_folders/rules_dialog.rs:221
 msgid "Full Sync"
 msgstr "Повна синхронізація"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:188
+#: src/settings_window/watch_folders/rules_dialog.rs:222
 msgid "Upload Only"
 msgstr "Лише вивантаження"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:189
+#: src/settings_window/watch_folders/rules_dialog.rs:223
 msgid "Download Only"
 msgstr "Лише завантаження"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:195
+#: src/settings_window/watch_folders/rules_dialog.rs:229
 msgid "Which files in this folder are checked at startup."
 msgstr "Які файли в цій теці перевіряються під час запуску."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:220
+#: src/settings_window/watch_folders/rules_dialog.rs:255
 msgid "Library uploads can only upload from this folder."
 msgstr "Вивантаження до бібліотеки дозволяє лише вивантаження з цієї теки."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:224
+#: src/settings_window/watch_folders/rules_dialog.rs:259
 msgid "Not available for library uploads."
 msgstr "Недоступно для вивантажень до бібліотеки."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:245
+#: src/settings_window/watch_folders/rules_dialog.rs:281
 msgid "Deletions"
 msgstr "Вилучення"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:280
+#: src/settings_window/watch_folders/rules_dialog.rs:320
 msgid "Delete from Immich Too"
 msgstr "Вилучати також з Immich"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:281
+#: src/settings_window/watch_folders/rules_dialog.rs:321
 msgid "Moves the Immich copy to the Immich trash."
 msgstr "Переміщує копію в Immich до смітника Immich."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:287
+#: src/settings_window/watch_folders/rules_dialog.rs:327
 msgid "Delete from This Folder Too"
 msgstr "Вилучати також із цієї теки"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:288
+#: src/settings_window/watch_folders/rules_dialog.rs:328
 msgid "Waiting on a Flatpak trash portal fix."
 msgstr "Очікується виправлення порталу смітника Flatpak."
 
-#: src/settings_window/watch_folders/rules_dialog.rs:298
+#: src/settings_window/watch_folders/rules_dialog.rs:338
 msgid "Skip Hidden Files"
 msgstr "Пропускати приховані файли"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:299
+#: src/settings_window/watch_folders/rules_dialog.rs:339
 msgid "Names starting with a dot, like .thumbnails"
 msgstr "Імена, що починаються з крапки, наприклад .thumbnails"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:321
+#: src/settings_window/watch_folders/rules_dialog.rs:361
 msgid "Largest File in MB (empty for no limit)"
 msgstr "Максимальний розмір файлу в МБ (порожньо — без обмежень)"
 
-#: src/settings_window/watch_folders/rules_dialog.rs:325
+#: src/settings_window/watch_folders/rules_dialog.rs:365
 msgid "Only These Types, e.g. jpg, png, mp4 (empty for all)"
 msgstr "Лише ці типи, наприклад jpg, png, mp4 (порожньо — для всіх)"
 
@@ -8231,22 +8352,16 @@ msgid "2. Add an API key"
 msgstr "2. Додайте ключ API"
 
 #: src/settings_window/wiring.rs:168
-msgid ""
-"In Immich: Account Settings → API Keys. The guide lists the permissions."
-msgstr ""
-"В Immich: «Параметри облікового запису» → «Ключі API». Список дозволів "
-"наведено у посібнику."
+msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgstr "В Immich: «Параметри облікового запису» → «Ключі API». Список дозволів наведено у посібнику."
 
 #: src/settings_window/wiring.rs:171
 msgid "3. Save and Connect"
 msgstr "3. Зберегти та під'єднатися"
 
 #: src/settings_window/wiring.rs:173
-msgid ""
-"Your library opens next. To back up a folder too, add it under Watch Folders."
-msgstr ""
-"Після цього відкриється ваша бібліотека. Щоб налаштувати резервне копіювання "
-"теки, додайте її у «Відстежуваних теках»."
+msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
+msgstr "Після цього відкриється ваша бібліотека. Щоб налаштувати резервне копіювання теки, додайте її у «Відстежуваних теках»."
 
 #: src/settings_window/wiring.rs:193
 msgid "Guide"
@@ -8280,8 +8395,7 @@ msgstr "Неприпустимий вибір"
 
 #: src/settings_window/wiring/connectivity_wiring.rs:176
 msgid "At least one URL (Internal or External) must be enabled."
-msgstr ""
-"Повинна бути ввімкнена принаймні одна URL-адреса (внутрішня або зовнішня)."
+msgstr "Повинна бути ввімкнена принаймні одна URL-адреса (внутрішня або зовнішня)."
 
 #: src/settings_window/wiring/diagnostics_wiring.rs:16
 msgid "Choose Diagnostics Export Folder"
@@ -8323,15 +8437,31 @@ msgstr "Розгорніть теку, щоб вибрати її альбом �
 msgid "Add Folder…"
 msgstr "Додати теку…"
 
-#: src/settings_window/wiring/folder_wiring.rs:152
+#: src/settings_window/wiring/folder_wiring.rs:153
 msgid "Select Watch Folder"
 msgstr "Виберіть відстежувану теку"
 
+#: src/settings_window/wiring/library_wiring.rs:69
+msgid "Turn on Cache Files on Disk to save albums offline"
+msgstr "Увімкніть «Кешувати файли на диску», щоб зберігати альбоми офлайн"
+
+#: src/settings_window/wiring/library_wiring.rs:86
+msgid "Clear Offline Albums?"
+msgstr "Очистити офлайн-альбоми?"
+
 #: src/settings_window/wiring/library_wiring.rs:88
+msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
+msgstr "Видаляє всі локально збережені офлайн-копії альбомів із кеш-сховища. Ваші фотографії в Immich не будуть змінені."
+
+#: src/settings_window/wiring/library_wiring.rs:108
+msgid "Could Not Clear Offline Albums"
+msgstr "Не вдалося очистити офлайн-альбоми"
+
+#: src/settings_window/wiring/library_wiring.rs:150
 msgid "Could Not Clear Cache"
 msgstr "Не вдалося очистити кеш"
 
-#: src/startup_scan/enumeration.rs:136
+#: src/startup_scan/enumeration.rs:154
 msgid "Permission lost or folder missing"
 msgstr "Втрачено права доступу або тека відсутня"
 
@@ -8399,11 +8529,8 @@ msgid "Unofficial Immich desktop client and auto-sync agent"
 msgstr "Неофіційний клієнт Immich для комп'ютера й агент автосинхронізації"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid ""
-"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
-msgstr ""
-"Фотографія;Фотографії;Знімок;Зображення;Відео;Синхронізація;Резервне "
-"копіювання;Вивантаження;Immich;Галерея;Власний сервер;"
+msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgstr "Фотографія;Фотографії;Знімок;Зображення;Відео;Синхронізація;Резервне копіювання;Вивантаження;Immich;Галерея;Власний сервер;"
 
 #: setup/dev.nicx.mimick.desktop:24
 msgid "Upload with Mimick"
@@ -8414,63 +8541,32 @@ msgid "Back up and browse your photos"
 msgstr "Резервне копіювання та перегляд ваших фотографій"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid ""
-"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
-"monitors your folders in the background and automatically syncs photos and "
-"videos to your server."
-msgstr ""
-"Mimick — це рідний клієнт Linux для серверів Immich. Він відстежує теки у "
-"фоновому режимі та автоматично синхронізує фотографії й відео з сервером."
+msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
+msgstr "Mimick — це рідний клієнт Linux для серверів Immich. Він відстежує теки у фоновому режимі та автоматично синхронізує фотографії й відео з сервером."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid ""
-"Per-folder sync methods: upload only, download only, or full bidirectional "
-"sync with optional deletion mirroring."
-msgstr ""
-"Способи синхронізації для кожної теки: лише вивантаження, лише завантаження "
-"або повна двонапрямна синхронізація з можливістю дзеркалювання вилучень."
+msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
+msgstr "Способи синхронізації для кожної теки: лише вивантаження, лише завантаження або повна двонапрямна синхронізація з можливістю дзеркалювання вилучень."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid ""
-"Built-in Library View for browsing your timeline, managing albums, and "
-"searching with Smart Search, OCR, and metadata filters."
-msgstr ""
-"Вбудований перегляд бібліотеки для навігації часовою шкалою, керування "
-"альбомами та пошуку за допомогою розумного пошуку, розпізнавання тексту "
-"(OCR) і фільтрів метаданих."
+msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
+msgstr "Вбудований перегляд бібліотеки для навігації часовою шкалою, керування альбомами та пошуку за допомогою розумного пошуку, розпізнавання тексту (OCR) і фільтрів метаданих."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid ""
-"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
-"reliable transfers."
-msgstr ""
-"Дедуплікація за SHA-1, паралельні потоки вивантаження та черга повторних "
-"спроб без мережі для надійного передавання даних."
+msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
+msgstr "Дедуплікація за SHA-1, паралельні потоки вивантаження та черга повторних спроб без мережі для надійного передавання даних."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid ""
-"Environment-aware: automatically pauses on battery or metered connections. "
-"Configurable quiet hours and per-folder rules."
-msgstr ""
-"Адаптація до умов: автоматичне призупинення під час роботи від батареї або в "
-"мережах із тарифікацією трафіку. Налаштовувані години тиші та правила для "
-"окремих тек."
+msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
+msgstr "Адаптація до умов: автоматичне призупинення під час роботи від батареї або в мережах із тарифікацією трафіку. Налаштовувані години тиші та правила для окремих тек."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid ""
-"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
-"sandbox support."
-msgstr ""
-"Створено мовою Rust із використанням GTK4 та Libadwaita. Інтеграція із "
-"системним лотком і підтримка пісочниці Flatpak."
+msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
+msgstr "Створено мовою Rust із використанням GTK4 та Libadwaita. Інтеграція із системним лотком і підтримка пісочниці Flatpak."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid ""
-"Mimick is a community-developed client and is not affiliated with or "
-"endorsed by the Immich project."
-msgstr ""
-"Mimick розробляється спільнотою, не пов'язаний із проєктом Immich і не "
-"схвалений ним."
+msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
+msgstr "Mimick розробляється спільнотою, не пов'язаний із проєктом Immich і не схвалений ним."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8503,6 +8599,22 @@ msgstr "Параметри — під'єднання до сервера та в
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:73
 msgid "Status page with sync health dashboard"
 msgstr "Сторінка стану з панеллю моніторингу синхронізації"
+
+#~ msgid "Mimick - Upload"
+#~ msgstr "Mimick — Вивантаження"
+
+#~ msgid "Upload selected files to an album"
+#~ msgstr "Вивантажити вибрані файли до альбому"
+
+#~ msgid "Select all / Deselect all"
+#~ msgstr "Вибрати все / Зняти вибір"
+
+#, fuzzy
+#~ msgid "Auto-tag Upload Location"
+#~ msgstr "Додати місцеположення"
+
+#~ msgid "Free the space now. Thumbnails reload as you browse."
+#~ msgstr "Звільнити місце зараз. Мініатюри перезавантажуватимуться під час перегляду."
 
 #~ msgid "Copy"
 #~ msgstr "Копіювати"
@@ -8702,9 +8814,7 @@ msgstr "Сторінка стану з панеллю моніторингу с�
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "Назавжди видаляє користувача та його медіа."
 
-#~ msgid ""
-#~ "This schedules the user for deletion. You can restore them before cleanup "
-#~ "runs."
+#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
 #~ msgstr "Планує видалення. Можна відновити до очищення."
 
 #~ msgid "Could Not Delete User"

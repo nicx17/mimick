@@ -85,10 +85,23 @@ pub(crate) fn spawn_enqueue_with_callback<F>(
 ) where
     F: FnOnce(usize, usize) + 'static,
 {
+    spawn_enqueue_with_options(ctx, album, None, paths, on_complete);
+}
+
+/// Enqueue files with an optional explicit upload location override (e.g. from staging view).
+pub(crate) fn spawn_enqueue_with_options<F>(
+    ctx: Arc<AppContext>,
+    album: Option<(String, String)>,
+    location_override: Option<crate::upload_location::UploadLocation>,
+    paths: Vec<PathBuf>,
+    on_complete: F,
+) where
+    F: FnOnce(usize, usize) + 'static,
+{
     glib::MainContext::default().spawn_local(async move {
         let (tx, rx) = tokio::sync::oneshot::channel();
         tokio::spawn(async move {
-            let counts = hash_and_enqueue_batch(ctx, album, paths).await;
+            let counts = hash_and_enqueue_batch(ctx, album, location_override, paths).await;
             let _ = tx.send(counts);
         });
         if let Ok((queued, skipped)) = rx.await {
@@ -100,12 +113,21 @@ pub(crate) fn spawn_enqueue_with_callback<F>(
 async fn hash_and_enqueue_batch(
     ctx: Arc<AppContext>,
     album: Option<(String, String)>,
+    location_override: Option<crate::upload_location::UploadLocation>,
     paths: Vec<PathBuf>,
 ) -> (usize, usize) {
     let total = paths.len();
     let xmp_enabled = ctx.config.read().data.upload_xmp_sidecars;
     let tasks: Vec<FileTask> = stream::iter(paths)
-        .map(|path| build_file_task(album.clone(), xmp_enabled, path))
+        .map(|path| {
+            build_file_task(
+                &ctx,
+                album.clone(),
+                location_override.clone(),
+                xmp_enabled,
+                path,
+            )
+        })
         .buffer_unordered(HASH_CONCURRENCY)
         .filter_map(|t| async move { t })
         .collect()
@@ -165,7 +187,9 @@ async fn filter_existing_library_uploads(
 
 /// Build a `FileTask` for a single path, computing checksum and resolving sidecar.
 async fn build_file_task(
+    ctx: &AppContext,
     album: Option<(String, String)>,
+    location_override: Option<crate::upload_location::UploadLocation>,
     xmp_enabled: bool,
     path: PathBuf,
 ) -> Option<FileTask> {
@@ -193,6 +217,10 @@ async fn build_file_task(
     } else {
         None
     };
+    let upload_location = match location_override {
+        Some(loc) => Some(loc),
+        None => crate::upload_location::resolve_for_manual_upload(ctx, &path, album.as_ref()).await,
+    };
     let skip_album = album.is_none();
     Some(FileTask {
         path: path_str,
@@ -203,5 +231,6 @@ async fn build_file_task(
         reassociate_only: false,
         skip_album,
         sidecar_path,
+        upload_location,
     })
 }

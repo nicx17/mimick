@@ -40,6 +40,7 @@ mod logging;
 mod media_kinds;
 mod monitor;
 mod notifications;
+mod offline_cache;
 mod profile;
 mod queue_manager;
 mod remote_sync;
@@ -51,6 +52,7 @@ mod startup_scan;
 mod state_manager;
 mod sync_index;
 mod tray_icon;
+mod upload_location;
 mod util;
 mod watch_path_display;
 
@@ -318,6 +320,8 @@ fn build_app_context(
         expected_self_downloads: Arc::new(app_context::RecentSelfPaths::default()),
         reconcile_locks: Arc::new(app_context::ReconcileLocks::default()),
         pending_deletions: Arc::new(app_context::PendingDeletions::default()),
+        location_provider: Arc::new(upload_location::LocationProvider::new()),
+        offline: Arc::new(offline_cache::OfflineManager::new()),
     })
 }
 

@@ -37,6 +37,14 @@ impl Lightbox {
     /// Original file from the preview cache when disk caching is on, or straight
     /// into RAM (falling back to a scoped temp file for non-in-memory codecs) when off.
     pub(super) async fn fetch_original(&self, load: &PictureLoad) -> LoadResult {
+        if let Some(pinned) =
+            self.ui
+                .ctx
+                .offline
+                .pinned_original_path(&load.asset_id, &load.filename, load.edited)
+        {
+            return self.decode_original_file(load, pinned).await;
+        }
         if !self.ui.ctx.thumbnail_cache.disk_cache_enabled() {
             return self.fetch_original_cacheless(load).await;
         }
@@ -52,19 +60,27 @@ impl Lightbox {
         if !self.ensure_cached_original(load, &temp).await {
             return LoadResult::Unavailable(None);
         }
+        self.decode_original_file(load, temp).await
+    }
+
+    async fn decode_original_file(
+        &self,
+        load: &PictureLoad,
+        path: std::path::PathBuf,
+    ) -> LoadResult {
         let drag_path = if load.edited {
             load.edited_local_path()
         } else {
-            drag_export_path(&load.asset_id, &load.filename, &temp)
+            drag_export_path(&load.asset_id, &load.filename, &path)
         };
-        match self.load_screen(&load.asset_id, load.edited, &temp).await {
+        match self.load_screen(&load.asset_id, load.edited, &path).await {
             Some(texture) => LoadResult::Texture {
                 texture,
                 drag_path,
-                full_source: Some(FullSource::Path(temp)),
+                full_source: Some(FullSource::Path(path)),
             },
             None if load.edited => LoadResult::Unavailable(None),
-            None => LoadResult::Unavailable(Some(temp.display().to_string())),
+            None => LoadResult::Unavailable(Some(path.display().to_string())),
         }
     }
 

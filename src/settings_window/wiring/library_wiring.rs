@@ -51,7 +51,69 @@ pub(crate) fn connect_library_rows(
     connect_disk_cache_row(ctx, &library.disk_cache_row);
     connect_memory_cache_row(ctx, &library.memory_cache_row);
     connect_clear_cache(ctx, library);
+    connect_clear_offline(ctx, library);
     refresh_cache_usage(&library.disk_cache_row);
+    refresh_offline_usage(&library.clear_offline_row, &library.clear_offline_btn);
+}
+
+/// Measure offline albums storage off the GTK thread and update the Offline Albums row.
+fn refresh_offline_usage(row: &adw::ActionRow, btn: &gtk::Button) {
+    let (row, btn) = (row.downgrade(), btn.downgrade());
+    glib::MainContext::default().spawn_local(async move {
+        let (used, count) =
+            tokio::task::spawn_blocking(crate::offline_cache::pinned::storage_stats_blocking)
+                .await
+                .unwrap_or((0, 0));
+        if let Some(row) = row.upgrade() {
+            let label = if used == 0 && count == 0 && !crate::cache_manager::is_enabled() {
+                gettext("Turn on Cache Files on Disk to save albums offline")
+            } else {
+                crate::settings_window::library::offline_usage_label(used, count)
+            };
+            row.set_subtitle(&label);
+        }
+        if let Some(btn) = btn.upgrade() {
+            btn.set_sensitive(used > 0 || count > 0);
+        }
+    });
+}
+
+fn connect_clear_offline(ctx: &Arc<AppContext>, library: &LibraryWidgets) {
+    let (ctx, row) = (ctx.clone(), library.clear_offline_row.clone());
+    library.clear_offline_btn.connect_clicked(move |btn| {
+        let (ctx, row, btn) = (ctx.clone(), row.clone(), btn.clone());
+        let dialog = adw::AlertDialog::builder()
+            .heading(gettext("Clear Offline Albums?"))
+            .body(gettext(
+                "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected.",
+            ))
+            .build();
+        dialog.add_response("cancel", &gettext("Cancel"));
+        dialog.add_response("clear", &gettext("Clear"));
+        dialog.set_response_appearance("clear", adw::ResponseAppearance::Destructive);
+        dialog.set_default_response(Some("cancel"));
+        dialog.set_close_response("cancel");
+        let btn_for_dialog = btn.clone();
+        dialog.connect_response(None, move |dlg, resp| {
+            dlg.close();
+            if resp != "clear" {
+                return;
+            }
+            btn.set_sensitive(false);
+            let (ctx, row, btn) = (ctx.clone(), row.clone(), btn.clone());
+            glib::MainContext::default().spawn_local(async move {
+                if let Err(err) = ctx.offline.clear_all_pinned().await
+                    && let Some(window) = btn.root().and_downcast::<gtk::Window>()
+                {
+                    show_alert(&window, &gettext("Could Not Clear Offline Albums"), &err);
+                }
+                refresh_offline_usage(&row, &btn);
+            });
+        });
+        if let Some(window) = btn_for_dialog.root().and_downcast::<gtk::Window>() {
+            dialog.present(Some(&window));
+        }
+    });
 }
 
 /// Measure the caches off the GTK thread and show it under the cache limit.
@@ -192,11 +254,13 @@ fn connect_disk_cache_enabled_row(ctx: &Arc<AppContext>, library: &LibraryWidget
     let enabled = ctx.config.read().data.disk_cache_enabled;
     row.set_active(enabled);
     library.disk_cache_row.set_sensitive(enabled);
-    let (c, limit_row, raw_cache_row, raw_full_row) = (
+    let (c, limit_row, raw_cache_row, raw_full_row, offline_row, offline_btn) = (
         ctx.clone(),
         library.disk_cache_row.clone(),
         library.raw_cache_row.clone(),
         library.raw_full_decode_row.clone(),
+        library.clear_offline_row.clone(),
+        library.clear_offline_btn.clone(),
     );
     row.connect_active_notify(move |row| {
         let active = row.is_active();
@@ -209,6 +273,7 @@ fn connect_disk_cache_enabled_row(ctx: &Arc<AppContext>, library: &LibraryWidget
         save_flag(&c, |d| {
             std::mem::replace(&mut d.disk_cache_enabled, active) != active
         });
+        refresh_offline_usage(&offline_row, &offline_btn);
     });
 }
 

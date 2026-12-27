@@ -7,6 +7,7 @@
 use gettextrs::gettext;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use std::sync::Arc;
 
 use adw::prelude::*;
 use glib::clone;
@@ -14,15 +15,17 @@ use gtk::prelude::*;
 use gtk::{Button, ListBox};
 use libadwaita as adw;
 
+use crate::app_context::AppContext;
 use crate::config::{FolderRules, StartupCatchupMode};
 use crate::watch_path_display::{display_watch_path, watch_path_subtitle};
 
 use super::{FolderRowData, WatchPathEntry, default_album_label, library_album_label};
 
 mod album_picker;
+mod location_rows;
 mod rules_dialog;
 use album_picker::PickerTarget;
-use rules_dialog::RulesTarget;
+pub(crate) use rules_dialog::{RulesTarget, show_folder_rules_dialog};
 pub use rules_dialog::{catchup_from_index, catchup_index};
 
 /// A folder row's upload target, remembering its rules from before it switched to Library.
@@ -59,6 +62,7 @@ pub(super) fn add_folder_row(
     list: &ListBox,
     entry: &WatchPathEntry,
     fallback_catchup_mode: StartupCatchupMode,
+    ctx: Arc<AppContext>,
     albums_ref: Rc<RefCell<Vec<(String, String)>>>,
     tracked_rows: &Rc<RefCell<Vec<FolderRowData>>>,
     on_settings_changed: Rc<dyn Fn()>,
@@ -76,6 +80,7 @@ pub(super) fn add_folder_row(
     rules_dialog::add_rules_row(
         &row.action_row,
         RulesTarget {
+            ctx,
             folder_path: row.path.clone(),
             fallback_catchup_mode,
             rules: row.rules.clone(),

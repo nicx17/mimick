@@ -136,7 +136,7 @@ pub(super) fn open(
     };
     let ui = ui.clone();
     glib::MainContext::default().spawn_local(async move {
-        match scope::sections(&ui.ctx.api_client, &plan).await {
+        match scope::sections(&ui.ctx, &plan).await {
             Ok(months) => show(&ui, request.0, plan, months, keep),
             Err(err) => {
                 log::warn!("Timeline unavailable, loading page by page: {err}");

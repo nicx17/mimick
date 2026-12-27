@@ -160,20 +160,34 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
 }
 
 pub(super) fn reload(ui: Rc<LibraryWindowUi>) {
+    if ui.ctx.offline.is_offline() {
+        if ui.people.people.borrow().is_empty() {
+            ui.people.grid.set_visible(false);
+            super::offline_ui::show_offline_status(&ui.people.empty);
+        } else {
+            render(&ui);
+        }
+        return;
+    }
     glib::MainContext::default().spawn_local(async move {
         match ui.ctx.api_client.fetch_people(true).await {
             Ok(people) => {
                 *ui.people.people.borrow_mut() = people;
                 render(&ui);
             }
-            Err(err) => show_alert_dialog(
-                &ui,
-                &gettext("Could Not Load People"),
-                &fill(
-                    gettext("{err}\n\nYour API key needs the '{permission}' permission."),
-                    &[("err", &err.to_string()), ("permission", "person.read")],
-                ),
-            ),
+            Err(err) => {
+                if ui.people.people.borrow().is_empty() && ui.ctx.offline.is_offline() {
+                    ui.people.grid.set_visible(false);
+                    super::offline_ui::show_offline_status(&ui.people.empty);
+                } else {
+                    super::offline_ui::show_page_load_error(
+                        &ui,
+                        &gettext("Could Not Load People"),
+                        &err,
+                        Some("person.read"),
+                    );
+                }
+            }
         }
     });
 }

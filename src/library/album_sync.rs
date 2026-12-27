@@ -31,17 +31,7 @@ pub async fn execute_uploads(
     watch_path: PathBuf,
     entries: Vec<LocalEntry>,
 ) -> usize {
-    let folder_xmp = {
-        let cfg = ctx.config.read();
-        let global_xmp = cfg.data.upload_xmp_sidecars;
-        cfg.data
-            .watch_paths
-            .iter()
-            .find(|e| e.path() == watch_path.to_string_lossy())
-            .map(|e| e.rules().xmp_sidecar_enabled(global_xmp))
-            .unwrap_or(global_xmp)
-    };
-
+    let (folder_xmp, folder_rules) = folder_upload_settings(&ctx, &watch_path);
     let mut queued = 0;
     for entry in entries {
         let sidecar_path = if folder_xmp {
@@ -50,6 +40,13 @@ pub async fn execute_uploads(
         } else {
             None
         };
+        let upload_location = crate::upload_location::resolve_for_watch_file(
+            &ctx,
+            &entry.local.path,
+            &folder_rules,
+            false,
+        )
+        .await;
         let task = FileTask {
             path: entry.local.path.to_string_lossy().to_string(),
             watch_path: watch_path.to_string_lossy().to_string(),
@@ -59,12 +56,26 @@ pub async fn execute_uploads(
             reassociate_only: false,
             skip_album: false,
             sidecar_path,
+            upload_location,
         };
         if ctx.queue_manager.add_to_queue(task).await {
             queued += 1;
         }
     }
     queued
+}
+
+fn folder_upload_settings(ctx: &AppContext, watch_path: &Path) -> (bool, FolderRules) {
+    let cfg = ctx.config.read();
+    let global_xmp = cfg.data.upload_xmp_sidecars;
+    let rules = cfg
+        .data
+        .watch_paths
+        .iter()
+        .find(|e| e.path() == watch_path.to_string_lossy())
+        .map(crate::config::WatchPathEntry::rules)
+        .unwrap_or_default();
+    (rules.xmp_sidecar_enabled(global_xmp), rules)
 }
 
 pub async fn execute_downloads(

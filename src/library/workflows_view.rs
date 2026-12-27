@@ -139,12 +139,17 @@ fn show_error(ui: &LibraryWindowUi, err: &str) {
     let view = &ui.workflows;
     clear_rows(view);
     view.group.set_visible(true);
+    if ui.ctx.offline.is_offline() {
+        super::offline_ui::show_offline_status(&view.status);
+        return;
+    }
     view.status.set_visible(true);
     view.status.set_title(&gettext("Could Not Load Workflows"));
-    view.status.set_description(Some(&fill(
-        gettext("{err}\n\nYour API key needs the '{permission}' permission."),
-        &[("err", err), ("permission", "workflow.read")],
-    )));
+    view.status
+        .set_description(Some(&super::offline_ui::format_page_error(
+            err,
+            Some("workflow.read"),
+        )));
 }
 
 fn render(ui: &Rc<LibraryWindowUi>) {

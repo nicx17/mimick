@@ -43,6 +43,8 @@ mod bulk_rating;
 mod bulk_tags;
 pub mod explore_view;
 mod favorites;
+mod lifecycle;
+use self::lifecycle::{bootstrap_window, ensure_current_user_id};
 pub mod local_exif;
 pub mod local_source;
 pub mod masonry;
@@ -86,10 +88,12 @@ mod header_format;
 mod inbox;
 mod lightbox;
 mod map;
+pub(crate) use self::map::{GeoPoint, background_position, current_position, pick_location};
 mod memories;
 mod memories_view;
 mod nav_history;
 mod navigation;
+mod offline_ui;
 mod people_share_dialog;
 mod people_view;
 mod person_merge_dialog;
@@ -106,12 +110,9 @@ pub mod search_view;
 mod search_wiring;
 mod select_all;
 mod source_loading;
-use album_wiring::{
-    connect_albums_create, refresh_albums_view, refresh_search_tags, search_by_tag,
-};
+use album_wiring::{refresh_albums_view, refresh_search_tags, search_by_tag};
 use content_state::{
     build_loading_view, build_status_view, immich_checksum_to_hex, sync_content_state,
-    update_footer, update_transfer_ui,
 };
 use drop_target::{build_drop_overlay, connect_drop_target, setup_album_drop_target};
 use source_loading::{
@@ -324,6 +325,7 @@ fn connect_window_controls(ui: &Rc<LibraryWindowUi>) {
     connect_search_view(ui.clone());
     connect_lightweight_filters(ui.clone());
     connect_drop_target(ui.clone());
+    offline_ui::connect(ui);
 }
 
 /// Closing the library frees its memory; as the last window with background sync off, it
@@ -425,6 +427,7 @@ fn run_album_action(
 ) {
     match action {
         albums_view::AlbumAction::TogglePin => album_edit::toggle_pin(ui, &album),
+        albums_view::AlbumAction::ToggleOffline => offline_ui::toggle_album_offline(ui, album),
         albums_view::AlbumAction::Share => album_share_dialog::present(ui.clone(), album),
         albums_view::AlbumAction::Rename => album_edit::rename(ui, &album),
         albums_view::AlbumAction::EditDescription => album_edit::edit_description(ui, &album),
@@ -438,114 +441,5 @@ fn run_album_action(
             shared_link_dialog::LinkDialogMode::Create(SharedLinkTarget::Album(album.id)),
             Rc::new(|| {}),
         ),
-    }
-}
-
-/// Bootstrap initial data loading and background tasks for the library window.
-fn bootstrap_window(ui: Rc<LibraryWindowUi>) {
-    load_albums(ui.clone());
-    load_status(ui.clone());
-    features::load(&ui);
-    fetch_current_user(ui.clone());
-    connect_albums_create(ui.clone());
-    account::connect(&ui);
-    admin::connect(&ui);
-    let timers = vec![
-        spawn_server_ping_loop(ui.clone()),
-        spawn_transfer_poll_loop(ui.clone()),
-        inbox::connect(&ui),
-    ];
-    stop_timers_on_close(&ui.window, timers);
-    navigation::restore(&ui);
-}
-
-/// Wire the lightweight filter entries embedded in Albums and Explore views.
-fn stop_timers_on_close(window: &libadwaita::ApplicationWindow, timers: Vec<glib::SourceId>) {
-    let timers = RefCell::new(timers);
-    window.connect_close_request(move |_| {
-        for timer in timers.borrow_mut().drain(..) {
-            timer.remove();
-        }
-        glib::Propagation::Proceed
-    });
-}
-
-fn spawn_server_ping_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
-    let weak = Rc::downgrade(&ui);
-    glib::timeout_add_seconds_local(5, move || {
-        let Some(ui_for_tick) = weak.upgrade() else {
-            return glib::ControlFlow::Break;
-        };
-        glib::MainContext::default().spawn_local(async move {
-            let _ = ui_for_tick.ctx.api_client.check_connection().await;
-            let route = ui_for_tick.ctx.api_client.active_route_label().await;
-
-            // If we are online but missing stats (e.g. from an initial network failure), re-fetch them.
-            if route.is_some() {
-                let missing_stats = {
-                    let state = ui_for_tick.ctx.library_state.lock();
-                    state.status.stats.is_none() || state.status.about.is_none()
-                };
-                if missing_stats {
-                    let api = &ui_for_tick.ctx.api_client;
-                    let (stats, about) =
-                        tokio::join!(api.fetch_server_stats(), api.fetch_server_about());
-                    let (stats, about) = (stats.ok(), about.ok());
-                    if stats.is_some() || about.is_some() {
-                        let mut state = ui_for_tick.ctx.library_state.lock();
-                        state.set_status(stats, about);
-                    }
-                }
-            }
-
-            update_footer(&ui_for_tick, route);
-        });
-        glib::ControlFlow::Continue
-    })
-}
-
-/// Start a quick periodic polling loop updating the transfer progress bar UI.
-fn spawn_transfer_poll_loop(ui: Rc<LibraryWindowUi>) -> glib::SourceId {
-    let weak = Rc::downgrade(&ui);
-    glib::timeout_add_local(std::time::Duration::from_millis(250), move || {
-        let Some(ui) = weak.upgrade() else {
-            return glib::ControlFlow::Break;
-        };
-        let completed_batches = ui.ctx.state.lock().completed_upload_batches;
-        if completed_batches != ui.interaction.last_seen_upload_batch.get() {
-            ui.interaction.last_seen_upload_batch.set(completed_batches);
-            refresh_library_after_mutation(ui.clone(), true);
-        }
-        update_transfer_ui(&ui);
-        glib::ControlFlow::Continue
-    })
-}
-
-/// Fetch current logged-in API user ID and store it in app context.
-fn fetch_current_user(ui: Rc<LibraryWindowUi>) {
-    glib::MainContext::default().spawn_local(async move {
-        if let Ok(account) = ui.ctx.api_client.fetch_account().await {
-            *ui.ctx.current_user_id.lock() = Some(account.id);
-            admin::set_enabled(&ui, account.is_admin);
-        } else {
-            ensure_current_user_id(&ui.ctx).await;
-        }
-    });
-}
-
-/// The API key's user id, fetched and cached on first use.
-async fn ensure_current_user_id(ctx: &AppContext) -> Option<String> {
-    if let Some(id) = ctx.current_user_id.lock().clone() {
-        return Some(id);
-    }
-    match ctx.api_client.fetch_current_user_id().await {
-        Ok(id) => {
-            *ctx.current_user_id.lock() = Some(id.clone());
-            Some(id)
-        }
-        Err(err) => {
-            log::warn!("Could not fetch current user id: {}", err);
-            None
-        }
     }
 }

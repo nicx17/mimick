@@ -134,14 +134,18 @@ pub(super) fn update_footer(ui: &LibraryWindowUi, route: Option<String>) {
             .unwrap_or_else(|| gettext("Version unavailable"));
         (stats, about)
     };
-    let route_subtitle = route
-        .as_deref()
-        .map(|route| match route {
-            "LAN" => gettext("Connected through LAN"),
-            "WAN" => gettext("Connected through WAN"),
-            _ => gettext("Connected through configured server"),
-        })
-        .unwrap_or_else(|| gettext("Offline"));
+    let route_subtitle = if ui.ctx.offline.is_manual_offline() {
+        gettext("Offline Mode")
+    } else {
+        route
+            .as_deref()
+            .map(|route| match route {
+                "LAN" => gettext("Connected through LAN"),
+                "WAN" => gettext("Connected through WAN"),
+                _ => gettext("Connected through configured server"),
+            })
+            .unwrap_or_else(|| gettext("Offline"))
+    };
     ui.sidebar.connection_row.set_subtitle(&route_subtitle);
     ui.sidebar
         .server_row

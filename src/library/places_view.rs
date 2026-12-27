@@ -13,7 +13,6 @@ use crate::app_context::AppContext;
 use crate::i18n::{fill, plural_n};
 
 use super::LibraryWindowUi;
-use super::context_menu::show_alert_dialog;
 use super::explore_view::explore_tile;
 use super::state::LibrarySource;
 
@@ -201,13 +200,28 @@ pub(super) fn show(ui: &Rc<LibraryWindowUi>) {
 }
 
 fn reload(ui: Rc<LibraryWindowUi>) {
+    if ui.ctx.offline.is_offline() {
+        if ui.places.places.borrow().is_empty() {
+            ui.places.grid.set_visible(false);
+            ui.places.list.set_visible(false);
+            super::offline_ui::show_offline_status(&ui.places.empty);
+        } else {
+            render(&ui);
+        }
+        return;
+    }
     glib::MainContext::default().spawn_local(async move {
         match ui.ctx.api_client.fetch_all_places().await {
             Ok(places) => {
                 *ui.places.places.borrow_mut() = places;
                 render(&ui);
             }
-            Err(err) => show_alert_dialog(&ui, &gettext("Could Not Load Places"), &err),
+            Err(err) => super::offline_ui::show_page_load_error(
+                &ui,
+                &gettext("Could Not Load Places"),
+                &err,
+                None,
+            ),
         }
     });
 }

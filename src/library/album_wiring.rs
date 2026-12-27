@@ -72,7 +72,7 @@ pub(super) fn refresh_albums_view(ui: Rc<LibraryWindowUi>) {
     glib::MainContext::default().spawn_local(async move {
         // Albums are split into yours and shared-with-you by owner, so the id must be known.
         ensure_current_user_id(&ui.ctx).await;
-        match ui.ctx.api_client.fetch_library_albums().await {
+        match super::source_loading::fetch_or_cached_albums(&ui.ctx).await {
             Ok(albums) => {
                 let on_click = album_click_handler(ui.clone());
                 super::albums_view::set_pin_supported(
@@ -80,7 +80,9 @@ pub(super) fn refresh_albums_view(ui: Rc<LibraryWindowUi>) {
                     super::album_edit::is_immich_v4(&ui),
                 );
                 populate_albums(&ui.albums, ui.ctx.clone(), albums, on_click);
-                super::albums_view::refresh_stats(&ui.albums, ui.ctx.clone());
+                if !ui.ctx.offline.is_offline() {
+                    super::albums_view::refresh_stats(&ui.albums, ui.ctx.clone());
+                }
                 if on_albums_page(&ui) {
                     ui.content_stack.set_visible_child_name("albums");
                 }
