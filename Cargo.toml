@@ -5,8 +5,7 @@ edition = "2024"
 license = "GPL-3.0-or-later"
 
 [dependencies]
-# Pinned to the 0.13 series (zbus 5) to keep the xdg-dbus-proxy < 0.1.6 handshake workaround (#350).
-ashpd = { version = "0.13.13", features = [
+ashpd = { version = "0.14.3", features = [
     "background",
     "gtk4",
     "location",
@@ -18,7 +17,7 @@ gdk4 = "0.11"
 gettext-rs = { version = "0.9.0", features = ["gettext-system"] }
 glib = { version = "0.22.7", features = ["v2_68"] }
 gtk = { version = "0.11.2", package = "gtk4", features = ["v4_24"] }
-ksni = "0.3.4"
+ksni = "0.4.0"
 libadwaita = { version = "0.9.1", features = ["v1_10"] }
 shumate = { version = "0.8.1", package = "libshumate", features = [
     "v1_7",
@@ -32,8 +31,7 @@ url = "2.5.8"
 notify = "9.0.0"
 num_cpus = "1.17.0"
 phf = { version = "0.14.0", features = ["macros"] }
-# Pinned to 0.6.x (zbus 5) to keep the xdg-dbus-proxy < 0.1.6 handshake workaround (#350).
-oo7 = { version = "0.6.0", default-features = false, features = [
+oo7 = { version = "0.7.3", default-features = false, features = [
     "tokio",
     "native_crypto",
 ] }

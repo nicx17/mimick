@@ -189,7 +189,7 @@ fn status_item(summary: &str) -> MenuItem<MimickTray> {
 fn library_item() -> MenuItem<MimickTray> {
     StandardItem {
         label: gettext("Library"),
-        activate: Box::new(|tray: &mut MimickTray| {
+        activate: Box::new(|tray: &mut MimickTray, _| {
             let _ = tray.library_tx.send(true);
         }),
         ..Default::default()
@@ -200,7 +200,7 @@ fn library_item() -> MenuItem<MimickTray> {
 fn settings_item() -> MenuItem<MimickTray> {
     StandardItem {
         label: gettext("Settings"),
-        activate: Box::new(|tray: &mut MimickTray| {
+        activate: Box::new(|tray: &mut MimickTray, _| {
             let _ = tray.settings_tx.send(true);
         }),
         ..Default::default()
@@ -215,7 +215,7 @@ fn pause_item(paused: bool) -> MenuItem<MimickTray> {
         } else {
             gettext("Pause Sync")
         },
-        activate: Box::new(|tray: &mut MimickTray| {
+        activate: Box::new(|tray: &mut MimickTray, _| {
             let _ = tray.pause_tx.send(true);
         }),
         ..Default::default()
@@ -226,7 +226,7 @@ fn pause_item(paused: bool) -> MenuItem<MimickTray> {
 fn sync_now_item() -> MenuItem<MimickTray> {
     StandardItem {
         label: gettext("Sync Now"),
-        activate: Box::new(|tray: &mut MimickTray| {
+        activate: Box::new(|tray: &mut MimickTray, _| {
             let _ = tray.sync_now_tx.send(true);
         }),
         ..Default::default()
@@ -237,7 +237,7 @@ fn sync_now_item() -> MenuItem<MimickTray> {
 fn quit_item() -> MenuItem<MimickTray> {
     StandardItem {
         label: gettext("Quit"),
-        activate: Box::new(|tray: &mut MimickTray| {
+        activate: Box::new(|tray: &mut MimickTray, _| {
             let _ = tray.quit_tx.send(true);
         }),
         ..Default::default()
