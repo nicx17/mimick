@@ -13,6 +13,7 @@ use crate::app_context::AppContext;
 use crate::i18n::{fill, plural_n};
 
 use super::LibraryWindowUi;
+use super::album_picker::asset_cover_sized;
 use super::explore_view::explore_tile;
 use super::state::LibrarySource;
 
@@ -296,20 +297,7 @@ fn place_list_row(
     place: &PlaceItem,
     on_click: PlaceClick,
 ) -> gtk::ListBoxRow {
-    let picture = gtk::Picture::builder()
-        .content_fit(gtk::ContentFit::Cover)
-        .can_shrink(true)
-        .width_request(LIST_THUMB_SIZE)
-        .height_request(LIST_THUMB_SIZE)
-        .build();
-    let frame = gtk::Frame::builder()
-        .width_request(LIST_THUMB_SIZE)
-        .height_request(LIST_THUMB_SIZE)
-        .overflow(gtk::Overflow::Hidden)
-        .valign(gtk::Align::Center)
-        .child(&picture)
-        .build();
-    super::thumbnail_loader::load_into_picture(ctx, place.asset_id.clone(), picture, false);
+    let thumb = asset_cover_sized(&ctx, place.asset_id.clone(), LIST_THUMB_SIZE);
     let label = gtk::Label::builder()
         .label(&place.city)
         .xalign(0.0)
@@ -324,7 +312,7 @@ fn place_list_row(
         .margin_start(8)
         .margin_end(8)
         .build();
-    inner.append(&frame);
+    inner.append(&thumb);
     inner.append(&label);
     inner.append(&gtk::Image::from_icon_name("go-next-symbolic"));
     let row = gtk::ListBoxRow::builder()

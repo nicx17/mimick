@@ -13,7 +13,7 @@ use super::{AlbumAction, AlbumShare, list};
 
 const ACTION_ICONS: [(AlbumAction, &str); 9] = [
     (AlbumAction::TogglePin, "mimick-pin-symbolic"),
-    (AlbumAction::ToggleOffline, "folder-download-symbolic"),
+    (AlbumAction::ToggleOffline, "mimick-offline-symbolic"),
     (AlbumAction::Share, "mimick-share-symbolic"),
     (AlbumAction::CreateLink, "insert-link-symbolic"),
     (AlbumAction::Rename, "document-edit-symbolic"),

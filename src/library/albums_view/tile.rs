@@ -60,20 +60,20 @@ fn pin_badge() -> gtk::Image {
         .margin_top(6)
         .margin_end(6)
         .tooltip_text(gettext("Pinned"))
-        .css_classes(["osd", "circular", "mimick-pin-badge"])
+        .css_classes(["osd", "mimick-pin-badge"])
         .build()
 }
 
 fn offline_badge(tooltip: &str) -> gtk::Image {
     gtk::Image::builder()
-        .icon_name("folder-download-symbolic")
+        .icon_name("mimick-offline-symbolic")
         .pixel_size(14)
         .halign(gtk::Align::Start)
         .valign(gtk::Align::End)
         .margin_bottom(6)
         .margin_start(6)
         .tooltip_text(tooltip)
-        .css_classes(["osd", "circular", "mimick-pin-badge"])
+        .css_classes(["osd", "mimick-pin-badge"])
         .build()
 }
 

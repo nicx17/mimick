@@ -293,28 +293,45 @@ fn render_albums(parts: &AlbumsViewParts) {
     render_state(&RenderState::from_parts(parts));
 }
 
+fn is_showing_shared(state: &RenderState) -> bool {
+    state.shared_only.get() || state.controls.filter.get() == AlbumsFilter::Shared
+}
+
+fn filter_projected_albums<'a>(
+    shared_only: bool,
+    filter: AlbumsFilter,
+    recent: &mut Vec<&'a LibraryAlbum>,
+    owned: &mut Vec<&'a LibraryAlbum>,
+    shared: &mut Vec<&'a LibraryAlbum>,
+) {
+    if shared_only || filter == AlbumsFilter::Shared {
+        recent.clear();
+        *owned = shared_by_you(std::mem::take(owned));
+        return;
+    }
+    match filter {
+        AlbumsFilter::All => {}
+        AlbumsFilter::Owned => {
+            recent.clear();
+            shared.clear();
+        }
+        AlbumsFilter::Shared => {}
+    }
+}
+
 fn apply_album_filter<'a>(
     state: &RenderState,
     recent: &mut Vec<&'a LibraryAlbum>,
     owned: &mut Vec<&'a LibraryAlbum>,
     shared: &mut Vec<&'a LibraryAlbum>,
 ) {
-    if state.shared_only.get() {
-        recent.clear();
-        *owned = shared_by_you(std::mem::take(owned));
-        return;
-    }
-    match state.controls.filter.get() {
-        AlbumsFilter::All => {}
-        AlbumsFilter::Owned => {
-            recent.clear();
-            shared.clear();
-        }
-        AlbumsFilter::Shared => {
-            recent.clear();
-            owned.clear();
-        }
-    }
+    filter_projected_albums(
+        state.shared_only.get(),
+        state.controls.filter.get(),
+        recent,
+        owned,
+        shared,
+    );
 }
 
 fn render_state(state: &RenderState) {
@@ -364,6 +381,9 @@ fn render_projected_albums(
     menu_for: &dyn Fn(&LibraryAlbum) -> Option<TileMenu>,
 ) {
     let (sort, asc) = (state.sort_mode.get(), state.controls.ascending.get());
+    let showing_shared = is_showing_shared(state);
+    let user_unknown_empty = current_user.is_empty()
+        && (showing_shared || state.controls.filter.get() == AlbumsFilter::Owned);
     if state.controls.grouped.get() {
         let mut combined = owned;
         combined.extend(shared);
@@ -371,11 +391,11 @@ fn render_projected_albums(
         render_year_groups(state, &combined, ctx, current_user, on_click, menu_for);
         show_empty_state(
             state,
-            state.shared_only.get() && combined.is_empty(),
+            (showing_shared && combined.is_empty()) || user_unknown_empty,
             current_user.is_empty(),
         );
     } else {
-        let nothing_shared = state.shared_only.get() && owned.is_empty() && shared.is_empty();
+        let nothing_shared = showing_shared && owned.is_empty() && shared.is_empty();
         render_sections(
             state,
             (&recent, &owned, &shared),
@@ -384,7 +404,11 @@ fn render_projected_albums(
             on_click,
             menu_for,
         );
-        show_empty_state(state, nothing_shared, current_user.is_empty());
+        show_empty_state(
+            state,
+            nothing_shared || user_unknown_empty,
+            current_user.is_empty(),
+        );
     }
 }
 
@@ -396,7 +420,7 @@ fn render_sections(
     on_click: &AlbumClick,
     menu_for: &dyn Fn(&LibraryAlbum) -> Option<TileMenu>,
 ) {
-    let owned_title = if state.shared_only.get() {
+    let owned_title = if is_showing_shared(state) {
         gettext("Shared by you")
     } else {
         gettext("Your albums")
