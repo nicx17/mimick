@@ -61,9 +61,12 @@ impl ImmichApiClient {
     pub async fn search_photon(
         &self,
         query: &str,
-        lang: &str,
+        lang: Option<&str>,
         bias: Option<SearchBias>,
     ) -> Result<PhotonReply, String> {
+        if self.is_manual_offline() {
+            return Err("Offline Mode is enabled".to_string());
+        }
         let resp = self
             .client
             .get(photon_url(query, lang, bias))
@@ -87,12 +90,14 @@ impl ImmichApiClient {
     }
 }
 
-fn photon_url(query: &str, lang: &str, bias: Option<SearchBias>) -> String {
+fn photon_url(query: &str, lang: Option<&str>, bias: Option<SearchBias>) -> String {
     let mut params = url::form_urlencoded::Serializer::new(String::new());
     params
         .append_pair("q", query)
-        .append_pair("limit", PHOTON_LIMIT)
-        .append_pair("lang", lang);
+        .append_pair("limit", PHOTON_LIMIT);
+    if let Some(lang) = lang {
+        params.append_pair("lang", lang);
+    }
     if let Some(bias) = bias {
         params
             .append_pair("lat", &format!("{:.4}", bias.lat))
@@ -149,14 +154,18 @@ mod tests {
             zoom: 11,
         };
         assert_eq!(
-            photon_url("rua augusta & co", "en", Some(bias)),
+            photon_url("rua augusta & co", Some("en"), Some(bias)),
             format!(
                 "{PHOTON_URL}?q=rua+augusta+%26+co&limit=8&lang=en&lat=38.7223&lon=-9.1393&zoom=11"
             )
         );
         assert_eq!(
-            photon_url("berlin", "de", None),
+            photon_url("berlin", Some("de"), None),
             format!("{PHOTON_URL}?q=berlin&limit=8&lang=de")
+        );
+        assert_eq!(
+            photon_url("tokyo", None, None),
+            format!("{PHOTON_URL}?q=tokyo&limit=8")
         );
     }
 }

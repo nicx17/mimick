@@ -150,11 +150,14 @@ fn style_menu() -> gio::Menu {
     menu.append_section(None, &style_items(&[MapStyle::Immich]));
     let palettes = style_items(&MapStyle::PALETTES);
     palettes.append_submenu(
-        Some(&gettext("More Styles")),
+        Some(&gettext("Classic & Lookalikes")),
         &style_items(&MapStyle::LOOKALIKES),
     );
-    menu.append_section(None, &palettes);
-    menu.append_section(None, &style_items(&MapStyle::TILE_MAPS));
+    menu.append_section(Some(&gettext("Vector Themes")), &palettes);
+    menu.append_section(
+        Some(&gettext("Satellite & Terrain")),
+        &style_items(&MapStyle::TILE_MAPS),
+    );
     menu.append_section(Some(&gettext("Appearance")), &appearance_items());
     menu
 }
@@ -204,7 +207,8 @@ pub fn connect(ui: &Rc<LibraryWindowUi>) {
     connect_keys(ui);
 }
 
-/// Plus and minus zoom, brackets rotate, N points north, and Ctrl+L finds you, while a map shows.
+/// Plus and minus zoom, brackets rotate, N points north, and Ctrl+L finds you, while a map shows
+/// and no text entry holds keyboard focus.
 fn connect_keys(ui: &Rc<LibraryWindowUi>) {
     let keys = gtk::EventControllerKey::new();
     let weak = Rc::downgrade(ui);
@@ -212,6 +216,7 @@ fn connect_keys(ui: &Rc<LibraryWindowUi>) {
         let handled = weak.upgrade().is_some_and(|ui| {
             ui.map.root.is_mapped()
                 && crate::library::controls::no_dialog_open(&ui)
+                && !text_input_focused(&ui.window)
                 && map_key(&ui, keyval, mods)
         });
         if handled {
@@ -221,6 +226,15 @@ fn connect_keys(ui: &Rc<LibraryWindowUi>) {
         }
     });
     ui.window.add_controller(keys);
+}
+
+fn text_input_focused(window: &impl IsA<gtk::Window>) -> bool {
+    let Some(focus) = gtk::prelude::GtkWindowExt::focus(window) else {
+        return false;
+    };
+    focus.is::<gtk::Text>()
+        || focus.is::<gtk::Editable>()
+        || focus.ancestor(gtk::Editable::static_type()).is_some()
 }
 
 fn map_key(ui: &Rc<LibraryWindowUi>, keyval: gtk::gdk::Key, mods: gtk::gdk::ModifierType) -> bool {

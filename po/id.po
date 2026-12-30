@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 14:23+0530\n"
+"POT-Creation-Date: 2026-12-30 16:34+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Indonesian\n"
@@ -17,19 +17,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/about.rs:49
+#: src/about.rs:51
 msgid "Documentation"
 msgstr "Dokumentasi"
 
-#: src/about.rs:51
+#: src/about.rs:53
 msgid "Attribution"
 msgstr "Atribusi"
 
-#: src/about.rs:53
+#: src/about.rs:55
 msgid "Special Thanks"
 msgstr "Terima Kasih Khusus"
 
-#: src/about.rs:56
+#: src/about.rs:58
 msgid "Built With"
 msgstr "Dibangun Dengan"
 
@@ -63,24 +63,16 @@ msgstr "Tidak ada koneksi aktif"
 
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid ""
-"The server responded with HTTP {status}. Check the server logs and retry "
-"after confirming the current configuration."
-msgstr ""
-"Server merespons dengan HTTP {status}. Periksa log server dan coba lagi "
-"setelah mengonfirmasi konfigurasi saat ini."
+msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
+msgstr "Server merespons dengan HTTP {status}. Periksa log server dan coba lagi setelah mengonfirmasi konfigurasi saat ini."
 
 #: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich menolak kunci API"
 
 #: src/api_client/errors.rs:50
-msgid ""
-"Update the API key in Settings and confirm it still has the required Asset "
-"and Album permissions (see README for the full list)."
-msgstr ""
-"Perbarui kunci API di Pengaturan dan pastikan masih memiliki izin Aset dan "
-"Album yang diperlukan (lihat README untuk daftar lengkap)."
+msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
+msgstr "Perbarui kunci API di Pengaturan dan pastikan masih memiliki izin Aset dan Album yang diperlukan (lihat README untuk daftar lengkap)."
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -95,36 +87,24 @@ msgid "Immich rejected a file as too large"
 msgstr "Immich menolak berkas karena terlalu besar"
 
 #: src/api_client/errors.rs:66
-msgid ""
-"Reduce the file size, raise the server upload limit, or skip oversized files "
-"with folder rules."
-msgstr ""
-"Kurangi ukuran berkas, naikkan batas unggah server, atau lewati berkas yang "
-"terlalu besar dengan aturan folder."
+msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
+msgstr "Kurangi ukuran berkas, naikkan batas unggah server, atau lewati berkas yang terlalu besar dengan aturan folder."
 
 #: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich membatasi laju permintaan"
 
 #: src/api_client/errors.rs:72
-msgid ""
-"Wait a moment and retry. If this happens often, lower upload concurrency or "
-"check reverse proxy limits."
-msgstr ""
-"Tunggu sebentar dan coba lagi. Jika ini sering terjadi, turunkan konkurensi "
-"unggahan atau periksa batas proksi terbalik."
+msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
+msgstr "Tunggu sebentar dan coba lagi. Jika ini sering terjadi, turunkan konkurensi unggahan atau periksa batas proksi terbalik."
 
 #: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich tidak tersedia untuk sementara"
 
 #: src/api_client/errors.rs:78
-msgid ""
-"Wait a moment and retry. If it keeps happening, inspect the server and "
-"reverse proxy logs."
-msgstr ""
-"Tunggu sebentar dan coba lagi. Jika ini terus terjadi, periksa log server "
-"dan proksi terbalik."
+msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
+msgstr "Tunggu sebentar dan coba lagi. Jika ini terus terjadi, periksa log server dan proksi terbalik."
 
 #: src/api_client/errors.rs:94
 msgid "the upload"
@@ -137,7 +117,7 @@ msgstr "Immich tidak dapat menerima {subject}"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:362
+#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:373
 msgid "Unnamed"
 msgstr "Tanpa nama"
 
@@ -191,19 +171,12 @@ msgid "Check network quality and server responsiveness, then retry."
 msgstr "Periksa kualitas jaringan dan responsivitas server, lalu coba lagi."
 
 #: src/api_client/errors.rs:135
-msgid ""
-"Check the configured URLs, your network connection, and whether the server "
-"is online."
-msgstr ""
-"Periksa URL yang dikonfigurasi, koneksi jaringan Anda, dan apakah server "
-"sedang daring."
+msgid "Check the configured URLs, your network connection, and whether the server is online."
+msgstr "Periksa URL yang dikonfigurasi, koneksi jaringan Anda, dan apakah server sedang daring."
 
 #: src/api_client/errors.rs:143
-msgid ""
-"Retry the request after checking network connectivity and server health."
-msgstr ""
-"Coba lagi permintaan setelah memeriksa konektivitas jaringan dan kesehatan "
-"server."
+msgid "Retry the request after checking network connectivity and server health."
+msgstr "Coba lagi permintaan setelah memeriksa konektivitas jaringan dan kesehatan server."
 
 #: src/api_client/errors.rs:153
 msgid "The upload request failed before completion"
@@ -251,8 +224,7 @@ msgstr "Permintaan versi server gagal sebelum selesai"
 
 #: src/api_client/search.rs:339
 msgid "Immich can't count by file name or deleted photos"
-msgstr ""
-"Immich tidak dapat menghitung berdasarkan nama berkas atau foto yang dihapus"
+msgstr "Immich tidak dapat menghitung berdasarkan nama berkas atau foto yang dihapus"
 
 #: src/api_client/tags.rs:81
 #, rust-format
@@ -277,66 +249,40 @@ msgid "Mimick could not read a queued file"
 msgstr "Mimick tidak dapat membaca berkas dalam antrean"
 
 #: src/api_client/upload.rs:308
-msgid ""
-"Check that the watched folder still exists and that the file was not moved "
-"or deleted before upload."
-msgstr ""
-"Pastikan folder yang dipantau masih ada dan berkas tidak dipindahkan atau "
-"dihapus sebelum diunggah."
+msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
+msgstr "Pastikan folder yang dipantau masih ada dan berkas tidak dipindahkan atau dihapus sebelum diunggah."
 
 #: src/api_client/upload.rs:310
-msgid ""
-"Verify folder permissions and make sure the file is still accessible to the "
-"app."
-msgstr ""
-"Verifikasi izin folder dan pastikan berkas masih dapat diakses oleh aplikasi."
+msgid "Verify folder permissions and make sure the file is still accessible to the app."
+msgstr "Verifikasi izin folder dan pastikan berkas masih dapat diakses oleh aplikasi."
 
 #: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick tidak dapat membuka berkas dalam antrean"
 
 #: src/api_client/upload.rs:326
-msgid ""
-"The file may be locked, deleted, or outside the app's allowed folder access."
-msgstr ""
-"Berkas mungkin terkunci, dihapus, atau berada di luar akses folder yang "
-"diizinkan untuk aplikasi."
+msgid "The file may be locked, deleted, or outside the app's allowed folder access."
+msgstr "Berkas mungkin terkunci, dihapus, atau berada di luar akses folder yang diizinkan untuk aplikasi."
 
 #: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "Tidak ada koneksi server aktif"
 
 #: src/api_client/upload.rs:341
-msgid ""
-"Test the server connection in Settings and confirm at least one Immich URL "
-"is reachable."
-msgstr ""
-"Uji koneksi server di Pengaturan dan pastikan setidaknya satu URL Immich "
-"dapat dijangkau."
+msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
+msgstr "Uji koneksi server di Pengaturan dan pastikan setidaknya satu URL Immich dapat dijangkau."
 
 #: src/api_client/upload.rs:445
-msgid ""
-"Reduce the file size, raise the server's upload limits, or use a folder rule "
-"to skip oversized files."
-msgstr ""
-"Kurangi ukuran berkas, tingkatkan batas unggah server, atau gunakan aturan "
-"folder untuk melewati berkas yang terlalu besar."
+msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
+msgstr "Kurangi ukuran berkas, tingkatkan batas unggah server, atau gunakan aturan folder untuk melewati berkas yang terlalu besar."
 
 #: src/api_client/upload.rs:464
-msgid ""
-"Wait a moment and retry. If it keeps happening, check the server logs and "
-"reverse proxy."
-msgstr ""
-"Tunggu sebentar dan coba lagi. Jika ini terus terjadi, periksa log server "
-"dan proksi terbalik."
+msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
+msgstr "Tunggu sebentar dan coba lagi. Jika ini terus terjadi, periksa log server dan proksi terbalik."
 
 #: src/autostart.rs:50
-msgid ""
-"Reason for requesting background access: Mimick must run in the background "
-"to automatically sync media to Immich."
-msgstr ""
-"Alasan meminta akses latar belakang: Mimick harus berjalan di latar belakang "
-"untuk menyinkronkan media secara otomatis ke Immich."
+msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
+msgstr "Alasan meminta akses latar belakang: Mimick harus berjalan di latar belakang untuk menyinkronkan media secara otomatis ke Immich."
 
 #: src/autostart.rs:58
 #, rust-format
@@ -436,8 +382,7 @@ msgstr "Detail server tidak tersedia"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' "
-"permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
 "\n"
 "{err}"
 msgstr ""
@@ -472,9 +417,7 @@ msgstr "Batal"
 
 #: src/library/account/avatar_crop.rs:130
 msgid "Picture to crop; drag or use the arrow keys to move it"
-msgstr ""
-"Gambar yang akan dipotong; seret atau gunakan tombol panah untuk "
-"memindahkannya"
+msgstr "Gambar yang akan dipotong; seret atau gunakan tombol panah untuk memindahkannya"
 
 #: src/library/account/avatar_crop.rs:407 src/library/bulk_date.rs:274
 msgid "Set"
@@ -493,12 +436,8 @@ msgid "Signed-in Devices"
 msgstr "Perangkat yang Masuk"
 
 #: src/library/account/devices.rs:22
-msgid ""
-"Browsers and apps signed in to your account. Mimick uses an API key, so it "
-"isn't listed."
-msgstr ""
-"Peramban dan aplikasi yang masuk ke akun Anda. Mimick menggunakan kunci API, "
-"sehingga tidak tercantum di sini."
+msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
+msgstr "Peramban dan aplikasi yang masuk ke akun Anda. Mimick menggunakan kunci API, sehingga tidak tercantum di sini."
 
 #: src/library/account/devices.rs:28
 msgid "Devices"
@@ -660,12 +599,8 @@ msgid "Get a new secret for this key?"
 msgstr "Dapatkan rahasia baru untuk kunci ini?"
 
 #: src/library/account/keys.rs:269
-msgid ""
-"Mimick saves the new secret and keeps working. Anything else using this key "
-"stops working until you give it the new secret."
-msgstr ""
-"Mimick menyimpan rahasia baru dan terus bekerja. Hal lain yang menggunakan "
-"kunci ini akan berhenti bekerja hingga Anda memberinya rahasia baru."
+msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
+msgstr "Mimick menyimpan rahasia baru dan terus bekerja. Hal lain yang menggunakan kunci ini akan berhenti bekerja hingga Anda memberinya rahasia baru."
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -687,13 +622,11 @@ msgstr "Salin Rahasia Baru Anda"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
-"it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
-"Mimick menggunakannya sekarang tetapi tidak dapat menyimpannya ({err}). "
-"Tempelkan di Pengaturan agar tetap tersimpan:\n"
+"Mimick menggunakannya sekarang tetapi tidak dapat menyimpannya ({err}). Tempelkan di Pengaturan agar tetap tersimpan:\n"
 "\n"
 "{secret}"
 
@@ -713,9 +646,7 @@ msgstr "Hapus kunci ini?"
 
 #: src/library/account/keys.rs:336
 msgid "Anything signing in with it stops working. This can't be undone."
-msgstr ""
-"Apa pun yang masuk dengannya akan berhenti bekerja. Ini tidak dapat "
-"dibatalkan."
+msgstr "Apa pun yang masuk dengannya akan berhenti bekerja. Ini tidak dapat dibatalkan."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
@@ -862,7 +793,7 @@ msgstr "Profil"
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
 #: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:517
+#: src/library/map/location_dialog.rs:67 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
@@ -914,9 +845,7 @@ msgstr "Tidak dapat memuat akun Anda: {err}"
 
 #: src/library/account/profile.rs:195
 msgid "To use one of your photos, choose Set as Profile Picture in its menu."
-msgstr ""
-"Untuk menggunakan salah satu foto Anda, pilih Atur sebagai Foto Profil pada "
-"menunya."
+msgstr "Untuk menggunakan salah satu foto Anda, pilih Atur sebagai Foto Profil pada menunya."
 
 #: src/library/account/profile.rs:206
 msgid "Images"
@@ -982,20 +911,12 @@ msgid "Not Your Photos"
 msgstr "Bukan Foto Anda"
 
 #: src/library/actions.rs:345
-msgid ""
-"Only the owner can change where a photo was taken, and the selected photos "
-"belong to other people."
-msgstr ""
-"Hanya pemilik yang dapat mengubah tempat foto diambil, dan foto yang dipilih "
-"milik orang lain."
+msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
+msgstr "Hanya pemilik yang dapat mengubah tempat foto diambil, dan foto yang dipilih milik orang lain."
 
 #: src/library/actions.rs:368
-msgid ""
-"Only the owner can change when a photo was taken, and the selected photos "
-"belong to other people."
-msgstr ""
-"Hanya pemilik yang dapat mengubah waktu foto diambil, dan foto yang dipilih "
-"milik orang lain."
+msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
+msgstr "Hanya pemilik yang dapat mengubah waktu foto diambil, dan foto yang dipilih milik orang lain."
 
 #: src/library/actions/trash.rs:60
 #, rust-format
@@ -1129,7 +1050,7 @@ msgstr "Total Pustaka"
 
 #: src/library/admin/overview.rs:194 src/library/content_state.rs:119
 #: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
-#: src/library/header_format.rs:177 src/library/map/markers.rs:125
+#: src/library/header_format.rs:177 src/library/map/markers.rs:173
 #: src/library/memories.rs:109 src/library/memories_view.rs:232
 #: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
 #, rust-format
@@ -1209,10 +1130,8 @@ msgstr "Tertunda"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid ""
-"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-msgstr ""
-"Aktif {active} · Menunggu {waiting} · Gagal {failed} · Tertunda {delayed}"
+msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr "Aktif {active} · Menunggu {waiting} · Gagal {failed} · Tertunda {delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
@@ -1356,9 +1275,7 @@ msgstr "Jalankan semua tugas {name}?"
 
 #: src/library/admin/queues.rs:281
 msgid "This re-processes every item in this queue and may take a long time."
-msgstr ""
-"Ini memproses ulang setiap item di antrean ini dan mungkin memakan waktu "
-"lama."
+msgstr "Ini memproses ulang setiap item di antrean ini dan mungkin memakan waktu lama."
 
 #: src/library/admin/queues.rs:282 src/library/admin/queues.rs:346
 msgid "Run"
@@ -1500,11 +1417,8 @@ msgid "Leave “{album_name}”?"
 msgstr "Tinggalkan “{album_name}”?"
 
 #: src/library/album_assets.rs:200
-msgid ""
-"You'll stop seeing its photos unless the owner shares it with you again."
-msgstr ""
-"Anda tidak akan melihat fotonya lagi kecuali jika pemilik membagikannya "
-"kembali dengan Anda."
+msgid "You'll stop seeing its photos unless the owner shares it with you again."
+msgstr "Anda tidak akan melihat fotonya lagi kecuali jika pemilik membagikannya kembali dengan Anda."
 
 #: src/library/album_assets.rs:201
 msgid "Leave"
@@ -1521,12 +1435,8 @@ msgstr "Tidak dapat meninggalkan album"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid ""
-"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
-"they don't create it again."
-msgstr ""
-"Mimick masih mengunggah. Hapus “{album_name}” setelah pengunggahan selesai, "
-"agar tidak dibuat lagi."
+msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
+msgstr "Mimick masih mengunggah. Hapus “{album_name}” setelah pengunggahan selesai, agar tidak dibuat lagi."
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1537,13 +1447,8 @@ msgid "Close Settings First"
 msgstr "Tutup Pengaturan Terlebih Dahulu"
 
 #: src/library/album_delete.rs:36
-msgid ""
-"Deleting this album changes your watch folders, and saving the open Settings "
-"window would undo that. Close Settings, then delete the album."
-msgstr ""
-"Menghapus album ini akan mengubah folder pantauan Anda, dan menyimpan "
-"jendela Pengaturan yang terbuka akan membatalkan perubahan tersebut. Tutup "
-"Pengaturan, lalu hapus album."
+msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
+msgstr "Menghapus album ini akan mengubah folder pantauan Anda, dan menyimpan jendela Pengaturan yang terbuka akan membatalkan perubahan tersebut. Tutup Pengaturan, lalu hapus album."
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1585,12 +1490,8 @@ msgid "Stop watching these folders"
 msgstr "Berhenti memantau folder-folder ini"
 
 #: src/library/album_delete.rs:169
-msgid ""
-"So the album doesn't come back, photos in these folders go to your library "
-"instead of an album named after the folder:"
-msgstr ""
-"Agar album tidak muncul kembali, foto di folder ini akan masuk ke pustaka "
-"Anda, bukan ke album yang dinamai sesuai foldernya:"
+msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
+msgstr "Agar album tidak muncul kembali, foto di folder ini akan masuk ke pustaka Anda, bukan ke album yang dinamai sesuai foldernya:"
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1760,13 +1661,9 @@ msgstr[0] "Pindahkan {n} item lokal ke tempat sampah"
 
 #: src/library/album_link.rs:372
 #, rust-format
-msgid ""
-"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural ""
-"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
-msgstr[0] ""
-"Sudah disinkronkan. ({n} item jarak jauh tidak dapat dicocokkan — checksum "
-"tidak ada.)"
+msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgstr[0] "Sudah disinkronkan. ({n} item jarak jauh tidak dapat dicocokkan — checksum tidak ada.)"
 
 #: src/library/album_link.rs:379
 msgid "Already in sync."
@@ -2061,13 +1958,11 @@ msgstr "Tidak Ada Album Bersama"
 
 #: src/library/albums_view/list.rs:240
 msgid "Share one of your albums, or ask someone to share one with you."
-msgstr ""
-"Bagikan salah satu album Anda, atau minta seseorang membagikan album dengan "
-"Anda."
+msgstr "Bagikan salah satu album Anda, atau minta seseorang membagikan album dengan Anda."
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
-#: src/library/source_header/enrichment.rs:223
+#: src/library/source_header/enrichment.rs:234
 msgid "Make Available Offline"
 msgstr "Sediakan secara Luring"
 
@@ -2087,20 +1982,19 @@ msgid "Download"
 msgstr "Unduh"
 
 #: src/library/albums_view/menu.rs:50
-#: src/library/source_header/enrichment.rs:336
+#: src/library/source_header/enrichment.rs:347
 msgid "Leave Album…"
 msgstr "Tinggalkan Album…"
 
 #: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
-#: src/library/source_header/enrichment.rs:221
+#: src/library/source_header/enrichment.rs:232
 msgid "Remove Offline Copy"
 msgstr "Hapus Salinan Luring"
 
 #: src/library/albums_view/stats.rs:40
 #, rust-format
 msgid "{owned} owned · {shared} shared · {not_shared} not shared"
-msgstr ""
-"{owned} milik sendiri · {shared} dibagikan · {not_shared} tidak dibagikan"
+msgstr "{owned} milik sendiri · {shared} dibagikan · {not_shared} tidak dibagikan"
 
 #: src/library/archive.rs:24
 msgid "Unarchive"
@@ -2136,7 +2030,7 @@ msgstr "Keluarkan yang dipilih dari arsip"
 msgid "Archive selected"
 msgstr "Arsipkan yang dipilih"
 
-#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:59
+#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:44
 msgid "Could Not Load Info"
 msgstr "Tidak Dapat Memuat Informasi"
 
@@ -2166,7 +2060,7 @@ msgstr "Edit Informasi"
 msgid "Could Not Save Info"
 msgstr "Tidak Dapat Menyimpan Informasi"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:185
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:216
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich menolak pembaruan: {err}"
@@ -2391,8 +2285,7 @@ msgstr[0] "Deskripsikan {n} Foto"
 
 #: src/library/bulk_more.rs:172
 msgid "Each photo gets this description in place of its own."
-msgstr ""
-"Setiap foto mendapatkan deskripsi ini sebagai ganti deskripsinya sendiri."
+msgstr "Setiap foto mendapatkan deskripsi ini sebagai ganti deskripsinya sendiri."
 
 #: src/library/bulk_more.rs:191
 msgid "Select one photo and one video to link"
@@ -2466,9 +2359,7 @@ msgstr "Belum ada tag. Ketik nama untuk membuat."
 
 #: src/library/bulk_tags.rs:206
 msgid "Check tags to add or uncheck to remove, then click Apply."
-msgstr ""
-"Centang tag untuk menambahkan atau hapus centang untuk menghapus, lalu klik "
-"Terapkan."
+msgstr "Centang tag untuk menambahkan atau hapus centang untuk menghapus, lalu klik Terapkan."
 
 #: src/library/bulk_tags.rs:208
 msgid "Use Add or Remove on each tag."
@@ -2521,13 +2412,8 @@ msgstr[0] "Menyalin {n} foto"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid ""
-"Pasting into an album here adds all {count}. Only {local} are on this "
-"computer, so other apps such as Files paste those; use Download for the rest."
-msgstr ""
-"Menempelkan ke album di sini akan menambahkan semua {count}. Hanya {local} "
-"yang ada di komputer ini, sehingga aplikasi lain seperti Berkas akan "
-"menempelkan itu saja; gunakan Unduh untuk sisanya."
+msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
+msgstr "Menempelkan ke album di sini akan menambahkan semua {count}. Hanya {local} yang ada di komputer ini, sehingga aplikasi lain seperti Berkas akan menempelkan itu saja; gunakan Unduh untuk sisanya."
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2588,7 +2474,7 @@ msgid "Version unavailable"
 msgstr "Versi tidak tersedia"
 
 #: src/library/content_state.rs:138 src/library/window_layout.rs:332
-#: src/offline_cache/mod.rs:113
+#: src/offline_cache/mod.rs:115
 msgid "Offline Mode"
 msgstr "Mode Luring"
 
@@ -2629,14 +2515,8 @@ msgid "Missing API Permissions"
 msgstr "Izin API Kurang"
 
 #: src/library/content_state.rs:372
-msgid ""
-"Your API key is missing permissions required for the Library view. Please "
-"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
-"'person.read' enabled."
-msgstr ""
-"Kunci API Anda tidak memiliki izin yang diperlukan untuk tampilan Pustaka. "
-"Pastikan kunci telah mengaktifkan 'asset.read', 'asset.view', "
-"'asset.download', dan 'person.read'."
+msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
+msgstr "Kunci API Anda tidak memiliki izin yang diperlukan untuk tampilan Pustaka. Pastikan kunci telah mengaktifkan 'asset.read', 'asset.view', 'asset.download', dan 'person.read'."
 
 #: src/library/context_menu.rs:152
 msgid "Copy Image"
@@ -2926,12 +2806,8 @@ msgid "No Duplicates"
 msgstr "Tidak Ada Duplikat"
 
 #: src/library/duplicates_view.rs:99
-msgid ""
-"Immich hasn't found any duplicate photos. It looks for them when its "
-"duplicate detection job runs."
-msgstr ""
-"Immich belum menemukan foto duplikat. Immich mencarinya saat tugas deteksi "
-"duplikat berjalan."
+msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
+msgstr "Immich belum menemukan foto duplikat. Immich mencarinya saat tugas deteksi duplikat berjalan."
 
 #: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
@@ -2966,8 +2842,7 @@ msgstr[0] "Hapus {n} foto secara permanen?"
 
 #: src/library/duplicates_view.rs:357
 msgid "Trash is turned off on this server, so this can't be undone."
-msgstr ""
-"Tempat sampah dinonaktifkan di server ini, jadi ini tidak dapat dibatalkan."
+msgstr "Tempat sampah dinonaktifkan di server ini, jadi ini tidak dapat dibatalkan."
 
 #: src/library/duplicates_view.rs:376
 #, rust-format
@@ -3051,6 +2926,7 @@ msgid "By when the photos were taken"
 msgstr "Berdasarkan waktu foto diambil"
 
 #: src/library/explore_view/calendar.rs:92 src/library/folders_view/rows.rs:171
+#: src/library/map/view/render.rs:234
 msgid "Show Photos"
 msgstr "Tampilkan Foto"
 
@@ -3077,9 +2953,9 @@ msgstr "Lebih sedikit"
 #: src/library/explore_view/calendar.rs:336
 #: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:381
 #: src/library/shared_links_view.rs:181
-#: src/library/source_header/enrichment.rs:342
-#: src/library/source_header/enrichment.rs:376
-#: src/library/source_header/enrichment.rs:435
+#: src/library/source_header/enrichment.rs:353
+#: src/library/source_header/enrichment.rs:387
+#: src/library/source_header/enrichment.rs:446
 msgid "More"
 msgstr "Lebih banyak"
 
@@ -3136,8 +3012,7 @@ msgid "Export Options"
 msgstr "Opsi Ekspor"
 
 #: src/library/export_dialog.rs:94
-msgid ""
-"GPS location, camera info, and EXIF metadata are stripped automatically."
+msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
 msgstr "Lokasi GPS, info kamera, dan metadata EXIF dihapus secara otomatis."
 
 #: src/library/export_dialog.rs:97
@@ -3282,7 +3157,7 @@ msgid "Born {date}"
 msgstr "Lahir {date}"
 
 #. Translators: strftime day and month that start a date range, e.g. "30 Dec".
-#: src/library/header_format.rs:84 src/library/map/nearby.rs:129
+#: src/library/header_format.rs:84 src/library/map/nearby.rs:130
 msgid "%-d %b"
 msgstr "%-d %b"
 
@@ -3440,7 +3315,7 @@ msgid "Location"
 msgstr "Lokasi"
 
 #: src/library/lightbox/details.rs:252
-#: src/library/map/location_dialog_widgets.rs:103
+#: src/library/map/location_dialog_widgets.rs:141
 msgid "Place"
 msgstr "Tempat"
 
@@ -3546,9 +3421,7 @@ msgstr "Kekuatan"
 
 #: src/library/lightbox/edit/pages.rs:125
 msgid "Drag over what to hide. Tap a box to move, resize, or change it."
-msgstr ""
-"Seret di atas bagian yang ingin disembunyikan. Ketuk kotak untuk "
-"memindahkan, mengubah ukuran, atau mengubahnya."
+msgstr "Seret di atas bagian yang ingin disembunyikan. Ketuk kotak untuk memindahkan, mengubah ukuran, atau mengubahnya."
 
 #: src/library/lightbox/edit/pages.rs:135
 msgid "Hide Faces"
@@ -3604,13 +3477,8 @@ msgid "Keep Original Details"
 msgstr "Pertahankan Detail Asli"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid ""
-"A saved copy keeps the original's camera details, date, place, caption, "
-"rating, and albums. Off, the copy is a new photo of its own."
-msgstr ""
-"Salinan yang disimpan mempertahankan detail kamera, tanggal, tempat, "
-"takarir, peringkat, dan album foto asli. Jika dinonaktifkan, salinan "
-"tersebut menjadi foto baru tersendiri."
+msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
+msgstr "Salinan yang disimpan mempertahankan detail kamera, tanggal, tempat, takarir, peringkat, dan album foto asli. Jika dinonaktifkan, salinan tersebut menjadi foto baru tersendiri."
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -3618,8 +3486,7 @@ msgstr "Tumpuk dengan Foto Asli"
 
 #: src/library/lightbox/edit/panel.rs:177
 msgid "A saved copy becomes the cover of a stack, with the original under it."
-msgstr ""
-"Salinan yang disimpan menjadi sampul tumpukan, dengan foto asli di bawahnya."
+msgstr "Salinan yang disimpan menjadi sampul tumpukan, dengan foto asli di bawahnya."
 
 #: src/library/lightbox/edit/saving.rs:73
 msgid "Revert to the Original?"
@@ -3627,9 +3494,7 @@ msgstr "Kembalikan ke Asli?"
 
 #: src/library/lightbox/edit/saving.rs:74
 msgid "Every crop, turn, and flip made in Immich is removed."
-msgstr ""
-"Setiap pemotongan, pemutaran, dan pembalikan yang dibuat di Immich akan "
-"dihapus."
+msgstr "Setiap pemotongan, pemutaran, dan pembalikan yang dibuat di Immich akan dihapus."
 
 #: src/library/lightbox/edit/saving.rs:75
 msgid "Revert"
@@ -4164,18 +4029,26 @@ msgid "Point north"
 msgstr "Arahkan ke utara"
 
 #: src/library/map/controls.rs:153
-msgid "More Styles"
-msgstr "Gaya Lainnya"
+msgid "Classic & Lookalikes"
+msgstr "Klasik & Gaya Serupa"
 
-#: src/library/map/controls.rs:158 src/settings_window/appearance.rs:18
+#: src/library/map/controls.rs:156
+msgid "Vector Themes"
+msgstr "Tema Vektor"
+
+#: src/library/map/controls.rs:158
+msgid "Satellite & Terrain"
+msgstr "Satelit & Medan"
+
+#: src/library/map/controls.rs:161 src/settings_window/appearance.rs:18
 msgid "Appearance"
 msgstr "Tampilan"
 
-#: src/library/map/controls.rs:289
+#: src/library/map/controls.rs:303
 msgid "No photos in this area"
 msgstr "Tidak ada foto di area ini"
 
-#: src/library/map/controls.rs:300
+#: src/library/map/controls.rs:314
 msgid "Your location isn't available"
 msgstr "Lokasi Anda tidak tersedia"
 
@@ -4198,59 +4071,64 @@ msgstr "Layanan lokasi mengembalikan posisi yang tidak valid."
 
 #: src/library/map/locate.rs:63
 #, rust-format
-msgid ""
-"Location services are unavailable ({err}). Check that they are turned on."
-msgstr ""
-"Layanan lokasi tidak tersedia ({err}). Periksa apakah layanan telah "
-"diaktifkan."
+msgid "Location services are unavailable ({err}). Check that they are turned on."
+msgstr "Layanan lokasi tidak tersedia ({err}). Periksa apakah layanan telah diaktifkan."
 
-#: src/library/map/location_dialog.rs:130
+#: src/library/map/location_dialog.rs:161
 msgid "Choose"
 msgstr "Pilih"
 
-#: src/library/map/location_dialog.rs:183
+#: src/library/map/location_dialog.rs:214
 msgid "Could Not Set Location"
 msgstr "Tidak Dapat Mengatur Lokasi"
 
-#: src/library/map/location_dialog.rs:224 src/library/map/search.rs:34
+#: src/library/map/location_dialog/picker.rs:66 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "Cari tempat"
 
-#: src/library/map/location_dialog.rs:315
+#: src/library/map/location_dialog/picker.rs:178
 msgid "Looking up…"
 msgstr "Mencari…"
 
-#: src/library/map/location_dialog.rs:337
+#: src/library/map/location_dialog/picker.rs:200
 msgid "No place name here"
 msgstr "Tidak ada nama tempat di sini"
 
-#: src/library/map/location_dialog.rs:341
+#: src/library/map/location_dialog/picker.rs:204
 msgid "Place name unavailable"
 msgstr "Nama tempat tidak tersedia"
 
 #: src/library/map/location_dialog_widgets.rs:24
-#: src/library/map/location_dialog_widgets.rs:33
+#: src/library/map/location_dialog_widgets.rs:41
 msgid "Set Location"
 msgstr "Atur Lokasi"
 
-#: src/library/map/location_dialog_widgets.rs:81
+#: src/library/map/location_dialog_widgets.rs:91
+msgid "Toggle satellite view"
+msgstr "Alihkan tampilan satelit"
+
+#: src/library/map/location_dialog_widgets.rs:119
 msgid "Latitude, Longitude"
 msgstr "Lintang, Bujur"
 
-#: src/library/map/location_dialog_widgets.rs:85
+#: src/library/map/location_dialog_widgets.rs:123
 msgid "Use current location"
 msgstr "Gunakan lokasi saat ini"
 
-#: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/location_dialog_widgets.rs:129
 msgid "Paste coordinates"
 msgstr "Tempel koordinat"
 
-#: src/library/map/markers.rs:92
+#: src/library/map/location_dialog_widgets.rs:164
+msgid "Remove Location"
+msgstr "Hapus Lokasi"
+
+#: src/library/map/markers.rs:140
 msgid "You are here"
 msgstr "Anda di sini"
 
-#: src/library/map/markers.rs:118
+#: src/library/map/markers.rs:166
 #, rust-format
 msgid "{n} photo in {place}"
 msgid_plural "{n} photos in {place}"
@@ -4264,7 +4142,7 @@ msgstr "Tampilkan di peta"
 msgid "Photo location"
 msgstr "Lokasi foto"
 
-#: src/library/map/nearby.rs:141
+#: src/library/map/nearby.rs:142
 msgid "Taken Nearby"
 msgstr "Diambil di Dekat Sini"
 
@@ -4273,34 +4151,34 @@ msgstr "Diambil di Dekat Sini"
 msgid "Photon asked to wait {seconds} s"
 msgstr "Photon meminta untuk menunggu {seconds} d"
 
-#: src/library/map/place_search.rs:267
+#: src/library/map/place_search.rs:240
+msgid "No places found"
+msgstr "Tempat tidak ditemukan"
+
+#: src/library/map/place_search.rs:274
 msgid "Searching…"
 msgstr "Mencari…"
 
-#: src/library/map/place_search.rs:335
+#: src/library/map/place_search.rs:342
 msgid "Address"
 msgstr "Alamat"
 
-#: src/library/map/satellite.rs:31 src/library/map/styles.rs:115
+#: src/library/map/satellite.rs:34 src/library/map/styles.rs:133
 msgid "Satellite"
 msgstr "Satelit"
 
-#: src/library/map/satellite.rs:155
+#: src/library/map/satellite.rs:159
 msgid "No satellite imagery here"
 msgstr "Tidak ada citra satelit di sini"
 
-#: src/library/map/satellite.rs:239
+#: src/library/map/satellite.rs:245
 msgid "Cancelled"
 msgstr "Dibatalkan"
 
-#: src/library/map/satellite.rs:280 src/library/map/satellite.rs:295
+#: src/library/map/satellite.rs:324 src/library/map/satellite.rs:339
 #, rust-format
 msgid "VersaTiles asked to wait {seconds} s"
 msgstr "VersaTiles meminta untuk menunggu {seconds} d"
-
-#: src/library/map/search.rs:213
-msgid "No places found"
-msgstr "Tempat tidak ditemukan"
 
 #: src/library/map/settings.rs:50
 msgid "All Time"
@@ -4380,63 +4258,83 @@ msgstr "Tampilkan"
 msgid "Date Range"
 msgstr "Rentang Tanggal"
 
-#: src/library/map/status.rs:29
+#: src/library/map/status.rs:30
 msgid "Loading Map…"
 msgstr "Memuat Peta…"
 
-#: src/library/map/status.rs:31
+#: src/library/map/status.rs:33 src/library/offline_ui.rs:268
+msgid "Unavailable Offline"
+msgstr "Tidak Tersedia secara Luring"
+
+#: src/library/map/status.rs:34
+msgid "Save albums as Available Offline or connect to your server to view map markers."
+msgstr "Simpan album sebagai Tersedia secara Luring atau hubungkan ke server Anda untuk melihat penanda peta."
+
+#: src/library/map/status.rs:38
 msgid "No Photos With a Location"
 msgstr "Tidak Ada Foto Berlokasi"
 
-#: src/library/map/status.rs:32
+#: src/library/map/status.rs:39
 msgid "Photos with GPS data, or a location you set, appear here"
-msgstr ""
-"Foto dengan data GPS, atau lokasi yang Anda tentukan, akan muncul di sini"
+msgstr "Foto dengan data GPS, atau lokasi yang Anda tentukan, akan muncul di sini"
 
-#: src/library/map/status.rs:34
+#: src/library/map/status.rs:43
 msgid "Could Not Load the Map"
 msgstr "Tidak Dapat Memuat Peta"
 
-#: src/library/map/styles.rs:99
+#: src/library/map/styles.rs:115
+msgid "Bright"
+msgstr "Cerah"
+
+#: src/library/map/styles.rs:116
 msgid "Colorful"
 msgstr "Penuh Warna"
 
-#: src/library/map/styles.rs:100
+#: src/library/map/styles.rs:117
 msgid "Natural"
 msgstr "Alami"
 
-#: src/library/map/styles.rs:101
+#: src/library/map/styles.rs:118
 msgid "Muted"
 msgstr "Redup"
 
-#: src/library/map/styles.rs:102
+#: src/library/map/styles.rs:119
 msgid "Gray"
 msgstr "Abu-abu"
 
-#: src/library/map/styles.rs:118
+#: src/library/map/styles.rs:134
+msgid "Hybrid"
+msgstr "Hibrida"
+
+#: src/library/map/styles.rs:138
 msgid "Humanitarian"
 msgstr "Kemanusiaan"
 
-#: src/library/map/styles.rs:181 src/library/theme.rs:20
+#: src/library/map/styles.rs:207 src/library/theme.rs:20
 #: src/settings_window/appearance.rs:21
 msgid "Follow System"
 msgstr "Ikuti Sistem"
 
-#: src/library/map/styles.rs:182 src/library/theme.rs:21
+#: src/library/map/styles.rs:208 src/library/theme.rs:21
 #: src/settings_window/appearance.rs:21
 msgid "Light"
 msgstr "Terang"
 
-#: src/library/map/styles.rs:183 src/library/theme.rs:22
+#: src/library/map/styles.rs:209 src/library/theme.rs:22
 #: src/settings_window/appearance.rs:21
 msgid "Dark"
 msgstr "Gelap"
 
-#: src/library/map/view.rs:230
+#: src/library/map/view.rs:251
 msgid "This Area"
 msgstr "Area Ini"
 
-#: src/library/map/view.rs:494
+#: src/library/map/view/render.rs:241
+#: src/library/source_header/enrichment.rs:72
+msgid "Zoom to Area"
+msgstr "Perbesar ke Area"
+
+#: src/library/map/view/render.rs:274
 msgid "Map Area"
 msgstr "Area Peta"
 
@@ -4454,12 +4352,8 @@ msgid_plural "{n} files"
 msgstr[0] "{n} berkas"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid ""
-"Your API key is missing permissions required to view thumbnails. Please "
-"ensure the key has 'asset.view' enabled."
-msgstr ""
-"Kunci API Anda tidak memiliki izin yang diperlukan untuk melihat gambar "
-"mini. Pastikan kunci mengaktifkan 'asset.view'."
+msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
+msgstr "Kunci API Anda tidak memiliki izin yang diperlukan untuk melihat gambar mini. Pastikan kunci mengaktifkan 'asset.view'."
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4578,84 +4472,75 @@ msgstr "Manajemen Server"
 msgid "Offline — showing cached library"
 msgstr "Luring — menampilkan pustaka dari singgahan"
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:172
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "Coba Lagi"
 
-#: src/library/offline_ui.rs:86
+#: src/library/offline_ui.rs:87
 msgid "Still unable to reach the Immich server"
 msgstr "Masih tidak dapat menjangkau server Immich"
 
-#: src/library/offline_ui.rs:156
+#: src/library/offline_ui.rs:161
 msgid "Offline Mode — showing cached library"
 msgstr "Mode Luring — menampilkan pustaka dari singgahan"
 
-#: src/library/offline_ui.rs:158
+#: src/library/offline_ui.rs:163
 msgid "Offline Mode — disk caching is off"
 msgstr "Mode Luring — singgahan disk dimatikan"
 
-#: src/library/offline_ui.rs:160
+#: src/library/offline_ui.rs:165
 msgid "Go Online"
 msgstr "Beralih ke Daring"
 
-#: src/library/offline_ui.rs:163
+#: src/library/offline_ui.rs:168
 msgid "Server unreachable — showing cached library"
 msgstr "Server tidak dapat dijangkau — menampilkan pustaka dari singgahan"
 
-#: src/library/offline_ui.rs:165
+#: src/library/offline_ui.rs:170
 msgid "Server unreachable — disk caching is off"
 msgstr "Server tidak dapat dijangkau — singgahan disk dimatikan"
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:220
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr "Salinan luring '{name}' dihapus"
 
-#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
+#: src/library/offline_ui.rs:227 src/library/offline_ui.rs:296
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
-msgstr ""
-"Aktifkan Singgahkan File di Disk di Pengaturan untuk menyimpan album secara "
-"luring"
+msgstr "Aktifkan Singgahkan File di Disk di Pengaturan untuk menyimpan album secara luring"
 
-#: src/library/offline_ui.rs:228
+#: src/library/offline_ui.rs:233
 msgid "Connect to the server to make this album available offline"
 msgstr "Hubungkan ke server agar album ini tersedia secara luring"
 
-#: src/library/offline_ui.rs:235
+#: src/library/offline_ui.rs:240
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "Mengunduh '{name}' untuk penggunaan luring…"
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:255
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "Mengunduh luring ({done}/{total})…"
 
-#: src/library/offline_ui.rs:253
+#: src/library/offline_ui.rs:258
 msgid "Downloading for offline use…"
 msgstr "Mengunduh untuk penggunaan luring…"
 
-#: src/library/offline_ui.rs:254
+#: src/library/offline_ui.rs:259
 msgid "Available offline"
 msgstr "Tersedia secara luring"
 
-#: src/library/offline_ui.rs:255
+#: src/library/offline_ui.rs:260
 msgid "Offline sync incomplete"
 msgstr "Sinkronisasi luring tidak lengkap"
 
-#: src/library/offline_ui.rs:263
-msgid "Unavailable Offline"
-msgstr "Tidak Tersedia secara Luring"
+#: src/library/offline_ui.rs:270
+msgid "Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr "Hubungkan ke server Immich atau matikan Mode Luring untuk melihat halaman ini."
 
-#: src/library/offline_ui.rs:265
-msgid ""
-"Connect to the Immich server or turn off Offline Mode to view this page."
-msgstr ""
-"Hubungkan ke server Immich atau matikan Mode Luring untuk melihat halaman "
-"ini."
-
-#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:280 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4724,9 +4609,7 @@ msgstr "Tidak Dapat Mencabut Akses"
 
 #: src/library/people_share_dialog.rs:271
 msgid "No other users found. Listing users needs the 'user.read' permission."
-msgstr ""
-"Tidak ada pengguna lain ditemukan. Daftar pengguna memerlukan izin "
-"'user.read'."
+msgstr "Tidak ada pengguna lain ditemukan. Daftar pengguna memerlukan izin 'user.read'."
 
 #: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
 #: src/library/sharing_view.rs:348
@@ -4768,8 +4651,7 @@ msgstr "Tidak Ada Orang"
 
 #: src/library/people_view.rs:216
 msgid "People appear here once Immich has recognized faces in your photos."
-msgstr ""
-"Orang akan muncul di sini setelah Immich mengenali wajah dalam foto Anda."
+msgstr "Orang akan muncul di sini setelah Immich mengenali wajah dalam foto Anda."
 
 #: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
@@ -4851,13 +4733,8 @@ msgstr "Gabungkan"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid ""
-"Pick the people who are really {name}. Their faces move to {name} and "
-"they're removed. This can't be undone."
-msgstr ""
-"Pilih orang-orang yang sebenarnya adalah {name}. Wajah mereka akan "
-"dipindahkan ke {name} dan orang-orang tersebut akan dihapus. Ini tidak dapat "
-"dibatalkan."
+msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
+msgstr "Pilih orang-orang yang sebenarnya adalah {name}. Wajah mereka akan dipindahkan ke {name} dan orang-orang tersebut akan dihapus. Ini tidak dapat dibatalkan."
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -5143,7 +5020,7 @@ msgid "Timeline"
 msgstr "Garis Waktu"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:371
+#: src/library/source_header/enrichment.rs:382
 msgid "Hidden"
 msgstr "Tersembunyi"
 
@@ -5321,12 +5198,8 @@ msgid "Server-wide statistics require administrator access."
 msgstr "Statistik seluruh server memerlukan akses administrator."
 
 #: src/library/server_stats_dialog.rs:163
-msgid ""
-"Your API key must include the 'server.about', 'server.versionCheck', "
-"'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr ""
-"Kunci API Anda harus menyertakan izin 'server.about', 'server.versionCheck', "
-"'server.statistics', dan 'asset.statistics' untuk melihat statistik."
+msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr "Kunci API Anda harus menyertakan izin 'server.about', 'server.versionCheck', 'server.statistics', dan 'asset.statistics' untuk melihat statistik."
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5437,12 +5310,8 @@ msgid "Photos in Link"
 msgstr "Foto dalam Tautan"
 
 #: src/library/shared_link_photos.rs:77
-msgid ""
-"Tap photos to take them out. To add some, select them in your library and "
-"choose Add to Share Link."
-msgstr ""
-"Ketuk foto untuk mengeluarkannya. Untuk menambahkan foto, pilih di pustaka "
-"Anda dan pilih Tambahkan ke Tautan Berbagi."
+msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
+msgstr "Ketuk foto untuk mengeluarkannya. Untuk menambahkan foto, pilih di pustaka Anda dan pilih Tambahkan ke Tautan Berbagi."
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5482,12 +5351,8 @@ msgid "No Links to Add To"
 msgstr "Tidak Ada Tautan untuk Ditambahkan"
 
 #: src/library/shared_link_photos.rs:320
-msgid ""
-"Albums' links always show the whole album. Make a link for some photos with "
-"Create Share Link first."
-msgstr ""
-"Tautan album selalu menampilkan seluruh album. Buat tautan untuk beberapa "
-"foto dengan Buat Tautan Berbagi terlebih dahulu."
+msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
+msgstr "Tautan album selalu menampilkan seluruh album. Buat tautan untuk beberapa foto dengan Buat Tautan Berbagi terlebih dahulu."
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5538,9 +5403,7 @@ msgid "No Shared Links"
 msgstr "Tidak Ada Tautan Bersama"
 
 #: src/library/shared_links_view.rs:47
-msgid ""
-"Create one from an album's or a photo's right-click menu, or from a "
-"selection."
+msgid "Create one from an album's or a photo's right-click menu, or from a selection."
 msgstr "Buat tautan dari menu klik kanan album atau foto, atau dari pilihan."
 
 #: src/library/shared_links_view.rs:112
@@ -5569,9 +5432,7 @@ msgstr "Hapus tautan ini?"
 
 #: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
-msgstr ""
-"Siapa pun yang menggunakannya akan kehilangan akses. Ini tidak dapat "
-"dibatalkan."
+msgstr "Siapa pun yang menggunakannya akan kehilangan akses. Ini tidak dapat dibatalkan."
 
 #: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
@@ -5621,12 +5482,8 @@ msgid "Sharing With You"
 msgstr "Berbagi Dengan Anda"
 
 #: src/library/sharing_view.rs:45
-msgid ""
-"People who added you as a partner. Switch one on to see their photos in "
-"Photos."
-msgstr ""
-"Orang yang menambahkan Anda sebagai mitra. Aktifkan salah satunya untuk "
-"melihat foto mereka di Foto."
+msgid "People who added you as a partner. Switch one on to see their photos in Photos."
+msgstr "Orang yang menambahkan Anda sebagai mitra. Aktifkan salah satunya untuk melihat foto mereka di Foto."
 
 #: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
@@ -5675,9 +5532,7 @@ msgstr "Memuat orang…"
 
 #: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
-msgstr ""
-"Tidak ada orang lain yang ditemukan. Menampilkan daftar orang memerlukan "
-"izin 'user.read'."
+msgstr "Tidak ada orang lain yang ditemukan. Menampilkan daftar orang memerlukan izin 'user.read'."
 
 #: src/library/sharing_view.rs:379
 msgid "Add Partner"
@@ -5689,12 +5544,8 @@ msgid "Share your library with {name}?"
 msgstr "Bagikan pustaka Anda dengan {name}?"
 
 #: src/library/sharing_view.rs:403
-msgid ""
-"They'll be able to see all your photos and videos. You can stop sharing at "
-"any time."
-msgstr ""
-"Mereka akan dapat melihat semua foto dan video Anda. Anda dapat berhenti "
-"berbagi kapan saja."
+msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
+msgstr "Mereka akan dapat melihat semua foto dan video Anda. Anda dapat berhenti berbagi kapan saja."
 
 #: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
@@ -5917,11 +5768,8 @@ msgid "Select a whole day"
 msgstr "Pilih satu hari penuh"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid ""
-"The focused photo's day or month; or tap its date heading while selecting"
-msgstr ""
-"Hari atau bulan dari foto yang difokuskan; atau ketuk judul tanggalnya saat "
-"memilih"
+msgid "The focused photo's day or month; or tap its date heading while selecting"
+msgstr "Hari atau bulan dari foto yang difokuskan; atau ketuk judul tanggalnya saat memilih"
 
 #: src/library/shortcuts_dialog.rs:106
 msgid "Copy selection"
@@ -5929,8 +5777,7 @@ msgstr "Salin pilihan"
 
 #: src/library/shortcuts_dialog.rs:108
 msgid "Paste into an album to add them; one photo copies as a picture"
-msgstr ""
-"Tempel ke dalam album untuk menambahkannya; satu foto disalin sebagai gambar"
+msgstr "Tempel ke dalam album untuk menambahkannya; satu foto disalin sebagai gambar"
 
 #: src/library/shortcuts_dialog.rs:110
 msgid "Exit selection mode"
@@ -6010,9 +5857,7 @@ msgstr "Pilih semua teks yang dikenali"
 
 #: src/library/shortcuts_dialog.rs:153
 msgid "Drag across text to select it; Ctrl-click adds or removes a box"
-msgstr ""
-"Seret melintasi teks untuk memilihnya; Ctrl-klik untuk menambah atau "
-"menghapus kotak"
+msgstr "Seret melintasi teks untuk memilihnya; Ctrl-klik untuk menambah atau menghapus kotak"
 
 #: src/library/shortcuts_dialog.rs:156
 msgid "Copy recognized text"
@@ -6056,8 +5901,7 @@ msgstr "Mode tinjau / seleksi"
 
 #: src/library/shortcuts_dialog.rs:182
 msgid "Auto-advances on Favorite (F), Reject to trash (X), or 1–5 star rating"
-msgstr ""
-"Otomatis lanjut saat Favorit (F), Sampah (X), atau peringkat 1–5 bintang"
+msgstr "Otomatis lanjut saat Favorit (F), Sampah (X), atau peringkat 1–5 bintang"
 
 #: src/library/shortcuts_dialog.rs:185
 msgid "Compare side by side"
@@ -6381,43 +6225,43 @@ msgstr "Pencarian pintar"
 msgid "Most similar first"
 msgstr "Paling mirip pertama"
 
-#: src/library/source_header/enrichment.rs:73
+#: src/library/source_header/enrichment.rs:84
 msgid "Back to the map"
 msgstr "Kembali ke peta"
 
-#: src/library/source_header/enrichment.rs:86
+#: src/library/source_header/enrichment.rs:97
 msgid "Full Grid"
 msgstr "Kisi Penuh"
 
-#: src/library/source_header/enrichment.rs:198
+#: src/library/source_header/enrichment.rs:209
 msgid "Show on Map"
 msgstr "Tampilkan di Peta"
 
-#: src/library/source_header/enrichment.rs:243
+#: src/library/source_header/enrichment.rs:254
 msgid "Share album"
 msgstr "Bagikan album"
 
-#: src/library/source_header/enrichment.rs:259
+#: src/library/source_header/enrichment.rs:270
 msgid "Download album"
 msgstr "Unduh album"
 
-#: src/library/source_header/enrichment.rs:278
+#: src/library/source_header/enrichment.rs:289
 msgid "Create share link"
 msgstr "Buat tautan berbagi"
 
-#: src/library/source_header/enrichment.rs:298
+#: src/library/source_header/enrichment.rs:309
 msgid "Search in album"
 msgstr "Cari di album"
 
-#: src/library/source_header/enrichment.rs:393
+#: src/library/source_header/enrichment.rs:404
 msgid "Remove from favorites"
 msgstr "Hapus dari favorit"
 
-#: src/library/source_header/enrichment.rs:395
+#: src/library/source_header/enrichment.rs:406
 msgid "Add to favorites"
 msgstr "Tambahkan ke favorit"
 
-#: src/library/source_header/enrichment.rs:414
+#: src/library/source_header/enrichment.rs:425
 #, rust-format
 msgid "In {path}"
 msgstr "Di {path}"
@@ -6436,11 +6280,8 @@ msgid "Search is unavailable while offline."
 msgstr "Pencarian tidak tersedia saat luring."
 
 #: src/library/source_loading.rs:259
-msgid ""
-"Not available offline. Open while online or make album available offline."
-msgstr ""
-"Tidak tersedia secara luring. Buka saat daring atau sediakan album secara "
-"luring."
+msgid "Not available offline. Open while online or make album available offline."
+msgstr "Tidak tersedia secara luring. Buka saat daring atau sediakan album secara luring."
 
 #: src/library/source_loading/pages.rs:95
 #, rust-format
@@ -6532,11 +6373,8 @@ msgstr "Unggahan Masuk Antrean"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural ""
-"{n} files queued for upload. Progress is visible in the queue inspector."
-msgstr[0] ""
-"{n} berkas masuk antrean untuk diunggah. Kemajuan terlihat di pemeriksa "
-"antrean."
+msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
+msgstr[0] "{n} berkas masuk antrean untuk diunggah. Kemajuan terlihat di pemeriksa antrean."
 
 #: src/library/staging_view/album_picker.rs:62
 msgid "Upload Failed"
@@ -6546,8 +6384,7 @@ msgstr "Unggahan Gagal"
 #, rust-format
 msgid "{n} file failed to enqueue. Check the logs for details."
 msgid_plural "All {n} files failed to enqueue. Check the logs for details."
-msgstr[0] ""
-"Semua {n} berkas gagal masuk antrean. Periksa log untuk melihat detail."
+msgstr[0] "Semua {n} berkas gagal masuk antrean. Periksa log untuk melihat detail."
 
 #: src/library/staging_view/album_picker.rs:74
 msgid "Upload Partially Queued"
@@ -6557,8 +6394,7 @@ msgstr "Unggahan Sebagian Masuk Antrean"
 #, rust-format
 msgid "{n} file queued, {skipped} skipped (hash or path errors)."
 msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
-msgstr[0] ""
-"{n} berkas masuk antrean, {skipped} dilewati (kesalahan hash atau jalur)."
+msgstr[0] "{n} berkas masuk antrean, {skipped} dilewati (kesalahan hash atau jalur)."
 
 #: src/library/staging_view/layout.rs:59 src/library/staging_view/layout.rs:151
 msgid "Add Files…"
@@ -6639,27 +6475,15 @@ msgstr[0] "Unggah {n} Berkas"
 
 #: src/library/staging_view/model_helpers.rs:177
 #, rust-format
-msgid ""
-"{n} file queued for upload to “{album}”. Progress is visible in the queue "
-"inspector."
-msgid_plural ""
-"{n} files queued for upload to “{album}”. Progress is visible in the queue "
-"inspector."
-msgstr[0] ""
-"{n} berkas masuk antrean untuk diunggah ke “{album}”. Kemajuan dapat dilihat "
-"di pemeriksa antrean."
+msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
+msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
+msgstr[0] "{n} berkas masuk antrean untuk diunggah ke “{album}”. Kemajuan dapat dilihat di pemeriksa antrean."
 
 #: src/library/staging_view/model_helpers.rs:185
 #, rust-format
-msgid ""
-"{n} file queued for upload to your library. Progress is visible in the queue "
-"inspector."
-msgid_plural ""
-"{n} files queued for upload to your library. Progress is visible in the "
-"queue inspector."
-msgstr[0] ""
-"{n} berkas masuk antrean untuk diunggah ke pustaka Anda. Kemajuan dapat "
-"dilihat di pemeriksa antrean."
+msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
+msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
+msgstr[0] "{n} berkas masuk antrean untuk diunggah ke pustaka Anda. Kemajuan dapat dilihat di pemeriksa antrean."
 
 #: src/library/staging_view/model_helpers.rs:195
 #, rust-format
@@ -6739,10 +6563,8 @@ msgid "No Tags"
 msgstr "Tidak Ada Tag"
 
 #: src/library/tags_view.rs:122
-msgid ""
-"Create a tag with New Tag, or tag photos from the lightbox details pane."
-msgstr ""
-"Buat tag dengan Tag Baru, atau beri tag pada foto dari panel detail penampil."
+msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgstr "Buat tag dengan Tag Baru, atau beri tag pada foto dari panel detail penampil."
 
 #: src/library/tags_view.rs:125
 msgid "No Tags Inside"
@@ -6923,12 +6745,8 @@ msgid "No cached photos for this month"
 msgstr "Tidak ada foto singgahan untuk bulan ini"
 
 #: src/library/trash_view.rs:36
-msgid ""
-"Immich permanently deletes trashed items after its retention period (30 days "
-"by default)."
-msgstr ""
-"Immich menghapus item di tempat sampah secara permanen setelah masa "
-"retensinya (baku 30 hari)."
+msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
+msgstr "Immich menghapus item di tempat sampah secara permanen setelah masa retensinya (baku 30 hari)."
 
 #: src/library/trash_view.rs:67
 msgid "Restore All"
@@ -6956,9 +6774,7 @@ msgstr "Hapus item ini secara permanen?"
 
 #: src/library/trash_view.rs:189
 msgid "This can't be undone. Local copies in your watch folders are kept."
-msgstr ""
-"Ini tidak dapat dibatalkan. Salinan lokal di folder pantauan Anda tetap "
-"disimpan."
+msgstr "Ini tidak dapat dibatalkan. Salinan lokal di folder pantauan Anda tetap disimpan."
 
 #: src/library/trash_view.rs:218
 msgid "Could Not Delete"
@@ -6969,11 +6785,8 @@ msgid "Empty the trash?"
 msgstr "Kosongkan tempat sampah?"
 
 #: src/library/trash_view.rs:238
-msgid ""
-"Everything in the Immich trash is deleted permanently. This can't be undone."
-msgstr ""
-"Semua yang ada di tempat sampah Immich akan dihapus secara permanen. Ini "
-"tidak dapat dibatalkan."
+msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
+msgstr "Semua yang ada di tempat sampah Immich akan dihapus secara permanen. Ini tidak dapat dibatalkan."
 
 #: src/library/trash_view.rs:244
 msgid "Could Not Empty Trash"
@@ -7518,12 +7331,8 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick: Koneksi terputus"
 
 #: src/notifications.rs:57
-msgid ""
-"Could not reach the Immich server. Uploads will resume automatically when "
-"connectivity is restored."
-msgstr ""
-"Tidak dapat menjangkau server Immich. Pengunggahan akan dilanjutkan secara "
-"otomatis saat konektivitas pulih."
+msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
+msgstr "Tidak dapat menjangkau server Immich. Pengunggahan akan dilanjutkan secara otomatis saat konektivitas pulih."
 
 #: src/queue_manager.rs:268
 #, rust-format
@@ -7561,10 +7370,8 @@ msgid "Upload failed for {path}"
 msgstr "Pengunggahan gagal untuk {path}"
 
 #: src/queue_manager/progress.rs:274
-msgid ""
-"Review the latest server and permission settings, then retry the failed item."
-msgstr ""
-"Tinjau pengaturan server dan izin terbaru, lalu coba lagi item yang gagal."
+msgid "Review the latest server and permission settings, then retry the failed item."
+msgstr "Tinjau pengaturan server dan izin terbaru, lalu coba lagi item yang gagal."
 
 #: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
@@ -7588,23 +7395,16 @@ msgid "Detailed Logs"
 msgstr "Log Terperinci"
 
 #: src/settings_window/actions_ui.rs:23
-msgid ""
-"Record more while you reproduce a problem, then export. The log grows faster."
-msgstr ""
-"Rekam lebih banyak saat Anda mereproduksi masalah, lalu ekspor. Log akan "
-"bertambah lebih cepat."
+msgid "Record more while you reproduce a problem, then export. The log grows faster."
+msgstr "Rekam lebih banyak saat Anda mereproduksi masalah, lalu ekspor. Log akan bertambah lebih cepat."
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
 msgstr "Ekspor Diagnostik"
 
 #: src/settings_window/actions_ui.rs:34
-msgid ""
-"For bug reports: settings, status, and the end of the log, with private "
-"details removed."
-msgstr ""
-"Untuk laporan bug: pengaturan, status, dan bagian akhir log, dengan detail "
-"pribadi dihapus."
+msgid "For bug reports: settings, status, and the end of the log, with private details removed."
+msgstr "Untuk laporan bug: pengaturan, status, dan bagian akhir log, dengan detail pribadi dihapus."
 
 #: src/settings_window/appearance.rs:22
 msgid "Style"
@@ -7899,9 +7699,7 @@ msgstr "Sesuaikan Gambar Mini dengan Ubin"
 
 #: src/settings_window/library.rs:116
 msgid "Preview and Full Size thumbnails use far less memory."
-msgstr ""
-"Gambar mini Pratinjau dan Ukuran Penuh menggunakan memori yang jauh lebih "
-"sedikit."
+msgstr "Gambar mini Pratinjau dan Ukuran Penuh menggunakan memori yang jauh lebih sedikit."
 
 #: src/settings_window/library.rs:132
 msgid "Date Headings"
@@ -7944,12 +7742,8 @@ msgid "Full RAW Decoding"
 msgstr "Dekode RAW Lengkap"
 
 #: src/settings_window/library.rs:177
-msgid ""
-"Uses the sensor data, not the embedded preview, with every colour the camera "
-"recorded. Slower, and uses more memory."
-msgstr ""
-"Menggunakan data sensor, bukan pratinjau tertanam, dengan setiap warna yang "
-"direkam kamera. Lebih lambat dan menggunakan lebih banyak memori."
+msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
+msgstr "Menggunakan data sensor, bukan pratinjau tertanam, dengan setiap warna yang direkam kamera. Lebih lambat dan menggunakan lebih banyak memori."
 
 #: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
@@ -7964,12 +7758,8 @@ msgid "Cache Files on Disk"
 msgstr "Singgahkan File di Disk"
 
 #: src/settings_window/library.rs:207
-msgid ""
-"Save thumbnails, previews, and local metadata. Turn off to load directly "
-"from the server."
-msgstr ""
-"Simpan gambar mini, pratinjau, dan metadata lokal. Matikan untuk memuat "
-"langsung dari server."
+msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
+msgstr "Simpan gambar mini, pratinjau, dan metadata lokal. Matikan untuk memuat langsung dari server."
 
 #: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
@@ -7993,8 +7783,7 @@ msgstr "Bersihkan Singgahan"
 
 #: src/settings_window/library.rs:254
 msgid "Free cached thumbnails and metadata. Offline albums are kept."
-msgstr ""
-"Kosongkan gambar mini dan metadata singgahan. Album luring tetap disimpan."
+msgstr "Kosongkan gambar mini dan metadata singgahan. Album luring tetap disimpan."
 
 #: src/settings_window/library.rs:270
 msgid "Offline Albums"
@@ -8038,36 +7827,30 @@ msgstr "Pustaka (Tanpa Album)"
 #: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key "
-"was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Pengaturan disimpan, tetapi keyring sistem tidak tersedia, sehingga kunci "
-"API disimpan di {path}.\n"
+"Pengaturan disimpan, tetapi keyring sistem tidak tersedia, sehingga kunci API disimpan di {path}.\n"
 "\n"
-"Berkas tersebut hanya dapat dibaca oleh akun pengguna Anda, tetapi tidak "
-"dienkripsi.\n"
+"Berkas tersebut hanya dapat dibaca oleh akun pengguna Anda, tetapi tidak dienkripsi.\n"
 "\n"
 "Lihat: {url}"
 
 #: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy "
-"headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Pengaturan disimpan, tetapi keyring sistem tidak tersedia, sehingga header "
-"proksi kustom disimpan di {path}.\n"
+"Pengaturan disimpan, tetapi keyring sistem tidak tersedia, sehingga header proksi kustom disimpan di {path}.\n"
 "\n"
-"Berkas tersebut hanya dapat dibaca oleh akun pengguna Anda, tetapi tidak "
-"dienkripsi.\n"
+"Berkas tersebut hanya dapat dibaca oleh akun pengguna Anda, tetapi tidak dienkripsi.\n"
 "\n"
 "Lihat: {url}"
 
@@ -8429,22 +8212,16 @@ msgid "2. Add an API key"
 msgstr "2. Tambahkan kunci API"
 
 #: src/settings_window/wiring.rs:168
-msgid ""
-"In Immich: Account Settings → API Keys. The guide lists the permissions."
-msgstr ""
-"Di Immich: Pengaturan Akun → Kunci API. Panduan mencantumkan izin yang "
-"diperlukan."
+msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgstr "Di Immich: Pengaturan Akun → Kunci API. Panduan mencantumkan izin yang diperlukan."
 
 #: src/settings_window/wiring.rs:171
 msgid "3. Save and Connect"
 msgstr "3. Simpan dan Sambungkan"
 
 #: src/settings_window/wiring.rs:173
-msgid ""
-"Your library opens next. To back up a folder too, add it under Watch Folders."
-msgstr ""
-"Pustaka Anda akan terbuka berikutnya. Untuk mencadangkan folder juga, "
-"tambahkan di Folder Pantauan."
+msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
+msgstr "Pustaka Anda akan terbuka berikutnya. Untuk mencadangkan folder juga, tambahkan di Folder Pantauan."
 
 #: src/settings_window/wiring.rs:193
 msgid "Guide"
@@ -8533,12 +8310,8 @@ msgid "Clear Offline Albums?"
 msgstr "Bersihkan Album Luring?"
 
 #: src/settings_window/wiring/library_wiring.rs:88
-msgid ""
-"Removes all locally saved offline album copies from cache storage. Your "
-"photos on Immich are not affected."
-msgstr ""
-"Menghapus semua salinan album luring yang tersimpan secara lokal dari "
-"penyimpanan singgahan. Foto Anda di Immich tidak terpengaruh."
+msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
+msgstr "Menghapus semua salinan album luring yang tersimpan secara lokal dari penyimpanan singgahan. Foto Anda di Immich tidak terpengaruh."
 
 #: src/settings_window/wiring/library_wiring.rs:108
 msgid "Could Not Clear Offline Albums"
@@ -8612,10 +8385,8 @@ msgid "Unofficial Immich desktop client and auto-sync agent"
 msgstr "Klien desktop dan agen sinkronisasi otomatis tidak resmi untuk Immich"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid ""
-"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
-msgstr ""
-"Foto;Gambar;Video;Sinkronisasi;Cadangan;Unggah;Immich;Galeri;Hosting-mandiri;"
+msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgstr "Foto;Gambar;Video;Sinkronisasi;Cadangan;Unggah;Immich;Galeri;Hosting-mandiri;"
 
 #: setup/dev.nicx.mimick.desktop:24
 msgid "Upload with Mimick"
@@ -8626,62 +8397,32 @@ msgid "Back up and browse your photos"
 msgstr "Cadangkan dan jelajahi foto Anda"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid ""
-"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
-"monitors your folders in the background and automatically syncs photos and "
-"videos to your server."
-msgstr ""
-"Mimick adalah klien desktop Linux bawaan untuk server Immich hosting "
-"mandiri. Aplikasi ini memantau folder Anda di latar belakang dan "
-"menyinkronkan foto serta video secara otomatis ke server Anda."
+msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
+msgstr "Mimick adalah klien desktop Linux bawaan untuk server Immich hosting mandiri. Aplikasi ini memantau folder Anda di latar belakang dan menyinkronkan foto serta video secara otomatis ke server Anda."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid ""
-"Per-folder sync methods: upload only, download only, or full bidirectional "
-"sync with optional deletion mirroring."
-msgstr ""
-"Metode sinkronisasi per folder: hanya unggah, hanya unduh, atau sinkronisasi "
-"dua arah penuh dengan pencerminan penghapusan opsional."
+msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
+msgstr "Metode sinkronisasi per folder: hanya unggah, hanya unduh, atau sinkronisasi dua arah penuh dengan pencerminan penghapusan opsional."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid ""
-"Built-in Library View for browsing your timeline, managing albums, and "
-"searching with Smart Search, OCR, and metadata filters."
-msgstr ""
-"Tampilan Pustaka bawaan untuk menjelajahi garis waktu Anda, mengelola album, "
-"dan mencari dengan Pencarian Pintar, OCR, dan filter metadata."
+msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
+msgstr "Tampilan Pustaka bawaan untuk menjelajahi garis waktu Anda, mengelola album, dan mencari dengan Pencarian Pintar, OCR, dan filter metadata."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid ""
-"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
-"reliable transfers."
-msgstr ""
-"Deduplikasi SHA-1, pekerja unggahan paralel, dan antrean coba lagi luring "
-"untuk transfer yang andal."
+msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
+msgstr "Deduplikasi SHA-1, pekerja unggahan paralel, dan antrean coba lagi luring untuk transfer yang andal."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid ""
-"Environment-aware: automatically pauses on battery or metered connections. "
-"Configurable quiet hours and per-folder rules."
-msgstr ""
-"Peka lingkungan: otomatis menjeda saat daya baterai atau koneksi berkuota. "
-"Jam hening dan aturan per folder yang dapat dikonfigurasi."
+msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
+msgstr "Peka lingkungan: otomatis menjeda saat daya baterai atau koneksi berkuota. Jam hening dan aturan per folder yang dapat dikonfigurasi."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid ""
-"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
-"sandbox support."
-msgstr ""
-"Dibangun dalam Rust dengan GTK4 dan Libadwaita. Integrasi baki sistem dan "
-"dukungan sandbox Flatpak."
+msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
+msgstr "Dibangun dalam Rust dengan GTK4 dan Libadwaita. Integrasi baki sistem dan dukungan sandbox Flatpak."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid ""
-"Mimick is a community-developed client and is not affiliated with or "
-"endorsed by the Immich project."
-msgstr ""
-"Mimick adalah klien yang dikembangkan oleh komunitas dan tidak berafiliasi "
-"dengan atau didukung oleh proyek Immich."
+msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
+msgstr "Mimick adalah klien yang dikembangkan oleh komunitas dan tidak berafiliasi dengan atau didukung oleh proyek Immich."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8715,6 +8456,9 @@ msgstr "Pengaturan - Koneksi server dan folder pantauan"
 msgid "Status page with sync health dashboard"
 msgstr "Halaman status dengan dasbor kesehatan sinkronisasi"
 
+#~ msgid "More Styles"
+#~ msgstr "Gaya Lainnya"
+
 #~ msgid "Mimick - Upload"
 #~ msgstr "Mimick - Unggah"
 
@@ -8729,9 +8473,7 @@ msgstr "Halaman status dengan dasbor kesehatan sinkronisasi"
 #~ msgstr "Tambah Lokasi"
 
 #~ msgid "Free the space now. Thumbnails reload as you browse."
-#~ msgstr ""
-#~ "Kosongkan ruang sekarang. Gambar mini akan dimuat ulang saat Anda "
-#~ "menjelajah."
+#~ msgstr "Kosongkan ruang sekarang. Gambar mini akan dimuat ulang saat Anda menjelajah."
 
 #~ msgid "Copy"
 #~ msgstr "Salin"
@@ -8931,12 +8673,8 @@ msgstr "Halaman status dengan dasbor kesehatan sinkronisasi"
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "Ini menghapus pengguna dan asetnya secara permanen."
 
-#~ msgid ""
-#~ "This schedules the user for deletion. You can restore them before cleanup "
-#~ "runs."
-#~ msgstr ""
-#~ "Ini menjadwalkan penghapusan. Anda dapat memulihkannya sebelum "
-#~ "pembersihan."
+#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
+#~ msgstr "Ini menjadwalkan penghapusan. Anda dapat memulihkannya sebelum pembersihan."
 
 #~ msgid "Could Not Delete User"
 #~ msgstr "Tidak Dapat Menghapus Pengguna"

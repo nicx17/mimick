@@ -62,6 +62,14 @@ pub const CACHE_SUBDIRS: &[&str] = &[
     "open-in",
     "drag_export",
     "metadata",
+    "map_tiles",
+];
+
+const SHUMATE_MAP_IDS: &[&str] = &[
+    "versatiles-satellite",
+    "opentopomap",
+    "humanitarian",
+    "cyclosm",
 ];
 
 /// Yield to the scheduler every N file ops during a prune sweep.
@@ -71,14 +79,29 @@ fn cache_root() -> Option<PathBuf> {
     crate::profile::cache_dir()
 }
 
+fn managed_cache_dirs() -> Vec<PathBuf> {
+    let mut dirs: Vec<PathBuf> = cache_root()
+        .map(|root| CACHE_SUBDIRS.iter().map(|s| root.join(s)).collect())
+        .unwrap_or_default();
+    if let Some(shumate_root) = dirs::cache_dir().map(|d| d.join("shumate"))
+        && let Ok(entries) = std::fs::read_dir(shumate_root)
+    {
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            if let Some(s) = name.to_str()
+                && (s.starts_with("mimick-") || SHUMATE_MAP_IDS.contains(&s))
+            {
+                dirs.push(entry.path());
+            }
+        }
+    }
+    dirs
+}
+
 /// Remove every managed cache subdir. Call from `spawn_blocking`.
 pub fn clear_all_blocking() -> Result<(), String> {
-    let Some(root) = cache_root() else {
-        return Ok(());
-    };
     let mut first_error: Option<String> = None;
-    for sub in CACHE_SUBDIRS {
-        let dir = root.join(sub);
+    for dir in managed_cache_dirs() {
         if !dir.exists() {
             continue;
         }
@@ -96,12 +119,9 @@ pub fn clear_all_blocking() -> Result<(), String> {
 
 /// Bytes used by every managed cache subdir. Call from `spawn_blocking`.
 pub fn total_size_blocking() -> u64 {
-    let Some(root) = cache_root() else {
-        return 0;
-    };
     let (mut entries, mut total) = (Vec::new(), 0);
-    for sub in CACHE_SUBDIRS {
-        collect_files(&root.join(sub), &mut entries, &mut total);
+    for dir in managed_cache_dirs() {
+        collect_files(&dir, &mut entries, &mut total);
     }
     total
 }
@@ -125,13 +145,10 @@ fn is_stale(modified: SystemTime, now: SystemTime, after: std::time::Duration) -
 
 /// LRU-evict files across all subdirs until total size ≤ `cap_bytes`.
 pub fn prune_all_blocking(cap_bytes: u64) {
-    let Some(root) = cache_root() else {
-        return;
-    };
     let mut entries: Vec<(PathBuf, u64, SystemTime)> = Vec::new();
     let mut total: u64 = 0;
-    for sub in CACHE_SUBDIRS {
-        collect_files(&root.join(sub), &mut entries, &mut total);
+    for dir in managed_cache_dirs() {
+        collect_files(&dir, &mut entries, &mut total);
     }
     if total <= cap_bytes {
         return;

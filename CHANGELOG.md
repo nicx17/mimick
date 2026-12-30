@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Upgraded the **Map** page and **Set Location** dialog:
+  - Added five new free map styles: **Liberty**, **Bright**, and **Fiord** (OpenFreeMap vector themes), **Hybrid** (VersaTiles satellite imagery with vector roads, administrative boundaries, and street/place labels), and **CyclOSM** (outdoor/topographic/cycling raster tiles), organized into **Vector Themes**, **Classic & Lookalikes**, and **Satellite & Terrain** sections.
+  - Replaced plain numeric cluster circles on the map with **photo-thumbnail cluster cards** displaying each cluster's lead photo and a count pill badge, plus a cluster context menu (**Show Photos** / **Zoom to Area**) and a **Zoom to Area** header button when viewing a map area's photos.
+  - Added a **Toggle satellite view** (`Hybrid`) button and a **Remove Location** action (for clearing existing GPS coordinates) inside **Set Location**, along with bounds-aware place zoom, **Enter**/**Esc** search shortcuts, `"No places found"` feedback, and small-screen scroll support.
+  - Enabled offline map markers from **Available Offline** (pinned) albums when browsing in **Offline Mode**, with a dedicated **Unavailable Offline** status card when no offline markers exist.
+
+### Changed
+
+- Improved map clustering and rendering performance: pre-projected unit Web Mercator coordinates once per marker load, updated cluster `.selected` highlights in-place across all open member indices without rebuilding visible marker widgets, prioritized the active zoom level before prefetching adjacent zoom levels, and coalesced concurrent duplicate parent-tile downloads in `SatelliteData`.
+- Included `libshumate` and satellite map tile caches in **Settings → Storage → Clear Cache** and automatic cache-limit pruning.
+- Expanded Photon place-search language matching to include Italian (`it`) and omit `lang` for other locales so native local-script names are returned.
+
+### Fixed
+
+- Fixed a `256 px` vs. `512 px` tile-size math mismatch between `map::cluster` and `libshumate`'s 512 px vector/satellite sources that caused **Show photos in this area** to capture 4× the visible area, doubled cluster merge radius on vector/satellite maps, and over-zoomed initial camera fitting by one level.
+- Fixed antimeridian (`±180°`) marker clipping when panning across the Pacific, and fixed initial camera fitting across `±180°` centering on `0°` instead of the shortest longitude arc.
+- Fixed **Offline Mode** leaking external HTTP requests to `tiles.versatiles.org` and `photon.komoot.io`.
+- Fixed map keyboard shortcuts (`+`, `-`, `[`, `]`, `N`, `Ctrl+L`) firing while typing in a text entry, normalized legacy `["linear", 1]` MapLibre interpolation expressions for `libshumate`, prevented panning drags in **Set Location** from moving the pin on release, and raised the album scope chip clear of the map's bottom scale bar.
+
 ## [9.16.0] - 2026-12-30
 
 ### Added

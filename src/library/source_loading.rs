@@ -277,6 +277,16 @@ async fn offline_source_page(
         folders_view::sort_by_date(&mut assets, order);
         return Some((assets, false));
     }
+    if let LibrarySource::MapArea { ids, .. } = source {
+        let (page_ids, more) = ids.page(page, MAP_AREA_PAGE_SIZE);
+        let assets = ctx
+            .offline
+            .load_pinned_assets_by_ids(page_ids.to_vec())
+            .await;
+        if !assets.is_empty() || page > 1 {
+            return Some((assets, more));
+        }
+    }
     crate::offline_cache::metadata::load_source_page(cache_key, page).await
 }
 

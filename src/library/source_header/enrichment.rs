@@ -61,10 +61,21 @@ pub(super) fn enrich(ui: &Rc<LibraryWindowUi>, source: &LibrarySource) {
     }
 }
 
-/// The place's photo count, then the full-grid toggle and Back to the map.
+/// The place's photo count, then Zoom to Area, the full-grid toggle, and Back to the map.
 fn enrich_map_area(ui: &Rc<LibraryWindowUi>, count: usize) {
     *ui.header.count.borrow_mut() = Some(count_label(count as u64));
     render_facts(&ui.header);
+    let weak_zoom = Rc::downgrade(ui);
+    add_action(
+        &ui.header,
+        "zoom-fit-best-symbolic",
+        &gettext("Zoom to Area"),
+        move || {
+            if let Some(ui_zoom) = weak_zoom.upgrade() {
+                crate::library::map::zoom_to_open_area(&ui_zoom);
+            }
+        },
+    );
     ui.header.actions.append(&full_grid_toggle(ui));
     let weak_close = Rc::downgrade(ui);
     add_action(

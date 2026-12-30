@@ -75,9 +75,10 @@ fn places_from(
     span: (DateTime<Utc>, DateTime<Utc>),
     exclude: &[String],
 ) -> Vec<Nearby> {
+    let excluded: std::collections::HashSet<&str> = exclude.iter().map(String::as_str).collect();
     let mut found: Vec<Nearby> = assets
         .iter()
-        .filter(|asset| !exclude.contains(&asset.id))
+        .filter(|asset| !excluded.contains(asset.id.as_str()))
         .filter_map(|asset| nearby(asset, span))
         .collect();
     found.sort_by_key(|nearby| nearby.gap);

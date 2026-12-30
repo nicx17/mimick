@@ -55,6 +55,7 @@ fn toggle_manual_offline(ui: &Rc<LibraryWindowUi>, enabled: bool) {
     } else {
         content_state::update_footer(ui, None);
         super::load_albums(ui.clone());
+        super::map::reload_map(ui);
         navigation::reload_current(ui);
     }
 }
@@ -93,6 +94,8 @@ fn retry_connection(ui: Rc<LibraryWindowUi>) {
 pub(super) fn on_reconnected(ui: &Rc<LibraryWindowUi>) {
     super::load_albums(ui.clone());
     super::load_status(ui.clone());
+    ui.map.tiles.retry_failed();
+    super::map::reload_map(ui);
     navigation::reload_current(ui);
     ui.ctx.offline.trigger_background_refresh(ui.ctx.clone());
 }
@@ -111,6 +114,7 @@ fn watch_offline_state(ui: &Rc<LibraryWindowUi>, action: gtk::gio::SimpleAction)
             let now_offline = snap.is_offline();
             if now_offline && !was_offline {
                 super::load_albums(ui.clone());
+                super::map::reload_map(&ui);
                 if album_wiring::on_albums_page(&ui) {
                     album_wiring::refresh_albums_view(ui.clone());
                 }
@@ -134,6 +138,7 @@ fn watch_pinned_albums(ui: &Rc<LibraryWindowUi>) {
             }
             if ui.ctx.offline.is_offline() {
                 super::load_albums(ui.clone());
+                super::map::reload_map(&ui);
             }
             source_header::refresh(&ui);
         }

@@ -23,6 +23,9 @@ const MAX_ZOOM: u32 = 19;
 const MAX_DEPTH: u32 = TILE_SIZE.ilog2();
 const CACHE_BYTES: u32 = 100_000_000;
 const CACHE_MAX_AGE_DAYS: i64 = 7;
+const MISSING_LIMIT: usize = 4_096;
+
+type TileWaiter = tokio::sync::oneshot::Sender<Result<Option<glib::Bytes>, String>>;
 
 pub fn source(api: &Arc<ImmichApiClient>) -> shumate::MapSource {
     shumate::RasterRenderer::builder()
@@ -125,6 +128,7 @@ mod imp {
         pub(super) api: OnceCell<Arc<ImmichApiClient>>,
         pub(super) cache: OnceCell<shumate::FileCache>,
         pub(super) missing: RefCell<HashSet<TileId>>,
+        pub(super) inflight: RefCell<std::collections::HashMap<TileId, Vec<super::TileWaiter>>>,
         pub(super) paused_until: Cell<Option<Instant>>,
     }
 
@@ -199,9 +203,11 @@ impl SatelliteData {
     }
 
     fn cache(&self) -> &shumate::FileCache {
-        self.imp()
-            .cache
-            .get_or_init(|| shumate::FileCache::new_full(CACHE_BYTES, SOURCE_ID, None))
+        self.imp().cache.get_or_init(|| {
+            let dir = crate::profile::cache_dir()
+                .map(|root| root.join("map_tiles").to_string_lossy().into_owned());
+            shumate::FileCache::new_full(CACHE_BYTES, SOURCE_ID, dir.as_deref())
+        })
     }
 
     async fn tile_png(
@@ -242,12 +248,50 @@ impl SatelliteData {
             let Some(ancestor) = id.ancestor(depth) else {
                 break;
             };
-            if let Some(bytes) = self.imagery(ancestor).await? {
+            if let Some(bytes) = self.imagery_shared(ancestor).await? {
                 return Ok(Some((depth, bytes)));
             }
-            self.imp().missing.borrow_mut().insert(ancestor);
+            let mut missing = self.imp().missing.borrow_mut();
+            if missing.len() >= MISSING_LIMIT {
+                missing.clear();
+            }
+            missing.insert(ancestor);
         }
         Ok(None)
+    }
+
+    /// Coalesce concurrent requests for the same ancestor tile so zooming past max coverage
+    /// downloads the parent WebP once instead of 4-16 times in parallel.
+    async fn imagery_shared(&self, id: TileId) -> Result<Option<glib::Bytes>, glib::Error> {
+        let rx = {
+            let mut inflight = self.imp().inflight.borrow_mut();
+            if let Some(waiters) = inflight.get_mut(&id) {
+                let (tx, rx) = tokio::sync::oneshot::channel();
+                waiters.push(tx);
+                Some(rx)
+            } else {
+                inflight.insert(id, Vec::new());
+                None
+            }
+        };
+        if let Some(rx) = rx {
+            return match rx.await {
+                Ok(Ok(bytes)) => Ok(bytes),
+                Ok(Err(msg)) => Err(tile_error(id, &msg)),
+                Err(_) => Ok(None),
+            };
+        }
+        let result = self.imagery(id).await;
+        let broadcast = match &result {
+            Ok(bytes) => Ok(bytes.clone()),
+            Err(err) => Err(err.message().to_string()),
+        };
+        if let Some(waiters) = self.imp().inflight.borrow_mut().remove(&id) {
+            for tx in waiters {
+                let _ = tx.send(broadcast.clone());
+            }
+        }
+        result
     }
 
     /// A tile's WebP from the cache, revalidated once it is old; a stale copy is used when offline.

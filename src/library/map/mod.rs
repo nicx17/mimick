@@ -29,4 +29,6 @@ pub use layout::{hides_controls, photos_full, set_photos_full, sync as sync_layo
 pub use locate::{background_position, current_position};
 pub use location_dialog::{LocationTarget, pick_location, set_location, set_location_for_asset};
 pub use minimap::attach as attach_minimap;
-pub use view::{MapView, build_map_view, connect_map_view};
+pub use view::{
+    MapView, build_map_view, connect_map_view, reload as reload_map, zoom_to_open_area,
+};

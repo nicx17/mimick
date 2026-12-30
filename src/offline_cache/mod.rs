@@ -14,7 +14,9 @@ use parking_lot::Mutex;
 use tokio::sync::watch;
 use tokio_util::sync::CancellationToken;
 
-use crate::api_client::{AssetDetails, ImmichApiClient, LibraryAlbum, ThumbnailSize};
+use crate::api_client::{
+    AssetDetails, ImmichApiClient, LibraryAlbum, LibraryAsset, MapMarker, ThumbnailSize,
+};
 use crate::app_context::AppContext;
 use crate::queue_manager::QueueManager;
 
@@ -269,6 +271,34 @@ impl OfflineManager {
         .unwrap_or_default()
     }
 
+    /// Geotagged markers extracted from pinned offline album manifests (optionally one album).
+    pub async fn load_offline_map_markers(&self, album_id: Option<String>) -> Vec<MapMarker> {
+        let Some(root) = pinned::active_offline_root() else {
+            return Vec::new();
+        };
+        tokio::task::spawn_blocking(move || offline_markers_from_root(&root, album_id.as_deref()))
+            .await
+            .unwrap_or_default()
+    }
+
+    /// Resolve assets by ID from pinned offline album manifests, preserving `ids` order.
+    pub async fn load_pinned_assets_by_ids(&self, ids: Vec<String>) -> Vec<LibraryAsset> {
+        let Some(root) = pinned::active_offline_root() else {
+            return Vec::new();
+        };
+        tokio::task::spawn_blocking(move || {
+            let mut by_id = HashMap::new();
+            for manifest in pinned::load_all_manifests(&root) {
+                for asset in manifest.assets {
+                    by_id.entry(asset.id.clone()).or_insert(asset);
+                }
+            }
+            ids.iter().filter_map(|id| by_id.remove(id)).collect()
+        })
+        .await
+        .unwrap_or_default()
+    }
+
     pub async fn load_cached_details(&self, asset_id: &str) -> Option<AssetDetails> {
         if let Some(root) = pinned::active_offline_root() {
             let id = asset_id.to_string();
@@ -307,6 +337,35 @@ fn load_initial_pinned_state() -> (HashSet<String>, HashMap<String, OfflineAlbum
         );
     }
     (ids, statuses)
+}
+
+fn offline_markers_from_root(root: &std::path::Path, album_id: Option<&str>) -> Vec<MapMarker> {
+    let manifests = match album_id {
+        Some(id) => pinned::load_manifest(root, id).into_iter().collect(),
+        None => pinned::load_all_manifests(root),
+    };
+    let mut seen = HashSet::new();
+    let mut out = Vec::new();
+    for manifest in manifests {
+        for asset in manifest.assets {
+            let Some(exif) = asset.exif_info else {
+                continue;
+            };
+            let (Some(lat), Some(lon)) = (exif.latitude, exif.longitude) else {
+                continue;
+            };
+            if lat.is_finite() && lon.is_finite() && seen.insert(asset.id.clone()) {
+                out.push(MapMarker {
+                    id: asset.id,
+                    lat,
+                    lon,
+                    city: exif.city,
+                    country: exif.country,
+                });
+            }
+        }
+    }
+    out
 }
 
 #[cfg(test)]

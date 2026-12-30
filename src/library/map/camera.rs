@@ -6,11 +6,29 @@ use gtk::prelude::*;
 use libadwaita::prelude::*;
 use shumate::prelude::*;
 
-use super::cluster::{self, View};
+use super::cluster::{self, View, WEB_TILE_PX};
 
 /// One press of a rotate button.
 pub const ROTATE_STEP: f64 = PI / 4.0;
 const ROTATE_MS: u32 = 250;
+
+/// Active reference source's tile size in pixels (512 for vector/satellite, 256 for classic raster).
+pub fn tile_size_of(map: &shumate::SimpleMap) -> f64 {
+    map.viewport()
+        .and_then(|vp| vp.reference_map_source())
+        .map_or(WEB_TILE_PX, |source| f64::from(source.tile_size()))
+}
+
+/// Convert a 256 px web-map zoom level to `map`'s active source zoom level.
+pub fn source_zoom(map: &shumate::SimpleMap, web_zoom: f64) -> f64 {
+    let tile = tile_size_of(map);
+    let shift = if tile > 0.0 {
+        (tile / WEB_TILE_PX).log2()
+    } else {
+        0.0
+    };
+    (web_zoom - shift).max(0.0)
+}
 
 /// What `map` shows right now; `None` before it has a size.
 pub fn view_of(map: &shumate::SimpleMap) -> Option<View> {
@@ -20,6 +38,7 @@ pub fn view_of(map: &shumate::SimpleMap) -> Option<View> {
         lat: viewport.latitude(),
         lon: viewport.longitude(),
         zoom: viewport.zoom_level(),
+        tile_size: tile_size_of(map),
         width: f64::from(width),
         height: f64::from(height),
         rotation: viewport.rotation(),
@@ -34,7 +53,7 @@ pub fn keep_in_world(map: &shumate::SimpleMap) {
         return;
     };
     let (_, tall) = view.extent();
-    let min_zoom = cluster::min_zoom_for(tall);
+    let min_zoom = cluster::min_zoom_for(tall, view.tile_size);
     let floor = min_zoom.floor() as u32;
     if viewport.min_zoom_level() != floor {
         viewport.set_min_zoom_level(floor);
@@ -42,7 +61,7 @@ pub fn keep_in_world(map: &shumate::SimpleMap) {
     if view.zoom < min_zoom {
         viewport.set_zoom_level(min_zoom);
     }
-    let lat = cluster::clamp_centre_lat(view.lat, viewport.zoom_level(), tall);
+    let lat = cluster::clamp_centre_lat(view.lat, viewport.zoom_level(), view.tile_size, tall);
     if (lat - view.lat).abs() > 1e-9 {
         inner.center_on(lat, view.lon);
     }
@@ -101,7 +120,8 @@ fn animate_rotation(map: &shumate::SimpleMap, target: f64) {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::north_target;
+    use std::f64::consts::TAU;
 
     #[test]
     fn north_is_reached_the_short_way() {
