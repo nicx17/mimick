@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [9.16.0] - 2026-12-30
+
 ### Added
 
 - Overhauled the **Upload Staging** window (**Open With Mimick** / `--upload`): live file-count and total-size header subtitle, **Add Files…** and **Remove** actions, library-style click-to-preview dialog (with Prev/Next navigation, external open, select, and remove) plus toggleable selection mode and right-click/long-press tile menu, file-size pills, drag-and-drop overlay, a responsive bottom bar with destination **Album** and optional searchable map **Location** pickers, an offline notice banner, and a post-upload completion view (**Add More Files…** / **Close**). Also fixed dropped files being ignored when uploading without explicit selection.
@@ -33,8 +35,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Migrated metadata, smart-filtered, OCR, album, missing-location, and statistics searches to Immich `v3.2+` Search v2 (`filter`, `cursor`/`nextCursor`, and `orderBy`), falling back to legacy flat filters on Immich `v3.0`–`v3.1`.
 - Added an admin-only **Server Management** page under **Utilities** (and in the main menu, enabled when `Account.is_admin` is true) with tabbed **Overview** (storage, library totals, version check, runtime stack, feature flags, per-user usage, integrity report inspector, and test email), **Queues** (Resources-inspired scrolling grid graphs, aggregate system activity hero chart, visible Pause/Resume, Missing/All/Start, Empty, and Clear Failed buttons on each card, manual jobs), **Libraries** (list, scan, create, edit, delete), **Backups** (list, trigger, download, delete), and **Users** (search, create, edit, quota, admin toggle, soft/permanent delete, restore).
 
+### Changed
+
+- Reduced library RAM usage by splitting preview caches, fixing UI reference cycles, and adding cacheless disk-cache mode (`#382`, `#383`).
+- Updated dependencies (`ashpd`, `ksni 0.4`, `oo7`, and Cargo/Flatpak lockfiles) and refreshed 100% translations across all 21 languages (`#387`, `#389`, `#390`).
+
 ### Fixed
 
+- Fixed clicking albums in **Albums** list view not opening the album (`#390`).
+- Fixed **Make Available Offline** album downloads and multi-item/concurrent album downloads not updating the download progress bar (`#390`).
+- Filtered **Albums** and sidebar album lists in **Offline Mode** to show only albums marked **Available Offline**, with a dedicated **No Offline Albums** empty state (`#390`).
 - Fixed the **Albums → Shared** filter dropping albums shared by you (and albums shared via public shared links with `hasSharedLink`), and showed the empty state when no shared albums exist instead of a blank page.
 - Fixed inconsistent thumbnail aspect ratios in **Albums** and **Places** list view by locking cover thumbnails inside a fixed-size square `GtkOverlay` spacer, and refined the **Pinned** (`mimick-pin-symbolic`) and **Available Offline** (`mimick-offline-symbolic`) symbolic icons.
 

@@ -101,6 +101,13 @@ Per-release highlights and live open issues are on the [roadmap page](https://mi
 - [x] **AUR Package** — `mimick` on the Arch User Repository (#295).
 - [x] **AppImages** — x86_64 and aarch64 AppImages attached to each release (#295).
 
+### 9.16.0 Offline Mode, Auto Location, Web Parity & Upload Staging
+- [x] **Offline Mode & Offline Albums** — Automatic server-unreachable fallback, manual Offline Mode toggle, on-disk metadata cache, cacheless mode support, and per-album **Make Available Offline** with live download progress and offline-only album filtering (#386, #387, #390).
+- [x] **Automatic Upload Location Tagging** — Per-folder and linked-album **Upload Location** rules using the XDG Location portal or a searchable map picker, with optional overwrite protection (#88, #387).
+- [x] **Upload Staging Overhaul** — Redesigned `--upload` / Open With Mimick window with live counts/size, preview dialog, selection mode, drag-and-drop overlay, album & location pickers, and post-upload summary (#387).
+- [x] **Immich Web Parity & Admin Console** — Bulk tagging & ratings, Account Preferences/Profile/API Keys, Recently Added timeline, dedicated Memories page, lightbox film strip & Asset Files inspector, RAW+JPEG pair stacking, Live Photo link/unlink, Workflows, Shared People & People Groups, Search v2, Albums list/year-group/pin/filter parity, and admin Server Management with live queue graphs (#383, #389, #390).
+- [x] **Memory, Stability & Translations** — Split preview caches, fixed UI reference cycles, updated `ashpd`/`ksni 0.4`/`oo7` dependencies, and refreshed 100% translations across all 21 languages (#382, #387, #389, #390).
+
 ### 9.15.4 Immich v4 Compatibility & Bug Fixes
 - [x] **Immich v4.0.0 API Compatibility** — `PATCH` with `PUT` fallback for `v3.x`, UUID lookup when leaving shared albums, and handling for newly nullable `v4` string fields (#359).
 - [x] **Keyring Compatibility (`zbus 5`)** — Pinned `ashpd` (`0.13.13`) and `oo7` (`0.6.0`) to keep the `xdg-dbus-proxy < 0.1.6` handshake workaround (#350, #359).
@@ -143,9 +150,7 @@ Per-release highlights and live open issues are on the [roadmap page](https://mi
 
 Finished on `main` and coming in the next release (see the Unreleased section of [CHANGELOG.md](CHANGELOG.md)).
 
-Nothing merged yet since 9.15.4.
-
-*(On branch `feat/web-parity-updates`: bulk tagging & rating, Account Preferences/Profile/API Keys, offline asset badge & download guard, Recently Added timeline, People bulk hide/unhide/sort/unnamed/cover, Albums filter/sort/year-group/list/pin, shared-link custom slug, Search offline/transcoded/order filters & v2 `filter`/`cursor`, Live Photo link/unlink, dedicated Memories page, lightbox film strip, RAW+JPEG pair stacking, in-album search, Workflows page, Shared People & People Groups, lightbox Asset Files inspector, and admin Server Management page with live queue graphs, integrity inspector, version check, feature flags, runtime versions, and test email. On branch `feat/auto-location-offline`: per-folder automatic upload location tagging `#88` with searchable map picker, and Offline Mode with per-album Make Available Offline `#386`.)*
+Nothing merged yet since 9.16.0.
 
 ---
 

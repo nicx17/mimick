@@ -118,6 +118,21 @@
   </keywords>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="9.16.0" date="2026-12-30">
+      <description translate="no">
+        <p>Browse your library offline, tag uploads with locations automatically, and enjoy a redesigned Upload Staging window and richer Immich features</p>
+        <ul>
+          <li>Offline Mode: browse cached photos and save individual albums for offline access with live download progress, automatically falling back when your server is unreachable.</li>
+          <li>Automatic upload locations: tag new uploads per folder using your current device location or a location picked on the map, without overwriting existing GPS data unless you choose to.</li>
+          <li>Redesigned Upload Staging window: preview files before uploading, select or drag and drop more items, and pick a destination album and location right from the bottom bar.</li>
+          <li>Richer Albums view: switch between grid and compact list views, group albums by year, filter by owned or shared, and pin favorite albums to the top.</li>
+          <li>Bulk tagging, ratings, and Live Photos: tag or rate multiple photos at once, link or unlink Live Photos, and stack RAW+JPEG pairs inside an album.</li>
+          <li>More ways to browse: dedicated Memories and Recently Added pages, a thumbnail film strip below the photo viewer, faster search with new filters, and Shared People and People Groups.</li>
+          <li>Account, Workflows, and Server Management: edit your profile name, API keys, and Immich preferences, run Workflows, and monitor queues, libraries, backups, and users from the admin console.</li>
+          <li>Lower memory usage and an optional cacheless mode if you prefer not to store thumbnails or metadata on disk.</li>
+        </ul>
+      </description>
+    </release>
     <release version="9.15.4" date="2026-12-19">
       <description translate="no">
         <p>Immich v4.0.0 compatibility, memory fix, and stability updates</p>
