@@ -118,6 +118,19 @@
   </keywords>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="9.16.0" date="2026-12-30">
+      <description translate="no">
+        <p>Offline Mode, automatic upload location tagging, and Upload Staging overhaul</p>
+        <ul>
+          <li>Added Offline Mode with automatic fallback, manual toggle, on-disk metadata cache, and per-album Make Available Offline downloads with live progress tracking.</li>
+          <li>Added per-folder automatic upload location tagging via the XDG Location portal or a searchable map picker.</li>
+          <li>Overhauled the Upload Staging window with preview dialog, selection mode, drag-and-drop overlay, and album/location pickers.</li>
+          <li>Added Immich web parity features: bulk tagging and ratings, Account Preferences/Profile/API Keys, Recently Added timeline, Memories page, lightbox film strip and Asset Files inspector, Workflows, Shared People and People Groups, Search v2, and Admin Server Management.</li>
+          <li>Added Albums list view, year grouping, pin/unpin, and Owned/Shared filters, and fixed list-view clicks, thumbnails, and offline album filtering.</li>
+          <li>Reduced memory usage, added cacheless mode, updated dependencies, and refreshed 100% translations across all 21 languages.</li>
+        </ul>
+      </description>
+    </release>
     <release version="9.15.4" date="2026-12-19">
       <description translate="no">
         <p>Immich v4.0.0 compatibility, memory fix, and stability updates</p>
