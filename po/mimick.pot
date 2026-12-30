@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:07+0530\n"
+"POT-Creation-Date: 2026-12-30 14:23+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1616,11 +1616,11 @@ msgstr ""
 msgid "Delete Album…"
 msgstr ""
 
-#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:195
+#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:162
 msgid "Unpin Album"
 msgstr ""
 
-#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:196
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:163
 #: src/library/albums_view/menu.rs:27 src/library/albums_view/menu.rs:44
 msgid "Pin Album"
 msgstr ""
@@ -1930,44 +1930,28 @@ msgstr ""
 msgid "Could not load albums: {err}"
 msgstr ""
 
-#: src/library/albums_view.rs:400
+#: src/library/albums_view.rs:429
 msgid "Shared by you"
 msgstr ""
 
-#: src/library/albums_view.rs:402
+#: src/library/albums_view.rs:431
 msgid "Your albums"
 msgstr ""
 
-#: src/library/albums_view.rs:405
+#: src/library/albums_view.rs:434
 msgid "Recent"
 msgstr ""
 
-#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
+#: src/library/albums_view.rs:436 src/library/albums_view/list.rs:133
 msgid "Shared with you"
 msgstr ""
 
-#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
+#: src/library/albums_view.rs:468 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] ""
 msgstr[1] ""
-
-#: src/library/albums_view.rs:473
-msgid "Couldn't Tell Which Albums Are Yours"
-msgstr ""
-
-#: src/library/albums_view.rs:474
-msgid "Your API key needs the 'user.read' permission."
-msgstr ""
-
-#: src/library/albums_view.rs:478
-msgid "No Shared Albums"
-msgstr ""
-
-#: src/library/albums_view.rs:479
-msgid "Share one of your albums, or ask someone to share one with you."
-msgstr ""
 
 #: src/library/albums_view/controls.rs:71
 msgid "Reverse sort order"
@@ -1978,8 +1962,8 @@ msgid "Group by year"
 msgstr ""
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
-#: src/library/places_view.rs:190
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
+#: src/library/places_view.rs:191
 msgid "List view"
 msgstr ""
 
@@ -1991,29 +1975,53 @@ msgstr ""
 msgid "Collapse all"
 msgstr ""
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
 msgid "Grid view"
 msgstr ""
 
-#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:155
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:122
 msgid "Owned"
 msgstr ""
 
-#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:153
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:120
 msgid "Shared"
 msgstr ""
 
-#: src/library/albums_view/list.rs:132 src/library/albums_view/tile.rs:62
+#: src/library/albums_view/list.rs:99 src/library/albums_view/tile.rs:62
 msgid "Pinned"
 msgstr ""
 
-#: src/library/albums_view/list.rs:139 src/library/albums_view/tile.rs:96
+#: src/library/albums_view/list.rs:106 src/library/albums_view/tile.rs:96
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/library/albums_view/list.rs:229
+msgid "No Offline Albums"
+msgstr ""
+
+#: src/library/albums_view/list.rs:230
+msgid "Mark albums as Available Offline while connected to view them here."
+msgstr ""
+
+#: src/library/albums_view/list.rs:234
+msgid "Couldn't Tell Which Albums Are Yours"
+msgstr ""
+
+#: src/library/albums_view/list.rs:235
+msgid "Your API key needs the 'user.read' permission."
+msgstr ""
+
+#: src/library/albums_view/list.rs:239
+msgid "No Shared Albums"
+msgstr ""
+
+#: src/library/albums_view/list.rs:240
+msgid "Share one of your albums, or ask someone to share one with you."
+msgstr ""
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
@@ -4404,7 +4412,7 @@ msgid "HTTP 403"
 msgstr ""
 
 #: src/library/masonry/canvas/interaction.rs:292
-#: src/library/staging_view/model_helpers.rs:120
+#: src/library/staging_view/model_helpers.rs:117
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -4535,80 +4543,80 @@ msgstr ""
 msgid "Offline — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr ""
 
-#: src/library/offline_ui.rs:85
+#: src/library/offline_ui.rs:86
 msgid "Still unable to reach the Immich server"
 msgstr ""
 
-#: src/library/offline_ui.rs:143
+#: src/library/offline_ui.rs:156
 msgid "Offline Mode — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:145
+#: src/library/offline_ui.rs:158
 msgid "Offline Mode — disk caching is off"
 msgstr ""
 
-#: src/library/offline_ui.rs:147
+#: src/library/offline_ui.rs:160
 msgid "Go Online"
 msgstr ""
 
-#: src/library/offline_ui.rs:150
+#: src/library/offline_ui.rs:163
 msgid "Server unreachable — showing cached library"
 msgstr ""
 
-#: src/library/offline_ui.rs:152
+#: src/library/offline_ui.rs:165
 msgid "Server unreachable — disk caching is off"
 msgstr ""
 
-#: src/library/offline_ui.rs:202
+#: src/library/offline_ui.rs:215
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr ""
 
-#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:228
 msgid "Connect to the server to make this album available offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:222
+#: src/library/offline_ui.rs:235
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr ""
 
-#: src/library/offline_ui.rs:237
+#: src/library/offline_ui.rs:250
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr ""
 
-#: src/library/offline_ui.rs:240
+#: src/library/offline_ui.rs:253
 msgid "Downloading for offline use…"
 msgstr ""
 
-#: src/library/offline_ui.rs:241
+#: src/library/offline_ui.rs:254
 msgid "Available offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:242
+#: src/library/offline_ui.rs:255
 msgid "Offline sync incomplete"
 msgstr ""
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:263
 msgid "Unavailable Offline"
 msgstr ""
 
-#: src/library/offline_ui.rs:252
+#: src/library/offline_ui.rs:265
 msgid ""
 "Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr ""
 
-#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4719,7 +4727,7 @@ msgstr ""
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr ""
 
-#: src/library/people_view.rs:220 src/library/places_view.rs:285
+#: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
 msgstr ""
 
@@ -4932,42 +4940,42 @@ msgstr ""
 msgid "Sepia"
 msgstr ""
 
-#: src/library/places_view.rs:123
+#: src/library/places_view.rs:124
 msgid "Filter places"
 msgstr ""
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "A – Z"
 msgstr ""
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "Z – A"
 msgstr ""
 
-#: src/library/places_view.rs:130
+#: src/library/places_view.rs:131
 msgid "Sort places"
 msgstr ""
 
-#: src/library/places_view.rs:221
+#: src/library/places_view.rs:222
 msgid "Could Not Load Places"
 msgstr ""
 
-#: src/library/places_view.rs:239
+#: src/library/places_view.rs:240
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/places_view.rs:280
+#: src/library/places_view.rs:281
 msgid "No Places"
 msgstr ""
 
-#: src/library/places_view.rs:281
+#: src/library/places_view.rs:282
 msgid "Photos with location data appear here grouped by city."
 msgstr ""
 
-#: src/library/places_view.rs:286
+#: src/library/places_view.rs:287
 msgid "No places match your filter."
 msgstr ""
 
@@ -5530,7 +5538,7 @@ msgid "Never expires"
 msgstr ""
 
 #: src/library/shared_links_view.rs:435 src/library/staging_view/layout.rs:276
-#: src/library/staging_view/model_helpers.rs:159
+#: src/library/staging_view/model_helpers.rs:156
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr ""
@@ -6358,11 +6366,11 @@ msgstr ""
 msgid "Upload to library"
 msgstr ""
 
-#: src/library/source_loading.rs:244
+#: src/library/source_loading.rs:233
 msgid "Search is unavailable while offline."
 msgstr ""
 
-#: src/library/source_loading.rs:270
+#: src/library/source_loading.rs:259
 msgid ""
 "Not available offline. Open while online or make album available offline."
 msgstr ""
@@ -6539,34 +6547,34 @@ msgstr ""
 msgid "Clear upload location"
 msgstr ""
 
-#: src/library/staging_view/model_helpers.rs:116
+#: src/library/staging_view/model_helpers.rs:113
 msgid "No files staged"
 msgstr ""
 
-#: src/library/staging_view/model_helpers.rs:125
+#: src/library/staging_view/model_helpers.rs:122
 #, rust-format
 msgid "{selected} of {n} selected"
 msgstr ""
 
-#: src/library/staging_view/model_helpers.rs:142
+#: src/library/staging_view/model_helpers.rs:139
 msgid "Queuing…"
 msgstr ""
 
-#: src/library/staging_view/model_helpers.rs:147
+#: src/library/staging_view/model_helpers.rs:144
 #, rust-format
 msgid "Upload {n} Selected"
 msgid_plural "Upload {n} Selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/staging_view/model_helpers.rs:155
+#: src/library/staging_view/model_helpers.rs:152
 #, rust-format
 msgid "Upload {n} File"
 msgid_plural "Upload {n} Files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/staging_view/model_helpers.rs:180
+#: src/library/staging_view/model_helpers.rs:177
 #, rust-format
 msgid ""
 "{n} file queued for upload to “{album}”. Progress is visible in the queue "
@@ -6577,7 +6585,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/staging_view/model_helpers.rs:188
+#: src/library/staging_view/model_helpers.rs:185
 #, rust-format
 msgid ""
 "{n} file queued for upload to your library. Progress is visible in the queue "
@@ -6588,32 +6596,32 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/staging_view/model_helpers.rs:198
+#: src/library/staging_view/model_helpers.rs:195
 #, rust-format
 msgid "{skipped} file skipped."
 msgid_plural "{skipped} files skipped."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/staging_view/model_helpers.rs:212
+#: src/library/staging_view/model_helpers.rs:209
 msgid "Could not queue selected files for upload"
 msgstr ""
 
-#: src/library/staging_view/model_helpers.rs:217
+#: src/library/staging_view/model_helpers.rs:214
 #, rust-format
 msgid "Queued {n} file for “{album}”"
 msgid_plural "Queued {n} files for “{album}”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/staging_view/model_helpers.rs:225
+#: src/library/staging_view/model_helpers.rs:222
 #, rust-format
 msgid "Queued {n} file for upload"
 msgid_plural "Queued {n} files for upload"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/staging_view/model_helpers.rs:233
+#: src/library/staging_view/model_helpers.rs:230
 #, rust-format
 msgid "Queued {n} file ({skipped} skipped)"
 msgid_plural "Queued {n} files ({skipped} skipped)"

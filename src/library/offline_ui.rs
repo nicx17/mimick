@@ -54,6 +54,7 @@ fn toggle_manual_offline(ui: &Rc<LibraryWindowUi>, enabled: bool) {
         on_reconnected(ui);
     } else {
         content_state::update_footer(ui, None);
+        super::load_albums(ui.clone());
         navigation::reload_current(ui);
     }
 }
@@ -98,6 +99,7 @@ pub(super) fn on_reconnected(ui: &Rc<LibraryWindowUi>) {
 
 fn watch_offline_state(ui: &Rc<LibraryWindowUi>, action: gtk::gio::SimpleAction) {
     let mut rx = ui.ctx.offline.subscribe();
+    let mut was_offline = ui.ctx.offline.is_offline();
     let weak = Rc::downgrade(ui);
     glib::MainContext::default().spawn_local(async move {
         while rx.changed().await.is_ok() {
@@ -106,6 +108,14 @@ fn watch_offline_state(ui: &Rc<LibraryWindowUi>, action: gtk::gio::SimpleAction)
                 break;
             };
             apply_snapshot(&ui, &action, snap);
+            let now_offline = snap.is_offline();
+            if now_offline && !was_offline {
+                super::load_albums(ui.clone());
+                if album_wiring::on_albums_page(&ui) {
+                    album_wiring::refresh_albums_view(ui.clone());
+                }
+            }
+            was_offline = now_offline;
         }
     });
 }
@@ -121,6 +131,9 @@ fn watch_pinned_albums(ui: &Rc<LibraryWindowUi>) {
             };
             if ui.content_stack.visible_child_name().as_deref() == Some("albums") {
                 album_wiring::refresh_albums_view(ui.clone());
+            }
+            if ui.ctx.offline.is_offline() {
+                super::load_albums(ui.clone());
             }
             source_header::refresh(&ui);
         }

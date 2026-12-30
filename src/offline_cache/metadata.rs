@@ -45,23 +45,6 @@ fn read_json<T: DeserializeOwned>(path: &Path) -> Option<T> {
     serde_json::from_slice(&bytes).ok()
 }
 
-pub fn save_albums(albums: &[LibraryAlbum]) {
-    let Some(root) = metadata_root() else {
-        return;
-    };
-    let path = root.join("albums.json");
-    let cloned = albums.to_vec();
-    tokio::task::spawn_blocking(move || write_json(&path, &cloned));
-}
-
-pub async fn load_albums() -> Option<Vec<LibraryAlbum>> {
-    let path = metadata_root()?.join("albums.json");
-    tokio::task::spawn_blocking(move || read_json(&path))
-        .await
-        .ok()
-        .flatten()
-}
-
 pub fn save_current_user_id(user_id: &str) {
     let Some(root) = metadata_root() else {
         return;

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:07+0530\n"
+"POT-Creation-Date: 2026-12-30 14:23+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: German\n"
@@ -39,7 +39,9 @@ msgstr "Albenliste ist nicht verfügbar"
 
 #: src/api_client/albums.rs:71
 msgid "Reconnect to the Immich server before refreshing albums."
-msgstr "Stellen Sie die Verbindung zum Immich-Server wieder her, bevor Sie Alben aktualisieren."
+msgstr ""
+"Stellen Sie die Verbindung zum Immich-Server wieder her, bevor Sie Alben "
+"aktualisieren."
 
 #: src/api_client/albums.rs:177
 msgid "Failed to fetch albums"
@@ -63,16 +65,26 @@ msgstr "Keine aktive Verbindung"
 
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
-msgstr "Der Server hat mit HTTP {status} geantwortet. Überprüfen Sie die Serverprotokolle und versuchen Sie es nach Bestätigung der aktuellen Konfiguration erneut."
+msgid ""
+"The server responded with HTTP {status}. Check the server logs and retry "
+"after confirming the current configuration."
+msgstr ""
+"Der Server hat mit HTTP {status} geantwortet. Überprüfen Sie die "
+"Serverprotokolle und versuchen Sie es nach Bestätigung der aktuellen "
+"Konfiguration erneut."
 
 #: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich hat den API-Schlüssel abgelehnt"
 
 #: src/api_client/errors.rs:50
-msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
-msgstr "Aktualisieren Sie den API-Schlüssel in den Einstellungen und stellen Sie sicher, dass er weiterhin über die erforderlichen Berechtigungen für Medien und Alben verfügt (vollständige Liste siehe README)."
+msgid ""
+"Update the API key in Settings and confirm it still has the required Asset "
+"and Album permissions (see README for the full list)."
+msgstr ""
+"Aktualisieren Sie den API-Schlüssel in den Einstellungen und stellen Sie "
+"sicher, dass er weiterhin über die erforderlichen Berechtigungen für Medien "
+"und Alben verfügt (vollständige Liste siehe README)."
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -80,31 +92,47 @@ msgstr "Eine Albenreferenz ist nicht mehr gültig"
 
 #: src/api_client/errors.rs:60
 msgid "Refresh the album list or choose a different album before retrying."
-msgstr "Aktualisieren Sie die Albenliste oder wählen Sie ein anderes Album, bevor Sie es erneut versuchen."
+msgstr ""
+"Aktualisieren Sie die Albenliste oder wählen Sie ein anderes Album, bevor "
+"Sie es erneut versuchen."
 
 #: src/api_client/errors.rs:64 src/api_client/upload.rs:443
 msgid "Immich rejected a file as too large"
 msgstr "Immich hat eine Datei als zu groß abgelehnt"
 
 #: src/api_client/errors.rs:66
-msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
-msgstr "Verringern Sie die Dateigröße, erhöhen Sie das Upload-Limit des Servers oder überspringen Sie zu große Dateien mit Ordnerregeln."
+msgid ""
+"Reduce the file size, raise the server upload limit, or skip oversized files "
+"with folder rules."
+msgstr ""
+"Verringern Sie die Dateigröße, erhöhen Sie das Upload-Limit des Servers oder "
+"überspringen Sie zu große Dateien mit Ordnerregeln."
 
 #: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich hat die Anfrage wegen Ratenbegrenzung vorübergehend abgelehnt"
 
 #: src/api_client/errors.rs:72
-msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
-msgstr "Warten Sie einen Moment und versuchen Sie es erneut. Wenn dies häufiger vorkommt, verringern Sie die Anzahl gleichzeitiger Uploads oder überprüfen Sie die Limits des Reverse-Proxys."
+msgid ""
+"Wait a moment and retry. If this happens often, lower upload concurrency or "
+"check reverse proxy limits."
+msgstr ""
+"Warten Sie einen Moment und versuchen Sie es erneut. Wenn dies häufiger "
+"vorkommt, verringern Sie die Anzahl gleichzeitiger Uploads oder überprüfen "
+"Sie die Limits des Reverse-Proxys."
 
 #: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich ist vorübergehend nicht verfügbar"
 
 #: src/api_client/errors.rs:78
-msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
-msgstr "Warten Sie einen Moment und versuchen Sie es erneut. Falls das Problem weiterhin besteht, überprüfen Sie die Protokolle von Server und Reverse-Proxy."
+msgid ""
+"Wait a moment and retry. If it keeps happening, inspect the server and "
+"reverse proxy logs."
+msgstr ""
+"Warten Sie einen Moment und versuchen Sie es erneut. Falls das Problem "
+"weiterhin besteht, überprüfen Sie die Protokolle von Server und Reverse-"
+"Proxy."
 
 #: src/api_client/errors.rs:94
 msgid "the upload"
@@ -168,15 +196,24 @@ msgstr "Die Anfrage an Immich wurde wegen Zeitüberschreitung abgebrochen"
 
 #: src/api_client/errors.rs:128
 msgid "Check network quality and server responsiveness, then retry."
-msgstr "Überprüfen Sie die Netzwerkqualität und die Serverantwortzeit und versuchen Sie es dann erneut."
+msgstr ""
+"Überprüfen Sie die Netzwerkqualität und die Serverantwortzeit und versuchen "
+"Sie es dann erneut."
 
 #: src/api_client/errors.rs:135
-msgid "Check the configured URLs, your network connection, and whether the server is online."
-msgstr "Überprüfen Sie die konfigurierten URLs, Ihre Netzwerkverbindung und ob der Server online ist."
+msgid ""
+"Check the configured URLs, your network connection, and whether the server "
+"is online."
+msgstr ""
+"Überprüfen Sie die konfigurierten URLs, Ihre Netzwerkverbindung und ob der "
+"Server online ist."
 
 #: src/api_client/errors.rs:143
-msgid "Retry the request after checking network connectivity and server health."
-msgstr "Wiederholen Sie die Anfrage, nachdem Sie die Netzwerkverbindung und den Serverstatus überprüft haben."
+msgid ""
+"Retry the request after checking network connectivity and server health."
+msgstr ""
+"Wiederholen Sie die Anfrage, nachdem Sie die Netzwerkverbindung und den "
+"Serverstatus überprüft haben."
 
 #: src/api_client/errors.rs:153
 msgid "The upload request failed before completion"
@@ -200,27 +237,34 @@ msgstr "Die Vorschaubild-Anfrage ist vor dem Abschluss fehlgeschlagen"
 
 #: src/api_client/errors.rs:162
 msgid "The library asset request failed before completion"
-msgstr "Die Anfrage nach Bibliotheksmedien ist vor dem Abschluss fehlgeschlagen"
+msgstr ""
+"Die Anfrage nach Bibliotheksmedien ist vor dem Abschluss fehlgeschlagen"
 
 #: src/api_client/errors.rs:163
 msgid "The smart search request failed before completion"
-msgstr "Die Anfrage für die intelligente Suche ist vor dem Abschluss fehlgeschlagen"
+msgstr ""
+"Die Anfrage für die intelligente Suche ist vor dem Abschluss fehlgeschlagen"
 
 #: src/api_client/errors.rs:165
 msgid "The metadata search request failed before completion"
-msgstr "Die Anfrage für die Metadatensuche ist vor dem Abschluss fehlgeschlagen"
+msgstr ""
+"Die Anfrage für die Metadatensuche ist vor dem Abschluss fehlgeschlagen"
 
 #: src/api_client/errors.rs:168
 msgid "The asset download request failed before completion"
-msgstr "Die Anfrage zum Herunterladen des Mediums ist vor dem Abschluss fehlgeschlagen"
+msgstr ""
+"Die Anfrage zum Herunterladen des Mediums ist vor dem Abschluss "
+"fehlgeschlagen"
 
 #: src/api_client/errors.rs:171
 msgid "The library statistics request failed before completion"
-msgstr "Die Anfrage nach Bibliotheksstatistiken ist vor dem Abschluss fehlgeschlagen"
+msgstr ""
+"Die Anfrage nach Bibliotheksstatistiken ist vor dem Abschluss fehlgeschlagen"
 
 #: src/api_client/errors.rs:174
 msgid "The server version request failed before completion"
-msgstr "Die Anfrage nach der Serverversion ist vor dem Abschluss fehlgeschlagen"
+msgstr ""
+"Die Anfrage nach der Serverversion ist vor dem Abschluss fehlgeschlagen"
 
 #: src/api_client/search.rs:339
 msgid "Immich can't count by file name or deleted photos"
@@ -233,7 +277,8 @@ msgstr "Immich hat das Schlagwort \"{value}\" nicht zurückgegeben"
 
 #: src/api_client/tags.rs:92
 msgid "Renaming tags needs a newer version of Immich."
-msgstr "Das Umbenennen von Schlagwörtern erfordert eine neuere Version von Immich."
+msgstr ""
+"Das Umbenennen von Schlagwörtern erfordert eine neuere Version von Immich."
 
 #: src/api_client/timeline.rs:213 src/api_client/timeline.rs:267
 #, rust-format
@@ -249,40 +294,68 @@ msgid "Mimick could not read a queued file"
 msgstr "Mimick konnte eine Datei in der Warteschlange nicht lesen"
 
 #: src/api_client/upload.rs:308
-msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
-msgstr "Stellen Sie sicher, dass der überwachte Ordner noch existiert und die Datei vor dem Hochladen nicht verschoben oder gelöscht wurde."
+msgid ""
+"Check that the watched folder still exists and that the file was not moved "
+"or deleted before upload."
+msgstr ""
+"Stellen Sie sicher, dass der überwachte Ordner noch existiert und die Datei "
+"vor dem Hochladen nicht verschoben oder gelöscht wurde."
 
 #: src/api_client/upload.rs:310
-msgid "Verify folder permissions and make sure the file is still accessible to the app."
-msgstr "Überprüfen Sie die Ordnerberechtigungen und stellen Sie sicher, dass die Anwendung weiterhin auf die Datei zugreifen kann."
+msgid ""
+"Verify folder permissions and make sure the file is still accessible to the "
+"app."
+msgstr ""
+"Überprüfen Sie die Ordnerberechtigungen und stellen Sie sicher, dass die "
+"Anwendung weiterhin auf die Datei zugreifen kann."
 
 #: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick konnte eine Datei in der Warteschlange nicht öffnen"
 
 #: src/api_client/upload.rs:326
-msgid "The file may be locked, deleted, or outside the app's allowed folder access."
-msgstr "Die Datei ist möglicherweise gesperrt, gelöscht oder befindet sich außerhalb des erlaubten Ordnerzugriffs der Anwendung."
+msgid ""
+"The file may be locked, deleted, or outside the app's allowed folder access."
+msgstr ""
+"Die Datei ist möglicherweise gesperrt, gelöscht oder befindet sich außerhalb "
+"des erlaubten Ordnerzugriffs der Anwendung."
 
 #: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "Keine aktive Serververbindung"
 
 #: src/api_client/upload.rs:341
-msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
-msgstr "Testen Sie die Serververbindung in den Einstellungen und bestätigen Sie, dass mindestens eine Immich-URL erreichbar ist."
+msgid ""
+"Test the server connection in Settings and confirm at least one Immich URL "
+"is reachable."
+msgstr ""
+"Testen Sie die Serververbindung in den Einstellungen und bestätigen Sie, "
+"dass mindestens eine Immich-URL erreichbar ist."
 
 #: src/api_client/upload.rs:445
-msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
-msgstr "Verringern Sie die Dateigröße, erhöhen Sie die Upload-Limits des Servers oder verwenden Sie eine Ordnerregel, um zu große Dateien zu überspringen."
+msgid ""
+"Reduce the file size, raise the server's upload limits, or use a folder rule "
+"to skip oversized files."
+msgstr ""
+"Verringern Sie die Dateigröße, erhöhen Sie die Upload-Limits des Servers "
+"oder verwenden Sie eine Ordnerregel, um zu große Dateien zu überspringen."
 
 #: src/api_client/upload.rs:464
-msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
-msgstr "Warten Sie einen Moment und versuchen Sie es erneut. Falls das Problem weiterhin besteht, überprüfen Sie die Protokolle von Server und Reverse-Proxy."
+msgid ""
+"Wait a moment and retry. If it keeps happening, check the server logs and "
+"reverse proxy."
+msgstr ""
+"Warten Sie einen Moment und versuchen Sie es erneut. Falls das Problem "
+"weiterhin besteht, überprüfen Sie die Protokolle von Server und Reverse-"
+"Proxy."
 
 #: src/autostart.rs:50
-msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
-msgstr "Grund für die Anforderung von Hintergrundzugriff: Mimick muss im Hintergrund laufen, um Medien automatisch mit Immich zu synchronisieren."
+msgid ""
+"Reason for requesting background access: Mimick must run in the background "
+"to automatically sync media to Immich."
+msgstr ""
+"Grund für die Anforderung von Hintergrundzugriff: Mimick muss im Hintergrund "
+"laufen, um Medien automatisch mit Immich zu synchronisieren."
 
 #: src/autostart.rs:58
 #, rust-format
@@ -311,7 +384,8 @@ msgstr "Autostart-Eintrag konnte nicht entfernt werden: {err}"
 
 #: src/autostart.rs:127 src/autostart.rs:134
 msgid "Could not locate the user config directory."
-msgstr "Das Konfigurationsverzeichnis des Benutzers konnte nicht gefunden werden."
+msgstr ""
+"Das Konfigurationsverzeichnis des Benutzers konnte nicht gefunden werden."
 
 #: src/config/headers.rs:23
 msgid "WAN only (External)"
@@ -382,11 +456,13 @@ msgstr "Serverdetails nicht verfügbar"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' "
+"permissions.\n"
 "\n"
 "{err}"
 msgstr ""
-"Ihr API-Schlüssel benötigt die Berechtigungen »server.about« und »server.versionCheck«.\n"
+"Ihr API-Schlüssel benötigt die Berechtigungen »server.about« und "
+"»server.versionCheck«.\n"
 "\n"
 "{err}"
 
@@ -397,7 +473,9 @@ msgstr "Konto"
 #: src/library/account.rs:68
 #, rust-format
 msgid "Couldn't load this. Your API key needs the “{permission}” permission."
-msgstr "Konnte nicht geladen werden. Ihr API-Schlüssel benötigt die Berechtigung »{permission}«."
+msgstr ""
+"Konnte nicht geladen werden. Ihr API-Schlüssel benötigt die Berechtigung "
+"»{permission}«."
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
@@ -436,8 +514,12 @@ msgid "Signed-in Devices"
 msgstr "Angemeldete Geräte"
 
 #: src/library/account/devices.rs:22
-msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
-msgstr "Browser und Anwendungen, die bei Ihrem Konto angemeldet sind. Mimick verwendet einen API-Schlüssel und wird daher nicht aufgeführt."
+msgid ""
+"Browsers and apps signed in to your account. Mimick uses an API key, so it "
+"isn't listed."
+msgstr ""
+"Browser und Anwendungen, die bei Ihrem Konto angemeldet sind. Mimick "
+"verwendet einen API-Schlüssel und wird daher nicht aufgeführt."
 
 #: src/library/account/devices.rs:28
 msgid "Devices"
@@ -553,7 +635,8 @@ msgid ""
 "\n"
 "{secret}"
 msgstr ""
-"Kopieren Sie diesen geheimen Schlüssel jetzt — Immich zeigt ihn nicht wieder an:\n"
+"Kopieren Sie diesen geheimen Schlüssel jetzt — Immich zeigt ihn nicht wieder "
+"an:\n"
 "\n"
 "{secret}"
 
@@ -600,8 +683,13 @@ msgid "Get a new secret for this key?"
 msgstr "Neues Secret für diesen Schlüssel anfordern?"
 
 #: src/library/account/keys.rs:269
-msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
-msgstr "Mimick speichert das neue Secret und funktioniert weiterhin. Alles andere, was diesen Schlüssel verwendet, funktioniert nicht mehr, bis Sie das neue Secret eingeben."
+msgid ""
+"Mimick saves the new secret and keeps working. Anything else using this key "
+"stops working until you give it the new secret."
+msgstr ""
+"Mimick speichert das neue Secret und funktioniert weiterhin. Alles andere, "
+"was diesen Schlüssel verwendet, funktioniert nicht mehr, bis Sie das neue "
+"Secret eingeben."
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -623,11 +711,13 @@ msgstr "Neues Secret kopieren"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
+"it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
-"Mimick verwendet es jetzt, konnte es jedoch nicht speichern ({err}). Fügen Sie es in den Einstellungen ein, damit es erhalten bleibt:\n"
+"Mimick verwendet es jetzt, konnte es jedoch nicht speichern ({err}). Fügen "
+"Sie es in den Einstellungen ein, damit es erhalten bleibt:\n"
 "\n"
 "{secret}"
 
@@ -647,7 +737,9 @@ msgstr "Diesen Schlüssel löschen?"
 
 #: src/library/account/keys.rs:336
 msgid "Anything signing in with it stops working. This can't be undone."
-msgstr "Alles, was sich damit anmeldet, funktioniert nicht mehr. Dies kann nicht rückgängig gemacht werden."
+msgstr ""
+"Alles, was sich damit anmeldet, funktioniert nicht mehr. Dies kann nicht "
+"rückgängig gemacht werden."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
@@ -846,7 +938,9 @@ msgstr "Ihr Konto konnte nicht geladen werden: {err}"
 
 #: src/library/account/profile.rs:195
 msgid "To use one of your photos, choose Set as Profile Picture in its menu."
-msgstr "Um eines Ihrer Fotos zu verwenden, wählen Sie im entsprechenden Menü »Als Profilbild festlegen«."
+msgstr ""
+"Um eines Ihrer Fotos zu verwenden, wählen Sie im entsprechenden Menü »Als "
+"Profilbild festlegen«."
 
 #: src/library/account/profile.rs:206
 msgid "Images"
@@ -914,12 +1008,20 @@ msgid "Not Your Photos"
 msgstr "Nicht Ihre Fotos"
 
 #: src/library/actions.rs:345
-msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
-msgstr "Nur der Eigentümer kann ändern, wo ein Foto aufgenommen wurde, und die ausgewählten Fotos gehören anderen Personen."
+msgid ""
+"Only the owner can change where a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"Nur der Eigentümer kann ändern, wo ein Foto aufgenommen wurde, und die "
+"ausgewählten Fotos gehören anderen Personen."
 
 #: src/library/actions.rs:368
-msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
-msgstr "Nur der Eigentümer kann ändern, wann ein Foto aufgenommen wurde, und die ausgewählten Fotos gehören anderen Personen."
+msgid ""
+"Only the owner can change when a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"Nur der Eigentümer kann ändern, wann ein Foto aufgenommen wurde, und die "
+"ausgewählten Fotos gehören anderen Personen."
 
 #: src/library/actions/trash.rs:60
 #, rust-format
@@ -951,7 +1053,9 @@ msgstr "Elemente können aus dem Immich-Papierkorb wiederhergestellt werden."
 
 #: src/library/actions/trash.rs:91
 msgid "The Immich trash is turned off, so this can't be undone."
-msgstr "Der Immich-Papierkorb ist deaktiviert, daher kann dies nicht rückgängig gemacht werden."
+msgstr ""
+"Der Immich-Papierkorb ist deaktiviert, daher kann dies nicht rückgängig "
+"gemacht werden."
 
 #: src/library/actions/trash.rs:95
 msgid "Local copies in your watch folders are kept."
@@ -961,8 +1065,12 @@ msgstr "Lokale Kopien in Ihren überwachten Ordnern bleiben erhalten."
 #, rust-format
 msgid "{n} local-only item is not on the server and will be skipped."
 msgid_plural "{n} local-only items are not on the server and will be skipped."
-msgstr[0] "{n} rein lokales Element befindet sich nicht auf dem Server und wird übersprungen."
-msgstr[1] "{n} rein lokale Elemente befinden sich nicht auf dem Server und werden übersprungen."
+msgstr[0] ""
+"{n} rein lokales Element befindet sich nicht auf dem Server und wird "
+"übersprungen."
+msgstr[1] ""
+"{n} rein lokale Elemente befinden sich nicht auf dem Server und werden "
+"übersprungen."
 
 #: src/library/actions/trash.rs:159 src/library/actions/trash.rs:213
 msgid "Could Not Move to Trash"
@@ -1138,8 +1246,11 @@ msgstr "Verzögert"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-msgstr "Aktiv {active} · Wartend {waiting} · Fehlgeschlagen {failed} · Verzögert {delayed}"
+msgid ""
+"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr ""
+"Aktiv {active} · Wartend {waiting} · Fehlgeschlagen {failed} · Verzögert "
+"{delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
@@ -1283,7 +1394,9 @@ msgstr "Alle {name}-Aufgaben ausführen?"
 
 #: src/library/admin/queues.rs:281
 msgid "This re-processes every item in this queue and may take a long time."
-msgstr "Dadurch werden alle Elemente in dieser Warteschlange erneut verarbeitet, was lange dauern kann."
+msgstr ""
+"Dadurch werden alle Elemente in dieser Warteschlange erneut verarbeitet, was "
+"lange dauern kann."
 
 #: src/library/admin/queues.rs:282 src/library/admin/queues.rs:346
 msgid "Run"
@@ -1428,8 +1541,11 @@ msgid "Leave “{album_name}”?"
 msgstr "»{album_name}« verlassen?"
 
 #: src/library/album_assets.rs:200
-msgid "You'll stop seeing its photos unless the owner shares it with you again."
-msgstr "Sie werden die Fotos nicht mehr sehen, es sei denn, der Eigentümer teilt das Album erneut mit Ihnen."
+msgid ""
+"You'll stop seeing its photos unless the owner shares it with you again."
+msgstr ""
+"Sie werden die Fotos nicht mehr sehen, es sei denn, der Eigentümer teilt das "
+"Album erneut mit Ihnen."
 
 #: src/library/album_assets.rs:201
 msgid "Leave"
@@ -1446,8 +1562,12 @@ msgstr "Album konnte nicht verlassen werden"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
-msgstr "Mimick lädt noch hoch. Löschen Sie »{album_name}«, wenn die Uploads abgeschlossen sind, damit es nicht erneut erstellt wird."
+msgid ""
+"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
+"they don't create it again."
+msgstr ""
+"Mimick lädt noch hoch. Löschen Sie »{album_name}«, wenn die Uploads "
+"abgeschlossen sind, damit es nicht erneut erstellt wird."
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1458,8 +1578,13 @@ msgid "Close Settings First"
 msgstr "Schließen Sie zuerst die Einstellungen"
 
 #: src/library/album_delete.rs:36
-msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
-msgstr "Das Löschen dieses Albums ändert Ihre überwachten Ordner, und das Speichern im geöffneten Einstellungsfenster würde dies rückgängig machen. Schließen Sie die Einstellungen und löschen Sie dann das Album."
+msgid ""
+"Deleting this album changes your watch folders, and saving the open Settings "
+"window would undo that. Close Settings, then delete the album."
+msgstr ""
+"Das Löschen dieses Albums ändert Ihre überwachten Ordner, und das Speichern "
+"im geöffneten Einstellungsfenster würde dies rückgängig machen. Schließen "
+"Sie die Einstellungen und löschen Sie dann das Album."
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1474,7 +1599,8 @@ msgstr "Es wird auch für die Person entfernt, mit der es geteilt wurde."
 msgid "It's also removed for the {n} person it's shared with."
 msgid_plural "It's also removed for the {n} people it's shared with."
 msgstr[0] "Es wird auch für die {n} Person entfernt, mit der es geteilt wurde."
-msgstr[1] "Es wird auch für die {n} Personen entfernt, mit denen es geteilt wurde."
+msgstr[1] ""
+"Es wird auch für die {n} Personen entfernt, mit denen es geteilt wurde."
 
 #: src/library/album_delete.rs:61
 msgid "Its shared links stop working."
@@ -1502,8 +1628,12 @@ msgid "Stop watching these folders"
 msgstr "Überwachung dieser Ordner beenden"
 
 #: src/library/album_delete.rs:169
-msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
-msgstr "Damit das Album nicht wiederkehrt, gelangen Fotos in diesen Ordnern in Ihre Bibliothek statt in ein nach dem Ordner benanntes Album:"
+msgid ""
+"So the album doesn't come back, photos in these folders go to your library "
+"instead of an album named after the folder:"
+msgstr ""
+"Damit das Album nicht wiederkehrt, gelangen Fotos in diesen Ordnern in Ihre "
+"Bibliothek statt in ein nach dem Ordner benanntes Album:"
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1580,11 +1710,11 @@ msgstr "RAW+JPEG-Paare stapeln…"
 msgid "Delete Album…"
 msgstr "Album löschen…"
 
-#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:195
+#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:162
 msgid "Unpin Album"
 msgstr "Album lösen"
 
-#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:196
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:163
 #: src/library/albums_view/menu.rs:27 src/library/albums_view/menu.rs:44
 msgid "Pin Album"
 msgstr "Album anheften"
@@ -1626,7 +1756,8 @@ msgstr "Kein lokaler Ordner verknüpft"
 
 #: src/library/album_link.rs:54 src/library/window_layout.rs:503
 msgid "Drop files in the linked folder to sync this album"
-msgstr "Dateien im verknüpften Ordner ablegen, um dieses Album zu synchronisieren"
+msgstr ""
+"Dateien im verknüpften Ordner ablegen, um dieses Album zu synchronisieren"
 
 #: src/library/album_link.rs:58 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
@@ -1678,10 +1809,16 @@ msgstr[1] "{n} lokale Elemente in den Papierkorb verschieben"
 
 #: src/library/album_link.rs:372
 #, rust-format
-msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
-msgstr[0] "Bereits synchronisiert. ({n} entferntes Element konnte nicht zugeordnet werden — fehlende Prüfsumme.)"
-msgstr[1] "Bereits synchronisiert. ({n} entfernte Elemente konnten nicht zugeordnet werden — fehlende Prüfsumme.)"
+msgid ""
+"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural ""
+"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgstr[0] ""
+"Bereits synchronisiert. ({n} entferntes Element konnte nicht zugeordnet "
+"werden — fehlende Prüfsumme.)"
+msgstr[1] ""
+"Bereits synchronisiert. ({n} entfernte Elemente konnten nicht zugeordnet "
+"werden — fehlende Prüfsumme.)"
 
 #: src/library/album_link.rs:379
 msgid "Already in sync."
@@ -1691,8 +1828,10 @@ msgstr "Bereits synchronisiert."
 #, rust-format
 msgid "{n} remote item couldn't be matched (missing checksum)."
 msgid_plural "{n} remote items couldn't be matched (missing checksum)."
-msgstr[0] "{n} entferntes Element konnte nicht zugeordnet werden (fehlende Prüfsumme)."
-msgstr[1] "{n} entfernte Elemente konnten nicht zugeordnet werden (fehlende Prüfsumme)."
+msgstr[0] ""
+"{n} entferntes Element konnte nicht zugeordnet werden (fehlende Prüfsumme)."
+msgstr[1] ""
+"{n} entfernte Elemente konnten nicht zugeordnet werden (fehlende Prüfsumme)."
 
 #: src/library/album_link/actions.rs:125
 #, rust-format
@@ -1709,7 +1848,9 @@ msgstr "Kommentare und »Gefällt mir«-Angaben"
 
 #: src/library/album_options.rs:26
 msgid "Let people in this album like and comment"
-msgstr "Personen in diesem Album erlauben, mit »Gefällt mir« zu markieren und zu kommentieren"
+msgstr ""
+"Personen in diesem Album erlauben, mit »Gefällt mir« zu markieren und zu "
+"kommentieren"
 
 #: src/library/album_options.rs:30
 msgid "Display"
@@ -1892,44 +2033,28 @@ msgstr "Wählen Sie einen Namen für das neue Album."
 msgid "Could not load albums: {err}"
 msgstr "Alben konnten nicht geladen werden: {err}"
 
-#: src/library/albums_view.rs:400
+#: src/library/albums_view.rs:429
 msgid "Shared by you"
 msgstr "Von Ihnen geteilt"
 
-#: src/library/albums_view.rs:402
+#: src/library/albums_view.rs:431
 msgid "Your albums"
 msgstr "Ihre Alben"
 
-#: src/library/albums_view.rs:405
+#: src/library/albums_view.rs:434
 msgid "Recent"
 msgstr "Zuletzt verwendet"
 
-#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
+#: src/library/albums_view.rs:436 src/library/albums_view/list.rs:133
 msgid "Shared with you"
 msgstr "Mit Ihnen geteilt"
 
-#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
+#: src/library/albums_view.rs:468 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} Album"
 msgstr[1] "{n} Alben"
-
-#: src/library/albums_view.rs:473
-msgid "Couldn't Tell Which Albums Are Yours"
-msgstr "Eigene Alben konnten nicht ermittelt werden"
-
-#: src/library/albums_view.rs:474
-msgid "Your API key needs the 'user.read' permission."
-msgstr "Ihr API-Schlüssel benötigt die Berechtigung »user.read«."
-
-#: src/library/albums_view.rs:478
-msgid "No Shared Albums"
-msgstr "Keine geteilten Alben"
-
-#: src/library/albums_view.rs:479
-msgid "Share one of your albums, or ask someone to share one with you."
-msgstr "Teilen Sie eines Ihrer Alben oder bitten Sie jemanden, eines mit Ihnen zu teilen."
 
 #: src/library/albums_view/controls.rs:71
 msgid "Reverse sort order"
@@ -1940,8 +2065,8 @@ msgid "Group by year"
 msgstr "Nach Jahr gruppieren"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
-#: src/library/places_view.rs:190
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
+#: src/library/places_view.rs:191
 msgid "List view"
 msgstr "Listenansicht"
 
@@ -1953,29 +2078,55 @@ msgstr "Alle ausklappen"
 msgid "Collapse all"
 msgstr "Alle einklappen"
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
 msgid "Grid view"
 msgstr "Rasteransicht"
 
-#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:155
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:122
 msgid "Owned"
 msgstr "Eigene"
 
-#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:153
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:120
 msgid "Shared"
 msgstr "Geteilt"
 
-#: src/library/albums_view/list.rs:132 src/library/albums_view/tile.rs:62
+#: src/library/albums_view/list.rs:99 src/library/albums_view/tile.rs:62
 msgid "Pinned"
 msgstr "Angeheftet"
 
-#: src/library/albums_view/list.rs:139 src/library/albums_view/tile.rs:96
+#: src/library/albums_view/list.rs:106 src/library/albums_view/tile.rs:96
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} Element"
 msgstr[1] "{n} Elemente"
+
+#: src/library/albums_view/list.rs:229
+msgid "No Offline Albums"
+msgstr "Keine Offline-Alben"
+
+#: src/library/albums_view/list.rs:230
+msgid "Mark albums as Available Offline while connected to view them here."
+msgstr "Markieren Sie Alben bei bestehender Verbindung als „Offline verfügbar“, um sie hier anzuzeigen."
+
+#: src/library/albums_view/list.rs:234
+msgid "Couldn't Tell Which Albums Are Yours"
+msgstr "Eigene Alben konnten nicht ermittelt werden"
+
+#: src/library/albums_view/list.rs:235
+msgid "Your API key needs the 'user.read' permission."
+msgstr "Ihr API-Schlüssel benötigt die Berechtigung »user.read«."
+
+#: src/library/albums_view/list.rs:239
+msgid "No Shared Albums"
+msgstr "Keine geteilten Alben"
+
+#: src/library/albums_view/list.rs:240
+msgid "Share one of your albums, or ask someone to share one with you."
+msgstr ""
+"Teilen Sie eines Ihrer Alben oder bitten Sie jemanden, eines mit Ihnen zu "
+"teilen."
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
@@ -2387,7 +2538,9 @@ msgstr "Noch keine Schlagwörter. Namen eingeben, um eines zu erstellen."
 
 #: src/library/bulk_tags.rs:206
 msgid "Check tags to add or uncheck to remove, then click Apply."
-msgstr "Schlagwörter zum Hinzufügen aktivieren oder zum Entfernen deaktivieren, dann auf Anwenden klicken."
+msgstr ""
+"Schlagwörter zum Hinzufügen aktivieren oder zum Entfernen deaktivieren, dann "
+"auf Anwenden klicken."
 
 #: src/library/bulk_tags.rs:208
 msgid "Use Add or Remove on each tag."
@@ -2442,8 +2595,13 @@ msgstr[1] "{n} Fotos kopiert"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
-msgstr "Das Einfügen in ein Album hier fügt alle {count} hinzu. Nur {local} befinden sich auf diesem Computer, daher fügen andere Anwendungen wie »Dateien« diese ein; verwenden Sie »Herunterladen« für den Rest."
+msgid ""
+"Pasting into an album here adds all {count}. Only {local} are on this "
+"computer, so other apps such as Files paste those; use Download for the rest."
+msgstr ""
+"Das Einfügen in ein Album hier fügt alle {count} hinzu. Nur {local} befinden "
+"sich auf diesem Computer, daher fügen andere Anwendungen wie »Dateien« diese "
+"ein; verwenden Sie »Herunterladen« für den Rest."
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2547,8 +2705,14 @@ msgid "Missing API Permissions"
 msgstr "Fehlende API-Berechtigungen"
 
 #: src/library/content_state.rs:372
-msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
-msgstr "Ihrem API-Schlüssel fehlen für die Bibliotheksansicht erforderliche Berechtigungen. Bitte stellen Sie sicher, dass 'asset.read', 'asset.view', 'asset.download' und 'person.read' aktiviert sind."
+msgid ""
+"Your API key is missing permissions required for the Library view. Please "
+"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
+"'person.read' enabled."
+msgstr ""
+"Ihrem API-Schlüssel fehlen für die Bibliotheksansicht erforderliche "
+"Berechtigungen. Bitte stellen Sie sicher, dass 'asset.read', 'asset.view', "
+"'asset.download' und 'person.read' aktiviert sind."
 
 #: src/library/context_menu.rs:152
 msgid "Copy Image"
@@ -2841,12 +3005,18 @@ msgid "No Duplicates"
 msgstr "Keine Duplikate"
 
 #: src/library/duplicates_view.rs:99
-msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
-msgstr "Immich hat keine doppelten Fotos gefunden. Es sucht danach, wenn der Duplikaterkennungs-Auftrag ausgeführt wird."
+msgid ""
+"Immich hasn't found any duplicate photos. It looks for them when its "
+"duplicate detection job runs."
+msgstr ""
+"Immich hat keine doppelten Fotos gefunden. Es sucht danach, wenn der "
+"Duplikaterkennungs-Auftrag ausgeführt wird."
 
 #: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
-msgstr "Klicken Sie auf ein Foto, um es zu behalten oder in den Papierkorb zu verschieben."
+msgstr ""
+"Klicken Sie auf ein Foto, um es zu behalten oder in den Papierkorb zu "
+"verschieben."
 
 #: src/library/duplicates_view.rs:236
 msgid "Could Not Load Duplicates"
@@ -2880,7 +3050,9 @@ msgstr[1] "{n} Fotos dauerhaft löschen?"
 
 #: src/library/duplicates_view.rs:357
 msgid "Trash is turned off on this server, so this can't be undone."
-msgstr "Der Papierkorb ist auf diesem Server deaktiviert, daher kann dies nicht rückgängig gemacht werden."
+msgstr ""
+"Der Papierkorb ist auf diesem Server deaktiviert, daher kann dies nicht "
+"rückgängig gemacht werden."
 
 #: src/library/duplicates_view.rs:376
 #, rust-format
@@ -3054,8 +3226,11 @@ msgid "Export Options"
 msgstr "Exportoptionen"
 
 #: src/library/export_dialog.rs:94
-msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
-msgstr "GPS-Standort, Kamerainformationen und EXIF-Metadaten werden automatisch entfernt."
+msgid ""
+"GPS location, camera info, and EXIF metadata are stripped automatically."
+msgstr ""
+"GPS-Standort, Kamerainformationen und EXIF-Metadaten werden automatisch "
+"entfernt."
 
 #: src/library/export_dialog.rs:97
 msgid "Format"
@@ -3466,7 +3641,9 @@ msgstr "Stärke"
 
 #: src/library/lightbox/edit/pages.rs:125
 msgid "Drag over what to hide. Tap a box to move, resize, or change it."
-msgstr "Über Bereiche ziehen, die verborgen werden sollen. Auf ein Feld klicken, um es zu verschieben, anzupassen oder zu ändern."
+msgstr ""
+"Über Bereiche ziehen, die verborgen werden sollen. Auf ein Feld klicken, um "
+"es zu verschieben, anzupassen oder zu ändern."
 
 #: src/library/lightbox/edit/pages.rs:135
 msgid "Hide Faces"
@@ -3522,8 +3699,13 @@ msgid "Keep Original Details"
 msgstr "Ursprüngliche Details behalten"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
-msgstr "Eine gespeicherte Kopie behält die Kameradetails, das Datum, den Ort, die Bildunterschrift, die Bewertung und die Alben des Originals bei. Wenn deaktiviert, ist die Kopie ein eigenständiges neues Foto."
+msgid ""
+"A saved copy keeps the original's camera details, date, place, caption, "
+"rating, and albums. Off, the copy is a new photo of its own."
+msgstr ""
+"Eine gespeicherte Kopie behält die Kameradetails, das Datum, den Ort, die "
+"Bildunterschrift, die Bewertung und die Alben des Originals bei. Wenn "
+"deaktiviert, ist die Kopie ein eigenständiges neues Foto."
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -3531,7 +3713,9 @@ msgstr "Mit Original stapeln"
 
 #: src/library/lightbox/edit/panel.rs:177
 msgid "A saved copy becomes the cover of a stack, with the original under it."
-msgstr "Eine gespeicherte Kopie wird zum Titelbild eines Stapels mit dem Original darunter."
+msgstr ""
+"Eine gespeicherte Kopie wird zum Titelbild eines Stapels mit dem Original "
+"darunter."
 
 #: src/library/lightbox/edit/saving.rs:73
 msgid "Revert to the Original?"
@@ -3539,7 +3723,8 @@ msgstr "Auf das Original zurücksetzen?"
 
 #: src/library/lightbox/edit/saving.rs:74
 msgid "Every crop, turn, and flip made in Immich is removed."
-msgstr "Jedes in Immich vorgenommene Zuschneiden, Drehen und Spiegeln wird entfernt."
+msgstr ""
+"Jedes in Immich vorgenommene Zuschneiden, Drehen und Spiegeln wird entfernt."
 
 #: src/library/lightbox/edit/saving.rs:75
 msgid "Revert"
@@ -3603,7 +3788,9 @@ msgstr "Gesichter konnten nicht geladen werden"
 
 #: src/library/lightbox/faces.rs:227
 msgid "No faces yet. Drag around one to tag it."
-msgstr "Noch keine Gesichter vorhanden. Ziehen Sie einen Rahmen um eines, um es zu markieren."
+msgstr ""
+"Noch keine Gesichter vorhanden. Ziehen Sie einen Rahmen um eines, um es zu "
+"markieren."
 
 #: src/library/lightbox/faces.rs:298
 msgid "Choose Person…"
@@ -4104,7 +4291,9 @@ msgstr "Zugriff auf den Standort wurde nicht erlaubt ({err})."
 
 #: src/library/map/locate.rs:56
 msgid "The location service stopped before finding you."
-msgstr "Der Standortdienst wurde beendet, bevor Ihre Position ermittelt werden konnte."
+msgstr ""
+"Der Standortdienst wurde beendet, bevor Ihre Position ermittelt werden "
+"konnte."
 
 #: src/library/map/locate.rs:58
 msgid "The location service returned an invalid position."
@@ -4112,8 +4301,11 @@ msgstr "Der Standortdienst hat eine ungültige Position zurückgegeben."
 
 #: src/library/map/locate.rs:63
 #, rust-format
-msgid "Location services are unavailable ({err}). Check that they are turned on."
-msgstr "Standortdienste sind nicht verfügbar ({err}). Stellen Sie sicher, dass sie aktiviert sind."
+msgid ""
+"Location services are unavailable ({err}). Check that they are turned on."
+msgstr ""
+"Standortdienste sind nicht verfügbar ({err}). Stellen Sie sicher, dass sie "
+"aktiviert sind."
 
 #: src/library/map/location_dialog.rs:130
 msgid "Choose"
@@ -4302,7 +4494,9 @@ msgstr "Keine Fotos mit Standort"
 
 #: src/library/map/status.rs:32
 msgid "Photos with GPS data, or a location you set, appear here"
-msgstr "Fotos mit GPS-Daten oder einem von Ihnen festgelegten Standort erscheinen hier"
+msgstr ""
+"Fotos mit GPS-Daten oder einem von Ihnen festgelegten Standort erscheinen "
+"hier"
 
 #: src/library/map/status.rs:34
 msgid "Could Not Load the Map"
@@ -4358,7 +4552,7 @@ msgid "HTTP 403"
 msgstr "HTTP 403"
 
 #: src/library/masonry/canvas/interaction.rs:292
-#: src/library/staging_view/model_helpers.rs:120
+#: src/library/staging_view/model_helpers.rs:117
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -4366,8 +4560,13 @@ msgstr[0] "{n} Datei"
 msgstr[1] "{n} Dateien"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
-msgstr "Ihrem API-Schlüssel fehlen die zum Anzeigen von Vorschaubildern erforderlichen Berechtigungen. Bitte stellen Sie sicher, dass 'asset.view' aktiviert ist."
+msgid ""
+"Your API key is missing permissions required to view thumbnails. Please "
+"ensure the key has 'asset.view' enabled."
+msgstr ""
+"Ihrem API-Schlüssel fehlen die zum Anzeigen von Vorschaubildern "
+"erforderlichen Berechtigungen. Bitte stellen Sie sicher, dass 'asset.view' "
+"aktiviert ist."
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4487,79 +4686,87 @@ msgstr "Serververwaltung"
 msgid "Offline — showing cached library"
 msgstr "Offline — zwischengespeicherte Bibliothek wird angezeigt"
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "Wiederholen"
 
-#: src/library/offline_ui.rs:85
+#: src/library/offline_ui.rs:86
 msgid "Still unable to reach the Immich server"
 msgstr "Immich-Server weiterhin nicht erreichbar"
 
-#: src/library/offline_ui.rs:143
+#: src/library/offline_ui.rs:156
 msgid "Offline Mode — showing cached library"
 msgstr "Offline-Modus — zwischengespeicherte Bibliothek wird angezeigt"
 
-#: src/library/offline_ui.rs:145
+#: src/library/offline_ui.rs:158
 msgid "Offline Mode — disk caching is off"
 msgstr "Offline-Modus — Datenträger-Caching ist aus"
 
-#: src/library/offline_ui.rs:147
+#: src/library/offline_ui.rs:160
 msgid "Go Online"
 msgstr "Online gehen"
 
-#: src/library/offline_ui.rs:150
+#: src/library/offline_ui.rs:163
 msgid "Server unreachable — showing cached library"
-msgstr "Server nicht erreichbar — zwischengespeicherte Bibliothek wird angezeigt"
+msgstr ""
+"Server nicht erreichbar — zwischengespeicherte Bibliothek wird angezeigt"
 
-#: src/library/offline_ui.rs:152
+#: src/library/offline_ui.rs:165
 msgid "Server unreachable — disk caching is off"
 msgstr "Server nicht erreichbar — Datenträger-Caching ist aus"
 
-#: src/library/offline_ui.rs:202
+#: src/library/offline_ui.rs:215
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr "Offline-Kopie von „{name}“ entfernt"
 
-#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
-msgstr "Aktivieren Sie „Dateien auf Datenträger zwischenspeichern“ in den Einstellungen, um Alben offline zu speichern"
+msgstr ""
+"Aktivieren Sie „Dateien auf Datenträger zwischenspeichern“ in den "
+"Einstellungen, um Alben offline zu speichern"
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:228
 msgid "Connect to the server to make this album available offline"
-msgstr "Verbinden Sie sich mit dem Server, um dieses Album offline verfügbar zu machen"
+msgstr ""
+"Verbinden Sie sich mit dem Server, um dieses Album offline verfügbar zu "
+"machen"
 
-#: src/library/offline_ui.rs:222
+#: src/library/offline_ui.rs:235
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "„{name}“ wird für die Offline-Nutzung heruntergeladen…"
 
-#: src/library/offline_ui.rs:237
+#: src/library/offline_ui.rs:250
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "Offline-Download ({done}/{total})…"
 
-#: src/library/offline_ui.rs:240
+#: src/library/offline_ui.rs:253
 msgid "Downloading for offline use…"
 msgstr "Wird für die Offline-Nutzung heruntergeladen…"
 
-#: src/library/offline_ui.rs:241
+#: src/library/offline_ui.rs:254
 msgid "Available offline"
 msgstr "Offline verfügbar"
 
-#: src/library/offline_ui.rs:242
+#: src/library/offline_ui.rs:255
 msgid "Offline sync incomplete"
 msgstr "Offline-Synchronisierung unvollständig"
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:263
 msgid "Unavailable Offline"
 msgstr "Offline nicht verfügbar"
 
-#: src/library/offline_ui.rs:252
-msgid "Connect to the Immich server or turn off Offline Mode to view this page."
-msgstr "Verbinden Sie sich mit dem Immich-Server oder deaktivieren Sie den Offline-Modus, um diese Seite anzuzeigen."
+#: src/library/offline_ui.rs:265
+msgid ""
+"Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr ""
+"Verbinden Sie sich mit dem Immich-Server oder deaktivieren Sie den Offline-"
+"Modus, um diese Seite anzuzeigen."
 
-#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4629,7 +4836,9 @@ msgstr "Zugriff konnte nicht entzogen werden"
 
 #: src/library/people_share_dialog.rs:271
 msgid "No other users found. Listing users needs the 'user.read' permission."
-msgstr "Keine weiteren Benutzer gefunden. Zum Auflisten ist die Berechtigung 'user.read' nötig."
+msgstr ""
+"Keine weiteren Benutzer gefunden. Zum Auflisten ist die Berechtigung "
+"'user.read' nötig."
 
 #: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
 #: src/library/sharing_view.rs:348
@@ -4671,9 +4880,10 @@ msgstr "Keine Personen"
 
 #: src/library/people_view.rs:216
 msgid "People appear here once Immich has recognized faces in your photos."
-msgstr "Personen erscheinen hier, sobald Immich Gesichter in Ihren Fotos erkannt hat."
+msgstr ""
+"Personen erscheinen hier, sobald Immich Gesichter in Ihren Fotos erkannt hat."
 
-#: src/library/people_view.rs:220 src/library/places_view.rs:285
+#: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
 msgstr "Keine Treffer"
 
@@ -4753,8 +4963,13 @@ msgstr "Zusammenführen"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
-msgstr "Wählen Sie die Personen aus, die in Wirklichkeit {name} sind. Ihre Gesichter werden zu {name} verschoben und die Einträge entfernt. Dies kann nicht rückgängig gemacht werden."
+msgid ""
+"Pick the people who are really {name}. Their faces move to {name} and "
+"they're removed. This can't be undone."
+msgstr ""
+"Wählen Sie die Personen aus, die in Wirklichkeit {name} sind. Ihre Gesichter "
+"werden zu {name} verschoben und die Einträge entfernt. Dies kann nicht "
+"rückgängig gemacht werden."
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -4884,42 +5099,42 @@ msgstr "Noir"
 msgid "Sepia"
 msgstr "Sepia"
 
-#: src/library/places_view.rs:123
+#: src/library/places_view.rs:124
 msgid "Filter places"
 msgstr "Orte filtern"
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "A – Z"
 msgstr "A – Z"
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "Z – A"
 msgstr "Z – A"
 
-#: src/library/places_view.rs:130
+#: src/library/places_view.rs:131
 msgid "Sort places"
 msgstr "Orte sortieren"
 
-#: src/library/places_view.rs:221
+#: src/library/places_view.rs:222
 msgid "Could Not Load Places"
 msgstr "Orte konnten nicht geladen werden"
 
-#: src/library/places_view.rs:239
+#: src/library/places_view.rs:240
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} Ort"
 msgstr[1] "{n} Orte"
 
-#: src/library/places_view.rs:280
+#: src/library/places_view.rs:281
 msgid "No Places"
 msgstr "Keine Orte"
 
-#: src/library/places_view.rs:281
+#: src/library/places_view.rs:282
 msgid "Photos with location data appear here grouped by city."
 msgstr "Fotos mit Standortdaten erscheinen hier nach Städten gruppiert."
 
-#: src/library/places_view.rs:286
+#: src/library/places_view.rs:287
 msgid "No places match your filter."
 msgstr "Keine Orte entsprechen Ihrem Filter."
 
@@ -5197,7 +5412,8 @@ msgstr "Alle Fotos zur Auswahl werden geladen…"
 
 #: src/library/select_all.rs:48
 msgid "Some photos couldn't be loaded, so not all are selected"
-msgstr "Einige Fotos konnten nicht geladen werden, daher wurden nicht alle ausgewählt"
+msgstr ""
+"Einige Fotos konnten nicht geladen werden, daher wurden nicht alle ausgewählt"
 
 #: src/library/server_stats_dialog.rs:23
 msgid "Server statistics"
@@ -5221,8 +5437,13 @@ msgid "Server-wide statistics require administrator access."
 msgstr "Serverweite Statistiken erfordern Administratorzugriff."
 
 #: src/library/server_stats_dialog.rs:163
-msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr "Ihr API-Schlüssel muss die Berechtigungen 'server.about', 'server.versionCheck', 'server.statistics' und 'asset.statistics' enthalten, um Statistiken anzuzeigen."
+msgid ""
+"Your API key must include the 'server.about', 'server.versionCheck', "
+"'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr ""
+"Ihr API-Schlüssel muss die Berechtigungen 'server.about', "
+"'server.versionCheck', 'server.statistics' und 'asset.statistics' enthalten, "
+"um Statistiken anzuzeigen."
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5333,8 +5554,12 @@ msgid "Photos in Link"
 msgstr "Fotos im Link"
 
 #: src/library/shared_link_photos.rs:77
-msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
-msgstr "Tippen Sie auf Fotos, um sie zu entfernen. Um welche hinzuzufügen, wählen Sie sie in Ihrer Bibliothek aus und wählen Sie „Zu Freigabelink hinzufügen“."
+msgid ""
+"Tap photos to take them out. To add some, select them in your library and "
+"choose Add to Share Link."
+msgstr ""
+"Tippen Sie auf Fotos, um sie zu entfernen. Um welche hinzuzufügen, wählen "
+"Sie sie in Ihrer Bibliothek aus und wählen Sie „Zu Freigabelink hinzufügen“."
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5375,8 +5600,12 @@ msgid "No Links to Add To"
 msgstr "Keine Links zum Hinzufügen vorhanden"
 
 #: src/library/shared_link_photos.rs:320
-msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
-msgstr "Links von Alben zeigen immer das gesamte Album. Erstellen Sie zuerst mit „Freigabelink erstellen“ einen Link für einzelne Fotos."
+msgid ""
+"Albums' links always show the whole album. Make a link for some photos with "
+"Create Share Link first."
+msgstr ""
+"Links von Alben zeigen immer das gesamte Album. Erstellen Sie zuerst mit "
+"„Freigabelink erstellen“ einen Link für einzelne Fotos."
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5428,8 +5657,12 @@ msgid "No Shared Links"
 msgstr "Keine geteilten Links"
 
 #: src/library/shared_links_view.rs:47
-msgid "Create one from an album's or a photo's right-click menu, or from a selection."
-msgstr "Erstellen Sie einen über das Kontextmenü eines Albums oder Fotos oder aus einer Auswahl."
+msgid ""
+"Create one from an album's or a photo's right-click menu, or from a "
+"selection."
+msgstr ""
+"Erstellen Sie einen über das Kontextmenü eines Albums oder Fotos oder aus "
+"einer Auswahl."
 
 #: src/library/shared_links_view.rs:112
 msgid "Could Not Load Shared Links"
@@ -5457,7 +5690,9 @@ msgstr "Diesen Link löschen?"
 
 #: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
-msgstr "Jeder, der ihn verwendet, verliert den Zugriff. Dies kann nicht rückgängig gemacht werden."
+msgstr ""
+"Jeder, der ihn verwendet, verliert den Zugriff. Dies kann nicht rückgängig "
+"gemacht werden."
 
 #: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
@@ -5477,7 +5712,7 @@ msgid "Never expires"
 msgstr "Läuft nie ab"
 
 #: src/library/shared_links_view.rs:435 src/library/staging_view/layout.rs:276
-#: src/library/staging_view/model_helpers.rs:159
+#: src/library/staging_view/model_helpers.rs:156
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "Hochladen"
@@ -5507,8 +5742,12 @@ msgid "Sharing With You"
 msgstr "Teilen mit Ihnen"
 
 #: src/library/sharing_view.rs:45
-msgid "People who added you as a partner. Switch one on to see their photos in Photos."
-msgstr "Personen, die Sie als Partner hinzugefügt haben. Aktivieren Sie einen, um die entsprechenden Fotos unter „Fotos“ anzuzeigen."
+msgid ""
+"People who added you as a partner. Switch one on to see their photos in "
+"Photos."
+msgstr ""
+"Personen, die Sie als Partner hinzugefügt haben. Aktivieren Sie einen, um "
+"die entsprechenden Fotos unter „Fotos“ anzuzeigen."
 
 #: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
@@ -5557,7 +5796,9 @@ msgstr "Personen werden geladen…"
 
 #: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
-msgstr "Keine weiteren Personen gefunden. Das Auflisten von Personen erfordert die Berechtigung 'user.read'."
+msgstr ""
+"Keine weiteren Personen gefunden. Das Auflisten von Personen erfordert die "
+"Berechtigung 'user.read'."
 
 #: src/library/sharing_view.rs:379
 msgid "Add Partner"
@@ -5569,8 +5810,12 @@ msgid "Share your library with {name}?"
 msgstr "Ihre Bibliothek mit {name} teilen?"
 
 #: src/library/sharing_view.rs:403
-msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
-msgstr "Diese Person wird alle Ihre Fotos und Videos sehen können. Sie können die Freigabe jederzeit beenden."
+msgid ""
+"They'll be able to see all your photos and videos. You can stop sharing at "
+"any time."
+msgstr ""
+"Diese Person wird alle Ihre Fotos und Videos sehen können. Sie können die "
+"Freigabe jederzeit beenden."
 
 #: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
@@ -5741,7 +5986,8 @@ msgstr "Zwischen Fotos wechseln"
 
 #: src/library/shortcuts_dialog.rs:72
 msgid "After clicking a photo or tabbing to the grid"
-msgstr "Nach dem Klicken auf ein Foto oder dem Wechseln zum Raster per Tabulatortaste"
+msgstr ""
+"Nach dem Klicken auf ein Foto oder dem Wechseln zum Raster per Tabulatortaste"
 
 #: src/library/shortcuts_dialog.rs:74
 msgid "First or last photo"
@@ -5769,7 +6015,8 @@ msgstr "Einen Bereich auswählen"
 
 #: src/library/shortcuts_dialog.rs:88
 msgid "Hold and click; add Ctrl to extend the selection"
-msgstr "Gedrückt halten und klicken; Strg hinzufügen, um die Auswahl zu erweitern"
+msgstr ""
+"Gedrückt halten und klicken; Strg hinzufügen, um die Auswahl zu erweitern"
 
 #: src/library/shortcuts_dialog.rs:91
 msgid "Move selection to trash"
@@ -5793,8 +6040,11 @@ msgid "Select a whole day"
 msgstr "Einen ganzen Tag auswählen"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid "The focused photo's day or month; or tap its date heading while selecting"
-msgstr "Tag oder Monat des fokussierten Fotos; oder beim Auswählen auf die Datumsüberschrift tippen"
+msgid ""
+"The focused photo's day or month; or tap its date heading while selecting"
+msgstr ""
+"Tag oder Monat des fokussierten Fotos; oder beim Auswählen auf die "
+"Datumsüberschrift tippen"
 
 #: src/library/shortcuts_dialog.rs:106
 msgid "Copy selection"
@@ -5802,7 +6052,9 @@ msgstr "Auswahl kopieren"
 
 #: src/library/shortcuts_dialog.rs:108
 msgid "Paste into an album to add them; one photo copies as a picture"
-msgstr "In ein Album einfügen, um sie hinzuzufügen; ein einzelnes Foto wird als Bild kopiert"
+msgstr ""
+"In ein Album einfügen, um sie hinzuzufügen; ein einzelnes Foto wird als Bild "
+"kopiert"
 
 #: src/library/shortcuts_dialog.rs:110
 msgid "Exit selection mode"
@@ -5882,7 +6134,9 @@ msgstr "Gesamten erkannten Text auswählen"
 
 #: src/library/shortcuts_dialog.rs:153
 msgid "Drag across text to select it; Ctrl-click adds or removes a box"
-msgstr "Über Text ziehen, um ihn auszuwählen; Strg-Klick fügt ein Feld hinzu oder entfernt es"
+msgstr ""
+"Über Text ziehen, um ihn auszuwählen; Strg-Klick fügt ein Feld hinzu oder "
+"entfernt es"
 
 #: src/library/shortcuts_dialog.rs:156
 msgid "Copy recognized text"
@@ -5906,7 +6160,8 @@ msgstr "Vollbild umschalten"
 
 #: src/library/shortcuts_dialog.rs:171
 msgid "Or the header button; double-click a video; Esc exits"
-msgstr "Oder der Knopf in der Kopfleiste; Doppelklick auf ein Video; Esc beendet"
+msgstr ""
+"Oder der Knopf in der Kopfleiste; Doppelklick auf ein Video; Esc beendet"
 
 #: src/library/shortcuts_dialog.rs:174
 msgid "Play or stop a live photo"
@@ -5934,7 +6189,8 @@ msgstr "Nebeneinander vergleichen"
 
 #: src/library/shortcuts_dialog.rs:187
 msgid "Left/Right switch candidate, S swaps, +/- zoom in sync, 1/2 favorite"
-msgstr "Links/Rechts wechselt Kandidat, S tauscht, +/- synchron zoomen, 1/2 Favorit"
+msgstr ""
+"Links/Rechts wechselt Kandidat, S tauscht, +/- synchron zoomen, 1/2 Favorit"
 
 #: src/library/shortcuts_dialog.rs:193
 msgid "Pause or resume"
@@ -6300,13 +6556,15 @@ msgstr "In Album hochladen"
 msgid "Upload to library"
 msgstr "In Bibliothek hochladen"
 
-#: src/library/source_loading.rs:244
+#: src/library/source_loading.rs:233
 msgid "Search is unavailable while offline."
 msgstr "Die Suche ist offline nicht verfügbar."
 
-#: src/library/source_loading.rs:270
-msgid "Not available offline. Open while online or make album available offline."
-msgstr "Offline nicht verfügbar. Online öffnen oder Album offline verfügbar machen."
+#: src/library/source_loading.rs:259
+msgid ""
+"Not available offline. Open while online or make album available offline."
+msgstr ""
+"Offline nicht verfügbar. Online öffnen oder Album offline verfügbar machen."
 
 #: src/library/source_loading/pages.rs:95
 #, rust-format
@@ -6401,9 +6659,14 @@ msgstr "Upload in Warteschlange eingereiht"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
-msgstr[0] "{n} Datei für den Upload in die Warteschlange eingereiht. Der Fortschritt ist im Warteschlangen-Inspektor sichtbar."
-msgstr[1] "{n} Dateien für den Upload in die Warteschlange eingereiht. Der Fortschritt ist im Warteschlangen-Inspektor sichtbar."
+msgid_plural ""
+"{n} files queued for upload. Progress is visible in the queue inspector."
+msgstr[0] ""
+"{n} Datei für den Upload in die Warteschlange eingereiht. Der Fortschritt "
+"ist im Warteschlangen-Inspektor sichtbar."
+msgstr[1] ""
+"{n} Dateien für den Upload in die Warteschlange eingereiht. Der Fortschritt "
+"ist im Warteschlangen-Inspektor sichtbar."
 
 #: src/library/staging_view/album_picker.rs:62
 msgid "Upload Failed"
@@ -6413,8 +6676,12 @@ msgstr "Upload fehlgeschlagen"
 #, rust-format
 msgid "{n} file failed to enqueue. Check the logs for details."
 msgid_plural "All {n} files failed to enqueue. Check the logs for details."
-msgstr[0] "{n} Datei konnte nicht in die Warteschlange eingereiht werden. Einzelheiten finden Sie in den Protokollen."
-msgstr[1] "Alle {n} Dateien konnten nicht in die Warteschlange eingereiht werden. Einzelheiten finden Sie in den Protokollen."
+msgstr[0] ""
+"{n} Datei konnte nicht in die Warteschlange eingereiht werden. Einzelheiten "
+"finden Sie in den Protokollen."
+msgstr[1] ""
+"Alle {n} Dateien konnten nicht in die Warteschlange eingereiht werden. "
+"Einzelheiten finden Sie in den Protokollen."
 
 #: src/library/staging_view/album_picker.rs:74
 msgid "Upload Partially Queued"
@@ -6424,8 +6691,12 @@ msgstr "Upload teilweise in Warteschlange eingereiht"
 #, rust-format
 msgid "{n} file queued, {skipped} skipped (hash or path errors)."
 msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
-msgstr[0] "{n} Datei in die Warteschlange eingereiht, {skipped} übersprungen (Hash- oder Pfadfehler)."
-msgstr[1] "{n} Dateien in die Warteschlange eingereiht, {skipped} übersprungen (Hash- oder Pfadfehler)."
+msgstr[0] ""
+"{n} Datei in die Warteschlange eingereiht, {skipped} übersprungen (Hash- "
+"oder Pfadfehler)."
+msgstr[1] ""
+"{n} Dateien in die Warteschlange eingereiht, {skipped} übersprungen (Hash- "
+"oder Pfadfehler)."
 
 #: src/library/staging_view/layout.rs:59 src/library/staging_view/layout.rs:151
 msgid "Add Files…"
@@ -6441,7 +6712,9 @@ msgstr "Ausgewählte aus Upload entfernen"
 
 #: src/library/staging_view/layout.rs:104
 msgid "Server offline — uploads will queue until reconnected"
-msgstr "Server offline — Uploads werden bis zur Wiederverbindung in die Warteschlange eingereiht"
+msgstr ""
+"Server offline — Uploads werden bis zur Wiederverbindung in die "
+"Warteschlange eingereiht"
 
 #: src/library/staging_view/layout.rs:157
 msgid "No Files Staged"
@@ -6449,7 +6722,9 @@ msgstr "Keine Dateien vorgemerkt"
 
 #: src/library/staging_view/layout.rs:159
 msgid "Drop photos or videos here, or choose files to upload."
-msgstr "Ziehen Sie Fotos oder Videos hierher oder wählen Sie Dateien zum Hochladen aus."
+msgstr ""
+"Ziehen Sie Fotos oder Videos hierher oder wählen Sie Dateien zum Hochladen "
+"aus."
 
 #: src/library/staging_view/layout.rs:168
 msgid "Add More Files…"
@@ -6479,73 +6754,89 @@ msgstr "Vorgemerkte Uploads mit einem bestimmten Standort versehen"
 msgid "Clear upload location"
 msgstr "Upload-Standort löschen"
 
-#: src/library/staging_view/model_helpers.rs:116
+#: src/library/staging_view/model_helpers.rs:113
 msgid "No files staged"
 msgstr "Keine Dateien vorgemerkt"
 
-#: src/library/staging_view/model_helpers.rs:125
+#: src/library/staging_view/model_helpers.rs:122
 #, rust-format
 msgid "{selected} of {n} selected"
 msgstr "{selected} von {n} ausgewählt"
 
-#: src/library/staging_view/model_helpers.rs:142
+#: src/library/staging_view/model_helpers.rs:139
 msgid "Queuing…"
 msgstr "Wird eingereiht…"
 
-#: src/library/staging_view/model_helpers.rs:147
+#: src/library/staging_view/model_helpers.rs:144
 #, rust-format
 msgid "Upload {n} Selected"
 msgid_plural "Upload {n} Selected"
 msgstr[0] "{n} ausgewählte hochladen"
 msgstr[1] "{n} ausgewählte hochladen"
 
-#: src/library/staging_view/model_helpers.rs:155
+#: src/library/staging_view/model_helpers.rs:152
 #, rust-format
 msgid "Upload {n} File"
 msgid_plural "Upload {n} Files"
 msgstr[0] "{n} Datei hochladen"
 msgstr[1] "{n} Dateien hochladen"
 
-#: src/library/staging_view/model_helpers.rs:180
+#: src/library/staging_view/model_helpers.rs:177
 #, rust-format
-msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgstr[0] "{n} Datei zum Hochladen in „{album}“ eingereiht. Der Fortschritt ist im Warteschlangen-Inspektor sichtbar."
-msgstr[1] "{n} Dateien zum Hochladen in „{album}“ eingereiht. Der Fortschritt ist im Warteschlangen-Inspektor sichtbar."
+msgid ""
+"{n} file queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgstr[0] ""
+"{n} Datei zum Hochladen in „{album}“ eingereiht. Der Fortschritt ist im "
+"Warteschlangen-Inspektor sichtbar."
+msgstr[1] ""
+"{n} Dateien zum Hochladen in „{album}“ eingereiht. Der Fortschritt ist im "
+"Warteschlangen-Inspektor sichtbar."
 
-#: src/library/staging_view/model_helpers.rs:188
+#: src/library/staging_view/model_helpers.rs:185
 #, rust-format
-msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
-msgstr[0] "{n} Datei zum Hochladen in Ihre Bibliothek eingereiht. Der Fortschritt ist im Warteschlangen-Inspektor sichtbar."
-msgstr[1] "{n} Dateien zum Hochladen in Ihre Bibliothek eingereiht. Der Fortschritt ist im Warteschlangen-Inspektor sichtbar."
+msgid ""
+"{n} file queued for upload to your library. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to your library. Progress is visible in the "
+"queue inspector."
+msgstr[0] ""
+"{n} Datei zum Hochladen in Ihre Bibliothek eingereiht. Der Fortschritt ist "
+"im Warteschlangen-Inspektor sichtbar."
+msgstr[1] ""
+"{n} Dateien zum Hochladen in Ihre Bibliothek eingereiht. Der Fortschritt ist "
+"im Warteschlangen-Inspektor sichtbar."
 
-#: src/library/staging_view/model_helpers.rs:198
+#: src/library/staging_view/model_helpers.rs:195
 #, rust-format
 msgid "{skipped} file skipped."
 msgid_plural "{skipped} files skipped."
 msgstr[0] "{skipped} Datei übersprungen."
 msgstr[1] "{skipped} Dateien übersprungen."
 
-#: src/library/staging_view/model_helpers.rs:212
+#: src/library/staging_view/model_helpers.rs:209
 msgid "Could not queue selected files for upload"
 msgstr "Ausgewählte Dateien konnten nicht zum Hochladen eingereiht werden"
 
-#: src/library/staging_view/model_helpers.rs:217
+#: src/library/staging_view/model_helpers.rs:214
 #, rust-format
 msgid "Queued {n} file for “{album}”"
 msgid_plural "Queued {n} files for “{album}”"
 msgstr[0] "{n} Datei für „{album}“ eingereiht"
 msgstr[1] "{n} Dateien für „{album}“ eingereiht"
 
-#: src/library/staging_view/model_helpers.rs:225
+#: src/library/staging_view/model_helpers.rs:222
 #, rust-format
 msgid "Queued {n} file for upload"
 msgid_plural "Queued {n} files for upload"
 msgstr[0] "{n} Datei zum Hochladen eingereiht"
 msgstr[1] "{n} Dateien zum Hochladen eingereiht"
 
-#: src/library/staging_view/model_helpers.rs:233
+#: src/library/staging_view/model_helpers.rs:230
 #, rust-format
 msgid "Queued {n} file ({skipped} skipped)"
 msgid_plural "Queued {n} files ({skipped} skipped)"
@@ -6602,8 +6893,11 @@ msgid "No Tags"
 msgstr "Keine Schlagwörter"
 
 #: src/library/tags_view.rs:122
-msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
-msgstr "Erstellen Sie ein Schlagwort mit »Neues Schlagwort« oder versehen Sie Fotos im Detailbereich des Betrachters mit Schlagwörtern."
+msgid ""
+"Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgstr ""
+"Erstellen Sie ein Schlagwort mit »Neues Schlagwort« oder versehen Sie Fotos "
+"im Detailbereich des Betrachters mit Schlagwörtern."
 
 #: src/library/tags_view.rs:125
 msgid "No Tags Inside"
@@ -6669,7 +6963,9 @@ msgstr "»{name}« löschen?"
 
 #: src/library/tags_view.rs:339
 msgid "The tag is removed from every photo. This can't be undone."
-msgstr "Das Schlagwort wird von jedem Foto entfernt. Dies kann nicht rückgängig gemacht werden."
+msgstr ""
+"Das Schlagwort wird von jedem Foto entfernt. Dies kann nicht rückgängig "
+"gemacht werden."
 
 #: src/library/tags_view.rs:344
 msgid "Could Not Delete Tag"
@@ -6785,8 +7081,12 @@ msgid "No cached photos for this month"
 msgstr "Keine zwischengespeicherten Fotos für diesen Monat"
 
 #: src/library/trash_view.rs:36
-msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
-msgstr "Immich löscht Objekte im Papierkorb nach Ablauf der Aufbewahrungsfrist (standardmäßig 30 Tage) dauerhaft."
+msgid ""
+"Immich permanently deletes trashed items after its retention period (30 days "
+"by default)."
+msgstr ""
+"Immich löscht Objekte im Papierkorb nach Ablauf der Aufbewahrungsfrist "
+"(standardmäßig 30 Tage) dauerhaft."
 
 #: src/library/trash_view.rs:67
 msgid "Restore All"
@@ -6814,7 +7114,9 @@ msgstr "Dieses Objekt dauerhaft löschen?"
 
 #: src/library/trash_view.rs:189
 msgid "This can't be undone. Local copies in your watch folders are kept."
-msgstr "Dies kann nicht rückgängig gemacht werden. Lokale Kopien in Ihren überwachten Ordnern bleiben erhalten."
+msgstr ""
+"Dies kann nicht rückgängig gemacht werden. Lokale Kopien in Ihren "
+"überwachten Ordnern bleiben erhalten."
 
 #: src/library/trash_view.rs:218
 msgid "Could Not Delete"
@@ -6825,8 +7127,11 @@ msgid "Empty the trash?"
 msgstr "Papierkorb leeren?"
 
 #: src/library/trash_view.rs:238
-msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
-msgstr "Alles im Immich-Papierkorb wird dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden."
+msgid ""
+"Everything in the Immich trash is deleted permanently. This can't be undone."
+msgstr ""
+"Alles im Immich-Papierkorb wird dauerhaft gelöscht. Dies kann nicht "
+"rückgängig gemacht werden."
 
 #: src/library/trash_view.rs:244
 msgid "Could Not Empty Trash"
@@ -6920,7 +7225,9 @@ msgstr "Nur Fotos anzeigen, die zwischen zwei Tagen aufgenommen wurden"
 
 #: src/library/utilities/controls.rs:112
 msgid "Show the photos without a place taken between these days."
-msgstr "Fotos ohne Aufnahmeort anzeigen, die zwischen diesen Tagen aufgenommen wurden."
+msgstr ""
+"Fotos ohne Aufnahmeort anzeigen, die zwischen diesen Tagen aufgenommen "
+"wurden."
 
 #: src/library/utilities/controls.rs:153
 #, rust-format
@@ -7011,7 +7318,8 @@ msgstr "Lautstärke"
 
 #: src/library/video_player/pipeline.rs:51
 msgid "The GStreamer GTK 4 video sink (gst-plugin-gtk4) is not installed."
-msgstr "Die GStreamer-GTK4-Videoausgabe (gst-plugin-gtk4) ist nicht installiert."
+msgstr ""
+"Die GStreamer-GTK4-Videoausgabe (gst-plugin-gtk4) ist nicht installiert."
 
 #: src/library/video_player/tracks.rs:34
 msgid "Audio"
@@ -7375,8 +7683,12 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick: Verbindung verloren"
 
 #: src/notifications.rs:57
-msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
-msgstr "Der Immich-Server konnte nicht erreicht werden. Uploads werden automatisch fortgesetzt, sobald die Verbindung wiederhergestellt ist."
+msgid ""
+"Could not reach the Immich server. Uploads will resume automatically when "
+"connectivity is restored."
+msgstr ""
+"Der Immich-Server konnte nicht erreicht werden. Uploads werden automatisch "
+"fortgesetzt, sobald die Verbindung wiederhergestellt ist."
 
 #: src/queue_manager.rs:268
 #, rust-format
@@ -7414,8 +7726,11 @@ msgid "Upload failed for {path}"
 msgstr "Upload fehlgeschlagen für {path}"
 
 #: src/queue_manager/progress.rs:274
-msgid "Review the latest server and permission settings, then retry the failed item."
-msgstr "Überprüfen Sie die aktuellen Server- und Berechtigungseinstellungen und versuchen Sie es dann für das fehlgeschlagene Element erneut."
+msgid ""
+"Review the latest server and permission settings, then retry the failed item."
+msgstr ""
+"Überprüfen Sie die aktuellen Server- und Berechtigungseinstellungen und "
+"versuchen Sie es dann für das fehlgeschlagene Element erneut."
 
 #: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
@@ -7439,16 +7754,23 @@ msgid "Detailed Logs"
 msgstr "Detaillierte Protokolle"
 
 #: src/settings_window/actions_ui.rs:23
-msgid "Record more while you reproduce a problem, then export. The log grows faster."
-msgstr "Zeichnen Sie mehr auf, während Sie ein Problem reproduzieren, und exportieren Sie es anschließend. Die Protokolldatei wächst schneller."
+msgid ""
+"Record more while you reproduce a problem, then export. The log grows faster."
+msgstr ""
+"Zeichnen Sie mehr auf, während Sie ein Problem reproduzieren, und "
+"exportieren Sie es anschließend. Die Protokolldatei wächst schneller."
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
 msgstr "Diagnosedaten exportieren"
 
 #: src/settings_window/actions_ui.rs:34
-msgid "For bug reports: settings, status, and the end of the log, with private details removed."
-msgstr "Für Fehlerberichte: Einstellungen, Status und das Ende des Protokolls, bereinigt um private Details."
+msgid ""
+"For bug reports: settings, status, and the end of the log, with private "
+"details removed."
+msgstr ""
+"Für Fehlerberichte: Einstellungen, Status und das Ende des Protokolls, "
+"bereinigt um private Details."
 
 #: src/settings_window/appearance.rs:22
 msgid "Style"
@@ -7500,7 +7822,9 @@ msgstr "Einstellungen konnten nicht gespeichert werden"
 
 #: src/settings_window/apply.rs:275
 msgid "Mimick could not write the updated configuration to disk."
-msgstr "Mimick konnte die aktualisierte Konfiguration nicht auf die Festplatte schreiben."
+msgstr ""
+"Mimick konnte die aktualisierte Konfiguration nicht auf die Festplatte "
+"schreiben."
 
 #: src/settings_window/apply.rs:307
 msgid "Could Not Save API Key"
@@ -7574,7 +7898,8 @@ msgstr "Ordner weiter überwachen, nachdem dieses Fenster geschlossen wurde."
 
 #: src/settings_window/behavior.rs:117
 msgid "Tell me when uploads finish or something goes wrong."
-msgstr "Benachrichtigen, wenn Uploads abgeschlossen sind oder ein Fehler auftritt."
+msgstr ""
+"Benachrichtigen, wenn Uploads abgeschlossen sind oder ein Fehler auftritt."
 
 #: src/settings_window/behavior.rs:121
 msgid "Library View"
@@ -7743,7 +8068,9 @@ msgstr "Vorschaubilder an Kacheln anpassen"
 
 #: src/settings_window/library.rs:116
 msgid "Preview and Full Size thumbnails use far less memory."
-msgstr "Vorschau- und Originalgrößen-Vorschaubilder verbrauchen deutlich weniger Speicher."
+msgstr ""
+"Vorschau- und Originalgrößen-Vorschaubilder verbrauchen deutlich weniger "
+"Speicher."
 
 #: src/settings_window/library.rs:132
 msgid "Date Headings"
@@ -7786,8 +8113,12 @@ msgid "Full RAW Decoding"
 msgstr "Vollständige RAW-Dekodierung"
 
 #: src/settings_window/library.rs:177
-msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
-msgstr "Verwendet die Sensordaten anstelle der eingebetteten Vorschau mit allen von der Kamera aufgezeichneten Farben. Langsamer und verbraucht mehr Speicher."
+msgid ""
+"Uses the sensor data, not the embedded preview, with every colour the camera "
+"recorded. Slower, and uses more memory."
+msgstr ""
+"Verwendet die Sensordaten anstelle der eingebetteten Vorschau mit allen von "
+"der Kamera aufgezeichneten Farben. Langsamer und verbraucht mehr Speicher."
 
 #: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
@@ -7802,8 +8133,12 @@ msgid "Cache Files on Disk"
 msgstr "Dateien auf Datenträger zwischenspeichern"
 
 #: src/settings_window/library.rs:207
-msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
-msgstr "Vorschaubilder, Vorschauen und lokale Metadaten speichern. Deaktivieren, um direkt vom Server zu laden."
+msgid ""
+"Save thumbnails, previews, and local metadata. Turn off to load directly "
+"from the server."
+msgstr ""
+"Vorschaubilder, Vorschauen und lokale Metadaten speichern. Deaktivieren, um "
+"direkt vom Server zu laden."
 
 #: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
@@ -7827,7 +8162,9 @@ msgstr "Cache leeren"
 
 #: src/settings_window/library.rs:254
 msgid "Free cached thumbnails and metadata. Offline albums are kept."
-msgstr "Zwischengespeicherte Vorschaubilder und Metadaten freigeben. Offline-Alben bleiben erhalten."
+msgstr ""
+"Zwischengespeicherte Vorschaubilder und Metadaten freigeben. Offline-Alben "
+"bleiben erhalten."
 
 #: src/settings_window/library.rs:270
 msgid "Offline Albums"
@@ -7871,30 +8208,37 @@ msgstr "Bibliothek (Kein Album)"
 #: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key "
+"was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Die Einstellungen wurden gespeichert, aber der System-Schlüsselbund ist nicht verfügbar. Daher wurde der API-Schlüssel in {path} gespeichert.\n"
+"Die Einstellungen wurden gespeichert, aber der System-Schlüsselbund ist "
+"nicht verfügbar. Daher wurde der API-Schlüssel in {path} gespeichert.\n"
 "\n"
-"Die Datei kann nur von Ihrem Benutzerkonto gelesen werden, ist jedoch nicht verschlüsselt.\n"
+"Die Datei kann nur von Ihrem Benutzerkonto gelesen werden, ist jedoch nicht "
+"verschlüsselt.\n"
 "\n"
 "Siehe: {url}"
 
 #: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy "
+"headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Die Einstellungen wurden gespeichert, aber der System-Schlüsselbund ist nicht verfügbar. Daher wurden die benutzerdefinierten Proxy-Header in {path} gespeichert.\n"
+"Die Einstellungen wurden gespeichert, aber der System-Schlüsselbund ist "
+"nicht verfügbar. Daher wurden die benutzerdefinierten Proxy-Header in {path} "
+"gespeichert.\n"
 "\n"
-"Die Datei kann nur von Ihrem Benutzerkonto gelesen werden, ist jedoch nicht verschlüsselt.\n"
+"Die Datei kann nur von Ihrem Benutzerkonto gelesen werden, ist jedoch nicht "
+"verschlüsselt.\n"
 "\n"
 "Siehe: {url}"
 
@@ -8044,7 +8388,8 @@ msgstr "Warten auf Immich"
 
 #: src/settings_window/status_poll.rs:237
 msgid "Failed uploads retry when the server is reachable."
-msgstr "Fehlgeschlagene Uploads werden wiederholt, sobald der Server erreichbar ist."
+msgstr ""
+"Fehlgeschlagene Uploads werden wiederholt, sobald der Server erreichbar ist."
 
 #: src/settings_window/status_poll.rs:246
 #, rust-format
@@ -8129,7 +8474,8 @@ msgstr "Vorhandenen Standort überschreiben"
 
 #: src/settings_window/watch_folders/location_rows.rs:55
 msgid "Replace GPS coordinates even when a photo already has a location."
-msgstr "GPS-Koordinaten auch dann ersetzen, wenn ein Foto bereits einen Standort hat."
+msgstr ""
+"GPS-Koordinaten auch dann ersetzen, wenn ein Foto bereits einen Standort hat."
 
 #: src/settings_window/watch_folders/location_rows.rs:184
 msgid "Tag newly added files with this device's location."
@@ -8261,16 +8607,22 @@ msgid "2. Add an API key"
 msgstr "2. API-Schlüssel hinzufügen"
 
 #: src/settings_window/wiring.rs:168
-msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
-msgstr "In Immich: Kontoeinstellungen → API-Schlüssel. Die Anleitung listet die Berechtigungen auf."
+msgid ""
+"In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgstr ""
+"In Immich: Kontoeinstellungen → API-Schlüssel. Die Anleitung listet die "
+"Berechtigungen auf."
 
 #: src/settings_window/wiring.rs:171
 msgid "3. Save and Connect"
 msgstr "3. Speichern und verbinden"
 
 #: src/settings_window/wiring.rs:173
-msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
-msgstr "Ihre Bibliothek wird als Nächstes geöffnet. Um auch einen Ordner zu sichern, fügen Sie ihn unter »Überwachte Ordner« hinzu."
+msgid ""
+"Your library opens next. To back up a folder too, add it under Watch Folders."
+msgstr ""
+"Ihre Bibliothek wird als Nächstes geöffnet. Um auch einen Ordner zu sichern, "
+"fügen Sie ihn unter »Überwachte Ordner« hinzu."
 
 #: src/settings_window/wiring.rs:193
 msgid "Guide"
@@ -8340,7 +8692,8 @@ msgstr "Überwachte Ordner"
 
 #: src/settings_window/wiring/folder_wiring.rs:92
 msgid "Expand a folder to pick its album and rules."
-msgstr "Klappen Sie einen Ordner auf, um sein Album und seine Regeln festzulegen."
+msgstr ""
+"Klappen Sie einen Ordner auf, um sein Album und seine Regeln festzulegen."
 
 #: src/settings_window/wiring/folder_wiring.rs:114
 msgid "Add Folder…"
@@ -8352,15 +8705,21 @@ msgstr "Überwachten Ordner auswählen"
 
 #: src/settings_window/wiring/library_wiring.rs:69
 msgid "Turn on Cache Files on Disk to save albums offline"
-msgstr "Aktivieren Sie „Dateien auf Datenträger zwischenspeichern“, um Alben offline zu speichern"
+msgstr ""
+"Aktivieren Sie „Dateien auf Datenträger zwischenspeichern“, um Alben offline "
+"zu speichern"
 
 #: src/settings_window/wiring/library_wiring.rs:86
 msgid "Clear Offline Albums?"
 msgstr "Offline-Alben löschen?"
 
 #: src/settings_window/wiring/library_wiring.rs:88
-msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
-msgstr "Entfernt alle lokal gespeicherten Offline-Albumkopien aus dem Cache-Speicher. Ihre Fotos auf Immich sind davon nicht betroffen."
+msgid ""
+"Removes all locally saved offline album copies from cache storage. Your "
+"photos on Immich are not affected."
+msgstr ""
+"Entfernt alle lokal gespeicherten Offline-Albumkopien aus dem Cache-"
+"Speicher. Ihre Fotos auf Immich sind davon nicht betroffen."
 
 #: src/settings_window/wiring/library_wiring.rs:108
 msgid "Could Not Clear Offline Albums"
@@ -8433,11 +8792,16 @@ msgstr "Mimick"
 
 #: setup/dev.nicx.mimick.desktop:3
 msgid "Unofficial Immich desktop client and auto-sync agent"
-msgstr "Inoffizieller Immich-Desktop-Client und Agent zur automatischen Synchronisation"
+msgstr ""
+"Inoffizieller Immich-Desktop-Client und Agent zur automatischen "
+"Synchronisation"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
-msgstr "Foto;Fotos;Bild;Bilder;Video;Videos;Synchronisation;Sync;Sicherung;Backup;Hochladen;Upload;Immich;Galerie;Self-hosted;"
+msgid ""
+"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgstr ""
+"Foto;Fotos;Bild;Bilder;Video;Videos;Synchronisation;Sync;Sicherung;Backup;Hochladen;Upload;Immich;Galerie;Self-"
+"hosted;"
 
 #: setup/dev.nicx.mimick.desktop:24
 msgid "Upload with Mimick"
@@ -8448,32 +8812,63 @@ msgid "Back up and browse your photos"
 msgstr "Sichern und durchsuchen Sie Ihre Fotos"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
-msgstr "Mimick ist ein nativer Linux-Desktop-Client für selbst gehostete Immich-Server. Er überwacht Ihre Ordner im Hintergrund und synchronisiert Fotos und Videos automatisch mit Ihrem Server."
+msgid ""
+"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
+"monitors your folders in the background and automatically syncs photos and "
+"videos to your server."
+msgstr ""
+"Mimick ist ein nativer Linux-Desktop-Client für selbst gehostete Immich-"
+"Server. Er überwacht Ihre Ordner im Hintergrund und synchronisiert Fotos und "
+"Videos automatisch mit Ihrem Server."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
-msgstr "Ordnerspezifische Synchronisationsmethoden: nur hochladen, nur herunterladen oder vollständige bidirektionale Synchronisation mit optionaler Spiegelung von Löschungen."
+msgid ""
+"Per-folder sync methods: upload only, download only, or full bidirectional "
+"sync with optional deletion mirroring."
+msgstr ""
+"Ordnerspezifische Synchronisationsmethoden: nur hochladen, nur herunterladen "
+"oder vollständige bidirektionale Synchronisation mit optionaler Spiegelung "
+"von Löschungen."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
-msgstr "Integrierte Bibliotheksansicht zum Durchsuchen Ihrer Zeitleiste, Verwalten von Alben und Suchen mit intelligenter Suche, OCR und Metadatenfiltern."
+msgid ""
+"Built-in Library View for browsing your timeline, managing albums, and "
+"searching with Smart Search, OCR, and metadata filters."
+msgstr ""
+"Integrierte Bibliotheksansicht zum Durchsuchen Ihrer Zeitleiste, Verwalten "
+"von Alben und Suchen mit intelligenter Suche, OCR und Metadatenfiltern."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
-msgstr "SHA-1-Deduplizierung, parallele Upload-Worker und Offline-Wiederholungswarteschlange für zuverlässige Übertragungen."
+msgid ""
+"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
+"reliable transfers."
+msgstr ""
+"SHA-1-Deduplizierung, parallele Upload-Worker und Offline-"
+"Wiederholungswarteschlange für zuverlässige Übertragungen."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
-msgstr "Umgebungsbewusst: pausiert automatisch im Akkubetrieb oder bei getakteten Verbindungen. Konfigurierbare Ruhezeiten und ordnerspezifische Regeln."
+msgid ""
+"Environment-aware: automatically pauses on battery or metered connections. "
+"Configurable quiet hours and per-folder rules."
+msgstr ""
+"Umgebungsbewusst: pausiert automatisch im Akkubetrieb oder bei getakteten "
+"Verbindungen. Konfigurierbare Ruhezeiten und ordnerspezifische Regeln."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
-msgstr "Entwickelt in Rust mit GTK4 und Libadwaita. Benachrichtigungsfeld-Integration und Flatpak-Sandbox-Unterstützung."
+msgid ""
+"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
+"sandbox support."
+msgstr ""
+"Entwickelt in Rust mit GTK4 und Libadwaita. Benachrichtigungsfeld-"
+"Integration und Flatpak-Sandbox-Unterstützung."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
-msgstr "Mimick ist ein von der Community entwickelter Client und steht in keiner Verbindung zum Immich-Projekt und wird von diesem nicht unterstützt."
+msgid ""
+"Mimick is a community-developed client and is not affiliated with or "
+"endorsed by the Immich project."
+msgstr ""
+"Mimick ist ein von der Community entwickelter Client und steht in keiner "
+"Verbindung zum Immich-Projekt und wird von diesem nicht unterstützt."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8521,7 +8916,9 @@ msgstr "Statusseite mit Übersicht zum Synchronisationszustand"
 #~ msgstr "Ort hinzufügen"
 
 #~ msgid "Free the space now. Thumbnails reload as you browse."
-#~ msgstr "Speicherplatz jetzt freigeben. Vorschaubilder werden beim Durchsuchen neu geladen."
+#~ msgstr ""
+#~ "Speicherplatz jetzt freigeben. Vorschaubilder werden beim Durchsuchen neu "
+#~ "geladen."
 
 #~ msgid "Copy"
 #~ msgstr "Kopieren"
@@ -8599,7 +8996,9 @@ msgstr "Statusseite mit Übersicht zum Synchronisationszustand"
 #~ msgstr "Bibliotheksaktionen"
 
 #~ msgid "Files on disk are kept; Immich removes the library entry."
-#~ msgstr "Dateien auf der Festplatte bleiben erhalten; Immich entfernt den Bibliothekseintrag."
+#~ msgstr ""
+#~ "Dateien auf der Festplatte bleiben erhalten; Immich entfernt den "
+#~ "Bibliothekseintrag."
 
 #~ msgid "Could Not Delete Library"
 #~ msgstr "Bibliothek konnte nicht gelöscht werden"
@@ -8721,8 +9120,12 @@ msgstr "Statusseite mit Übersicht zum Synchronisationszustand"
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "Dies löscht den Benutzer und alle seine Medien dauerhaft."
 
-#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
-#~ msgstr "Dies plant den Benutzer zum Löschen ein. Wiederherstellung bis zur Bereinigung möglich."
+#~ msgid ""
+#~ "This schedules the user for deletion. You can restore them before cleanup "
+#~ "runs."
+#~ msgstr ""
+#~ "Dies plant den Benutzer zum Löschen ein. Wiederherstellung bis zur "
+#~ "Bereinigung möglich."
 
 #~ msgid "Could Not Delete User"
 #~ msgstr "Benutzer konnte nicht gelöscht werden"

@@ -472,4 +472,38 @@ mod tests {
         transfer.finish_item(TransferDirection::Upload, "file.jpg", Some("LAN".into()));
         assert!(!transfer.active);
     }
+
+    #[test]
+    fn test_concurrent_downloads_preserve_session_totals() {
+        let mut transfer = TransferSnapshot::default();
+        transfer.register_item(
+            TransferDirection::Download,
+            "a1",
+            Some(1_000),
+            Some("Album".into()),
+            None,
+        );
+        transfer.update_item_bytes(TransferDirection::Download, "a1", 400, None);
+        transfer.register_item(
+            TransferDirection::Download,
+            "a2",
+            Some(2_000),
+            Some("Album".into()),
+            None,
+        );
+        transfer.update_item_bytes(TransferDirection::Download, "a2", 500, None);
+
+        assert!(transfer.active);
+        assert_eq!(transfer.active_downloads, 2);
+        assert_eq!(transfer.total_bytes, Some(3_000));
+        assert_eq!(transfer.current_bytes, 900);
+
+        assert!(!transfer.finish_item(TransferDirection::Download, "a1", None));
+        assert!(transfer.active);
+        assert_eq!(transfer.active_downloads, 1);
+        assert_eq!(transfer.current_bytes, 900);
+
+        assert!(transfer.finish_item(TransferDirection::Download, "a2", None));
+        assert!(!transfer.active);
+    }
 }

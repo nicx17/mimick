@@ -8,8 +8,11 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use futures_util::stream::{self, StreamExt};
 use tokio_util::sync::CancellationToken;
 
-use crate::api_client::{ImmichApiClient, LibraryAlbum, LibraryAsset, ThumbnailSize};
+use crate::api_client::{
+    ImmichApiClient, LibraryAlbum, LibraryAsset, ThumbnailSize, TransferProgressCallback,
+};
 use crate::app_context::AppContext;
+use crate::state_manager::TransferDirection;
 
 use super::pinned::{
     PinnedAlbumManifest, details_path, gc_unreferenced_assets, offline_root, original_path,
@@ -85,7 +88,7 @@ async fn run_album_sync(
     ctx.offline
         .set_album_status(&album_id, OfflineAlbumStatus::Syncing { done: 0, total });
     let grid_size = grid_thumbnail_size(&ctx.config.read().data.library_grid_quality);
-    download_album_assets(ctx, root, &album_id, &assets, grid_size, cancel).await?;
+    download_album_assets(ctx, root, &album, &assets, grid_size, cancel).await?;
     if cancel.is_cancelled() {
         return Ok(0);
     }
@@ -132,7 +135,7 @@ async fn fetch_all_album_assets(
 async fn download_album_assets(
     ctx: &Arc<AppContext>,
     root: &Path,
-    album_id: &str,
+    album: &LibraryAlbum,
     assets: &[LibraryAsset],
     grid_size: ThumbnailSize,
     cancel: &CancellationToken,
@@ -140,23 +143,22 @@ async fn download_album_assets(
     let total = assets.len();
     let done = Arc::new(AtomicUsize::new(0));
     let root = root.to_path_buf();
+    let album_id = album.id.clone();
+    let album_name = album.album_name.clone();
     let results: Vec<Result<(), String>> = stream::iter(assets.iter().cloned())
         .map(|asset| {
-            let (api, offline, root, done, cancel) = (
-                ctx.api_client.clone(),
-                ctx.offline.clone(),
-                root.clone(),
-                done.clone(),
-                cancel.clone(),
-            );
-            let album_id = album_id.to_string();
+            let (ctx, root, done, cancel) =
+                (ctx.clone(), root.clone(), done.clone(), cancel.clone());
+            let (album_id, album_name) = (album_id.clone(), album_name.clone());
             async move {
                 if cancel.is_cancelled() {
                     return Ok(());
                 }
-                let res = download_one_asset(&api, &root, &asset, grid_size).await;
+                let res =
+                    download_one_asset(&ctx, &root, &album_id, &album_name, &asset, grid_size)
+                        .await;
                 let completed = done.fetch_add(1, Ordering::Relaxed) + 1;
-                offline.set_album_status(
+                ctx.offline.set_album_status(
                     &album_id,
                     OfflineAlbumStatus::Syncing {
                         done: completed,
@@ -177,14 +179,17 @@ async fn download_album_assets(
 }
 
 async fn download_one_asset(
-    api: &ImmichApiClient,
+    ctx: &Arc<AppContext>,
     root: &Path,
+    album_id: &str,
+    album_name: &str,
     asset: &LibraryAsset,
     grid_size: ThumbnailSize,
 ) -> Result<(), String> {
     if asset.is_offline {
         return Ok(());
     }
+    let api = &ctx.api_client;
     ensure_thumb(api, root, &asset.id, grid_size, false).await?;
     ensure_thumb(
         api,
@@ -194,7 +199,7 @@ async fn download_one_asset(
         asset.is_edited,
     )
     .await?;
-    ensure_full_media(api, root, asset).await?;
+    ensure_full_media(ctx, root, album_id, album_name, asset).await?;
     ensure_details(api, root, &asset.id).await;
     Ok(())
 }
@@ -214,9 +219,76 @@ async fn ensure_thumb(
     write_bytes_async(path, bytes).await
 }
 
+struct OfflineTransferGuard {
+    ctx: Arc<AppContext>,
+    item_id: String,
+}
+
+impl OfflineTransferGuard {
+    fn start(
+        ctx: &Arc<AppContext>,
+        item_id: String,
+        label: String,
+    ) -> (Self, TransferProgressCallback) {
+        let state_ref = ctx.state.clone();
+        {
+            let mut state = state_ref.lock();
+            let route = state.active_server_route.clone();
+            state.transfer.register_item(
+                TransferDirection::Download,
+                item_id.clone(),
+                None,
+                Some(label),
+                route,
+            );
+        }
+        let id_for_cb = item_id.clone();
+        let progress: TransferProgressCallback = Arc::new(move |bytes_done, total_bytes| {
+            let mut state = state_ref.lock();
+            if let Some(total_bytes) = total_bytes {
+                let current = state
+                    .transfer
+                    .active_item_totals
+                    .get(&id_for_cb)
+                    .copied()
+                    .unwrap_or(0);
+                if current == 0 {
+                    state.transfer.update_item_total(&id_for_cb, total_bytes);
+                }
+            }
+            let route = state.active_server_route.clone();
+            state.transfer.update_item_bytes(
+                TransferDirection::Download,
+                &id_for_cb,
+                bytes_done,
+                route,
+            );
+        });
+        (
+            Self {
+                ctx: ctx.clone(),
+                item_id,
+            },
+            progress,
+        )
+    }
+}
+
+impl Drop for OfflineTransferGuard {
+    fn drop(&mut self) {
+        let mut state = self.ctx.state.lock();
+        let route = state.active_server_route.clone();
+        state
+            .transfer
+            .finish_item(TransferDirection::Download, &self.item_id, route);
+    }
+}
+
 async fn ensure_full_media(
-    api: &ImmichApiClient,
+    ctx: &Arc<AppContext>,
     root: &Path,
+    album_id: &str,
+    album_name: &str,
     asset: &LibraryAsset,
 ) -> Result<(), String> {
     let is_video = asset.asset_type.eq_ignore_ascii_case("VIDEO");
@@ -233,11 +305,16 @@ async fn ensure_full_media(
             .await
             .map_err(|err| err.to_string())?;
     }
+    let item_id = format!("offline:{album_id}:{}", asset.id);
+    let label = format!("{album_name} — {}", asset.filename);
+    let (_guard, progress) = OfflineTransferGuard::start(ctx, item_id, label);
     if !is_video && asset.is_edited {
-        api.download_edited_original_to_file(&asset.id, &target, None)
+        ctx.api_client
+            .download_edited_original_to_file(&asset.id, &target, Some(progress))
             .await
     } else {
-        api.download_original_to_file(&asset.id, &target, None)
+        ctx.api_client
+            .download_original_to_file(&asset.id, &target, Some(progress))
             .await
     }
 }

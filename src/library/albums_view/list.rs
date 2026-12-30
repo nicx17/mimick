@@ -14,11 +14,10 @@ use super::{AlbumAction, AlbumClick, TileMenu, attach_menu_to_widget};
 
 const THUMB_SIZE: i32 = 48;
 
-pub(super) fn build_list_row(
+fn build_list_row(
     ctx: Arc<AppContext>,
     album: &LibraryAlbum,
     current_user: &str,
-    on_click: AlbumClick,
     menu: Option<TileMenu>,
 ) -> gtk::ListBoxRow {
     let inner = gtk::Box::builder()
@@ -48,8 +47,6 @@ pub(super) fn build_list_row(
         .activatable(true)
         .child(&inner)
         .build();
-    let (id, name) = (album.id.clone(), album.album_name.clone());
-    row.connect_activate(move |_| on_click(&id, name.clone()));
     if let Some((share, actions)) = menu {
         attach_menu_to_widget(&row, album, share, actions, is_offline_pinned);
     }
@@ -188,6 +185,66 @@ pub(super) fn flow_grid() -> gtk::FlowBox {
         .build()
 }
 
+fn build_list_box(
+    albums: &[&LibraryAlbum],
+    ctx: &Arc<AppContext>,
+    current_user: &str,
+    on_click: &AlbumClick,
+    menu_for: &dyn Fn(&LibraryAlbum) -> Option<TileMenu>,
+) -> gtk::ListBox {
+    let lb = list_box();
+    let targets: Vec<(String, String)> = albums
+        .iter()
+        .map(|a| (a.id.clone(), a.album_name.clone()))
+        .collect();
+    for album in albums {
+        lb.append(&build_list_row(
+            ctx.clone(),
+            album,
+            current_user,
+            menu_for(album),
+        ));
+    }
+    let on_click = on_click.clone();
+    // GtkListBox emits row-activated (not ListBoxRow::activate) on pointer/touch clicks.
+    lb.connect_row_activated(move |_, row| {
+        if let Some((id, name)) = usize::try_from(row.index())
+            .ok()
+            .and_then(|idx| targets.get(idx))
+        {
+            on_click(id, name.clone());
+        }
+    });
+    lb
+}
+
+pub(super) fn show_empty_state(
+    empty: &libadwaita::StatusPage,
+    visible: bool,
+    user_unknown: bool,
+    offline: bool,
+) {
+    let (title, description) = if offline {
+        (
+            gettext("No Offline Albums"),
+            gettext("Mark albums as Available Offline while connected to view them here."),
+        )
+    } else if user_unknown {
+        (
+            gettext("Couldn't Tell Which Albums Are Yours"),
+            gettext("Your API key needs the 'user.read' permission."),
+        )
+    } else {
+        (
+            gettext("No Shared Albums"),
+            gettext("Share one of your albums, or ask someone to share one with you."),
+        )
+    };
+    empty.set_title(&title);
+    empty.set_description(Some(&description));
+    empty.set_visible(visible);
+}
+
 pub(super) fn items_widget(
     list_mode: bool,
     albums: &[&LibraryAlbum],
@@ -197,17 +254,7 @@ pub(super) fn items_widget(
     menu_for: &dyn Fn(&LibraryAlbum) -> Option<TileMenu>,
 ) -> gtk::Widget {
     if list_mode {
-        let lb = list_box();
-        for album in albums {
-            lb.append(&build_list_row(
-                ctx.clone(),
-                album,
-                current_user,
-                on_click.clone(),
-                menu_for(album),
-            ));
-        }
-        return lb.upcast();
+        return build_list_box(albums, ctx, current_user, on_click, menu_for).upcast();
     }
     let grid = flow_grid();
     for album in albums {

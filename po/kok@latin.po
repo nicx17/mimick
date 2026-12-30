@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:07+0530\n"
+"POT-Creation-Date: 2026-12-30 14:23+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Konkani (Romi)\n"
@@ -63,16 +63,24 @@ msgstr "Koslem-i sakriy connection na"
 
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
-msgstr "Serveran HTTP {status} zabab dilo. Serverache log topasat ani chalik axil'li manddavoll khatri korun porot proyotn korat."
+msgid ""
+"The server responded with HTTP {status}. Check the server logs and retry "
+"after confirming the current configuration."
+msgstr ""
+"Serveran HTTP {status} zabab dilo. Serverache log topasat ani chalik axil'li "
+"manddavoll khatri korun porot proyotn korat."
 
 #: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich-an API key nhekarli"
 
 #: src/api_client/errors.rs:50
-msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
-msgstr "Manddavollint API key sudharat ani tika azunui gorjeche Asset ani Album porvanngi asat mhonn khatri korat (purnn vollerikhatir README polleyat)."
+msgid ""
+"Update the API key in Settings and confirm it still has the required Asset "
+"and Album permissions (see README for the full list)."
+msgstr ""
+"Manddavollint API key sudharat ani tika azunui gorjeche Asset ani Album "
+"porvanngi asat mhonn khatri korat (purnn vollerikhatir README polleyat)."
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -80,31 +88,44 @@ msgstr "Albumacho sondorbh atam lagu zaina"
 
 #: src/api_client/errors.rs:60
 msgid "Refresh the album list or choose a different album before retrying."
-msgstr "Porot proyotn korche adim albumanchi volleri novsorat vo dusro album vinchat."
+msgstr ""
+"Porot proyotn korche adim albumanchi volleri novsorat vo dusro album vinchat."
 
 #: src/api_client/errors.rs:64 src/api_client/upload.rs:443
 msgid "Immich rejected a file as too large"
 msgstr "Immich-an khub vhoddli mhonn ek fayl nhekarli"
 
 #: src/api_client/errors.rs:66
-msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
-msgstr "Faylicho akar unno korat, serverachi upload xim' vaddoit, vo folderachea nemamni khub vhoddleo fayli soddun diat."
+msgid ""
+"Reduce the file size, raise the server upload limit, or skip oversized files "
+"with folder rules."
+msgstr ""
+"Faylicho akar unno korat, serverachi upload xim' vaddoit, vo folderachea "
+"nemamni khub vhoddleo fayli soddun diat."
 
 #: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich-an vinovnnicher bondhon ghatlem"
 
 #: src/api_client/errors.rs:72
-msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
-msgstr "Ek khin ravun porot proyotn korat. Hem chodd pavtti ghoddot zalear, ekach vellar zauñche upload unne korat vo reverse proxy-cheo xim' topasat."
+msgid ""
+"Wait a moment and retry. If this happens often, lower upload concurrency or "
+"check reverse proxy limits."
+msgstr ""
+"Ek khin ravun porot proyotn korat. Hem chodd pavtti ghoddot zalear, ekach "
+"vellar zauñche upload unne korat vo reverse proxy-cheo xim' topasat."
 
 #: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich thoddea kallakhatir uplobdh na"
 
 #: src/api_client/errors.rs:78
-msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
-msgstr "Ek khin ravun porot proyotn korat. Hem chalu urlar, server ani reverse proxy-che log topasat."
+msgid ""
+"Wait a moment and retry. If it keeps happening, inspect the server and "
+"reverse proxy logs."
+msgstr ""
+"Ek khin ravun porot proyotn korat. Hem chalu urlar, server ani reverse proxy-"
+"che log topasat."
 
 #: src/api_client/errors.rs:94
 msgid "the upload"
@@ -168,15 +189,23 @@ msgstr "Immich vinovnnecho vell somplo"
 
 #: src/api_client/errors.rs:128
 msgid "Check network quality and server responsiveness, then retry."
-msgstr "Network gunnvotta ani serverachean poddttolo protisad topasat, uprant porot proyotn korat."
+msgstr ""
+"Network gunnvotta ani serverachean poddttolo protisad topasat, uprant porot "
+"proyotn korat."
 
 #: src/api_client/errors.rs:135
-msgid "Check the configured URLs, your network connection, and whether the server is online."
-msgstr "Manddlole URLs, tumchem network connection, ani server chalu asa kai na tem topasat."
+msgid ""
+"Check the configured URLs, your network connection, and whether the server "
+"is online."
+msgstr ""
+"Manddlole URLs, tumchem network connection, ani server chalu asa kai na tem "
+"topasat."
 
 #: src/api_client/errors.rs:143
-msgid "Retry the request after checking network connectivity and server health."
-msgstr "Network connection ani serverachi sthiti topaslea uprant porot proyotn korat."
+msgid ""
+"Retry the request after checking network connectivity and server health."
+msgstr ""
+"Network connection ani serverachi sthiti topaslea uprant porot proyotn korat."
 
 #: src/api_client/errors.rs:153
 msgid "The upload request failed before completion"
@@ -224,7 +253,8 @@ msgstr "Server avruti vinovnni purnn zauñche adim fottli"
 
 #: src/api_client/search.rs:339
 msgid "Immich can't count by file name or deleted photos"
-msgstr "Immich faylichea nanvan vo kaddun uddoil'lea fotvam vorvim mevp korunk xokna"
+msgstr ""
+"Immich faylichea nanvan vo kaddun uddoil'lea fotvam vorvim mevp korunk xokna"
 
 #: src/api_client/tags.rs:81
 #, rust-format
@@ -249,40 +279,67 @@ msgid "Mimick could not read a queued file"
 msgstr "Mimick ranger axil'li ek fayl vachunk xoklem na"
 
 #: src/api_client/upload.rs:308
-msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
-msgstr "Watch kel'lo folder azunui astitvant asa kai na ani upload zauñche adim fayl haloil'li vo kaddun uddoil'li na mhonn topasat."
+msgid ""
+"Check that the watched folder still exists and that the file was not moved "
+"or deleted before upload."
+msgstr ""
+"Watch kel'lo folder azunui astitvant asa kai na ani upload zauñche adim fayl "
+"haloil'li vo kaddun uddoil'li na mhonn topasat."
 
 #: src/api_client/upload.rs:310
-msgid "Verify folder permissions and make sure the file is still accessible to the app."
-msgstr "Folderacheo porvanngiyo topasat ani app-ak azunui fayl melltta mhonn khatri korat."
+msgid ""
+"Verify folder permissions and make sure the file is still accessible to the "
+"app."
+msgstr ""
+"Folderacheo porvanngiyo topasat ani app-ak azunui fayl melltta mhonn khatri "
+"korat."
 
 #: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick ranger axil'li ek fayl ugddunk xoklem na"
 
 #: src/api_client/upload.rs:326
-msgid "The file may be locked, deleted, or outside the app's allowed folder access."
-msgstr "Fayl kulup kel'li asot, kaddun uddoil'li asot, vo app-ak porvanngi dil'lea foldera bhayr asot."
+msgid ""
+"The file may be locked, deleted, or outside the app's allowed folder access."
+msgstr ""
+"Fayl kulup kel'li asot, kaddun uddoil'li asot, vo app-ak porvanngi dil'lea "
+"foldera bhayr asot."
 
 #: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "Serverak koslem-i sakriy connection na"
 
 #: src/api_client/upload.rs:341
-msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
-msgstr "Manddavollint server connection topasat ani unneant-unno ek tari Immich URL pavta mhonn khatri korat."
+msgid ""
+"Test the server connection in Settings and confirm at least one Immich URL "
+"is reachable."
+msgstr ""
+"Manddavollint server connection topasat ani unneant-unno ek tari Immich URL "
+"pavta mhonn khatri korat."
 
 #: src/api_client/upload.rs:445
-msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
-msgstr "Faylicho akar unno korat, serverachi upload xim' vaddoit, vo folderachea neman khub vhoddleo fayli soddun diat."
+msgid ""
+"Reduce the file size, raise the server's upload limits, or use a folder rule "
+"to skip oversized files."
+msgstr ""
+"Faylicho akar unno korat, serverachi upload xim' vaddoit, vo folderachea "
+"neman khub vhoddleo fayli soddun diat."
 
 #: src/api_client/upload.rs:464
-msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
-msgstr "Ek khin ravun porot proyotn korat. Hem chalu urlar, serverache log ani reverse proxy topasat."
+msgid ""
+"Wait a moment and retry. If it keeps happening, check the server logs and "
+"reverse proxy."
+msgstr ""
+"Ek khin ravun porot proyotn korat. Hem chalu urlar, serverache log ani "
+"reverse proxy topasat."
 
 #: src/autostart.rs:50
-msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
-msgstr "Background access magpachem karonn: Media ap-xik Immich-ak sync korpak Mimick fattlean (background) cholunk zai."
+msgid ""
+"Reason for requesting background access: Mimick must run in the background "
+"to automatically sync media to Immich."
+msgstr ""
+"Background access magpachem karonn: Media ap-xik Immich-ak sync korpak "
+"Mimick fattlean (background) cholunk zai."
 
 #: src/autostart.rs:58
 #, rust-format
@@ -382,11 +439,13 @@ msgstr "Serverachi bariksann uplobdh na"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' "
+"permissions.\n"
 "\n"
 "{err}"
 msgstr ""
-"Tumchea API key-k 'server.about' ani 'server.versionCheck' porvanngiyo gorjecheo asat.\n"
+"Tumchea API key-k 'server.about' ani 'server.versionCheck' porvanngiyo "
+"gorjecheo asat.\n"
 "\n"
 "{err}"
 
@@ -397,7 +456,9 @@ msgstr "Account"
 #: src/library/account.rs:68
 #, rust-format
 msgid "Couldn't load this. Your API key needs the “{permission}” permission."
-msgstr "Hem load korunk zalem na. Tumchea API key-k “{permission}” porvanngi gorjechi asa."
+msgstr ""
+"Hem load korunk zalem na. Tumchea API key-k “{permission}” porvanngi "
+"gorjechi asa."
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
@@ -436,8 +497,12 @@ msgid "Signed-in Devices"
 msgstr "Sign-in Kel'lim Sadhonam"
 
 #: src/library/account/devices.rs:22
-msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
-msgstr "Tumchea accountant sign-in zal'le browsers ani apps. Mimick API key vaporta, dekhun tem vollerint na."
+msgid ""
+"Browsers and apps signed in to your account. Mimick uses an API key, so it "
+"isn't listed."
+msgstr ""
+"Tumchea accountant sign-in zal'le browsers ani apps. Mimick API key vaporta, "
+"dekhun tem vollerint na."
 
 #: src/library/account/devices.rs:28
 msgid "Devices"
@@ -600,8 +665,12 @@ msgid "Get a new secret for this key?"
 msgstr "Hea key-khatir novo secret mellovcho?"
 
 #: src/library/account/keys.rs:269
-msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
-msgstr "Mimick novo secret sambhalltta ani kam chalu dovorpa. Hi key vaporpi her sagllem, tumi novo secret dinasot mhonnsor kam korpachem thambtolem."
+msgid ""
+"Mimick saves the new secret and keeps working. Anything else using this key "
+"stops working until you give it the new secret."
+msgstr ""
+"Mimick novo secret sambhalltta ani kam chalu dovorpa. Hi key vaporpi her "
+"sagllem, tumi novo secret dinasot mhonnsor kam korpachem thambtolem."
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -623,11 +692,13 @@ msgstr "Tumcho Novo Secret Copy Korat"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
+"it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
-"Mimick to atam vaporta punn sambhallunk xoklem na ({err}). To dovorpak Manddavollint paste korat:\n"
+"Mimick to atam vaporta punn sambhallunk xoklem na ({err}). To dovorpak "
+"Manddavollint paste korat:\n"
 "\n"
 "{secret}"
 
@@ -647,7 +718,9 @@ msgstr "Hi key kaddun uddovchi?"
 
 #: src/library/account/keys.rs:336
 msgid "Anything signing in with it stops working. This can't be undone."
-msgstr "Hache vorvim sign-in zauñpi sagllem kam korpachem thambtolem. Hem porot bori korunk zaina."
+msgstr ""
+"Hache vorvim sign-in zauñpi sagllem kam korpachem thambtolem. Hem porot bori "
+"korunk zaina."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
@@ -846,7 +919,9 @@ msgstr "Tumchem account load korunk zalem na: {err}"
 
 #: src/library/account/profile.rs:195
 msgid "To use one of your photos, choose Set as Profile Picture in its menu."
-msgstr "Tumchea eka fotvacho vapor korpak, tachea menunt Profile Chitr Mhonn Set Korat vinchat."
+msgstr ""
+"Tumchea eka fotvacho vapor korpak, tachea menunt Profile Chitr Mhonn Set "
+"Korat vinchat."
 
 #: src/library/account/profile.rs:206
 msgid "Images"
@@ -914,12 +989,20 @@ msgid "Not Your Photos"
 msgstr "Tumche Fotov Nhoit"
 
 #: src/library/actions.rs:345
-msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
-msgstr "Fokot dhoni fotov khuin kaddil'lo tem bodlunk xokta, ani vinchil'le fotov dusrea lokanche asat."
+msgid ""
+"Only the owner can change where a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"Fokot dhoni fotov khuin kaddil'lo tem bodlunk xokta, ani vinchil'le fotov "
+"dusrea lokanche asat."
 
 #: src/library/actions.rs:368
-msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
-msgstr "Fokot dhoni fotov kednam kaddil'lo tem bodlunk xokta, ani vinchil'le fotov dusrea lokanche asat."
+msgid ""
+"Only the owner can change when a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"Fokot dhoni fotov kednam kaddil'lo tem bodlunk xokta, ani vinchil'le fotov "
+"dusrea lokanche asat."
 
 #: src/library/actions/trash.rs:60
 #, rust-format
@@ -1138,8 +1221,10 @@ msgstr "Ushira"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-msgstr "Chalu {active} · Ravpi {waiting} · Aposhol'le {failed} · Ushira {delayed}"
+msgid ""
+"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr ""
+"Chalu {active} · Ravpi {waiting} · Aposhol'le {failed} · Ushira {delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
@@ -1283,7 +1368,8 @@ msgstr "Sogllim {name} kamam chalovunk?"
 
 #: src/library/admin/queues.rs:281
 msgid "This re-processes every item in this queue and may take a long time."
-msgstr "Hatun he q-ntli dor ek vost porot prosess zata ani khup vell lagunk xokta."
+msgstr ""
+"Hatun he q-ntli dor ek vost porot prosess zata ani khup vell lagunk xokta."
 
 #: src/library/admin/queues.rs:282 src/library/admin/queues.rs:346
 msgid "Run"
@@ -1428,8 +1514,11 @@ msgid "Leave “{album_name}”?"
 msgstr "“{album_name}” soddcho?"
 
 #: src/library/album_assets.rs:200
-msgid "You'll stop seeing its photos unless the owner shares it with you again."
-msgstr "Dhoni to porot tumchea lagim share korina zalear tumkam tache fotov dische bond zatole."
+msgid ""
+"You'll stop seeing its photos unless the owner shares it with you again."
+msgstr ""
+"Dhoni to porot tumchea lagim share korina zalear tumkam tache fotov dische "
+"bond zatole."
 
 #: src/library/album_assets.rs:201
 msgid "Leave"
@@ -1446,8 +1535,12 @@ msgstr "Album soddunk zalem na"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
-msgstr "Mimick azunui upload korta. Uploads somptoch “{album_name}” kaddun uddoyat, zachean te to porot toiar korchenant."
+msgid ""
+"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
+"they don't create it again."
+msgstr ""
+"Mimick azunui upload korta. Uploads somptoch “{album_name}” kaddun uddoyat, "
+"zachean te to porot toiar korchenant."
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1458,8 +1551,13 @@ msgid "Close Settings First"
 msgstr "Poylean Manddavoll Bond Korat"
 
 #: src/library/album_delete.rs:36
-msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
-msgstr "Ho album kaddun uddoilear tumchea watch folders-ant bodol zata, ani ugtem Manddavoll window sambhall'lear to bodol rodh zatolo. Manddavoll bond korat, uprant album kaddun uddoyat."
+msgid ""
+"Deleting this album changes your watch folders, and saving the open Settings "
+"window would undo that. Close Settings, then delete the album."
+msgstr ""
+"Ho album kaddun uddoilear tumchea watch folders-ant bodol zata, ani ugtem "
+"Manddavoll window sambhall'lear to bodol rodh zatolo. Manddavoll bond korat, "
+"uprant album kaddun uddoyat."
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1473,8 +1571,10 @@ msgstr "Zache lagim to share kela tea monxakhatir porian to kaddun uddoitolim."
 #, rust-format
 msgid "It's also removed for the {n} person it's shared with."
 msgid_plural "It's also removed for the {n} people it's shared with."
-msgstr[0] "Zache lagim to share kela tea {n} monxakhatir porian to kaddun uddoitolim."
-msgstr[1] "Zanche lagim to share kela tea {n} lokankhatir porian to kaddun uddoitolim."
+msgstr[0] ""
+"Zache lagim to share kela tea {n} monxakhatir porian to kaddun uddoitolim."
+msgstr[1] ""
+"Zanche lagim to share kela tea {n} lokankhatir porian to kaddun uddoitolim."
 
 #: src/library/album_delete.rs:61
 msgid "Its shared links stop working."
@@ -1502,8 +1602,12 @@ msgid "Stop watching these folders"
 msgstr "Hea folderrancher nodor dovorpachem thamboyat"
 
 #: src/library/album_delete.rs:169
-msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
-msgstr "Album porot yeunchem nhoi mhonn, hea folderantle fotov folderachea nanvachea albumachea bodla tumchea library-nt vetole:"
+msgid ""
+"So the album doesn't come back, photos in these folders go to your library "
+"instead of an album named after the folder:"
+msgstr ""
+"Album porot yeunchem nhoi mhonn, hea folderantle fotov folderachea nanvachea "
+"albumachea bodla tumchea library-nt vetole:"
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1580,11 +1684,11 @@ msgstr "RAW+JPEG zoddio stack kor…"
 msgid "Delete Album…"
 msgstr "Album Kaddun Uddoyat…"
 
-#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:195
+#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:162
 msgid "Unpin Album"
 msgstr "Album unpin kor"
 
-#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:196
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:163
 #: src/library/albums_view/menu.rs:27 src/library/albums_view/menu.rs:44
 msgid "Pin Album"
 msgstr "Album pin kor"
@@ -1678,8 +1782,10 @@ msgstr[1] "Thollaveo {n} vostu trash-ant haloyat"
 
 #: src/library/album_link.rs:372
 #, rust-format
-msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgid ""
+"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural ""
+"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
 msgstr[0] "Adinch sync asa. ({n} remote vost zoddpak zaina — checksum na.)"
 msgstr[1] "Adinch sync asa. ({n} remote vostu zoddpak zaina — checksum nant.)"
 
@@ -1892,44 +1998,28 @@ msgstr "Novea albumakhatir ek nanv vinchat."
 msgid "Could not load albums: {err}"
 msgstr "Album load korunk zalem na: {err}"
 
-#: src/library/albums_view.rs:400
+#: src/library/albums_view.rs:429
 msgid "Shared by you"
 msgstr "Tumi share kel'le"
 
-#: src/library/albums_view.rs:402
+#: src/library/albums_view.rs:431
 msgid "Your albums"
 msgstr "Tumche album"
 
-#: src/library/albums_view.rs:405
+#: src/library/albums_view.rs:434
 msgid "Recent"
 msgstr "Halinchim"
 
-#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
+#: src/library/albums_view.rs:436 src/library/albums_view/list.rs:133
 msgid "Shared with you"
 msgstr "Tumchea lagim share kel'le"
 
-#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
+#: src/library/albums_view.rs:468 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} album"
 msgstr[1] "{n} albumam"
-
-#: src/library/albums_view.rs:473
-msgid "Couldn't Tell Which Albums Are Yours"
-msgstr "Khuinche Album Tumche Tem Sangunk Zalem Na"
-
-#: src/library/albums_view.rs:474
-msgid "Your API key needs the 'user.read' permission."
-msgstr "Tumchea API key-k 'user.read' porvanngi gorjechi asa."
-
-#: src/library/albums_view.rs:478
-msgid "No Shared Albums"
-msgstr "Kosleach Shared Albumam Nant"
-
-#: src/library/albums_view.rs:479
-msgid "Share one of your albums, or ask someone to share one with you."
-msgstr "Tumcho ek album share korat, vo konnak tari tumchea lagim album share korpak sangtat."
 
 #: src/library/albums_view/controls.rs:71
 msgid "Reverse sort order"
@@ -1940,8 +2030,8 @@ msgid "Group by year"
 msgstr "Vorsa pormannem ektthaim kor"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
-#: src/library/places_view.rs:190
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
+#: src/library/places_view.rs:191
 msgid "List view"
 msgstr "List view"
 
@@ -1953,29 +2043,55 @@ msgstr "Sogllem ugodd"
 msgid "Collapse all"
 msgstr "Sogllem bond kor"
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
 msgid "Grid view"
 msgstr "Grid view"
 
-#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:155
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:122
 msgid "Owned"
 msgstr "Aplem"
 
-#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:153
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:120
 msgid "Shared"
 msgstr "Share kel'lem"
 
-#: src/library/albums_view/list.rs:132 src/library/albums_view/tile.rs:62
+#: src/library/albums_view/list.rs:99 src/library/albums_view/tile.rs:62
 msgid "Pinned"
 msgstr "Pin kel'lem"
 
-#: src/library/albums_view/list.rs:139 src/library/albums_view/tile.rs:96
+#: src/library/albums_view/list.rs:106 src/library/albums_view/tile.rs:96
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} vost"
 msgstr[1] "{n} vostu"
+
+#: src/library/albums_view/list.rs:229
+msgid "No Offline Albums"
+msgstr "Kosleach Offline Albumam Nant"
+
+#: src/library/albums_view/list.rs:230
+msgid "Mark albums as Available Offline while connected to view them here."
+msgstr "Hanga pollounk, connect asot tednam albumam Offline Uplobdh mhonn mark korat."
+
+#: src/library/albums_view/list.rs:234
+msgid "Couldn't Tell Which Albums Are Yours"
+msgstr "Khuinche Album Tumche Tem Sangunk Zalem Na"
+
+#: src/library/albums_view/list.rs:235
+msgid "Your API key needs the 'user.read' permission."
+msgstr "Tumchea API key-k 'user.read' porvanngi gorjechi asa."
+
+#: src/library/albums_view/list.rs:239
+msgid "No Shared Albums"
+msgstr "Kosleach Shared Albumam Nant"
+
+#: src/library/albums_view/list.rs:240
+msgid "Share one of your albums, or ask someone to share one with you."
+msgstr ""
+"Tumcho ek album share korat, vo konnak tari tumchea lagim album share korpak "
+"sangtat."
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
@@ -2011,7 +2127,8 @@ msgstr "Offline Prot Kaddun Uddoyat"
 #: src/library/albums_view/stats.rs:40
 #, rust-format
 msgid "{owned} owned · {shared} shared · {not_shared} not shared"
-msgstr "{owned} aple · {shared} share kel'le · {not_shared} share korunk nasil'le"
+msgstr ""
+"{owned} aple · {shared} share kel'le · {not_shared} share korunk nasil'le"
 
 #: src/library/archive.rs:24
 msgid "Unarchive"
@@ -2442,8 +2559,13 @@ msgstr[1] "{n} fotvam copy kelim"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
-msgstr "Hanga eka albumant paste korlear saglleo {count} zoddik zatoleo. Fokot {local} hea computeracher asat, dekhun Files sarke her apps teo paste kortat; urloleamkhatir Download vaprat."
+msgid ""
+"Pasting into an album here adds all {count}. Only {local} are on this "
+"computer, so other apps such as Files paste those; use Download for the rest."
+msgstr ""
+"Hanga eka albumant paste korlear saglleo {count} zoddik zatoleo. Fokot "
+"{local} hea computeracher asat, dekhun Files sarke her apps teo paste "
+"kortat; urloleamkhatir Download vaprat."
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2547,8 +2669,14 @@ msgid "Missing API Permissions"
 msgstr "API Porvanngi Na"
 
 #: src/library/content_state.rs:372
-msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
-msgstr "Tumche API key-k Library dekhaveakhatir gorjecheo porvanngi nant. Dhoyakorun key-nt 'asset.read', 'asset.view', 'asset.download', ani 'person.read' chalu asat mhonn khatri korat."
+msgid ""
+"Your API key is missing permissions required for the Library view. Please "
+"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
+"'person.read' enabled."
+msgstr ""
+"Tumche API key-k Library dekhaveakhatir gorjecheo porvanngi nant. Dhoyakorun "
+"key-nt 'asset.read', 'asset.view', 'asset.download', ani 'person.read' chalu "
+"asat mhonn khatri korat."
 
 #: src/library/context_menu.rs:152
 msgid "Copy Image"
@@ -2841,8 +2969,12 @@ msgid "No Duplicates"
 msgstr "Kosle-i Duplicates Nant"
 
 #: src/library/duplicates_view.rs:99
-msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
-msgstr "Immich-ak kosle-i duplicate fotvam mellunk nant. Duplicate sodpachem kary chalu asta tednam tem te sodta."
+msgid ""
+"Immich hasn't found any duplicate photos. It looks for them when its "
+"duplicate detection job runs."
+msgstr ""
+"Immich-ak kosle-i duplicate fotvam mellunk nant. Duplicate sodpachem kary "
+"chalu asta tednam tem te sodta."
 
 #: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
@@ -3054,7 +3186,8 @@ msgid "Export Options"
 msgstr "Export Vikalp"
 
 #: src/library/export_dialog.rs:94
-msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
+msgid ""
+"GPS location, camera info, and EXIF metadata are stripped automatically."
 msgstr "GPS zago, camera mahiti ani EXIF metadata apxich kaddun uddoitat."
 
 #: src/library/export_dialog.rs:97
@@ -3466,7 +3599,9 @@ msgstr "Takot"
 
 #: src/library/lightbox/edit/pages.rs:125
 msgid "Drag over what to hide. Tap a box to move, resize, or change it."
-msgstr "Kitem lipovnk zai tacher drag korat. Halovnk, akar bodolnk, vo bodlat korunk box-acher tap korat."
+msgstr ""
+"Kitem lipovnk zai tacher drag korat. Halovnk, akar bodolnk, vo bodlat korunk "
+"box-acher tap korat."
 
 #: src/library/lightbox/edit/pages.rs:135
 msgid "Hide Faces"
@@ -3522,8 +3657,13 @@ msgid "Keep Original Details"
 msgstr "Muull Bariksanni Sambhallat"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
-msgstr "Sambhall'li ek prot muull fotvachi camera bariksanni, tarik, zago, caption, rating, ani album sambhallun dovorta. Bond asta tednam, ti prot ek apleach rupacho novo fotov asta."
+msgid ""
+"A saved copy keeps the original's camera details, date, place, caption, "
+"rating, and albums. Off, the copy is a new photo of its own."
+msgstr ""
+"Sambhall'li ek prot muull fotvachi camera bariksanni, tarik, zago, caption, "
+"rating, ani album sambhallun dovorta. Bond asta tednam, ti prot ek apleach "
+"rupacho novo fotov asta."
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -3531,7 +3671,8 @@ msgstr "Muull Fotva soit Stack Korat"
 
 #: src/library/lightbox/edit/panel.rs:177
 msgid "A saved copy becomes the cover of a stack, with the original under it."
-msgstr "Sambhall'li prot stack-achem cover zata, ani muull fotov tache sokla urta."
+msgstr ""
+"Sambhall'li prot stack-achem cover zata, ani muull fotov tache sokla urta."
 
 #: src/library/lightbox/edit/saving.rs:73
 msgid "Revert to the Original?"
@@ -3603,7 +3744,8 @@ msgstr "Tonddam load korunk zalem na"
 
 #: src/library/lightbox/faces.rs:227
 msgid "No faces yet. Drag around one to tag it."
-msgstr "Azun koslim-i tonddam nant. Tag korpak eka tondda bhonvtonnim drag korat."
+msgstr ""
+"Azun koslim-i tonddam nant. Tag korpak eka tondda bhonvtonnim drag korat."
 
 #: src/library/lightbox/faces.rs:298
 msgid "Choose Person…"
@@ -4112,7 +4254,8 @@ msgstr "Location sevan omany sthiti dili."
 
 #: src/library/map/locate.rs:63
 #, rust-format
-msgid "Location services are unavailable ({err}). Check that they are turned on."
+msgid ""
+"Location services are unavailable ({err}). Check that they are turned on."
 msgstr "Location seva uplobdh na ({err}). Teo chalu asat mhonn topasat."
 
 #: src/library/map/location_dialog.rs:130
@@ -4302,7 +4445,8 @@ msgstr "Zago Aslole Kosle-i Fotov Nant"
 
 #: src/library/map/status.rs:32
 msgid "Photos with GPS data, or a location you set, appear here"
-msgstr "GPS data aslole, vo tumi manddil'lo zago aslole fotov hanga disun yetat"
+msgstr ""
+"GPS data aslole, vo tumi manddil'lo zago aslole fotov hanga disun yetat"
 
 #: src/library/map/status.rs:34
 msgid "Could Not Load the Map"
@@ -4358,7 +4502,7 @@ msgid "HTTP 403"
 msgstr "HTTP 403"
 
 #: src/library/masonry/canvas/interaction.rs:292
-#: src/library/staging_view/model_helpers.rs:120
+#: src/library/staging_view/model_helpers.rs:117
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -4366,8 +4510,12 @@ msgstr[0] "{n} fayl"
 msgstr[1] "{n} fayli"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
-msgstr "Thumbnails pollovpak gorjecheo porvanngi tumchea API key-nt nant. Doyakurun key-nt 'asset.view' sakriy kelam mhonn khatri korat."
+msgid ""
+"Your API key is missing permissions required to view thumbnails. Please "
+"ensure the key has 'asset.view' enabled."
+msgstr ""
+"Thumbnails pollovpak gorjecheo porvanngi tumchea API key-nt nant. Doyakurun "
+"key-nt 'asset.view' sakriy kelam mhonn khatri korat."
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4487,79 +4635,82 @@ msgstr "Server Vyavosthapon"
 msgid "Offline — showing cached library"
 msgstr "Offline — cache kel'li library dakhoita"
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "Porot Proyotn Korat"
 
-#: src/library/offline_ui.rs:85
+#: src/library/offline_ui.rs:86
 msgid "Still unable to reach the Immich server"
 msgstr "Ajun-ui Immich serverak pauonk zaina"
 
-#: src/library/offline_ui.rs:143
+#: src/library/offline_ui.rs:156
 msgid "Offline Mode — showing cached library"
 msgstr "Offline Mode — cache kel'li library dakhoita"
 
-#: src/library/offline_ui.rs:145
+#: src/library/offline_ui.rs:158
 msgid "Offline Mode — disk caching is off"
 msgstr "Offline Mode — disk caching bond asa"
 
-#: src/library/offline_ui.rs:147
+#: src/library/offline_ui.rs:160
 msgid "Go Online"
 msgstr "Online Vochat"
 
-#: src/library/offline_ui.rs:150
+#: src/library/offline_ui.rs:163
 msgid "Server unreachable — showing cached library"
 msgstr "Serverak pauonk zaina — cache kel'li library dakhoita"
 
-#: src/library/offline_ui.rs:152
+#: src/library/offline_ui.rs:165
 msgid "Server unreachable — disk caching is off"
 msgstr "Serverak pauonk zaina — disk caching bond asa"
 
-#: src/library/offline_ui.rs:202
+#: src/library/offline_ui.rs:215
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr "'{name}' hachi offline prot kaddun uddoili"
 
-#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
-msgstr "Albumam offline sambhallpak Manddavollint 'Diskacher files cache kor' chalu korat"
+msgstr ""
+"Albumam offline sambhallpak Manddavollint 'Diskacher files cache kor' chalu "
+"korat"
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:228
 msgid "Connect to the server to make this album available offline"
 msgstr "Ho album offline uplobdh korpak serverak zoddat"
 
-#: src/library/offline_ui.rs:222
+#: src/library/offline_ui.rs:235
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "Offline vaporakhatir '{name}' download zata…"
 
-#: src/library/offline_ui.rs:237
+#: src/library/offline_ui.rs:250
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "Offline download zata ({done}/{total})…"
 
-#: src/library/offline_ui.rs:240
+#: src/library/offline_ui.rs:253
 msgid "Downloading for offline use…"
 msgstr "Offline vaporakhatir download zata…"
 
-#: src/library/offline_ui.rs:241
+#: src/library/offline_ui.rs:254
 msgid "Available offline"
 msgstr "Offline uplobdh"
 
-#: src/library/offline_ui.rs:242
+#: src/library/offline_ui.rs:255
 msgid "Offline sync incomplete"
 msgstr "Offline sync purnn zaunk na"
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:263
 msgid "Unavailable Offline"
 msgstr "Offline Uplobdh Na"
 
-#: src/library/offline_ui.rs:252
-msgid "Connect to the Immich server or turn off Offline Mode to view this page."
+#: src/library/offline_ui.rs:265
+msgid ""
+"Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr "Hem pan polleunk Immich serverak zoddat vo Offline Mode bond korat."
 
-#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4673,7 +4824,7 @@ msgstr "Koslech Lok Nant"
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr "Immich-an tumchea fotvamni chehre vollkhitanch lok hanga disun yetat."
 
-#: src/library/people_view.rs:220 src/library/places_view.rs:285
+#: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
 msgstr "Kainch Mellunk Na"
 
@@ -4753,8 +4904,12 @@ msgstr "Ektthaim Korat"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
-msgstr "Khoro rupan {name} aslolea lokank vinchat. Tanche chehre {name}-ak yetole ani te kaddun uddoile zatole. Hem porot fattlean ghevnk zaina."
+msgid ""
+"Pick the people who are really {name}. Their faces move to {name} and "
+"they're removed. This can't be undone."
+msgstr ""
+"Khoro rupan {name} aslolea lokank vinchat. Tanche chehre {name}-ak yetole "
+"ani te kaddun uddoile zatole. Hem porot fattlean ghevnk zaina."
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -4884,42 +5039,42 @@ msgstr "Noir"
 msgid "Sepia"
 msgstr "Sepia"
 
-#: src/library/places_view.rs:123
+#: src/library/places_view.rs:124
 msgid "Filter places"
 msgstr "Zage chhannat"
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "A – Z"
 msgstr "A – Z"
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "Z – A"
 msgstr "Z – A"
 
-#: src/library/places_view.rs:130
+#: src/library/places_view.rs:131
 msgid "Sort places"
 msgstr "Zage kroman lavat"
 
-#: src/library/places_view.rs:221
+#: src/library/places_view.rs:222
 msgid "Could Not Load Places"
 msgstr "Zage load korunk zainant"
 
-#: src/library/places_view.rs:239
+#: src/library/places_view.rs:240
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} zago"
 msgstr[1] "{n} zage"
 
-#: src/library/places_view.rs:280
+#: src/library/places_view.rs:281
 msgid "No Places"
 msgstr "Zage Nant"
 
-#: src/library/places_view.rs:281
+#: src/library/places_view.rs:282
 msgid "Photos with location data appear here grouped by city."
 msgstr "Zageachi mahiti aslolim fotvam hanga xaranchea pongddant distat."
 
-#: src/library/places_view.rs:286
+#: src/library/places_view.rs:287
 msgid "No places match your filter."
 msgstr "Tumchea filter-ak konnuch zago mellna."
 
@@ -5221,8 +5376,13 @@ msgid "Server-wide statistics require administrator access."
 msgstr "Akhea serverachi ankddevari pollovpak administrator access zai."
 
 #: src/library/server_stats_dialog.rs:163
-msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr "Ankddevari pollovpak tumchea API key-nt 'server.about', 'server.versionCheck', 'server.statistics', ani 'asset.statistics' porvanngi asunk zai."
+msgid ""
+"Your API key must include the 'server.about', 'server.versionCheck', "
+"'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr ""
+"Ankddevari pollovpak tumchea API key-nt 'server.about', "
+"'server.versionCheck', 'server.statistics', ani 'asset.statistics' porvanngi "
+"asunk zai."
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5333,8 +5493,12 @@ msgid "Photos in Link"
 msgstr "Linkintle Fotov"
 
 #: src/library/shared_link_photos.rs:77
-msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
-msgstr "Fotov bhair kaddunk tanchecher tap korat. Kaim zoddik korpak, tumchea library-nt te vinchat ani Add to Share Link vinchat."
+msgid ""
+"Tap photos to take them out. To add some, select them in your library and "
+"choose Add to Share Link."
+msgstr ""
+"Fotov bhair kaddunk tanchecher tap korat. Kaim zoddik korpak, tumchea "
+"library-nt te vinchat ani Add to Share Link vinchat."
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5375,8 +5539,12 @@ msgid "No Links to Add To"
 msgstr "Zoddik korpak kosleo-i linki nant"
 
 #: src/library/shared_link_photos.rs:320
-msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
-msgstr "Albumancheo linki sodanch akho album dakhovtat. Poilim Create Share Link vorvim kaim fotvankhatir link toiar korat."
+msgid ""
+"Albums' links always show the whole album. Make a link for some photos with "
+"Create Share Link first."
+msgstr ""
+"Albumancheo linki sodanch akho album dakhovtat. Poilim Create Share Link "
+"vorvim kaim fotvankhatir link toiar korat."
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5428,8 +5596,11 @@ msgid "No Shared Links"
 msgstr "Kosleo-i Share Kel'leo Linki Nant"
 
 #: src/library/shared_links_view.rs:47
-msgid "Create one from an album's or a photo's right-click menu, or from a selection."
-msgstr "Albumachea vo fotvachea uzvea-click menu thaun, vo vinchovn toiar korat."
+msgid ""
+"Create one from an album's or a photo's right-click menu, or from a "
+"selection."
+msgstr ""
+"Albumachea vo fotvachea uzvea-click menu thaun, vo vinchovn toiar korat."
 
 #: src/library/shared_links_view.rs:112
 msgid "Could Not Load Shared Links"
@@ -5457,7 +5628,8 @@ msgstr "Hi link kaddun uddovchi?"
 
 #: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
-msgstr "Ti vaporpi konn-ui tacho access sanddtolo. Hem porot fattlean ghevnk zaina."
+msgstr ""
+"Ti vaporpi konn-ui tacho access sanddtolo. Hem porot fattlean ghevnk zaina."
 
 #: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
@@ -5477,7 +5649,7 @@ msgid "Never expires"
 msgstr "Kednach muddot sompona"
 
 #: src/library/shared_links_view.rs:435 src/library/staging_view/layout.rs:276
-#: src/library/staging_view/model_helpers.rs:159
+#: src/library/staging_view/model_helpers.rs:156
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "Upload"
@@ -5507,8 +5679,12 @@ msgid "Sharing With You"
 msgstr "Tumche Lagim Share Korta"
 
 #: src/library/sharing_view.rs:45
-msgid "People who added you as a partner. Switch one on to see their photos in Photos."
-msgstr "Lok zanni tumka partner mhonn zoddik kela. Tanche fotov Fotvam-ant pollovpak ek chalu korat."
+msgid ""
+"People who added you as a partner. Switch one on to see their photos in "
+"Photos."
+msgstr ""
+"Lok zanni tumka partner mhonn zoddik kela. Tanche fotov Fotvam-ant pollovpak "
+"ek chalu korat."
 
 #: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
@@ -5557,7 +5733,9 @@ msgstr "Lok load kortat…"
 
 #: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
-msgstr "Dusre koslech lok mellunk nant. Lokanchi volleri korpak 'user.read' porvanngi zai."
+msgstr ""
+"Dusre koslech lok mellunk nant. Lokanchi volleri korpak 'user.read' "
+"porvanngi zai."
 
 #: src/library/sharing_view.rs:379
 msgid "Add Partner"
@@ -5569,8 +5747,12 @@ msgid "Share your library with {name}?"
 msgstr "{name} lagim tumchi library share korchi?"
 
 #: src/library/sharing_view.rs:403
-msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
-msgstr "Te tumche soglle fotov ani videos pollovnk xoktole. Tumi kedna-i share korop thambovnk xoktat."
+msgid ""
+"They'll be able to see all your photos and videos. You can stop sharing at "
+"any time."
+msgstr ""
+"Te tumche soglle fotov ani videos pollovnk xoktole. Tumi kedna-i share korop "
+"thambovnk xoktat."
 
 #: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
@@ -5793,8 +5975,11 @@ msgid "Select a whole day"
 msgstr "Akho dis vinchat"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid "The focused photo's day or month; or tap its date heading while selecting"
-msgstr "Focus kel'lea fotvacho dis vo mhoino; vo vinchtana tachea tarkechea mathalleacher tap korat"
+msgid ""
+"The focused photo's day or month; or tap its date heading while selecting"
+msgstr ""
+"Focus kel'lea fotvacho dis vo mhoino; vo vinchtana tachea tarkechea "
+"mathalleacher tap korat"
 
 #: src/library/shortcuts_dialog.rs:106
 msgid "Copy selection"
@@ -5802,7 +5987,8 @@ msgstr "Vinchil'lem copy korat"
 
 #: src/library/shortcuts_dialog.rs:108
 msgid "Paste into an album to add them; one photo copies as a picture"
-msgstr "Tanka zoddik korpak albumant paste korat; ek foto chitr mhonn copy zata"
+msgstr ""
+"Tanka zoddik korpak albumant paste korat; ek foto chitr mhonn copy zata"
 
 #: src/library/shortcuts_dialog.rs:110
 msgid "Exit selection mode"
@@ -5882,7 +6068,8 @@ msgstr "Sagllo ollkhil'lo borovp vinchat"
 
 #: src/library/shortcuts_dialog.rs:153
 msgid "Drag across text to select it; Ctrl-click adds or removes a box"
-msgstr "Vinchunk borvpacher drag korat; Ctrl-click box zoddik korta vo kaddun uddoita"
+msgstr ""
+"Vinchunk borvpacher drag korat; Ctrl-click box zoddik korta vo kaddun uddoita"
 
 #: src/library/shortcuts_dialog.rs:156
 msgid "Copy recognized text"
@@ -5890,7 +6077,8 @@ msgstr "Ollkhil'lo borovp copy korat"
 
 #: src/library/shortcuts_dialog.rs:158
 msgid "Copies the selection, or all text when nothing is selected"
-msgstr "Vinchil'lem copy korta, vo kainch vinchunk na tedna sagllo borovp copy korta"
+msgstr ""
+"Vinchil'lem copy korta, vo kainch vinchunk na tedna sagllo borovp copy korta"
 
 #: src/library/shortcuts_dialog.rs:164
 msgid "Or hold Ctrl and scroll"
@@ -5934,7 +6122,8 @@ msgstr "Bazu-bazuk tulna korat"
 
 #: src/library/shortcuts_dialog.rs:187
 msgid "Left/Right switch candidate, S swaps, +/- zoom in sync, 1/2 favorite"
-msgstr "Davo/Uzvo dusrem bodolta, S adol-bodol, +/- eka borobor zoom, 1/2 favorite"
+msgstr ""
+"Davo/Uzvo dusrem bodolta, S adol-bodol, +/- eka borobor zoom, 1/2 favorite"
 
 #: src/library/shortcuts_dialog.rs:193
 msgid "Pause or resume"
@@ -6300,13 +6489,15 @@ msgstr "Albumant upload korat"
 msgid "Upload to library"
 msgstr "Library-nt upload korat"
 
-#: src/library/source_loading.rs:244
+#: src/library/source_loading.rs:233
 msgid "Search is unavailable while offline."
 msgstr "Offline astana sod uplobdh na."
 
-#: src/library/source_loading.rs:270
-msgid "Not available offline. Open while online or make album available offline."
-msgstr "Offline uplobdh na. Online astana ugoddat vo album offline uplobdh korat."
+#: src/library/source_loading.rs:259
+msgid ""
+"Not available offline. Open while online or make album available offline."
+msgstr ""
+"Offline uplobdh na. Online astana ugoddat vo album offline uplobdh korat."
 
 #: src/library/source_loading/pages.rs:95
 #, rust-format
@@ -6401,9 +6592,14 @@ msgstr "Upload Rangent Dovorlem"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
-msgstr[0] "{n} fayl upload-akhatir rangent dovorlea. Progoti rang topaspeant dixtti poddtta."
-msgstr[1] "{n} fayli upload-akhatir rangent dovorleat. Progoti rang topaspeant dixtti poddtta."
+msgid_plural ""
+"{n} files queued for upload. Progress is visible in the queue inspector."
+msgstr[0] ""
+"{n} fayl upload-akhatir rangent dovorlea. Progoti rang topaspeant dixtti "
+"poddtta."
+msgstr[1] ""
+"{n} fayli upload-akhatir rangent dovorleat. Progoti rang topaspeant dixtti "
+"poddtta."
 
 #: src/library/staging_view/album_picker.rs:62
 msgid "Upload Failed"
@@ -6414,7 +6610,8 @@ msgstr "Upload Fottlem"
 msgid "{n} file failed to enqueue. Check the logs for details."
 msgid_plural "All {n} files failed to enqueue. Check the logs for details."
 msgstr[0] "{n} fayl rangent ghalpak fottli. Bariksannikhatir log topasat."
-msgstr[1] "Saglleo {n} fayli rangent ghalpak fottleo. Bariksannikhatir log topasat."
+msgstr[1] ""
+"Saglleo {n} fayli rangent ghalpak fottleo. Bariksannikhatir log topasat."
 
 #: src/library/staging_view/album_picker.rs:74
 msgid "Upload Partially Queued"
@@ -6479,73 +6676,89 @@ msgstr "Toyar dovorlea uploads-ak ek nischit zago tag korat"
 msgid "Clear upload location"
 msgstr "Upload zago saf korat"
 
-#: src/library/staging_view/model_helpers.rs:116
+#: src/library/staging_view/model_helpers.rs:113
 msgid "No files staged"
 msgstr "Kosleoch fayli toyar nant"
 
-#: src/library/staging_view/model_helpers.rs:125
+#: src/library/staging_view/model_helpers.rs:122
 #, rust-format
 msgid "{selected} of {n} selected"
 msgstr "{n} modhleo {selected} vinchleat"
 
-#: src/library/staging_view/model_helpers.rs:142
+#: src/library/staging_view/model_helpers.rs:139
 msgid "Queuing…"
 msgstr "Rangent dovorta…"
 
-#: src/library/staging_view/model_helpers.rs:147
+#: src/library/staging_view/model_helpers.rs:144
 #, rust-format
 msgid "Upload {n} Selected"
 msgid_plural "Upload {n} Selected"
 msgstr[0] "Vinchil'li {n} Upload Korat"
 msgstr[1] "Vinchil'leo {n} Upload Korat"
 
-#: src/library/staging_view/model_helpers.rs:155
+#: src/library/staging_view/model_helpers.rs:152
 #, rust-format
 msgid "Upload {n} File"
 msgid_plural "Upload {n} Files"
 msgstr[0] "{n} Fayl Upload Korat"
 msgstr[1] "{n} Fayli Upload Korat"
 
-#: src/library/staging_view/model_helpers.rs:180
+#: src/library/staging_view/model_helpers.rs:177
 #, rust-format
-msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgstr[0] "“{album}” hantunt upload korpak {n} fayl rangent dovorlea. Progoti rang topaspeant dixtti poddtta."
-msgstr[1] "“{album}” hantunt upload korpak {n} fayli rangent dovorleat. Progoti rang topaspeant dixtti poddtta."
+msgid ""
+"{n} file queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgstr[0] ""
+"“{album}” hantunt upload korpak {n} fayl rangent dovorlea. Progoti rang "
+"topaspeant dixtti poddtta."
+msgstr[1] ""
+"“{album}” hantunt upload korpak {n} fayli rangent dovorleat. Progoti rang "
+"topaspeant dixtti poddtta."
 
-#: src/library/staging_view/model_helpers.rs:188
+#: src/library/staging_view/model_helpers.rs:185
 #, rust-format
-msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
-msgstr[0] "Tumchea library-nt upload korpak {n} fayl rangent dovorlea. Progoti rang topaspeant dixtti poddtta."
-msgstr[1] "Tumchea library-nt upload korpak {n} fayli rangent dovorleat. Progoti rang topaspeant dixtti poddtta."
+msgid ""
+"{n} file queued for upload to your library. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to your library. Progress is visible in the "
+"queue inspector."
+msgstr[0] ""
+"Tumchea library-nt upload korpak {n} fayl rangent dovorlea. Progoti rang "
+"topaspeant dixtti poddtta."
+msgstr[1] ""
+"Tumchea library-nt upload korpak {n} fayli rangent dovorleat. Progoti rang "
+"topaspeant dixtti poddtta."
 
-#: src/library/staging_view/model_helpers.rs:198
+#: src/library/staging_view/model_helpers.rs:195
 #, rust-format
 msgid "{skipped} file skipped."
 msgid_plural "{skipped} files skipped."
 msgstr[0] "{skipped} fayl soddli."
 msgstr[1] "{skipped} fayli soddleo."
 
-#: src/library/staging_view/model_helpers.rs:212
+#: src/library/staging_view/model_helpers.rs:209
 msgid "Could not queue selected files for upload"
 msgstr "Vinchil'leo fayli upload-akhatir rangent dovorunk zalem na"
 
-#: src/library/staging_view/model_helpers.rs:217
+#: src/library/staging_view/model_helpers.rs:214
 #, rust-format
 msgid "Queued {n} file for “{album}”"
 msgid_plural "Queued {n} files for “{album}”"
 msgstr[0] "“{album}” khatir {n} fayl rangent dovorli"
 msgstr[1] "“{album}” khatir {n} fayli rangent dovorleo"
 
-#: src/library/staging_view/model_helpers.rs:225
+#: src/library/staging_view/model_helpers.rs:222
 #, rust-format
 msgid "Queued {n} file for upload"
 msgid_plural "Queued {n} files for upload"
 msgstr[0] "Upload-akhatir {n} fayl rangent dovorli"
 msgstr[1] "Upload-akhatir {n} fayli rangent dovorleo"
 
-#: src/library/staging_view/model_helpers.rs:233
+#: src/library/staging_view/model_helpers.rs:230
 #, rust-format
 msgid "Queued {n} file ({skipped} skipped)"
 msgid_plural "Queued {n} files ({skipped} skipped)"
@@ -6602,8 +6815,11 @@ msgid "No Tags"
 msgstr "Kosle-i Tags Nant"
 
 #: src/library/tags_view.rs:122
-msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
-msgstr "Novi Tag vaporun tag toiar korat, vo lightbox bariksannichea panantlean fotvank tag korat."
+msgid ""
+"Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgstr ""
+"Novi Tag vaporun tag toiar korat, vo lightbox bariksannichea panantlean "
+"fotvank tag korat."
 
 #: src/library/tags_view.rs:125
 msgid "No Tags Inside"
@@ -6785,8 +7001,12 @@ msgid "No cached photos for this month"
 msgstr "Hea mhoineakhatir koslim-i cache kel'lim fotvam nant"
 
 #: src/library/trash_view.rs:36
-msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
-msgstr "Immich tachea dovorpachea mudoti uprant (default 30 dis) kachreantle (trash) vostu sodamkhatir kaddun uddoita."
+msgid ""
+"Immich permanently deletes trashed items after its retention period (30 days "
+"by default)."
+msgstr ""
+"Immich tachea dovorpachea mudoti uprant (default 30 dis) kachreantle (trash) "
+"vostu sodamkhatir kaddun uddoita."
 
 #: src/library/trash_view.rs:67
 msgid "Restore All"
@@ -6814,7 +7034,8 @@ msgstr "Hi vost sodamkhatir kaddun uddovchi?"
 
 #: src/library/trash_view.rs:189
 msgid "This can't be undone. Local copies in your watch folders are kept."
-msgstr "Hem portunk zaina. Tumchea watch folders modhleo local proti dovorleat."
+msgstr ""
+"Hem portunk zaina. Tumchea watch folders modhleo local proti dovorleat."
 
 #: src/library/trash_view.rs:218
 msgid "Could Not Delete"
@@ -6825,8 +7046,10 @@ msgid "Empty the trash?"
 msgstr "Trash khali korchi?"
 
 #: src/library/trash_view.rs:238
-msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
-msgstr "Immich trashantlem sagllem sodamkhatir kaddun uddoita. Hem portunk zaina."
+msgid ""
+"Everything in the Immich trash is deleted permanently. This can't be undone."
+msgstr ""
+"Immich trashantlem sagllem sodamkhatir kaddun uddoita. Hem portunk zaina."
 
 #: src/library/trash_view.rs:244
 msgid "Could Not Empty Trash"
@@ -7375,8 +7598,12 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick: Connection sanddlem"
 
 #: src/notifications.rs:57
-msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
-msgstr "Immich serverak pauonk xoklem na. Connection porot yetanch upload ap-xik suru zatole."
+msgid ""
+"Could not reach the Immich server. Uploads will resume automatically when "
+"connectivity is restored."
+msgstr ""
+"Immich serverak pauonk xoklem na. Connection porot yetanch upload ap-xik "
+"suru zatole."
 
 #: src/queue_manager.rs:268
 #, rust-format
@@ -7414,8 +7641,11 @@ msgid "Upload failed for {path}"
 msgstr "{path}-akhatir upload fottlem"
 
 #: src/queue_manager/progress.rs:274
-msgid "Review the latest server and permission settings, then retry the failed item."
-msgstr "Taja server ani porvanngi manddavoll topasat, uprant fottlolea vostukhatir porot proyotn korat."
+msgid ""
+"Review the latest server and permission settings, then retry the failed item."
+msgstr ""
+"Taja server ani porvanngi manddavoll topasat, uprant fottlolea vostukhatir "
+"porot proyotn korat."
 
 #: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
@@ -7439,16 +7669,23 @@ msgid "Detailed Logs"
 msgstr "Bariksanniche Log"
 
 #: src/settings_window/actions_ui.rs:23
-msgid "Record more while you reproduce a problem, then export. The log grows faster."
-msgstr "Oddchonn porot yetana chodd nond korat, uprant export korat. Log begobeg vhodd zata."
+msgid ""
+"Record more while you reproduce a problem, then export. The log grows faster."
+msgstr ""
+"Oddchonn porot yetana chodd nond korat, uprant export korat. Log begobeg "
+"vhodd zata."
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
 msgstr "Diagnostics Export Korat"
 
 #: src/settings_window/actions_ui.rs:34
-msgid "For bug reports: settings, status, and the end of the log, with private details removed."
-msgstr "Bug reportamkhatir: manddavoll, sthiti, ani khasgi mahiti kaddun log-acho xevott."
+msgid ""
+"For bug reports: settings, status, and the end of the log, with private "
+"details removed."
+msgstr ""
+"Bug reportamkhatir: manddavoll, sthiti, ani khasgi mahiti kaddun log-acho "
+"xevott."
 
 #: src/settings_window/appearance.rs:22
 msgid "Style"
@@ -7643,7 +7880,8 @@ msgstr "Custom Proxy Headers"
 
 #: src/settings_window/connectivity.rs:174
 msgid "Optional HTTP headers for reverse proxies (e.g. Cloudflare Access)"
-msgstr "Reverse proxies khatir optional HTTP headers (udharonnak Cloudflare Access)"
+msgstr ""
+"Reverse proxies khatir optional HTTP headers (udharonnak Cloudflare Access)"
 
 #: src/settings_window/connectivity.rs:177
 msgid "1 header configured"
@@ -7786,8 +8024,12 @@ msgid "Full RAW Decoding"
 msgstr "Purnn RAW Decoding"
 
 #: src/settings_window/library.rs:177
-msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
-msgstr "Kameran nond kel'lea dor eka ronga soit sensoracho data vaporta, bhitor axil'lo preview nhoi. Sopoxtt vell lagta ani chodd memory vaporta."
+msgid ""
+"Uses the sensor data, not the embedded preview, with every colour the camera "
+"recorded. Slower, and uses more memory."
+msgstr ""
+"Kameran nond kel'lea dor eka ronga soit sensoracho data vaporta, bhitor "
+"axil'lo preview nhoi. Sopoxtt vell lagta ani chodd memory vaporta."
 
 #: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
@@ -7802,8 +8044,12 @@ msgid "Cache Files on Disk"
 msgstr "Diskacher files cache kor"
 
 #: src/settings_window/library.rs:207
-msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
-msgstr "Thumbnails, previews, ani local metadata samball. Serveravellean direct load korunk bond kor."
+msgid ""
+"Save thumbnails, previews, and local metadata. Turn off to load directly "
+"from the server."
+msgstr ""
+"Thumbnails, previews, ani local metadata samball. Serveravellean direct load "
+"korunk bond kor."
 
 #: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
@@ -7827,7 +8073,8 @@ msgstr "Cache Saf Korat"
 
 #: src/settings_window/library.rs:254
 msgid "Free cached thumbnails and metadata. Offline albums are kept."
-msgstr "Cache kel'le thumbnails ani metadata mukto korat. Offline albumam dovorleat."
+msgstr ""
+"Cache kel'le thumbnails ani metadata mukto korat. Offline albumam dovorleat."
 
 #: src/settings_window/library.rs:270
 msgid "Offline Albums"
@@ -7871,30 +8118,36 @@ msgstr "Library (Album Na)"
 #: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key "
+"was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Manddavoll sambhall'lli, punn system keyring uplobdh na, dekhun API key {path}-ant dovorlea.\n"
+"Manddavoll sambhall'lli, punn system keyring uplobdh na, dekhun API key "
+"{path}-ant dovorlea.\n"
 "\n"
-"Hi fayl fokot tumchea user account vorvim vachunk zata punn encrypt korunk na.\n"
+"Hi fayl fokot tumchea user account vorvim vachunk zata punn encrypt korunk "
+"na.\n"
 "\n"
 "Polleyat: {url}"
 
 #: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy "
+"headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Manddavoll sambhall'lli, punn system keyring uplobdh na, dekhun custom proxy headers {path}-ant dovorleant.\n"
+"Manddavoll sambhall'lli, punn system keyring uplobdh na, dekhun custom proxy "
+"headers {path}-ant dovorleant.\n"
 "\n"
-"Hi fayl fokot tumchea user account vorvim vachunk zata punn encrypt korunk na.\n"
+"Hi fayl fokot tumchea user account vorvim vachunk zata punn encrypt korunk "
+"na.\n"
 "\n"
 "Polleyat: {url}"
 
@@ -8261,16 +8514,22 @@ msgid "2. Add an API key"
 msgstr "2. API key zoddik korat"
 
 #: src/settings_window/wiring.rs:168
-msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
-msgstr "Immich-ant: Account Settings → API Keys. Guide-ant porvanngiyanchi volleri asa."
+msgid ""
+"In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgstr ""
+"Immich-ant: Account Settings → API Keys. Guide-ant porvanngiyanchi volleri "
+"asa."
 
 #: src/settings_window/wiring.rs:171
 msgid "3. Save and Connect"
 msgstr "3. Sambhallat ani Zoddat"
 
 #: src/settings_window/wiring.rs:173
-msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
-msgstr "Tumi fuddem votanch tumchi library ugoddttoli. Folderacho backup korpak, taka Watch Folders pondak zoddik korat."
+msgid ""
+"Your library opens next. To back up a folder too, add it under Watch Folders."
+msgstr ""
+"Tumi fuddem votanch tumchi library ugoddttoli. Folderacho backup korpak, "
+"taka Watch Folders pondak zoddik korat."
 
 #: src/settings_window/wiring.rs:193
 msgid "Guide"
@@ -8359,8 +8618,12 @@ msgid "Clear Offline Albums?"
 msgstr "Offline Albumam Saf Korchim?"
 
 #: src/settings_window/wiring/library_wiring.rs:88
-msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
-msgstr "Cache sathveantlean thollaveo sambhall'leo soglleo offline album proti kaddun uddoita. Immich-acher aslolim tumchim fotvam tasinch urtat."
+msgid ""
+"Removes all locally saved offline album copies from cache storage. Your "
+"photos on Immich are not affected."
+msgstr ""
+"Cache sathveantlean thollaveo sambhall'leo soglleo offline album proti "
+"kaddun uddoita. Immich-acher aslolim tumchim fotvam tasinch urtat."
 
 #: src/settings_window/wiring/library_wiring.rs:108
 msgid "Could Not Clear Offline Albums"
@@ -8436,8 +8699,10 @@ msgid "Unofficial Immich desktop client and auto-sync agent"
 msgstr "Onodhrokrut Immich desktop client ani ap-xik sync agent"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
-msgstr "Fotov;Fotvam;Chitr;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgid ""
+"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgstr ""
+"Fotov;Fotvam;Chitr;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
 
 #: setup/dev.nicx.mimick.desktop:24
 msgid "Upload with Mimick"
@@ -8448,32 +8713,63 @@ msgid "Back up and browse your photos"
 msgstr "Tumchea fotvancho backup korat ani te polleyat"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
-msgstr "Mimick self-hosted Immich servers-khatir ek native Linux desktop client asa. Tem fattlean (background) tumchea folderrancher nodor dovorta ani tumchea serveracher fotov ani video ap-xik sync korta."
+msgid ""
+"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
+"monitors your folders in the background and automatically syncs photos and "
+"videos to your server."
+msgstr ""
+"Mimick self-hosted Immich servers-khatir ek native Linux desktop client asa. "
+"Tem fattlean (background) tumchea folderrancher nodor dovorta ani tumchea "
+"serveracher fotov ani video ap-xik sync korta."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
-msgstr "Dor eka foldera pormonnem sync pothoti: fokot upload, fokot download, vo donuy vattenchi purnn sync zantunt aplea khuxen kaddun uddovpachem mirroring asta."
+msgid ""
+"Per-folder sync methods: upload only, download only, or full bidirectional "
+"sync with optional deletion mirroring."
+msgstr ""
+"Dor eka foldera pormonnem sync pothoti: fokot upload, fokot download, vo "
+"donuy vattenchi purnn sync zantunt aplea khuxen kaddun uddovpachem mirroring "
+"asta."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
-msgstr "Tumchi timeline pollounk, albumanchem karbhar cholovnk, ani Smart Search, OCR, toxench metadata filters vorvim sodunk bhitor axil'lo Library View."
+msgid ""
+"Built-in Library View for browsing your timeline, managing albums, and "
+"searching with Smart Search, OCR, and metadata filters."
+msgstr ""
+"Tumchi timeline pollounk, albumanchem karbhar cholovnk, ani Smart Search, "
+"OCR, toxench metadata filters vorvim sodunk bhitor axil'lo Library View."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
-msgstr "Bhorvaxeachea transferankhatir SHA-1 deduplication, samantar upload workers, ani offline retry rang."
+msgid ""
+"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
+"reliable transfers."
+msgstr ""
+"Bhorvaxeachea transferankhatir SHA-1 deduplication, samantar upload workers, "
+"ani offline retry rang."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
-msgstr "Poryavoronn somzun ghevpi: battery vo metered connections-acher ap-xik thambta. Khaxa quiet hours ani dor foldera pormonnem nemam."
+msgid ""
+"Environment-aware: automatically pauses on battery or metered connections. "
+"Configurable quiet hours and per-folder rules."
+msgstr ""
+"Poryavoronn somzun ghevpi: battery vo metered connections-acher ap-xik "
+"thambta. Khaxa quiet hours ani dor foldera pormonnem nemam."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
-msgstr "Rust, GTK4 ani Libadwaita vorvim toiar kelam. System tray integration ani Flatpak sandbox asro."
+msgid ""
+"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
+"sandbox support."
+msgstr ""
+"Rust, GTK4 ani Libadwaita vorvim toiar kelam. System tray integration ani "
+"Flatpak sandbox asro."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
-msgstr "Mimick he eka somazachean vikasit kel'lo client asa ani to Immich project-a lagim kosloi sombondh vo tachi manyotai dhorina."
+msgid ""
+"Mimick is a community-developed client and is not affiliated with or "
+"endorsed by the Immich project."
+msgstr ""
+"Mimick he eka somazachean vikasit kel'lo client asa ani to Immich project-a "
+"lagim kosloi sombondh vo tachi manyotai dhorina."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8721,7 +9017,9 @@ msgstr "Sync bholaiki dashboard soit sthiti pan"
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "Hem vaporpyak ani tacheo failo sodam khatir kaddtolo."
 
-#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
+#~ msgid ""
+#~ "This schedules the user for deletion. You can restore them before cleanup "
+#~ "runs."
 #~ msgstr "Hem kaddpacho vel tharoita. Nitoll korchê poilim porot haddum yeta."
 
 #~ msgid "Could Not Delete User"
