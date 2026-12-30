@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:07+0530\n"
+"POT-Creation-Date: 2026-12-30 14:23+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -63,16 +63,25 @@ msgstr "Ingen aktiv tilkobling"
 
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
-msgstr "Tjeneren svarte med HTTP {status}. Sjekk tjenerloggene og prøv igjen etter å ha bekreftet gjeldende konfigurasjon."
+msgid ""
+"The server responded with HTTP {status}. Check the server logs and retry "
+"after confirming the current configuration."
+msgstr ""
+"Tjeneren svarte med HTTP {status}. Sjekk tjenerloggene og prøv igjen etter å "
+"ha bekreftet gjeldende konfigurasjon."
 
 #: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich avviste API-nøkkelen"
 
 #: src/api_client/errors.rs:50
-msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
-msgstr "Oppdater API-nøkkelen i Innstillinger og bekreft at den fortsatt har de nødvendige tillatelsene for elementer og albumer (se README for fullstendig liste)."
+msgid ""
+"Update the API key in Settings and confirm it still has the required Asset "
+"and Album permissions (see README for the full list)."
+msgstr ""
+"Oppdater API-nøkkelen i Innstillinger og bekreft at den fortsatt har de "
+"nødvendige tillatelsene for elementer og albumer (se README for fullstendig "
+"liste)."
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -87,24 +96,36 @@ msgid "Immich rejected a file as too large"
 msgstr "Immich avviste en fil fordi den er for stor"
 
 #: src/api_client/errors.rs:66
-msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
-msgstr "Reduser filstørrelsen, øk tjenerens opplastingsgrense, eller hopp over for store filer med mapperegler."
+msgid ""
+"Reduce the file size, raise the server upload limit, or skip oversized files "
+"with folder rules."
+msgstr ""
+"Reduser filstørrelsen, øk tjenerens opplastingsgrense, eller hopp over for "
+"store filer med mapperegler."
 
 #: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich hastighetsbegrenset forespørselen"
 
 #: src/api_client/errors.rs:72
-msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
-msgstr "Vent et øyeblikk og prøv igjen. Hvis dette skjer ofte, bør du redusere antall samtidige opplastinger eller sjekke grensene for omvendt proxy."
+msgid ""
+"Wait a moment and retry. If this happens often, lower upload concurrency or "
+"check reverse proxy limits."
+msgstr ""
+"Vent et øyeblikk og prøv igjen. Hvis dette skjer ofte, bør du redusere "
+"antall samtidige opplastinger eller sjekke grensene for omvendt proxy."
 
 #: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich er midlertidig utilgjengelig"
 
 #: src/api_client/errors.rs:78
-msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
-msgstr "Vent et øyeblikk og prøv igjen. Hvis det fortsetter å skje, kan du undersøke loggene for tjeneren og den omvendte proxyen."
+msgid ""
+"Wait a moment and retry. If it keeps happening, inspect the server and "
+"reverse proxy logs."
+msgstr ""
+"Vent et øyeblikk og prøv igjen. Hvis det fortsetter å skje, kan du undersøke "
+"loggene for tjeneren og den omvendte proxyen."
 
 #: src/api_client/errors.rs:94
 msgid "the upload"
@@ -168,15 +189,23 @@ msgstr "Immich-forespørselen ble tidsavbrutt"
 
 #: src/api_client/errors.rs:128
 msgid "Check network quality and server responsiveness, then retry."
-msgstr "Sjekk nettverkskvaliteten og tjenerens responstid, og prøv deretter igjen."
+msgstr ""
+"Sjekk nettverkskvaliteten og tjenerens responstid, og prøv deretter igjen."
 
 #: src/api_client/errors.rs:135
-msgid "Check the configured URLs, your network connection, and whether the server is online."
-msgstr "Sjekk de konfigurerte URL-ene, nettverkstilkoblingen og om tjeneren er påkoblet."
+msgid ""
+"Check the configured URLs, your network connection, and whether the server "
+"is online."
+msgstr ""
+"Sjekk de konfigurerte URL-ene, nettverkstilkoblingen og om tjeneren er "
+"påkoblet."
 
 #: src/api_client/errors.rs:143
-msgid "Retry the request after checking network connectivity and server health."
-msgstr "Prøv forespørselen igjen etter å ha sjekket nettverkstilkoblingen og tjenerstatusen."
+msgid ""
+"Retry the request after checking network connectivity and server health."
+msgstr ""
+"Prøv forespørselen igjen etter å ha sjekket nettverkstilkoblingen og "
+"tjenerstatusen."
 
 #: src/api_client/errors.rs:153
 msgid "The upload request failed before completion"
@@ -249,40 +278,66 @@ msgid "Mimick could not read a queued file"
 msgstr "Mimick kunne ikke lese en fil i køen"
 
 #: src/api_client/upload.rs:308
-msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
-msgstr "Sjekk at den overvåkede mappen fortsatt finnes og at filen ikke ble flyttet eller slettet før opplasting."
+msgid ""
+"Check that the watched folder still exists and that the file was not moved "
+"or deleted before upload."
+msgstr ""
+"Sjekk at den overvåkede mappen fortsatt finnes og at filen ikke ble flyttet "
+"eller slettet før opplasting."
 
 #: src/api_client/upload.rs:310
-msgid "Verify folder permissions and make sure the file is still accessible to the app."
-msgstr "Bekreft mappetillatelser og sørg for at filen fortsatt er tilgjengelig for appen."
+msgid ""
+"Verify folder permissions and make sure the file is still accessible to the "
+"app."
+msgstr ""
+"Bekreft mappetillatelser og sørg for at filen fortsatt er tilgjengelig for "
+"appen."
 
 #: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick kunne ikke åpne en fil i køen"
 
 #: src/api_client/upload.rs:326
-msgid "The file may be locked, deleted, or outside the app's allowed folder access."
-msgstr "Filen kan være låst, slettet eller utenfor appens tillatte mappetilgang."
+msgid ""
+"The file may be locked, deleted, or outside the app's allowed folder access."
+msgstr ""
+"Filen kan være låst, slettet eller utenfor appens tillatte mappetilgang."
 
 #: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "Ingen aktiv tjenertilkobling"
 
 #: src/api_client/upload.rs:341
-msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
-msgstr "Test tjenertilkoblingen i Innstillinger og bekreft at minst én Immich-URL kan nås."
+msgid ""
+"Test the server connection in Settings and confirm at least one Immich URL "
+"is reachable."
+msgstr ""
+"Test tjenertilkoblingen i Innstillinger og bekreft at minst én Immich-URL "
+"kan nås."
 
 #: src/api_client/upload.rs:445
-msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
-msgstr "Reduser filstørrelsen, øk tjenerens opplastingsgrenser, eller bruk en mapperegel for å hoppe over for store filer."
+msgid ""
+"Reduce the file size, raise the server's upload limits, or use a folder rule "
+"to skip oversized files."
+msgstr ""
+"Reduser filstørrelsen, øk tjenerens opplastingsgrenser, eller bruk en "
+"mapperegel for å hoppe over for store filer."
 
 #: src/api_client/upload.rs:464
-msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
-msgstr "Vent et øyeblikk og prøv igjen. Hvis det fortsetter å skje, kan du sjekke tjenerloggene og den omvendte proxyen."
+msgid ""
+"Wait a moment and retry. If it keeps happening, check the server logs and "
+"reverse proxy."
+msgstr ""
+"Vent et øyeblikk og prøv igjen. Hvis det fortsetter å skje, kan du sjekke "
+"tjenerloggene og den omvendte proxyen."
 
 #: src/autostart.rs:50
-msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
-msgstr "Årsak til forespørsel om bakgrunnstilgang: Mimick må kjøre i bakgrunnen for automatisk å synkronisere medier til Immich."
+msgid ""
+"Reason for requesting background access: Mimick must run in the background "
+"to automatically sync media to Immich."
+msgstr ""
+"Årsak til forespørsel om bakgrunnstilgang: Mimick må kjøre i bakgrunnen for "
+"automatisk å synkronisere medier til Immich."
 
 #: src/autostart.rs:58
 #, rust-format
@@ -382,11 +437,13 @@ msgstr "Tjenerdetaljer er ikke tilgjengelige"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' "
+"permissions.\n"
 "\n"
 "{err}"
 msgstr ""
-"API-nøkkelen din trenger tillatelsene 'server.about' og 'server.versionCheck'.\n"
+"API-nøkkelen din trenger tillatelsene 'server.about' og "
+"'server.versionCheck'.\n"
 "\n"
 "{err}"
 
@@ -397,7 +454,9 @@ msgstr "Konto"
 #: src/library/account.rs:68
 #, rust-format
 msgid "Couldn't load this. Your API key needs the “{permission}” permission."
-msgstr "Kunne ikke laste inn dette. API-nøkkelen din trenger tillatelsen «{permission}»."
+msgstr ""
+"Kunne ikke laste inn dette. API-nøkkelen din trenger tillatelsen "
+"«{permission}»."
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
@@ -436,8 +495,12 @@ msgid "Signed-in Devices"
 msgstr "Innloggede enheter"
 
 #: src/library/account/devices.rs:22
-msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
-msgstr "Nettlesere og apper som er logget inn på kontoen din. Mimick bruker en API-nøkkel, så den er ikke oppført."
+msgid ""
+"Browsers and apps signed in to your account. Mimick uses an API key, so it "
+"isn't listed."
+msgstr ""
+"Nettlesere og apper som er logget inn på kontoen din. Mimick bruker en API-"
+"nøkkel, så den er ikke oppført."
 
 #: src/library/account/devices.rs:28
 msgid "Devices"
@@ -600,8 +663,12 @@ msgid "Get a new secret for this key?"
 msgstr "Få en ny hemmelighet for denne nøkkelen?"
 
 #: src/library/account/keys.rs:269
-msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
-msgstr "Mimick lagrer den nye hemmeligheten og fortsetter å fungere. Alt annet som bruker denne nøkkelen slutter å fungere til du gir den den nye hemmeligheten."
+msgid ""
+"Mimick saves the new secret and keeps working. Anything else using this key "
+"stops working until you give it the new secret."
+msgstr ""
+"Mimick lagrer den nye hemmeligheten og fortsetter å fungere. Alt annet som "
+"bruker denne nøkkelen slutter å fungere til du gir den den nye hemmeligheten."
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -623,11 +690,13 @@ msgstr "Kopier den nye hemmeligheten din"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
+"it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
-"Mimick bruker den nå, men kunne ikke lagre den ({err}). Lim den inn i Innstillinger slik at den beholdes:\n"
+"Mimick bruker den nå, men kunne ikke lagre den ({err}). Lim den inn i "
+"Innstillinger slik at den beholdes:\n"
 "\n"
 "{secret}"
 
@@ -914,12 +983,20 @@ msgid "Not Your Photos"
 msgstr "Ikke dine bilder"
 
 #: src/library/actions.rs:345
-msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
-msgstr "Bare eieren kan endre hvor et bilde ble tatt, og de valgte bildene tilhører andre personer."
+msgid ""
+"Only the owner can change where a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"Bare eieren kan endre hvor et bilde ble tatt, og de valgte bildene tilhører "
+"andre personer."
 
 #: src/library/actions.rs:368
-msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
-msgstr "Bare eieren kan endre når et bilde ble tatt, og de valgte bildene tilhører andre personer."
+msgid ""
+"Only the owner can change when a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"Bare eieren kan endre når et bilde ble tatt, og de valgte bildene tilhører "
+"andre personer."
 
 #: src/library/actions/trash.rs:60
 #, rust-format
@@ -962,7 +1039,8 @@ msgstr "Lokale kopier i de overvåkede mappene dine beholdes."
 msgid "{n} local-only item is not on the server and will be skipped."
 msgid_plural "{n} local-only items are not on the server and will be skipped."
 msgstr[0] "{n} lokalt element finnes ikke på tjeneren og vil bli hoppet over."
-msgstr[1] "{n} lokale elementer finnes ikke på tjeneren og vil bli hoppet over."
+msgstr[1] ""
+"{n} lokale elementer finnes ikke på tjeneren og vil bli hoppet over."
 
 #: src/library/actions/trash.rs:159 src/library/actions/trash.rs:213
 msgid "Could Not Move to Trash"
@@ -1138,8 +1216,10 @@ msgstr "Forsinket"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-msgstr "Aktive {active} · Venter {waiting} · Feilet {failed} · Forsinket {delayed}"
+msgid ""
+"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr ""
+"Aktive {active} · Venter {waiting} · Feilet {failed} · Forsinket {delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
@@ -1428,8 +1508,11 @@ msgid "Leave “{album_name}”?"
 msgstr "Forlate «{album_name}»?"
 
 #: src/library/album_assets.rs:200
-msgid "You'll stop seeing its photos unless the owner shares it with you again."
-msgstr "Du vil ikke lenger se bildene i det med mindre eieren deler det med deg på nytt."
+msgid ""
+"You'll stop seeing its photos unless the owner shares it with you again."
+msgstr ""
+"Du vil ikke lenger se bildene i det med mindre eieren deler det med deg på "
+"nytt."
 
 #: src/library/album_assets.rs:201
 msgid "Leave"
@@ -1446,8 +1529,12 @@ msgstr "Kunne ikke forlate albumet"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
-msgstr "Mimick laster fortsatt opp. Slett «{album_name}» når opplastingen er fullført, slik at det ikke opprettes på nytt."
+msgid ""
+"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
+"they don't create it again."
+msgstr ""
+"Mimick laster fortsatt opp. Slett «{album_name}» når opplastingen er "
+"fullført, slik at det ikke opprettes på nytt."
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1458,8 +1545,13 @@ msgid "Close Settings First"
 msgstr "Lukk Innstillinger først"
 
 #: src/library/album_delete.rs:36
-msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
-msgstr "Sletting av dette albumet endrer de overvåkede mappene dine, og lagring av det åpne Innstillinger-vinduet ville angre dette. Lukk Innstillinger, og slett deretter albumet."
+msgid ""
+"Deleting this album changes your watch folders, and saving the open Settings "
+"window would undo that. Close Settings, then delete the album."
+msgstr ""
+"Sletting av dette albumet endrer de overvåkede mappene dine, og lagring av "
+"det åpne Innstillinger-vinduet ville angre dette. Lukk Innstillinger, og "
+"slett deretter albumet."
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1502,8 +1594,12 @@ msgid "Stop watching these folders"
 msgstr "Stopp overvåking av disse mappene"
 
 #: src/library/album_delete.rs:169
-msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
-msgstr "For at albumet ikke skal gjenoppstå, legges bildene i disse mappene til i biblioteket ditt i stedet for et album oppkalt etter mappen:"
+msgid ""
+"So the album doesn't come back, photos in these folders go to your library "
+"instead of an album named after the folder:"
+msgstr ""
+"For at albumet ikke skal gjenoppstå, legges bildene i disse mappene til i "
+"biblioteket ditt i stedet for et album oppkalt etter mappen:"
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1580,11 +1676,11 @@ msgstr "Stable RAW+JPEG-par…"
 msgid "Delete Album…"
 msgstr "Slett album…"
 
-#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:195
+#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:162
 msgid "Unpin Album"
 msgstr "Løsne album"
 
-#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:196
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:163
 #: src/library/albums_view/menu.rs:27 src/library/albums_view/menu.rs:44
 msgid "Pin Album"
 msgstr "Fest album"
@@ -1678,10 +1774,16 @@ msgstr[1] "Flytt {n} lokale elementer til papirkurven"
 
 #: src/library/album_link.rs:372
 #, rust-format
-msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
-msgstr[0] "Allerede synkronisert. ({n} eksternt element kunne ikke matches – mangler kontrollsum.)"
-msgstr[1] "Allerede synkronisert. ({n} eksterne elementer kunne ikke matches – mangler kontrollsum.)"
+msgid ""
+"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural ""
+"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgstr[0] ""
+"Allerede synkronisert. ({n} eksternt element kunne ikke matches – mangler "
+"kontrollsum.)"
+msgstr[1] ""
+"Allerede synkronisert. ({n} eksterne elementer kunne ikke matches – mangler "
+"kontrollsum.)"
 
 #: src/library/album_link.rs:379
 msgid "Already in sync."
@@ -1892,44 +1994,28 @@ msgstr "Velg et navn for det nye albumet."
 msgid "Could not load albums: {err}"
 msgstr "Kunne ikke laste inn albumer: {err}"
 
-#: src/library/albums_view.rs:400
+#: src/library/albums_view.rs:429
 msgid "Shared by you"
 msgstr "Delt av deg"
 
-#: src/library/albums_view.rs:402
+#: src/library/albums_view.rs:431
 msgid "Your albums"
 msgstr "Dine albumer"
 
-#: src/library/albums_view.rs:405
+#: src/library/albums_view.rs:434
 msgid "Recent"
 msgstr "Nylige"
 
-#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
+#: src/library/albums_view.rs:436 src/library/albums_view/list.rs:133
 msgid "Shared with you"
 msgstr "Delt med deg"
 
-#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
+#: src/library/albums_view.rs:468 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} album"
 msgstr[1] "{n} album"
-
-#: src/library/albums_view.rs:473
-msgid "Couldn't Tell Which Albums Are Yours"
-msgstr "Kunne ikke avgjøre hvilke albumer som er dine"
-
-#: src/library/albums_view.rs:474
-msgid "Your API key needs the 'user.read' permission."
-msgstr "API-nøkkelen din trenger tillatelsen 'user.read'."
-
-#: src/library/albums_view.rs:478
-msgid "No Shared Albums"
-msgstr "Ingen delte albumer"
-
-#: src/library/albums_view.rs:479
-msgid "Share one of your albums, or ask someone to share one with you."
-msgstr "Del et av albumene dine, eller be noen om å dele et med deg."
 
 #: src/library/albums_view/controls.rs:71
 msgid "Reverse sort order"
@@ -1940,8 +2026,8 @@ msgid "Group by year"
 msgstr "Grupper etter år"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
-#: src/library/places_view.rs:190
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
+#: src/library/places_view.rs:191
 msgid "List view"
 msgstr "Listevisning"
 
@@ -1953,29 +2039,53 @@ msgstr "Utvid alle"
 msgid "Collapse all"
 msgstr "Skjul alle"
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
 msgid "Grid view"
 msgstr "Rutenettvisning"
 
-#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:155
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:122
 msgid "Owned"
 msgstr "Egne"
 
-#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:153
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:120
 msgid "Shared"
 msgstr "Delte"
 
-#: src/library/albums_view/list.rs:132 src/library/albums_view/tile.rs:62
+#: src/library/albums_view/list.rs:99 src/library/albums_view/tile.rs:62
 msgid "Pinned"
 msgstr "Festet"
 
-#: src/library/albums_view/list.rs:139 src/library/albums_view/tile.rs:96
+#: src/library/albums_view/list.rs:106 src/library/albums_view/tile.rs:96
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} element"
 msgstr[1] "{n} elementer"
+
+#: src/library/albums_view/list.rs:229
+msgid "No Offline Albums"
+msgstr "Ingen frakoblede albumer"
+
+#: src/library/albums_view/list.rs:230
+msgid "Mark albums as Available Offline while connected to view them here."
+msgstr "Merk albumer som «Tilgjengelig frakoblet» mens du er tilkoblet for å vise dem her."
+
+#: src/library/albums_view/list.rs:234
+msgid "Couldn't Tell Which Albums Are Yours"
+msgstr "Kunne ikke avgjøre hvilke albumer som er dine"
+
+#: src/library/albums_view/list.rs:235
+msgid "Your API key needs the 'user.read' permission."
+msgstr "API-nøkkelen din trenger tillatelsen 'user.read'."
+
+#: src/library/albums_view/list.rs:239
+msgid "No Shared Albums"
+msgstr "Ingen delte albumer"
+
+#: src/library/albums_view/list.rs:240
+msgid "Share one of your albums, or ask someone to share one with you."
+msgstr "Del et av albumene dine, eller be noen om å dele et med deg."
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
@@ -2387,7 +2497,9 @@ msgstr "Ingen etiketter ennå. Skriv et navn for å opprette en."
 
 #: src/library/bulk_tags.rs:206
 msgid "Check tags to add or uncheck to remove, then click Apply."
-msgstr "Kryss av etiketter for å legge til eller fjern avkrysning for å fjerne, og klikk Bruk."
+msgstr ""
+"Kryss av etiketter for å legge til eller fjern avkrysning for å fjerne, og "
+"klikk Bruk."
 
 #: src/library/bulk_tags.rs:208
 msgid "Use Add or Remove on each tag."
@@ -2442,8 +2554,13 @@ msgstr[1] "Kopierte {n} bilder"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
-msgstr "Liming inn i et album her legger til alle {count}. Bare {local} finnes på denne datamaskinen, så andre apper som Filer limer inn disse; bruk Last ned for resten."
+msgid ""
+"Pasting into an album here adds all {count}. Only {local} are on this "
+"computer, so other apps such as Files paste those; use Download for the rest."
+msgstr ""
+"Liming inn i et album her legger til alle {count}. Bare {local} finnes på "
+"denne datamaskinen, så andre apper som Filer limer inn disse; bruk Last ned "
+"for resten."
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2547,8 +2664,14 @@ msgid "Missing API Permissions"
 msgstr "Mangler API-tillatelser"
 
 #: src/library/content_state.rs:372
-msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
-msgstr "API-nøkkelen din mangler tillatelser som kreves for bibliotekvisningen. Sørg for at nøkkelen har 'asset.read', 'asset.view', 'asset.download' og 'person.read' aktivert."
+msgid ""
+"Your API key is missing permissions required for the Library view. Please "
+"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
+"'person.read' enabled."
+msgstr ""
+"API-nøkkelen din mangler tillatelser som kreves for bibliotekvisningen. Sørg "
+"for at nøkkelen har 'asset.read', 'asset.view', 'asset.download' og "
+"'person.read' aktivert."
 
 #: src/library/context_menu.rs:152
 msgid "Copy Image"
@@ -2841,8 +2964,12 @@ msgid "No Duplicates"
 msgstr "Ingen duplikater"
 
 #: src/library/duplicates_view.rs:99
-msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
-msgstr "Immich har ikke funnet noen like bilder. Den leter etter dem når duplikatgjenkjenningen kjører."
+msgid ""
+"Immich hasn't found any duplicate photos. It looks for them when its "
+"duplicate detection job runs."
+msgstr ""
+"Immich har ikke funnet noen like bilder. Den leter etter dem når "
+"duplikatgjenkjenningen kjører."
 
 #: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
@@ -3054,7 +3181,8 @@ msgid "Export Options"
 msgstr "Eksportvalg"
 
 #: src/library/export_dialog.rs:94
-msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
+msgid ""
+"GPS location, camera info, and EXIF metadata are stripped automatically."
 msgstr "GPS-posisjon, kamerainfo og EXIF-metadata fjernes automatisk."
 
 #: src/library/export_dialog.rs:97
@@ -3466,7 +3594,9 @@ msgstr "Styrke"
 
 #: src/library/lightbox/edit/pages.rs:125
 msgid "Drag over what to hide. Tap a box to move, resize, or change it."
-msgstr "Dra over det du vil skjule. Trykk på en boks for å flytte, endre størrelse eller endre den."
+msgstr ""
+"Dra over det du vil skjule. Trykk på en boks for å flytte, endre størrelse "
+"eller endre den."
 
 #: src/library/lightbox/edit/pages.rs:135
 msgid "Hide Faces"
@@ -3522,8 +3652,12 @@ msgid "Keep Original Details"
 msgstr "Behold opprinnelige detaljer"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
-msgstr "En lagret kopi beholder originalens kameradetaljer, dato, sted, bildetekst, vurdering og albumer. Når den er av, er kopien et helt nytt bilde."
+msgid ""
+"A saved copy keeps the original's camera details, date, place, caption, "
+"rating, and albums. Off, the copy is a new photo of its own."
+msgstr ""
+"En lagret kopi beholder originalens kameradetaljer, dato, sted, bildetekst, "
+"vurdering og albumer. Når den er av, er kopien et helt nytt bilde."
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -4112,7 +4246,8 @@ msgstr "Posisjonstjenesten returnerte en ugyldig posisjon."
 
 #: src/library/map/locate.rs:63
 #, rust-format
-msgid "Location services are unavailable ({err}). Check that they are turned on."
+msgid ""
+"Location services are unavailable ({err}). Check that they are turned on."
 msgstr "Posisjonstjenester er utilgjengelige ({err}). Sjekk at de er slått på."
 
 #: src/library/map/location_dialog.rs:130
@@ -4358,7 +4493,7 @@ msgid "HTTP 403"
 msgstr "HTTP 403"
 
 #: src/library/masonry/canvas/interaction.rs:292
-#: src/library/staging_view/model_helpers.rs:120
+#: src/library/staging_view/model_helpers.rs:117
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -4366,8 +4501,12 @@ msgstr[0] "{n} fil"
 msgstr[1] "{n} filer"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
-msgstr "API-nøkkelen din mangler tillatelser som kreves for å vise miniatyrbilder. Sørg for at nøkkelen har 'asset.view' aktivert."
+msgid ""
+"Your API key is missing permissions required to view thumbnails. Please "
+"ensure the key has 'asset.view' enabled."
+msgstr ""
+"API-nøkkelen din mangler tillatelser som kreves for å vise miniatyrbilder. "
+"Sørg for at nøkkelen har 'asset.view' aktivert."
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4487,79 +4626,83 @@ msgstr "Serveradministrasjon"
 msgid "Offline — showing cached library"
 msgstr "Frakoblet — viser mellomlagret bibliotek"
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "Prøv på nytt"
 
-#: src/library/offline_ui.rs:85
+#: src/library/offline_ui.rs:86
 msgid "Still unable to reach the Immich server"
 msgstr "Kan fortsatt ikke nå Immich-tjeneren"
 
-#: src/library/offline_ui.rs:143
+#: src/library/offline_ui.rs:156
 msgid "Offline Mode — showing cached library"
 msgstr "Frakoblet modus — viser mellomlagret bibliotek"
 
-#: src/library/offline_ui.rs:145
+#: src/library/offline_ui.rs:158
 msgid "Offline Mode — disk caching is off"
 msgstr "Frakoblet modus — mellomlagring på disk er av"
 
-#: src/library/offline_ui.rs:147
+#: src/library/offline_ui.rs:160
 msgid "Go Online"
 msgstr "Gå tilkoblet"
 
-#: src/library/offline_ui.rs:150
+#: src/library/offline_ui.rs:163
 msgid "Server unreachable — showing cached library"
 msgstr "Tjener utilgjengelig — viser mellomlagret bibliotek"
 
-#: src/library/offline_ui.rs:152
+#: src/library/offline_ui.rs:165
 msgid "Server unreachable — disk caching is off"
 msgstr "Tjener utilgjengelig — mellomlagring på disk er av"
 
-#: src/library/offline_ui.rs:202
+#: src/library/offline_ui.rs:215
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr "Fjernet frakoblet kopi av «{name}»"
 
-#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
-msgstr "Aktiver «Mellomlagre filer på disk» i Innstillinger for å lagre albumer frakoblet"
+msgstr ""
+"Aktiver «Mellomlagre filer på disk» i Innstillinger for å lagre albumer "
+"frakoblet"
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:228
 msgid "Connect to the server to make this album available offline"
 msgstr "Koble til tjeneren for å gjøre dette albumet tilgjengelig frakoblet"
 
-#: src/library/offline_ui.rs:222
+#: src/library/offline_ui.rs:235
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "Laster ned «{name}» for frakoblet bruk…"
 
-#: src/library/offline_ui.rs:237
+#: src/library/offline_ui.rs:250
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "Laster ned for frakoblet bruk ({done}/{total})…"
 
-#: src/library/offline_ui.rs:240
+#: src/library/offline_ui.rs:253
 msgid "Downloading for offline use…"
 msgstr "Laster ned for frakoblet bruk…"
 
-#: src/library/offline_ui.rs:241
+#: src/library/offline_ui.rs:254
 msgid "Available offline"
 msgstr "Tilgjengelig frakoblet"
 
-#: src/library/offline_ui.rs:242
+#: src/library/offline_ui.rs:255
 msgid "Offline sync incomplete"
 msgstr "Frakoblet synkronisering er ufullstendig"
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:263
 msgid "Unavailable Offline"
 msgstr "Utilgjengelig frakoblet"
 
-#: src/library/offline_ui.rs:252
-msgid "Connect to the Immich server or turn off Offline Mode to view this page."
-msgstr "Koble til Immich-tjeneren eller slå av frakoblet modus for å se denne siden."
+#: src/library/offline_ui.rs:265
+msgid ""
+"Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr ""
+"Koble til Immich-tjeneren eller slå av frakoblet modus for å se denne siden."
 
-#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4629,7 +4772,8 @@ msgstr "Kunne ikke tilbakekalle tilgang"
 
 #: src/library/people_share_dialog.rs:271
 msgid "No other users found. Listing users needs the 'user.read' permission."
-msgstr "Ingen andre brukere funnet. Å liste brukere krever 'user.read'-tillatelsen."
+msgstr ""
+"Ingen andre brukere funnet. Å liste brukere krever 'user.read'-tillatelsen."
 
 #: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
 #: src/library/sharing_view.rs:348
@@ -4673,7 +4817,7 @@ msgstr "Ingen personer"
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr "Personer vises her når Immich har gjenkjent ansikter i bildene dine."
 
-#: src/library/people_view.rs:220 src/library/places_view.rs:285
+#: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
 msgstr "Ingen treff"
 
@@ -4753,8 +4897,12 @@ msgstr "Slå sammen"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
-msgstr "Velg personene som egentlig er {name}. Ansiktene deres flyttes til {name} og de fjernes. Dette kan ikke angres."
+msgid ""
+"Pick the people who are really {name}. Their faces move to {name} and "
+"they're removed. This can't be undone."
+msgstr ""
+"Velg personene som egentlig er {name}. Ansiktene deres flyttes til {name} og "
+"de fjernes. Dette kan ikke angres."
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -4884,42 +5032,42 @@ msgstr "Noir"
 msgid "Sepia"
 msgstr "Sepia"
 
-#: src/library/places_view.rs:123
+#: src/library/places_view.rs:124
 msgid "Filter places"
 msgstr "Filtrer steder"
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "A – Z"
 msgstr "A – Å"
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "Z – A"
 msgstr "Å – A"
 
-#: src/library/places_view.rs:130
+#: src/library/places_view.rs:131
 msgid "Sort places"
 msgstr "Sorter steder"
 
-#: src/library/places_view.rs:221
+#: src/library/places_view.rs:222
 msgid "Could Not Load Places"
 msgstr "Kunne ikke laste steder"
 
-#: src/library/places_view.rs:239
+#: src/library/places_view.rs:240
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} sted"
 msgstr[1] "{n} steder"
 
-#: src/library/places_view.rs:280
+#: src/library/places_view.rs:281
 msgid "No Places"
 msgstr "Ingen steder"
 
-#: src/library/places_view.rs:281
+#: src/library/places_view.rs:282
 msgid "Photos with location data appear here grouped by city."
 msgstr "Bilder med stedsdata vises her gruppert etter by."
 
-#: src/library/places_view.rs:286
+#: src/library/places_view.rs:287
 msgid "No places match your filter."
 msgstr "Ingen steder samsvarer med filteret."
 
@@ -5221,8 +5369,13 @@ msgid "Server-wide statistics require administrator access."
 msgstr "Tjeneromfattende statistikk krever administratortilgang."
 
 #: src/library/server_stats_dialog.rs:163
-msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr "API-nøkkelen din må inneholde tillatelsene 'server.about', 'server.versionCheck', 'server.statistics' og 'asset.statistics' for å vise statistikk."
+msgid ""
+"Your API key must include the 'server.about', 'server.versionCheck', "
+"'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr ""
+"API-nøkkelen din må inneholde tillatelsene 'server.about', "
+"'server.versionCheck', 'server.statistics' og 'asset.statistics' for å vise "
+"statistikk."
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5333,8 +5486,12 @@ msgid "Photos in Link"
 msgstr "Bilder i lenken"
 
 #: src/library/shared_link_photos.rs:77
-msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
-msgstr "Trykk på bilder for å ta dem ut. For å legge til noen, velg dem i biblioteket og velg «Legg til i delelenke»."
+msgid ""
+"Tap photos to take them out. To add some, select them in your library and "
+"choose Add to Share Link."
+msgstr ""
+"Trykk på bilder for å ta dem ut. For å legge til noen, velg dem i "
+"biblioteket og velg «Legg til i delelenke»."
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5375,8 +5532,12 @@ msgid "No Links to Add To"
 msgstr "Ingen lenker å legge til i"
 
 #: src/library/shared_link_photos.rs:320
-msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
-msgstr "Albumlenker viser alltid hele albumet. Lag en lenke for utvalgte bilder med «Opprett delelenke» først."
+msgid ""
+"Albums' links always show the whole album. Make a link for some photos with "
+"Create Share Link first."
+msgstr ""
+"Albumlenker viser alltid hele albumet. Lag en lenke for utvalgte bilder med "
+"«Opprett delelenke» først."
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5428,8 +5589,12 @@ msgid "No Shared Links"
 msgstr "Ingen delte lenker"
 
 #: src/library/shared_links_view.rs:47
-msgid "Create one from an album's or a photo's right-click menu, or from a selection."
-msgstr "Opprett en fra høyreklikkmenyen til et album eller et bilde, eller fra et utvalg."
+msgid ""
+"Create one from an album's or a photo's right-click menu, or from a "
+"selection."
+msgstr ""
+"Opprett en fra høyreklikkmenyen til et album eller et bilde, eller fra et "
+"utvalg."
 
 #: src/library/shared_links_view.rs:112
 msgid "Could Not Load Shared Links"
@@ -5477,7 +5642,7 @@ msgid "Never expires"
 msgstr "Utløper aldri"
 
 #: src/library/shared_links_view.rs:435 src/library/staging_view/layout.rs:276
-#: src/library/staging_view/model_helpers.rs:159
+#: src/library/staging_view/model_helpers.rs:156
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "Last opp"
@@ -5507,8 +5672,12 @@ msgid "Sharing With You"
 msgstr "Deler med deg"
 
 #: src/library/sharing_view.rs:45
-msgid "People who added you as a partner. Switch one on to see their photos in Photos."
-msgstr "Personer som har lagt deg til som partner. Slå på en for å se bildene deres i Bilder."
+msgid ""
+"People who added you as a partner. Switch one on to see their photos in "
+"Photos."
+msgstr ""
+"Personer som har lagt deg til som partner. Slå på en for å se bildene deres "
+"i Bilder."
 
 #: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
@@ -5557,7 +5726,9 @@ msgstr "Laster inn personer…"
 
 #: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
-msgstr "Ingen andre personer ble funnet. Å vise personer krever tillatelsen 'user.read'."
+msgstr ""
+"Ingen andre personer ble funnet. Å vise personer krever tillatelsen "
+"'user.read'."
 
 #: src/library/sharing_view.rs:379
 msgid "Add Partner"
@@ -5569,8 +5740,12 @@ msgid "Share your library with {name}?"
 msgstr "Dele biblioteket ditt med {name}?"
 
 #: src/library/sharing_view.rs:403
-msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
-msgstr "De vil kunne se alle bildene og videoene dine. Du kan stoppe delingen når som helst."
+msgid ""
+"They'll be able to see all your photos and videos. You can stop sharing at "
+"any time."
+msgstr ""
+"De vil kunne se alle bildene og videoene dine. Du kan stoppe delingen når "
+"som helst."
 
 #: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
@@ -5793,8 +5968,11 @@ msgid "Select a whole day"
 msgstr "Velg en hel dag"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid "The focused photo's day or month; or tap its date heading while selecting"
-msgstr "Dagen eller måneden til det fokuserte bildet; eller trykk på datooverskriften under merking"
+msgid ""
+"The focused photo's day or month; or tap its date heading while selecting"
+msgstr ""
+"Dagen eller måneden til det fokuserte bildet; eller trykk på "
+"datooverskriften under merking"
 
 #: src/library/shortcuts_dialog.rs:106
 msgid "Copy selection"
@@ -5802,7 +5980,8 @@ msgstr "Kopier utvalg"
 
 #: src/library/shortcuts_dialog.rs:108
 msgid "Paste into an album to add them; one photo copies as a picture"
-msgstr "Lim inn i et album for å legge dem til; ett bilde kopieres som et bilde"
+msgstr ""
+"Lim inn i et album for å legge dem til; ett bilde kopieres som et bilde"
 
 #: src/library/shortcuts_dialog.rs:110
 msgid "Exit selection mode"
@@ -5882,7 +6061,8 @@ msgstr "Velg all gjenkjent tekst"
 
 #: src/library/shortcuts_dialog.rs:153
 msgid "Drag across text to select it; Ctrl-click adds or removes a box"
-msgstr "Dra over tekst for å velge den; Ctrl-klikk legger til eller fjerner en boks"
+msgstr ""
+"Dra over tekst for å velge den; Ctrl-klikk legger til eller fjerner en boks"
 
 #: src/library/shortcuts_dialog.rs:156
 msgid "Copy recognized text"
@@ -5926,7 +6106,8 @@ msgstr "Gjennomgangs- / utvalgsmodus"
 
 #: src/library/shortcuts_dialog.rs:182
 msgid "Auto-advances on Favorite (F), Reject to trash (X), or 1–5 star rating"
-msgstr "Går automatisk videre ved Favoritt (F), Papirkurv (X) eller 1–5 stjerner"
+msgstr ""
+"Går automatisk videre ved Favoritt (F), Papirkurv (X) eller 1–5 stjerner"
 
 #: src/library/shortcuts_dialog.rs:185
 msgid "Compare side by side"
@@ -5934,7 +6115,8 @@ msgstr "Sammenlign side ved side"
 
 #: src/library/shortcuts_dialog.rs:187
 msgid "Left/Right switch candidate, S swaps, +/- zoom in sync, 1/2 favorite"
-msgstr "Venstre/Høyre bytter kandidat, S bytter side, +/- synkron zoom, 1/2 favoritt"
+msgstr ""
+"Venstre/Høyre bytter kandidat, S bytter side, +/- synkron zoom, 1/2 favoritt"
 
 #: src/library/shortcuts_dialog.rs:193
 msgid "Pause or resume"
@@ -6300,13 +6482,16 @@ msgstr "Last opp til album"
 msgid "Upload to library"
 msgstr "Last opp til bibliotek"
 
-#: src/library/source_loading.rs:244
+#: src/library/source_loading.rs:233
 msgid "Search is unavailable while offline."
 msgstr "Søk er utilgjengelig mens du er frakoblet."
 
-#: src/library/source_loading.rs:270
-msgid "Not available offline. Open while online or make album available offline."
-msgstr "Ikke tilgjengelig frakoblet. Åpne mens du er tilkoblet, eller gjør albumet tilgjengelig frakoblet."
+#: src/library/source_loading.rs:259
+msgid ""
+"Not available offline. Open while online or make album available offline."
+msgstr ""
+"Ikke tilgjengelig frakoblet. Åpne mens du er tilkoblet, eller gjør albumet "
+"tilgjengelig frakoblet."
 
 #: src/library/source_loading/pages.rs:95
 #, rust-format
@@ -6401,9 +6586,12 @@ msgstr "Opplasting satt i kø"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
-msgstr[0] "{n} fil lagt i kø for opplasting. Fremdriften vises i køinspektøren."
-msgstr[1] "{n} filer lagt i kø for opplasting. Fremdriften vises i køinspektøren."
+msgid_plural ""
+"{n} files queued for upload. Progress is visible in the queue inspector."
+msgstr[0] ""
+"{n} fil lagt i kø for opplasting. Fremdriften vises i køinspektøren."
+msgstr[1] ""
+"{n} filer lagt i kø for opplasting. Fremdriften vises i køinspektøren."
 
 #: src/library/staging_view/album_picker.rs:62
 msgid "Upload Failed"
@@ -6414,7 +6602,8 @@ msgstr "Opplasting mislyktes"
 msgid "{n} file failed to enqueue. Check the logs for details."
 msgid_plural "All {n} files failed to enqueue. Check the logs for details."
 msgstr[0] "{n} fil kunne ikke legges i kø. Sjekk loggene for detaljer."
-msgstr[1] "Ingen av de {n} filene kunne legges i kø. Sjekk loggene for detaljer."
+msgstr[1] ""
+"Ingen av de {n} filene kunne legges i kø. Sjekk loggene for detaljer."
 
 #: src/library/staging_view/album_picker.rs:74
 msgid "Upload Partially Queued"
@@ -6424,8 +6613,12 @@ msgstr "Opplasting delvis satt i kø"
 #, rust-format
 msgid "{n} file queued, {skipped} skipped (hash or path errors)."
 msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
-msgstr[0] "{n} fil lagt i kø, {skipped} hoppet over (feil med kontrollsum eller filbane)."
-msgstr[1] "{n} filer lagt i kø, {skipped} hoppet over (feil med kontrollsum eller filbane)."
+msgstr[0] ""
+"{n} fil lagt i kø, {skipped} hoppet over (feil med kontrollsum eller "
+"filbane)."
+msgstr[1] ""
+"{n} filer lagt i kø, {skipped} hoppet over (feil med kontrollsum eller "
+"filbane)."
 
 #: src/library/staging_view/layout.rs:59 src/library/staging_view/layout.rs:151
 msgid "Add Files…"
@@ -6441,7 +6634,8 @@ msgstr "Fjern valgte fra opplasting"
 
 #: src/library/staging_view/layout.rs:104
 msgid "Server offline — uploads will queue until reconnected"
-msgstr "Tjener frakoblet — opplastinger legges i kø til tilkoblingen gjenopprettes"
+msgstr ""
+"Tjener frakoblet — opplastinger legges i kø til tilkoblingen gjenopprettes"
 
 #: src/library/staging_view/layout.rs:157
 msgid "No Files Staged"
@@ -6479,73 +6673,89 @@ msgstr "Merk klargjorte opplastinger med en bestemt plassering"
 msgid "Clear upload location"
 msgstr "Fjern opplastingsplassering"
 
-#: src/library/staging_view/model_helpers.rs:116
+#: src/library/staging_view/model_helpers.rs:113
 msgid "No files staged"
 msgstr "Ingen filer klargjort"
 
-#: src/library/staging_view/model_helpers.rs:125
+#: src/library/staging_view/model_helpers.rs:122
 #, rust-format
 msgid "{selected} of {n} selected"
 msgstr "{selected} av {n} valgt"
 
-#: src/library/staging_view/model_helpers.rs:142
+#: src/library/staging_view/model_helpers.rs:139
 msgid "Queuing…"
 msgstr "Legger i kø…"
 
-#: src/library/staging_view/model_helpers.rs:147
+#: src/library/staging_view/model_helpers.rs:144
 #, rust-format
 msgid "Upload {n} Selected"
 msgid_plural "Upload {n} Selected"
 msgstr[0] "Last opp {n} valgt"
 msgstr[1] "Last opp {n} valgte"
 
-#: src/library/staging_view/model_helpers.rs:155
+#: src/library/staging_view/model_helpers.rs:152
 #, rust-format
 msgid "Upload {n} File"
 msgid_plural "Upload {n} Files"
 msgstr[0] "Last opp {n} fil"
 msgstr[1] "Last opp {n} filer"
 
-#: src/library/staging_view/model_helpers.rs:180
+#: src/library/staging_view/model_helpers.rs:177
 #, rust-format
-msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgstr[0] "{n} fil lagt i kø for opplasting til «{album}». Fremdriften vises i køinspektøren."
-msgstr[1] "{n} filer lagt i kø for opplasting til «{album}». Fremdriften vises i køinspektøren."
+msgid ""
+"{n} file queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgstr[0] ""
+"{n} fil lagt i kø for opplasting til «{album}». Fremdriften vises i "
+"køinspektøren."
+msgstr[1] ""
+"{n} filer lagt i kø for opplasting til «{album}». Fremdriften vises i "
+"køinspektøren."
 
-#: src/library/staging_view/model_helpers.rs:188
+#: src/library/staging_view/model_helpers.rs:185
 #, rust-format
-msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
-msgstr[0] "{n} fil lagt i kø for opplasting til biblioteket ditt. Fremdriften vises i køinspektøren."
-msgstr[1] "{n} filer lagt i kø for opplasting til biblioteket ditt. Fremdriften vises i køinspektøren."
+msgid ""
+"{n} file queued for upload to your library. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to your library. Progress is visible in the "
+"queue inspector."
+msgstr[0] ""
+"{n} fil lagt i kø for opplasting til biblioteket ditt. Fremdriften vises i "
+"køinspektøren."
+msgstr[1] ""
+"{n} filer lagt i kø for opplasting til biblioteket ditt. Fremdriften vises i "
+"køinspektøren."
 
-#: src/library/staging_view/model_helpers.rs:198
+#: src/library/staging_view/model_helpers.rs:195
 #, rust-format
 msgid "{skipped} file skipped."
 msgid_plural "{skipped} files skipped."
 msgstr[0] "{skipped} fil hoppet over."
 msgstr[1] "{skipped} filer hoppet over."
 
-#: src/library/staging_view/model_helpers.rs:212
+#: src/library/staging_view/model_helpers.rs:209
 msgid "Could not queue selected files for upload"
 msgstr "Kunne ikke legge valgte filer i kø for opplasting"
 
-#: src/library/staging_view/model_helpers.rs:217
+#: src/library/staging_view/model_helpers.rs:214
 #, rust-format
 msgid "Queued {n} file for “{album}”"
 msgid_plural "Queued {n} files for “{album}”"
 msgstr[0] "La {n} fil i kø for «{album}»"
 msgstr[1] "La {n} filer i kø for «{album}»"
 
-#: src/library/staging_view/model_helpers.rs:225
+#: src/library/staging_view/model_helpers.rs:222
 #, rust-format
 msgid "Queued {n} file for upload"
 msgid_plural "Queued {n} files for upload"
 msgstr[0] "La {n} fil i kø for opplasting"
 msgstr[1] "La {n} filer i kø for opplasting"
 
-#: src/library/staging_view/model_helpers.rs:233
+#: src/library/staging_view/model_helpers.rs:230
 #, rust-format
 msgid "Queued {n} file ({skipped} skipped)"
 msgid_plural "Queued {n} files ({skipped} skipped)"
@@ -6602,8 +6812,11 @@ msgid "No Tags"
 msgstr "Ingen etiketter"
 
 #: src/library/tags_view.rs:122
-msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
-msgstr "Opprett en etikett med Ny etikett, eller tagg bilder fra detaljpanelet i lysbordet."
+msgid ""
+"Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgstr ""
+"Opprett en etikett med Ny etikett, eller tagg bilder fra detaljpanelet i "
+"lysbordet."
 
 #: src/library/tags_view.rs:125
 msgid "No Tags Inside"
@@ -6785,8 +6998,12 @@ msgid "No cached photos for this month"
 msgstr "Ingen mellomlagrede bilder for denne måneden"
 
 #: src/library/trash_view.rs:36
-msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
-msgstr "Immich sletter elementer i papirkurven permanent etter oppbevaringsperioden (30 dager som standard)."
+msgid ""
+"Immich permanently deletes trashed items after its retention period (30 days "
+"by default)."
+msgstr ""
+"Immich sletter elementer i papirkurven permanent etter oppbevaringsperioden "
+"(30 dager som standard)."
 
 #: src/library/trash_view.rs:67
 msgid "Restore All"
@@ -6814,7 +7031,8 @@ msgstr "Slette dette elementet permanent?"
 
 #: src/library/trash_view.rs:189
 msgid "This can't be undone. Local copies in your watch folders are kept."
-msgstr "Dette kan ikke angres. Lokale kopier i de overvåkede mappene dine beholdes."
+msgstr ""
+"Dette kan ikke angres. Lokale kopier i de overvåkede mappene dine beholdes."
 
 #: src/library/trash_view.rs:218
 msgid "Could Not Delete"
@@ -6825,7 +7043,8 @@ msgid "Empty the trash?"
 msgstr "Tømme papirkurven?"
 
 #: src/library/trash_view.rs:238
-msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
+msgid ""
+"Everything in the Immich trash is deleted permanently. This can't be undone."
 msgstr "Alt i papirkurven i Immich slettes permanent. Dette kan ikke angres."
 
 #: src/library/trash_view.rs:244
@@ -7375,8 +7594,12 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick: Tilkobling brutt"
 
 #: src/notifications.rs:57
-msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
-msgstr "Kunne ikke nå Immich-tjeneren. Opplastinger gjenopptas automatisk når tilkoblingen er gjenopprettet."
+msgid ""
+"Could not reach the Immich server. Uploads will resume automatically when "
+"connectivity is restored."
+msgstr ""
+"Kunne ikke nå Immich-tjeneren. Opplastinger gjenopptas automatisk når "
+"tilkoblingen er gjenopprettet."
 
 #: src/queue_manager.rs:268
 #, rust-format
@@ -7414,8 +7637,11 @@ msgid "Upload failed for {path}"
 msgstr "Opplasting mislyktes for {path}"
 
 #: src/queue_manager/progress.rs:274
-msgid "Review the latest server and permission settings, then retry the failed item."
-msgstr "Gå gjennom de nyeste tjener- og tillatelsesinnstillingene, og prøv det mislykkede elementet på nytt."
+msgid ""
+"Review the latest server and permission settings, then retry the failed item."
+msgstr ""
+"Gå gjennom de nyeste tjener- og tillatelsesinnstillingene, og prøv det "
+"mislykkede elementet på nytt."
 
 #: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
@@ -7439,16 +7665,23 @@ msgid "Detailed Logs"
 msgstr "Detaljerte logger"
 
 #: src/settings_window/actions_ui.rs:23
-msgid "Record more while you reproduce a problem, then export. The log grows faster."
-msgstr "Registrer mer mens du gjenskaper et problem, og eksporter deretter. Loggen vokser raskere."
+msgid ""
+"Record more while you reproduce a problem, then export. The log grows faster."
+msgstr ""
+"Registrer mer mens du gjenskaper et problem, og eksporter deretter. Loggen "
+"vokser raskere."
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
 msgstr "Eksporter diagnostikk"
 
 #: src/settings_window/actions_ui.rs:34
-msgid "For bug reports: settings, status, and the end of the log, with private details removed."
-msgstr "For feilrapporter: innstillinger, status og slutten av loggen, med private opplysninger fjernet."
+msgid ""
+"For bug reports: settings, status, and the end of the log, with private "
+"details removed."
+msgstr ""
+"For feilrapporter: innstillinger, status og slutten av loggen, med private "
+"opplysninger fjernet."
 
 #: src/settings_window/appearance.rs:22
 msgid "Style"
@@ -7743,7 +7976,8 @@ msgstr "Tilpass miniatyrbilder til fliser"
 
 #: src/settings_window/library.rs:116
 msgid "Preview and Full Size thumbnails use far less memory."
-msgstr "Forhåndsvisninger og miniatyrbilder i full størrelse bruker mye mindre minne."
+msgstr ""
+"Forhåndsvisninger og miniatyrbilder i full størrelse bruker mye mindre minne."
 
 #: src/settings_window/library.rs:132
 msgid "Date Headings"
@@ -7786,8 +8020,12 @@ msgid "Full RAW Decoding"
 msgstr "Full RAW-dekoding"
 
 #: src/settings_window/library.rs:177
-msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
-msgstr "Bruker sensordataene, ikke den innebygde forhåndsvisningen, med alle fargene kameraet tok opp. Tregere, og bruker mer minne."
+msgid ""
+"Uses the sensor data, not the embedded preview, with every colour the camera "
+"recorded. Slower, and uses more memory."
+msgstr ""
+"Bruker sensordataene, ikke den innebygde forhåndsvisningen, med alle fargene "
+"kameraet tok opp. Tregere, og bruker mer minne."
 
 #: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
@@ -7802,8 +8040,12 @@ msgid "Cache Files on Disk"
 msgstr "Mellomlagre filer på disk"
 
 #: src/settings_window/library.rs:207
-msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
-msgstr "Lagrer miniatyrbilder, forhåndsvisninger og lokale metadata. Slå av for å laste direkte fra tjeneren."
+msgid ""
+"Save thumbnails, previews, and local metadata. Turn off to load directly "
+"from the server."
+msgstr ""
+"Lagrer miniatyrbilder, forhåndsvisninger og lokale metadata. Slå av for å "
+"laste direkte fra tjeneren."
 
 #: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
@@ -7827,7 +8069,9 @@ msgstr "Tøm hurtigbuffer"
 
 #: src/settings_window/library.rs:254
 msgid "Free cached thumbnails and metadata. Offline albums are kept."
-msgstr "Frigjør mellomlagrede miniatyrbilder og metadata. Frakoblede albumer beholdes."
+msgstr ""
+"Frigjør mellomlagrede miniatyrbilder og metadata. Frakoblede albumer "
+"beholdes."
 
 #: src/settings_window/library.rs:270
 msgid "Offline Albums"
@@ -7871,13 +8115,15 @@ msgstr "Bibliotek (ikke i album)"
 #: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key "
+"was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Innstillingene ble lagret, men systemets nøkkelring er utilgjengelig, så API-nøkkelen ble lagret i {path}.\n"
+"Innstillingene ble lagret, men systemets nøkkelring er utilgjengelig, så API-"
+"nøkkelen ble lagret i {path}.\n"
 "\n"
 "Filen kan bare leses av brukerkontoen din, men er ikke kryptert.\n"
 "\n"
@@ -7886,13 +8132,15 @@ msgstr ""
 #: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy "
+"headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Innstillingene ble lagret, men systemets nøkkelring er utilgjengelig, så egendefinerte proxy-headere ble lagret i {path}.\n"
+"Innstillingene ble lagret, men systemets nøkkelring er utilgjengelig, så "
+"egendefinerte proxy-headere ble lagret i {path}.\n"
 "\n"
 "Filen kan bare leses av brukerkontoen din, men er ikke kryptert.\n"
 "\n"
@@ -8261,16 +8509,21 @@ msgid "2. Add an API key"
 msgstr "2. Legg til en API-nøkkel"
 
 #: src/settings_window/wiring.rs:168
-msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
-msgstr "I Immich: Kontoinnstillinger → API-nøkler. Veiledningen viser tillatelsene."
+msgid ""
+"In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgstr ""
+"I Immich: Kontoinnstillinger → API-nøkler. Veiledningen viser tillatelsene."
 
 #: src/settings_window/wiring.rs:171
 msgid "3. Save and Connect"
 msgstr "3. Lagre og koble til"
 
 #: src/settings_window/wiring.rs:173
-msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
-msgstr "Biblioteket ditt åpnes deretter. For å sikkerhetskopiere en mappe også, legg den til under Overvåkede mapper."
+msgid ""
+"Your library opens next. To back up a folder too, add it under Watch Folders."
+msgstr ""
+"Biblioteket ditt åpnes deretter. For å sikkerhetskopiere en mappe også, legg "
+"den til under Overvåkede mapper."
 
 #: src/settings_window/wiring.rs:193
 msgid "Guide"
@@ -8359,8 +8612,12 @@ msgid "Clear Offline Albums?"
 msgstr "Tømme frakoblede albumer?"
 
 #: src/settings_window/wiring/library_wiring.rs:88
-msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
-msgstr "Fjerner alle lokalt lagrede frakoblede albumkopier fra hurtigbufferen. Bildene dine på Immich påvirkes ikke."
+msgid ""
+"Removes all locally saved offline album copies from cache storage. Your "
+"photos on Immich are not affected."
+msgstr ""
+"Fjerner alle lokalt lagrede frakoblede albumkopier fra hurtigbufferen. "
+"Bildene dine på Immich påvirkes ikke."
 
 #: src/settings_window/wiring/library_wiring.rs:108
 msgid "Could Not Clear Offline Albums"
@@ -8433,11 +8690,15 @@ msgstr "Mimick"
 
 #: setup/dev.nicx.mimick.desktop:3
 msgid "Unofficial Immich desktop client and auto-sync agent"
-msgstr "Uoffisiell Immich-skrivebordsklient og agent for automatisk synkronisering"
+msgstr ""
+"Uoffisiell Immich-skrivebordsklient og agent for automatisk synkronisering"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
-msgstr "Foto;Bilde;Bilder;Video;Synkronisering;Sikkerhetskopi;Last opp;Immich;Galleri;Egenhostet;"
+msgid ""
+"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgstr ""
+"Foto;Bilde;Bilder;Video;Synkronisering;Sikkerhetskopi;Last "
+"opp;Immich;Galleri;Egenhostet;"
 
 #: setup/dev.nicx.mimick.desktop:24
 msgid "Upload with Mimick"
@@ -8448,32 +8709,62 @@ msgid "Back up and browse your photos"
 msgstr "Sikkerhetskopier og bla gjennom bildene dine"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
-msgstr "Mimick er en opprinnelig Linux-skrivebordsklient for egenhostede Immich-tjenere. Den overvåker mappene dine i bakgrunnen og synkroniserer automatisk bilder og videoer til tjeneren din."
+msgid ""
+"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
+"monitors your folders in the background and automatically syncs photos and "
+"videos to your server."
+msgstr ""
+"Mimick er en opprinnelig Linux-skrivebordsklient for egenhostede Immich-"
+"tjenere. Den overvåker mappene dine i bakgrunnen og synkroniserer automatisk "
+"bilder og videoer til tjeneren din."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
-msgstr "Synkroniseringsmetoder per mappe: bare opplasting, bare nedlasting, eller full toveissynkronisering med valgfri speiling av slettinger."
+msgid ""
+"Per-folder sync methods: upload only, download only, or full bidirectional "
+"sync with optional deletion mirroring."
+msgstr ""
+"Synkroniseringsmetoder per mappe: bare opplasting, bare nedlasting, eller "
+"full toveissynkronisering med valgfri speiling av slettinger."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
-msgstr "Innebygd bibliotekvisning for å bla gjennom tidslinjen, administrere albumer og søke med smart søk, OCR og metadatafiltre."
+msgid ""
+"Built-in Library View for browsing your timeline, managing albums, and "
+"searching with Smart Search, OCR, and metadata filters."
+msgstr ""
+"Innebygd bibliotekvisning for å bla gjennom tidslinjen, administrere albumer "
+"og søke med smart søk, OCR og metadatafiltre."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
-msgstr "SHA-1-deduplisering, parallelle opplastingsarbeidere og frakoblet prøv igjen-kø for pålitelige overføringer."
+msgid ""
+"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
+"reliable transfers."
+msgstr ""
+"SHA-1-deduplisering, parallelle opplastingsarbeidere og frakoblet prøv igjen-"
+"kø for pålitelige overføringer."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
-msgstr "Miljøbevisst: settes automatisk på pause på batteristrøm eller forbruksmålte tilkoblinger. Konfigurerbare stille timer og regler per mappe."
+msgid ""
+"Environment-aware: automatically pauses on battery or metered connections. "
+"Configurable quiet hours and per-folder rules."
+msgstr ""
+"Miljøbevisst: settes automatisk på pause på batteristrøm eller forbruksmålte "
+"tilkoblinger. Konfigurerbare stille timer og regler per mappe."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
-msgstr "Bygget i Rust med GTK4 og Libadwaita. Integrasjon med systemstatusfelt og støtte for Flatpak-sandkasse."
+msgid ""
+"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
+"sandbox support."
+msgstr ""
+"Bygget i Rust med GTK4 og Libadwaita. Integrasjon med systemstatusfelt og "
+"støtte for Flatpak-sandkasse."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
-msgstr "Mimick er en fellesskapsutviklet klient og er ikke tilknyttet eller godkjent av Immich-prosjektet."
+msgid ""
+"Mimick is a community-developed client and is not affiliated with or "
+"endorsed by the Immich project."
+msgstr ""
+"Mimick er en fellesskapsutviklet klient og er ikke tilknyttet eller godkjent "
+"av Immich-prosjektet."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8497,7 +8788,8 @@ msgstr "OCR-søk etter tekst i bilder"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:63
 msgid "Album sync dialog with upload and download actions"
-msgstr "Dialogvindu for albumsynkronisering med opplastings- og nedlastingshandlinger"
+msgstr ""
+"Dialogvindu for albumsynkronisering med opplastings- og nedlastingshandlinger"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:68
 msgid "Settings - Server connection and watch folders"
@@ -8721,7 +9013,9 @@ msgstr "Statusside med oversikt over synkroniseringstilstand"
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "Dette sletter brukeren og mediene permanent."
 
-#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
+#~ msgid ""
+#~ "This schedules the user for deletion. You can restore them before cleanup "
+#~ "runs."
 #~ msgstr "Planlegger sletting. Kan gjenopprettes før opprydding."
 
 #~ msgid "Could Not Delete User"

@@ -98,18 +98,15 @@ pub(super) fn load_albums(ui: Rc<LibraryWindowUi>) {
     ));
 }
 
-/// Fetch albums online (updating disk cache), or fall back to cached + pinned offline albums.
+/// Fetch albums online, or return only pinned ("Make Available Offline") albums when offline.
 pub(super) async fn fetch_or_cached_albums(
     ctx: &crate::app_context::AppContext,
 ) -> Result<Vec<crate::api_client::LibraryAlbum>, String> {
     if !ctx.offline.is_offline() {
         match ctx.api_client.fetch_library_albums().await {
-            Ok(albums) => {
-                crate::offline_cache::metadata::save_albums(&albums);
-                return Ok(albums);
-            }
+            Ok(albums) => return Ok(albums),
             Err(err) => {
-                let fallback = load_offline_albums(ctx).await;
+                let fallback = ctx.offline.load_all_pinned_albums().await;
                 if !fallback.is_empty() {
                     return Ok(fallback);
                 }
@@ -117,15 +114,7 @@ pub(super) async fn fetch_or_cached_albums(
             }
         }
     }
-    Ok(load_offline_albums(ctx).await)
-}
-
-async fn load_offline_albums(
-    ctx: &crate::app_context::AppContext,
-) -> Vec<crate::api_client::LibraryAlbum> {
-    let cached = crate::offline_cache::metadata::load_albums().await;
-    let pinned = ctx.offline.load_all_pinned_albums().await;
-    crate::offline_cache::merge_offline_albums(cached, pinned)
+    Ok(ctx.offline.load_all_pinned_albums().await)
 }
 
 /// Fetch and populate active server version details and stats into the UI.

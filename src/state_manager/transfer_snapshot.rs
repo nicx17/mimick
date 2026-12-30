@@ -30,10 +30,13 @@ impl TransferSnapshot {
         if !self.active {
             return true;
         }
+        if self.direction == *direction {
+            return false;
+        }
         match (&self.direction, direction) {
             (TransferDirection::Upload, TransferDirection::Download) => self.active_uploads == 0,
-            (_, TransferDirection::Upload) => true,
-            _ => self.direction == *direction,
+            (TransferDirection::Download, TransferDirection::Upload) => true,
+            _ => false,
         }
     }
 
@@ -225,18 +228,23 @@ impl TransferSnapshot {
         if self.active_uploads == 0 && self.active_downloads == 0 {
             self.reset_runtime();
             return true;
-        } else if self.active_uploads == 0 && self.direction == TransferDirection::Upload {
-            self.direction = TransferDirection::Download;
-            self.current_bytes = 0;
-            self.total_bytes = Some(self.session_total_bytes);
-            self.instant_bps = 0.0;
-            self.session_avg_bps = 0.0;
-            self.session_started_at = None;
-            self.session_bytes_done = self.session_transferred_bytes;
-            self.active_item_label = None;
-            self.last_tick_at = None;
-            self.last_tick_bytes = 0;
+        }
+        if self.active_uploads == 0 && self.direction == TransferDirection::Upload {
+            self.switch_to_download_after_uploads();
         }
         false
+    }
+
+    fn switch_to_download_after_uploads(&mut self) {
+        self.direction = TransferDirection::Download;
+        self.current_bytes = 0;
+        self.total_bytes = Some(self.session_total_bytes);
+        self.instant_bps = 0.0;
+        self.session_avg_bps = 0.0;
+        self.session_started_at = None;
+        self.session_bytes_done = self.session_transferred_bytes;
+        self.active_item_label = None;
+        self.last_tick_at = None;
+        self.last_tick_bytes = 0;
     }
 }

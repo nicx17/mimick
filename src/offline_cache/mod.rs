@@ -309,25 +309,6 @@ fn load_initial_pinned_state() -> (HashSet<String>, HashMap<String, OfflineAlbum
     (ids, statuses)
 }
 
-/// Merge general cached albums with any pinned offline album manifests (deduplicating by ID).
-pub fn merge_offline_albums(
-    cached: Option<Vec<LibraryAlbum>>,
-    pinned: Vec<LibraryAlbum>,
-) -> Vec<LibraryAlbum> {
-    let mut by_id: HashMap<String, LibraryAlbum> = HashMap::new();
-    let mut order: Vec<String> = Vec::new();
-    for album in pinned.into_iter().chain(cached.unwrap_or_default()) {
-        if !by_id.contains_key(&album.id) {
-            order.push(album.id.clone());
-            by_id.insert(album.id.clone(), album);
-        }
-    }
-    order
-        .into_iter()
-        .filter_map(|id| by_id.remove(&id))
-        .collect()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

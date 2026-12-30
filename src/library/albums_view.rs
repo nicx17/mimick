@@ -349,13 +349,18 @@ fn render_state(state: &RenderState) {
     let current_user = ctx.current_user_id.lock().clone().unwrap_or_default();
     let query = state.search_query.borrow().clone();
     let (sort, asc) = (state.sort_mode.get(), state.controls.ascending.get());
+    let offline_mode = ctx.offline.is_offline();
     let albums = state.cached_albums.borrow();
     let (mut recent, mut owned, mut shared) =
         project_albums_sorted(&albums, &current_user, &query, sort, asc);
+    if offline_mode {
+        recent.retain(|a| ctx.offline.is_album_pinned(&a.id));
+        owned.retain(|a| ctx.offline.is_album_pinned(&a.id));
+        shared.retain(|a| ctx.offline.is_album_pinned(&a.id));
+    }
     apply_album_filter(state, &mut recent, &mut owned, &mut shared);
     let share = state.cached_share.borrow().clone();
     let pin_ok = state.pin_supported.get();
-    let offline_mode = ctx.offline.is_offline();
     let menu_for = |album: &LibraryAlbum| {
         let pinned = ctx.offline.is_album_pinned(&album.id);
         let actions = tile_actions_for_state(album, &current_user, pin_ok, offline_mode, pinned)?;
@@ -384,18 +389,16 @@ fn render_projected_albums(
     let showing_shared = is_showing_shared(state);
     let user_unknown_empty = current_user.is_empty()
         && (showing_shared || state.controls.filter.get() == AlbumsFilter::Owned);
-    if state.controls.grouped.get() {
+    let offline = ctx.offline.is_offline();
+    let is_empty = if state.controls.grouped.get() {
         let mut combined = owned;
         combined.extend(shared);
         controls::sort_albums(&mut combined, sort, asc);
         render_year_groups(state, &combined, ctx, current_user, on_click, menu_for);
-        show_empty_state(
-            state,
-            (showing_shared && combined.is_empty()) || user_unknown_empty,
-            current_user.is_empty(),
-        );
+        (showing_shared || offline) && combined.is_empty()
     } else {
-        let nothing_shared = showing_shared && owned.is_empty() && shared.is_empty();
+        let no_shared = showing_shared && owned.is_empty() && shared.is_empty();
+        let no_offline = offline && recent.is_empty() && owned.is_empty() && shared.is_empty();
         render_sections(
             state,
             (&recent, &owned, &shared),
@@ -404,12 +407,14 @@ fn render_projected_albums(
             on_click,
             menu_for,
         );
-        show_empty_state(
-            state,
-            nothing_shared || user_unknown_empty,
-            current_user.is_empty(),
-        );
-    }
+        no_shared || no_offline
+    };
+    list::show_empty_state(
+        &state.empty,
+        is_empty || user_unknown_empty,
+        current_user.is_empty(),
+        offline,
+    );
 }
 
 fn render_sections(
@@ -489,23 +494,6 @@ fn render_year_groups(
             .push(expander.clone());
         state.sections_box.append(&expander);
     }
-}
-
-fn show_empty_state(state: &RenderState, visible: bool, user_unknown: bool) {
-    let (title, description) = if user_unknown {
-        (
-            &gettext("Couldn't Tell Which Albums Are Yours"),
-            &gettext("Your API key needs the 'user.read' permission."),
-        )
-    } else {
-        (
-            &gettext("No Shared Albums"),
-            &gettext("Share one of your albums, or ask someone to share one with you."),
-        )
-    };
-    state.empty.set_title(title);
-    state.empty.set_description(Some(description));
-    state.empty.set_visible(visible);
 }
 
 #[cfg(test)]

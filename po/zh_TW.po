@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:07+0530\n"
+"POT-Creation-Date: 2026-12-30 14:23+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -63,7 +63,9 @@ msgstr "沒有使用中的連線"
 
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
+msgid ""
+"The server responded with HTTP {status}. Check the server logs and retry "
+"after confirming the current configuration."
 msgstr "伺服器回應了 HTTP {status}。請檢查伺服器記錄並在確認目前的設定後重試。"
 
 #: src/api_client/errors.rs:48 src/api_client/upload.rs:453
@@ -71,8 +73,12 @@ msgid "Immich rejected the API key"
 msgstr "Immich 拒絕了此 API 金鑰"
 
 #: src/api_client/errors.rs:50
-msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
-msgstr "請在「設定」中更新 API 金鑰，並確認其仍具有所需的資產與相簿權限（完整清單請參閱 README）。"
+msgid ""
+"Update the API key in Settings and confirm it still has the required Asset "
+"and Album permissions (see README for the full list)."
+msgstr ""
+"請在「設定」中更新 API 金鑰，並確認其仍具有所需的資產與相簿權限（完整清單請參"
+"閱 README）。"
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -87,7 +93,9 @@ msgid "Immich rejected a file as too large"
 msgstr "Immich 因檔案過大而拒絕了該檔案"
 
 #: src/api_client/errors.rs:66
-msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
+msgid ""
+"Reduce the file size, raise the server upload limit, or skip oversized files "
+"with folder rules."
 msgstr "請縮小檔案大小、提高伺服器上傳限制，或使用資料夾規則略過過大的檔案。"
 
 #: src/api_client/errors.rs:70
@@ -95,15 +103,20 @@ msgid "Immich rate-limited the request"
 msgstr "Immich 對請求進行了速率限制"
 
 #: src/api_client/errors.rs:72
-msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
-msgstr "請稍候重試。如果經常發生此情況，請降低並行上傳數或檢查反向代理伺服器限制。"
+msgid ""
+"Wait a moment and retry. If this happens often, lower upload concurrency or "
+"check reverse proxy limits."
+msgstr ""
+"請稍候重試。如果經常發生此情況，請降低並行上傳數或檢查反向代理伺服器限制。"
 
 #: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich 暫時無法使用"
 
 #: src/api_client/errors.rs:78
-msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
+msgid ""
+"Wait a moment and retry. If it keeps happening, inspect the server and "
+"reverse proxy logs."
 msgstr "請稍候重試。如果問題持續發生，請檢查伺服器與反向代理伺服器記錄。"
 
 #: src/api_client/errors.rs:94
@@ -171,11 +184,14 @@ msgid "Check network quality and server responsiveness, then retry."
 msgstr "請檢查網路連線品質與伺服器回應速度，然後重試。"
 
 #: src/api_client/errors.rs:135
-msgid "Check the configured URLs, your network connection, and whether the server is online."
+msgid ""
+"Check the configured URLs, your network connection, and whether the server "
+"is online."
 msgstr "請檢查設定的網址、您的網路連線，以及伺服器是否在線上。"
 
 #: src/api_client/errors.rs:143
-msgid "Retry the request after checking network connectivity and server health."
+msgid ""
+"Retry the request after checking network connectivity and server health."
 msgstr "在檢查網路連線與伺服器健康狀態後重試請求。"
 
 #: src/api_client/errors.rs:153
@@ -249,11 +265,15 @@ msgid "Mimick could not read a queued file"
 msgstr "Mimick 無法讀取佇列中的檔案"
 
 #: src/api_client/upload.rs:308
-msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
+msgid ""
+"Check that the watched folder still exists and that the file was not moved "
+"or deleted before upload."
 msgstr "請檢查監控的資料夾是否仍然存在，且檔案在上傳前未被移動或刪除。"
 
 #: src/api_client/upload.rs:310
-msgid "Verify folder permissions and make sure the file is still accessible to the app."
+msgid ""
+"Verify folder permissions and make sure the file is still accessible to the "
+"app."
 msgstr "請驗證資料夾權限，並確保應用程式仍可存取該檔案。"
 
 #: src/api_client/upload.rs:325
@@ -261,7 +281,8 @@ msgid "Mimick could not open a queued file"
 msgstr "Mimick 無法開啟佇列中的檔案"
 
 #: src/api_client/upload.rs:326
-msgid "The file may be locked, deleted, or outside the app's allowed folder access."
+msgid ""
+"The file may be locked, deleted, or outside the app's allowed folder access."
 msgstr "該檔案可能已被鎖定、刪除或超出應用程式允許存取的資料夾範圍。"
 
 #: src/api_client/upload.rs:340
@@ -269,20 +290,29 @@ msgid "No active server connection"
 msgstr "沒有使用中的伺服器連線"
 
 #: src/api_client/upload.rs:341
-msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
+msgid ""
+"Test the server connection in Settings and confirm at least one Immich URL "
+"is reachable."
 msgstr "請在「設定」中測試伺服器連線，並確認至少有一個 Immich 網址可連線。"
 
 #: src/api_client/upload.rs:445
-msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
+msgid ""
+"Reduce the file size, raise the server's upload limits, or use a folder rule "
+"to skip oversized files."
 msgstr "請縮小檔案大小、提高伺服器的上傳限制，或使用資料夾規則略過過大的檔案。"
 
 #: src/api_client/upload.rs:464
-msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
+msgid ""
+"Wait a moment and retry. If it keeps happening, check the server logs and "
+"reverse proxy."
 msgstr "請稍候重試。如果問題持續發生，請檢查伺服器記錄與反向代理伺服器。"
 
 #: src/autostart.rs:50
-msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
-msgstr "請求背景存取權限的原因：Mimick 必須在背景執行才能自動將媒體同步至 Immich。"
+msgid ""
+"Reason for requesting background access: Mimick must run in the background "
+"to automatically sync media to Immich."
+msgstr ""
+"請求背景存取權限的原因：Mimick 必須在背景執行才能自動將媒體同步至 Immich。"
 
 #: src/autostart.rs:58
 #, rust-format
@@ -382,7 +412,8 @@ msgstr "伺服器詳細資訊無法使用"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' "
+"permissions.\n"
 "\n"
 "{err}"
 msgstr ""
@@ -436,7 +467,9 @@ msgid "Signed-in Devices"
 msgstr "已登入的裝置"
 
 #: src/library/account/devices.rs:22
-msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
+msgid ""
+"Browsers and apps signed in to your account. Mimick uses an API key, so it "
+"isn't listed."
 msgstr "已登入您帳號的瀏覽器與應用程式。Mimick 使用 API 金鑰，因此未列在此處。"
 
 #: src/library/account/devices.rs:28
@@ -599,8 +632,12 @@ msgid "Get a new secret for this key?"
 msgstr "要取得此金鑰的新密鑰嗎？"
 
 #: src/library/account/keys.rs:269
-msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
-msgstr "Mimick 會儲存新密鑰並繼續運作。任何使用此金鑰的其他程式都將停止運作，直到為其提供新密鑰為止。"
+msgid ""
+"Mimick saves the new secret and keeps working. Anything else using this key "
+"stops working until you give it the new secret."
+msgstr ""
+"Mimick 會儲存新密鑰並繼續運作。任何使用此金鑰的其他程式都將停止運作，直到為其"
+"提供新密鑰為止。"
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -622,7 +659,8 @@ msgstr "複製您的新密鑰"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
+"it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
@@ -911,11 +949,15 @@ msgid "Not Your Photos"
 msgstr "不是您的相片"
 
 #: src/library/actions.rs:345
-msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
+msgid ""
+"Only the owner can change where a photo was taken, and the selected photos "
+"belong to other people."
 msgstr "只有擁有者才能變更相片的拍攝地點，而所選相片屬於其他人。"
 
 #: src/library/actions.rs:368
-msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
+msgid ""
+"Only the owner can change when a photo was taken, and the selected photos "
+"belong to other people."
 msgstr "只有擁有者才能變更相片的拍攝時間，而所選相片屬於其他人。"
 
 #: src/library/actions/trash.rs:60
@@ -1130,7 +1172,8 @@ msgstr "延遲"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgid ""
+"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
 msgstr "執行中 {active} · 等待 {waiting} · 失敗 {failed} · 延遲 {delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
@@ -1417,7 +1460,8 @@ msgid "Leave “{album_name}”?"
 msgstr "要退出「{album_name}」嗎？"
 
 #: src/library/album_assets.rs:200
-msgid "You'll stop seeing its photos unless the owner shares it with you again."
+msgid ""
+"You'll stop seeing its photos unless the owner shares it with you again."
 msgstr "除非擁有者再次與您共用，否則您將無法再看到該相簿的相片。"
 
 #: src/library/album_assets.rs:201
@@ -1435,8 +1479,11 @@ msgstr "無法退出相簿"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
-msgstr "Mimick 仍在進行上傳。請在上傳完成後再刪除「{album_name}」，以免被再次建立。"
+msgid ""
+"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
+"they don't create it again."
+msgstr ""
+"Mimick 仍在進行上傳。請在上傳完成後再刪除「{album_name}」，以免被再次建立。"
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1447,8 +1494,12 @@ msgid "Close Settings First"
 msgstr "請先關閉設定"
 
 #: src/library/album_delete.rs:36
-msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
-msgstr "刪除此相簿會變更您的監控資料夾，而儲存已開啟的「設定」視窗會復原該變更。請先關閉「設定」，然後再刪除此相簿。"
+msgid ""
+"Deleting this album changes your watch folders, and saving the open Settings "
+"window would undo that. Close Settings, then delete the album."
+msgstr ""
+"刪除此相簿會變更您的監控資料夾，而儲存已開啟的「設定」視窗會復原該變更。請先"
+"關閉「設定」，然後再刪除此相簿。"
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1490,8 +1541,12 @@ msgid "Stop watching these folders"
 msgstr "停止監控這些資料夾"
 
 #: src/library/album_delete.rs:169
-msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
-msgstr "為了避免相簿重新被建立，這些資料夾中的相片將會存入您的圖庫，而不是以資料夾命名的相簿："
+msgid ""
+"So the album doesn't come back, photos in these folders go to your library "
+"instead of an album named after the folder:"
+msgstr ""
+"為了避免相簿重新被建立，這些資料夾中的相片將會存入您的圖庫，而不是以資料夾命"
+"名的相簿："
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1567,11 +1622,11 @@ msgstr "堆疊 RAW+JPEG 配對…"
 msgid "Delete Album…"
 msgstr "刪除相簿…"
 
-#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:195
+#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:162
 msgid "Unpin Album"
 msgstr "取消釘選相簿"
 
-#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:196
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:163
 #: src/library/albums_view/menu.rs:27 src/library/albums_view/menu.rs:44
 msgid "Pin Album"
 msgstr "釘選相簿"
@@ -1661,8 +1716,10 @@ msgstr[0] "將 {n} 個本機項目移至垃圾桶"
 
 #: src/library/album_link.rs:372
 #, rust-format
-msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgid ""
+"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural ""
+"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
 msgstr[0] "已處於同步狀態。（{n} 個遠端項目因缺少校驗碼而無法比對。）"
 
 #: src/library/album_link.rs:379
@@ -1869,43 +1926,27 @@ msgstr "為新相簿選擇一個名稱。"
 msgid "Could not load albums: {err}"
 msgstr "無法載入相簿：{err}"
 
-#: src/library/albums_view.rs:400
+#: src/library/albums_view.rs:429
 msgid "Shared by you"
 msgstr "由您共用"
 
-#: src/library/albums_view.rs:402
+#: src/library/albums_view.rs:431
 msgid "Your albums"
 msgstr "您的相簿"
 
-#: src/library/albums_view.rs:405
+#: src/library/albums_view.rs:434
 msgid "Recent"
 msgstr "最近"
 
-#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
+#: src/library/albums_view.rs:436 src/library/albums_view/list.rs:133
 msgid "Shared with you"
 msgstr "與您共用"
 
-#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
+#: src/library/albums_view.rs:468 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} 個相簿"
-
-#: src/library/albums_view.rs:473
-msgid "Couldn't Tell Which Albums Are Yours"
-msgstr "無法判斷哪些相簿屬於您"
-
-#: src/library/albums_view.rs:474
-msgid "Your API key needs the 'user.read' permission."
-msgstr "您的 API 金鑰需要「user.read」權限。"
-
-#: src/library/albums_view.rs:478
-msgid "No Shared Albums"
-msgstr "沒有共用相簿"
-
-#: src/library/albums_view.rs:479
-msgid "Share one of your albums, or ask someone to share one with you."
-msgstr "共用您的其中一個相簿，或請他人與您共用相簿。"
 
 #: src/library/albums_view/controls.rs:71
 msgid "Reverse sort order"
@@ -1916,8 +1957,8 @@ msgid "Group by year"
 msgstr "依年份分組"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
-#: src/library/places_view.rs:190
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
+#: src/library/places_view.rs:191
 msgid "List view"
 msgstr "清單檢視"
 
@@ -1929,28 +1970,52 @@ msgstr "全部展開"
 msgid "Collapse all"
 msgstr "全部摺疊"
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
 msgid "Grid view"
 msgstr "格狀檢視"
 
-#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:155
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:122
 msgid "Owned"
 msgstr "我的"
 
-#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:153
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:120
 msgid "Shared"
 msgstr "共用"
 
-#: src/library/albums_view/list.rs:132 src/library/albums_view/tile.rs:62
+#: src/library/albums_view/list.rs:99 src/library/albums_view/tile.rs:62
 msgid "Pinned"
 msgstr "已釘選"
 
-#: src/library/albums_view/list.rs:139 src/library/albums_view/tile.rs:96
+#: src/library/albums_view/list.rs:106 src/library/albums_view/tile.rs:96
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} 個項目"
+
+#: src/library/albums_view/list.rs:229
+msgid "No Offline Albums"
+msgstr "沒有離線相簿"
+
+#: src/library/albums_view/list.rs:230
+msgid "Mark albums as Available Offline while connected to view them here."
+msgstr "在連線時將相簿標記為「離線可用」，即可在此處檢視。"
+
+#: src/library/albums_view/list.rs:234
+msgid "Couldn't Tell Which Albums Are Yours"
+msgstr "無法判斷哪些相簿屬於您"
+
+#: src/library/albums_view/list.rs:235
+msgid "Your API key needs the 'user.read' permission."
+msgstr "您的 API 金鑰需要「user.read」權限。"
+
+#: src/library/albums_view/list.rs:239
+msgid "No Shared Albums"
+msgstr "沒有共用相簿"
+
+#: src/library/albums_view/list.rs:240
+msgid "Share one of your albums, or ask someone to share one with you."
+msgstr "共用您的其中一個相簿，或請他人與您共用相簿。"
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
@@ -2404,8 +2469,12 @@ msgstr[0] "已複製 {n} 張相片"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
-msgstr "在此處貼上至相簿將加入全部 {count} 項。此電腦上只有 {local} 項，因此「檔案」等其他應用程式只會貼上這些項目；其餘項目請使用「下載」。"
+msgid ""
+"Pasting into an album here adds all {count}. Only {local} are on this "
+"computer, so other apps such as Files paste those; use Download for the rest."
+msgstr ""
+"在此處貼上至相簿將加入全部 {count} 項。此電腦上只有 {local} 項，因此「檔案」"
+"等其他應用程式只會貼上這些項目；其餘項目請使用「下載」。"
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2507,8 +2576,13 @@ msgid "Missing API Permissions"
 msgstr "缺少 API 權限"
 
 #: src/library/content_state.rs:372
-msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
-msgstr "您的 API 金鑰缺少媒體庫檢視所需的權限。請確保該金鑰已啟用 'asset.read'、'asset.view'、'asset.download' 與 'person.read'。"
+msgid ""
+"Your API key is missing permissions required for the Library view. Please "
+"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
+"'person.read' enabled."
+msgstr ""
+"您的 API 金鑰缺少媒體庫檢視所需的權限。請確保該金鑰已啟用 "
+"'asset.read'、'asset.view'、'asset.download' 與 'person.read'。"
 
 #: src/library/context_menu.rs:152
 msgid "Copy Image"
@@ -2798,7 +2872,9 @@ msgid "No Duplicates"
 msgstr "沒有重複項目"
 
 #: src/library/duplicates_view.rs:99
-msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
+msgid ""
+"Immich hasn't found any duplicate photos. It looks for them when its "
+"duplicate detection job runs."
 msgstr "Immich 未發現任何重複相片。在執行重複相片偵測作業時會尋找它們。"
 
 #: src/library/duplicates_view.rs:124
@@ -3003,7 +3079,8 @@ msgid "Export Options"
 msgstr "匯出選項"
 
 #: src/library/export_dialog.rs:94
-msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
+msgid ""
+"GPS location, camera info, and EXIF metadata are stripped automatically."
 msgstr "GPS 位置、相機資訊與 EXIF 中繼資料會自動移除。"
 
 #: src/library/export_dialog.rs:97
@@ -3468,8 +3545,12 @@ msgid "Keep Original Details"
 msgstr "保留原始詳細資訊"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
-msgstr "儲存的複本將保留原圖的相機詳細資訊、日期、地點、說明、評分與相簿。若關閉，複本將作為一張獨立的新相片。"
+msgid ""
+"A saved copy keeps the original's camera details, date, place, caption, "
+"rating, and albums. Off, the copy is a new photo of its own."
+msgstr ""
+"儲存的複本將保留原圖的相機詳細資訊、日期、地點、說明、評分與相簿。若關閉，複"
+"本將作為一張獨立的新相片。"
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -4054,7 +4135,8 @@ msgstr "定位服務傳回了無效的位置。"
 
 #: src/library/map/locate.rs:63
 #, rust-format
-msgid "Location services are unavailable ({err}). Check that they are turned on."
+msgid ""
+"Location services are unavailable ({err}). Check that they are turned on."
 msgstr "定位服務無法使用（{err}）。請確認其是否已開啟。"
 
 #: src/library/map/location_dialog.rs:130
@@ -4299,15 +4381,18 @@ msgid "HTTP 403"
 msgstr "HTTP 403"
 
 #: src/library/masonry/canvas/interaction.rs:292
-#: src/library/staging_view/model_helpers.rs:120
+#: src/library/staging_view/model_helpers.rs:117
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} 個檔案"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
-msgstr "您的 API 金鑰缺少檢視縮圖所需的權限。請確保該金鑰已啟用「asset.view」。"
+msgid ""
+"Your API key is missing permissions required to view thumbnails. Please "
+"ensure the key has 'asset.view' enabled."
+msgstr ""
+"您的 API 金鑰缺少檢視縮圖所需的權限。請確保該金鑰已啟用「asset.view」。"
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4426,79 +4511,80 @@ msgstr "伺服器管理"
 msgid "Offline — showing cached library"
 msgstr "離線 — 顯示快取的圖庫"
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "重試"
 
-#: src/library/offline_ui.rs:85
+#: src/library/offline_ui.rs:86
 msgid "Still unable to reach the Immich server"
 msgstr "仍無法連線至 Immich 伺服器"
 
-#: src/library/offline_ui.rs:143
+#: src/library/offline_ui.rs:156
 msgid "Offline Mode — showing cached library"
 msgstr "離線模式 — 顯示快取的圖庫"
 
-#: src/library/offline_ui.rs:145
+#: src/library/offline_ui.rs:158
 msgid "Offline Mode — disk caching is off"
 msgstr "離線模式 — 磁碟快取已關閉"
 
-#: src/library/offline_ui.rs:147
+#: src/library/offline_ui.rs:160
 msgid "Go Online"
 msgstr "恢復連線"
 
-#: src/library/offline_ui.rs:150
+#: src/library/offline_ui.rs:163
 msgid "Server unreachable — showing cached library"
 msgstr "無法連線至伺服器 — 顯示快取的圖庫"
 
-#: src/library/offline_ui.rs:152
+#: src/library/offline_ui.rs:165
 msgid "Server unreachable — disk caching is off"
 msgstr "無法連線至伺服器 — 磁碟快取已關閉"
 
-#: src/library/offline_ui.rs:202
+#: src/library/offline_ui.rs:215
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr "已移除「{name}」的離線複本"
 
-#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
 msgstr "請在「設定」中啟用「在磁碟上快取檔案」以離線儲存相簿"
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:228
 msgid "Connect to the server to make this album available offline"
 msgstr "請連線至伺服器以將此相簿設為離線可用"
 
-#: src/library/offline_ui.rs:222
+#: src/library/offline_ui.rs:235
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "正在下載「{name}」供離線使用…"
 
-#: src/library/offline_ui.rs:237
+#: src/library/offline_ui.rs:250
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "正在離線下載 ({done}/{total})…"
 
-#: src/library/offline_ui.rs:240
+#: src/library/offline_ui.rs:253
 msgid "Downloading for offline use…"
 msgstr "正在下載供離線使用…"
 
-#: src/library/offline_ui.rs:241
+#: src/library/offline_ui.rs:254
 msgid "Available offline"
 msgstr "離線可用"
 
-#: src/library/offline_ui.rs:242
+#: src/library/offline_ui.rs:255
 msgid "Offline sync incomplete"
 msgstr "離線同步未完成"
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:263
 msgid "Unavailable Offline"
 msgstr "離線時無法使用"
 
-#: src/library/offline_ui.rs:252
-msgid "Connect to the Immich server or turn off Offline Mode to view this page."
+#: src/library/offline_ui.rs:265
+msgid ""
+"Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr "請連線至 Immich 伺服器或關閉離線模式以檢視此頁面。"
 
-#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4611,7 +4697,7 @@ msgstr "沒有人物"
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr "當 Immich 辨識出相片中的人臉後，人物就會顯示在此處。"
 
-#: src/library/people_view.rs:220 src/library/places_view.rs:285
+#: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
 msgstr "沒有相符項目"
 
@@ -4691,8 +4777,12 @@ msgstr "合併"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
-msgstr "選取實際上是 {name} 的人物。他們的人臉將移至 {name} 並移除其項目。此操作無法復原。"
+msgid ""
+"Pick the people who are really {name}. Their faces move to {name} and "
+"they're removed. This can't be undone."
+msgstr ""
+"選取實際上是 {name} 的人物。他們的人臉將移至 {name} 並移除其項目。此操作無法"
+"復原。"
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -4821,41 +4911,41 @@ msgstr "黑白電影"
 msgid "Sepia"
 msgstr "懷舊棕"
 
-#: src/library/places_view.rs:123
+#: src/library/places_view.rs:124
 msgid "Filter places"
 msgstr "篩選地點"
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "A – Z"
 msgstr "A – Z"
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "Z – A"
 msgstr "Z – A"
 
-#: src/library/places_view.rs:130
+#: src/library/places_view.rs:131
 msgid "Sort places"
 msgstr "排序地點"
 
-#: src/library/places_view.rs:221
+#: src/library/places_view.rs:222
 msgid "Could Not Load Places"
 msgstr "無法載入地點"
 
-#: src/library/places_view.rs:239
+#: src/library/places_view.rs:240
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} 個地點"
 
-#: src/library/places_view.rs:280
+#: src/library/places_view.rs:281
 msgid "No Places"
 msgstr "沒有地點"
 
-#: src/library/places_view.rs:281
+#: src/library/places_view.rs:282
 msgid "Photos with location data appear here grouped by city."
 msgstr "含有位置資料的照片會依城市分組顯示於此。"
 
-#: src/library/places_view.rs:286
+#: src/library/places_view.rs:287
 msgid "No places match your filter."
 msgstr "沒有符合篩選條件的地點。"
 
@@ -5156,8 +5246,12 @@ msgid "Server-wide statistics require administrator access."
 msgstr "全伺服器統計資料需要管理員權限。"
 
 #: src/library/server_stats_dialog.rs:163
-msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr "您的 API 金鑰必須包含「server.about」、「server.versionCheck」、「server.statistics」與「asset.statistics」權限才能檢視統計資料。"
+msgid ""
+"Your API key must include the 'server.about', 'server.versionCheck', "
+"'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr ""
+"您的 API 金鑰必須包含「server.about」、「server.versionCheck」、"
+"「server.statistics」與「asset.statistics」權限才能檢視統計資料。"
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5268,8 +5362,12 @@ msgid "Photos in Link"
 msgstr "連結中的相片"
 
 #: src/library/shared_link_photos.rs:77
-msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
-msgstr "點選相片可將其移出。若要新增相片，請在媒體庫中選取它們並選擇「加入至分享連結」。"
+msgid ""
+"Tap photos to take them out. To add some, select them in your library and "
+"choose Add to Share Link."
+msgstr ""
+"點選相片可將其移出。若要新增相片，請在媒體庫中選取它們並選擇「加入至分享連"
+"結」。"
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5309,8 +5407,11 @@ msgid "No Links to Add To"
 msgstr "沒有可加入的連結"
 
 #: src/library/shared_link_photos.rs:320
-msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
-msgstr "相簿連結一律會顯示整個相簿。請先使用「建立共用連結」為部分相片建立連結。"
+msgid ""
+"Albums' links always show the whole album. Make a link for some photos with "
+"Create Share Link first."
+msgstr ""
+"相簿連結一律會顯示整個相簿。請先使用「建立共用連結」為部分相片建立連結。"
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5361,7 +5462,9 @@ msgid "No Shared Links"
 msgstr "沒有共用連結"
 
 #: src/library/shared_links_view.rs:47
-msgid "Create one from an album's or a photo's right-click menu, or from a selection."
+msgid ""
+"Create one from an album's or a photo's right-click menu, or from a "
+"selection."
 msgstr "可從相簿或相片的右鍵選單建立，或是從選取項目建立。"
 
 #: src/library/shared_links_view.rs:112
@@ -5410,7 +5513,7 @@ msgid "Never expires"
 msgstr "永不過期"
 
 #: src/library/shared_links_view.rs:435 src/library/staging_view/layout.rs:276
-#: src/library/staging_view/model_helpers.rs:159
+#: src/library/staging_view/model_helpers.rs:156
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "上傳"
@@ -5440,7 +5543,9 @@ msgid "Sharing With You"
 msgstr "與您共用的對象"
 
 #: src/library/sharing_view.rs:45
-msgid "People who added you as a partner. Switch one on to see their photos in Photos."
+msgid ""
+"People who added you as a partner. Switch one on to see their photos in "
+"Photos."
 msgstr "將您新增為夥伴的人。開啟任一人即可在「相片」中查看其相片。"
 
 #: src/library/sharing_view.rs:109
@@ -5502,7 +5607,9 @@ msgid "Share your library with {name}?"
 msgstr "要與 {name} 共用您的媒體庫嗎？"
 
 #: src/library/sharing_view.rs:403
-msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
+msgid ""
+"They'll be able to see all your photos and videos. You can stop sharing at "
+"any time."
 msgstr "他們將能看到您的所有相片與影片。您可以隨時停止共用。"
 
 #: src/library/sharing_view.rs:413
@@ -5726,7 +5833,8 @@ msgid "Select a whole day"
 msgstr "選取整天"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid "The focused photo's day or month; or tap its date heading while selecting"
+msgid ""
+"The focused photo's day or month; or tap its date heading while selecting"
 msgstr "焦點相片所在的日期或月份；或在選取時點按其日期標題"
 
 #: src/library/shortcuts_dialog.rs:106
@@ -6233,12 +6341,13 @@ msgstr "上傳至相簿"
 msgid "Upload to library"
 msgstr "上傳至圖庫"
 
-#: src/library/source_loading.rs:244
+#: src/library/source_loading.rs:233
 msgid "Search is unavailable while offline."
 msgstr "離線時無法使用搜尋功能。"
 
-#: src/library/source_loading.rs:270
-msgid "Not available offline. Open while online or make album available offline."
+#: src/library/source_loading.rs:259
+msgid ""
+"Not available offline. Open while online or make album available offline."
 msgstr "離線時無法使用。請在連線時開啟，或將相簿設為離線可用。"
 
 #: src/library/source_loading/pages.rs:95
@@ -6331,7 +6440,8 @@ msgstr "上傳已加入佇列"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
+msgid_plural ""
+"{n} files queued for upload. Progress is visible in the queue inspector."
 msgstr[0] "{n} 個檔案已加入上傳佇列。進度可在佇列檢查器中檢視。"
 
 #: src/library/staging_view/album_picker.rs:62
@@ -6406,66 +6516,75 @@ msgstr "為暫存的上傳項目標記特定位置"
 msgid "Clear upload location"
 msgstr "清除上傳位置"
 
-#: src/library/staging_view/model_helpers.rs:116
+#: src/library/staging_view/model_helpers.rs:113
 msgid "No files staged"
 msgstr "未暫存檔案"
 
-#: src/library/staging_view/model_helpers.rs:125
+#: src/library/staging_view/model_helpers.rs:122
 #, rust-format
 msgid "{selected} of {n} selected"
 msgstr "已選取 {selected} / {n}"
 
-#: src/library/staging_view/model_helpers.rs:142
+#: src/library/staging_view/model_helpers.rs:139
 msgid "Queuing…"
 msgstr "正在排入佇列…"
 
-#: src/library/staging_view/model_helpers.rs:147
+#: src/library/staging_view/model_helpers.rs:144
 #, rust-format
 msgid "Upload {n} Selected"
 msgid_plural "Upload {n} Selected"
 msgstr[0] "上傳所選的 {n} 個項目"
 
-#: src/library/staging_view/model_helpers.rs:155
+#: src/library/staging_view/model_helpers.rs:152
 #, rust-format
 msgid "Upload {n} File"
 msgid_plural "Upload {n} Files"
 msgstr[0] "上傳 {n} 個檔案"
 
-#: src/library/staging_view/model_helpers.rs:180
+#: src/library/staging_view/model_helpers.rs:177
 #, rust-format
-msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgstr[0] "已將 {n} 個檔案排入「{album}」的上傳佇列。可在佇列檢查器中查看進度。"
+msgid ""
+"{n} file queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgstr[0] ""
+"已將 {n} 個檔案排入「{album}」的上傳佇列。可在佇列檢查器中查看進度。"
 
-#: src/library/staging_view/model_helpers.rs:188
+#: src/library/staging_view/model_helpers.rs:185
 #, rust-format
-msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
+msgid ""
+"{n} file queued for upload to your library. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to your library. Progress is visible in the "
+"queue inspector."
 msgstr[0] "已將 {n} 個檔案排入圖庫的上傳佇列。可在佇列檢查器中查看進度。"
 
-#: src/library/staging_view/model_helpers.rs:198
+#: src/library/staging_view/model_helpers.rs:195
 #, rust-format
 msgid "{skipped} file skipped."
 msgid_plural "{skipped} files skipped."
 msgstr[0] "已略過 {skipped} 個檔案。"
 
-#: src/library/staging_view/model_helpers.rs:212
+#: src/library/staging_view/model_helpers.rs:209
 msgid "Could not queue selected files for upload"
 msgstr "無法將所選檔案排入上傳佇列"
 
-#: src/library/staging_view/model_helpers.rs:217
+#: src/library/staging_view/model_helpers.rs:214
 #, rust-format
 msgid "Queued {n} file for “{album}”"
 msgid_plural "Queued {n} files for “{album}”"
 msgstr[0] "已將 {n} 個檔案排入「{album}」的佇列"
 
-#: src/library/staging_view/model_helpers.rs:225
+#: src/library/staging_view/model_helpers.rs:222
 #, rust-format
 msgid "Queued {n} file for upload"
 msgid_plural "Queued {n} files for upload"
 msgstr[0] "已將 {n} 個檔案排入上傳佇列"
 
-#: src/library/staging_view/model_helpers.rs:233
+#: src/library/staging_view/model_helpers.rs:230
 #, rust-format
 msgid "Queued {n} file ({skipped} skipped)"
 msgid_plural "Queued {n} files ({skipped} skipped)"
@@ -6521,7 +6640,8 @@ msgid "No Tags"
 msgstr "沒有標籤"
 
 #: src/library/tags_view.rs:122
-msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgid ""
+"Create a tag with New Tag, or tag photos from the lightbox details pane."
 msgstr "透過「新增標籤」建立標籤，或在燈箱詳細資訊窗格中為相片新增標籤。"
 
 #: src/library/tags_view.rs:125
@@ -6703,7 +6823,9 @@ msgid "No cached photos for this month"
 msgstr "本月沒有已快取的相片"
 
 #: src/library/trash_view.rs:36
-msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
+msgid ""
+"Immich permanently deletes trashed items after its retention period (30 days "
+"by default)."
 msgstr "Immich 會在保留期限（預設為 30 天）過後永久刪除垃圾桶中的項目。"
 
 #: src/library/trash_view.rs:67
@@ -6743,7 +6865,8 @@ msgid "Empty the trash?"
 msgstr "要清空垃圾桶嗎？"
 
 #: src/library/trash_view.rs:238
-msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
+msgid ""
+"Everything in the Immich trash is deleted permanently. This can't be undone."
 msgstr "Immich 垃圾桶中的所有內容都將被永久刪除。此操作無法復原。"
 
 #: src/library/trash_view.rs:244
@@ -7289,7 +7412,9 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick：連線中斷"
 
 #: src/notifications.rs:57
-msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
+msgid ""
+"Could not reach the Immich server. Uploads will resume automatically when "
+"connectivity is restored."
 msgstr "無法連線至 Immich 伺服器。連線恢復後將自動繼續上傳。"
 
 #: src/queue_manager.rs:268
@@ -7328,7 +7453,8 @@ msgid "Upload failed for {path}"
 msgstr "{path} 上傳失敗"
 
 #: src/queue_manager/progress.rs:274
-msgid "Review the latest server and permission settings, then retry the failed item."
+msgid ""
+"Review the latest server and permission settings, then retry the failed item."
 msgstr "請檢查最新的伺服器與權限設定，然後重試失敗的項目。"
 
 #: src/queue_manager/progress.rs:287
@@ -7353,7 +7479,8 @@ msgid "Detailed Logs"
 msgstr "詳細記錄"
 
 #: src/settings_window/actions_ui.rs:23
-msgid "Record more while you reproduce a problem, then export. The log grows faster."
+msgid ""
+"Record more while you reproduce a problem, then export. The log grows faster."
 msgstr "在重現問題時記錄更多資訊，然後匯出。記錄檔增長速度會更快。"
 
 #: src/settings_window/actions_ui.rs:32
@@ -7361,7 +7488,9 @@ msgid "Export Diagnostics"
 msgstr "匯出診斷資訊"
 
 #: src/settings_window/actions_ui.rs:34
-msgid "For bug reports: settings, status, and the end of the log, with private details removed."
+msgid ""
+"For bug reports: settings, status, and the end of the log, with private "
+"details removed."
 msgstr "用於錯誤回報：包含設定、狀態與記錄檔末尾內容，且已移除隱私資訊。"
 
 #: src/settings_window/appearance.rs:22
@@ -7700,8 +7829,12 @@ msgid "Full RAW Decoding"
 msgstr "完整 RAW 解碼"
 
 #: src/settings_window/library.rs:177
-msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
-msgstr "使用感光元件資料而非內嵌預覽圖，以呈現相機記錄的每一種色彩。速度較慢，且使用更多記憶體。"
+msgid ""
+"Uses the sensor data, not the embedded preview, with every colour the camera "
+"recorded. Slower, and uses more memory."
+msgstr ""
+"使用感光元件資料而非內嵌預覽圖，以呈現相機記錄的每一種色彩。速度較慢，且使用"
+"更多記憶體。"
 
 #: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
@@ -7716,7 +7849,9 @@ msgid "Cache Files on Disk"
 msgstr "在磁碟上快取檔案"
 
 #: src/settings_window/library.rs:207
-msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
+msgid ""
+"Save thumbnails, previews, and local metadata. Turn off to load directly "
+"from the server."
 msgstr "儲存縮圖、預覽圖與本機中繼資料。關閉後將直接從伺服器載入。"
 
 #: src/settings_window/library.rs:212
@@ -7785,7 +7920,8 @@ msgstr "圖庫（無相簿）"
 #: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key "
+"was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
@@ -7800,7 +7936,8 @@ msgstr ""
 #: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy "
+"headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
@@ -8170,7 +8307,8 @@ msgid "2. Add an API key"
 msgstr "2. 新增 API 金鑰"
 
 #: src/settings_window/wiring.rs:168
-msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgid ""
+"In Immich: Account Settings → API Keys. The guide lists the permissions."
 msgstr "在 Immich 中：「帳號設定 → API 金鑰」。指南中列出了所需權限。"
 
 #: src/settings_window/wiring.rs:171
@@ -8178,7 +8316,8 @@ msgid "3. Save and Connect"
 msgstr "3. 儲存並連線"
 
 #: src/settings_window/wiring.rs:173
-msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
+msgid ""
+"Your library opens next. To back up a folder too, add it under Watch Folders."
 msgstr "接下來將開啟您的圖庫。如需一併備份資料夾，請在「監控資料夾」下新增。"
 
 #: src/settings_window/wiring.rs:193
@@ -8268,8 +8407,11 @@ msgid "Clear Offline Albums?"
 msgstr "清除離線相簿？"
 
 #: src/settings_window/wiring/library_wiring.rs:88
-msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
-msgstr "從快取儲存空間移除所有本機儲存的離線相簿複本。您在 Immich 上的相片不受影響。"
+msgid ""
+"Removes all locally saved offline album copies from cache storage. Your "
+"photos on Immich are not affected."
+msgstr ""
+"從快取儲存空間移除所有本機儲存的離線相簿複本。您在 Immich 上的相片不受影響。"
 
 #: src/settings_window/wiring/library_wiring.rs:108
 msgid "Could Not Clear Offline Albums"
@@ -8343,7 +8485,8 @@ msgid "Unofficial Immich desktop client and auto-sync agent"
 msgstr "非官方 Immich 桌面端與自動同步工具"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgid ""
+"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
 msgstr "相片;圖片;影片;同步;備份;上傳;Immich;相簿;圖庫;自架;自託管;"
 
 #: setup/dev.nicx.mimick.desktop:24
@@ -8355,32 +8498,59 @@ msgid "Back up and browse your photos"
 msgstr "備份並瀏覽您的相片"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
-msgstr "Mimick 是一款適用於自架 Immich 伺服器的原生 Linux 桌面用戶端。它會在背景監控您的資料夾，並自動將相片與影片同步至您的伺服器。"
+msgid ""
+"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
+"monitors your folders in the background and automatically syncs photos and "
+"videos to your server."
+msgstr ""
+"Mimick 是一款適用於自架 Immich 伺服器的原生 Linux 桌面用戶端。它會在背景監控"
+"您的資料夾，並自動將相片與影片同步至您的伺服器。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
-msgstr "支援依個別資料夾設定同步方式：僅上傳、僅下載或完整的雙向同步（可選刪除鏡像）。"
+msgid ""
+"Per-folder sync methods: upload only, download only, or full bidirectional "
+"sync with optional deletion mirroring."
+msgstr ""
+"支援依個別資料夾設定同步方式：僅上傳、僅下載或完整的雙向同步（可選刪除鏡"
+"像）。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
-msgstr "內建圖庫檢視，可瀏覽時間軸、管理相簿，並透過智慧搜尋、OCR 與中繼資料篩選條件進行搜尋。"
+msgid ""
+"Built-in Library View for browsing your timeline, managing albums, and "
+"searching with Smart Search, OCR, and metadata filters."
+msgstr ""
+"內建圖庫檢視，可瀏覽時間軸、管理相簿，並透過智慧搜尋、OCR 與中繼資料篩選條件"
+"進行搜尋。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
-msgstr "具備 SHA-1 重複資料刪除、平行上傳工作執行緒與離線重試佇列，確保傳輸可靠穩定。"
+msgid ""
+"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
+"reliable transfers."
+msgstr ""
+"具備 SHA-1 重複資料刪除、平行上傳工作執行緒與離線重試佇列，確保傳輸可靠穩定。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
-msgstr "環境感知：使用電池或計費連線時自動暫停。支援可自訂的勿擾時段與個別資料夾規則。"
+msgid ""
+"Environment-aware: automatically pauses on battery or metered connections. "
+"Configurable quiet hours and per-folder rules."
+msgstr ""
+"環境感知：使用電池或計費連線時自動暫停。支援可自訂的勿擾時段與個別資料夾規"
+"則。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
-msgstr "使用 Rust 搭配 GTK4 與 Libadwaita 建置。支援系統匣整合與 Flatpak 沙盒環境。"
+msgid ""
+"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
+"sandbox support."
+msgstr ""
+"使用 Rust 搭配 GTK4 與 Libadwaita 建置。支援系統匣整合與 Flatpak 沙盒環境。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
-msgstr "Mimick 是一款由社群開發的用戶端，與 Immich 專案無附屬關係，亦未獲得其官方背書。"
+msgid ""
+"Mimick is a community-developed client and is not affiliated with or "
+"endorsed by the Immich project."
+msgstr ""
+"Mimick 是一款由社群開發的用戶端，與 Immich 專案無附屬關係，亦未獲得其官方背"
+"書。"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8628,7 +8798,9 @@ msgstr "帶有同步健康狀態儀表板的狀態頁面"
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "將永久刪除該使用者及其媒體。"
 
-#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
+#~ msgid ""
+#~ "This schedules the user for deletion. You can restore them before cleanup "
+#~ "runs."
 #~ msgstr "將排程刪除。清理執行前可還原。"
 
 #~ msgid "Could Not Delete User"

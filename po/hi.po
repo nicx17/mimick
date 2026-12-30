@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:07+0530\n"
+"POT-Creation-Date: 2026-12-30 14:23+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Hindi\n"
@@ -63,16 +63,24 @@ msgstr "कोई सक्रिय कनेक्शन नहीं है"
 
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
-msgstr "सर्वर ने HTTP {status} के साथ उत्तर दिया। सर्वर लॉग की जाँच करें और वर्तमान कॉन्फ़िगरेशन की पुष्टि के बाद पुनः प्रयास करें।"
+msgid ""
+"The server responded with HTTP {status}. Check the server logs and retry "
+"after confirming the current configuration."
+msgstr ""
+"सर्वर ने HTTP {status} के साथ उत्तर दिया। सर्वर लॉग की जाँच करें और वर्तमान कॉन्फ़िगरेशन "
+"की पुष्टि के बाद पुनः प्रयास करें।"
 
 #: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich ने API कुंजी अस्वीकार कर दी"
 
 #: src/api_client/errors.rs:50
-msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
-msgstr "सेटिंग्स में API कुंजी अपडेट करें और पुष्टि करें कि इसमें अभी भी आवश्यक एसेट और एल्बम अनुमतियाँ हैं (पूरी सूची के लिए README देखें)।"
+msgid ""
+"Update the API key in Settings and confirm it still has the required Asset "
+"and Album permissions (see README for the full list)."
+msgstr ""
+"सेटिंग्स में API कुंजी अपडेट करें और पुष्टि करें कि इसमें अभी भी आवश्यक एसेट और एल्बम अनुमतियाँ हैं "
+"(पूरी सूची के लिए README देखें)।"
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -87,24 +95,36 @@ msgid "Immich rejected a file as too large"
 msgstr "Immich ने फ़ाइल को बहुत बड़ी होने के कारण अस्वीकार कर दिया"
 
 #: src/api_client/errors.rs:66
-msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
-msgstr "फ़ाइल का आकार घटाएँ, सर्वर अपलोड सीमा बढ़ाएँ, या फ़ोल्डर नियमों के साथ अत्यधिक बड़ी फ़ाइलों को छोड़ दें।"
+msgid ""
+"Reduce the file size, raise the server upload limit, or skip oversized files "
+"with folder rules."
+msgstr ""
+"फ़ाइल का आकार घटाएँ, सर्वर अपलोड सीमा बढ़ाएँ, या फ़ोल्डर नियमों के साथ अत्यधिक बड़ी "
+"फ़ाइलों को छोड़ दें।"
 
 #: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich ने अनुरोध की दर सीमित कर दी"
 
 #: src/api_client/errors.rs:72
-msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
-msgstr "कुछ समय प्रतीक्षा करें और पुनः प्रयास करें। यदि ऐसा बार-बार होता है, तो अपलोड समवर्तीता कम करें या रिवर्स प्रॉक्सी सीमाएँ जाँचें।"
+msgid ""
+"Wait a moment and retry. If this happens often, lower upload concurrency or "
+"check reverse proxy limits."
+msgstr ""
+"कुछ समय प्रतीक्षा करें और पुनः प्रयास करें। यदि ऐसा बार-बार होता है, तो अपलोड समवर्तीता "
+"कम करें या रिवर्स प्रॉक्सी सीमाएँ जाँचें।"
 
 #: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich अस्थायी रूप से अनुपलब्ध है"
 
 #: src/api_client/errors.rs:78
-msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
-msgstr "कुछ समय प्रतीक्षा करें और पुनः प्रयास करें। यदि ऐसा लगातार होता है, तो सर्वर और रिवर्स प्रॉक्सी लॉग का निरीक्षण करें।"
+msgid ""
+"Wait a moment and retry. If it keeps happening, inspect the server and "
+"reverse proxy logs."
+msgstr ""
+"कुछ समय प्रतीक्षा करें और पुनः प्रयास करें। यदि ऐसा लगातार होता है, तो सर्वर और रिवर्स "
+"प्रॉक्सी लॉग का निरीक्षण करें।"
 
 #: src/api_client/errors.rs:94
 msgid "the upload"
@@ -171,11 +191,15 @@ msgid "Check network quality and server responsiveness, then retry."
 msgstr "नेटवर्क गुणवत्ता और सर्वर प्रतिक्रिया की जाँच करें, फिर पुनः प्रयास करें।"
 
 #: src/api_client/errors.rs:135
-msgid "Check the configured URLs, your network connection, and whether the server is online."
-msgstr "कॉन्फ़िगर किए गए URL, अपने नेटवर्क कनेक्शन और सर्वर ऑनलाइन है या नहीं, इसकी जाँच करें।"
+msgid ""
+"Check the configured URLs, your network connection, and whether the server "
+"is online."
+msgstr ""
+"कॉन्फ़िगर किए गए URL, अपने नेटवर्क कनेक्शन और सर्वर ऑनलाइन है या नहीं, इसकी जाँच करें।"
 
 #: src/api_client/errors.rs:143
-msgid "Retry the request after checking network connectivity and server health."
+msgid ""
+"Retry the request after checking network connectivity and server health."
 msgstr "नेटवर्क कनेक्टिविटी और सर्वर स्थिति की जाँच के बाद अनुरोध का पुनः प्रयास करें।"
 
 #: src/api_client/errors.rs:153
@@ -249,40 +273,64 @@ msgid "Mimick could not read a queued file"
 msgstr "Mimick कतारबद्ध फ़ाइल को पढ़ नहीं सका"
 
 #: src/api_client/upload.rs:308
-msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
-msgstr "जाँचें कि वॉच किया गया फ़ोल्डर अभी भी मौजूद है और अपलोड से पहले फ़ाइल को स्थानांतरित या हटाया नहीं गया था।"
+msgid ""
+"Check that the watched folder still exists and that the file was not moved "
+"or deleted before upload."
+msgstr ""
+"जाँचें कि वॉच किया गया फ़ोल्डर अभी भी मौजूद है और अपलोड से पहले फ़ाइल को स्थानांतरित या "
+"हटाया नहीं गया था।"
 
 #: src/api_client/upload.rs:310
-msgid "Verify folder permissions and make sure the file is still accessible to the app."
-msgstr "फ़ोल्डर अनुमतियों को सत्यापित करें और सुनिश्चित करें कि फ़ाइल अभी भी ऐप के लिए सुलभ है।"
+msgid ""
+"Verify folder permissions and make sure the file is still accessible to the "
+"app."
+msgstr ""
+"फ़ोल्डर अनुमतियों को सत्यापित करें और सुनिश्चित करें कि फ़ाइल अभी भी ऐप के लिए सुलभ है।"
 
 #: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick कतारबद्ध फ़ाइल को खोल नहीं सका"
 
 #: src/api_client/upload.rs:326
-msgid "The file may be locked, deleted, or outside the app's allowed folder access."
-msgstr "फ़ाइल लॉक हो सकती है, हटाई जा सकती है, या ऐप की अनुमत फ़ोल्डर पहुँच से बाहर हो सकती है।"
+msgid ""
+"The file may be locked, deleted, or outside the app's allowed folder access."
+msgstr ""
+"फ़ाइल लॉक हो सकती है, हटाई जा सकती है, या ऐप की अनुमत फ़ोल्डर पहुँच से बाहर हो सकती है।"
 
 #: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "कोई सक्रिय सर्वर कनेक्शन नहीं है"
 
 #: src/api_client/upload.rs:341
-msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
-msgstr "सेटिंग्स में सर्वर कनेक्शन का परीक्षण करें और पुष्टि करें कि कम से कम एक Immich URL सुलभ है।"
+msgid ""
+"Test the server connection in Settings and confirm at least one Immich URL "
+"is reachable."
+msgstr ""
+"सेटिंग्स में सर्वर कनेक्शन का परीक्षण करें और पुष्टि करें कि कम से कम एक Immich URL सुलभ है।"
 
 #: src/api_client/upload.rs:445
-msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
-msgstr "फ़ाइल का आकार घटाएँ, सर्वर की अपलोड सीमाएँ बढ़ाएँ, या अत्यधिक बड़ी फ़ाइलों को छोड़ने के लिए फ़ोल्डर नियम का उपयोग करें।"
+msgid ""
+"Reduce the file size, raise the server's upload limits, or use a folder rule "
+"to skip oversized files."
+msgstr ""
+"फ़ाइल का आकार घटाएँ, सर्वर की अपलोड सीमाएँ बढ़ाएँ, या अत्यधिक बड़ी फ़ाइलों को छोड़ने के "
+"लिए फ़ोल्डर नियम का उपयोग करें।"
 
 #: src/api_client/upload.rs:464
-msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
-msgstr "कुछ समय प्रतीक्षा करें और पुनः प्रयास करें। यदि ऐसा लगातार होता है, तो सर्वर लॉग और रिवर्स प्रॉक्सी की जाँच करें।"
+msgid ""
+"Wait a moment and retry. If it keeps happening, check the server logs and "
+"reverse proxy."
+msgstr ""
+"कुछ समय प्रतीक्षा करें और पुनः प्रयास करें। यदि ऐसा लगातार होता है, तो सर्वर लॉग और "
+"रिवर्स प्रॉक्सी की जाँच करें।"
 
 #: src/autostart.rs:50
-msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
-msgstr "पृष्ठभूमि (बैकग्राउंड) पहुँच का अनुरोध करने का कारण: Immich पर मीडिया को स्वचालित रूप से सिंक करने के लिए Mimick को पृष्ठभूमि में चलना चाहिए।"
+msgid ""
+"Reason for requesting background access: Mimick must run in the background "
+"to automatically sync media to Immich."
+msgstr ""
+"पृष्ठभूमि (बैकग्राउंड) पहुँच का अनुरोध करने का कारण: Immich पर मीडिया को स्वचालित रूप से "
+"सिंक करने के लिए Mimick को पृष्ठभूमि में चलना चाहिए।"
 
 #: src/autostart.rs:58
 #, rust-format
@@ -382,7 +430,8 @@ msgstr "सर्वर विवरण अनुपलब्ध"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' "
+"permissions.\n"
 "\n"
 "{err}"
 msgstr ""
@@ -397,7 +446,8 @@ msgstr "खाता"
 #: src/library/account.rs:68
 #, rust-format
 msgid "Couldn't load this. Your API key needs the “{permission}” permission."
-msgstr "इसे लोड नहीं किया जा सका। आपकी API कुंजी के लिए “{permission}” अनुमति आवश्यक है।"
+msgstr ""
+"इसे लोड नहीं किया जा सका। आपकी API कुंजी के लिए “{permission}” अनुमति आवश्यक है।"
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
@@ -417,7 +467,8 @@ msgstr "रद्द करें"
 
 #: src/library/account/avatar_crop.rs:130
 msgid "Picture to crop; drag or use the arrow keys to move it"
-msgstr "क्रॉप करने के लिए चित्र; इसे स्थानांतरित करने के लिए खींचें या तीर कुंजियों का उपयोग करें"
+msgstr ""
+"क्रॉप करने के लिए चित्र; इसे स्थानांतरित करने के लिए खींचें या तीर कुंजियों का उपयोग करें"
 
 #: src/library/account/avatar_crop.rs:407 src/library/bulk_date.rs:274
 msgid "Set"
@@ -436,8 +487,12 @@ msgid "Signed-in Devices"
 msgstr "साइन-इन किए गए डिवाइस"
 
 #: src/library/account/devices.rs:22
-msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
-msgstr "आपके खाते में साइन इन किए गए ब्राउज़र और ऐप। Mimick एक API कुंजी का उपयोग करता है, इसलिए यह सूचीबद्ध नहीं है।"
+msgid ""
+"Browsers and apps signed in to your account. Mimick uses an API key, so it "
+"isn't listed."
+msgstr ""
+"आपके खाते में साइन इन किए गए ब्राउज़र और ऐप। Mimick एक API कुंजी का उपयोग करता है, "
+"इसलिए यह सूचीबद्ध नहीं है।"
 
 #: src/library/account/devices.rs:28
 msgid "Devices"
@@ -600,8 +655,12 @@ msgid "Get a new secret for this key?"
 msgstr "इस कुंजी के लिए एक नया सीक्रेट प्राप्त करें?"
 
 #: src/library/account/keys.rs:269
-msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
-msgstr "Mimick नया सीक्रेट सहेज लेगा और काम करता रहेगा। इस कुंजी का उपयोग करने वाली कोई भी अन्य चीज़ तब तक काम करना बंद कर देगी जब तक आप उसे नया सीक्रेट नहीं देते।"
+msgid ""
+"Mimick saves the new secret and keeps working. Anything else using this key "
+"stops working until you give it the new secret."
+msgstr ""
+"Mimick नया सीक्रेट सहेज लेगा और काम करता रहेगा। इस कुंजी का उपयोग करने वाली कोई भी "
+"अन्य चीज़ तब तक काम करना बंद कर देगी जब तक आप उसे नया सीक्रेट नहीं देते।"
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -623,11 +682,13 @@ msgstr "अपना नया सीक्रेट कॉपी करें"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
+"it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
-"Mimick अब इसका उपयोग कर रहा है लेकिन इसे सहेज नहीं सका ({err})। इसे सेटिंग्स में पेस्ट करें ताकि यह सुरक्षित रहे:\n"
+"Mimick अब इसका उपयोग कर रहा है लेकिन इसे सहेज नहीं सका ({err})। इसे सेटिंग्स में पेस्ट करें "
+"ताकि यह सुरक्षित रहे:\n"
 "\n"
 "{secret}"
 
@@ -647,7 +708,9 @@ msgstr "यह कुंजी हटाएँ?"
 
 #: src/library/account/keys.rs:336
 msgid "Anything signing in with it stops working. This can't be undone."
-msgstr "इसके साथ साइन इन करने वाली कोई भी चीज़ काम करना बंद कर देगी। इसे पूर्ववत नहीं किया जा सकता।"
+msgstr ""
+"इसके साथ साइन इन करने वाली कोई भी चीज़ काम करना बंद कर देगी। इसे पूर्ववत नहीं किया जा "
+"सकता।"
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
@@ -846,7 +909,8 @@ msgstr "आपका खाता लोड नहीं किया जा स
 
 #: src/library/account/profile.rs:195
 msgid "To use one of your photos, choose Set as Profile Picture in its menu."
-msgstr "अपनी किसी फ़ोटो का उपयोग करने के लिए, उसके मेनू में 'प्रोफ़ाइल चित्र के रूप में सेट करें' चुनें।"
+msgstr ""
+"अपनी किसी फ़ोटो का उपयोग करने के लिए, उसके मेनू में 'प्रोफ़ाइल चित्र के रूप में सेट करें' चुनें।"
 
 #: src/library/account/profile.rs:206
 msgid "Images"
@@ -914,12 +978,18 @@ msgid "Not Your Photos"
 msgstr "आपकी फ़ोटो नहीं हैं"
 
 #: src/library/actions.rs:345
-msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
-msgstr "केवल स्वामी ही यह बदल सकता है कि फ़ोटो कहाँ ली गई थी, और चयनित फ़ोटो अन्य लोगों की हैं।"
+msgid ""
+"Only the owner can change where a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"केवल स्वामी ही यह बदल सकता है कि फ़ोटो कहाँ ली गई थी, और चयनित फ़ोटो अन्य लोगों की हैं।"
 
 #: src/library/actions.rs:368
-msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
-msgstr "केवल स्वामी ही यह बदल सकता है कि फ़ोटो कब ली गई थी, और चयनित फ़ोटो अन्य लोगों की हैं।"
+msgid ""
+"Only the owner can change when a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"केवल स्वामी ही यह बदल सकता है कि फ़ोटो कब ली गई थी, और चयनित फ़ोटो अन्य लोगों की हैं।"
 
 #: src/library/actions/trash.rs:60
 #, rust-format
@@ -1138,8 +1208,10 @@ msgstr "विलंबित"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-msgstr "सक्रिय {active} · प्रतीक्षारत {waiting} · विफल {failed} · विलंबित {delayed}"
+msgid ""
+"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr ""
+"सक्रिय {active} · प्रतीक्षारत {waiting} · विफल {failed} · विलंबित {delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
@@ -1428,8 +1500,10 @@ msgid "Leave “{album_name}”?"
 msgstr "“{album_name}” छोड़ें?"
 
 #: src/library/album_assets.rs:200
-msgid "You'll stop seeing its photos unless the owner shares it with you again."
-msgstr "जब तक स्वामी इसे आपके साथ फिर से साझा नहीं करता, तब तक आपको इसकी फ़ोटो नहीं दिखेंगी।"
+msgid ""
+"You'll stop seeing its photos unless the owner shares it with you again."
+msgstr ""
+"जब तक स्वामी इसे आपके साथ फिर से साझा नहीं करता, तब तक आपको इसकी फ़ोटो नहीं दिखेंगी।"
 
 #: src/library/album_assets.rs:201
 msgid "Leave"
@@ -1446,8 +1520,12 @@ msgstr "एल्बम छोड़ा नहीं जा सका"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
-msgstr "Mimick अभी भी अपलोड कर रहा है। अपलोड पूरा होने पर “{album_name}” हटाएँ, ताकि वे इसे फिर से न बनाएँ।"
+msgid ""
+"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
+"they don't create it again."
+msgstr ""
+"Mimick अभी भी अपलोड कर रहा है। अपलोड पूरा होने पर “{album_name}” हटाएँ, ताकि वे "
+"इसे फिर से न बनाएँ।"
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1458,8 +1536,12 @@ msgid "Close Settings First"
 msgstr "पहले सेटिंग्स बंद करें"
 
 #: src/library/album_delete.rs:36
-msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
-msgstr "इस एल्बम को हटाने से आपके वॉच फ़ोल्डर बदल जाते हैं, और खुली हुई सेटिंग्स विंडो को सहेजने से वह पूर्ववत हो जाएगा। सेटिंग्स बंद करें, फिर एल्बम हटाएँ।"
+msgid ""
+"Deleting this album changes your watch folders, and saving the open Settings "
+"window would undo that. Close Settings, then delete the album."
+msgstr ""
+"इस एल्बम को हटाने से आपके वॉच फ़ोल्डर बदल जाते हैं, और खुली हुई सेटिंग्स विंडो को सहेजने से वह "
+"पूर्ववत हो जाएगा। सेटिंग्स बंद करें, फिर एल्बम हटाएँ।"
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1473,7 +1555,8 @@ msgstr "यह उस व्यक्ति के लिए भी हटा �
 #, rust-format
 msgid "It's also removed for the {n} person it's shared with."
 msgid_plural "It's also removed for the {n} people it's shared with."
-msgstr[0] "यह उस {n} व्यक्ति के लिए भी हटा दिया जाएगा जिसके साथ इसे साझा किया गया है।"
+msgstr[0] ""
+"यह उस {n} व्यक्ति के लिए भी हटा दिया जाएगा जिसके साथ इसे साझा किया गया है।"
 msgstr[1] "यह उन {n} लोगों के लिए भी हटा दिया जाएगा जिनके साथ इसे साझा किया गया है।"
 
 #: src/library/album_delete.rs:61
@@ -1502,8 +1585,12 @@ msgid "Stop watching these folders"
 msgstr "इन फ़ोल्डरों पर नज़र रखना बंद करें"
 
 #: src/library/album_delete.rs:169
-msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
-msgstr "ताकि एल्बम वापस न आए, इन फ़ोल्डरों की फ़ोटो फ़ोल्डर के नाम वाले एल्बम के बजाय आपकी लाइब्रेरी में जाएँगी:"
+msgid ""
+"So the album doesn't come back, photos in these folders go to your library "
+"instead of an album named after the folder:"
+msgstr ""
+"ताकि एल्बम वापस न आए, इन फ़ोल्डरों की फ़ोटो फ़ोल्डर के नाम वाले एल्बम के बजाय आपकी "
+"लाइब्रेरी में जाएँगी:"
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1580,11 +1667,11 @@ msgstr "RAW+JPEG जोड़े स्टैक करें…"
 msgid "Delete Album…"
 msgstr "एल्बम हटाएँ…"
 
-#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:195
+#: src/library/album_edit.rs:93 src/library/albums_view/list.rs:162
 msgid "Unpin Album"
 msgstr "एल्बम अनपिन करें"
 
-#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:196
+#: src/library/album_edit.rs:95 src/library/albums_view/list.rs:163
 #: src/library/albums_view/menu.rs:27 src/library/albums_view/menu.rs:44
 msgid "Pin Album"
 msgstr "एल्बम पिन करें"
@@ -1678,10 +1765,13 @@ msgstr[1] "{n} स्थानीय आइटम ट्रैश में भ�
 
 #: src/library/album_link.rs:372
 #, rust-format
-msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgid ""
+"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural ""
+"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
 msgstr[0] "पहले से सिंक में है। ({n} रिमोट आइटम का मिलान नहीं किया जा सका — गुम चेकसम।)"
-msgstr[1] "पहले से सिंक में है। ({n} रिमोट आइटमों का मिलान नहीं किया जा सका — गुम चेकसम।)"
+msgstr[1] ""
+"पहले से सिंक में है। ({n} रिमोट आइटमों का मिलान नहीं किया जा सका — गुम चेकसम।)"
 
 #: src/library/album_link.rs:379
 msgid "Already in sync."
@@ -1892,44 +1982,28 @@ msgstr "नए एल्बम के लिए एक नाम चुनें
 msgid "Could not load albums: {err}"
 msgstr "एल्बम लोड नहीं किए जा सके: {err}"
 
-#: src/library/albums_view.rs:400
+#: src/library/albums_view.rs:429
 msgid "Shared by you"
 msgstr "आपके द्वारा साझा किए गए"
 
-#: src/library/albums_view.rs:402
+#: src/library/albums_view.rs:431
 msgid "Your albums"
 msgstr "आपके एल्बम"
 
-#: src/library/albums_view.rs:405
+#: src/library/albums_view.rs:434
 msgid "Recent"
 msgstr "हालिया"
 
-#: src/library/albums_view.rs:407 src/library/albums_view/list.rs:166
+#: src/library/albums_view.rs:436 src/library/albums_view/list.rs:133
 msgid "Shared with you"
 msgstr "आपके साथ साझा किए गए"
 
-#: src/library/albums_view.rs:439 src/settings_window/library.rs:310
+#: src/library/albums_view.rs:468 src/settings_window/library.rs:310
 #, rust-format
 msgid "{n} album"
 msgid_plural "{n} albums"
 msgstr[0] "{n} एल्बम"
 msgstr[1] "{n} एल्बम"
-
-#: src/library/albums_view.rs:473
-msgid "Couldn't Tell Which Albums Are Yours"
-msgstr "पता नहीं चल सका कि कौन से एल्बम आपके हैं"
-
-#: src/library/albums_view.rs:474
-msgid "Your API key needs the 'user.read' permission."
-msgstr "आपकी API कुंजी के लिए 'user.read' अनुमति आवश्यक है।"
-
-#: src/library/albums_view.rs:478
-msgid "No Shared Albums"
-msgstr "कोई साझा एल्बम नहीं"
-
-#: src/library/albums_view.rs:479
-msgid "Share one of your albums, or ask someone to share one with you."
-msgstr "अपने किसी एल्बम को साझा करें, या किसी से आपके साथ साझा करने के लिए कहें।"
 
 #: src/library/albums_view/controls.rs:71
 msgid "Reverse sort order"
@@ -1940,8 +2014,8 @@ msgid "Group by year"
 msgstr "वर्ष के अनुसार समूहित करें"
 
 #: src/library/albums_view/controls.rs:74
-#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:134
-#: src/library/places_view.rs:190
+#: src/library/albums_view/controls.rs:152 src/library/places_view.rs:135
+#: src/library/places_view.rs:191
 msgid "List view"
 msgstr "सूची दृश्य"
 
@@ -1953,29 +2027,53 @@ msgstr "सभी खोलें"
 msgid "Collapse all"
 msgstr "सभी समेटें"
 
-#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:188
+#: src/library/albums_view/controls.rs:150 src/library/places_view.rs:189
 msgid "Grid view"
 msgstr "ग्रिड दृश्य"
 
-#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:155
+#: src/library/albums_view/controls.rs:200 src/library/albums_view/list.rs:122
 msgid "Owned"
 msgstr "मेरे"
 
-#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:153
+#: src/library/albums_view/controls.rs:204 src/library/albums_view/list.rs:120
 msgid "Shared"
 msgstr "साझा"
 
-#: src/library/albums_view/list.rs:132 src/library/albums_view/tile.rs:62
+#: src/library/albums_view/list.rs:99 src/library/albums_view/tile.rs:62
 msgid "Pinned"
 msgstr "पिन किया गया"
 
-#: src/library/albums_view/list.rs:139 src/library/albums_view/tile.rs:96
+#: src/library/albums_view/list.rs:106 src/library/albums_view/tile.rs:96
 #: src/library/download.rs:197 src/library/header_format.rs:34
 #, rust-format
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} आइटम"
 msgstr[1] "{n} आइटम"
+
+#: src/library/albums_view/list.rs:229
+msgid "No Offline Albums"
+msgstr "कोई ऑफ़लाइन एल्बम नहीं"
+
+#: src/library/albums_view/list.rs:230
+msgid "Mark albums as Available Offline while connected to view them here."
+msgstr "एल्बम को यहाँ देखने के लिए कनेक्ट रहते हुए उन्हें 'ऑफ़लाइन उपलब्ध' के रूप में चिह्नित करें।"
+
+#: src/library/albums_view/list.rs:234
+msgid "Couldn't Tell Which Albums Are Yours"
+msgstr "पता नहीं चल सका कि कौन से एल्बम आपके हैं"
+
+#: src/library/albums_view/list.rs:235
+msgid "Your API key needs the 'user.read' permission."
+msgstr "आपकी API कुंजी के लिए 'user.read' अनुमति आवश्यक है।"
+
+#: src/library/albums_view/list.rs:239
+msgid "No Shared Albums"
+msgstr "कोई साझा एल्बम नहीं"
+
+#: src/library/albums_view/list.rs:240
+msgid "Share one of your albums, or ask someone to share one with you."
+msgstr "अपने किसी एल्बम को साझा करें, या किसी से आपके साथ साझा करने के लिए कहें।"
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
@@ -2011,7 +2109,8 @@ msgstr "ऑफ़लाइन प्रति हटाएँ"
 #: src/library/albums_view/stats.rs:40
 #, rust-format
 msgid "{owned} owned · {shared} shared · {not_shared} not shared"
-msgstr "{owned} स्वामित्व वाले · {shared} साझा किए गए · {not_shared} साझा नहीं किए गए"
+msgstr ""
+"{owned} स्वामित्व वाले · {shared} साझा किए गए · {not_shared} साझा नहीं किए गए"
 
 #: src/library/archive.rs:24
 msgid "Unarchive"
@@ -2442,8 +2541,12 @@ msgstr[1] "{n} फ़ोटो कॉपी की गईं"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
-msgstr "यहाँ किसी एल्बम में पेस्ट करने पर सभी {count} जुड़ जाती हैं। केवल {local} इस कंप्यूटर पर हैं, इसलिए Files जैसे अन्य ऐप उन्हें ही पेस्ट करते हैं; बाकियों के लिए डाउनलोड का उपयोग करें।"
+msgid ""
+"Pasting into an album here adds all {count}. Only {local} are on this "
+"computer, so other apps such as Files paste those; use Download for the rest."
+msgstr ""
+"यहाँ किसी एल्बम में पेस्ट करने पर सभी {count} जुड़ जाती हैं। केवल {local} इस कंप्यूटर पर हैं, "
+"इसलिए Files जैसे अन्य ऐप उन्हें ही पेस्ट करते हैं; बाकियों के लिए डाउनलोड का उपयोग करें।"
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2547,8 +2650,13 @@ msgid "Missing API Permissions"
 msgstr "अनुपलब्ध API अनुमतियाँ"
 
 #: src/library/content_state.rs:372
-msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
-msgstr "आपकी API कुंजी में लाइब्रेरी दृश्य के लिए आवश्यक अनुमतियों की कमी है। कृपया सुनिश्चित करें कि कुंजी में 'asset.read', 'asset.view', 'asset.download', और 'person.read' सक्षम हैं।"
+msgid ""
+"Your API key is missing permissions required for the Library view. Please "
+"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
+"'person.read' enabled."
+msgstr ""
+"आपकी API कुंजी में लाइब्रेरी दृश्य के लिए आवश्यक अनुमतियों की कमी है। कृपया सुनिश्चित करें कि "
+"कुंजी में 'asset.read', 'asset.view', 'asset.download', और 'person.read' सक्षम हैं।"
 
 #: src/library/context_menu.rs:152
 msgid "Copy Image"
@@ -2841,8 +2949,12 @@ msgid "No Duplicates"
 msgstr "कोई डुप्लिकेट नहीं"
 
 #: src/library/duplicates_view.rs:99
-msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
-msgstr "Immich को कोई डुप्लिकेट फ़ोटो नहीं मिली है। यह तब इनकी खोज करता है जब इसका डुप्लिकेट पहचान कार्य चलता है।"
+msgid ""
+"Immich hasn't found any duplicate photos. It looks for them when its "
+"duplicate detection job runs."
+msgstr ""
+"Immich को कोई डुप्लिकेट फ़ोटो नहीं मिली है। यह तब इनकी खोज करता है जब इसका डुप्लिकेट "
+"पहचान कार्य चलता है।"
 
 #: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
@@ -3054,7 +3166,8 @@ msgid "Export Options"
 msgstr "निर्यात विकल्प"
 
 #: src/library/export_dialog.rs:94
-msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
+msgid ""
+"GPS location, camera info, and EXIF metadata are stripped automatically."
 msgstr "GPS स्थान, कैमरा जानकारी और EXIF मेटाडेटा स्वचालित रूप से हटा दिए जाते हैं।"
 
 #: src/library/export_dialog.rs:97
@@ -3466,7 +3579,9 @@ msgstr "तीव्रता"
 
 #: src/library/lightbox/edit/pages.rs:125
 msgid "Drag over what to hide. Tap a box to move, resize, or change it."
-msgstr "जिसे छिपाना है उस पर खींचें (ड्रैग करें)। किसी बॉक्स को स्थानांतरित करने, आकार बदलने या बदलने के लिए उस पर टैप करें।"
+msgstr ""
+"जिसे छिपाना है उस पर खींचें (ड्रैग करें)। किसी बॉक्स को स्थानांतरित करने, आकार बदलने या "
+"बदलने के लिए उस पर टैप करें।"
 
 #: src/library/lightbox/edit/pages.rs:135
 msgid "Hide Faces"
@@ -3522,8 +3637,12 @@ msgid "Keep Original Details"
 msgstr "मूल विवरण बनाए रखें"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
-msgstr "सहेजी गई प्रतिलिपि में मूल के कैमरा विवरण, तिथि, स्थान, शीर्षक, रेटिंग और एल्बम सुरक्षित रहते हैं। बंद होने पर, प्रतिलिपि अपने आप में एक नई फ़ोटो होती है।"
+msgid ""
+"A saved copy keeps the original's camera details, date, place, caption, "
+"rating, and albums. Off, the copy is a new photo of its own."
+msgstr ""
+"सहेजी गई प्रतिलिपि में मूल के कैमरा विवरण, तिथि, स्थान, शीर्षक, रेटिंग और एल्बम सुरक्षित "
+"रहते हैं। बंद होने पर, प्रतिलिपि अपने आप में एक नई फ़ोटो होती है।"
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -4112,7 +4231,8 @@ msgstr "स्थान सेवा ने एक अमान्य स्थ�
 
 #: src/library/map/locate.rs:63
 #, rust-format
-msgid "Location services are unavailable ({err}). Check that they are turned on."
+msgid ""
+"Location services are unavailable ({err}). Check that they are turned on."
 msgstr "स्थान सेवाएँ अनुपलब्ध हैं ({err})। जाँचें कि वे चालू हैं।"
 
 #: src/library/map/location_dialog.rs:130
@@ -4358,7 +4478,7 @@ msgid "HTTP 403"
 msgstr "HTTP 403"
 
 #: src/library/masonry/canvas/interaction.rs:292
-#: src/library/staging_view/model_helpers.rs:120
+#: src/library/staging_view/model_helpers.rs:117
 #, rust-format
 msgid "{n} file"
 msgid_plural "{n} files"
@@ -4366,8 +4486,12 @@ msgstr[0] "{n} फ़ाइल"
 msgstr[1] "{n} फ़ाइलें"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
-msgstr "थंबनेल देखने के लिए आवश्यक अनुमतियाँ आपकी API कुंजी में मौजूद नहीं हैं। कृपया सुनिश्चित करें कि कुंजी में 'asset.view' सक्षम है।"
+msgid ""
+"Your API key is missing permissions required to view thumbnails. Please "
+"ensure the key has 'asset.view' enabled."
+msgstr ""
+"थंबनेल देखने के लिए आवश्यक अनुमतियाँ आपकी API कुंजी में मौजूद नहीं हैं। कृपया सुनिश्चित करें कि "
+"कुंजी में 'asset.view' सक्षम है।"
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4487,79 +4611,80 @@ msgstr "सर्वर प्रबंधन"
 msgid "Offline — showing cached library"
 msgstr "ऑफ़लाइन — कैश की गई लाइब्रेरी दिखाई जा रही है"
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:154
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "पुनः प्रयास करें"
 
-#: src/library/offline_ui.rs:85
+#: src/library/offline_ui.rs:86
 msgid "Still unable to reach the Immich server"
 msgstr "अभी भी Immich सर्वर तक नहीं पहुँचा जा सका"
 
-#: src/library/offline_ui.rs:143
+#: src/library/offline_ui.rs:156
 msgid "Offline Mode — showing cached library"
 msgstr "ऑफ़लाइन मोड — कैश की गई लाइब्रेरी दिखाई जा रही है"
 
-#: src/library/offline_ui.rs:145
+#: src/library/offline_ui.rs:158
 msgid "Offline Mode — disk caching is off"
 msgstr "ऑफ़लाइन मोड — डिस्क कैशिंग बंद है"
 
-#: src/library/offline_ui.rs:147
+#: src/library/offline_ui.rs:160
 msgid "Go Online"
 msgstr "ऑनलाइन जाएँ"
 
-#: src/library/offline_ui.rs:150
+#: src/library/offline_ui.rs:163
 msgid "Server unreachable — showing cached library"
 msgstr "सर्वर पहुँच से बाहर — कैश की गई लाइब्रेरी दिखाई जा रही है"
 
-#: src/library/offline_ui.rs:152
+#: src/library/offline_ui.rs:165
 msgid "Server unreachable — disk caching is off"
 msgstr "सर्वर पहुँच से बाहर — डिस्क कैशिंग बंद है"
 
-#: src/library/offline_ui.rs:202
+#: src/library/offline_ui.rs:215
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr "'{name}' की ऑफ़लाइन प्रति हटा दी गई"
 
-#: src/library/offline_ui.rs:209 src/library/offline_ui.rs:278
+#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
 msgstr "एल्बम को ऑफ़लाइन सहेजने के लिए सेटिंग्स में 'डिस्क पर फ़ाइलें कैश करें' सक्षम करें"
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:228
 msgid "Connect to the server to make this album available offline"
 msgstr "इस एल्बम को ऑफ़लाइन उपलब्ध कराने के लिए सर्वर से कनेक्ट करें"
 
-#: src/library/offline_ui.rs:222
+#: src/library/offline_ui.rs:235
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "ऑफ़लाइन उपयोग के लिए '{name}' डाउनलोड हो रहा है…"
 
-#: src/library/offline_ui.rs:237
+#: src/library/offline_ui.rs:250
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "ऑफ़लाइन के लिए डाउनलोड हो रहा है ({done}/{total})…"
 
-#: src/library/offline_ui.rs:240
+#: src/library/offline_ui.rs:253
 msgid "Downloading for offline use…"
 msgstr "ऑफ़लाइन उपयोग के लिए डाउनलोड हो रहा है…"
 
-#: src/library/offline_ui.rs:241
+#: src/library/offline_ui.rs:254
 msgid "Available offline"
 msgstr "ऑफ़लाइन उपलब्ध"
 
-#: src/library/offline_ui.rs:242
+#: src/library/offline_ui.rs:255
 msgid "Offline sync incomplete"
 msgstr "ऑफ़लाइन सिंक अधूरा है"
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:263
 msgid "Unavailable Offline"
 msgstr "ऑफ़लाइन अनुपलब्ध"
 
-#: src/library/offline_ui.rs:252
-msgid "Connect to the Immich server or turn off Offline Mode to view this page."
+#: src/library/offline_ui.rs:265
+msgid ""
+"Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr "यह पृष्ठ देखने के लिए Immich सर्वर से कनेक्ट करें या ऑफ़लाइन मोड बंद करें।"
 
-#: src/library/offline_ui.rs:262 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4673,7 +4798,7 @@ msgstr "कोई लोग नहीं"
 msgid "People appear here once Immich has recognized faces in your photos."
 msgstr "जब Immich आपकी फ़ोटो में चेहरों को पहचान लेगा, तो लोग यहाँ दिखाई देंगे।"
 
-#: src/library/people_view.rs:220 src/library/places_view.rs:285
+#: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
 msgstr "कोई मेल नहीं मिला"
 
@@ -4753,8 +4878,12 @@ msgstr "मिलाएँ"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
-msgstr "उन लोगों को चुनें जो वास्तव में {name} हैं। उनके चेहरे {name} में चले जाएँगे और उन्हें हटा दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।"
+msgid ""
+"Pick the people who are really {name}. Their faces move to {name} and "
+"they're removed. This can't be undone."
+msgstr ""
+"उन लोगों को चुनें जो वास्तव में {name} हैं। उनके चेहरे {name} में चले जाएँगे और उन्हें हटा दिया "
+"जाएगा। इसे पूर्ववत नहीं किया जा सकता।"
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -4884,42 +5013,42 @@ msgstr "नोइर"
 msgid "Sepia"
 msgstr "सीपिया"
 
-#: src/library/places_view.rs:123
+#: src/library/places_view.rs:124
 msgid "Filter places"
 msgstr "स्थान फ़िल्टर करें"
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "A – Z"
 msgstr "A – Z"
 
-#: src/library/places_view.rs:127
+#: src/library/places_view.rs:128
 msgid "Z – A"
 msgstr "Z – A"
 
-#: src/library/places_view.rs:130
+#: src/library/places_view.rs:131
 msgid "Sort places"
 msgstr "स्थान क्रमबद्ध करें"
 
-#: src/library/places_view.rs:221
+#: src/library/places_view.rs:222
 msgid "Could Not Load Places"
 msgstr "स्थान लोड नहीं हो सके"
 
-#: src/library/places_view.rs:239
+#: src/library/places_view.rs:240
 #, rust-format
 msgid "{n} place"
 msgid_plural "{n} places"
 msgstr[0] "{n} स्थान"
 msgstr[1] "{n} स्थान"
 
-#: src/library/places_view.rs:280
+#: src/library/places_view.rs:281
 msgid "No Places"
 msgstr "कोई स्थान नहीं"
 
-#: src/library/places_view.rs:281
+#: src/library/places_view.rs:282
 msgid "Photos with location data appear here grouped by city."
 msgstr "स्थान डेटा वाली फ़ोटो यहाँ शहर के अनुसार समूहित होकर दिखती हैं।"
 
-#: src/library/places_view.rs:286
+#: src/library/places_view.rs:287
 msgid "No places match your filter."
 msgstr "आपके फ़िल्टर से कोई स्थान मेल नहीं खाता।"
 
@@ -5221,8 +5350,12 @@ msgid "Server-wide statistics require administrator access."
 msgstr "सर्वर-व्यापी आँकड़ों के लिए व्यवस्थापक पहुँच आवश्यक है।"
 
 #: src/library/server_stats_dialog.rs:163
-msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr "आँकड़े देखने के लिए आपकी API कुंजी में 'server.about', 'server.versionCheck', 'server.statistics', और 'asset.statistics' अनुमतियाँ शामिल होनी चाहिए।"
+msgid ""
+"Your API key must include the 'server.about', 'server.versionCheck', "
+"'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr ""
+"आँकड़े देखने के लिए आपकी API कुंजी में 'server.about', 'server.versionCheck', "
+"'server.statistics', और 'asset.statistics' अनुमतियाँ शामिल होनी चाहिए।"
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5333,8 +5466,12 @@ msgid "Photos in Link"
 msgstr "लिंक में मौजूद फ़ोटो"
 
 #: src/library/shared_link_photos.rs:77
-msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
-msgstr "फ़ोटो निकालने के लिए उन पर टैप करें। कुछ जोड़ने के लिए, उन्हें अपनी लाइब्रेरी में चुनें और 'शेयर लिंक में जोड़ें' चुनें।"
+msgid ""
+"Tap photos to take them out. To add some, select them in your library and "
+"choose Add to Share Link."
+msgstr ""
+"फ़ोटो निकालने के लिए उन पर टैप करें। कुछ जोड़ने के लिए, उन्हें अपनी लाइब्रेरी में चुनें और 'शेयर "
+"लिंक में जोड़ें' चुनें।"
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5375,8 +5512,12 @@ msgid "No Links to Add To"
 msgstr "जोड़ने के लिए कोई लिंक नहीं है"
 
 #: src/library/shared_link_photos.rs:320
-msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
-msgstr "एल्बम के लिंक हमेशा पूरा एल्बम दिखाते हैं। पहले 'शेयर लिंक बनाएँ' से कुछ फ़ोटो के लिए लिंक बनाएँ।"
+msgid ""
+"Albums' links always show the whole album. Make a link for some photos with "
+"Create Share Link first."
+msgstr ""
+"एल्बम के लिंक हमेशा पूरा एल्बम दिखाते हैं। पहले 'शेयर लिंक बनाएँ' से कुछ फ़ोटो के लिए लिंक "
+"बनाएँ।"
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5428,7 +5569,9 @@ msgid "No Shared Links"
 msgstr "कोई साझा लिंक नहीं"
 
 #: src/library/shared_links_view.rs:47
-msgid "Create one from an album's or a photo's right-click menu, or from a selection."
+msgid ""
+"Create one from an album's or a photo's right-click menu, or from a "
+"selection."
 msgstr "एल्बम या फ़ोटो के राइट-क्लिक मेन्यू से, या किसी चयन से एक बनाएँ।"
 
 #: src/library/shared_links_view.rs:112
@@ -5457,7 +5600,8 @@ msgstr "यह लिंक हटाएँ?"
 
 #: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
-msgstr "इसका उपयोग करने वाला कोई भी व्यक्ति पहुँच खो देगा। इसे पूर्ववत नहीं किया जा सकता।"
+msgstr ""
+"इसका उपयोग करने वाला कोई भी व्यक्ति पहुँच खो देगा। इसे पूर्ववत नहीं किया जा सकता।"
 
 #: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
@@ -5477,7 +5621,7 @@ msgid "Never expires"
 msgstr "कभी समाप्त नहीं होता"
 
 #: src/library/shared_links_view.rs:435 src/library/staging_view/layout.rs:276
-#: src/library/staging_view/model_helpers.rs:159
+#: src/library/staging_view/model_helpers.rs:156
 #: src/library/window_layout.rs:422
 msgid "Upload"
 msgstr "अपलोड"
@@ -5507,8 +5651,12 @@ msgid "Sharing With You"
 msgstr "आपके साथ साझा कर रहे हैं"
 
 #: src/library/sharing_view.rs:45
-msgid "People who added you as a partner. Switch one on to see their photos in Photos."
-msgstr "वे लोग जिन्होंने आपको पार्टनर के रूप में जोड़ा है। 'फ़ोटो' में उनकी फ़ोटो देखने के लिए एक चालू करें।"
+msgid ""
+"People who added you as a partner. Switch one on to see their photos in "
+"Photos."
+msgstr ""
+"वे लोग जिन्होंने आपको पार्टनर के रूप में जोड़ा है। 'फ़ोटो' में उनकी फ़ोटो देखने के लिए एक चालू "
+"करें।"
 
 #: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
@@ -5557,7 +5705,8 @@ msgstr "लोग लोड हो रहे हैं…"
 
 #: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
-msgstr "कोई अन्य लोग नहीं मिले। लोगों को सूचीबद्ध करने के लिए 'user.read' अनुमति आवश्यक है।"
+msgstr ""
+"कोई अन्य लोग नहीं मिले। लोगों को सूचीबद्ध करने के लिए 'user.read' अनुमति आवश्यक है।"
 
 #: src/library/sharing_view.rs:379
 msgid "Add Partner"
@@ -5569,8 +5718,11 @@ msgid "Share your library with {name}?"
 msgstr "{name} के साथ अपनी लाइब्रेरी साझा करें?"
 
 #: src/library/sharing_view.rs:403
-msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
-msgstr "वे आपकी सभी फ़ोटो और वीडियो देख सकेंगे। आप किसी भी समय साझा करना बंद कर सकते हैं।"
+msgid ""
+"They'll be able to see all your photos and videos. You can stop sharing at "
+"any time."
+msgstr ""
+"वे आपकी सभी फ़ोटो और वीडियो देख सकेंगे। आप किसी भी समय साझा करना बंद कर सकते हैं।"
 
 #: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
@@ -5793,8 +5945,10 @@ msgid "Select a whole day"
 msgstr "पूरा दिन चुनें"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid "The focused photo's day or month; or tap its date heading while selecting"
-msgstr "फ़ोकस की गई फ़ोटो का दिन या महीना; या चयन करते समय उसके दिनांक शीर्षक पर टैप करें"
+msgid ""
+"The focused photo's day or month; or tap its date heading while selecting"
+msgstr ""
+"फ़ोकस की गई फ़ोटो का दिन या महीना; या चयन करते समय उसके दिनांक शीर्षक पर टैप करें"
 
 #: src/library/shortcuts_dialog.rs:106
 msgid "Copy selection"
@@ -6300,12 +6454,13 @@ msgstr "एल्बम में अपलोड करें"
 msgid "Upload to library"
 msgstr "लाइब्रेरी में अपलोड करें"
 
-#: src/library/source_loading.rs:244
+#: src/library/source_loading.rs:233
 msgid "Search is unavailable while offline."
 msgstr "ऑफ़लाइन रहते समय खोज उपलब्ध नहीं है।"
 
-#: src/library/source_loading.rs:270
-msgid "Not available offline. Open while online or make album available offline."
+#: src/library/source_loading.rs:259
+msgid ""
+"Not available offline. Open while online or make album available offline."
 msgstr "ऑफ़लाइन उपलब्ध नहीं है। ऑनलाइन रहते हुए खोलें या एल्बम को ऑफ़लाइन उपलब्ध कराएँ।"
 
 #: src/library/source_loading/pages.rs:95
@@ -6401,7 +6556,8 @@ msgstr "अपलोड कतारबद्ध"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
+msgid_plural ""
+"{n} files queued for upload. Progress is visible in the queue inspector."
 msgstr[0] "{n} फ़ाइल अपलोड के लिए कतारबद्ध। प्रगति कतार निरीक्षक में दिखाई दे रही है।"
 msgstr[1] "{n} फ़ाइलें अपलोड के लिए कतारबद्ध। प्रगति कतार निरीक्षक में दिखाई दे रही है।"
 
@@ -6479,73 +6635,89 @@ msgstr "तैयार अपलोड को किसी विशिष्�
 msgid "Clear upload location"
 msgstr "अपलोड स्थान साफ़ करें"
 
-#: src/library/staging_view/model_helpers.rs:116
+#: src/library/staging_view/model_helpers.rs:113
 msgid "No files staged"
 msgstr "कोई फ़ाइल तैयार नहीं"
 
-#: src/library/staging_view/model_helpers.rs:125
+#: src/library/staging_view/model_helpers.rs:122
 #, rust-format
 msgid "{selected} of {n} selected"
 msgstr "{n} में से {selected} चयनित"
 
-#: src/library/staging_view/model_helpers.rs:142
+#: src/library/staging_view/model_helpers.rs:139
 msgid "Queuing…"
 msgstr "कतार में जोड़ा जा रहा है…"
 
-#: src/library/staging_view/model_helpers.rs:147
+#: src/library/staging_view/model_helpers.rs:144
 #, rust-format
 msgid "Upload {n} Selected"
 msgid_plural "Upload {n} Selected"
 msgstr[0] "{n} चयनित अपलोड करें"
 msgstr[1] "{n} चयनित अपलोड करें"
 
-#: src/library/staging_view/model_helpers.rs:155
+#: src/library/staging_view/model_helpers.rs:152
 #, rust-format
 msgid "Upload {n} File"
 msgid_plural "Upload {n} Files"
 msgstr[0] "{n} फ़ाइल अपलोड करें"
 msgstr[1] "{n} फ़ाइलें अपलोड करें"
 
-#: src/library/staging_view/model_helpers.rs:180
+#: src/library/staging_view/model_helpers.rs:177
 #, rust-format
-msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgstr[0] "“{album}” में अपलोड के लिए {n} फ़ाइल कतारबद्ध की गई। प्रगति कतार निरीक्षक में दिखाई देती है।"
-msgstr[1] "“{album}” में अपलोड के लिए {n} फ़ाइलें कतारबद्ध की गईं। प्रगति कतार निरीक्षक में दिखाई देती है।"
+msgid ""
+"{n} file queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgstr[0] ""
+"“{album}” में अपलोड के लिए {n} फ़ाइल कतारबद्ध की गई। प्रगति कतार निरीक्षक में दिखाई "
+"देती है।"
+msgstr[1] ""
+"“{album}” में अपलोड के लिए {n} फ़ाइलें कतारबद्ध की गईं। प्रगति कतार निरीक्षक में दिखाई "
+"देती है।"
 
-#: src/library/staging_view/model_helpers.rs:188
+#: src/library/staging_view/model_helpers.rs:185
 #, rust-format
-msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
-msgstr[0] "आपकी लाइब्रेरी में अपलोड के लिए {n} फ़ाइल कतारबद्ध की गई। प्रगति कतार निरीक्षक में दिखाई देती है।"
-msgstr[1] "आपकी लाइब्रेरी में अपलोड के लिए {n} फ़ाइलें कतारबद्ध की गईं। प्रगति कतार निरीक्षक में दिखाई देती है।"
+msgid ""
+"{n} file queued for upload to your library. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to your library. Progress is visible in the "
+"queue inspector."
+msgstr[0] ""
+"आपकी लाइब्रेरी में अपलोड के लिए {n} फ़ाइल कतारबद्ध की गई। प्रगति कतार निरीक्षक में "
+"दिखाई देती है।"
+msgstr[1] ""
+"आपकी लाइब्रेरी में अपलोड के लिए {n} फ़ाइलें कतारबद्ध की गईं। प्रगति कतार निरीक्षक में "
+"दिखाई देती है।"
 
-#: src/library/staging_view/model_helpers.rs:198
+#: src/library/staging_view/model_helpers.rs:195
 #, rust-format
 msgid "{skipped} file skipped."
 msgid_plural "{skipped} files skipped."
 msgstr[0] "{skipped} फ़ाइल छोड़ी गई।"
 msgstr[1] "{skipped} फ़ाइलें छोड़ी गईं।"
 
-#: src/library/staging_view/model_helpers.rs:212
+#: src/library/staging_view/model_helpers.rs:209
 msgid "Could not queue selected files for upload"
 msgstr "चयनित फ़ाइलों को अपलोड के लिए कतार में नहीं जोड़ा जा सका"
 
-#: src/library/staging_view/model_helpers.rs:217
+#: src/library/staging_view/model_helpers.rs:214
 #, rust-format
 msgid "Queued {n} file for “{album}”"
 msgid_plural "Queued {n} files for “{album}”"
 msgstr[0] "“{album}” के लिए {n} फ़ाइल कतारबद्ध"
 msgstr[1] "“{album}” के लिए {n} फ़ाइलें कतारबद्ध"
 
-#: src/library/staging_view/model_helpers.rs:225
+#: src/library/staging_view/model_helpers.rs:222
 #, rust-format
 msgid "Queued {n} file for upload"
 msgid_plural "Queued {n} files for upload"
 msgstr[0] "अपलोड के लिए {n} फ़ाइल कतारबद्ध"
 msgstr[1] "अपलोड के लिए {n} फ़ाइलें कतारबद्ध"
 
-#: src/library/staging_view/model_helpers.rs:233
+#: src/library/staging_view/model_helpers.rs:230
 #, rust-format
 msgid "Queued {n} file ({skipped} skipped)"
 msgid_plural "Queued {n} files ({skipped} skipped)"
@@ -6602,7 +6774,8 @@ msgid "No Tags"
 msgstr "कोई टैग नहीं"
 
 #: src/library/tags_view.rs:122
-msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgid ""
+"Create a tag with New Tag, or tag photos from the lightbox details pane."
 msgstr "नया टैग से एक टैग बनाएँ, या लाइटबॉक्स विवरण फलक से तस्वीरों पर टैग लगाएँ।"
 
 #: src/library/tags_view.rs:125
@@ -6785,8 +6958,12 @@ msgid "No cached photos for this month"
 msgstr "इस महीने के लिए कोई कैश फ़ोटो नहीं"
 
 #: src/library/trash_view.rs:36
-msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
-msgstr "Immich अपनी प्रतिधारण अवधि (डिफ़ॉल्ट रूप से 30 दिन) के बाद ट्रैश किए गए आइटमों को स्थायी रूप से हटा देता है।"
+msgid ""
+"Immich permanently deletes trashed items after its retention period (30 days "
+"by default)."
+msgstr ""
+"Immich अपनी प्रतिधारण अवधि (डिफ़ॉल्ट रूप से 30 दिन) के बाद ट्रैश किए गए आइटमों को "
+"स्थायी रूप से हटा देता है।"
 
 #: src/library/trash_view.rs:67
 msgid "Restore All"
@@ -6825,8 +7002,10 @@ msgid "Empty the trash?"
 msgstr "ट्रैश खाली करें?"
 
 #: src/library/trash_view.rs:238
-msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
-msgstr "Immich ट्रैश में मौजूद सभी चीज़ें स्थायी रूप से हटा दी जाएँगी। इसे पूर्ववत नहीं किया जा सकता।"
+msgid ""
+"Everything in the Immich trash is deleted permanently. This can't be undone."
+msgstr ""
+"Immich ट्रैश में मौजूद सभी चीज़ें स्थायी रूप से हटा दी जाएँगी। इसे पूर्ववत नहीं किया जा सकता।"
 
 #: src/library/trash_view.rs:244
 msgid "Could Not Empty Trash"
@@ -7375,8 +7554,12 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick: कनेक्शन टूट गया"
 
 #: src/notifications.rs:57
-msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
-msgstr "Immich सर्वर तक नहीं पहुँचा जा सका। कनेक्टिविटी बहाल होने पर अपलोड स्वतः फिर से शुरू हो जाएँगे।"
+msgid ""
+"Could not reach the Immich server. Uploads will resume automatically when "
+"connectivity is restored."
+msgstr ""
+"Immich सर्वर तक नहीं पहुँचा जा सका। कनेक्टिविटी बहाल होने पर अपलोड स्वतः फिर से शुरू हो "
+"जाएँगे।"
 
 #: src/queue_manager.rs:268
 #, rust-format
@@ -7414,8 +7597,10 @@ msgid "Upload failed for {path}"
 msgstr "{path} के लिए अपलोड विफल रहा"
 
 #: src/queue_manager/progress.rs:274
-msgid "Review the latest server and permission settings, then retry the failed item."
-msgstr "नवीनतम सर्वर और अनुमति सेटिंग्स की समीक्षा करें, फिर विफल आइटम का पुनः प्रयास करें।"
+msgid ""
+"Review the latest server and permission settings, then retry the failed item."
+msgstr ""
+"नवीनतम सर्वर और अनुमति सेटिंग्स की समीक्षा करें, फिर विफल आइटम का पुनः प्रयास करें।"
 
 #: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
@@ -7439,15 +7624,20 @@ msgid "Detailed Logs"
 msgstr "विस्तृत लॉग"
 
 #: src/settings_window/actions_ui.rs:23
-msgid "Record more while you reproduce a problem, then export. The log grows faster."
-msgstr "समस्या को दोबारा दोहराते समय अधिक विवरण रिकॉर्ड करें, फिर निर्यात करें। लॉग तेज़ी से बढ़ता है।"
+msgid ""
+"Record more while you reproduce a problem, then export. The log grows faster."
+msgstr ""
+"समस्या को दोबारा दोहराते समय अधिक विवरण रिकॉर्ड करें, फिर निर्यात करें। लॉग तेज़ी से "
+"बढ़ता है।"
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
 msgstr "निदान निर्यात करें"
 
 #: src/settings_window/actions_ui.rs:34
-msgid "For bug reports: settings, status, and the end of the log, with private details removed."
+msgid ""
+"For bug reports: settings, status, and the end of the log, with private "
+"details removed."
 msgstr "बग रिपोर्ट के लिए: सेटिंग्स, स्थिति और लॉग का अंतिम भाग, निजी विवरण हटाकर।"
 
 #: src/settings_window/appearance.rs:22
@@ -7786,8 +7976,12 @@ msgid "Full RAW Decoding"
 msgstr "पूर्ण RAW डिकोडिंग"
 
 #: src/settings_window/library.rs:177
-msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
-msgstr "कैमरे द्वारा रिकॉर्ड किए गए प्रत्येक रंग के साथ सेंसर डेटा का उपयोग करता है, एम्बेडेड पूर्वावलोकन का नहीं। धीमा है, और अधिक मेमोरी का उपयोग करता है।"
+msgid ""
+"Uses the sensor data, not the embedded preview, with every colour the camera "
+"recorded. Slower, and uses more memory."
+msgstr ""
+"कैमरे द्वारा रिकॉर्ड किए गए प्रत्येक रंग के साथ सेंसर डेटा का उपयोग करता है, एम्बेडेड "
+"पूर्वावलोकन का नहीं। धीमा है, और अधिक मेमोरी का उपयोग करता है।"
 
 #: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
@@ -7802,7 +7996,9 @@ msgid "Cache Files on Disk"
 msgstr "डिस्क पर फ़ाइलें कैश करें"
 
 #: src/settings_window/library.rs:207
-msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
+msgid ""
+"Save thumbnails, previews, and local metadata. Turn off to load directly "
+"from the server."
 msgstr "थंबनेल, प्रीव्यू और स्थानीय मेटाडेटा सहेजें। सीधे सर्वर से लोड करने के लिए इसे बंद करें।"
 
 #: src/settings_window/library.rs:212
@@ -7871,13 +8067,15 @@ msgstr "लाइब्रेरी (कोई एल्बम नहीं)"
 #: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key "
+"was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"सेटिंग्स सहेजी गईं, लेकिन सिस्टम कीरिंग अनुपलब्ध है, इसलिए API कुंजी {path} में संग्रहीत की गई।\n"
+"सेटिंग्स सहेजी गईं, लेकिन सिस्टम कीरिंग अनुपलब्ध है, इसलिए API कुंजी {path} में संग्रहीत की "
+"गई।\n"
 "\n"
 "यह फ़ाइल केवल आपके उपयोगकर्ता खाते द्वारा पठनीय है लेकिन एन्क्रिप्टेड नहीं है।\n"
 "\n"
@@ -7886,13 +8084,15 @@ msgstr ""
 #: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy "
+"headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"सेटिंग्स सहेजी गईं, लेकिन सिस्टम कीरिंग अनुपलब्ध है, इसलिए कस्टम प्रॉक्सी हेडर {path} में संग्रहीत किए गए।\n"
+"सेटिंग्स सहेजी गईं, लेकिन सिस्टम कीरिंग अनुपलब्ध है, इसलिए कस्टम प्रॉक्सी हेडर {path} में "
+"संग्रहीत किए गए।\n"
 "\n"
 "यह फ़ाइल केवल आपके उपयोगकर्ता खाते द्वारा पठनीय है लेकिन एन्क्रिप्टेड नहीं है।\n"
 "\n"
@@ -8261,7 +8461,8 @@ msgid "2. Add an API key"
 msgstr "2. एक API कुंजी जोड़ें"
 
 #: src/settings_window/wiring.rs:168
-msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgid ""
+"In Immich: Account Settings → API Keys. The guide lists the permissions."
 msgstr "Immich में: खाता सेटिंग्स → API कुंजियाँ। मार्गदर्शिका अनुमतियों को सूचीबद्ध करती है।"
 
 #: src/settings_window/wiring.rs:171
@@ -8269,8 +8470,11 @@ msgid "3. Save and Connect"
 msgstr "3. सहेजें और कनेक्ट करें"
 
 #: src/settings_window/wiring.rs:173
-msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
-msgstr "इसके बाद आपकी लाइब्रेरी खुलती है। किसी फ़ोल्डर का बैकअप लेने के लिए, उसे वॉच फ़ोल्डर के तहत जोड़ें।"
+msgid ""
+"Your library opens next. To back up a folder too, add it under Watch Folders."
+msgstr ""
+"इसके बाद आपकी लाइब्रेरी खुलती है। किसी फ़ोल्डर का बैकअप लेने के लिए, उसे वॉच फ़ोल्डर के तहत "
+"जोड़ें।"
 
 #: src/settings_window/wiring.rs:193
 msgid "Guide"
@@ -8359,8 +8563,12 @@ msgid "Clear Offline Albums?"
 msgstr "ऑफ़लाइन एल्बम साफ़ करें?"
 
 #: src/settings_window/wiring/library_wiring.rs:88
-msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
-msgstr "कैश संग्रहण से स्थानीय रूप से सहेजी गई सभी ऑफ़लाइन एल्बम प्रतियों को हटा देता है। Immich पर आपकी फ़ोटो प्रभावित नहीं होती हैं।"
+msgid ""
+"Removes all locally saved offline album copies from cache storage. Your "
+"photos on Immich are not affected."
+msgstr ""
+"कैश संग्रहण से स्थानीय रूप से सहेजी गई सभी ऑफ़लाइन एल्बम प्रतियों को हटा देता है। Immich "
+"पर आपकी फ़ोटो प्रभावित नहीं होती हैं।"
 
 #: src/settings_window/wiring/library_wiring.rs:108
 msgid "Could Not Clear Offline Albums"
@@ -8436,7 +8644,8 @@ msgid "Unofficial Immich desktop client and auto-sync agent"
 msgstr "Immich के लिए अनौपचारिक डेस्कटॉप क्लाइंट और ऑटो-सिंक एजेंट"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgid ""
+"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
 msgstr "फोटो;तस्वीरें;चित्र;वीडियो;सिंक;बैकअप;अपलोड;Immich;गैलरी;स्वयं-होस्टेड;"
 
 #: setup/dev.nicx.mimick.desktop:24
@@ -8448,32 +8657,62 @@ msgid "Back up and browse your photos"
 msgstr "अपनी तस्वीरों का बैकअप लें और ब्राउज़ करें"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
-msgstr "Mimick स्वयं-होस्टेड Immich सर्वरों के लिए एक नेटिव लिनक्स डेस्कटॉप क्लाइंट है। यह पृष्ठभूमि में आपके फ़ोल्डरों की निगरानी करता है और स्वचालित रूप से आपके सर्वर पर तस्वीरें और वीडियो सिंक करता है।"
+msgid ""
+"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
+"monitors your folders in the background and automatically syncs photos and "
+"videos to your server."
+msgstr ""
+"Mimick स्वयं-होस्टेड Immich सर्वरों के लिए एक नेटिव लिनक्स डेस्कटॉप क्लाइंट है। यह पृष्ठभूमि "
+"में आपके फ़ोल्डरों की निगरानी करता है और स्वचालित रूप से आपके सर्वर पर तस्वीरें और वीडियो "
+"सिंक करता है।"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
-msgstr "प्रति-फ़ोल्डर सिंक विधियाँ: केवल अपलोड, केवल डाउनलोड, या वैकल्पिक विलोपन मिररिंग के साथ पूर्ण द्विदिश सिंक।"
+msgid ""
+"Per-folder sync methods: upload only, download only, or full bidirectional "
+"sync with optional deletion mirroring."
+msgstr ""
+"प्रति-फ़ोल्डर सिंक विधियाँ: केवल अपलोड, केवल डाउनलोड, या वैकल्पिक विलोपन मिररिंग के साथ "
+"पूर्ण द्विदिश सिंक।"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
-msgstr "आपकी टाइमलाइन ब्राउज़ करने, एल्बम प्रबंधित करने और स्मार्ट खोज, OCR तथा मेटाडेटा फ़िल्टर के साथ खोजने के लिए इन-बिल्ट लाइब्रेरी दृश्य।"
+msgid ""
+"Built-in Library View for browsing your timeline, managing albums, and "
+"searching with Smart Search, OCR, and metadata filters."
+msgstr ""
+"आपकी टाइमलाइन ब्राउज़ करने, एल्बम प्रबंधित करने और स्मार्ट खोज, OCR तथा मेटाडेटा फ़िल्टर "
+"के साथ खोजने के लिए इन-बिल्ट लाइब्रेरी दृश्य।"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
-msgstr "विश्वसनीय स्थानांतरण के लिए SHA-1 डिडुपिकेशन, समानांतर अपलोड वर्कर्स और ऑफ़लाइन पुनः प्रयास कतार।"
+msgid ""
+"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
+"reliable transfers."
+msgstr ""
+"विश्वसनीय स्थानांतरण के लिए SHA-1 डिडुपिकेशन, समानांतर अपलोड वर्कर्स और ऑफ़लाइन पुनः "
+"प्रयास कतार।"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
-msgstr "पर्यावरण-जागरूक: बैटरी या मीटर वाले कनेक्शन पर स्वचालित रूप से रुक जाता है। कॉन्फ़िगर करने योग्य शांत घंटे और प्रति-फ़ोल्डर नियम।"
+msgid ""
+"Environment-aware: automatically pauses on battery or metered connections. "
+"Configurable quiet hours and per-folder rules."
+msgstr ""
+"पर्यावरण-जागरूक: बैटरी या मीटर वाले कनेक्शन पर स्वचालित रूप से रुक जाता है। कॉन्फ़िगर करने "
+"योग्य शांत घंटे और प्रति-फ़ोल्डर नियम।"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
-msgstr "GTK4 और Libadwaita के साथ Rust में निर्मित। सिस्टम ट्रे एकीकरण और Flatpak सैंडबॉक्स समर्थन।"
+msgid ""
+"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
+"sandbox support."
+msgstr ""
+"GTK4 और Libadwaita के साथ Rust में निर्मित। सिस्टम ट्रे एकीकरण और Flatpak सैंडबॉक्स "
+"समर्थन।"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
-msgstr "Mimick समुदाय द्वारा विकसित एक क्लाइंट है और यह Immich परियोजना से संबद्ध या समर्थित नहीं है।"
+msgid ""
+"Mimick is a community-developed client and is not affiliated with or "
+"endorsed by the Immich project."
+msgstr ""
+"Mimick समुदाय द्वारा विकसित एक क्लाइंट है और यह Immich परियोजना से संबद्ध या समर्थित "
+"नहीं है।"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8721,7 +8960,9 @@ msgstr "सिंक स्थिति डैशबोर्ड के सा�
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "यह उपयोगकर्ता और उनकी मीडिया को स्थायी रूप से हटा देगा।"
 
-#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
+#~ msgid ""
+#~ "This schedules the user for deletion. You can restore them before cleanup "
+#~ "runs."
 #~ msgstr "यह हटाने के लिए शेड्यूल करता है। क्लीनअप से पहले पुनर्स्थापित कर सकते हैं।"
 
 #~ msgid "Could Not Delete User"
