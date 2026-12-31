@@ -21,6 +21,9 @@ contributors</a>, SRTM · <a href=\"https://opentopomap.org\">© OpenTopoMap</a>
 const HOT_CREDIT: &str = "<a href=\"https://www.openstreetmap.org/copyright\">© OpenStreetMap \
 contributors</a> · <a href=\"https://www.hotosm.org\">Humanitarian OpenStreetMap Team</a>, \
 hosted by <a href=\"https://www.openstreetmap.fr\">OpenStreetMap France</a>";
+const CYCLOSM_CREDIT: &str = "<a href=\"https://www.cyclosm.org\">CyclOSM</a> · \
+<a href=\"https://www.openstreetmap.org/copyright\">© OpenStreetMap contributors</a>, \
+hosted by <a href=\"https://www.openstreetmap.fr\">OpenStreetMap France</a>";
 
 /// A tile server's map: id, URL, credit, and the deepest zoom it draws.
 struct TileMap {
@@ -42,6 +45,13 @@ const HUMANITARIAN: TileMap = TileMap {
     url: "https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
     credit: HOT_CREDIT,
     max_zoom: 19,
+};
+
+const CYCLOSM: TileMap = TileMap {
+    id: "cyclosm",
+    url: "https://a.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png",
+    credit: CYCLOSM_CREDIT,
+    max_zoom: 20,
 };
 
 /// Recently used styles stay loaded, so switching back to one is instant.
@@ -256,7 +266,7 @@ async fn load_sources(api: &Arc<ImmichApiClient>, style: MapStyle) -> (Sources, 
     if style == MapStyle::Immich {
         return server_sources(api).await;
     }
-    if style == MapStyle::Satellite {
+    if matches!(style, MapStyle::Satellite | MapStyle::Hybrid) {
         let mut sources = Sources::single(super::satellite::source(api));
         sources.labels = labels_source(api, style).await;
         return (sources, true);
@@ -341,9 +351,10 @@ async fn style_source(api: &ImmichApiClient, url: Option<&str>) -> shumate::MapS
     }
 }
 
-/// OpenTopoMap, Humanitarian, or else OpenStreetMap's own tiles.
+/// CyclOSM, OpenTopoMap, Humanitarian, or else OpenStreetMap's own tiles.
 fn tile_map(style: MapStyle) -> shumate::MapSource {
     let map = match style {
+        MapStyle::CyclOsm => &CYCLOSM,
         MapStyle::OpenTopoMap => &TOPO,
         MapStyle::Humanitarian => &HUMANITARIAN,
         _ => return raster(),

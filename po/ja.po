@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 14:23+0530\n"
+"POT-Creation-Date: 2026-12-31 13:24+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Japanese\n"
@@ -17,19 +17,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/about.rs:49
+#: src/about.rs:51
 msgid "Documentation"
 msgstr "ドキュメント"
 
-#: src/about.rs:51
+#: src/about.rs:53
 msgid "Attribution"
 msgstr "クレジット"
 
-#: src/about.rs:53
+#: src/about.rs:55
 msgid "Special Thanks"
 msgstr "特別謝辞"
 
-#: src/about.rs:56
+#: src/about.rs:58
 msgid "Built With"
 msgstr "使用技術"
 
@@ -53,11 +53,11 @@ msgstr "存在を確認するためのアルバム一覧を取得できません
 msgid "Could not reach the Immich server"
 msgstr "Immich サーバーに接続できませんでした"
 
-#: src/api_client/connectivity.rs:158 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:132 src/library/masonry/canvas.rs:537
 msgid "Offline Mode is enabled"
 msgstr "オフラインモードが有効です"
 
-#: src/api_client/connectivity.rs:162 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:136 src/library/masonry/canvas.rs:537
 msgid "No active connection"
 msgstr "アクティブな接続がありません"
 
@@ -138,7 +138,7 @@ msgstr "Immich は {subject} を受け付けられませんでした"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:362
+#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:373
 msgid "Unnamed"
 msgstr "無題"
 
@@ -392,6 +392,77 @@ msgstr "すべて"
 msgid "LAN"
 msgstr "LAN"
 
+#: src/config/mtls.rs:25
+msgid "PKCS#12 (.p12 / .pfx)"
+msgstr "PKCS#12 (.p12 / .pfx)"
+
+#: src/config/mtls.rs:26
+msgid "PEM Certificate + Key"
+msgstr "PEM 証明書 + 鍵"
+
+#: src/config/mtls.rs:120
+msgid "Client certificate file is missing."
+msgstr "クライアント証明書ファイルが見つかりません。"
+
+#: src/config/mtls.rs:139
+msgid "Custom CA certificate file is missing."
+msgstr "カスタム CA 証明書ファイルが見つかりません。"
+
+#: src/config/mtls.rs:148
+msgid "The file is not a valid PKCS#12 (.p12 / .pfx) certificate."
+msgstr "このファイルは有効な PKCS#12 (.p12 / .pfx) 証明書ではありません。"
+
+#: src/config/mtls.rs:150
+msgid "Could not unlock the PKCS#12 certificate. Check the export password."
+msgstr "PKCS#12 証明書のロックを解除できませんでした。エクスポート時のパスワードを確認してください。"
+
+#: src/config/mtls.rs:154
+msgid ""
+"The PKCS#12 file must contain both a client certificate and its private key."
+msgstr "PKCS#12 ファイルにはクライアント証明書と秘密鍵の両方が含まれている必要があります。"
+
+#: src/config/mtls.rs:158
+msgid "Invalid PKCS#12 identity"
+msgstr "無効な PKCS#12 ID"
+
+#: src/config/mtls.rs:171
+msgid "Could not read a PEM X.509 certificate from the selected file."
+msgstr "選択したファイルから PEM X.509 証明書を読み込めませんでした。"
+
+#: src/config/mtls.rs:174
+msgid "No X.509 certificate was found in the selected PEM file."
+msgstr "選択した PEM ファイルに X.509 証明書が見つかりませんでした。"
+
+#: src/config/mtls.rs:181
+msgid "Could not normalize the private key to PKCS#8 format."
+msgstr "秘密鍵を PKCS#8 形式に正規化できませんでした。"
+
+#: src/config/mtls.rs:186
+msgid "Could not encode certificate chain."
+msgstr "証明書チェーンをエンコードできませんでした。"
+
+#: src/config/mtls.rs:190
+msgid "Invalid PEM certificate or key"
+msgstr "無効な PEM 証明書または鍵"
+
+#: src/config/mtls.rs:200
+msgid ""
+"No private key was found, or the private key is encrypted and needs a "
+"passphrase."
+msgstr "秘密鍵が見つからないか、秘密鍵が暗号化されているためパスフレーズが必要です。"
+
+#: src/config/mtls.rs:207
+msgid "Could not read the PEM private key. Check the file and passphrase."
+msgstr "PEM 秘密鍵を読み込めませんでした。ファイルとパスフレーズを確認してください。"
+
+#: src/config/mtls.rs:227
+msgid "Invalid CA certificate in PEM bundle."
+msgstr "PEM バンドル内の CA 証明書が無効です。"
+
+#: src/config/mtls.rs:231
+msgid "The file is not a valid PEM or DER X.509 CA certificate."
+msgstr "このファイルは有効な PEM または DER 形式の X.509 CA 証明書ではありません。"
+
 #: src/library/about_dialog.rs:40
 msgid "Repository"
 msgstr "リポジトリ"
@@ -464,9 +535,10 @@ msgstr ""
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog_widgets.rs:19
+#: src/library/map/track_geotag/widgets.rs:356
 #: src/library/people_view/bulk.rs:371 src/library/shared_links_view.rs:381
 #: src/library/sharing_view.rs:405 src/library/tags_view.rs:369
-#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:334
+#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:341
 #: src/settings_window/watch_folders/rules_dialog.rs:143
 #: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
@@ -860,9 +932,9 @@ msgid "Profile"
 msgstr "プロフィール"
 
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
-#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
+#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:188
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:517
+#: src/library/map/location_dialog.rs:67 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
@@ -965,7 +1037,7 @@ msgid "Add to Existing Link…"
 msgstr "既存のリンクに追加…"
 
 #: src/library/actions.rs:277 src/library/people_view/bulk.rs:102
-#: src/library/utilities.rs:198
+#: src/library/utilities.rs:239
 #, rust-format
 msgid "{n} selected"
 msgid_plural "{n} selected"
@@ -1127,11 +1199,12 @@ msgstr "{used} / {total} · 空き {free}"
 msgid "Library Totals"
 msgstr "ライブラリ合計"
 
-#: src/library/admin/overview.rs:194 src/library/content_state.rs:119
-#: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
-#: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:109 src/library/memories_view.rs:232
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
+#: src/library/admin/overview.rs:194 src/library/bulk_more.rs:279
+#: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
+#: src/library/export_dialog.rs:188 src/library/header_format.rs:177
+#: src/library/map/markers.rs:175 src/library/memories.rs:109
+#: src/library/memories_view.rs:232 src/library/server_stats_dialog.rs:227
+#: src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
@@ -1646,7 +1719,7 @@ msgid "Rename…"
 msgstr "名前を変更…"
 
 #: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:36
-#: src/library/window_layout/bulk_bar.rs:251
+#: src/library/window_layout/bulk_bar.rs:270
 msgid "Edit Description…"
 msgstr "説明を編集…"
 
@@ -1729,6 +1802,7 @@ msgid "Pick which directions to apply."
 msgstr "適用する方向を選択してください。"
 
 #: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
+#: src/library/map/track_geotag/widgets.rs:101
 msgid "Apply"
 msgstr "適用"
 
@@ -1944,7 +2018,7 @@ msgid "Could Not Remove Person"
 msgstr "ユーザーを削除できませんでした"
 
 #: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
-#: src/settings_window/connectivity.rs:336
+#: src/settings_window/connectivity.rs:343
 msgid "Add"
 msgstr "追加"
 
@@ -2044,7 +2118,8 @@ msgstr "オフラインアルバムはありません"
 
 #: src/library/albums_view/list.rs:230
 msgid "Mark albums as Available Offline while connected to view them here."
-msgstr "接続中にアルバムを「オフラインで利用可能」に設定すると、ここに表示されます。"
+msgstr ""
+"接続中にアルバムを「オフラインで利用可能」に設定すると、ここに表示されます。"
 
 #: src/library/albums_view/list.rs:234
 msgid "Couldn't Tell Which Albums Are Yours"
@@ -2064,7 +2139,7 @@ msgstr "自分のアルバムを共有するか、誰かに共有してもらい
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
-#: src/library/source_header/enrichment.rs:223
+#: src/library/source_header/enrichment.rs:234
 msgid "Make Available Offline"
 msgstr "オフラインで利用可能にする"
 
@@ -2084,12 +2159,12 @@ msgid "Download"
 msgstr "ダウンロード"
 
 #: src/library/albums_view/menu.rs:50
-#: src/library/source_header/enrichment.rs:336
+#: src/library/source_header/enrichment.rs:347
 msgid "Leave Album…"
 msgstr "アルバムから退出…"
 
 #: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
-#: src/library/source_header/enrichment.rs:221
+#: src/library/source_header/enrichment.rs:232
 msgid "Remove Offline Copy"
 msgstr "オフラインコピーを削除"
 
@@ -2128,11 +2203,11 @@ msgstr "アーカイブ解除できませんでした"
 msgid "Unarchive selected"
 msgstr "選択項目をアーカイブ解除"
 
-#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:82
+#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:93
 msgid "Archive selected"
 msgstr "選択項目をアーカイブ"
 
-#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:59
+#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:44
 msgid "Could Not Load Info"
 msgstr "情報を読み込めませんでした"
 
@@ -2148,7 +2223,7 @@ msgstr "日時を選択"
 msgid "Favorite"
 msgstr "お気に入り"
 
-#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:174
+#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:187
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
@@ -2162,7 +2237,7 @@ msgstr "情報を編集"
 msgid "Could Not Save Info"
 msgstr "情報を保存できませんでした"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:185
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:220
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich が更新を拒否しました: {err}"
@@ -2351,57 +2426,57 @@ msgstr "シフト"
 msgid "Change Date and Time"
 msgstr "日時を変更"
 
-#: src/library/bulk_more.rs:73
+#: src/library/bulk_more.rs:86 src/library/bulk_more.rs:266
 msgid "Only the owner can change these photos"
 msgstr "これらの写真を変更できるのは所有者のみです"
 
-#: src/library/bulk_more.rs:107
+#: src/library/bulk_more.rs:120
 msgid "Unfavorite selected"
 msgstr "選択項目のお気に入りを解除"
 
-#: src/library/bulk_more.rs:112 src/library/window_layout/bulk_bar.rs:247
+#: src/library/bulk_more.rs:125 src/library/window_layout/bulk_bar.rs:266
 msgid "Favorite selected"
 msgstr "選択項目をお気に入りに追加"
 
-#: src/library/bulk_more.rs:127
+#: src/library/bulk_more.rs:140
 msgid "Couldn't update favorites"
 msgstr "お気に入りを更新できませんでした"
 
-#: src/library/bulk_more.rs:139
+#: src/library/bulk_more.rs:152
 #, rust-format
 msgid "Added {n} photo to favorites"
 msgid_plural "Added {n} photos to favorites"
 msgstr[0] "{n} 枚の写真をお気に入りに追加しました"
 
-#: src/library/bulk_more.rs:145
+#: src/library/bulk_more.rs:158
 #, rust-format
 msgid "Removed {n} photo from favorites"
 msgid_plural "Removed {n} photos from favorites"
 msgstr[0] "{n} 枚の写真をお気に入りから削除しました"
 
-#: src/library/bulk_more.rs:161
+#: src/library/bulk_more.rs:174
 #, rust-format
 msgid "Describe {n} Photo"
 msgid_plural "Describe {n} Photos"
 msgstr[0] "{n} 枚の写真に説明を追加"
 
-#: src/library/bulk_more.rs:172
+#: src/library/bulk_more.rs:185
 msgid "Each photo gets this description in place of its own."
 msgstr "各写真に既存の説明の代わりとしてこの説明が設定されます。"
 
-#: src/library/bulk_more.rs:191
+#: src/library/bulk_more.rs:204
 msgid "Select one photo and one video to link"
 msgstr "リンクするには写真 1 枚と動画 1 本を選択してください"
 
-#: src/library/bulk_more.rs:206
+#: src/library/bulk_more.rs:219
 msgid "Select at least one photo to export"
 msgstr "書き出す写真を少なくとも1枚選択してください"
 
-#: src/library/bulk_more.rs:240
+#: src/library/bulk_more.rs:253
 msgid "Description saved"
 msgstr "説明を保存しました"
 
-#: src/library/bulk_more.rs:241
+#: src/library/bulk_more.rs:254
 msgid "Couldn't save the description"
 msgstr "説明を保存できませんでした"
 
@@ -2583,7 +2658,7 @@ msgid "Version unavailable"
 msgstr "バージョン情報を利用できません"
 
 #: src/library/content_state.rs:138 src/library/window_layout.rs:332
-#: src/offline_cache/mod.rs:113
+#: src/offline_cache/mod.rs:115
 msgid "Offline Mode"
 msgstr "オフラインモード"
 
@@ -2637,7 +2712,7 @@ msgstr ""
 msgid "Copy Image"
 msgstr "画像をコピー"
 
-#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:74
+#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:84
 msgid "Export for Sharing…"
 msgstr "共有用に書き出し…"
 
@@ -3047,6 +3122,7 @@ msgid "By when the photos were taken"
 msgstr "写真が撮影された日時順"
 
 #: src/library/explore_view/calendar.rs:92 src/library/folders_view/rows.rs:171
+#: src/library/map/view/render.rs:234
 msgid "Show Photos"
 msgstr "写真を表示"
 
@@ -3073,9 +3149,9 @@ msgstr "少ない"
 #: src/library/explore_view/calendar.rs:336
 #: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:381
 #: src/library/shared_links_view.rs:181
-#: src/library/source_header/enrichment.rs:342
-#: src/library/source_header/enrichment.rs:376
-#: src/library/source_header/enrichment.rs:435
+#: src/library/source_header/enrichment.rs:353
+#: src/library/source_header/enrichment.rs:387
+#: src/library/source_header/enrichment.rs:446
 msgid "More"
 msgstr "多い"
 
@@ -3278,7 +3354,7 @@ msgid "Born {date}"
 msgstr "生年月日: {date}"
 
 #. Translators: strftime day and month that start a date range, e.g. "30 Dec".
-#: src/library/header_format.rs:84 src/library/map/nearby.rs:129
+#: src/library/header_format.rs:84 src/library/map/nearby.rs:130
 msgid "%-d %b"
 msgstr "%b%-d日"
 
@@ -3436,7 +3512,7 @@ msgid "Location"
 msgstr "位置情報"
 
 #: src/library/lightbox/details.rs:252
-#: src/library/map/location_dialog_widgets.rs:103
+#: src/library/map/location_dialog_widgets.rs:141
 msgid "Place"
 msgstr "場所"
 
@@ -4158,18 +4234,26 @@ msgid "Point north"
 msgstr "北を上にする"
 
 #: src/library/map/controls.rs:153
-msgid "More Styles"
-msgstr "その他のスタイル"
+msgid "Classic & Lookalikes"
+msgstr "クラシック・類似スタイル"
 
-#: src/library/map/controls.rs:158 src/settings_window/appearance.rs:18
+#: src/library/map/controls.rs:156
+msgid "Vector Themes"
+msgstr "ベクターテーマ"
+
+#: src/library/map/controls.rs:158
+msgid "Satellite & Terrain"
+msgstr "衛星写真と地形"
+
+#: src/library/map/controls.rs:161 src/settings_window/appearance.rs:18
 msgid "Appearance"
 msgstr "外観"
 
-#: src/library/map/controls.rs:289
+#: src/library/map/controls.rs:303
 msgid "No photos in this area"
 msgstr "このエリアに写真はありません"
 
-#: src/library/map/controls.rs:300
+#: src/library/map/controls.rs:314
 msgid "Your location isn't available"
 msgstr "現在地を利用できません"
 
@@ -4198,53 +4282,62 @@ msgstr ""
 "位置情報サービスを利用できません ({err})。有効になっているか確認してくださ"
 "い。"
 
-#: src/library/map/location_dialog.rs:130
+#: src/library/map/location_dialog.rs:165
 msgid "Choose"
 msgstr "選択"
 
-#: src/library/map/location_dialog.rs:183
+#: src/library/map/location_dialog.rs:218
 msgid "Could Not Set Location"
 msgstr "位置情報を設定できませんでした"
 
-#: src/library/map/location_dialog.rs:224 src/library/map/search.rs:34
+#: src/library/map/location_dialog/picker.rs:66 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "場所を検索"
 
-#: src/library/map/location_dialog.rs:315
+#: src/library/map/location_dialog/picker.rs:178
 msgid "Looking up…"
 msgstr "検索中…"
 
-#: src/library/map/location_dialog.rs:337
+#: src/library/map/location_dialog/picker.rs:200
 msgid "No place name here"
 msgstr "ここには地名がありません"
 
-#: src/library/map/location_dialog.rs:341
+#: src/library/map/location_dialog/picker.rs:204
 msgid "Place name unavailable"
 msgstr "地名を利用できません"
 
 #: src/library/map/location_dialog_widgets.rs:24
-#: src/library/map/location_dialog_widgets.rs:33
+#: src/library/map/location_dialog_widgets.rs:41
 msgid "Set Location"
 msgstr "位置情報を設定"
 
-#: src/library/map/location_dialog_widgets.rs:81
+#: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/track_geotag/widgets.rs:173
+msgid "Toggle satellite view"
+msgstr "衛星写真表示を切り替え"
+
+#: src/library/map/location_dialog_widgets.rs:119
 msgid "Latitude, Longitude"
 msgstr "緯度、経度"
 
-#: src/library/map/location_dialog_widgets.rs:85
+#: src/library/map/location_dialog_widgets.rs:123
 msgid "Use current location"
 msgstr "現在地を使用"
 
-#: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/location_dialog_widgets.rs:129
 msgid "Paste coordinates"
 msgstr "座標を貼り付け"
 
-#: src/library/map/markers.rs:92
+#: src/library/map/location_dialog_widgets.rs:164
+msgid "Remove Location"
+msgstr "位置情報を削除"
+
+#: src/library/map/markers.rs:142
 msgid "You are here"
 msgstr "現在地"
 
-#: src/library/map/markers.rs:118
+#: src/library/map/markers.rs:168
 #, rust-format
 msgid "{n} photo in {place}"
 msgid_plural "{n} photos in {place}"
@@ -4258,7 +4351,7 @@ msgstr "地図で表示"
 msgid "Photo location"
 msgstr "写真の位置情報"
 
-#: src/library/map/nearby.rs:141
+#: src/library/map/nearby.rs:142
 msgid "Taken Nearby"
 msgstr "近くで撮影"
 
@@ -4267,34 +4360,34 @@ msgstr "近くで撮影"
 msgid "Photon asked to wait {seconds} s"
 msgstr "Photon から {seconds} 秒待機するよう要求されました"
 
-#: src/library/map/place_search.rs:267
+#: src/library/map/place_search.rs:240
+msgid "No places found"
+msgstr "場所が見つかりません"
+
+#: src/library/map/place_search.rs:274
 msgid "Searching…"
 msgstr "検索中…"
 
-#: src/library/map/place_search.rs:335
+#: src/library/map/place_search.rs:342
 msgid "Address"
 msgstr "住所"
 
-#: src/library/map/satellite.rs:31 src/library/map/styles.rs:115
+#: src/library/map/satellite.rs:34 src/library/map/styles.rs:133
 msgid "Satellite"
 msgstr "衛星写真"
 
-#: src/library/map/satellite.rs:155
+#: src/library/map/satellite.rs:159
 msgid "No satellite imagery here"
 msgstr "ここには衛星写真がありません"
 
-#: src/library/map/satellite.rs:239
+#: src/library/map/satellite.rs:245
 msgid "Cancelled"
 msgstr "キャンセルされました"
 
-#: src/library/map/satellite.rs:280 src/library/map/satellite.rs:295
+#: src/library/map/satellite.rs:324 src/library/map/satellite.rs:339
 #, rust-format
 msgid "VersaTiles asked to wait {seconds} s"
 msgstr "VersaTiles から {seconds} 秒待機するよう要求されました"
-
-#: src/library/map/search.rs:213
-msgid "No places found"
-msgstr "場所が見つかりません"
 
 #: src/library/map/settings.rs:50
 msgid "All Time"
@@ -4374,62 +4467,294 @@ msgstr "表示"
 msgid "Date Range"
 msgstr "日付の範囲"
 
-#: src/library/map/status.rs:29
+#: src/library/map/status.rs:32
 msgid "Loading Map…"
 msgstr "地図を読み込み中…"
 
-#: src/library/map/status.rs:31
+#: src/library/map/status.rs:37 src/library/offline_ui.rs:268
+msgid "Unavailable Offline"
+msgstr "オフラインでは利用不可"
+
+#: src/library/map/status.rs:39
+msgid ""
+"Save albums as Available Offline or connect to your server to view map "
+"markers."
+msgstr ""
+"地図のマーカーを表示するには、アルバムを「オフラインで利用可能」にするかサー"
+"バーに接続してください。"
+
+#: src/library/map/status.rs:44
 msgid "No Photos With a Location"
 msgstr "位置情報付きの写真がありません"
 
-#: src/library/map/status.rs:32
+#: src/library/map/status.rs:45
 msgid "Photos with GPS data, or a location you set, appear here"
 msgstr "GPS データがある写真や、設定した位置情報を持つ写真がここに表示されます"
 
-#: src/library/map/status.rs:34
+#: src/library/map/status.rs:49
 msgid "Could Not Load the Map"
 msgstr "地図を読み込めませんでした"
 
-#: src/library/map/styles.rs:99
+#: src/library/map/styles.rs:115
+msgid "Bright"
+msgstr "ブライト"
+
+#: src/library/map/styles.rs:116
 msgid "Colorful"
 msgstr "カラフル"
 
-#: src/library/map/styles.rs:100
+#: src/library/map/styles.rs:117
 msgid "Natural"
 msgstr "ナチュラル"
 
-#: src/library/map/styles.rs:101
+#: src/library/map/styles.rs:118
 msgid "Muted"
 msgstr "控えめ"
 
-#: src/library/map/styles.rs:102
+#: src/library/map/styles.rs:119
 msgid "Gray"
 msgstr "グレー"
 
-#: src/library/map/styles.rs:118
+#: src/library/map/styles.rs:134
+msgid "Hybrid"
+msgstr "ハイブリッド"
+
+#: src/library/map/styles.rs:138
 msgid "Humanitarian"
 msgstr "人道支援"
 
-#: src/library/map/styles.rs:181 src/library/theme.rs:20
+#: src/library/map/styles.rs:207 src/library/theme.rs:20
 #: src/settings_window/appearance.rs:21
 msgid "Follow System"
 msgstr "システムに従う"
 
-#: src/library/map/styles.rs:182 src/library/theme.rs:21
+#: src/library/map/styles.rs:208 src/library/theme.rs:21
 #: src/settings_window/appearance.rs:21
 msgid "Light"
 msgstr "ライト"
 
-#: src/library/map/styles.rs:183 src/library/theme.rs:22
+#: src/library/map/styles.rs:209 src/library/theme.rs:22
 #: src/settings_window/appearance.rs:21
 msgid "Dark"
 msgstr "ダーク"
 
-#: src/library/map/view.rs:230
+#: src/library/map/track_geotag.rs:157
+msgid "GPS Tracks (.gpx, .geojson, .json)"
+msgstr "GPS トラック (.gpx, .geojson, .json)"
+
+#: src/library/map/track_geotag.rs:162 src/library/utilities/controls.rs:30
+#: src/settings_window/behavior.rs:182
+#: src/settings_window/connectivity/mtls_ui.rs:404
+msgid "All Files"
+msgstr "すべてのファイル"
+
+#: src/library/map/track_geotag.rs:169
+msgid "Select GPX or GeoJSON Track"
+msgstr "GPX または GeoJSON トラックを選択"
+
+#: src/library/map/track_geotag.rs:202
+msgid "Could Not Load Track"
+msgstr "トラックを読み込めませんでした"
+
+#: src/library/map/track_geotag.rs:211
+#, rust-format
+msgid "{n} point"
+msgid_plural "{n} points"
+msgstr[0] "{n} ポイント"
+
+#: src/library/map/track_geotag.rs:334
+#, rust-format
+msgid "Matched {matched} of {total} photo"
+msgid_plural "Matched {matched} of {total} photos"
+msgstr[0] "{total} 枚中 {matched} 枚の写真が一致"
+
+#: src/library/map/track_geotag.rs:345
+#, rust-format
+msgid "{n} outside track time"
+msgstr "{n} 枚がトラック時間外"
+
+#: src/library/map/track_geotag.rs:351
+#, rust-format
+msgid "{n} already geotagged"
+msgstr "{n} 枚はジオタグ済み"
+
+#: src/library/map/track_geotag.rs:451
+#, rust-format
+msgid "Geotagged {n} photo from track"
+msgid_plural "Geotagged {n} photos from track"
+msgstr[0] "トラックから {n} 枚の写真にジオタグを付けました"
+
+#: src/library/map/track_geotag.rs:471
+msgid "Could Not Geotag All Photos"
+msgstr "すべての写真にジオタグを付けられませんでした"
+
+#: src/library/map/track_geotag.rs:473
+#, rust-format
+msgid "Immich rejected a location update: {err}"
+msgstr "Immich が位置情報の更新を拒否しました: {err}"
+
+#: src/library/map/track_geotag/parser.rs:54
+msgid "Track file exceeds the 50 MB size limit."
+msgstr "トラックファイルが 50 MB のサイズ上限を超えています。"
+
+#: src/library/map/track_geotag/parser.rs:57
+msgid "Could not read the track file as UTF-8 text."
+msgstr "トラックファイルを UTF-8 テキストとして読み込めませんでした。"
+
+#: src/library/map/track_geotag/parser.rs:74
+msgid ""
+"Unsupported track format. Select a GPX (.gpx) or GeoJSON (.geojson / .json) "
+"file."
+msgstr "サポートされていないトラック形式です。GPX (.gpx) または GeoJSON (.geojson / .json) ファイルを選択してください。"
+
+#: src/library/map/track_geotag/parser.rs:79
+msgid "This track does not contain any GPS points with timestamps."
+msgstr "このトラックにはタイムスタンプ付きの GPS ポイントが含まれていません。"
+
+#: src/library/map/track_geotag/parser.rs:87
+msgid "Could not parse the GPX XML document."
+msgstr "GPX XML ドキュメントを解析できませんでした。"
+
+#: src/library/map/track_geotag/parser.rs:90
+msgid "The XML file is not a GPX document."
+msgstr "XML ファイルは GPX ドキュメントではありません。"
+
+#: src/library/map/track_geotag/parser.rs:173
+msgid "Could not parse the GeoJSON file."
+msgstr "GeoJSON ファイルを解析できませんでした。"
+
+#: src/library/map/track_geotag/widgets.rs:125
+msgid "Track File"
+msgstr "トラックファイル"
+
+#: src/library/map/track_geotag/widgets.rs:126
+msgid "Choose a GPX (.gpx) or GeoJSON (.geojson) track…"
+msgstr "GPX (.gpx) または GeoJSON (.geojson) トラックを選択…"
+
+#: src/library/map/track_geotag/widgets.rs:210
+msgid "Use photo timestamp as-is (UTC)"
+msgstr "写真のタイムスタンプをそのまま使用 (UTC)"
+
+#: src/library/map/track_geotag/widgets.rs:216
+msgid "Camera Time Zone"
+msgstr "カメラのタイムゾーン"
+
+#: src/library/map/track_geotag/widgets.rs:218
+msgid "Re-interpret local camera clock if photos lacked a time zone"
+msgstr "写真にタイムゾーンがない場合にカメラのローカル時計として再解釈"
+
+#: src/library/map/track_geotag/widgets.rs:242
+msgid "Clock Offset (Hours)"
+msgstr "時計のオフセット (時間)"
+
+#: src/library/map/track_geotag/widgets.rs:243
+msgid "Clock Offset (Minutes)"
+msgstr "時計のオフセット (分)"
+
+#: src/library/map/track_geotag/widgets.rs:244
+msgid "Clock Offset (Seconds)"
+msgstr "時計のオフセット (秒)"
+
+#: src/library/map/track_geotag/widgets.rs:250
+#: src/library/map/track_geotag/widgets.rs:269
+msgid "5 minutes"
+msgstr "5 分"
+
+#: src/library/map/track_geotag/widgets.rs:251
+#: src/library/map/track_geotag/widgets.rs:270
+msgid "15 minutes"
+msgstr "15 分"
+
+#: src/library/map/track_geotag/widgets.rs:252
+#: src/library/map/track_geotag/widgets.rs:271
+#: src/library/shared_link_dialog.rs:21
+msgid "1 hour"
+msgstr "1時間"
+
+#: src/library/map/track_geotag/widgets.rs:253
+msgid "6 hours"
+msgstr "6 時間"
+
+#: src/library/map/track_geotag/widgets.rs:254
+msgid "24 hours"
+msgstr "24 時間"
+
+#: src/library/map/track_geotag/widgets.rs:258
+msgid "Max Interpolation Gap"
+msgstr "最大補間間隔"
+
+#: src/library/map/track_geotag/widgets.rs:259
+msgid "Largest time gap bridged between two track points"
+msgstr "2 つのトラックポイント間で補間する最大の時間間隔"
+
+#: src/library/map/track_geotag/widgets.rs:267
+msgid "Exact bounds only"
+msgstr "正確な範囲内のみ"
+
+#: src/library/map/track_geotag/widgets.rs:268
+msgid "1 minute"
+msgstr "1 分"
+
+#: src/library/map/track_geotag/widgets.rs:275
+msgid "Track Endpoint Tolerance"
+msgstr "トラック端点の許容範囲"
+
+#: src/library/map/track_geotag/widgets.rs:277
+msgid "Snap photos taken slightly before or after the track"
+msgstr "トラック開始直前や終了直後に撮影した写真にも一致させる"
+
+#: src/library/map/track_geotag/widgets.rs:286
+msgid "Skip Already Geotagged Photos"
+msgstr "ジオタグ済みの写真をスキップ"
+
+#: src/library/map/track_geotag/widgets.rs:294
+msgid "Preview Matches"
+msgstr "一致のプレビュー"
+
+#: src/library/map/track_geotag/widgets.rs:318
+msgid "Time Zone & Clock Offset"
+msgstr "タイムゾーンと時計のオフセット"
+
+#: src/library/map/track_geotag/widgets.rs:319
+msgid "Align camera timestamps with the GPS track"
+msgstr "カメラのタイムスタンプを GPS トラックに合わせる"
+
+#: src/library/map/track_geotag/widgets.rs:327
+msgid "Matching Rules"
+msgstr "一致ルール"
+
+#: src/library/map/track_geotag/widgets.rs:328
+msgid "Interpolation gap and overwrite options"
+msgstr "補間間隔と上書きオプション"
+
+#: src/library/map/track_geotag/widgets.rs:357
+msgid "Geotag from Track"
+msgstr "トラックからジオタグを付ける"
+
+#: src/library/map/track_geotag/widgets.rs:473
+#, rust-format
+msgid "±{s}s"
+msgstr "±{s} 秒"
+
+#: src/library/map/track_geotag/widgets.rs:477
+#, rust-format
+msgid "endpoint ±{s}s"
+msgstr "端点 ±{s} 秒"
+
+#: src/library/map/track_geotag/widgets.rs:490
+msgid "Include this photo"
+msgstr "この写真を含める"
+
+#: src/library/map/view.rs:250
 msgid "This Area"
 msgstr "この地域"
 
-#: src/library/map/view.rs:494
+#: src/library/map/view/render.rs:241
+#: src/library/source_header/enrichment.rs:72
+msgid "Zoom to Area"
+msgstr "エリアにズーム"
+
+#: src/library/map/view/render.rs:273
 msgid "Map Area"
 msgstr "地図の地域"
 
@@ -4571,84 +4896,80 @@ msgstr "サーバー管理"
 msgid "Offline — showing cached library"
 msgstr "オフライン — キャッシュされたライブラリを表示中"
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:172
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "再試行"
 
-#: src/library/offline_ui.rs:86
+#: src/library/offline_ui.rs:87
 msgid "Still unable to reach the Immich server"
 msgstr "まだ Immich サーバーに接続できません"
 
-#: src/library/offline_ui.rs:156
+#: src/library/offline_ui.rs:161
 msgid "Offline Mode — showing cached library"
 msgstr "オフラインモード — キャッシュされたライブラリを表示中"
 
-#: src/library/offline_ui.rs:158
+#: src/library/offline_ui.rs:163
 msgid "Offline Mode — disk caching is off"
 msgstr "オフラインモード — ディスクキャッシュはオフです"
 
-#: src/library/offline_ui.rs:160
+#: src/library/offline_ui.rs:165
 msgid "Go Online"
 msgstr "オンラインにする"
 
-#: src/library/offline_ui.rs:163
+#: src/library/offline_ui.rs:168
 msgid "Server unreachable — showing cached library"
 msgstr "サーバーに接続できません — キャッシュされたライブラリを表示中"
 
-#: src/library/offline_ui.rs:165
+#: src/library/offline_ui.rs:170
 msgid "Server unreachable — disk caching is off"
 msgstr "サーバーに接続できません — ディスクキャッシュはオフです"
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:220
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr "「{name}」のオフラインコピーを削除しました"
 
-#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
+#: src/library/offline_ui.rs:227 src/library/offline_ui.rs:296
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
 msgstr ""
 "アルバムをオフラインで保存するには、設定で「ファイルをディスクにキャッシュ」"
 "を有効にしてください"
 
-#: src/library/offline_ui.rs:228
+#: src/library/offline_ui.rs:233
 msgid "Connect to the server to make this album available offline"
 msgstr "このアルバムをオフラインで利用可能にするにはサーバーに接続してください"
 
-#: src/library/offline_ui.rs:235
+#: src/library/offline_ui.rs:240
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "「{name}」をオフライン用にダウンロード中…"
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:255
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "オフライン用にダウンロード中 ({done}/{total})…"
 
-#: src/library/offline_ui.rs:253
+#: src/library/offline_ui.rs:258
 msgid "Downloading for offline use…"
 msgstr "オフライン用にダウンロード中…"
 
-#: src/library/offline_ui.rs:254
+#: src/library/offline_ui.rs:259
 msgid "Available offline"
 msgstr "オフラインで利用可能"
 
-#: src/library/offline_ui.rs:255
+#: src/library/offline_ui.rs:260
 msgid "Offline sync incomplete"
 msgstr "オフライン同期が未完了です"
 
-#: src/library/offline_ui.rs:263
-msgid "Unavailable Offline"
-msgstr "オフラインでは利用不可"
-
-#: src/library/offline_ui.rs:265
+#: src/library/offline_ui.rs:270
 msgid ""
 "Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr ""
 "このページを表示するには、Immich サーバーに接続するかオフラインモードをオフに"
 "してください。"
 
-#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:280 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4802,7 +5123,7 @@ msgstr "人物の名前を変更"
 msgid "This name is used in search and on the People page."
 msgstr "この名前は検索や「人物」ページで使用されます。"
 
-#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:269
+#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:288
 msgid "Clear selection"
 msgstr "選択を解除"
 
@@ -5133,7 +5454,7 @@ msgid "Timeline"
 msgstr "タイムライン"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:371
+#: src/library/source_header/enrichment.rs:382
 msgid "Hidden"
 msgstr "非表示"
 
@@ -5336,10 +5657,6 @@ msgstr "{used} / {quota}"
 #: src/library/shared_link_dialog.rs:20
 msgid "Never"
 msgstr "無期限"
-
-#: src/library/shared_link_dialog.rs:21
-msgid "1 hour"
-msgstr "1時間"
 
 #: src/library/shared_link_dialog.rs:22
 msgid "1 day"
@@ -6180,12 +6497,12 @@ msgstr "360° 写真"
 msgid "Video"
 msgstr "動画"
 
-#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:100
+#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:107
 #: src/settings_window/status.rs:48
 msgid "Connection"
 msgstr "接続"
 
-#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:39
+#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:44
 #: src/settings_window/status.rs:50
 msgid "Server"
 msgstr "サーバー"
@@ -6370,43 +6687,43 @@ msgstr "スマート検索"
 msgid "Most similar first"
 msgstr "類似度の高い順"
 
-#: src/library/source_header/enrichment.rs:73
+#: src/library/source_header/enrichment.rs:84
 msgid "Back to the map"
 msgstr "地図に戻る"
 
-#: src/library/source_header/enrichment.rs:86
+#: src/library/source_header/enrichment.rs:97
 msgid "Full Grid"
 msgstr "フルグリッド"
 
-#: src/library/source_header/enrichment.rs:198
+#: src/library/source_header/enrichment.rs:209
 msgid "Show on Map"
 msgstr "地図に表示"
 
-#: src/library/source_header/enrichment.rs:243
+#: src/library/source_header/enrichment.rs:254
 msgid "Share album"
 msgstr "アルバムを共有"
 
-#: src/library/source_header/enrichment.rs:259
+#: src/library/source_header/enrichment.rs:270
 msgid "Download album"
 msgstr "アルバムをダウンロード"
 
-#: src/library/source_header/enrichment.rs:278
+#: src/library/source_header/enrichment.rs:289
 msgid "Create share link"
 msgstr "共有リンクを作成"
 
-#: src/library/source_header/enrichment.rs:298
+#: src/library/source_header/enrichment.rs:309
 msgid "Search in album"
 msgstr "アルバム内を検索"
 
-#: src/library/source_header/enrichment.rs:393
+#: src/library/source_header/enrichment.rs:404
 msgid "Remove from favorites"
 msgstr "お気に入りから削除"
 
-#: src/library/source_header/enrichment.rs:395
+#: src/library/source_header/enrichment.rs:406
 msgid "Add to favorites"
 msgstr "お気に入りに追加"
 
-#: src/library/source_header/enrichment.rs:414
+#: src/library/source_header/enrichment.rs:425
 #, rust-format
 msgid "In {path}"
 msgstr "{path} 内"
@@ -7019,14 +7336,22 @@ msgstr "写真を選択してから「日付を変更」"
 msgid "Select photos, then Add Location"
 msgstr "写真を選択してから「位置情報を追加」"
 
-#: src/library/utilities.rs:189
+#: src/library/utilities.rs:184
+msgid "Import Track"
+msgstr "トラックをインポート"
+
+#: src/library/utilities.rs:188
+msgid "Geotag photos from a GPX or GeoJSON track"
+msgstr "GPX または GeoJSON トラックから写真にジオタグを付ける"
+
+#: src/library/utilities.rs:210
+msgid "No photos to geotag"
+msgstr "ジオタグを付ける写真がありません"
+
+#: src/library/utilities.rs:230
 #, rust-format
 msgid "{size} in all"
 msgstr "合計 {size}"
-
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
-msgid "All Files"
-msgstr "すべてのファイル"
 
 #: src/library/utilities/controls.rs:32
 msgid "Kind of file"
@@ -7252,47 +7577,51 @@ msgstr "同期"
 msgid "Link"
 msgstr "リンク"
 
-#: src/library/window_layout/bulk_bar.rs:71
+#: src/library/window_layout/bulk_bar.rs:81
 msgid "Edit Tags…"
 msgstr "タグを編集…"
 
-#: src/library/window_layout/bulk_bar.rs:72
+#: src/library/window_layout/bulk_bar.rs:82
 msgid "Set Rating…"
 msgstr "評価を設定…"
 
-#: src/library/window_layout/bulk_bar.rs:73
+#: src/library/window_layout/bulk_bar.rs:83
 msgid "Link as Live Photo"
 msgstr "ライブ写真としてリンク"
 
-#: src/library/window_layout/bulk_bar.rs:83
+#: src/library/window_layout/bulk_bar.rs:85
+msgid "Geotag from Track…"
+msgstr "トラックからジオタグを付ける…"
+
+#: src/library/window_layout/bulk_bar.rs:94
 msgid "Add to album"
 msgstr "アルバムに追加"
 
-#: src/library/window_layout/bulk_bar.rs:84
+#: src/library/window_layout/bulk_bar.rs:95
 msgid "Stack selected"
 msgstr "選択項目をスタック"
 
-#: src/library/window_layout/bulk_bar.rs:86
+#: src/library/window_layout/bulk_bar.rs:97
 msgid "Remove from album"
 msgstr "アルバムから削除"
 
-#: src/library/window_layout/bulk_bar.rs:239
+#: src/library/window_layout/bulk_bar.rs:258
 msgid "Set location for selected"
 msgstr "選択項目に位置情報を設定"
 
-#: src/library/window_layout/bulk_bar.rs:243
+#: src/library/window_layout/bulk_bar.rs:262
 msgid "Change date for selected"
 msgstr "選択項目の日付を変更"
 
-#: src/library/window_layout/bulk_bar.rs:260
+#: src/library/window_layout/bulk_bar.rs:279
 msgid "Delete selected"
 msgstr "選択項目を削除"
 
-#: src/library/window_layout/bulk_bar.rs:265
+#: src/library/window_layout/bulk_bar.rs:284
 msgid "Download selected"
 msgstr "選択項目をダウンロード"
 
-#: src/library/window_layout/bulk_bar.rs:274
+#: src/library/window_layout/bulk_bar.rs:293
 msgid "Share selected"
 msgstr "選択項目を共有"
 
@@ -7611,53 +7940,61 @@ msgstr "ライトテーマ"
 msgid "Dark Theme"
 msgstr "ダークテーマ"
 
-#: src/settings_window/apply.rs:183
+#: src/settings_window/apply.rs:192
 msgid "Secrets Stored in Files"
 msgstr "シークレットがファイルに保存されました"
 
-#: src/settings_window/apply.rs:187
+#: src/settings_window/apply.rs:194
 msgid "API Key Stored in a File"
 msgstr "API キーがファイルに保存されました"
 
-#: src/settings_window/apply.rs:191
+#: src/settings_window/apply.rs:196
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "カスタムプロキシヘッダーがファイルに保存されました"
 
-#: src/settings_window/apply.rs:199
+#: src/settings_window/apply.rs:198
+msgid "Certificate Password Stored in a File"
+msgstr "ファイルに保存された証明書パスワード"
+
+#: src/settings_window/apply.rs:206
 msgid "Settings Saved"
 msgstr "設定を保存しました"
 
-#: src/settings_window/apply.rs:200
+#: src/settings_window/apply.rs:207
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick は更新された設定を正常に保存しました。"
 
-#: src/settings_window/apply.rs:236
+#: src/settings_window/apply.rs:243
 msgid "Startup Permission Needed"
 msgstr "自動起動の権限が必要です"
 
-#: src/settings_window/apply.rs:237
+#: src/settings_window/apply.rs:244
 msgid "Mimick was not allowed to start automatically at login."
 msgstr "Mimick のログイン時の自動起動が許可されませんでした。"
 
-#: src/settings_window/apply.rs:239
+#: src/settings_window/apply.rs:246
 msgid "Could Not Update Startup Setting"
 msgstr "自動起動設定を更新できませんでした"
 
-#: src/settings_window/apply.rs:274
+#: src/settings_window/apply.rs:281
 msgid "Could Not Save Settings"
 msgstr "設定を保存できませんでした"
 
-#: src/settings_window/apply.rs:275
+#: src/settings_window/apply.rs:282
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick は更新された設定をディスクに書き込めませんでした。"
 
-#: src/settings_window/apply.rs:307
+#: src/settings_window/apply.rs:316
 msgid "Could Not Save API Key"
 msgstr "API キーを保存できませんでした"
 
-#: src/settings_window/apply.rs:326
+#: src/settings_window/apply.rs:335
 msgid "Could Not Save Custom Headers"
 msgstr "カスタムヘッダーを保存できませんでした"
+
+#: src/settings_window/apply.rs:355
+msgid "Could Not Save Client Certificate"
+msgstr "クライアント証明書を保存できませんでした"
 
 #: src/settings_window/behavior.rs:53
 msgid "Uploads"
@@ -7758,93 +8095,198 @@ msgstr "Mimick 起動時の確認対象"
 msgid "Folders can choose their own in Folder Rules."
 msgstr "フォルダーごとに「フォルダーのルール」で個別に選択できます。"
 
-#: src/settings_window/connectivity.rs:75
+#: src/settings_window/connectivity.rs:82
 msgid "Internal URL (LAN)"
 msgstr "内部 URL (LAN)"
 
-#: src/settings_window/connectivity.rs:77
+#: src/settings_window/connectivity.rs:84
 msgid "External URL (WAN)"
 msgstr "外部 URL (WAN)"
 
-#: src/settings_window/connectivity.rs:101
+#: src/settings_window/connectivity.rs:108
 msgid "Not tested yet"
 msgstr "未テスト"
 
-#: src/settings_window/connectivity.rs:104
+#: src/settings_window/connectivity.rs:111
 msgid "Test Connection"
 msgstr "接続をテスト"
 
-#: src/settings_window/connectivity.rs:107
+#: src/settings_window/connectivity.rs:114
 msgid "Save and Connect"
 msgstr "保存して接続"
 
-#: src/settings_window/connectivity.rs:111 setup/dev.nicx.mimick.desktop:16
+#: src/settings_window/connectivity.rs:118 setup/dev.nicx.mimick.desktop:16
 msgid "Open Library"
 msgstr "ライブラリを開く"
 
-#: src/settings_window/connectivity.rs:139
+#: src/settings_window/connectivity.rs:146
 msgid "API Key"
 msgstr "API キー"
 
-#: src/settings_window/connectivity.rs:158
+#: src/settings_window/connectivity.rs:165
 msgid "Custom Proxy Headers"
 msgstr "カスタムプロキシヘッダー"
 
-#: src/settings_window/connectivity.rs:174
+#: src/settings_window/connectivity.rs:181
 msgid "Optional HTTP headers for reverse proxies (e.g. Cloudflare Access)"
 msgstr "リバースプロキシ用のオプション HTTP ヘッダー（例：Cloudflare Access）"
 
-#: src/settings_window/connectivity.rs:177
+#: src/settings_window/connectivity.rs:184
 msgid "1 header configured"
 msgstr "1 件のヘッダーを設定済み"
 
-#: src/settings_window/connectivity.rs:179
+#: src/settings_window/connectivity.rs:186
 msgid "headers configured"
 msgstr "件のヘッダーを設定済み"
 
-#: src/settings_window/connectivity.rs:229
+#: src/settings_window/connectivity.rs:236
 msgid "Remove header"
 msgstr "ヘッダーを削除"
 
-#: src/settings_window/connectivity.rs:256
+#: src/settings_window/connectivity.rs:263
 msgid "Add Header…"
 msgstr "ヘッダーを追加…"
 
-#: src/settings_window/connectivity.rs:279
+#: src/settings_window/connectivity.rs:286
 msgid "Paste from clipboard"
 msgstr "クリップボードから貼り付け"
 
-#: src/settings_window/connectivity.rs:353
+#: src/settings_window/connectivity.rs:360
 msgid "Header Name"
 msgstr "ヘッダー名"
 
-#: src/settings_window/connectivity.rs:364
+#: src/settings_window/connectivity.rs:371
 msgid "Secret / Value"
 msgstr "シークレット / 値"
 
-#: src/settings_window/connectivity.rs:381
+#: src/settings_window/connectivity.rs:388
 msgid "Scope"
 msgstr "スコープ"
 
-#: src/settings_window/connectivity.rs:406
+#: src/settings_window/connectivity.rs:413
 msgid "Add Custom Header"
 msgstr "カスタムヘッダーを追加"
 
-#: src/settings_window/connectivity.rs:500
+#: src/settings_window/connectivity.rs:507
 msgid "LAN URL"
 msgstr "LAN URL"
 
-#: src/settings_window/connectivity.rs:501
+#: src/settings_window/connectivity.rs:508
 msgid "WAN URL"
 msgstr "WAN URL"
 
-#: src/settings_window/form.rs:134
+#: src/settings_window/connectivity/mtls_ui.rs:51
+msgid "Client Certificate & TLS (mTLS)"
+msgstr "クライアント証明書と TLS (mTLS)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:58
+msgid "Client Certificate"
+msgstr "クライアント証明書"
+
+#: src/settings_window/connectivity/mtls_ui.rs:59
+msgid "Private Key (PEM)"
+msgstr "秘密鍵 (PEM)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:60
+msgid "Custom CA Certificate"
+msgstr "カスタム CA 証明書"
+
+#: src/settings_window/connectivity/mtls_ui.rs:103
+msgid "Enable Custom TLS / Client Certificate"
+msgstr "カスタム TLS / クライアント証明書を有効にする"
+
+#: src/settings_window/connectivity/mtls_ui.rs:109
+msgid "Certificate Password"
+msgstr "証明書のパスワード"
+
+#: src/settings_window/connectivity/mtls_ui.rs:113
+msgid "Allow Self-Signed Server Certificates"
+msgstr "自己署名サーバー証明書を許可"
+
+#: src/settings_window/connectivity/mtls_ui.rs:115
+msgid "Skip certificate chain verification on the selected route"
+msgstr "選択したルートで証明書チェーンの検証をスキップ"
+
+#: src/settings_window/connectivity/mtls_ui.rs:134
+msgid "Route Scope"
+msgstr "ルートの適用範囲"
+
+#: src/settings_window/connectivity/mtls_ui.rs:147
+msgid "Certificate Format"
+msgstr "証明書の形式"
+
+#: src/settings_window/connectivity/mtls_ui.rs:164
+msgid "Remove file"
+msgstr "ファイルを削除"
+
+#: src/settings_window/connectivity/mtls_ui.rs:193
+#: src/settings_window/connectivity/mtls_ui.rs:206
+msgid "None (optional)"
+msgstr "なし (任意)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:198
+msgid "Optional if private key is included in the certificate PEM file"
+msgstr "秘密鍵が証明書 PEM ファイルに含まれている場合は任意"
+
+#: src/settings_window/connectivity/mtls_ui.rs:213
+msgid "Optional PKCS#12 / PEM client certificate or custom CA for WAN/LAN"
+msgstr "WAN/LAN 用の任意の PKCS#12 / PEM クライアント証明書またはカスタム CA"
+
+#: src/settings_window/connectivity/mtls_ui.rs:218
+#, rust-format
+msgid "{cert} ({scope})"
+msgstr "{cert} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:223
+#, rust-format
+msgid "CA: {ca} ({scope})"
+msgstr "CA: {ca} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:228
+#, rust-format
+msgid "Self-signed allowed ({scope})"
+msgstr "自己署名許可 ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:296
+msgid "Select Client Certificate"
+msgstr "クライアント証明書を選択"
+
+#: src/settings_window/connectivity/mtls_ui.rs:326
+msgid "Select Private Key (PEM)"
+msgstr "秘密鍵 (PEM) を選択"
+
+#: src/settings_window/connectivity/mtls_ui.rs:359
+msgid "Select Custom CA Certificate"
+msgstr "カスタム CA 証明書を選択"
+
+#: src/settings_window/connectivity/mtls_ui.rs:374
+msgid "Invalid CA Certificate"
+msgstr "無効な CA 証明書"
+
+#: src/settings_window/connectivity/mtls_ui.rs:438
+msgid "Could Not Read File"
+msgstr "ファイルを読み込めませんでした"
+
+#: src/settings_window/connectivity/mtls_ui.rs:448
+msgid "Certificate file exceeds the 2 MB size limit."
+msgstr "証明書ファイルが 2 MB のサイズ上限を超えています。"
+
+#: src/settings_window/connectivity/mtls_ui.rs:452
+msgid "The selected certificate file is empty."
+msgstr "選択した証明書ファイルは空です。"
+
+#: src/settings_window/form.rs:140
 msgid "Invalid Internal URL"
 msgstr "無効な内部 URL"
 
-#: src/settings_window/form.rs:139
+#: src/settings_window/form.rs:145
 msgid "Invalid External URL"
 msgstr "無効な外部 URL"
+
+#: src/settings_window/form.rs:151
+#: src/settings_window/wiring/connectivity_wiring.rs:89
+msgid "Invalid Client Certificate / TLS"
+msgstr "無効なクライアント証明書 / TLS"
 
 #: src/settings_window/library.rs:71
 msgid "Open Map Places in a Full Grid"
@@ -8065,27 +8507,43 @@ msgstr ""
 "\n"
 "詳細: {url}"
 
-#: src/settings_window/mod.rs:152
+#: src/settings_window/mod.rs:153
+#, rust-format
+msgid ""
+"Settings were saved, but the system keyring is unavailable, so the client "
+"certificate password was stored in {path}.\n"
+"\n"
+"The file is readable only by your user account but is not encrypted.\n"
+"\n"
+"See: {url}"
+msgstr ""
+"設定は保存されましたが、システムのキーリングが利用できないため、クライアント証明書のパスワードは {path} に保存されました。\n"
+"\n"
+"このファイルはあなたのユーザーアカウントからのみ読み取り可能ですが、暗号化されていません。\n"
+"\n"
+"詳細: {url}"
+
+#: src/settings_window/mod.rs:167
 msgid "No successful sync yet"
 msgstr "まだ同期が成功していません"
 
-#: src/settings_window/mod.rs:162
+#: src/settings_window/mod.rs:177
 msgid "Less than a minute ago"
 msgstr "1 分未満前"
 
-#: src/settings_window/mod.rs:168
+#: src/settings_window/mod.rs:183
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "{n} 分前"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:187
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "{n} 時間前"
 
-#: src/settings_window/mod.rs:175
+#: src/settings_window/mod.rs:190
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -8464,15 +8922,15 @@ msgstr "{name} に到達できません"
 msgid "Couldn't reach Immich at either address"
 msgstr "どちらのアドレスでも Immich に到達できませんでした"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:78
+#: src/settings_window/wiring/connectivity_wiring.rs:99
 msgid "Testing…"
 msgstr "テスト中…"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:175
+#: src/settings_window/wiring/connectivity_wiring.rs:209
 msgid "Invalid Selection"
 msgstr "無効な選択"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:176
+#: src/settings_window/wiring/connectivity_wiring.rs:210
 msgid "At least one URL (Internal or External) must be enabled."
 msgstr "少なくとも 1 つの URL (内部または外部) を有効にする必要があります。"
 
@@ -8714,6 +9172,9 @@ msgstr "設定 - サーバー接続と監視フォルダー"
 msgid "Status page with sync health dashboard"
 msgstr "同期健全性ダッシュボードを備えた状態ページ"
 
+#~ msgid "More Styles"
+#~ msgstr "その他のスタイル"
+
 #~ msgid "Mimick - Upload"
 #~ msgstr "Mimick - アップロード"
 
@@ -8830,9 +9291,6 @@ msgstr "同期健全性ダッシュボードを備えた状態ページ"
 #~ msgid "Could not determine current user ID."
 #~ msgstr "現在のユーザー ID を取得できませんでした。"
 
-#~ msgid "Import Paths"
-#~ msgstr "インポートパス"
-
 #~ msgid "One path per line."
 #~ msgstr "1 行に 1 つのパス。"
 
@@ -8910,9 +9368,6 @@ msgstr "同期健全性ダッシュボードを備えた状態ページ"
 
 #~ msgid "New user"
 #~ msgstr "新しいユーザー"
-
-#~ msgid "No matching users."
-#~ msgstr "一致するユーザーはいません。"
 
 #~ msgid "Deleted"
 #~ msgstr "削除済み"

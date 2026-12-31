@@ -59,8 +59,14 @@ The window follows your desktop appearance preference, so it can render in eithe
     * Make sure the key includes the required scopes for your setup, or grant `all` for full functionality. See [API Key Security & Required Permissions](#api-key-security--required-permissions) for the granular per-feature mapping.
     * Copy the key and paste it into the API Key field in Mimick.
     * *The key is stored securely using the `oo7` crate (encrypted portal file in Flatpak, or D-Bus Secret Service native). On non-GNOME/KDE desktops you may need to configure the Secret portal first -- see [Keyring Setup](Keyring-Setup).*
+4. **Custom Proxy Headers** *(optional)*: Add custom HTTP headers (such as Cloudflare Access service tokens) scoped to **WAN only (External)**, **All (LAN & WAN)**, or **LAN only (Internal)**. Header values are stored in the system keyring.
+5. **Client Certificate & TLS (mTLS)** *(optional)*: Expand this row when your reverse proxy requires mutual TLS client authentication or uses a private CA:
+    * **Route Scope**: Choose **WAN only (External)** (default, matching the Immich mobile app's WAN mTLS), **All (LAN & WAN)**, or **LAN only (Internal)**. Public map and place-search hosts never receive your client certificate.
+    * **Certificate Format**: Choose **PKCS#12 (.p12 / .pfx)** (bundle containing both client certificate and private key) or **PEM Certificate + Key** (a combined PEM file or separate certificate and private key PEM files).
+    * **Certificate Password**: Export password for `.p12`/`.pfx` files or passphrase for encrypted PEM private keys (stored in your desktop keyring).
+    * **Custom CA Certificate** & **Allow Self-Signed Server Certificates**: Trust an internal Root CA (`.pem`, `.crt`, or `.der`) or skip chain verification on the selected route.
 
-**Test Connection**: Verifies connectivity by pinging the Immich `/api/server/ping` endpoint, confirming a valid `{"res": "pong"}` JSON response to ensure you are talking to an actual Immich server rather than a captive portal. The result shows in the **Connection** row.
+**Test Connection**: Verifies connectivity by pinging the Immich `/api/server/ping` endpoint (using any unsaved custom headers and mTLS certificate settings currently entered in the form), confirming a valid `{"res": "pong"}` JSON response to ensure you are talking to an actual Immich server rather than a captive portal. The result shows in the **Connection** row.
 
 **Save and Connect**: Saves the URLs and API key and connects with them. These are the only settings that wait for a button; see [Saving Changes](#saving-changes).
 

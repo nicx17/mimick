@@ -146,6 +146,21 @@ pub(super) fn custom_headers_file_notice(path: &Path) -> String {
     )
 }
 
+/// Alert text shown when the mTLS certificate passphrase had to be stored in the fallback file.
+pub(super) fn mtls_passphrase_file_notice(path: &Path) -> String {
+    fill(
+        gettext(
+            "Settings were saved, but the system keyring is unavailable, so the client certificate \
+             password was stored in {path}.\n\nThe file is readable only by your user account but is \
+             not encrypted.\n\nSee: {url}",
+        ),
+        &[
+            ("path", &path.display().to_string()),
+            ("url", "https://github.com/nicx17/mimick/wiki/Keyring-Setup"),
+        ],
+    )
+}
+
 /// Format a Unix timestamp representing the last sync time into a relative display string.
 fn format_sync_age(timestamp: Option<f64>) -> String {
     let Some(timestamp) = timestamp else {
@@ -212,9 +227,13 @@ fn build_settings_groups(
     config: &Config,
 ) -> SettingsGroups {
     let status_widgets = status::build_status_group(status_page);
-    let conn =
-        connectivity::build_connectivity_group(settings_page, window, config.get_custom_headers());
-    wiring::connect_test_button(&conn, ctx.api_client.clone());
+    let conn = connectivity::build_connectivity_group(
+        settings_page,
+        window,
+        config.get_custom_headers(),
+        config.get_mtls_credentials(),
+    );
+    wiring::connect_test_button(window, &conn, ctx.api_client.clone());
     let folders_group = wiring::folders_group(settings_page);
     let behavior = behavior::build_behavior_group(settings_page);
     wiring::connect_quiet_hours_sensitivity(&behavior);

@@ -23,12 +23,14 @@ macro_rules! settings_form {
         pub(super) struct SettingsForm {
             $(pub $field: $ty,)*
             pub custom_headers: std::rc::Rc<std::cell::RefCell<Vec<crate::config::CustomHeader>>>,
+            pub mtls: std::rc::Rc<std::cell::RefCell<crate::config::MtlsCredentials>>,
         }
 
         /// Weak references to the form, for handlers attached to its own widgets.
         pub(super) struct SettingsFormWeak {
             $($field: glib::WeakRef<$ty>,)*
             pub custom_headers: std::rc::Weak<std::cell::RefCell<Vec<crate::config::CustomHeader>>>,
+            pub mtls: std::rc::Weak<std::cell::RefCell<crate::config::MtlsCredentials>>,
         }
 
         impl SettingsForm {
@@ -36,6 +38,7 @@ macro_rules! settings_form {
                 SettingsFormWeak {
                     $($field: self.$field.downgrade(),)*
                     custom_headers: std::rc::Rc::downgrade(&self.custom_headers),
+                    mtls: std::rc::Rc::downgrade(&self.mtls),
                 }
             }
         }
@@ -46,6 +49,7 @@ macro_rules! settings_form {
                 Some(SettingsForm {
                     $($field: self.$field.upgrade()?,)*
                     custom_headers: self.custom_headers.upgrade()?,
+                    mtls: self.mtls.upgrade()?,
                 })
             }
         }
@@ -90,6 +94,7 @@ pub(super) struct ConnectionValues {
     pub external_url: String,
     pub api_key: String,
     pub custom_headers: Vec<crate::config::CustomHeader>,
+    pub mtls: crate::config::MtlsCredentials,
 }
 
 impl ConnectionValues {
@@ -101,6 +106,7 @@ impl ConnectionValues {
             external_url: config.data.external_url.clone(),
             api_key: config.get_api_key().unwrap_or_default(),
             custom_headers: config.get_custom_headers(),
+            mtls: config.get_mtls_credentials(),
         }
     }
 
@@ -122,7 +128,7 @@ impl ConnectionValues {
 
 /// Reject non-HTTP(S) URL schemes before persisting; returns the alert heading and message.
 pub(super) fn validate_connection(conn: &ConnectionValues) -> Result<(), (String, String)> {
-    let check = |enabled: bool, url: &str, heading: String| {
+    let check = |enabled: bool, url: &str, heading: String| -> Result<(), (String, String)> {
         if enabled && !url.trim().is_empty() {
             crate::sanitize::validate_http_url(url).map_err(|err| (heading, err))?;
         }
@@ -137,7 +143,14 @@ pub(super) fn validate_connection(conn: &ConnectionValues) -> Result<(), (String
         conn.external_url_enabled,
         &conn.external_url,
         gettext("Invalid External URL"),
-    )
+    )?;
+    if conn.mtls.is_active() {
+        conn.mtls
+            .build_identity()
+            .and_then(|_| conn.mtls.build_ca_certificates())
+            .map_err(|err| (gettext("Invalid Client Certificate / TLS"), err))?;
+    }
+    Ok(())
 }
 
 /// Every non-connection setting read from the form.
@@ -174,6 +187,7 @@ pub(super) fn apply_to_config(
     data.external_url_enabled = conn.external_url_enabled;
     data.internal_url = conn.internal_url.clone();
     data.external_url = conn.external_url.clone();
+    data.mtls = conn.mtls.config.clone();
     data.watch_paths = watch_paths;
     data.run_on_startup = values.run_on_startup;
     data.background_sync_enabled = values.background_sync_enabled;
@@ -211,6 +225,7 @@ impl SettingsForm {
             external_entry: conn.external_entry.clone(),
             api_key_entry: conn.api_key_entry.clone(),
             custom_headers: conn.custom_headers.clone(),
+            mtls: conn.mtls.clone(),
             startup_row: behavior.startup_row.clone(),
             background_sync_row: behavior.background_sync_row.clone(),
             metered_row: behavior.metered_row.clone(),
@@ -241,6 +256,7 @@ impl SettingsForm {
             external_url: self.external_entry.text().to_string(),
             api_key: self.api_key_entry.text().to_string(),
             custom_headers: self.custom_headers.borrow().clone(),
+            mtls: self.mtls.borrow().clone(),
         }
     }
 
@@ -362,6 +378,7 @@ mod tests {
             external_url: "https://photos.example.com".into(),
             api_key: "secret".into(),
             custom_headers: Vec::new(),
+            mtls: crate::config::MtlsCredentials::default(),
         }
     }
 

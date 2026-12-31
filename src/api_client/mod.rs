@@ -74,6 +74,8 @@ pub use stacks::Stack;
 mod shared_links;
 pub use shared_links::{SharedLink, SharedLinkOptions, SharedLinkTarget, share_url};
 mod models;
+mod mtls_client;
+pub use mtls_client::build_tls_client;
 mod suggestions;
 pub use suggestions::{SuggestionContext, SuggestionField};
 mod tags;
@@ -173,8 +175,10 @@ pub(super) struct AlbumSummary {
 
 /// Asynchronous Immich API client with failover and request serialization.
 pub struct ImmichApiClient {
-    /// Internal HTTP client instance.
+    /// Default HTTP client instance (also used for unscoped / third-party requests).
     pub client: Client,
+    /// Optional route-scoped mTLS / custom-CA HTTP client.
+    mtls_client: RwLock<Option<mtls_client::ScopedTlsClient>>,
     /// Configuration settings wrapper.
     settings: RwLock<ApiClientSettings>,
     /// The currently active connection and its selected route (LAN vs WAN).
@@ -219,13 +223,7 @@ impl ImmichApiClient {
         api_key: String,
         custom_headers: Vec<crate::config::CustomHeader>,
     ) -> Self {
-        let client = Client::builder()
-            .connect_timeout(Duration::from_secs(15))
-            .read_timeout(Duration::from_secs(60))
-            .pool_max_idle_per_host(THUMBNAIL_DOWNLOADS + PREVIEW_DOWNLOADS) // reuse connections across thumbnail bursts
-            .pool_idle_timeout(Duration::from_secs(90)) // drop idle connections after 90s
-            .build()
-            .unwrap_or_default();
+        let client = mtls_client::build_default_client();
 
         let int = internal_url.trim_end_matches('/').to_string();
         let ext = external_url.trim_end_matches('/').to_string();
@@ -238,6 +236,7 @@ impl ImmichApiClient {
 
         Self {
             client,
+            mtls_client: RwLock::new(None),
             settings: RwLock::new(ApiClientSettings {
                 internal_url: int,
                 external_url: ext,
@@ -328,7 +327,7 @@ impl ImmichApiClient {
     ) -> reqwest::RequestBuilder {
         let settings = self.settings_snapshot();
         let request = self
-            .client
+            .client_for_url(url)
             .request(method, url)
             .header("x-api-key", &settings.api_key);
         self.apply_custom_headers(request, url)
@@ -475,6 +474,8 @@ where
 
 #[cfg(test)]
 mod header_tests;
+#[cfg(test)]
+mod mtls_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

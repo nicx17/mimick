@@ -6,8 +6,8 @@ use glib::clone;
 use gtk::prelude::*;
 use libadwaita as adw;
 
-use crate::api_client::ImmichApiClient;
-use crate::config::CustomHeader;
+use crate::api_client::{ImmichApiClient, build_tls_client};
+use crate::config::{CustomHeader, MtlsCredentials};
 use crate::i18n::fill;
 use crate::settings_window::connectivity::ConnectivityWidgets;
 use crate::settings_window::show_alert;
@@ -40,9 +40,15 @@ fn connection_summary(
 }
 
 /// Ping the enabled addresses off the GTK thread and show the result in the Connection row.
-pub(crate) fn connect_test_button(conn: &ConnectivityWidgets, api_client: Arc<ImmichApiClient>) {
+pub(crate) fn connect_test_button(
+    window: &adw::ApplicationWindow,
+    conn: &ConnectivityWidgets,
+    api_client: Arc<ImmichApiClient>,
+) {
     let status_row = conn.status_row.downgrade();
     conn.test_btn.connect_clicked(clone!(
+        #[weak]
+        window,
         #[weak(rename_to = internal_switch)]
         conn.internal_switch,
         #[weak(rename_to = external_switch)]
@@ -53,6 +59,8 @@ pub(crate) fn connect_test_button(conn: &ConnectivityWidgets, api_client: Arc<Im
         conn.external_entry,
         #[strong(rename_to = custom_headers)]
         conn.custom_headers,
+        #[strong(rename_to = mtls)]
+        conn.mtls,
         move |btn| {
             let input = ping_input(
                 &internal_switch,
@@ -60,24 +68,37 @@ pub(crate) fn connect_test_button(conn: &ConnectivityWidgets, api_client: Arc<Im
                 &external_switch,
                 &external_entry,
                 &custom_headers,
+                &mtls,
             );
-            handle_test_click(btn, &status_row, api_client.clone(), input);
+            handle_test_click(&window, btn, &status_row, api_client.clone(), input);
         }
     ));
 }
 
 fn handle_test_click(
+    window: &adw::ApplicationWindow,
     btn: &gtk::Button,
     status_row: &glib::WeakRef<adw::ActionRow>,
     api_client: Arc<ImmichApiClient>,
     input: PingInput,
 ) {
+    let custom_tls = if input.mtls.is_active() {
+        match build_tls_client(&input.mtls) {
+            Ok(client) => Some((input.mtls.config.scope, client)),
+            Err(err) => {
+                show_alert(window, &gettext("Invalid Client Certificate / TLS"), &err);
+                return;
+            }
+        }
+    } else {
+        None
+    };
     btn.set_sensitive(false);
     let (internal_on, external_on) = (!input.internal.is_empty(), !input.external.is_empty());
     if let Some(row) = status_row.upgrade() {
         row.set_subtitle(&gettext("Testing…"));
     }
-    let rx = spawn_ping(api_client, input);
+    let rx = spawn_ping(api_client, input, custom_tls);
     let (status_row, btn) = (status_row.clone(), btn.clone());
     glib::MainContext::default().spawn_local(async move {
         let Ok((int_ok, ext_ok)) = rx.await else {
@@ -99,6 +120,7 @@ struct PingInput {
     internal: String,
     external: String,
     headers: Vec<CustomHeader>,
+    mtls: MtlsCredentials,
 }
 
 fn ping_input(
@@ -107,6 +129,7 @@ fn ping_input(
     external_switch: &gtk::Switch,
     external_entry: &gtk::Entry,
     custom_headers: &std::rc::Rc<std::cell::RefCell<Vec<CustomHeader>>>,
+    mtls: &std::rc::Rc<std::cell::RefCell<MtlsCredentials>>,
 ) -> PingInput {
     let enabled_url = |switch: &gtk::Switch, entry: &gtk::Entry| {
         if switch.is_active() {
@@ -119,30 +142,55 @@ fn ping_input(
         internal: enabled_url(internal_switch, internal_entry),
         external: enabled_url(external_switch, external_entry),
         headers: custom_headers.borrow().clone(),
+        mtls: mtls.borrow().clone(),
     }
 }
 
 /// Ping both addresses on Tokio; resolves to `(internal_ok, external_ok)`.
-/// Reuses the app-wide API client: a new one per click opens a connection pool
-/// that lingers ~30s after the test completes.
+/// Reuses the app-wide API client unless unsaved mTLS settings apply to that route.
 fn spawn_ping(
     api_client: Arc<ImmichApiClient>,
     input: PingInput,
+    custom_tls: Option<(crate::config::HeaderScope, reqwest::Client)>,
 ) -> tokio::sync::oneshot::Receiver<(bool, bool)> {
     let (tx, rx) = tokio::sync::oneshot::channel();
     tokio::spawn(async move {
-        let headers = &input.headers;
-        let int_ok = !input.internal.is_empty()
-            && api_client
-                .ping_url_custom(&input.internal, false, headers)
-                .await;
-        let ext_ok = !input.external.is_empty()
-            && api_client
-                .ping_url_custom(&input.external, true, headers)
-                .await;
+        let int_ok = ping_route(
+            &api_client,
+            &input.internal,
+            false,
+            &input.headers,
+            &custom_tls,
+        )
+        .await;
+        let ext_ok = ping_route(
+            &api_client,
+            &input.external,
+            true,
+            &input.headers,
+            &custom_tls,
+        )
+        .await;
         let _ = tx.send((int_ok, ext_ok));
     });
     rx
+}
+
+async fn ping_route(
+    api_client: &ImmichApiClient,
+    url: &str,
+    is_external: bool,
+    headers: &[CustomHeader],
+    custom_tls: &Option<(crate::config::HeaderScope, reqwest::Client)>,
+) -> bool {
+    if url.is_empty() {
+        return false;
+    }
+    let client = match custom_tls {
+        Some((scope, tls_client)) if scope.matches_route(is_external) => tls_client,
+        _ => &api_client.client,
+    };
+    ImmichApiClient::ping_url_with_client(client, url, is_external, headers).await
 }
 
 /// At least one server URL must stay enabled; each entry is editable only while enabled.

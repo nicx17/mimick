@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 14:23+0530\n"
+"POT-Creation-Date: 2026-12-31 13:24+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: German\n"
@@ -17,19 +17,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/about.rs:49
+#: src/about.rs:51
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: src/about.rs:51
+#: src/about.rs:53
 msgid "Attribution"
 msgstr "Danksagungen"
 
-#: src/about.rs:53
+#: src/about.rs:55
 msgid "Special Thanks"
 msgstr "Besonderer Dank"
 
-#: src/about.rs:56
+#: src/about.rs:58
 msgid "Built With"
 msgstr "Erstellt mit"
 
@@ -55,11 +55,11 @@ msgstr "Alben können nicht abgerufen werden, um ihre Existenz zu überprüfen"
 msgid "Could not reach the Immich server"
 msgstr "Der Immich-Server konnte nicht erreicht werden"
 
-#: src/api_client/connectivity.rs:158 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:132 src/library/masonry/canvas.rs:537
 msgid "Offline Mode is enabled"
 msgstr "Der Offline-Modus ist aktiviert"
 
-#: src/api_client/connectivity.rs:162 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:136 src/library/masonry/canvas.rs:537
 msgid "No active connection"
 msgstr "Keine aktive Verbindung"
 
@@ -145,7 +145,7 @@ msgstr "Immich konnte {subject} nicht annehmen"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:362
+#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:373
 msgid "Unnamed"
 msgstr "Unbenannt"
 
@@ -411,6 +411,77 @@ msgstr "ALLE"
 msgid "LAN"
 msgstr "LAN"
 
+#: src/config/mtls.rs:25
+msgid "PKCS#12 (.p12 / .pfx)"
+msgstr "PKCS#12 (.p12 / .pfx)"
+
+#: src/config/mtls.rs:26
+msgid "PEM Certificate + Key"
+msgstr "PEM-Zertifikat + Schlüssel"
+
+#: src/config/mtls.rs:120
+msgid "Client certificate file is missing."
+msgstr "Die Client-Zertifikatsdatei fehlt."
+
+#: src/config/mtls.rs:139
+msgid "Custom CA certificate file is missing."
+msgstr "Die benutzerdefinierte CA-Zertifikatsdatei fehlt."
+
+#: src/config/mtls.rs:148
+msgid "The file is not a valid PKCS#12 (.p12 / .pfx) certificate."
+msgstr "Die Datei ist kein gültiges PKCS#12-Zertifikat (.p12 / .pfx)."
+
+#: src/config/mtls.rs:150
+msgid "Could not unlock the PKCS#12 certificate. Check the export password."
+msgstr "Das PKCS#12-Zertifikat konnte nicht entsperrt werden. Prüfen Sie das Exportpasswort."
+
+#: src/config/mtls.rs:154
+msgid ""
+"The PKCS#12 file must contain both a client certificate and its private key."
+msgstr "Die PKCS#12-Datei muss sowohl ein Client-Zertifikat als auch dessen privaten Schlüssel enthalten."
+
+#: src/config/mtls.rs:158
+msgid "Invalid PKCS#12 identity"
+msgstr "Ungültige PKCS#12-Identität"
+
+#: src/config/mtls.rs:171
+msgid "Could not read a PEM X.509 certificate from the selected file."
+msgstr "Aus der ausgewählten Datei konnte kein PEM-X.509-Zertifikat gelesen werden."
+
+#: src/config/mtls.rs:174
+msgid "No X.509 certificate was found in the selected PEM file."
+msgstr "In der ausgewählten PEM-Datei wurde kein X.509-Zertifikat gefunden."
+
+#: src/config/mtls.rs:181
+msgid "Could not normalize the private key to PKCS#8 format."
+msgstr "Der private Schlüssel konnte nicht in das PKCS#8-Format normalisiert werden."
+
+#: src/config/mtls.rs:186
+msgid "Could not encode certificate chain."
+msgstr "Zertifikatskette konnte nicht kodiert werden."
+
+#: src/config/mtls.rs:190
+msgid "Invalid PEM certificate or key"
+msgstr "Ungültiges PEM-Zertifikat oder ungültiger Schlüssel"
+
+#: src/config/mtls.rs:200
+msgid ""
+"No private key was found, or the private key is encrypted and needs a "
+"passphrase."
+msgstr "Es wurde kein privater Schlüssel gefunden oder der private Schlüssel ist verschlüsselt und benötigt eine Passphrase."
+
+#: src/config/mtls.rs:207
+msgid "Could not read the PEM private key. Check the file and passphrase."
+msgstr "Der private PEM-Schlüssel konnte nicht gelesen werden. Prüfen Sie die Datei und die Passphrase."
+
+#: src/config/mtls.rs:227
+msgid "Invalid CA certificate in PEM bundle."
+msgstr "Ungültiges CA-Zertifikat im PEM-Bundle."
+
+#: src/config/mtls.rs:231
+msgid "The file is not a valid PEM or DER X.509 CA certificate."
+msgstr "Die Datei ist kein gültiges PEM- oder DER-X.509-CA-Zertifikat."
+
 #: src/library/about_dialog.rs:40
 msgid "Repository"
 msgstr "Repository"
@@ -485,9 +556,10 @@ msgstr ""
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog_widgets.rs:19
+#: src/library/map/track_geotag/widgets.rs:356
 #: src/library/people_view/bulk.rs:371 src/library/shared_links_view.rs:381
 #: src/library/sharing_view.rs:405 src/library/tags_view.rs:369
-#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:334
+#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:341
 #: src/settings_window/watch_folders/rules_dialog.rs:143
 #: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
@@ -884,9 +956,9 @@ msgid "Profile"
 msgstr "Profil"
 
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
-#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
+#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:188
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:517
+#: src/library/map/location_dialog.rs:67 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
@@ -989,7 +1061,7 @@ msgid "Add to Existing Link…"
 msgstr "Zu bestehendem Link hinzufügen…"
 
 #: src/library/actions.rs:277 src/library/people_view/bulk.rs:102
-#: src/library/utilities.rs:198
+#: src/library/utilities.rs:239
 #, rust-format
 msgid "{n} selected"
 msgid_plural "{n} selected"
@@ -1162,11 +1234,12 @@ msgstr "{used} von {total} · {free} frei"
 msgid "Library Totals"
 msgstr "Mediathek gesamt"
 
-#: src/library/admin/overview.rs:194 src/library/content_state.rs:119
-#: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
-#: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:109 src/library/memories_view.rs:232
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
+#: src/library/admin/overview.rs:194 src/library/bulk_more.rs:279
+#: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
+#: src/library/export_dialog.rs:188 src/library/header_format.rs:177
+#: src/library/map/markers.rs:175 src/library/memories.rs:109
+#: src/library/memories_view.rs:232 src/library/server_stats_dialog.rs:227
+#: src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
@@ -1694,7 +1767,7 @@ msgid "Rename…"
 msgstr "Umbenennen…"
 
 #: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:36
-#: src/library/window_layout/bulk_bar.rs:251
+#: src/library/window_layout/bulk_bar.rs:270
 msgid "Edit Description…"
 msgstr "Beschreibung bearbeiten…"
 
@@ -1776,6 +1849,7 @@ msgid "Pick which directions to apply."
 msgstr "Wählen Sie, welche Richtungen angewendet werden sollen."
 
 #: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
+#: src/library/map/track_geotag/widgets.rs:101
 msgid "Apply"
 msgstr "Anwenden"
 
@@ -2005,7 +2079,7 @@ msgid "Could Not Remove Person"
 msgstr "Person konnte nicht entfernt werden"
 
 #: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
-#: src/settings_window/connectivity.rs:336
+#: src/settings_window/connectivity.rs:343
 msgid "Add"
 msgstr "Hinzufügen"
 
@@ -2108,7 +2182,9 @@ msgstr "Keine Offline-Alben"
 
 #: src/library/albums_view/list.rs:230
 msgid "Mark albums as Available Offline while connected to view them here."
-msgstr "Markieren Sie Alben bei bestehender Verbindung als „Offline verfügbar“, um sie hier anzuzeigen."
+msgstr ""
+"Markieren Sie Alben bei bestehender Verbindung als „Offline verfügbar“, um "
+"sie hier anzuzeigen."
 
 #: src/library/albums_view/list.rs:234
 msgid "Couldn't Tell Which Albums Are Yours"
@@ -2130,7 +2206,7 @@ msgstr ""
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
-#: src/library/source_header/enrichment.rs:223
+#: src/library/source_header/enrichment.rs:234
 msgid "Make Available Offline"
 msgstr "Offline verfügbar machen"
 
@@ -2150,12 +2226,12 @@ msgid "Download"
 msgstr "Herunterladen"
 
 #: src/library/albums_view/menu.rs:50
-#: src/library/source_header/enrichment.rs:336
+#: src/library/source_header/enrichment.rs:347
 msgid "Leave Album…"
 msgstr "Album verlassen…"
 
 #: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
-#: src/library/source_header/enrichment.rs:221
+#: src/library/source_header/enrichment.rs:232
 msgid "Remove Offline Copy"
 msgstr "Offline-Kopie entfernen"
 
@@ -2194,11 +2270,11 @@ msgstr "Konnte nicht dearchiviert werden"
 msgid "Unarchive selected"
 msgstr "Ausgewählte dearchivieren"
 
-#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:82
+#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:93
 msgid "Archive selected"
 msgstr "Ausgewählte archivieren"
 
-#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:59
+#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:44
 msgid "Could Not Load Info"
 msgstr "Informationen konnten nicht geladen werden"
 
@@ -2214,7 +2290,7 @@ msgstr "Datum und Uhrzeit auswählen"
 msgid "Favorite"
 msgstr "Favorit"
 
-#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:174
+#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:187
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
@@ -2228,7 +2304,7 @@ msgstr "Informationen bearbeiten"
 msgid "Could Not Save Info"
 msgstr "Informationen konnten nicht gespeichert werden"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:185
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:220
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich hat die Aktualisierung abgelehnt: {err}"
@@ -2420,60 +2496,60 @@ msgstr "Verschieben"
 msgid "Change Date and Time"
 msgstr "Datum und Uhrzeit ändern"
 
-#: src/library/bulk_more.rs:73
+#: src/library/bulk_more.rs:86 src/library/bulk_more.rs:266
 msgid "Only the owner can change these photos"
 msgstr "Nur der Eigentümer kann diese Fotos ändern"
 
-#: src/library/bulk_more.rs:107
+#: src/library/bulk_more.rs:120
 msgid "Unfavorite selected"
 msgstr "Aus Favoriten entfernen"
 
-#: src/library/bulk_more.rs:112 src/library/window_layout/bulk_bar.rs:247
+#: src/library/bulk_more.rs:125 src/library/window_layout/bulk_bar.rs:266
 msgid "Favorite selected"
 msgstr "Zu Favoriten hinzufügen"
 
-#: src/library/bulk_more.rs:127
+#: src/library/bulk_more.rs:140
 msgid "Couldn't update favorites"
 msgstr "Favoriten konnten nicht aktualisiert werden"
 
-#: src/library/bulk_more.rs:139
+#: src/library/bulk_more.rs:152
 #, rust-format
 msgid "Added {n} photo to favorites"
 msgid_plural "Added {n} photos to favorites"
 msgstr[0] "{n} Foto zu Favoriten hinzugefügt"
 msgstr[1] "{n} Fotos zu Favoriten hinzugefügt"
 
-#: src/library/bulk_more.rs:145
+#: src/library/bulk_more.rs:158
 #, rust-format
 msgid "Removed {n} photo from favorites"
 msgid_plural "Removed {n} photos from favorites"
 msgstr[0] "{n} Foto aus Favoriten entfernt"
 msgstr[1] "{n} Fotos aus Favoriten entfernt"
 
-#: src/library/bulk_more.rs:161
+#: src/library/bulk_more.rs:174
 #, rust-format
 msgid "Describe {n} Photo"
 msgid_plural "Describe {n} Photos"
 msgstr[0] "{n} Foto beschreiben"
 msgstr[1] "{n} Fotos beschreiben"
 
-#: src/library/bulk_more.rs:172
+#: src/library/bulk_more.rs:185
 msgid "Each photo gets this description in place of its own."
 msgstr "Jedes Foto erhält diese Beschreibung anstelle seiner eigenen."
 
-#: src/library/bulk_more.rs:191
+#: src/library/bulk_more.rs:204
 msgid "Select one photo and one video to link"
 msgstr "Ein Foto und ein Video zum Verknüpfen auswählen"
 
-#: src/library/bulk_more.rs:206
+#: src/library/bulk_more.rs:219
 msgid "Select at least one photo to export"
 msgstr "Mindestens ein Foto zum Exportieren auswählen"
 
-#: src/library/bulk_more.rs:240
+#: src/library/bulk_more.rs:253
 msgid "Description saved"
 msgstr "Beschreibung gespeichert"
 
-#: src/library/bulk_more.rs:241
+#: src/library/bulk_more.rs:254
 msgid "Couldn't save the description"
 msgstr "Beschreibung konnte nicht gespeichert werden"
 
@@ -2664,7 +2740,7 @@ msgid "Version unavailable"
 msgstr "Version nicht verfügbar"
 
 #: src/library/content_state.rs:138 src/library/window_layout.rs:332
-#: src/offline_cache/mod.rs:113
+#: src/offline_cache/mod.rs:115
 msgid "Offline Mode"
 msgstr "Offline-Modus"
 
@@ -2718,7 +2794,7 @@ msgstr ""
 msgid "Copy Image"
 msgstr "Bild kopieren"
 
-#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:74
+#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:84
 msgid "Export for Sharing…"
 msgstr "Zum Teilen exportieren…"
 
@@ -3137,6 +3213,7 @@ msgid "By when the photos were taken"
 msgstr "Nach Aufnahmezeitpunkt der Fotos"
 
 #: src/library/explore_view/calendar.rs:92 src/library/folders_view/rows.rs:171
+#: src/library/map/view/render.rs:234
 msgid "Show Photos"
 msgstr "Fotos anzeigen"
 
@@ -3163,9 +3240,9 @@ msgstr "Weniger"
 #: src/library/explore_view/calendar.rs:336
 #: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:381
 #: src/library/shared_links_view.rs:181
-#: src/library/source_header/enrichment.rs:342
-#: src/library/source_header/enrichment.rs:376
-#: src/library/source_header/enrichment.rs:435
+#: src/library/source_header/enrichment.rs:353
+#: src/library/source_header/enrichment.rs:387
+#: src/library/source_header/enrichment.rs:446
 msgid "More"
 msgstr "Mehr"
 
@@ -3376,7 +3453,7 @@ msgid "Born {date}"
 msgstr "Geboren: {date}"
 
 #. Translators: strftime day and month that start a date range, e.g. "30 Dec".
-#: src/library/header_format.rs:84 src/library/map/nearby.rs:129
+#: src/library/header_format.rs:84 src/library/map/nearby.rs:130
 msgid "%-d %b"
 msgstr "%-d. %b"
 
@@ -3535,7 +3612,7 @@ msgid "Location"
 msgstr "Standort"
 
 #: src/library/lightbox/details.rs:252
-#: src/library/map/location_dialog_widgets.rs:103
+#: src/library/map/location_dialog_widgets.rs:141
 msgid "Place"
 msgstr "Ort"
 
@@ -4265,18 +4342,26 @@ msgid "Point north"
 msgstr "Nach Norden ausrichten"
 
 #: src/library/map/controls.rs:153
-msgid "More Styles"
-msgstr "Weitere Stile"
+msgid "Classic & Lookalikes"
+msgstr "Klassisch & ähnliche Stile"
 
-#: src/library/map/controls.rs:158 src/settings_window/appearance.rs:18
+#: src/library/map/controls.rs:156
+msgid "Vector Themes"
+msgstr "Vektor-Designs"
+
+#: src/library/map/controls.rs:158
+msgid "Satellite & Terrain"
+msgstr "Satellit & Gelände"
+
+#: src/library/map/controls.rs:161 src/settings_window/appearance.rs:18
 msgid "Appearance"
 msgstr "Erscheinungsbild"
 
-#: src/library/map/controls.rs:289
+#: src/library/map/controls.rs:303
 msgid "No photos in this area"
 msgstr "Keine Fotos in diesem Bereich"
 
-#: src/library/map/controls.rs:300
+#: src/library/map/controls.rs:314
 msgid "Your location isn't available"
 msgstr "Ihr Standort ist nicht verfügbar"
 
@@ -4307,53 +4392,62 @@ msgstr ""
 "Standortdienste sind nicht verfügbar ({err}). Stellen Sie sicher, dass sie "
 "aktiviert sind."
 
-#: src/library/map/location_dialog.rs:130
+#: src/library/map/location_dialog.rs:165
 msgid "Choose"
 msgstr "Auswählen"
 
-#: src/library/map/location_dialog.rs:183
+#: src/library/map/location_dialog.rs:218
 msgid "Could Not Set Location"
 msgstr "Standort konnte nicht festgelegt werden"
 
-#: src/library/map/location_dialog.rs:224 src/library/map/search.rs:34
+#: src/library/map/location_dialog/picker.rs:66 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "Orte suchen"
 
-#: src/library/map/location_dialog.rs:315
+#: src/library/map/location_dialog/picker.rs:178
 msgid "Looking up…"
 msgstr "Wird gesucht…"
 
-#: src/library/map/location_dialog.rs:337
+#: src/library/map/location_dialog/picker.rs:200
 msgid "No place name here"
 msgstr "Kein Ortsname an dieser Stelle"
 
-#: src/library/map/location_dialog.rs:341
+#: src/library/map/location_dialog/picker.rs:204
 msgid "Place name unavailable"
 msgstr "Ortsname nicht verfügbar"
 
 #: src/library/map/location_dialog_widgets.rs:24
-#: src/library/map/location_dialog_widgets.rs:33
+#: src/library/map/location_dialog_widgets.rs:41
 msgid "Set Location"
 msgstr "Standort festlegen"
 
-#: src/library/map/location_dialog_widgets.rs:81
+#: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/track_geotag/widgets.rs:173
+msgid "Toggle satellite view"
+msgstr "Satellitenansicht umschalten"
+
+#: src/library/map/location_dialog_widgets.rs:119
 msgid "Latitude, Longitude"
 msgstr "Breitengrad, Längengrad"
 
-#: src/library/map/location_dialog_widgets.rs:85
+#: src/library/map/location_dialog_widgets.rs:123
 msgid "Use current location"
 msgstr "Aktuellen Standort verwenden"
 
-#: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/location_dialog_widgets.rs:129
 msgid "Paste coordinates"
 msgstr "Koordinaten einfügen"
 
-#: src/library/map/markers.rs:92
+#: src/library/map/location_dialog_widgets.rs:164
+msgid "Remove Location"
+msgstr "Standort entfernen"
+
+#: src/library/map/markers.rs:142
 msgid "You are here"
 msgstr "Sie sind hier"
 
-#: src/library/map/markers.rs:118
+#: src/library/map/markers.rs:168
 #, rust-format
 msgid "{n} photo in {place}"
 msgid_plural "{n} photos in {place}"
@@ -4368,7 +4462,7 @@ msgstr "Auf Karte anzeigen"
 msgid "Photo location"
 msgstr "Fotostandort"
 
-#: src/library/map/nearby.rs:141
+#: src/library/map/nearby.rs:142
 msgid "Taken Nearby"
 msgstr "In der Nähe aufgenommen"
 
@@ -4377,34 +4471,34 @@ msgstr "In der Nähe aufgenommen"
 msgid "Photon asked to wait {seconds} s"
 msgstr "Photon bittet um {seconds} s Wartezeit"
 
-#: src/library/map/place_search.rs:267
+#: src/library/map/place_search.rs:240
+msgid "No places found"
+msgstr "Keine Orte gefunden"
+
+#: src/library/map/place_search.rs:274
 msgid "Searching…"
 msgstr "Wird gesucht…"
 
-#: src/library/map/place_search.rs:335
+#: src/library/map/place_search.rs:342
 msgid "Address"
 msgstr "Adresse"
 
-#: src/library/map/satellite.rs:31 src/library/map/styles.rs:115
+#: src/library/map/satellite.rs:34 src/library/map/styles.rs:133
 msgid "Satellite"
 msgstr "Satellit"
 
-#: src/library/map/satellite.rs:155
+#: src/library/map/satellite.rs:159
 msgid "No satellite imagery here"
 msgstr "Keine Satellitenbilder an dieser Stelle"
 
-#: src/library/map/satellite.rs:239
+#: src/library/map/satellite.rs:245
 msgid "Cancelled"
 msgstr "Abgebrochen"
 
-#: src/library/map/satellite.rs:280 src/library/map/satellite.rs:295
+#: src/library/map/satellite.rs:324 src/library/map/satellite.rs:339
 #, rust-format
 msgid "VersaTiles asked to wait {seconds} s"
 msgstr "VersaTiles bittet um {seconds} s Wartezeit"
-
-#: src/library/map/search.rs:213
-msgid "No places found"
-msgstr "Keine Orte gefunden"
 
 #: src/library/map/settings.rs:50
 msgid "All Time"
@@ -4484,64 +4578,299 @@ msgstr "Anzeigen"
 msgid "Date Range"
 msgstr "Datumsbereich"
 
-#: src/library/map/status.rs:29
+#: src/library/map/status.rs:32
 msgid "Loading Map…"
 msgstr "Karte wird geladen…"
 
-#: src/library/map/status.rs:31
+#: src/library/map/status.rs:37 src/library/offline_ui.rs:268
+msgid "Unavailable Offline"
+msgstr "Offline nicht verfügbar"
+
+#: src/library/map/status.rs:39
+msgid ""
+"Save albums as Available Offline or connect to your server to view map "
+"markers."
+msgstr ""
+"Markieren Sie Alben als „Offline verfügbar“ oder verbinden Sie sich mit "
+"Ihrem Server, um Kartenmarkierungen anzuzeigen."
+
+#: src/library/map/status.rs:44
 msgid "No Photos With a Location"
 msgstr "Keine Fotos mit Standort"
 
-#: src/library/map/status.rs:32
+#: src/library/map/status.rs:45
 msgid "Photos with GPS data, or a location you set, appear here"
 msgstr ""
 "Fotos mit GPS-Daten oder einem von Ihnen festgelegten Standort erscheinen "
 "hier"
 
-#: src/library/map/status.rs:34
+#: src/library/map/status.rs:49
 msgid "Could Not Load the Map"
 msgstr "Karte konnte nicht geladen werden"
 
-#: src/library/map/styles.rs:99
+#: src/library/map/styles.rs:115
+msgid "Bright"
+msgstr "Hell"
+
+#: src/library/map/styles.rs:116
 msgid "Colorful"
 msgstr "Farbenfroh"
 
-#: src/library/map/styles.rs:100
+#: src/library/map/styles.rs:117
 msgid "Natural"
 msgstr "Natürlich"
 
-#: src/library/map/styles.rs:101
+#: src/library/map/styles.rs:118
 msgid "Muted"
 msgstr "Gedämpft"
 
-#: src/library/map/styles.rs:102
+#: src/library/map/styles.rs:119
 msgid "Gray"
 msgstr "Grau"
 
-#: src/library/map/styles.rs:118
+#: src/library/map/styles.rs:134
+msgid "Hybrid"
+msgstr "Hybrid"
+
+#: src/library/map/styles.rs:138
 msgid "Humanitarian"
 msgstr "Humanitär"
 
-#: src/library/map/styles.rs:181 src/library/theme.rs:20
+#: src/library/map/styles.rs:207 src/library/theme.rs:20
 #: src/settings_window/appearance.rs:21
 msgid "Follow System"
 msgstr "Dem System folgen"
 
-#: src/library/map/styles.rs:182 src/library/theme.rs:21
+#: src/library/map/styles.rs:208 src/library/theme.rs:21
 #: src/settings_window/appearance.rs:21
 msgid "Light"
 msgstr "Hell"
 
-#: src/library/map/styles.rs:183 src/library/theme.rs:22
+#: src/library/map/styles.rs:209 src/library/theme.rs:22
 #: src/settings_window/appearance.rs:21
 msgid "Dark"
 msgstr "Dunkel"
 
-#: src/library/map/view.rs:230
+#: src/library/map/track_geotag.rs:157
+msgid "GPS Tracks (.gpx, .geojson, .json)"
+msgstr "GPS-Tracks (.gpx, .geojson, .json)"
+
+#: src/library/map/track_geotag.rs:162 src/library/utilities/controls.rs:30
+#: src/settings_window/behavior.rs:182
+#: src/settings_window/connectivity/mtls_ui.rs:404
+msgid "All Files"
+msgstr "Alle Dateien"
+
+#: src/library/map/track_geotag.rs:169
+msgid "Select GPX or GeoJSON Track"
+msgstr "GPX- oder GeoJSON-Track auswählen"
+
+#: src/library/map/track_geotag.rs:202
+msgid "Could Not Load Track"
+msgstr "Track konnte nicht geladen werden"
+
+#: src/library/map/track_geotag.rs:211
+#, rust-format
+msgid "{n} point"
+msgid_plural "{n} points"
+msgstr[0] "{n} Punkt"
+msgstr[1] "{n} Punkte"
+
+#: src/library/map/track_geotag.rs:334
+#, rust-format
+msgid "Matched {matched} of {total} photo"
+msgid_plural "Matched {matched} of {total} photos"
+msgstr[0] "{matched} von {total} Foto zugeordnet"
+msgstr[1] "{matched} von {total} Fotos zugeordnet"
+
+#: src/library/map/track_geotag.rs:345
+#, rust-format
+msgid "{n} outside track time"
+msgstr "{n} außerhalb der Track-Zeit"
+
+#: src/library/map/track_geotag.rs:351
+#, rust-format
+msgid "{n} already geotagged"
+msgstr "{n} bereits mit Geodaten versehen"
+
+#: src/library/map/track_geotag.rs:451
+#, rust-format
+msgid "Geotagged {n} photo from track"
+msgid_plural "Geotagged {n} photos from track"
+msgstr[0] "{n} Foto aus Track mit Geodaten versehen"
+msgstr[1] "{n} Fotos aus Track mit Geodaten versehen"
+
+#: src/library/map/track_geotag.rs:471
+msgid "Could Not Geotag All Photos"
+msgstr "Nicht alle Fotos konnten mit Geodaten versehen werden"
+
+#: src/library/map/track_geotag.rs:473
+#, rust-format
+msgid "Immich rejected a location update: {err}"
+msgstr "Immich hat eine Standortaktualisierung abgelehnt: {err}"
+
+#: src/library/map/track_geotag/parser.rs:54
+msgid "Track file exceeds the 50 MB size limit."
+msgstr "Die Track-Datei überschreitet das Größenlimit von 50 MB."
+
+#: src/library/map/track_geotag/parser.rs:57
+msgid "Could not read the track file as UTF-8 text."
+msgstr "Die Track-Datei konnte nicht als UTF-8-Text gelesen werden."
+
+#: src/library/map/track_geotag/parser.rs:74
+msgid ""
+"Unsupported track format. Select a GPX (.gpx) or GeoJSON (.geojson / .json) "
+"file."
+msgstr "Nicht unterstütztes Track-Format. Wählen Sie eine GPX- (.gpx) oder GeoJSON-Datei (.geojson / .json) aus."
+
+#: src/library/map/track_geotag/parser.rs:79
+msgid "This track does not contain any GPS points with timestamps."
+msgstr "Dieser Track enthält keine GPS-Punkte mit Zeitstempeln."
+
+#: src/library/map/track_geotag/parser.rs:87
+msgid "Could not parse the GPX XML document."
+msgstr "Das GPX-XML-Dokument konnte nicht verarbeitet werden."
+
+#: src/library/map/track_geotag/parser.rs:90
+msgid "The XML file is not a GPX document."
+msgstr "Die XML-Datei ist kein GPX-Dokument."
+
+#: src/library/map/track_geotag/parser.rs:173
+msgid "Could not parse the GeoJSON file."
+msgstr "Die GeoJSON-Datei konnte nicht verarbeitet werden."
+
+#: src/library/map/track_geotag/widgets.rs:125
+msgid "Track File"
+msgstr "Track-Datei"
+
+#: src/library/map/track_geotag/widgets.rs:126
+msgid "Choose a GPX (.gpx) or GeoJSON (.geojson) track…"
+msgstr "GPX- (.gpx) oder GeoJSON-Track (.geojson) auswählen…"
+
+#: src/library/map/track_geotag/widgets.rs:210
+msgid "Use photo timestamp as-is (UTC)"
+msgstr "Foto-Zeitstempel unverändert verwenden (UTC)"
+
+#: src/library/map/track_geotag/widgets.rs:216
+msgid "Camera Time Zone"
+msgstr "Kamera-Zeitzone"
+
+#: src/library/map/track_geotag/widgets.rs:218
+msgid "Re-interpret local camera clock if photos lacked a time zone"
+msgstr "Lokale Kamerauhr neu interpretieren, falls Fotos keine Zeitzone hatten"
+
+#: src/library/map/track_geotag/widgets.rs:242
+msgid "Clock Offset (Hours)"
+msgstr "Uhrenversatz (Stunden)"
+
+#: src/library/map/track_geotag/widgets.rs:243
+msgid "Clock Offset (Minutes)"
+msgstr "Uhrenversatz (Minuten)"
+
+#: src/library/map/track_geotag/widgets.rs:244
+msgid "Clock Offset (Seconds)"
+msgstr "Uhrenversatz (Sekunden)"
+
+#: src/library/map/track_geotag/widgets.rs:250
+#: src/library/map/track_geotag/widgets.rs:269
+msgid "5 minutes"
+msgstr "5 Minuten"
+
+#: src/library/map/track_geotag/widgets.rs:251
+#: src/library/map/track_geotag/widgets.rs:270
+msgid "15 minutes"
+msgstr "15 Minuten"
+
+#: src/library/map/track_geotag/widgets.rs:252
+#: src/library/map/track_geotag/widgets.rs:271
+#: src/library/shared_link_dialog.rs:21
+msgid "1 hour"
+msgstr "1 Stunde"
+
+#: src/library/map/track_geotag/widgets.rs:253
+msgid "6 hours"
+msgstr "6 Stunden"
+
+#: src/library/map/track_geotag/widgets.rs:254
+msgid "24 hours"
+msgstr "24 Stunden"
+
+#: src/library/map/track_geotag/widgets.rs:258
+msgid "Max Interpolation Gap"
+msgstr "Max. Interpolationslücke"
+
+#: src/library/map/track_geotag/widgets.rs:259
+msgid "Largest time gap bridged between two track points"
+msgstr "Größte Zeitlücke, die zwischen zwei Track-Punkten überbrückt wird"
+
+#: src/library/map/track_geotag/widgets.rs:267
+msgid "Exact bounds only"
+msgstr "Nur exakte Track-Grenzen"
+
+#: src/library/map/track_geotag/widgets.rs:268
+msgid "1 minute"
+msgstr "1 Minute"
+
+#: src/library/map/track_geotag/widgets.rs:275
+msgid "Track Endpoint Tolerance"
+msgstr "Endpunkt-Toleranz"
+
+#: src/library/map/track_geotag/widgets.rs:277
+msgid "Snap photos taken slightly before or after the track"
+msgstr "Fotos zuordnen, die kurz vor oder nach dem Track aufgenommen wurden"
+
+#: src/library/map/track_geotag/widgets.rs:286
+msgid "Skip Already Geotagged Photos"
+msgstr "Bereits geotaggte Fotos überspringen"
+
+#: src/library/map/track_geotag/widgets.rs:294
+msgid "Preview Matches"
+msgstr "Treffervorschau"
+
+#: src/library/map/track_geotag/widgets.rs:318
+msgid "Time Zone & Clock Offset"
+msgstr "Zeitzone & Uhrenversatz"
+
+#: src/library/map/track_geotag/widgets.rs:319
+msgid "Align camera timestamps with the GPS track"
+msgstr "Kamera-Zeitstempel am GPS-Track ausrichten"
+
+#: src/library/map/track_geotag/widgets.rs:327
+msgid "Matching Rules"
+msgstr "Zuordnungsregeln"
+
+#: src/library/map/track_geotag/widgets.rs:328
+msgid "Interpolation gap and overwrite options"
+msgstr "Optionen für Interpolationslücke und Überschreiben"
+
+#: src/library/map/track_geotag/widgets.rs:357
+msgid "Geotag from Track"
+msgstr "Geotagging aus Track"
+
+#: src/library/map/track_geotag/widgets.rs:473
+#, rust-format
+msgid "±{s}s"
+msgstr "±{s} s"
+
+#: src/library/map/track_geotag/widgets.rs:477
+#, rust-format
+msgid "endpoint ±{s}s"
+msgstr "Endpunkt ±{s} s"
+
+#: src/library/map/track_geotag/widgets.rs:490
+msgid "Include this photo"
+msgstr "Dieses Foto einschließen"
+
+#: src/library/map/view.rs:250
 msgid "This Area"
 msgstr "Dieser Bereich"
 
-#: src/library/map/view.rs:494
+#: src/library/map/view/render.rs:241
+#: src/library/source_header/enrichment.rs:72
+msgid "Zoom to Area"
+msgstr "Auf Bereich zoomen"
+
+#: src/library/map/view/render.rs:273
 msgid "Map Area"
 msgstr "Kartenbereich"
 
@@ -4686,87 +5015,83 @@ msgstr "Serververwaltung"
 msgid "Offline — showing cached library"
 msgstr "Offline — zwischengespeicherte Bibliothek wird angezeigt"
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:172
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "Wiederholen"
 
-#: src/library/offline_ui.rs:86
+#: src/library/offline_ui.rs:87
 msgid "Still unable to reach the Immich server"
 msgstr "Immich-Server weiterhin nicht erreichbar"
 
-#: src/library/offline_ui.rs:156
+#: src/library/offline_ui.rs:161
 msgid "Offline Mode — showing cached library"
 msgstr "Offline-Modus — zwischengespeicherte Bibliothek wird angezeigt"
 
-#: src/library/offline_ui.rs:158
+#: src/library/offline_ui.rs:163
 msgid "Offline Mode — disk caching is off"
 msgstr "Offline-Modus — Datenträger-Caching ist aus"
 
-#: src/library/offline_ui.rs:160
+#: src/library/offline_ui.rs:165
 msgid "Go Online"
 msgstr "Online gehen"
 
-#: src/library/offline_ui.rs:163
+#: src/library/offline_ui.rs:168
 msgid "Server unreachable — showing cached library"
 msgstr ""
 "Server nicht erreichbar — zwischengespeicherte Bibliothek wird angezeigt"
 
-#: src/library/offline_ui.rs:165
+#: src/library/offline_ui.rs:170
 msgid "Server unreachable — disk caching is off"
 msgstr "Server nicht erreichbar — Datenträger-Caching ist aus"
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:220
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr "Offline-Kopie von „{name}“ entfernt"
 
-#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
+#: src/library/offline_ui.rs:227 src/library/offline_ui.rs:296
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
 msgstr ""
 "Aktivieren Sie „Dateien auf Datenträger zwischenspeichern“ in den "
 "Einstellungen, um Alben offline zu speichern"
 
-#: src/library/offline_ui.rs:228
+#: src/library/offline_ui.rs:233
 msgid "Connect to the server to make this album available offline"
 msgstr ""
 "Verbinden Sie sich mit dem Server, um dieses Album offline verfügbar zu "
 "machen"
 
-#: src/library/offline_ui.rs:235
+#: src/library/offline_ui.rs:240
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "„{name}“ wird für die Offline-Nutzung heruntergeladen…"
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:255
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "Offline-Download ({done}/{total})…"
 
-#: src/library/offline_ui.rs:253
+#: src/library/offline_ui.rs:258
 msgid "Downloading for offline use…"
 msgstr "Wird für die Offline-Nutzung heruntergeladen…"
 
-#: src/library/offline_ui.rs:254
+#: src/library/offline_ui.rs:259
 msgid "Available offline"
 msgstr "Offline verfügbar"
 
-#: src/library/offline_ui.rs:255
+#: src/library/offline_ui.rs:260
 msgid "Offline sync incomplete"
 msgstr "Offline-Synchronisierung unvollständig"
 
-#: src/library/offline_ui.rs:263
-msgid "Unavailable Offline"
-msgstr "Offline nicht verfügbar"
-
-#: src/library/offline_ui.rs:265
+#: src/library/offline_ui.rs:270
 msgid ""
 "Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr ""
 "Verbinden Sie sich mit dem Immich-Server oder deaktivieren Sie den Offline-"
 "Modus, um diese Seite anzuzeigen."
 
-#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:280 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4923,7 +5248,7 @@ msgstr "Person umbenennen"
 msgid "This name is used in search and on the People page."
 msgstr "Dieser Name wird in der Suche und auf der Seite „Personen“ verwendet."
 
-#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:269
+#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:288
 msgid "Clear selection"
 msgstr "Auswahl aufheben"
 
@@ -5258,7 +5583,7 @@ msgid "Timeline"
 msgstr "Zeitleiste"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:371
+#: src/library/source_header/enrichment.rs:382
 msgid "Hidden"
 msgstr "Ausgeblendet"
 
@@ -5461,10 +5786,6 @@ msgstr "{used} von {quota}"
 #: src/library/shared_link_dialog.rs:20
 msgid "Never"
 msgstr "Nie"
-
-#: src/library/shared_link_dialog.rs:21
-msgid "1 hour"
-msgstr "1 Stunde"
 
 #: src/library/shared_link_dialog.rs:22
 msgid "1 day"
@@ -6316,12 +6637,12 @@ msgstr "360°-Fotos"
 msgid "Video"
 msgstr "Video"
 
-#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:100
+#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:107
 #: src/settings_window/status.rs:48
 msgid "Connection"
 msgstr "Verbindung"
 
-#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:39
+#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:44
 #: src/settings_window/status.rs:50
 msgid "Server"
 msgstr "Server"
@@ -6506,43 +6827,43 @@ msgstr "Intelligente Suche"
 msgid "Most similar first"
 msgstr "Ähnlichste zuerst"
 
-#: src/library/source_header/enrichment.rs:73
+#: src/library/source_header/enrichment.rs:84
 msgid "Back to the map"
 msgstr "Zurück zur Karte"
 
-#: src/library/source_header/enrichment.rs:86
+#: src/library/source_header/enrichment.rs:97
 msgid "Full Grid"
 msgstr "Vollständiges Raster"
 
-#: src/library/source_header/enrichment.rs:198
+#: src/library/source_header/enrichment.rs:209
 msgid "Show on Map"
 msgstr "Auf Karte zeigen"
 
-#: src/library/source_header/enrichment.rs:243
+#: src/library/source_header/enrichment.rs:254
 msgid "Share album"
 msgstr "Album teilen"
 
-#: src/library/source_header/enrichment.rs:259
+#: src/library/source_header/enrichment.rs:270
 msgid "Download album"
 msgstr "Album herunterladen"
 
-#: src/library/source_header/enrichment.rs:278
+#: src/library/source_header/enrichment.rs:289
 msgid "Create share link"
 msgstr "Freigabelink erstellen"
 
-#: src/library/source_header/enrichment.rs:298
+#: src/library/source_header/enrichment.rs:309
 msgid "Search in album"
 msgstr "Im Album suchen"
 
-#: src/library/source_header/enrichment.rs:393
+#: src/library/source_header/enrichment.rs:404
 msgid "Remove from favorites"
 msgstr "Aus Favoriten entfernen"
 
-#: src/library/source_header/enrichment.rs:395
+#: src/library/source_header/enrichment.rs:406
 msgid "Add to favorites"
 msgstr "Zu Favoriten hinzufügen"
 
-#: src/library/source_header/enrichment.rs:414
+#: src/library/source_header/enrichment.rs:425
 #, rust-format
 msgid "In {path}"
 msgstr "In {path}"
@@ -7184,14 +7505,22 @@ msgstr "Fotos auswählen, dann »Datum ändern«"
 msgid "Select photos, then Add Location"
 msgstr "Fotos auswählen, dann »Ort hinzufügen«"
 
-#: src/library/utilities.rs:189
+#: src/library/utilities.rs:184
+msgid "Import Track"
+msgstr "Track importieren"
+
+#: src/library/utilities.rs:188
+msgid "Geotag photos from a GPX or GeoJSON track"
+msgstr "Fotos anhand eines GPX- oder GeoJSON-Tracks mit Geodaten versehen"
+
+#: src/library/utilities.rs:210
+msgid "No photos to geotag"
+msgstr "Keine Fotos zum Geotaggen"
+
+#: src/library/utilities.rs:230
 #, rust-format
 msgid "{size} in all"
 msgstr "Insgesamt {size}"
-
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
-msgid "All Files"
-msgstr "Alle Dateien"
 
 #: src/library/utilities/controls.rs:32
 msgid "Kind of file"
@@ -7419,47 +7748,51 @@ msgstr "Synchronisieren"
 msgid "Link"
 msgstr "Verknüpfen"
 
-#: src/library/window_layout/bulk_bar.rs:71
+#: src/library/window_layout/bulk_bar.rs:81
 msgid "Edit Tags…"
 msgstr "Schlagwörter bearbeiten…"
 
-#: src/library/window_layout/bulk_bar.rs:72
+#: src/library/window_layout/bulk_bar.rs:82
 msgid "Set Rating…"
 msgstr "Bewertung festlegen…"
 
-#: src/library/window_layout/bulk_bar.rs:73
+#: src/library/window_layout/bulk_bar.rs:83
 msgid "Link as Live Photo"
 msgstr "Als Live-Foto verknüpfen"
 
-#: src/library/window_layout/bulk_bar.rs:83
+#: src/library/window_layout/bulk_bar.rs:85
+msgid "Geotag from Track…"
+msgstr "Geotagging aus Track…"
+
+#: src/library/window_layout/bulk_bar.rs:94
 msgid "Add to album"
 msgstr "Zu Album hinzufügen"
 
-#: src/library/window_layout/bulk_bar.rs:84
+#: src/library/window_layout/bulk_bar.rs:95
 msgid "Stack selected"
 msgstr "Ausgewählte stapeln"
 
-#: src/library/window_layout/bulk_bar.rs:86
+#: src/library/window_layout/bulk_bar.rs:97
 msgid "Remove from album"
 msgstr "Aus Album entfernen"
 
-#: src/library/window_layout/bulk_bar.rs:239
+#: src/library/window_layout/bulk_bar.rs:258
 msgid "Set location for selected"
 msgstr "Ort für Ausgewählte festlegen"
 
-#: src/library/window_layout/bulk_bar.rs:243
+#: src/library/window_layout/bulk_bar.rs:262
 msgid "Change date for selected"
 msgstr "Datum für Ausgewählte ändern"
 
-#: src/library/window_layout/bulk_bar.rs:260
+#: src/library/window_layout/bulk_bar.rs:279
 msgid "Delete selected"
 msgstr "Ausgewählte löschen"
 
-#: src/library/window_layout/bulk_bar.rs:265
+#: src/library/window_layout/bulk_bar.rs:284
 msgid "Download selected"
 msgstr "Ausgewählte herunterladen"
 
-#: src/library/window_layout/bulk_bar.rs:274
+#: src/library/window_layout/bulk_bar.rs:293
 msgid "Share selected"
 msgstr "Ausgewählte teilen"
 
@@ -7784,55 +8117,63 @@ msgstr "Helles Design"
 msgid "Dark Theme"
 msgstr "Dunkles Design"
 
-#: src/settings_window/apply.rs:183
+#: src/settings_window/apply.rs:192
 msgid "Secrets Stored in Files"
 msgstr "Geheimnisse in Dateien gespeichert"
 
-#: src/settings_window/apply.rs:187
+#: src/settings_window/apply.rs:194
 msgid "API Key Stored in a File"
 msgstr "API-Schlüssel in einer Datei gespeichert"
 
-#: src/settings_window/apply.rs:191
+#: src/settings_window/apply.rs:196
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "Benutzerdefinierte Proxy-Header in einer Datei gespeichert"
 
-#: src/settings_window/apply.rs:199
+#: src/settings_window/apply.rs:198
+msgid "Certificate Password Stored in a File"
+msgstr "Zertifikatspasswort in einer Datei gespeichert"
+
+#: src/settings_window/apply.rs:206
 msgid "Settings Saved"
 msgstr "Einstellungen gespeichert"
 
-#: src/settings_window/apply.rs:200
+#: src/settings_window/apply.rs:207
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick hat die aktualisierten Einstellungen erfolgreich gespeichert."
 
-#: src/settings_window/apply.rs:236
+#: src/settings_window/apply.rs:243
 msgid "Startup Permission Needed"
 msgstr "Autostart-Berechtigung erforderlich"
 
-#: src/settings_window/apply.rs:237
+#: src/settings_window/apply.rs:244
 msgid "Mimick was not allowed to start automatically at login."
 msgstr "Mimick durfte beim Anmelden nicht automatisch gestartet werden."
 
-#: src/settings_window/apply.rs:239
+#: src/settings_window/apply.rs:246
 msgid "Could Not Update Startup Setting"
 msgstr "Autostart-Einstellung konnte nicht aktualisiert werden"
 
-#: src/settings_window/apply.rs:274
+#: src/settings_window/apply.rs:281
 msgid "Could Not Save Settings"
 msgstr "Einstellungen konnten nicht gespeichert werden"
 
-#: src/settings_window/apply.rs:275
+#: src/settings_window/apply.rs:282
 msgid "Mimick could not write the updated configuration to disk."
 msgstr ""
 "Mimick konnte die aktualisierte Konfiguration nicht auf die Festplatte "
 "schreiben."
 
-#: src/settings_window/apply.rs:307
+#: src/settings_window/apply.rs:316
 msgid "Could Not Save API Key"
 msgstr "API-Schlüssel konnte nicht gespeichert werden"
 
-#: src/settings_window/apply.rs:326
+#: src/settings_window/apply.rs:335
 msgid "Could Not Save Custom Headers"
 msgstr "Benutzerdefinierte Header konnten nicht gespeichert werden"
+
+#: src/settings_window/apply.rs:355
+msgid "Could Not Save Client Certificate"
+msgstr "Client-Zertifikat konnte nicht gespeichert werden"
 
 #: src/settings_window/behavior.rs:53
 msgid "Uploads"
@@ -7934,93 +8275,198 @@ msgstr "Beim Start von Mimick prüfen"
 msgid "Folders can choose their own in Folder Rules."
 msgstr "Ordner können in den Ordnerregeln eine eigene Auswahl treffen."
 
-#: src/settings_window/connectivity.rs:75
+#: src/settings_window/connectivity.rs:82
 msgid "Internal URL (LAN)"
 msgstr "Interne URL (LAN)"
 
-#: src/settings_window/connectivity.rs:77
+#: src/settings_window/connectivity.rs:84
 msgid "External URL (WAN)"
 msgstr "Externe URL (WAN)"
 
-#: src/settings_window/connectivity.rs:101
+#: src/settings_window/connectivity.rs:108
 msgid "Not tested yet"
 msgstr "Noch nicht getestet"
 
-#: src/settings_window/connectivity.rs:104
+#: src/settings_window/connectivity.rs:111
 msgid "Test Connection"
 msgstr "Verbindung testen"
 
-#: src/settings_window/connectivity.rs:107
+#: src/settings_window/connectivity.rs:114
 msgid "Save and Connect"
 msgstr "Speichern und verbinden"
 
-#: src/settings_window/connectivity.rs:111 setup/dev.nicx.mimick.desktop:16
+#: src/settings_window/connectivity.rs:118 setup/dev.nicx.mimick.desktop:16
 msgid "Open Library"
 msgstr "Bibliothek öffnen"
 
-#: src/settings_window/connectivity.rs:139
+#: src/settings_window/connectivity.rs:146
 msgid "API Key"
 msgstr "API-Schlüssel"
 
-#: src/settings_window/connectivity.rs:158
+#: src/settings_window/connectivity.rs:165
 msgid "Custom Proxy Headers"
 msgstr "Benutzerdefinierte Proxy-Header"
 
-#: src/settings_window/connectivity.rs:174
+#: src/settings_window/connectivity.rs:181
 msgid "Optional HTTP headers for reverse proxies (e.g. Cloudflare Access)"
 msgstr "Optionale HTTP-Header für Reverse-Proxies (z. B. Cloudflare Access)"
 
-#: src/settings_window/connectivity.rs:177
+#: src/settings_window/connectivity.rs:184
 msgid "1 header configured"
 msgstr "1 Header konfiguriert"
 
-#: src/settings_window/connectivity.rs:179
+#: src/settings_window/connectivity.rs:186
 msgid "headers configured"
 msgstr "Header konfiguriert"
 
-#: src/settings_window/connectivity.rs:229
+#: src/settings_window/connectivity.rs:236
 msgid "Remove header"
 msgstr "Header entfernen"
 
-#: src/settings_window/connectivity.rs:256
+#: src/settings_window/connectivity.rs:263
 msgid "Add Header…"
 msgstr "Header hinzufügen…"
 
-#: src/settings_window/connectivity.rs:279
+#: src/settings_window/connectivity.rs:286
 msgid "Paste from clipboard"
 msgstr "Aus Zwischenablage einfügen"
 
-#: src/settings_window/connectivity.rs:353
+#: src/settings_window/connectivity.rs:360
 msgid "Header Name"
 msgstr "Header-Name"
 
-#: src/settings_window/connectivity.rs:364
+#: src/settings_window/connectivity.rs:371
 msgid "Secret / Value"
 msgstr "Geheimnis / Wert"
 
-#: src/settings_window/connectivity.rs:381
+#: src/settings_window/connectivity.rs:388
 msgid "Scope"
 msgstr "Geltungsbereich"
 
-#: src/settings_window/connectivity.rs:406
+#: src/settings_window/connectivity.rs:413
 msgid "Add Custom Header"
 msgstr "Benutzerdefinierten Header hinzufügen"
 
-#: src/settings_window/connectivity.rs:500
+#: src/settings_window/connectivity.rs:507
 msgid "LAN URL"
 msgstr "LAN-URL"
 
-#: src/settings_window/connectivity.rs:501
+#: src/settings_window/connectivity.rs:508
 msgid "WAN URL"
 msgstr "WAN-URL"
 
-#: src/settings_window/form.rs:134
+#: src/settings_window/connectivity/mtls_ui.rs:51
+msgid "Client Certificate & TLS (mTLS)"
+msgstr "Client-Zertifikat & TLS (mTLS)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:58
+msgid "Client Certificate"
+msgstr "Client-Zertifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:59
+msgid "Private Key (PEM)"
+msgstr "Privater Schlüssel (PEM)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:60
+msgid "Custom CA Certificate"
+msgstr "Benutzerdefiniertes CA-Zertifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:103
+msgid "Enable Custom TLS / Client Certificate"
+msgstr "Benutzerdefiniertes TLS / Client-Zertifikat aktivieren"
+
+#: src/settings_window/connectivity/mtls_ui.rs:109
+msgid "Certificate Password"
+msgstr "Zertifikatspasswort"
+
+#: src/settings_window/connectivity/mtls_ui.rs:113
+msgid "Allow Self-Signed Server Certificates"
+msgstr "Selbstsignierte Serverzertifikate erlauben"
+
+#: src/settings_window/connectivity/mtls_ui.rs:115
+msgid "Skip certificate chain verification on the selected route"
+msgstr "Zertifikatskettenprüfung auf der gewählten Route überspringen"
+
+#: src/settings_window/connectivity/mtls_ui.rs:134
+msgid "Route Scope"
+msgstr "Routen-Geltungsbereich"
+
+#: src/settings_window/connectivity/mtls_ui.rs:147
+msgid "Certificate Format"
+msgstr "Zertifikatsformat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:164
+msgid "Remove file"
+msgstr "Datei entfernen"
+
+#: src/settings_window/connectivity/mtls_ui.rs:193
+#: src/settings_window/connectivity/mtls_ui.rs:206
+msgid "None (optional)"
+msgstr "Keine (optional)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:198
+msgid "Optional if private key is included in the certificate PEM file"
+msgstr "Optional, falls der private Schlüssel in der PEM-Zertifikatsdatei enthalten ist"
+
+#: src/settings_window/connectivity/mtls_ui.rs:213
+msgid "Optional PKCS#12 / PEM client certificate or custom CA for WAN/LAN"
+msgstr "Optionales PKCS#12-/PEM-Client-Zertifikat oder eigene CA für WAN/LAN"
+
+#: src/settings_window/connectivity/mtls_ui.rs:218
+#, rust-format
+msgid "{cert} ({scope})"
+msgstr "{cert} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:223
+#, rust-format
+msgid "CA: {ca} ({scope})"
+msgstr "CA: {ca} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:228
+#, rust-format
+msgid "Self-signed allowed ({scope})"
+msgstr "Selbstsigniert erlaubt ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:296
+msgid "Select Client Certificate"
+msgstr "Client-Zertifikat auswählen"
+
+#: src/settings_window/connectivity/mtls_ui.rs:326
+msgid "Select Private Key (PEM)"
+msgstr "Privaten Schlüssel (PEM) auswählen"
+
+#: src/settings_window/connectivity/mtls_ui.rs:359
+msgid "Select Custom CA Certificate"
+msgstr "Benutzerdefiniertes CA-Zertifikat auswählen"
+
+#: src/settings_window/connectivity/mtls_ui.rs:374
+msgid "Invalid CA Certificate"
+msgstr "Ungültiges CA-Zertifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:438
+msgid "Could Not Read File"
+msgstr "Datei konnte nicht gelesen werden"
+
+#: src/settings_window/connectivity/mtls_ui.rs:448
+msgid "Certificate file exceeds the 2 MB size limit."
+msgstr "Die Zertifikatsdatei überschreitet das Größenlimit von 2 MB."
+
+#: src/settings_window/connectivity/mtls_ui.rs:452
+msgid "The selected certificate file is empty."
+msgstr "Die ausgewählte Zertifikatsdatei ist leer."
+
+#: src/settings_window/form.rs:140
 msgid "Invalid Internal URL"
 msgstr "Ungültige interne URL"
 
-#: src/settings_window/form.rs:139
+#: src/settings_window/form.rs:145
 msgid "Invalid External URL"
 msgstr "Ungültige externe URL"
+
+#: src/settings_window/form.rs:151
+#: src/settings_window/wiring/connectivity_wiring.rs:89
+msgid "Invalid Client Certificate / TLS"
+msgstr "Ungültiges Client-Zertifikat / TLS"
 
 #: src/settings_window/library.rs:71
 msgid "Open Map Places in a Full Grid"
@@ -8242,29 +8688,45 @@ msgstr ""
 "\n"
 "Siehe: {url}"
 
-#: src/settings_window/mod.rs:152
+#: src/settings_window/mod.rs:153
+#, rust-format
+msgid ""
+"Settings were saved, but the system keyring is unavailable, so the client "
+"certificate password was stored in {path}.\n"
+"\n"
+"The file is readable only by your user account but is not encrypted.\n"
+"\n"
+"See: {url}"
+msgstr ""
+"Die Einstellungen wurden gespeichert, aber der System-Schlüsselbund ist nicht verfügbar. Daher wurde das Passwort des Client-Zertifikats in {path} gespeichert.\n"
+"\n"
+"Die Datei kann nur von Ihrem Benutzerkonto gelesen werden, ist jedoch nicht verschlüsselt.\n"
+"\n"
+"Siehe: {url}"
+
+#: src/settings_window/mod.rs:167
 msgid "No successful sync yet"
 msgstr "Bisher keine erfolgreiche Synchronisation"
 
-#: src/settings_window/mod.rs:162
+#: src/settings_window/mod.rs:177
 msgid "Less than a minute ago"
 msgstr "Vor weniger als einer Minute"
 
-#: src/settings_window/mod.rs:168
+#: src/settings_window/mod.rs:183
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "Vor {n} Minute"
 msgstr[1] "Vor {n} Minuten"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:187
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "Vor {n} Stunde"
 msgstr[1] "Vor {n} Stunden"
 
-#: src/settings_window/mod.rs:175
+#: src/settings_window/mod.rs:190
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -8646,15 +9108,15 @@ msgstr "{name} nicht erreichbar"
 msgid "Couldn't reach Immich at either address"
 msgstr "Immich konnte unter keiner der beiden Adressen erreicht werden"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:78
+#: src/settings_window/wiring/connectivity_wiring.rs:99
 msgid "Testing…"
 msgstr "Wird getestet…"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:175
+#: src/settings_window/wiring/connectivity_wiring.rs:209
 msgid "Invalid Selection"
 msgstr "Ungültige Auswahl"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:176
+#: src/settings_window/wiring/connectivity_wiring.rs:210
 msgid "At least one URL (Internal or External) must be enabled."
 msgstr "Mindestens eine URL (intern oder extern) muss aktiviert sein."
 
@@ -8902,6 +9364,9 @@ msgstr "Einstellungen – Serververbindung und überwachte Ordner"
 msgid "Status page with sync health dashboard"
 msgstr "Statusseite mit Übersicht zum Synchronisationszustand"
 
+#~ msgid "More Styles"
+#~ msgstr "Weitere Stile"
+
 #~ msgid "Mimick - Upload"
 #~ msgstr "Mimick – Hochladen"
 
@@ -9021,9 +9486,6 @@ msgstr "Statusseite mit Übersicht zum Synchronisationszustand"
 #~ msgid "Could not determine current user ID."
 #~ msgstr "Aktuelle Benutzer-ID konnte nicht ermittelt werden."
 
-#~ msgid "Import Paths"
-#~ msgstr "Importpfade"
-
 #~ msgid "One path per line."
 #~ msgstr "Ein Pfad pro Zeile."
 
@@ -9101,9 +9563,6 @@ msgstr "Statusseite mit Übersicht zum Synchronisationszustand"
 
 #~ msgid "New user"
 #~ msgstr "Neuer Benutzer"
-
-#~ msgid "No matching users."
-#~ msgstr "Keine passenden Benutzer."
 
 #~ msgid "Deleted"
 #~ msgstr "Gelöscht"

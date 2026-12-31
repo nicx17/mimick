@@ -22,7 +22,7 @@ pub const MIN_QUERY_CHARS: usize = 3;
 pub const SEARCH_DELAY_MS: u32 = 150;
 const MAX_RESULTS: usize = 8;
 const CACHE_LIMIT: usize = 64;
-const LANGUAGES: [&str; 3] = ["en", "de", "fr"];
+const LANGUAGES: [&str; 4] = ["en", "de", "fr", "it"];
 const FIT_SHARE: f64 = 0.8;
 const WEB_TILE: f64 = 256.0;
 const PHOTON_CREDIT: &str = "Search by <a href=\"https://photon.komoot.io\">Photon</a> · \
@@ -235,6 +235,13 @@ pub fn place_row(place: &FoundPlace) -> libadwaita::ActionRow {
         .build()
 }
 
+pub fn no_places_row() -> libadwaita::ActionRow {
+    libadwaita::ActionRow::builder()
+        .title(gettext("No places found"))
+        .activatable(false)
+        .build()
+}
+
 /// The line under the results: a spinner while a search is out, then who answered.
 pub struct SearchFooter {
     pub root: gtk::Box,
@@ -405,20 +412,17 @@ fn mercator_y(lat: f64) -> f64 {
     (1.0 - phi.tan().asinh() / PI) / 2.0
 }
 
-fn language() -> &'static str {
+fn language() -> Option<&'static str> {
     let names = glib::language_names();
     pick_language(names.iter().map(glib::GString::as_str))
 }
 
-/// The first system language Photon has names in, else English.
-fn pick_language<'a>(names: impl IntoIterator<Item = &'a str>) -> &'static str {
-    names
-        .into_iter()
-        .find_map(|name| {
-            let code = name.split(['_', '.', '@']).next()?;
-            LANGUAGES.into_iter().find(|lang| *lang == code)
-        })
-        .unwrap_or("en")
+/// The first system language Photon translates, or `None` so Photon returns local-script names.
+fn pick_language<'a>(names: impl IntoIterator<Item = &'a str>) -> Option<&'static str> {
+    names.into_iter().find_map(|name| {
+        let code = name.split(['_', '.', '@']).next()?;
+        LANGUAGES.into_iter().find(|lang| *lang == code)
+    })
 }
 
 fn cache_key(query: &str, bias: Option<SearchBias>) -> String {

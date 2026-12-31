@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added **Mutual TLS (mTLS) & Custom TLS** support (`#354`) under **Settings → Server → Client Certificate & TLS (mTLS)** with route-based scoping (**WAN only**, **All (LAN & WAN)**, or **LAN only**):
+  - Supports **PKCS#12 (`.p12` / `.pfx`)** bundles (matching the Immich mobile app) as well as **PEM Certificate + Private Key** pairs (combined or split, including RSA, EC, PKCS#8, and passphrase-encrypted keys), plus optional **Custom CA Certificate** bundles (`.pem` / `.crt` / `.der`) and an **Allow Self-Signed Server Certificates** toggle.
+  - Copies imported certificate files into a `0600` profile-isolated folder for Flatpak portal persistence, stores certificate passwords in the system keyring (`oo7`, with `0600` file fallback), validates certificates immediately during **Test Connection**, and isolates custom TLS handshakes strictly to matching Immich routes so public map/geocoding services are unaffected.
+- Added **GPX / GeoJSON Track Geotagging** (`#385`), available from **Selection → More actions (`⋯`) → Geotag from Track…** and from the **Import Track** header button in **Utilities → Missing Location**:
+  - Parses GPX (`1.0`/`1.1` `<trkpt>`, `<rtept>`, `<wpt>`) and GeoJSON (`FeatureCollection`, `LineString`/`MultiLineString` with `coordTimes`/`times`/4D coordinates, and timestamped `Point` features) with shortest-arc antimeridian interpolation.
+  - Provides interactive **Camera Time Zone** re-interpretation, **Clock Offset** (`± hours / minutes / seconds`) drift adjustment, **Max Interpolation Gap**, **Track Endpoint Tolerance**, and **Skip Already Geotagged Photos** controls with a live `libshumate` map polyline + pin preview and per-photo toggleable match list before applying locations in batches.
+- Upgraded the **Map** page and **Set Location** dialog:
+  - Added five new free map styles: **Liberty**, **Bright**, and **Fiord** (OpenFreeMap vector themes), **Hybrid** (VersaTiles satellite imagery with vector roads, administrative boundaries, and street/place labels), and **CyclOSM** (outdoor/topographic/cycling raster tiles), organized into **Vector Themes**, **Classic & Lookalikes**, and **Satellite & Terrain** sections.
+  - Replaced plain numeric cluster circles on the map with **photo-thumbnail cluster cards** displaying each cluster's lead photo and a count pill badge, plus a cluster context menu (**Show Photos** / **Zoom to Area**) and a **Zoom to Area** header button when viewing a map area's photos.
+  - Added a **Toggle satellite view** (`Hybrid`) button and a **Remove Location** action (for clearing existing GPS coordinates) inside **Set Location**, along with bounds-aware place zoom, **Enter**/**Esc** search shortcuts, `"No places found"` feedback, and small-screen scroll support.
+  - Enabled offline map markers from **Available Offline** (pinned) albums when browsing in **Offline Mode**, with a dedicated **Unavailable Offline** status card when no offline markers exist.
+
+### Changed
+
+- Improved map clustering and rendering performance: pre-projected unit Web Mercator coordinates once per marker load, updated cluster `.selected` highlights in-place across all open member indices without rebuilding visible marker widgets, prioritized the active zoom level before prefetching adjacent zoom levels, and coalesced concurrent duplicate parent-tile downloads in `SatelliteData`.
+- Included `libshumate` and satellite map tile caches in **Settings → Storage → Clear Cache** and automatic cache-limit pruning.
+- Expanded Photon place-search language matching to include Italian (`it`) and omit `lang` for other locales so native local-script names are returned.
+
+### Fixed
+
+- Fixed a `256 px` vs. `512 px` tile-size math mismatch between `map::cluster` and `libshumate`'s 512 px vector/satellite sources that caused **Show photos in this area** to capture 4× the visible area, doubled cluster merge radius on vector/satellite maps, and over-zoomed initial camera fitting by one level.
+- Fixed antimeridian (`±180°`) marker clipping when panning across the Pacific, and fixed initial camera fitting across `±180°` centering on `0°` instead of the shortest longitude arc.
+- Fixed **Offline Mode** leaking external HTTP requests to `tiles.versatiles.org` and `photon.komoot.io`.
+- Fixed map keyboard shortcuts (`+`, `-`, `[`, `]`, `N`, `Ctrl+L`) firing while typing in a text entry, normalized legacy `["linear", 1]` MapLibre interpolation expressions for `libshumate`, prevented panning drags in **Set Location** from moving the pin on release, and raised the album scope chip clear of the map's bottom scale bar.
+
 ## [9.16.0] - 2026-12-30
 
 ### Added

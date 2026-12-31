@@ -200,17 +200,10 @@ impl MapSearch {
             self.results.append(&place_search::place_row(place));
         }
         if found.places.is_empty() {
-            self.results.append(&no_places_row());
+            self.results.append(&place_search::no_places_row());
         }
         self.footer.answered(found.source);
         self.card.set_visible(true);
         self.places.replace(found.places);
     }
-}
-
-fn no_places_row() -> libadwaita::ActionRow {
-    libadwaita::ActionRow::builder()
-        .title(gettext("No places found"))
-        .activatable(false)
-        .build()
 }

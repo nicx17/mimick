@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 14:23+0530\n"
+"POT-Creation-Date: 2026-12-31 13:24+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Indonesian\n"
@@ -17,19 +17,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/about.rs:49
+#: src/about.rs:51
 msgid "Documentation"
 msgstr "Dokumentasi"
 
-#: src/about.rs:51
+#: src/about.rs:53
 msgid "Attribution"
 msgstr "Atribusi"
 
-#: src/about.rs:53
+#: src/about.rs:55
 msgid "Special Thanks"
 msgstr "Terima Kasih Khusus"
 
-#: src/about.rs:56
+#: src/about.rs:58
 msgid "Built With"
 msgstr "Dibangun Dengan"
 
@@ -53,11 +53,11 @@ msgstr "Tidak dapat mengambil album untuk memverifikasi keberadaan"
 msgid "Could not reach the Immich server"
 msgstr "Tidak dapat menjangkau server Immich"
 
-#: src/api_client/connectivity.rs:158 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:132 src/library/masonry/canvas.rs:537
 msgid "Offline Mode is enabled"
 msgstr "Mode Luring diaktifkan"
 
-#: src/api_client/connectivity.rs:162 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:136 src/library/masonry/canvas.rs:537
 msgid "No active connection"
 msgstr "Tidak ada koneksi aktif"
 
@@ -137,7 +137,7 @@ msgstr "Immich tidak dapat menerima {subject}"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:362
+#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:373
 msgid "Unnamed"
 msgstr "Tanpa nama"
 
@@ -391,6 +391,77 @@ msgstr "SEMUA"
 msgid "LAN"
 msgstr "LAN"
 
+#: src/config/mtls.rs:25
+msgid "PKCS#12 (.p12 / .pfx)"
+msgstr "PKCS#12 (.p12 / .pfx)"
+
+#: src/config/mtls.rs:26
+msgid "PEM Certificate + Key"
+msgstr "Sertifikat + Kunci PEM"
+
+#: src/config/mtls.rs:120
+msgid "Client certificate file is missing."
+msgstr "Berkas sertifikat klien tidak ditemukan."
+
+#: src/config/mtls.rs:139
+msgid "Custom CA certificate file is missing."
+msgstr "Berkas sertifikat CA kustom tidak ditemukan."
+
+#: src/config/mtls.rs:148
+msgid "The file is not a valid PKCS#12 (.p12 / .pfx) certificate."
+msgstr "Berkas bukan sertifikat PKCS#12 (.p12 / .pfx) yang valid."
+
+#: src/config/mtls.rs:150
+msgid "Could not unlock the PKCS#12 certificate. Check the export password."
+msgstr "Tidak dapat membuka kunci sertifikat PKCS#12. Periksa kata sandi ekspor."
+
+#: src/config/mtls.rs:154
+msgid ""
+"The PKCS#12 file must contain both a client certificate and its private key."
+msgstr "Berkas PKCS#12 harus berisi sertifikat klien sekaligus kunci privatnya."
+
+#: src/config/mtls.rs:158
+msgid "Invalid PKCS#12 identity"
+msgstr "Identitas PKCS#12 tidak valid"
+
+#: src/config/mtls.rs:171
+msgid "Could not read a PEM X.509 certificate from the selected file."
+msgstr "Tidak dapat membaca sertifikat X.509 PEM dari berkas yang dipilih."
+
+#: src/config/mtls.rs:174
+msgid "No X.509 certificate was found in the selected PEM file."
+msgstr "Tidak ada sertifikat X.509 yang ditemukan di berkas PEM yang dipilih."
+
+#: src/config/mtls.rs:181
+msgid "Could not normalize the private key to PKCS#8 format."
+msgstr "Tidak dapat menormalisasi kunci privat ke format PKCS#8."
+
+#: src/config/mtls.rs:186
+msgid "Could not encode certificate chain."
+msgstr "Tidak dapat menyandikan rantai sertifikat."
+
+#: src/config/mtls.rs:190
+msgid "Invalid PEM certificate or key"
+msgstr "Sertifikat atau kunci PEM tidak valid"
+
+#: src/config/mtls.rs:200
+msgid ""
+"No private key was found, or the private key is encrypted and needs a "
+"passphrase."
+msgstr "Kunci privat tidak ditemukan, atau kunci privat dienkripsi dan memerlukan frasa sandi."
+
+#: src/config/mtls.rs:207
+msgid "Could not read the PEM private key. Check the file and passphrase."
+msgstr "Tidak dapat membaca kunci privat PEM. Periksa berkas dan frasa sandi."
+
+#: src/config/mtls.rs:227
+msgid "Invalid CA certificate in PEM bundle."
+msgstr "Sertifikat CA tidak valid dalam bundel PEM."
+
+#: src/config/mtls.rs:231
+msgid "The file is not a valid PEM or DER X.509 CA certificate."
+msgstr "Berkas bukan sertifikat CA X.509 PEM atau DER yang valid."
+
 #: src/library/about_dialog.rs:40
 msgid "Repository"
 msgstr "Repositori"
@@ -462,9 +533,10 @@ msgstr "Tidak dapat memuat ini. Kunci API Anda memerlukan izin “{permission}�
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog_widgets.rs:19
+#: src/library/map/track_geotag/widgets.rs:356
 #: src/library/people_view/bulk.rs:371 src/library/shared_links_view.rs:381
 #: src/library/sharing_view.rs:405 src/library/tags_view.rs:369
-#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:334
+#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:341
 #: src/settings_window/watch_folders/rules_dialog.rs:143
 #: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
@@ -860,9 +932,9 @@ msgid "Profile"
 msgstr "Profil"
 
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
-#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
+#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:188
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:517
+#: src/library/map/location_dialog.rs:67 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
@@ -965,7 +1037,7 @@ msgid "Add to Existing Link…"
 msgstr "Tambahkan ke Tautan yang Ada…"
 
 #: src/library/actions.rs:277 src/library/people_view/bulk.rs:102
-#: src/library/utilities.rs:198
+#: src/library/utilities.rs:239
 #, rust-format
 msgid "{n} selected"
 msgid_plural "{n} selected"
@@ -1127,11 +1199,12 @@ msgstr "{used} dari {total} · {free} kosong"
 msgid "Library Totals"
 msgstr "Total Pustaka"
 
-#: src/library/admin/overview.rs:194 src/library/content_state.rs:119
-#: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
-#: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:109 src/library/memories_view.rs:232
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
+#: src/library/admin/overview.rs:194 src/library/bulk_more.rs:279
+#: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
+#: src/library/export_dialog.rs:188 src/library/header_format.rs:177
+#: src/library/map/markers.rs:175 src/library/memories.rs:109
+#: src/library/memories_view.rs:232 src/library/server_stats_dialog.rs:227
+#: src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
@@ -1650,7 +1723,7 @@ msgid "Rename…"
 msgstr "Ubah Nama…"
 
 #: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:36
-#: src/library/window_layout/bulk_bar.rs:251
+#: src/library/window_layout/bulk_bar.rs:270
 msgid "Edit Description…"
 msgstr "Edit Deskripsi…"
 
@@ -1731,6 +1804,7 @@ msgid "Pick which directions to apply."
 msgstr "Pilih arah mana yang akan diterapkan."
 
 #: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
+#: src/library/map/track_geotag/widgets.rs:101
 msgid "Apply"
 msgstr "Terapkan"
 
@@ -1945,7 +2019,7 @@ msgid "Could Not Remove Person"
 msgstr "Tidak Dapat Menghapus Orang"
 
 #: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
-#: src/settings_window/connectivity.rs:336
+#: src/settings_window/connectivity.rs:343
 msgid "Add"
 msgstr "Tambah"
 
@@ -2045,7 +2119,9 @@ msgstr "Tidak Ada Album Luring"
 
 #: src/library/albums_view/list.rs:230
 msgid "Mark albums as Available Offline while connected to view them here."
-msgstr "Tandai album sebagai Tersedia secara Luring saat terhubung untuk melihatnya di sini."
+msgstr ""
+"Tandai album sebagai Tersedia secara Luring saat terhubung untuk melihatnya "
+"di sini."
 
 #: src/library/albums_view/list.rs:234
 msgid "Couldn't Tell Which Albums Are Yours"
@@ -2067,7 +2143,7 @@ msgstr ""
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
-#: src/library/source_header/enrichment.rs:223
+#: src/library/source_header/enrichment.rs:234
 msgid "Make Available Offline"
 msgstr "Sediakan secara Luring"
 
@@ -2087,12 +2163,12 @@ msgid "Download"
 msgstr "Unduh"
 
 #: src/library/albums_view/menu.rs:50
-#: src/library/source_header/enrichment.rs:336
+#: src/library/source_header/enrichment.rs:347
 msgid "Leave Album…"
 msgstr "Tinggalkan Album…"
 
 #: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
-#: src/library/source_header/enrichment.rs:221
+#: src/library/source_header/enrichment.rs:232
 msgid "Remove Offline Copy"
 msgstr "Hapus Salinan Luring"
 
@@ -2132,11 +2208,11 @@ msgstr "Tidak Dapat Mengeluarkan dari Arsip"
 msgid "Unarchive selected"
 msgstr "Keluarkan yang dipilih dari arsip"
 
-#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:82
+#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:93
 msgid "Archive selected"
 msgstr "Arsipkan yang dipilih"
 
-#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:59
+#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:44
 msgid "Could Not Load Info"
 msgstr "Tidak Dapat Memuat Informasi"
 
@@ -2152,7 +2228,7 @@ msgstr "Pilih tanggal dan waktu"
 msgid "Favorite"
 msgstr "Favorit"
 
-#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:174
+#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:187
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
@@ -2166,7 +2242,7 @@ msgstr "Edit Informasi"
 msgid "Could Not Save Info"
 msgstr "Tidak Dapat Menyimpan Informasi"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:185
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:220
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich menolak pembaruan: {err}"
@@ -2355,58 +2431,58 @@ msgstr "Geser"
 msgid "Change Date and Time"
 msgstr "Ubah Tanggal dan Waktu"
 
-#: src/library/bulk_more.rs:73
+#: src/library/bulk_more.rs:86 src/library/bulk_more.rs:266
 msgid "Only the owner can change these photos"
 msgstr "Hanya pemilik yang dapat mengubah foto-foto ini"
 
-#: src/library/bulk_more.rs:107
+#: src/library/bulk_more.rs:120
 msgid "Unfavorite selected"
 msgstr "Hapus yang dipilih dari favorit"
 
-#: src/library/bulk_more.rs:112 src/library/window_layout/bulk_bar.rs:247
+#: src/library/bulk_more.rs:125 src/library/window_layout/bulk_bar.rs:266
 msgid "Favorite selected"
 msgstr "Favoritkan yang dipilih"
 
-#: src/library/bulk_more.rs:127
+#: src/library/bulk_more.rs:140
 msgid "Couldn't update favorites"
 msgstr "Tidak dapat memperbarui favorit"
 
-#: src/library/bulk_more.rs:139
+#: src/library/bulk_more.rs:152
 #, rust-format
 msgid "Added {n} photo to favorites"
 msgid_plural "Added {n} photos to favorites"
 msgstr[0] "Menambahkan {n} foto ke favorit"
 
-#: src/library/bulk_more.rs:145
+#: src/library/bulk_more.rs:158
 #, rust-format
 msgid "Removed {n} photo from favorites"
 msgid_plural "Removed {n} photos from favorites"
 msgstr[0] "Menghapus {n} foto dari favorit"
 
-#: src/library/bulk_more.rs:161
+#: src/library/bulk_more.rs:174
 #, rust-format
 msgid "Describe {n} Photo"
 msgid_plural "Describe {n} Photos"
 msgstr[0] "Deskripsikan {n} Foto"
 
-#: src/library/bulk_more.rs:172
+#: src/library/bulk_more.rs:185
 msgid "Each photo gets this description in place of its own."
 msgstr ""
 "Setiap foto mendapatkan deskripsi ini sebagai ganti deskripsinya sendiri."
 
-#: src/library/bulk_more.rs:191
+#: src/library/bulk_more.rs:204
 msgid "Select one photo and one video to link"
 msgstr "Pilih satu foto dan satu video untuk ditautkan"
 
-#: src/library/bulk_more.rs:206
+#: src/library/bulk_more.rs:219
 msgid "Select at least one photo to export"
 msgstr "Pilih setidaknya satu foto untuk diekspor"
 
-#: src/library/bulk_more.rs:240
+#: src/library/bulk_more.rs:253
 msgid "Description saved"
 msgstr "Deskripsi disimpan"
 
-#: src/library/bulk_more.rs:241
+#: src/library/bulk_more.rs:254
 msgid "Couldn't save the description"
 msgstr "Tidak dapat menyimpan deskripsi"
 
@@ -2588,7 +2664,7 @@ msgid "Version unavailable"
 msgstr "Versi tidak tersedia"
 
 #: src/library/content_state.rs:138 src/library/window_layout.rs:332
-#: src/offline_cache/mod.rs:113
+#: src/offline_cache/mod.rs:115
 msgid "Offline Mode"
 msgstr "Mode Luring"
 
@@ -2642,7 +2718,7 @@ msgstr ""
 msgid "Copy Image"
 msgstr "Salin Gambar"
 
-#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:74
+#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:84
 msgid "Export for Sharing…"
 msgstr "Ekspor untuk Berbagi…"
 
@@ -3051,6 +3127,7 @@ msgid "By when the photos were taken"
 msgstr "Berdasarkan waktu foto diambil"
 
 #: src/library/explore_view/calendar.rs:92 src/library/folders_view/rows.rs:171
+#: src/library/map/view/render.rs:234
 msgid "Show Photos"
 msgstr "Tampilkan Foto"
 
@@ -3077,9 +3154,9 @@ msgstr "Lebih sedikit"
 #: src/library/explore_view/calendar.rs:336
 #: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:381
 #: src/library/shared_links_view.rs:181
-#: src/library/source_header/enrichment.rs:342
-#: src/library/source_header/enrichment.rs:376
-#: src/library/source_header/enrichment.rs:435
+#: src/library/source_header/enrichment.rs:353
+#: src/library/source_header/enrichment.rs:387
+#: src/library/source_header/enrichment.rs:446
 msgid "More"
 msgstr "Lebih banyak"
 
@@ -3282,7 +3359,7 @@ msgid "Born {date}"
 msgstr "Lahir {date}"
 
 #. Translators: strftime day and month that start a date range, e.g. "30 Dec".
-#: src/library/header_format.rs:84 src/library/map/nearby.rs:129
+#: src/library/header_format.rs:84 src/library/map/nearby.rs:130
 msgid "%-d %b"
 msgstr "%-d %b"
 
@@ -3440,7 +3517,7 @@ msgid "Location"
 msgstr "Lokasi"
 
 #: src/library/lightbox/details.rs:252
-#: src/library/map/location_dialog_widgets.rs:103
+#: src/library/map/location_dialog_widgets.rs:141
 msgid "Place"
 msgstr "Tempat"
 
@@ -4164,18 +4241,26 @@ msgid "Point north"
 msgstr "Arahkan ke utara"
 
 #: src/library/map/controls.rs:153
-msgid "More Styles"
-msgstr "Gaya Lainnya"
+msgid "Classic & Lookalikes"
+msgstr "Klasik & Gaya Serupa"
 
-#: src/library/map/controls.rs:158 src/settings_window/appearance.rs:18
+#: src/library/map/controls.rs:156
+msgid "Vector Themes"
+msgstr "Tema Vektor"
+
+#: src/library/map/controls.rs:158
+msgid "Satellite & Terrain"
+msgstr "Satelit & Medan"
+
+#: src/library/map/controls.rs:161 src/settings_window/appearance.rs:18
 msgid "Appearance"
 msgstr "Tampilan"
 
-#: src/library/map/controls.rs:289
+#: src/library/map/controls.rs:303
 msgid "No photos in this area"
 msgstr "Tidak ada foto di area ini"
 
-#: src/library/map/controls.rs:300
+#: src/library/map/controls.rs:314
 msgid "Your location isn't available"
 msgstr "Lokasi Anda tidak tersedia"
 
@@ -4204,53 +4289,62 @@ msgstr ""
 "Layanan lokasi tidak tersedia ({err}). Periksa apakah layanan telah "
 "diaktifkan."
 
-#: src/library/map/location_dialog.rs:130
+#: src/library/map/location_dialog.rs:165
 msgid "Choose"
 msgstr "Pilih"
 
-#: src/library/map/location_dialog.rs:183
+#: src/library/map/location_dialog.rs:218
 msgid "Could Not Set Location"
 msgstr "Tidak Dapat Mengatur Lokasi"
 
-#: src/library/map/location_dialog.rs:224 src/library/map/search.rs:34
+#: src/library/map/location_dialog/picker.rs:66 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "Cari tempat"
 
-#: src/library/map/location_dialog.rs:315
+#: src/library/map/location_dialog/picker.rs:178
 msgid "Looking up…"
 msgstr "Mencari…"
 
-#: src/library/map/location_dialog.rs:337
+#: src/library/map/location_dialog/picker.rs:200
 msgid "No place name here"
 msgstr "Tidak ada nama tempat di sini"
 
-#: src/library/map/location_dialog.rs:341
+#: src/library/map/location_dialog/picker.rs:204
 msgid "Place name unavailable"
 msgstr "Nama tempat tidak tersedia"
 
 #: src/library/map/location_dialog_widgets.rs:24
-#: src/library/map/location_dialog_widgets.rs:33
+#: src/library/map/location_dialog_widgets.rs:41
 msgid "Set Location"
 msgstr "Atur Lokasi"
 
-#: src/library/map/location_dialog_widgets.rs:81
+#: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/track_geotag/widgets.rs:173
+msgid "Toggle satellite view"
+msgstr "Alihkan tampilan satelit"
+
+#: src/library/map/location_dialog_widgets.rs:119
 msgid "Latitude, Longitude"
 msgstr "Lintang, Bujur"
 
-#: src/library/map/location_dialog_widgets.rs:85
+#: src/library/map/location_dialog_widgets.rs:123
 msgid "Use current location"
 msgstr "Gunakan lokasi saat ini"
 
-#: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/location_dialog_widgets.rs:129
 msgid "Paste coordinates"
 msgstr "Tempel koordinat"
 
-#: src/library/map/markers.rs:92
+#: src/library/map/location_dialog_widgets.rs:164
+msgid "Remove Location"
+msgstr "Hapus Lokasi"
+
+#: src/library/map/markers.rs:142
 msgid "You are here"
 msgstr "Anda di sini"
 
-#: src/library/map/markers.rs:118
+#: src/library/map/markers.rs:168
 #, rust-format
 msgid "{n} photo in {place}"
 msgid_plural "{n} photos in {place}"
@@ -4264,7 +4358,7 @@ msgstr "Tampilkan di peta"
 msgid "Photo location"
 msgstr "Lokasi foto"
 
-#: src/library/map/nearby.rs:141
+#: src/library/map/nearby.rs:142
 msgid "Taken Nearby"
 msgstr "Diambil di Dekat Sini"
 
@@ -4273,34 +4367,34 @@ msgstr "Diambil di Dekat Sini"
 msgid "Photon asked to wait {seconds} s"
 msgstr "Photon meminta untuk menunggu {seconds} d"
 
-#: src/library/map/place_search.rs:267
+#: src/library/map/place_search.rs:240
+msgid "No places found"
+msgstr "Tempat tidak ditemukan"
+
+#: src/library/map/place_search.rs:274
 msgid "Searching…"
 msgstr "Mencari…"
 
-#: src/library/map/place_search.rs:335
+#: src/library/map/place_search.rs:342
 msgid "Address"
 msgstr "Alamat"
 
-#: src/library/map/satellite.rs:31 src/library/map/styles.rs:115
+#: src/library/map/satellite.rs:34 src/library/map/styles.rs:133
 msgid "Satellite"
 msgstr "Satelit"
 
-#: src/library/map/satellite.rs:155
+#: src/library/map/satellite.rs:159
 msgid "No satellite imagery here"
 msgstr "Tidak ada citra satelit di sini"
 
-#: src/library/map/satellite.rs:239
+#: src/library/map/satellite.rs:245
 msgid "Cancelled"
 msgstr "Dibatalkan"
 
-#: src/library/map/satellite.rs:280 src/library/map/satellite.rs:295
+#: src/library/map/satellite.rs:324 src/library/map/satellite.rs:339
 #, rust-format
 msgid "VersaTiles asked to wait {seconds} s"
 msgstr "VersaTiles meminta untuk menunggu {seconds} d"
-
-#: src/library/map/search.rs:213
-msgid "No places found"
-msgstr "Tempat tidak ditemukan"
 
 #: src/library/map/settings.rs:50
 msgid "All Time"
@@ -4380,63 +4474,295 @@ msgstr "Tampilkan"
 msgid "Date Range"
 msgstr "Rentang Tanggal"
 
-#: src/library/map/status.rs:29
+#: src/library/map/status.rs:32
 msgid "Loading Map…"
 msgstr "Memuat Peta…"
 
-#: src/library/map/status.rs:31
+#: src/library/map/status.rs:37 src/library/offline_ui.rs:268
+msgid "Unavailable Offline"
+msgstr "Tidak Tersedia secara Luring"
+
+#: src/library/map/status.rs:39
+msgid ""
+"Save albums as Available Offline or connect to your server to view map "
+"markers."
+msgstr ""
+"Simpan album sebagai Tersedia secara Luring atau hubungkan ke server Anda "
+"untuk melihat penanda peta."
+
+#: src/library/map/status.rs:44
 msgid "No Photos With a Location"
 msgstr "Tidak Ada Foto Berlokasi"
 
-#: src/library/map/status.rs:32
+#: src/library/map/status.rs:45
 msgid "Photos with GPS data, or a location you set, appear here"
 msgstr ""
 "Foto dengan data GPS, atau lokasi yang Anda tentukan, akan muncul di sini"
 
-#: src/library/map/status.rs:34
+#: src/library/map/status.rs:49
 msgid "Could Not Load the Map"
 msgstr "Tidak Dapat Memuat Peta"
 
-#: src/library/map/styles.rs:99
+#: src/library/map/styles.rs:115
+msgid "Bright"
+msgstr "Cerah"
+
+#: src/library/map/styles.rs:116
 msgid "Colorful"
 msgstr "Penuh Warna"
 
-#: src/library/map/styles.rs:100
+#: src/library/map/styles.rs:117
 msgid "Natural"
 msgstr "Alami"
 
-#: src/library/map/styles.rs:101
+#: src/library/map/styles.rs:118
 msgid "Muted"
 msgstr "Redup"
 
-#: src/library/map/styles.rs:102
+#: src/library/map/styles.rs:119
 msgid "Gray"
 msgstr "Abu-abu"
 
-#: src/library/map/styles.rs:118
+#: src/library/map/styles.rs:134
+msgid "Hybrid"
+msgstr "Hibrida"
+
+#: src/library/map/styles.rs:138
 msgid "Humanitarian"
 msgstr "Kemanusiaan"
 
-#: src/library/map/styles.rs:181 src/library/theme.rs:20
+#: src/library/map/styles.rs:207 src/library/theme.rs:20
 #: src/settings_window/appearance.rs:21
 msgid "Follow System"
 msgstr "Ikuti Sistem"
 
-#: src/library/map/styles.rs:182 src/library/theme.rs:21
+#: src/library/map/styles.rs:208 src/library/theme.rs:21
 #: src/settings_window/appearance.rs:21
 msgid "Light"
 msgstr "Terang"
 
-#: src/library/map/styles.rs:183 src/library/theme.rs:22
+#: src/library/map/styles.rs:209 src/library/theme.rs:22
 #: src/settings_window/appearance.rs:21
 msgid "Dark"
 msgstr "Gelap"
 
-#: src/library/map/view.rs:230
+#: src/library/map/track_geotag.rs:157
+msgid "GPS Tracks (.gpx, .geojson, .json)"
+msgstr "Trek GPS (.gpx, .geojson, .json)"
+
+#: src/library/map/track_geotag.rs:162 src/library/utilities/controls.rs:30
+#: src/settings_window/behavior.rs:182
+#: src/settings_window/connectivity/mtls_ui.rs:404
+msgid "All Files"
+msgstr "Semua Berkas"
+
+#: src/library/map/track_geotag.rs:169
+msgid "Select GPX or GeoJSON Track"
+msgstr "Pilih Trek GPX atau GeoJSON"
+
+#: src/library/map/track_geotag.rs:202
+msgid "Could Not Load Track"
+msgstr "Tidak Dapat Memuat Trek"
+
+#: src/library/map/track_geotag.rs:211
+#, rust-format
+msgid "{n} point"
+msgid_plural "{n} points"
+msgstr[0] "{n} titik"
+
+#: src/library/map/track_geotag.rs:334
+#, rust-format
+msgid "Matched {matched} of {total} photo"
+msgid_plural "Matched {matched} of {total} photos"
+msgstr[0] "Cocok {matched} dari {total} foto"
+
+#: src/library/map/track_geotag.rs:345
+#, rust-format
+msgid "{n} outside track time"
+msgstr "{n} di luar waktu trek"
+
+#: src/library/map/track_geotag.rs:351
+#, rust-format
+msgid "{n} already geotagged"
+msgstr "{n} sudah memiliki geotag"
+
+#: src/library/map/track_geotag.rs:451
+#, rust-format
+msgid "Geotagged {n} photo from track"
+msgid_plural "Geotagged {n} photos from track"
+msgstr[0] "Menambahkan geotag ke {n} foto dari trek"
+
+#: src/library/map/track_geotag.rs:471
+msgid "Could Not Geotag All Photos"
+msgstr "Tidak Dapat Menambahkan Geotag ke Semua Foto"
+
+#: src/library/map/track_geotag.rs:473
+#, rust-format
+msgid "Immich rejected a location update: {err}"
+msgstr "Immich menolak pembaruan lokasi: {err}"
+
+#: src/library/map/track_geotag/parser.rs:54
+msgid "Track file exceeds the 50 MB size limit."
+msgstr "Berkas trek melebihi batas ukuran 50 MB."
+
+#: src/library/map/track_geotag/parser.rs:57
+msgid "Could not read the track file as UTF-8 text."
+msgstr "Tidak dapat membaca berkas trek sebagai teks UTF-8."
+
+#: src/library/map/track_geotag/parser.rs:74
+msgid ""
+"Unsupported track format. Select a GPX (.gpx) or GeoJSON (.geojson / .json) "
+"file."
+msgstr "Format trek tidak didukung. Pilih berkas GPX (.gpx) atau GeoJSON (.geojson / .json)."
+
+#: src/library/map/track_geotag/parser.rs:79
+msgid "This track does not contain any GPS points with timestamps."
+msgstr "Trek ini tidak berisi titik GPS dengan stempel waktu."
+
+#: src/library/map/track_geotag/parser.rs:87
+msgid "Could not parse the GPX XML document."
+msgstr "Tidak dapat mengurai dokumen XML GPX."
+
+#: src/library/map/track_geotag/parser.rs:90
+msgid "The XML file is not a GPX document."
+msgstr "Berkas XML bukan dokumen GPX."
+
+#: src/library/map/track_geotag/parser.rs:173
+msgid "Could not parse the GeoJSON file."
+msgstr "Tidak dapat mengurai berkas GeoJSON."
+
+#: src/library/map/track_geotag/widgets.rs:125
+msgid "Track File"
+msgstr "Berkas Trek"
+
+#: src/library/map/track_geotag/widgets.rs:126
+msgid "Choose a GPX (.gpx) or GeoJSON (.geojson) track…"
+msgstr "Pilih trek GPX (.gpx) atau GeoJSON (.geojson)…"
+
+#: src/library/map/track_geotag/widgets.rs:210
+msgid "Use photo timestamp as-is (UTC)"
+msgstr "Gunakan stempel waktu foto apa adanya (UTC)"
+
+#: src/library/map/track_geotag/widgets.rs:216
+msgid "Camera Time Zone"
+msgstr "Zona Waktu Kamera"
+
+#: src/library/map/track_geotag/widgets.rs:218
+msgid "Re-interpret local camera clock if photos lacked a time zone"
+msgstr "Tafsirkan ulang jam lokal kamera jika foto tidak memiliki zona waktu"
+
+#: src/library/map/track_geotag/widgets.rs:242
+msgid "Clock Offset (Hours)"
+msgstr "Ofset Jam (Jam)"
+
+#: src/library/map/track_geotag/widgets.rs:243
+msgid "Clock Offset (Minutes)"
+msgstr "Ofset Jam (Menit)"
+
+#: src/library/map/track_geotag/widgets.rs:244
+msgid "Clock Offset (Seconds)"
+msgstr "Ofset Jam (Detik)"
+
+#: src/library/map/track_geotag/widgets.rs:250
+#: src/library/map/track_geotag/widgets.rs:269
+msgid "5 minutes"
+msgstr "5 menit"
+
+#: src/library/map/track_geotag/widgets.rs:251
+#: src/library/map/track_geotag/widgets.rs:270
+msgid "15 minutes"
+msgstr "15 menit"
+
+#: src/library/map/track_geotag/widgets.rs:252
+#: src/library/map/track_geotag/widgets.rs:271
+#: src/library/shared_link_dialog.rs:21
+msgid "1 hour"
+msgstr "1 jam"
+
+#: src/library/map/track_geotag/widgets.rs:253
+msgid "6 hours"
+msgstr "6 jam"
+
+#: src/library/map/track_geotag/widgets.rs:254
+msgid "24 hours"
+msgstr "24 jam"
+
+#: src/library/map/track_geotag/widgets.rs:258
+msgid "Max Interpolation Gap"
+msgstr "Celah Interpolasi Maks."
+
+#: src/library/map/track_geotag/widgets.rs:259
+msgid "Largest time gap bridged between two track points"
+msgstr "Celah waktu terbesar yang dijembatani di antara dua titik trek"
+
+#: src/library/map/track_geotag/widgets.rs:267
+msgid "Exact bounds only"
+msgstr "Hanya batas tepat"
+
+#: src/library/map/track_geotag/widgets.rs:268
+msgid "1 minute"
+msgstr "1 menit"
+
+#: src/library/map/track_geotag/widgets.rs:275
+msgid "Track Endpoint Tolerance"
+msgstr "Toleransi Titik Akhir Trek"
+
+#: src/library/map/track_geotag/widgets.rs:277
+msgid "Snap photos taken slightly before or after the track"
+msgstr "Cocokkan foto yang diambil sedikit sebelum atau sesudah trek"
+
+#: src/library/map/track_geotag/widgets.rs:286
+msgid "Skip Already Geotagged Photos"
+msgstr "Lewati Foto yang Sudah Diberi Geotag"
+
+#: src/library/map/track_geotag/widgets.rs:294
+msgid "Preview Matches"
+msgstr "Pratinjau Kecocokan"
+
+#: src/library/map/track_geotag/widgets.rs:318
+msgid "Time Zone & Clock Offset"
+msgstr "Zona Waktu & Ofset Jam"
+
+#: src/library/map/track_geotag/widgets.rs:319
+msgid "Align camera timestamps with the GPS track"
+msgstr "Selaraskan stempel waktu kamera dengan trek GPS"
+
+#: src/library/map/track_geotag/widgets.rs:327
+msgid "Matching Rules"
+msgstr "Aturan Pencocokan"
+
+#: src/library/map/track_geotag/widgets.rs:328
+msgid "Interpolation gap and overwrite options"
+msgstr "Opsi celah interpolasi dan penimpaan"
+
+#: src/library/map/track_geotag/widgets.rs:357
+msgid "Geotag from Track"
+msgstr "Geotag dari Trek"
+
+#: src/library/map/track_geotag/widgets.rs:473
+#, rust-format
+msgid "±{s}s"
+msgstr "±{s} dtk"
+
+#: src/library/map/track_geotag/widgets.rs:477
+#, rust-format
+msgid "endpoint ±{s}s"
+msgstr "titik akhir ±{s} dtk"
+
+#: src/library/map/track_geotag/widgets.rs:490
+msgid "Include this photo"
+msgstr "Sertakan foto ini"
+
+#: src/library/map/view.rs:250
 msgid "This Area"
 msgstr "Area Ini"
 
-#: src/library/map/view.rs:494
+#: src/library/map/view/render.rs:241
+#: src/library/source_header/enrichment.rs:72
+msgid "Zoom to Area"
+msgstr "Perbesar ke Area"
+
+#: src/library/map/view/render.rs:273
 msgid "Map Area"
 msgstr "Area Peta"
 
@@ -4578,84 +4904,80 @@ msgstr "Manajemen Server"
 msgid "Offline — showing cached library"
 msgstr "Luring — menampilkan pustaka dari singgahan"
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:172
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "Coba Lagi"
 
-#: src/library/offline_ui.rs:86
+#: src/library/offline_ui.rs:87
 msgid "Still unable to reach the Immich server"
 msgstr "Masih tidak dapat menjangkau server Immich"
 
-#: src/library/offline_ui.rs:156
+#: src/library/offline_ui.rs:161
 msgid "Offline Mode — showing cached library"
 msgstr "Mode Luring — menampilkan pustaka dari singgahan"
 
-#: src/library/offline_ui.rs:158
+#: src/library/offline_ui.rs:163
 msgid "Offline Mode — disk caching is off"
 msgstr "Mode Luring — singgahan disk dimatikan"
 
-#: src/library/offline_ui.rs:160
+#: src/library/offline_ui.rs:165
 msgid "Go Online"
 msgstr "Beralih ke Daring"
 
-#: src/library/offline_ui.rs:163
+#: src/library/offline_ui.rs:168
 msgid "Server unreachable — showing cached library"
 msgstr "Server tidak dapat dijangkau — menampilkan pustaka dari singgahan"
 
-#: src/library/offline_ui.rs:165
+#: src/library/offline_ui.rs:170
 msgid "Server unreachable — disk caching is off"
 msgstr "Server tidak dapat dijangkau — singgahan disk dimatikan"
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:220
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr "Salinan luring '{name}' dihapus"
 
-#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
+#: src/library/offline_ui.rs:227 src/library/offline_ui.rs:296
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
 msgstr ""
 "Aktifkan Singgahkan File di Disk di Pengaturan untuk menyimpan album secara "
 "luring"
 
-#: src/library/offline_ui.rs:228
+#: src/library/offline_ui.rs:233
 msgid "Connect to the server to make this album available offline"
 msgstr "Hubungkan ke server agar album ini tersedia secara luring"
 
-#: src/library/offline_ui.rs:235
+#: src/library/offline_ui.rs:240
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "Mengunduh '{name}' untuk penggunaan luring…"
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:255
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "Mengunduh luring ({done}/{total})…"
 
-#: src/library/offline_ui.rs:253
+#: src/library/offline_ui.rs:258
 msgid "Downloading for offline use…"
 msgstr "Mengunduh untuk penggunaan luring…"
 
-#: src/library/offline_ui.rs:254
+#: src/library/offline_ui.rs:259
 msgid "Available offline"
 msgstr "Tersedia secara luring"
 
-#: src/library/offline_ui.rs:255
+#: src/library/offline_ui.rs:260
 msgid "Offline sync incomplete"
 msgstr "Sinkronisasi luring tidak lengkap"
 
-#: src/library/offline_ui.rs:263
-msgid "Unavailable Offline"
-msgstr "Tidak Tersedia secara Luring"
-
-#: src/library/offline_ui.rs:265
+#: src/library/offline_ui.rs:270
 msgid ""
 "Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr ""
 "Hubungkan ke server Immich atau matikan Mode Luring untuk melihat halaman "
 "ini."
 
-#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:280 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4811,7 +5133,7 @@ msgstr "Ubah Nama Orang"
 msgid "This name is used in search and on the People page."
 msgstr "Nama ini digunakan dalam pencarian dan di halaman Orang."
 
-#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:269
+#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:288
 msgid "Clear selection"
 msgstr "Bersihkan pilihan"
 
@@ -5143,7 +5465,7 @@ msgid "Timeline"
 msgstr "Garis Waktu"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:371
+#: src/library/source_header/enrichment.rs:382
 msgid "Hidden"
 msgstr "Tersembunyi"
 
@@ -5344,10 +5666,6 @@ msgstr "{used} dari {quota}"
 #: src/library/shared_link_dialog.rs:20
 msgid "Never"
 msgstr "Tidak pernah"
-
-#: src/library/shared_link_dialog.rs:21
-msgid "1 hour"
-msgstr "1 jam"
 
 #: src/library/shared_link_dialog.rs:22
 msgid "1 day"
@@ -6191,12 +6509,12 @@ msgstr "Foto 360°"
 msgid "Video"
 msgstr "Video"
 
-#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:100
+#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:107
 #: src/settings_window/status.rs:48
 msgid "Connection"
 msgstr "Koneksi"
 
-#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:39
+#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:44
 #: src/settings_window/status.rs:50
 msgid "Server"
 msgstr "Server"
@@ -6381,43 +6699,43 @@ msgstr "Pencarian pintar"
 msgid "Most similar first"
 msgstr "Paling mirip pertama"
 
-#: src/library/source_header/enrichment.rs:73
+#: src/library/source_header/enrichment.rs:84
 msgid "Back to the map"
 msgstr "Kembali ke peta"
 
-#: src/library/source_header/enrichment.rs:86
+#: src/library/source_header/enrichment.rs:97
 msgid "Full Grid"
 msgstr "Kisi Penuh"
 
-#: src/library/source_header/enrichment.rs:198
+#: src/library/source_header/enrichment.rs:209
 msgid "Show on Map"
 msgstr "Tampilkan di Peta"
 
-#: src/library/source_header/enrichment.rs:243
+#: src/library/source_header/enrichment.rs:254
 msgid "Share album"
 msgstr "Bagikan album"
 
-#: src/library/source_header/enrichment.rs:259
+#: src/library/source_header/enrichment.rs:270
 msgid "Download album"
 msgstr "Unduh album"
 
-#: src/library/source_header/enrichment.rs:278
+#: src/library/source_header/enrichment.rs:289
 msgid "Create share link"
 msgstr "Buat tautan berbagi"
 
-#: src/library/source_header/enrichment.rs:298
+#: src/library/source_header/enrichment.rs:309
 msgid "Search in album"
 msgstr "Cari di album"
 
-#: src/library/source_header/enrichment.rs:393
+#: src/library/source_header/enrichment.rs:404
 msgid "Remove from favorites"
 msgstr "Hapus dari favorit"
 
-#: src/library/source_header/enrichment.rs:395
+#: src/library/source_header/enrichment.rs:406
 msgid "Add to favorites"
 msgstr "Tambahkan ke favorit"
 
-#: src/library/source_header/enrichment.rs:414
+#: src/library/source_header/enrichment.rs:425
 #, rust-format
 msgid "In {path}"
 msgstr "Di {path}"
@@ -7025,14 +7343,22 @@ msgstr "Pilih foto, lalu Ubah Tanggal"
 msgid "Select photos, then Add Location"
 msgstr "Pilih foto, lalu Tambah Lokasi"
 
-#: src/library/utilities.rs:189
+#: src/library/utilities.rs:184
+msgid "Import Track"
+msgstr "Impor Trek"
+
+#: src/library/utilities.rs:188
+msgid "Geotag photos from a GPX or GeoJSON track"
+msgstr "Beri geotag foto dari trek GPX atau GeoJSON"
+
+#: src/library/utilities.rs:210
+msgid "No photos to geotag"
+msgstr "Tidak ada foto untuk diberi geotag"
+
+#: src/library/utilities.rs:230
 #, rust-format
 msgid "{size} in all"
 msgstr "Total {size}"
-
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
-msgid "All Files"
-msgstr "Semua Berkas"
 
 #: src/library/utilities/controls.rs:32
 msgid "Kind of file"
@@ -7257,47 +7583,51 @@ msgstr "Sinkronkan"
 msgid "Link"
 msgstr "Tautan"
 
-#: src/library/window_layout/bulk_bar.rs:71
+#: src/library/window_layout/bulk_bar.rs:81
 msgid "Edit Tags…"
 msgstr "Edit Tag…"
 
-#: src/library/window_layout/bulk_bar.rs:72
+#: src/library/window_layout/bulk_bar.rs:82
 msgid "Set Rating…"
 msgstr "Atur Peringkat…"
 
-#: src/library/window_layout/bulk_bar.rs:73
+#: src/library/window_layout/bulk_bar.rs:83
 msgid "Link as Live Photo"
 msgstr "Tautkan sebagai Live Photo"
 
-#: src/library/window_layout/bulk_bar.rs:83
+#: src/library/window_layout/bulk_bar.rs:85
+msgid "Geotag from Track…"
+msgstr "Geotag dari Trek…"
+
+#: src/library/window_layout/bulk_bar.rs:94
 msgid "Add to album"
 msgstr "Tambahkan ke album"
 
-#: src/library/window_layout/bulk_bar.rs:84
+#: src/library/window_layout/bulk_bar.rs:95
 msgid "Stack selected"
 msgstr "Tumpuk yang dipilih"
 
-#: src/library/window_layout/bulk_bar.rs:86
+#: src/library/window_layout/bulk_bar.rs:97
 msgid "Remove from album"
 msgstr "Hapus dari album"
 
-#: src/library/window_layout/bulk_bar.rs:239
+#: src/library/window_layout/bulk_bar.rs:258
 msgid "Set location for selected"
 msgstr "Atur lokasi untuk yang dipilih"
 
-#: src/library/window_layout/bulk_bar.rs:243
+#: src/library/window_layout/bulk_bar.rs:262
 msgid "Change date for selected"
 msgstr "Ubah tanggal untuk yang dipilih"
 
-#: src/library/window_layout/bulk_bar.rs:260
+#: src/library/window_layout/bulk_bar.rs:279
 msgid "Delete selected"
 msgstr "Hapus yang dipilih"
 
-#: src/library/window_layout/bulk_bar.rs:265
+#: src/library/window_layout/bulk_bar.rs:284
 msgid "Download selected"
 msgstr "Unduh yang dipilih"
 
-#: src/library/window_layout/bulk_bar.rs:274
+#: src/library/window_layout/bulk_bar.rs:293
 msgid "Share selected"
 msgstr "Bagikan yang dipilih"
 
@@ -7618,53 +7948,61 @@ msgstr "Tema Terang"
 msgid "Dark Theme"
 msgstr "Tema Gelap"
 
-#: src/settings_window/apply.rs:183
+#: src/settings_window/apply.rs:192
 msgid "Secrets Stored in Files"
 msgstr "Rahasia Disimpan dalam Berkas"
 
-#: src/settings_window/apply.rs:187
+#: src/settings_window/apply.rs:194
 msgid "API Key Stored in a File"
 msgstr "Kunci API Disimpan dalam Berkas"
 
-#: src/settings_window/apply.rs:191
+#: src/settings_window/apply.rs:196
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "Header Proksi Kustom Disimpan dalam Berkas"
 
-#: src/settings_window/apply.rs:199
+#: src/settings_window/apply.rs:198
+msgid "Certificate Password Stored in a File"
+msgstr "Kata Sandi Sertifikat Disimpan dalam Berkas"
+
+#: src/settings_window/apply.rs:206
 msgid "Settings Saved"
 msgstr "Pengaturan Disimpan"
 
-#: src/settings_window/apply.rs:200
+#: src/settings_window/apply.rs:207
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick berhasil menyimpan pengaturan yang diperbarui."
 
-#: src/settings_window/apply.rs:236
+#: src/settings_window/apply.rs:243
 msgid "Startup Permission Needed"
 msgstr "Izin Mulai Otomatis Diperlukan"
 
-#: src/settings_window/apply.rs:237
+#: src/settings_window/apply.rs:244
 msgid "Mimick was not allowed to start automatically at login."
 msgstr "Mimick tidak diizinkan untuk memulai secara otomatis saat masuk."
 
-#: src/settings_window/apply.rs:239
+#: src/settings_window/apply.rs:246
 msgid "Could Not Update Startup Setting"
 msgstr "Tidak Dapat Memperbarui Pengaturan Mulai Otomatis"
 
-#: src/settings_window/apply.rs:274
+#: src/settings_window/apply.rs:281
 msgid "Could Not Save Settings"
 msgstr "Tidak Dapat Menyimpan Pengaturan"
 
-#: src/settings_window/apply.rs:275
+#: src/settings_window/apply.rs:282
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick tidak dapat menulis konfigurasi yang diperbarui ke diska."
 
-#: src/settings_window/apply.rs:307
+#: src/settings_window/apply.rs:316
 msgid "Could Not Save API Key"
 msgstr "Tidak Dapat Menyimpan Kunci API"
 
-#: src/settings_window/apply.rs:326
+#: src/settings_window/apply.rs:335
 msgid "Could Not Save Custom Headers"
 msgstr "Tidak Dapat Menyimpan Header Kustom"
+
+#: src/settings_window/apply.rs:355
+msgid "Could Not Save Client Certificate"
+msgstr "Tidak Dapat Menyimpan Sertifikat Klien"
 
 #: src/settings_window/behavior.rs:53
 msgid "Uploads"
@@ -7765,93 +8103,198 @@ msgstr "Saat Mimick Dimulai, Periksa"
 msgid "Folders can choose their own in Folder Rules."
 msgstr "Folder dapat memilih pengaturannya sendiri di Aturan Folder."
 
-#: src/settings_window/connectivity.rs:75
+#: src/settings_window/connectivity.rs:82
 msgid "Internal URL (LAN)"
 msgstr "URL Internal (LAN)"
 
-#: src/settings_window/connectivity.rs:77
+#: src/settings_window/connectivity.rs:84
 msgid "External URL (WAN)"
 msgstr "URL Eksternal (WAN)"
 
-#: src/settings_window/connectivity.rs:101
+#: src/settings_window/connectivity.rs:108
 msgid "Not tested yet"
 msgstr "Belum diuji"
 
-#: src/settings_window/connectivity.rs:104
+#: src/settings_window/connectivity.rs:111
 msgid "Test Connection"
 msgstr "Uji Koneksi"
 
-#: src/settings_window/connectivity.rs:107
+#: src/settings_window/connectivity.rs:114
 msgid "Save and Connect"
 msgstr "Simpan dan Sambungkan"
 
-#: src/settings_window/connectivity.rs:111 setup/dev.nicx.mimick.desktop:16
+#: src/settings_window/connectivity.rs:118 setup/dev.nicx.mimick.desktop:16
 msgid "Open Library"
 msgstr "Buka Pustaka"
 
-#: src/settings_window/connectivity.rs:139
+#: src/settings_window/connectivity.rs:146
 msgid "API Key"
 msgstr "Kunci API"
 
-#: src/settings_window/connectivity.rs:158
+#: src/settings_window/connectivity.rs:165
 msgid "Custom Proxy Headers"
 msgstr "Header Proksi Kustom"
 
-#: src/settings_window/connectivity.rs:174
+#: src/settings_window/connectivity.rs:181
 msgid "Optional HTTP headers for reverse proxies (e.g. Cloudflare Access)"
 msgstr "Header HTTP opsional untuk reverse proxy (mis. Cloudflare Access)"
 
-#: src/settings_window/connectivity.rs:177
+#: src/settings_window/connectivity.rs:184
 msgid "1 header configured"
 msgstr "1 header dikonfigurasi"
 
-#: src/settings_window/connectivity.rs:179
+#: src/settings_window/connectivity.rs:186
 msgid "headers configured"
 msgstr "header dikonfigurasi"
 
-#: src/settings_window/connectivity.rs:229
+#: src/settings_window/connectivity.rs:236
 msgid "Remove header"
 msgstr "Hapus header"
 
-#: src/settings_window/connectivity.rs:256
+#: src/settings_window/connectivity.rs:263
 msgid "Add Header…"
 msgstr "Tambah Header…"
 
-#: src/settings_window/connectivity.rs:279
+#: src/settings_window/connectivity.rs:286
 msgid "Paste from clipboard"
 msgstr "Tempel dari Papan Klip"
 
-#: src/settings_window/connectivity.rs:353
+#: src/settings_window/connectivity.rs:360
 msgid "Header Name"
 msgstr "Nama Header"
 
-#: src/settings_window/connectivity.rs:364
+#: src/settings_window/connectivity.rs:371
 msgid "Secret / Value"
 msgstr "Rahasia / Nilai"
 
-#: src/settings_window/connectivity.rs:381
+#: src/settings_window/connectivity.rs:388
 msgid "Scope"
 msgstr "Cakupan"
 
-#: src/settings_window/connectivity.rs:406
+#: src/settings_window/connectivity.rs:413
 msgid "Add Custom Header"
 msgstr "Tambah Header Kustom"
 
-#: src/settings_window/connectivity.rs:500
+#: src/settings_window/connectivity.rs:507
 msgid "LAN URL"
 msgstr "URL LAN"
 
-#: src/settings_window/connectivity.rs:501
+#: src/settings_window/connectivity.rs:508
 msgid "WAN URL"
 msgstr "URL WAN"
 
-#: src/settings_window/form.rs:134
+#: src/settings_window/connectivity/mtls_ui.rs:51
+msgid "Client Certificate & TLS (mTLS)"
+msgstr "Sertifikat Klien & TLS (mTLS)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:58
+msgid "Client Certificate"
+msgstr "Sertifikat Klien"
+
+#: src/settings_window/connectivity/mtls_ui.rs:59
+msgid "Private Key (PEM)"
+msgstr "Kunci Privat (PEM)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:60
+msgid "Custom CA Certificate"
+msgstr "Sertifikat CA Kustom"
+
+#: src/settings_window/connectivity/mtls_ui.rs:103
+msgid "Enable Custom TLS / Client Certificate"
+msgstr "Aktifkan TLS Kustom / Sertifikat Klien"
+
+#: src/settings_window/connectivity/mtls_ui.rs:109
+msgid "Certificate Password"
+msgstr "Kata Sandi Sertifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:113
+msgid "Allow Self-Signed Server Certificates"
+msgstr "Izinkan Sertifikat Server yang Ditandatangani Sendiri"
+
+#: src/settings_window/connectivity/mtls_ui.rs:115
+msgid "Skip certificate chain verification on the selected route"
+msgstr "Lewati verifikasi rantai sertifikat pada rute yang dipilih"
+
+#: src/settings_window/connectivity/mtls_ui.rs:134
+msgid "Route Scope"
+msgstr "Cakupan Rute"
+
+#: src/settings_window/connectivity/mtls_ui.rs:147
+msgid "Certificate Format"
+msgstr "Format Sertifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:164
+msgid "Remove file"
+msgstr "Hapus berkas"
+
+#: src/settings_window/connectivity/mtls_ui.rs:193
+#: src/settings_window/connectivity/mtls_ui.rs:206
+msgid "None (optional)"
+msgstr "Tidak ada (opsional)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:198
+msgid "Optional if private key is included in the certificate PEM file"
+msgstr "Opsional jika kunci privat sudah disertakan dalam berkas PEM sertifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:213
+msgid "Optional PKCS#12 / PEM client certificate or custom CA for WAN/LAN"
+msgstr "Sertifikat klien PKCS#12 / PEM atau CA kustom opsional untuk WAN/LAN"
+
+#: src/settings_window/connectivity/mtls_ui.rs:218
+#, rust-format
+msgid "{cert} ({scope})"
+msgstr "{cert} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:223
+#, rust-format
+msgid "CA: {ca} ({scope})"
+msgstr "CA: {ca} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:228
+#, rust-format
+msgid "Self-signed allowed ({scope})"
+msgstr "Ditandatangani sendiri diizinkan ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:296
+msgid "Select Client Certificate"
+msgstr "Pilih Sertifikat Klien"
+
+#: src/settings_window/connectivity/mtls_ui.rs:326
+msgid "Select Private Key (PEM)"
+msgstr "Pilih Kunci Privat (PEM)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:359
+msgid "Select Custom CA Certificate"
+msgstr "Pilih Sertifikat CA Kustom"
+
+#: src/settings_window/connectivity/mtls_ui.rs:374
+msgid "Invalid CA Certificate"
+msgstr "Sertifikat CA Tidak Valid"
+
+#: src/settings_window/connectivity/mtls_ui.rs:438
+msgid "Could Not Read File"
+msgstr "Tidak Dapat Membaca Berkas"
+
+#: src/settings_window/connectivity/mtls_ui.rs:448
+msgid "Certificate file exceeds the 2 MB size limit."
+msgstr "Berkas sertifikat melebihi batas ukuran 2 MB."
+
+#: src/settings_window/connectivity/mtls_ui.rs:452
+msgid "The selected certificate file is empty."
+msgstr "Berkas sertifikat yang dipilih kosong."
+
+#: src/settings_window/form.rs:140
 msgid "Invalid Internal URL"
 msgstr "URL Internal Tidak Valid"
 
-#: src/settings_window/form.rs:139
+#: src/settings_window/form.rs:145
 msgid "Invalid External URL"
 msgstr "URL Eksternal Tidak Valid"
+
+#: src/settings_window/form.rs:151
+#: src/settings_window/wiring/connectivity_wiring.rs:89
+msgid "Invalid Client Certificate / TLS"
+msgstr "Sertifikat Klien / TLS Tidak Valid"
 
 #: src/settings_window/library.rs:71
 msgid "Open Map Places in a Full Grid"
@@ -8071,27 +8514,43 @@ msgstr ""
 "\n"
 "Lihat: {url}"
 
-#: src/settings_window/mod.rs:152
+#: src/settings_window/mod.rs:153
+#, rust-format
+msgid ""
+"Settings were saved, but the system keyring is unavailable, so the client "
+"certificate password was stored in {path}.\n"
+"\n"
+"The file is readable only by your user account but is not encrypted.\n"
+"\n"
+"See: {url}"
+msgstr ""
+"Pengaturan disimpan, tetapi keyring sistem tidak tersedia, sehingga kata sandi sertifikat klien disimpan di {path}.\n"
+"\n"
+"Berkas tersebut hanya dapat dibaca oleh akun pengguna Anda, tetapi tidak dienkripsi.\n"
+"\n"
+"Lihat: {url}"
+
+#: src/settings_window/mod.rs:167
 msgid "No successful sync yet"
 msgstr "Belum ada sinkronisasi yang berhasil"
 
-#: src/settings_window/mod.rs:162
+#: src/settings_window/mod.rs:177
 msgid "Less than a minute ago"
 msgstr "Kurang dari satu menit yang lalu"
 
-#: src/settings_window/mod.rs:168
+#: src/settings_window/mod.rs:183
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "{n} menit yang lalu"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:187
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "{n} jam yang lalu"
 
-#: src/settings_window/mod.rs:175
+#: src/settings_window/mod.rs:190
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -8468,15 +8927,15 @@ msgstr "{name} tidak dapat dijangkau"
 msgid "Couldn't reach Immich at either address"
 msgstr "Tidak dapat menjangkau Immich di kedua alamat"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:78
+#: src/settings_window/wiring/connectivity_wiring.rs:99
 msgid "Testing…"
 msgstr "Menguji…"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:175
+#: src/settings_window/wiring/connectivity_wiring.rs:209
 msgid "Invalid Selection"
 msgstr "Pilihan Tidak Valid"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:176
+#: src/settings_window/wiring/connectivity_wiring.rs:210
 msgid "At least one URL (Internal or External) must be enabled."
 msgstr "Setidaknya satu URL (Internal atau Eksternal) harus diaktifkan."
 
@@ -8715,6 +9174,9 @@ msgstr "Pengaturan - Koneksi server dan folder pantauan"
 msgid "Status page with sync health dashboard"
 msgstr "Halaman status dengan dasbor kesehatan sinkronisasi"
 
+#~ msgid "More Styles"
+#~ msgstr "Gaya Lainnya"
+
 #~ msgid "Mimick - Upload"
 #~ msgstr "Mimick - Unggah"
 
@@ -8832,9 +9294,6 @@ msgstr "Halaman status dengan dasbor kesehatan sinkronisasi"
 #~ msgid "Could not determine current user ID."
 #~ msgstr "Tidak dapat menentukan ID pengguna saat ini."
 
-#~ msgid "Import Paths"
-#~ msgstr "Jalur Impor"
-
 #~ msgid "One path per line."
 #~ msgstr "Satu jalur per baris."
 
@@ -8912,9 +9371,6 @@ msgstr "Halaman status dengan dasbor kesehatan sinkronisasi"
 
 #~ msgid "New user"
 #~ msgstr "Pengguna baru"
-
-#~ msgid "No matching users."
-#~ msgstr "Tidak ada pengguna yang cocok."
 
 #~ msgid "Deleted"
 #~ msgstr "Dihapus"

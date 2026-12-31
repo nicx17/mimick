@@ -115,9 +115,13 @@ fn crossing_the_antimeridian_keeps_a_small_span() {
 
 #[test]
 fn language_follows_the_system_where_photon_has_names() {
-    assert_eq!(pick_language(["de_AT.UTF-8", "de_AT", "de", "C"]), "de");
-    assert_eq!(pick_language(["fr@euro", "C"]), "fr");
-    assert_eq!(pick_language(["pt_PT", "pt", "C"]), "en");
+    assert_eq!(
+        pick_language(["de_AT.UTF-8", "de_AT", "de", "C"]),
+        Some("de")
+    );
+    assert_eq!(pick_language(["fr@euro", "C"]), Some("fr"));
+    assert_eq!(pick_language(["it_IT.UTF-8", "it"]), Some("it"));
+    assert_eq!(pick_language(["pt_PT", "pt", "C"]), None);
 }
 
 #[test]

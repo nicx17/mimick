@@ -94,44 +94,18 @@ impl ImmichApiClient {
         is_external: bool,
         custom_headers: &[crate::config::CustomHeader],
     ) -> bool {
-        if url.is_empty() {
-            return false;
-        }
-        let endpoint = format!("{}/api/server/ping", url.trim_end_matches('/'));
-        log::debug!("Pinging: {}", endpoint);
+        let client = self.client_for_route(is_external);
+        ping_with_client(&client, url, is_external, custom_headers).await
+    }
 
-        let mut request = self.client.get(&endpoint).timeout(Duration::from_secs(5));
-
-        for header in custom_headers {
-            if header.scope.matches_route(is_external) && header.is_valid_name() {
-                request = request.header(&header.name, &header.value);
-            }
-        }
-
-        match request.send().await {
-            Ok(resp) if resp.status().as_u16() == 200 => {
-                match resp.json::<serde_json::Value>().await {
-                    Ok(json)
-                        if json["res"].as_str().map(str::to_lowercase) == Some("pong".into()) =>
-                    {
-                        log::debug!("Ping success: {}", endpoint);
-                        true
-                    }
-                    _ => {
-                        log::warn!("Ping failed (not a valid Immich response): {}", endpoint);
-                        false
-                    }
-                }
-            }
-            Ok(resp) => {
-                log::warn!("Ping failed ({}): {}", resp.status(), endpoint);
-                false
-            }
-            Err(e) => {
-                log::warn!("Ping error ({}): {}", e, endpoint);
-                false
-            }
-        }
+    /// Ping a base URL with an explicit HTTP client (used when testing unsaved mTLS settings).
+    pub async fn ping_url_with_client(
+        client: &reqwest::Client,
+        url: &str,
+        is_external: bool,
+        custom_headers: &[crate::config::CustomHeader],
+    ) -> bool {
+        ping_with_client(client, url, is_external, custom_headers).await
     }
 
     /// Return the cached active base URL, resolving connectivity first if needed.
@@ -160,5 +134,46 @@ impl ImmichApiClient {
         self.get_active_url()
             .await
             .ok_or_else(|| gettext("No active connection"))
+    }
+}
+
+async fn ping_with_client(
+    client: &reqwest::Client,
+    url: &str,
+    is_external: bool,
+    custom_headers: &[crate::config::CustomHeader],
+) -> bool {
+    if url.is_empty() {
+        return false;
+    }
+    let endpoint = format!("{}/api/server/ping", url.trim_end_matches('/'));
+    log::debug!("Pinging: {}", endpoint);
+
+    let mut request = client.get(&endpoint).timeout(Duration::from_secs(5));
+    for header in custom_headers {
+        if header.scope.matches_route(is_external) && header.is_valid_name() {
+            request = request.header(&header.name, &header.value);
+        }
+    }
+
+    match request.send().await {
+        Ok(resp) if resp.status().as_u16() == 200 => match resp.json::<serde_json::Value>().await {
+            Ok(json) if json["res"].as_str().map(str::to_lowercase) == Some("pong".into()) => {
+                log::debug!("Ping success: {}", endpoint);
+                true
+            }
+            _ => {
+                log::warn!("Ping failed (not a valid Immich response): {}", endpoint);
+                false
+            }
+        },
+        Ok(resp) => {
+            log::warn!("Ping failed ({}): {}", resp.status(), endpoint);
+            false
+        }
+        Err(e) => {
+            log::warn!("Ping error ({}): {}", e, endpoint);
+            false
+        }
     }
 }

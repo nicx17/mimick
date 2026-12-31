@@ -36,7 +36,7 @@ impl AlbumScope {
             .halign(gtk::Align::Start)
             .valign(gtk::Align::End)
             .margin_start(12)
-            .margin_bottom(12)
+            .margin_bottom(40)
             .css_classes(["osd", "pill"])
             .visible(false)
             .build();
@@ -101,13 +101,44 @@ pub(super) async fn fetch_markers(
     ui: &LibraryWindowUi,
     source: &MarkerSource,
 ) -> Result<Vec<MapMarker>, String> {
+    if ui.ctx.offline.is_offline() {
+        let album_id = match source {
+            MarkerSource::Album(id) => Some(id.clone()),
+            MarkerSource::Library(_) => None,
+        };
+        return Ok(ui.ctx.offline.load_offline_map_markers(album_id).await);
+    }
     let api = &ui.ctx.api_client;
     match source {
         MarkerSource::Library(settings) => {
             let filter = super::settings::marker_filter(settings, chrono::Local::now());
-            api.fetch_map_markers(&filter).await
+            match api.fetch_map_markers(&filter).await {
+                Ok(markers) => Ok(markers),
+                Err(err) => {
+                    let offline = ui.ctx.offline.load_offline_map_markers(None).await;
+                    if !offline.is_empty() {
+                        Ok(offline)
+                    } else {
+                        Err(err)
+                    }
+                }
+            }
         }
-        MarkerSource::Album(id) => api.fetch_album_map_markers(id).await,
+        MarkerSource::Album(id) => match api.fetch_album_map_markers(id).await {
+            Ok(markers) => Ok(markers),
+            Err(err) => {
+                let offline = ui
+                    .ctx
+                    .offline
+                    .load_offline_map_markers(Some(id.clone()))
+                    .await;
+                if !offline.is_empty() {
+                    Ok(offline)
+                } else {
+                    Err(err)
+                }
+            }
+        },
     }
 }
 

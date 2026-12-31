@@ -18,6 +18,23 @@ use super::favorites;
 
 pub(super) fn connect(ui: &Rc<LibraryWindowUi>) {
     connect_favorite(ui);
+    connect_metadata_buttons(ui);
+    connect_utility_buttons(ui);
+    for (job, button) in &ui.bulk.jobs {
+        let job = *job;
+        button.connect_clicked(clone!(
+            #[weak]
+            ui,
+            move |_| {
+                if let Some(ids) = owned_ids_or_explain(&ui) {
+                    asset_jobs::run_bulk(&ui, job, ids);
+                }
+            }
+        ));
+    }
+}
+
+fn connect_metadata_buttons(ui: &Rc<LibraryWindowUi>) {
     ui.bulk.description.connect_clicked(clone!(
         #[weak]
         ui,
@@ -41,6 +58,9 @@ pub(super) fn connect(ui: &Rc<LibraryWindowUi>) {
             }
         }
     ));
+}
+
+fn connect_utility_buttons(ui: &Rc<LibraryWindowUi>) {
     ui.bulk.link_live.connect_clicked(clone!(
         #[weak]
         ui,
@@ -51,18 +71,11 @@ pub(super) fn connect(ui: &Rc<LibraryWindowUi>) {
         ui,
         move |_| export_selected_images(&ui)
     ));
-    for (job, button) in &ui.bulk.jobs {
-        let job = *job;
-        button.connect_clicked(clone!(
-            #[weak]
-            ui,
-            move |_| {
-                if let Some(ids) = owned_ids_or_explain(&ui) {
-                    asset_jobs::run_bulk(&ui, job, ids);
-                }
-            }
-        ));
-    }
+    ui.bulk.geotag_track.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| geotag_selected_from_track(&ui)
+    ));
 }
 
 /// The selected photos' server ids, or `None` after a toast when none of them are yours.
@@ -241,4 +254,42 @@ fn save_description(ui: &Rc<LibraryWindowUi>, ids: Vec<String>, text: String) {
             Err(err) => show_error_toast(&ui, &gettext("Couldn't save the description"), &err),
         }
     });
+}
+
+pub(super) fn geotag_selected_from_track(ui: &Rc<LibraryWindowUi>) {
+    let owned: Vec<AssetObject> = selected_items(ui)
+        .into_iter()
+        .filter(|item| is_mine(ui, item) && !item.remote_id().is_empty())
+        .collect();
+    if owned.is_empty() {
+        ui.toasts.add_toast(libadwaita::Toast::new(&gettext(
+            "Only the owner can change these photos",
+        )));
+        return;
+    }
+    open_track_geotagger(ui, owned, true);
+}
+
+pub(super) fn open_track_geotagger(
+    ui: &Rc<LibraryWindowUi>,
+    owned: Vec<AssetObject>,
+    clear_selection: bool,
+) {
+    let subtitle = fill(
+        ngettext("{n} photo", "{n} photos", plural_n(owned.len())),
+        &[("n", &owned.len().to_string())],
+    );
+    let ui_done = ui.clone();
+    super::map::geotag_from_track(
+        ui.clone(),
+        owned,
+        subtitle,
+        Rc::new(move |applied_ids| {
+            if clear_selection {
+                ui_done.grid.selection.unselect_all();
+                ui_done.select_toggle.set_active(false);
+            }
+            super::utilities::remove_fixed_if_utility(&ui_done, &applied_ids);
+        }),
+    );
 }
