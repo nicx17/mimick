@@ -7,7 +7,10 @@ use gtk::prelude::*;
 use gtk::{Button, Entry, PasswordEntry, Switch};
 use libadwaita as adw;
 
-use crate::config::{CustomHeader, HeaderScope};
+#[path = "connectivity/mtls_ui.rs"]
+mod mtls_ui;
+
+use crate::config::{CustomHeader, HeaderScope, MtlsCredentials};
 
 pub struct ConnectivityWidgets {
     pub internal_switch: Switch,
@@ -16,6 +19,7 @@ pub struct ConnectivityWidgets {
     pub external_entry: Entry,
     pub api_key_entry: PasswordEntry,
     pub custom_headers: Rc<RefCell<Vec<CustomHeader>>>,
+    pub mtls: Rc<RefCell<MtlsCredentials>>,
     pub test_btn: Button,
     pub save_btn: Button,
     pub open_library_btn: Button,
@@ -34,6 +38,7 @@ pub fn build_connectivity_group(
     settings_page: &adw::PreferencesPage,
     window: &adw::ApplicationWindow,
     initial_headers: Vec<CustomHeader>,
+    initial_mtls: MtlsCredentials,
 ) -> ConnectivityWidgets {
     let conn_group = adw::PreferencesGroup::builder()
         .title(gettext("Server"))
@@ -43,6 +48,7 @@ pub fn build_connectivity_group(
     let urls = add_server_url_rows(&conn_group, window);
     let (_custom_headers_row, custom_headers) =
         add_custom_headers_row(&conn_group, window, initial_headers);
+    let mtls = mtls_ui::add_mtls_row(&conn_group, window, initial_mtls);
     let actions = add_connection_actions(&conn_group);
 
     ConnectivityWidgets {
@@ -52,6 +58,7 @@ pub fn build_connectivity_group(
         external_entry: urls.external_entry,
         api_key_entry: urls.api_key_entry,
         custom_headers,
+        mtls,
         test_btn: actions.test_btn,
         save_btn: actions.save_btn,
         open_library_btn: actions.open_library_btn,

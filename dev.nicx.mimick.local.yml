@@ -32,6 +32,9 @@ cleanup:
 modules:
   - name: protobuf-c
     buildsystem: autotools
+    build-options:
+      no-debuginfo: true
+      strip: true
     config-opts:
       - --disable-protoc
     sources:
@@ -46,6 +49,9 @@ modules:
 
   - name: libshumate
     buildsystem: meson
+    build-options:
+      no-debuginfo: true
+      strip: true
     config-opts:
       - -Dgir=false
       - -Dvapi=false

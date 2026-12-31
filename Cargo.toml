@@ -36,6 +36,7 @@ oo7 = { version = "0.7.3", default-features = false, features = [
     "native_crypto",
 ] }
 rayon = "1.12.0"
+openssl = "0.10"
 reqwest = { version = "0.13.2", default-features = false, features = [
     "native-tls",
     "charset",
@@ -44,6 +45,7 @@ reqwest = { version = "0.13.2", default-features = false, features = [
     "multipart",
     "stream",
 ] }
+roxmltree = "0.21"
 tokio-util = { version = "0.7.18", features = ["codec", "rt"] }
 futures-util = "0.3.32"
 serde = { version = "1.0.228", features = ["derive"] }

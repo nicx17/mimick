@@ -15,9 +15,11 @@ const DISCUSSIONS: &str = "https://github.com/nicx17/mimick/discussions";
 const WIKI: &str = "https://github.com/nicx17/mimick/wiki";
 const BUG_REPORT: &str = "https://github.com/nicx17/mimick/issues/new?template=bug_report.yml";
 
-const ATTRIBUTION: [&str; 7] = [
+const ATTRIBUTION: [&str; 9] = [
     "App icon by Round Icons https://unsplash.com/illustrations/a-white-and-orange-flower-on-a-white-background-IkQ_WrJzZOM",
     "OpenStreetMap contributors https://www.openstreetmap.org/copyright",
+    "OpenFreeMap https://openfreemap.org",
+    "CyclOSM, hosted by OpenStreetMap France https://www.cyclosm.org",
     "OpenTopoMap (CC-BY-SA) https://opentopomap.org",
     "Humanitarian OpenStreetMap Team, hosted by OpenStreetMap France https://www.hotosm.org",
     "VersaTiles https://versatiles.org",

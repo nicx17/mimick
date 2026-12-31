@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use super::{StartupCatchupMode, WatchPathEntry};
+use super::{MtlsConfig, StartupCatchupMode, WatchPathEntry};
 
 /// Date headings between photos in the Photos timeline.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -85,6 +85,9 @@ pub struct ConfigData {
     /// True if external URL connection is enabled.
     #[serde(default = "default_true")]
     pub external_url_enabled: bool,
+    /// Optional Mutual TLS (mTLS) client certificate and custom Root CA settings.
+    #[serde(default)]
+    pub mtls: MtlsConfig,
     /// List of watched local directory entries.
     #[serde(default)]
     pub watch_paths: Vec<WatchPathEntry>,

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 14:23+0530\n"
+"POT-Creation-Date: 2026-12-31 13:24+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Korean\n"
@@ -17,19 +17,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/about.rs:49
+#: src/about.rs:51
 msgid "Documentation"
 msgstr "문서"
 
-#: src/about.rs:51
+#: src/about.rs:53
 msgid "Attribution"
 msgstr "기여"
 
-#: src/about.rs:53
+#: src/about.rs:55
 msgid "Special Thanks"
 msgstr "특별 감사"
 
-#: src/about.rs:56
+#: src/about.rs:58
 msgid "Built With"
 msgstr "사용 기술"
 
@@ -53,11 +53,11 @@ msgstr "존재 여부를 확인할 앨범을 가져올 수 없습니다"
 msgid "Could not reach the Immich server"
 msgstr "Immich 서버에 연결할 수 없습니다"
 
-#: src/api_client/connectivity.rs:158 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:132 src/library/masonry/canvas.rs:537
 msgid "Offline Mode is enabled"
 msgstr "오프라인 모드가 활성화되어 있습니다"
 
-#: src/api_client/connectivity.rs:162 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:136 src/library/masonry/canvas.rs:537
 msgid "No active connection"
 msgstr "활성 연결 없음"
 
@@ -137,7 +137,7 @@ msgstr "Immich에서 {subject}을(를) 수락할 수 없습니다"
 
 #: src/api_client/errors.rs:101 src/library/explore_view/tiles.rs:116
 #: src/library/explore_view/tiles.rs:138 src/library/people_share_dialog.rs:56
-#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:362
+#: src/library/people_view.rs:301 src/library/source_header/enrichment.rs:373
 msgid "Unnamed"
 msgstr "이름 없음"
 
@@ -385,6 +385,77 @@ msgstr "전체"
 msgid "LAN"
 msgstr "LAN"
 
+#: src/config/mtls.rs:25
+msgid "PKCS#12 (.p12 / .pfx)"
+msgstr "PKCS#12 (.p12 / .pfx)"
+
+#: src/config/mtls.rs:26
+msgid "PEM Certificate + Key"
+msgstr "PEM 인증서 + 키"
+
+#: src/config/mtls.rs:120
+msgid "Client certificate file is missing."
+msgstr "클라이언트 인증서 파일이 없습니다."
+
+#: src/config/mtls.rs:139
+msgid "Custom CA certificate file is missing."
+msgstr "사용자 지정 CA 인증서 파일이 없습니다."
+
+#: src/config/mtls.rs:148
+msgid "The file is not a valid PKCS#12 (.p12 / .pfx) certificate."
+msgstr "올바른 PKCS#12 (.p12 / .pfx) 인증서 파일이 아닙니다."
+
+#: src/config/mtls.rs:150
+msgid "Could not unlock the PKCS#12 certificate. Check the export password."
+msgstr "PKCS#12 인증서의 잠금을 해제할 수 없습니다. 내보내기 비밀번호를 확인하세요."
+
+#: src/config/mtls.rs:154
+msgid ""
+"The PKCS#12 file must contain both a client certificate and its private key."
+msgstr "PKCS#12 파일에는 클라이언트 인증서와 개인 키가 모두 포함되어야 합니다."
+
+#: src/config/mtls.rs:158
+msgid "Invalid PKCS#12 identity"
+msgstr "잘못된 PKCS#12 ID"
+
+#: src/config/mtls.rs:171
+msgid "Could not read a PEM X.509 certificate from the selected file."
+msgstr "선택한 파일에서 PEM X.509 인증서를 읽을 수 없습니다."
+
+#: src/config/mtls.rs:174
+msgid "No X.509 certificate was found in the selected PEM file."
+msgstr "선택한 PEM 파일에서 X.509 인증서를 찾을 수 없습니다."
+
+#: src/config/mtls.rs:181
+msgid "Could not normalize the private key to PKCS#8 format."
+msgstr "개인 키를 PKCS#8 형식으로 정규화할 수 없습니다."
+
+#: src/config/mtls.rs:186
+msgid "Could not encode certificate chain."
+msgstr "인증서 체인을 인코딩할 수 없습니다."
+
+#: src/config/mtls.rs:190
+msgid "Invalid PEM certificate or key"
+msgstr "잘못된 PEM 인증서 또는 키"
+
+#: src/config/mtls.rs:200
+msgid ""
+"No private key was found, or the private key is encrypted and needs a "
+"passphrase."
+msgstr "개인 키를 찾을 수 없거나, 암호화되어 있어 암호 문구가 필요합니다."
+
+#: src/config/mtls.rs:207
+msgid "Could not read the PEM private key. Check the file and passphrase."
+msgstr "PEM 개인 키를 읽을 수 없습니다. 파일과 암호 문구를 확인하세요."
+
+#: src/config/mtls.rs:227
+msgid "Invalid CA certificate in PEM bundle."
+msgstr "PEM 번들에 잘못된 CA 인증서가 있습니다."
+
+#: src/config/mtls.rs:231
+msgid "The file is not a valid PEM or DER X.509 CA certificate."
+msgstr "올바른 PEM 또는 DER X.509 CA 인증서 파일이 아닙니다."
+
 #: src/library/about_dialog.rs:40
 msgid "Repository"
 msgstr "저장소"
@@ -456,9 +527,10 @@ msgstr "불러올 수 없습니다. API 키에 “{permission}” 권한이 필�
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog_widgets.rs:19
+#: src/library/map/track_geotag/widgets.rs:356
 #: src/library/people_view/bulk.rs:371 src/library/shared_links_view.rs:381
 #: src/library/sharing_view.rs:405 src/library/tags_view.rs:369
-#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:334
+#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:341
 #: src/settings_window/watch_folders/rules_dialog.rs:143
 #: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
@@ -852,9 +924,9 @@ msgid "Profile"
 msgstr "프로필"
 
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
-#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
+#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:188
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
-#: src/library/map/location_dialog.rs:76 src/library/people_view.rs:517
+#: src/library/map/location_dialog.rs:67 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
 #: src/library/search_view.rs:182 src/library/shared_link_dialog.rs:220
 #: src/library/tags_view.rs:370 src/library/workflows_view/editor.rs:196
@@ -957,7 +1029,7 @@ msgid "Add to Existing Link…"
 msgstr "기존 링크에 추가…"
 
 #: src/library/actions.rs:277 src/library/people_view/bulk.rs:102
-#: src/library/utilities.rs:198
+#: src/library/utilities.rs:239
 #, rust-format
 msgid "{n} selected"
 msgid_plural "{n} selected"
@@ -1119,11 +1191,12 @@ msgstr "{total} 중 {used} · {free} 여유"
 msgid "Library Totals"
 msgstr "라이브러리 합계"
 
-#: src/library/admin/overview.rs:194 src/library/content_state.rs:119
-#: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
-#: src/library/header_format.rs:177 src/library/map/markers.rs:125
-#: src/library/memories.rs:109 src/library/memories_view.rs:232
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
+#: src/library/admin/overview.rs:194 src/library/bulk_more.rs:279
+#: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
+#: src/library/export_dialog.rs:188 src/library/header_format.rs:177
+#: src/library/map/markers.rs:175 src/library/memories.rs:109
+#: src/library/memories_view.rs:232 src/library/server_stats_dialog.rs:227
+#: src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
@@ -1637,7 +1710,7 @@ msgid "Rename…"
 msgstr "이름 바꾸기…"
 
 #: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:36
-#: src/library/window_layout/bulk_bar.rs:251
+#: src/library/window_layout/bulk_bar.rs:270
 msgid "Edit Description…"
 msgstr "설명 편집…"
 
@@ -1718,6 +1791,7 @@ msgid "Pick which directions to apply."
 msgstr "적용할 동기화 방향을 선택하세요."
 
 #: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
+#: src/library/map/track_geotag/widgets.rs:101
 msgid "Apply"
 msgstr "적용"
 
@@ -1932,7 +2006,7 @@ msgid "Could Not Remove Person"
 msgstr "사용자를 제거할 수 없음"
 
 #: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
-#: src/settings_window/connectivity.rs:336
+#: src/settings_window/connectivity.rs:343
 msgid "Add"
 msgstr "추가"
 
@@ -2032,7 +2106,9 @@ msgstr "오프라인 앨범 없음"
 
 #: src/library/albums_view/list.rs:230
 msgid "Mark albums as Available Offline while connected to view them here."
-msgstr "연결되어 있을 때 앨범을 '오프라인에서 사용 가능'으로 표시하면 여기에서 볼 수 있습니다."
+msgstr ""
+"연결되어 있을 때 앨범을 '오프라인에서 사용 가능'으로 표시하면 여기에서 볼 수 "
+"있습니다."
 
 #: src/library/albums_view/list.rs:234
 msgid "Couldn't Tell Which Albums Are Yours"
@@ -2052,7 +2128,7 @@ msgstr "내 앨범을 공유하거나 다른 사람에게 공유를 요청하세
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
-#: src/library/source_header/enrichment.rs:223
+#: src/library/source_header/enrichment.rs:234
 msgid "Make Available Offline"
 msgstr "오프라인에서 사용 가능하게 설정"
 
@@ -2072,12 +2148,12 @@ msgid "Download"
 msgstr "다운로드"
 
 #: src/library/albums_view/menu.rs:50
-#: src/library/source_header/enrichment.rs:336
+#: src/library/source_header/enrichment.rs:347
 msgid "Leave Album…"
 msgstr "앨범에서 나가기…"
 
 #: src/library/albums_view/menu.rs:79 src/library/albums_view/menu.rs:144
-#: src/library/source_header/enrichment.rs:221
+#: src/library/source_header/enrichment.rs:232
 msgid "Remove Offline Copy"
 msgstr "오프라인 사본 제거"
 
@@ -2116,11 +2192,11 @@ msgstr "보관 취소할 수 없음"
 msgid "Unarchive selected"
 msgstr "선택 항목 보관 취소"
 
-#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:82
+#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:93
 msgid "Archive selected"
 msgstr "선택 항목 보관"
 
-#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:59
+#: src/library/asset_edit.rs:131 src/library/map/location_dialog.rs:44
 msgid "Could Not Load Info"
 msgstr "정보를 불러올 수 없음"
 
@@ -2136,7 +2212,7 @@ msgstr "날짜 및 시간 선택"
 msgid "Favorite"
 msgstr "즐겨찾기"
 
-#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:174
+#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:187
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
@@ -2150,7 +2226,7 @@ msgstr "정보 편집"
 msgid "Could Not Save Info"
 msgstr "정보를 저장할 수 없음"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:185
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:220
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich에서 업데이트를 거부했습니다: {err}"
@@ -2339,57 +2415,57 @@ msgstr "이동"
 msgid "Change Date and Time"
 msgstr "날짜 및 시간 변경"
 
-#: src/library/bulk_more.rs:73
+#: src/library/bulk_more.rs:86 src/library/bulk_more.rs:266
 msgid "Only the owner can change these photos"
 msgstr "소유자만 이 사진들을 변경할 수 있습니다"
 
-#: src/library/bulk_more.rs:107
+#: src/library/bulk_more.rs:120
 msgid "Unfavorite selected"
 msgstr "선택 항목 즐겨찾기 해제"
 
-#: src/library/bulk_more.rs:112 src/library/window_layout/bulk_bar.rs:247
+#: src/library/bulk_more.rs:125 src/library/window_layout/bulk_bar.rs:266
 msgid "Favorite selected"
 msgstr "선택 항목 즐겨찾기 추가"
 
-#: src/library/bulk_more.rs:127
+#: src/library/bulk_more.rs:140
 msgid "Couldn't update favorites"
 msgstr "즐겨찾기를 업데이트할 수 없습니다"
 
-#: src/library/bulk_more.rs:139
+#: src/library/bulk_more.rs:152
 #, rust-format
 msgid "Added {n} photo to favorites"
 msgid_plural "Added {n} photos to favorites"
 msgstr[0] "사진 {n}장을 즐겨찾기에 추가했습니다"
 
-#: src/library/bulk_more.rs:145
+#: src/library/bulk_more.rs:158
 #, rust-format
 msgid "Removed {n} photo from favorites"
 msgid_plural "Removed {n} photos from favorites"
 msgstr[0] "사진 {n}장을 즐겨찾기에서 제거했습니다"
 
-#: src/library/bulk_more.rs:161
+#: src/library/bulk_more.rs:174
 #, rust-format
 msgid "Describe {n} Photo"
 msgid_plural "Describe {n} Photos"
 msgstr[0] "사진 {n}장에 설명 추가"
 
-#: src/library/bulk_more.rs:172
+#: src/library/bulk_more.rs:185
 msgid "Each photo gets this description in place of its own."
 msgstr "각 사진의 기존 설명 대신 이 설명이 적용됩니다."
 
-#: src/library/bulk_more.rs:191
+#: src/library/bulk_more.rs:204
 msgid "Select one photo and one video to link"
 msgstr "연결할 사진 한 장과 동영상 하나를 선택하세요"
 
-#: src/library/bulk_more.rs:206
+#: src/library/bulk_more.rs:219
 msgid "Select at least one photo to export"
 msgstr "내보낼 사진을 하나 이상 선택하세요"
 
-#: src/library/bulk_more.rs:240
+#: src/library/bulk_more.rs:253
 msgid "Description saved"
 msgstr "설명이 저장되었습니다"
 
-#: src/library/bulk_more.rs:241
+#: src/library/bulk_more.rs:254
 msgid "Couldn't save the description"
 msgstr "설명을 저장할 수 없습니다"
 
@@ -2569,7 +2645,7 @@ msgid "Version unavailable"
 msgstr "버전 정보를 사용할 수 없음"
 
 #: src/library/content_state.rs:138 src/library/window_layout.rs:332
-#: src/offline_cache/mod.rs:113
+#: src/offline_cache/mod.rs:115
 msgid "Offline Mode"
 msgstr "오프라인 모드"
 
@@ -2623,7 +2699,7 @@ msgstr ""
 msgid "Copy Image"
 msgstr "이미지 복사"
 
-#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:74
+#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:84
 msgid "Export for Sharing…"
 msgstr "공유용으로 내보내기…"
 
@@ -3031,6 +3107,7 @@ msgid "By when the photos were taken"
 msgstr "사진이 촬영된 날짜 기준"
 
 #: src/library/explore_view/calendar.rs:92 src/library/folders_view/rows.rs:171
+#: src/library/map/view/render.rs:234
 msgid "Show Photos"
 msgstr "사진 보기"
 
@@ -3057,9 +3134,9 @@ msgstr "적음"
 #: src/library/explore_view/calendar.rs:336
 #: src/library/lightbox/edit/panel.rs:248 src/library/people_view.rs:381
 #: src/library/shared_links_view.rs:181
-#: src/library/source_header/enrichment.rs:342
-#: src/library/source_header/enrichment.rs:376
-#: src/library/source_header/enrichment.rs:435
+#: src/library/source_header/enrichment.rs:353
+#: src/library/source_header/enrichment.rs:387
+#: src/library/source_header/enrichment.rs:446
 msgid "More"
 msgstr "많음"
 
@@ -3262,7 +3339,7 @@ msgid "Born {date}"
 msgstr "출생일: {date}"
 
 #. Translators: strftime day and month that start a date range, e.g. "30 Dec".
-#: src/library/header_format.rs:84 src/library/map/nearby.rs:129
+#: src/library/header_format.rs:84 src/library/map/nearby.rs:130
 msgid "%-d %b"
 msgstr "%b %-d일"
 
@@ -3420,7 +3497,7 @@ msgid "Location"
 msgstr "위치"
 
 #: src/library/lightbox/details.rs:252
-#: src/library/map/location_dialog_widgets.rs:103
+#: src/library/map/location_dialog_widgets.rs:141
 msgid "Place"
 msgstr "장소"
 
@@ -4141,18 +4218,26 @@ msgid "Point north"
 msgstr "북쪽을 위로"
 
 #: src/library/map/controls.rs:153
-msgid "More Styles"
-msgstr "더 많은 스타일"
+msgid "Classic & Lookalikes"
+msgstr "클래식 및 유사 스타일"
 
-#: src/library/map/controls.rs:158 src/settings_window/appearance.rs:18
+#: src/library/map/controls.rs:156
+msgid "Vector Themes"
+msgstr "벡터 테마"
+
+#: src/library/map/controls.rs:158
+msgid "Satellite & Terrain"
+msgstr "위성 및 지형"
+
+#: src/library/map/controls.rs:161 src/settings_window/appearance.rs:18
 msgid "Appearance"
 msgstr "모양"
 
-#: src/library/map/controls.rs:289
+#: src/library/map/controls.rs:303
 msgid "No photos in this area"
 msgstr "이 지역에 사진이 없습니다"
 
-#: src/library/map/controls.rs:300
+#: src/library/map/controls.rs:314
 msgid "Your location isn't available"
 msgstr "내 위치를 확인할 수 없습니다"
 
@@ -4179,53 +4264,62 @@ msgid ""
 "Location services are unavailable ({err}). Check that they are turned on."
 msgstr "위치 서비스를 사용할 수 없습니다({err}). 켜져 있는지 확인하세요."
 
-#: src/library/map/location_dialog.rs:130
+#: src/library/map/location_dialog.rs:165
 msgid "Choose"
 msgstr "선택"
 
-#: src/library/map/location_dialog.rs:183
+#: src/library/map/location_dialog.rs:218
 msgid "Could Not Set Location"
 msgstr "위치를 설정할 수 없음"
 
-#: src/library/map/location_dialog.rs:224 src/library/map/search.rs:34
+#: src/library/map/location_dialog/picker.rs:66 src/library/map/search.rs:34
 #: src/library/shortcuts_dialog.rs:246
 msgid "Search places"
 msgstr "장소 검색"
 
-#: src/library/map/location_dialog.rs:315
+#: src/library/map/location_dialog/picker.rs:178
 msgid "Looking up…"
 msgstr "조회 중…"
 
-#: src/library/map/location_dialog.rs:337
+#: src/library/map/location_dialog/picker.rs:200
 msgid "No place name here"
 msgstr "여기에 지명이 없습니다"
 
-#: src/library/map/location_dialog.rs:341
+#: src/library/map/location_dialog/picker.rs:204
 msgid "Place name unavailable"
 msgstr "지명을 사용할 수 없음"
 
 #: src/library/map/location_dialog_widgets.rs:24
-#: src/library/map/location_dialog_widgets.rs:33
+#: src/library/map/location_dialog_widgets.rs:41
 msgid "Set Location"
 msgstr "위치 설정"
 
-#: src/library/map/location_dialog_widgets.rs:81
+#: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/track_geotag/widgets.rs:173
+msgid "Toggle satellite view"
+msgstr "위성 보기 전환"
+
+#: src/library/map/location_dialog_widgets.rs:119
 msgid "Latitude, Longitude"
 msgstr "위도, 경도"
 
-#: src/library/map/location_dialog_widgets.rs:85
+#: src/library/map/location_dialog_widgets.rs:123
 msgid "Use current location"
 msgstr "현재 위치 사용"
 
-#: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/location_dialog_widgets.rs:129
 msgid "Paste coordinates"
 msgstr "좌표 붙여넣기"
 
-#: src/library/map/markers.rs:92
+#: src/library/map/location_dialog_widgets.rs:164
+msgid "Remove Location"
+msgstr "위치 삭제"
+
+#: src/library/map/markers.rs:142
 msgid "You are here"
 msgstr "현재 위치"
 
-#: src/library/map/markers.rs:118
+#: src/library/map/markers.rs:168
 #, rust-format
 msgid "{n} photo in {place}"
 msgid_plural "{n} photos in {place}"
@@ -4239,7 +4333,7 @@ msgstr "지도에 표시"
 msgid "Photo location"
 msgstr "사진 위치"
 
-#: src/library/map/nearby.rs:141
+#: src/library/map/nearby.rs:142
 msgid "Taken Nearby"
 msgstr "근처에서 촬영됨"
 
@@ -4248,34 +4342,34 @@ msgstr "근처에서 촬영됨"
 msgid "Photon asked to wait {seconds} s"
 msgstr "Photon에서 {seconds}초 동안 대기하도록 요청했습니다"
 
-#: src/library/map/place_search.rs:267
+#: src/library/map/place_search.rs:240
+msgid "No places found"
+msgstr "장소를 찾을 수 없음"
+
+#: src/library/map/place_search.rs:274
 msgid "Searching…"
 msgstr "검색 중…"
 
-#: src/library/map/place_search.rs:335
+#: src/library/map/place_search.rs:342
 msgid "Address"
 msgstr "주소"
 
-#: src/library/map/satellite.rs:31 src/library/map/styles.rs:115
+#: src/library/map/satellite.rs:34 src/library/map/styles.rs:133
 msgid "Satellite"
 msgstr "위성"
 
-#: src/library/map/satellite.rs:155
+#: src/library/map/satellite.rs:159
 msgid "No satellite imagery here"
 msgstr "여기에 위성 이미지가 없습니다"
 
-#: src/library/map/satellite.rs:239
+#: src/library/map/satellite.rs:245
 msgid "Cancelled"
 msgstr "취소됨"
 
-#: src/library/map/satellite.rs:280 src/library/map/satellite.rs:295
+#: src/library/map/satellite.rs:324 src/library/map/satellite.rs:339
 #, rust-format
 msgid "VersaTiles asked to wait {seconds} s"
 msgstr "VersaTiles에서 {seconds}초 동안 대기하도록 요청했습니다"
-
-#: src/library/map/search.rs:213
-msgid "No places found"
-msgstr "장소를 찾을 수 없음"
 
 #: src/library/map/settings.rs:50
 msgid "All Time"
@@ -4355,62 +4449,294 @@ msgstr "표시"
 msgid "Date Range"
 msgstr "날짜 범위"
 
-#: src/library/map/status.rs:29
+#: src/library/map/status.rs:32
 msgid "Loading Map…"
 msgstr "지도 불러오는 중…"
 
-#: src/library/map/status.rs:31
+#: src/library/map/status.rs:37 src/library/offline_ui.rs:268
+msgid "Unavailable Offline"
+msgstr "오프라인에서 사용할 수 없음"
+
+#: src/library/map/status.rs:39
+msgid ""
+"Save albums as Available Offline or connect to your server to view map "
+"markers."
+msgstr ""
+"지도 마커를 보려면 앨범을 '오프라인에서 사용 가능'으로 저장하거나 서버에 연결"
+"하세요."
+
+#: src/library/map/status.rs:44
 msgid "No Photos With a Location"
 msgstr "위치 정보가 있는 사진 없음"
 
-#: src/library/map/status.rs:32
+#: src/library/map/status.rs:45
 msgid "Photos with GPS data, or a location you set, appear here"
 msgstr "GPS 데이터가 있거나 직접 위치를 설정한 사진이 여기에 표시됩니다"
 
-#: src/library/map/status.rs:34
+#: src/library/map/status.rs:49
 msgid "Could Not Load the Map"
 msgstr "지도를 불러올 수 없음"
 
-#: src/library/map/styles.rs:99
+#: src/library/map/styles.rs:115
+msgid "Bright"
+msgstr "밝음"
+
+#: src/library/map/styles.rs:116
 msgid "Colorful"
 msgstr "화려하게"
 
-#: src/library/map/styles.rs:100
+#: src/library/map/styles.rs:117
 msgid "Natural"
 msgstr "자연스럽게"
 
-#: src/library/map/styles.rs:101
+#: src/library/map/styles.rs:118
 msgid "Muted"
 msgstr "차분하게"
 
-#: src/library/map/styles.rs:102
+#: src/library/map/styles.rs:119
 msgid "Gray"
 msgstr "회색조"
 
-#: src/library/map/styles.rs:118
+#: src/library/map/styles.rs:134
+msgid "Hybrid"
+msgstr "하이브리드"
+
+#: src/library/map/styles.rs:138
 msgid "Humanitarian"
 msgstr "인도주의"
 
-#: src/library/map/styles.rs:181 src/library/theme.rs:20
+#: src/library/map/styles.rs:207 src/library/theme.rs:20
 #: src/settings_window/appearance.rs:21
 msgid "Follow System"
 msgstr "시스템 설정 따르기"
 
-#: src/library/map/styles.rs:182 src/library/theme.rs:21
+#: src/library/map/styles.rs:208 src/library/theme.rs:21
 #: src/settings_window/appearance.rs:21
 msgid "Light"
 msgstr "밝게"
 
-#: src/library/map/styles.rs:183 src/library/theme.rs:22
+#: src/library/map/styles.rs:209 src/library/theme.rs:22
 #: src/settings_window/appearance.rs:21
 msgid "Dark"
 msgstr "어둡게"
 
-#: src/library/map/view.rs:230
+#: src/library/map/track_geotag.rs:157
+msgid "GPS Tracks (.gpx, .geojson, .json)"
+msgstr "GPS 트랙 (.gpx, .geojson, .json)"
+
+#: src/library/map/track_geotag.rs:162 src/library/utilities/controls.rs:30
+#: src/settings_window/behavior.rs:182
+#: src/settings_window/connectivity/mtls_ui.rs:404
+msgid "All Files"
+msgstr "모든 파일"
+
+#: src/library/map/track_geotag.rs:169
+msgid "Select GPX or GeoJSON Track"
+msgstr "GPX 또는 GeoJSON 트랙 선택"
+
+#: src/library/map/track_geotag.rs:202
+msgid "Could Not Load Track"
+msgstr "트랙을 불러올 수 없음"
+
+#: src/library/map/track_geotag.rs:211
+#, rust-format
+msgid "{n} point"
+msgid_plural "{n} points"
+msgstr[0] "지점 {n}개"
+
+#: src/library/map/track_geotag.rs:334
+#, rust-format
+msgid "Matched {matched} of {total} photo"
+msgid_plural "Matched {matched} of {total} photos"
+msgstr[0] "사진 {total}장 중 {matched}장 일치"
+
+#: src/library/map/track_geotag.rs:345
+#, rust-format
+msgid "{n} outside track time"
+msgstr "{n}장은 트랙 시간 범위 밖"
+
+#: src/library/map/track_geotag.rs:351
+#, rust-format
+msgid "{n} already geotagged"
+msgstr "{n}장은 이미 위치 태그됨"
+
+#: src/library/map/track_geotag.rs:451
+#, rust-format
+msgid "Geotagged {n} photo from track"
+msgid_plural "Geotagged {n} photos from track"
+msgstr[0] "트랙에서 사진 {n}장에 위치 태그를 추가했습니다"
+
+#: src/library/map/track_geotag.rs:471
+msgid "Could Not Geotag All Photos"
+msgstr "모든 사진에 위치 태그를 추가할 수 없음"
+
+#: src/library/map/track_geotag.rs:473
+#, rust-format
+msgid "Immich rejected a location update: {err}"
+msgstr "Immich에서 위치 업데이트를 거부했습니다: {err}"
+
+#: src/library/map/track_geotag/parser.rs:54
+msgid "Track file exceeds the 50 MB size limit."
+msgstr "트랙 파일이 50 MB 크기 제한을 초과합니다."
+
+#: src/library/map/track_geotag/parser.rs:57
+msgid "Could not read the track file as UTF-8 text."
+msgstr "트랙 파일을 UTF-8 텍스트로 읽을 수 없습니다."
+
+#: src/library/map/track_geotag/parser.rs:74
+msgid ""
+"Unsupported track format. Select a GPX (.gpx) or GeoJSON (.geojson / .json) "
+"file."
+msgstr "지원되지 않는 트랙 형식입니다. GPX (.gpx) 또는 GeoJSON (.geojson / .json) 파일을 선택하세요."
+
+#: src/library/map/track_geotag/parser.rs:79
+msgid "This track does not contain any GPS points with timestamps."
+msgstr "이 트랙에는 타임스탬프가 포함된 GPS 지점이 없습니다."
+
+#: src/library/map/track_geotag/parser.rs:87
+msgid "Could not parse the GPX XML document."
+msgstr "GPX XML 문서를 구문 분석할 수 없습니다."
+
+#: src/library/map/track_geotag/parser.rs:90
+msgid "The XML file is not a GPX document."
+msgstr "XML 파일이 GPX 문서가 아닙니다."
+
+#: src/library/map/track_geotag/parser.rs:173
+msgid "Could not parse the GeoJSON file."
+msgstr "GeoJSON 파일을 구문 분석할 수 없습니다."
+
+#: src/library/map/track_geotag/widgets.rs:125
+msgid "Track File"
+msgstr "트랙 파일"
+
+#: src/library/map/track_geotag/widgets.rs:126
+msgid "Choose a GPX (.gpx) or GeoJSON (.geojson) track…"
+msgstr "GPX (.gpx) 또는 GeoJSON (.geojson) 트랙 선택…"
+
+#: src/library/map/track_geotag/widgets.rs:210
+msgid "Use photo timestamp as-is (UTC)"
+msgstr "사진 타임스탬프를 그대로 사용 (UTC)"
+
+#: src/library/map/track_geotag/widgets.rs:216
+msgid "Camera Time Zone"
+msgstr "카메라 시간대"
+
+#: src/library/map/track_geotag/widgets.rs:218
+msgid "Re-interpret local camera clock if photos lacked a time zone"
+msgstr "사진에 시간대가 없는 경우 카메라 로컬 시계로 다시 해석"
+
+#: src/library/map/track_geotag/widgets.rs:242
+msgid "Clock Offset (Hours)"
+msgstr "시계 오프셋 (시간)"
+
+#: src/library/map/track_geotag/widgets.rs:243
+msgid "Clock Offset (Minutes)"
+msgstr "시계 오프셋 (분)"
+
+#: src/library/map/track_geotag/widgets.rs:244
+msgid "Clock Offset (Seconds)"
+msgstr "시계 오프셋 (초)"
+
+#: src/library/map/track_geotag/widgets.rs:250
+#: src/library/map/track_geotag/widgets.rs:269
+msgid "5 minutes"
+msgstr "5분"
+
+#: src/library/map/track_geotag/widgets.rs:251
+#: src/library/map/track_geotag/widgets.rs:270
+msgid "15 minutes"
+msgstr "15분"
+
+#: src/library/map/track_geotag/widgets.rs:252
+#: src/library/map/track_geotag/widgets.rs:271
+#: src/library/shared_link_dialog.rs:21
+msgid "1 hour"
+msgstr "1시간"
+
+#: src/library/map/track_geotag/widgets.rs:253
+msgid "6 hours"
+msgstr "6시간"
+
+#: src/library/map/track_geotag/widgets.rs:254
+msgid "24 hours"
+msgstr "24시간"
+
+#: src/library/map/track_geotag/widgets.rs:258
+msgid "Max Interpolation Gap"
+msgstr "최대 보간 간격"
+
+#: src/library/map/track_geotag/widgets.rs:259
+msgid "Largest time gap bridged between two track points"
+msgstr "두 트랙 지점 사이를 연결할 최대 시간 간격"
+
+#: src/library/map/track_geotag/widgets.rs:267
+msgid "Exact bounds only"
+msgstr "정확한 범위만"
+
+#: src/library/map/track_geotag/widgets.rs:268
+msgid "1 minute"
+msgstr "1분"
+
+#: src/library/map/track_geotag/widgets.rs:275
+msgid "Track Endpoint Tolerance"
+msgstr "트랙 끝점 허용 오차"
+
+#: src/library/map/track_geotag/widgets.rs:277
+msgid "Snap photos taken slightly before or after the track"
+msgstr "트랙 시작 직전 또는 종료 직후에 촬영한 사진도 일치"
+
+#: src/library/map/track_geotag/widgets.rs:286
+msgid "Skip Already Geotagged Photos"
+msgstr "이미 위치 태그가 있는 사진 건너뛰기"
+
+#: src/library/map/track_geotag/widgets.rs:294
+msgid "Preview Matches"
+msgstr "일치 미리 보기"
+
+#: src/library/map/track_geotag/widgets.rs:318
+msgid "Time Zone & Clock Offset"
+msgstr "시간대 및 시계 오프셋"
+
+#: src/library/map/track_geotag/widgets.rs:319
+msgid "Align camera timestamps with the GPS track"
+msgstr "카메라 타임스탬프를 GPS 트랙에 맞추기"
+
+#: src/library/map/track_geotag/widgets.rs:327
+msgid "Matching Rules"
+msgstr "일치 규칙"
+
+#: src/library/map/track_geotag/widgets.rs:328
+msgid "Interpolation gap and overwrite options"
+msgstr "보간 간격 및 덮어쓰기 옵션"
+
+#: src/library/map/track_geotag/widgets.rs:357
+msgid "Geotag from Track"
+msgstr "트랙에서 위치 태그 지정"
+
+#: src/library/map/track_geotag/widgets.rs:473
+#, rust-format
+msgid "±{s}s"
+msgstr "±{s}초"
+
+#: src/library/map/track_geotag/widgets.rs:477
+#, rust-format
+msgid "endpoint ±{s}s"
+msgstr "끝점 ±{s}초"
+
+#: src/library/map/track_geotag/widgets.rs:490
+msgid "Include this photo"
+msgstr "이 사진 포함"
+
+#: src/library/map/view.rs:250
 msgid "This Area"
 msgstr "이 지역"
 
-#: src/library/map/view.rs:494
+#: src/library/map/view/render.rs:241
+#: src/library/source_header/enrichment.rs:72
+msgid "Zoom to Area"
+msgstr "영역으로 확대"
+
+#: src/library/map/view/render.rs:273
 msgid "Map Area"
 msgstr "지도 영역"
 
@@ -4552,81 +4878,77 @@ msgstr "서버 관리"
 msgid "Offline — showing cached library"
 msgstr "오프라인 — 캐시된 라이브러리 표시 중"
 
-#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:167
+#: src/library/offline_ui.rs:19 src/library/offline_ui.rs:172
 #: src/settings_window/queue_inspector.rs:252 src/settings_window/status.rs:231
 msgid "Retry"
 msgstr "다시 시도"
 
-#: src/library/offline_ui.rs:86
+#: src/library/offline_ui.rs:87
 msgid "Still unable to reach the Immich server"
 msgstr "여전히 Immich 서버에 연결할 수 없습니다"
 
-#: src/library/offline_ui.rs:156
+#: src/library/offline_ui.rs:161
 msgid "Offline Mode — showing cached library"
 msgstr "오프라인 모드 — 캐시된 라이브러리 표시 중"
 
-#: src/library/offline_ui.rs:158
+#: src/library/offline_ui.rs:163
 msgid "Offline Mode — disk caching is off"
 msgstr "오프라인 모드 — 디스크 캐싱 꺼짐"
 
-#: src/library/offline_ui.rs:160
+#: src/library/offline_ui.rs:165
 msgid "Go Online"
 msgstr "온라인으로 전환"
 
-#: src/library/offline_ui.rs:163
+#: src/library/offline_ui.rs:168
 msgid "Server unreachable — showing cached library"
 msgstr "서버에 연결할 수 없음 — 캐시된 라이브러리 표시 중"
 
-#: src/library/offline_ui.rs:165
+#: src/library/offline_ui.rs:170
 msgid "Server unreachable — disk caching is off"
 msgstr "서버에 연결할 수 없음 — 디스크 캐싱 꺼짐"
 
-#: src/library/offline_ui.rs:215
+#: src/library/offline_ui.rs:220
 #, rust-format
 msgid "Removed offline copy of '{name}'"
 msgstr "'{name}'의 오프라인 사본을 제거했습니다"
 
-#: src/library/offline_ui.rs:222 src/library/offline_ui.rs:291
+#: src/library/offline_ui.rs:227 src/library/offline_ui.rs:296
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
 msgstr ""
 "앨범을 오프라인에 저장하려면 설정에서 '디스크에 파일 캐시'를 활성화하세요"
 
-#: src/library/offline_ui.rs:228
+#: src/library/offline_ui.rs:233
 msgid "Connect to the server to make this album available offline"
 msgstr "이 앨범을 오프라인에서 사용할 수 있게 하려면 서버에 연결하세요"
 
-#: src/library/offline_ui.rs:235
+#: src/library/offline_ui.rs:240
 #, rust-format
 msgid "Downloading '{name}' for offline use…"
 msgstr "오프라인 사용을 위해 '{name}' 다운로드 중…"
 
-#: src/library/offline_ui.rs:250
+#: src/library/offline_ui.rs:255
 #, rust-format
 msgid "Downloading offline ({done}/{total})…"
 msgstr "오프라인용 다운로드 중 ({done}/{total})…"
 
-#: src/library/offline_ui.rs:253
+#: src/library/offline_ui.rs:258
 msgid "Downloading for offline use…"
 msgstr "오프라인 사용을 위해 다운로드 중…"
 
-#: src/library/offline_ui.rs:254
+#: src/library/offline_ui.rs:259
 msgid "Available offline"
 msgstr "오프라인에서 사용 가능"
 
-#: src/library/offline_ui.rs:255
+#: src/library/offline_ui.rs:260
 msgid "Offline sync incomplete"
 msgstr "오프라인 동기화 미완료"
 
-#: src/library/offline_ui.rs:263
-msgid "Unavailable Offline"
-msgstr "오프라인에서 사용할 수 없음"
-
-#: src/library/offline_ui.rs:265
+#: src/library/offline_ui.rs:270
 msgid ""
 "Connect to the Immich server or turn off Offline Mode to view this page."
 msgstr "이 페이지를 보려면 Immich 서버에 연결하거나 오프라인 모드를 끄세요."
 
-#: src/library/offline_ui.rs:275 src/library/sharing_view.rs:201
+#: src/library/offline_ui.rs:280 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
 #: src/library/workflows_view/editor.rs:387
 #, rust-format
@@ -4779,7 +5101,7 @@ msgstr "인물 이름 바꾸기"
 msgid "This name is used in search and on the People page."
 msgstr "이 이름은 검색 및 '인물' 페이지에서 사용됩니다."
 
-#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:269
+#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:288
 msgid "Clear selection"
 msgstr "선택 해제"
 
@@ -5110,7 +5432,7 @@ msgid "Timeline"
 msgstr "타임라인"
 
 #: src/library/search_filters.rs:142
-#: src/library/source_header/enrichment.rs:371
+#: src/library/source_header/enrichment.rs:382
 msgid "Hidden"
 msgstr "숨김"
 
@@ -5311,10 +5633,6 @@ msgstr "{quota} 중 {used} 사용됨"
 #: src/library/shared_link_dialog.rs:20
 msgid "Never"
 msgstr "만료되지 않음"
-
-#: src/library/shared_link_dialog.rs:21
-msgid "1 hour"
-msgstr "1시간"
 
 #: src/library/shared_link_dialog.rs:22
 msgid "1 day"
@@ -6154,12 +6472,12 @@ msgstr "360° 사진"
 msgid "Video"
 msgstr "동영상"
 
-#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:100
+#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:107
 #: src/settings_window/status.rs:48
 msgid "Connection"
 msgstr "연결"
 
-#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:39
+#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:44
 #: src/settings_window/status.rs:50
 msgid "Server"
 msgstr "서버"
@@ -6344,43 +6662,43 @@ msgstr "스마트 검색"
 msgid "Most similar first"
 msgstr "가장 유사한 순"
 
-#: src/library/source_header/enrichment.rs:73
+#: src/library/source_header/enrichment.rs:84
 msgid "Back to the map"
 msgstr "지도로 돌아가기"
 
-#: src/library/source_header/enrichment.rs:86
+#: src/library/source_header/enrichment.rs:97
 msgid "Full Grid"
 msgstr "전체 그리드"
 
-#: src/library/source_header/enrichment.rs:198
+#: src/library/source_header/enrichment.rs:209
 msgid "Show on Map"
 msgstr "지도에 표시"
 
-#: src/library/source_header/enrichment.rs:243
+#: src/library/source_header/enrichment.rs:254
 msgid "Share album"
 msgstr "앨범 공유"
 
-#: src/library/source_header/enrichment.rs:259
+#: src/library/source_header/enrichment.rs:270
 msgid "Download album"
 msgstr "앨범 다운로드"
 
-#: src/library/source_header/enrichment.rs:278
+#: src/library/source_header/enrichment.rs:289
 msgid "Create share link"
 msgstr "공유 링크 만들기"
 
-#: src/library/source_header/enrichment.rs:298
+#: src/library/source_header/enrichment.rs:309
 msgid "Search in album"
 msgstr "앨범 내 검색"
 
-#: src/library/source_header/enrichment.rs:393
+#: src/library/source_header/enrichment.rs:404
 msgid "Remove from favorites"
 msgstr "즐겨찾기에서 제거"
 
-#: src/library/source_header/enrichment.rs:395
+#: src/library/source_header/enrichment.rs:406
 msgid "Add to favorites"
 msgstr "즐겨찾기에 추가"
 
-#: src/library/source_header/enrichment.rs:414
+#: src/library/source_header/enrichment.rs:425
 #, rust-format
 msgid "In {path}"
 msgstr "{path} 위치"
@@ -6988,14 +7306,22 @@ msgstr "사진을 선택한 다음 날짜 변경"
 msgid "Select photos, then Add Location"
 msgstr "사진을 선택한 다음 위치 추가"
 
-#: src/library/utilities.rs:189
+#: src/library/utilities.rs:184
+msgid "Import Track"
+msgstr "트랙 가져오기"
+
+#: src/library/utilities.rs:188
+msgid "Geotag photos from a GPX or GeoJSON track"
+msgstr "GPX 또는 GeoJSON 트랙에서 사진에 위치 태그 지정"
+
+#: src/library/utilities.rs:210
+msgid "No photos to geotag"
+msgstr "위치 태그를 지정할 사진이 없습니다"
+
+#: src/library/utilities.rs:230
 #, rust-format
 msgid "{size} in all"
 msgstr "총 {size}"
-
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
-msgid "All Files"
-msgstr "모든 파일"
 
 #: src/library/utilities/controls.rs:32
 msgid "Kind of file"
@@ -7220,47 +7546,51 @@ msgstr "동기화"
 msgid "Link"
 msgstr "연결"
 
-#: src/library/window_layout/bulk_bar.rs:71
+#: src/library/window_layout/bulk_bar.rs:81
 msgid "Edit Tags…"
 msgstr "태그 편집…"
 
-#: src/library/window_layout/bulk_bar.rs:72
+#: src/library/window_layout/bulk_bar.rs:82
 msgid "Set Rating…"
 msgstr "평점 설정…"
 
-#: src/library/window_layout/bulk_bar.rs:73
+#: src/library/window_layout/bulk_bar.rs:83
 msgid "Link as Live Photo"
 msgstr "라이브 포토로 연결"
 
-#: src/library/window_layout/bulk_bar.rs:83
+#: src/library/window_layout/bulk_bar.rs:85
+msgid "Geotag from Track…"
+msgstr "트랙에서 위치 태그 지정…"
+
+#: src/library/window_layout/bulk_bar.rs:94
 msgid "Add to album"
 msgstr "앨범에 추가"
 
-#: src/library/window_layout/bulk_bar.rs:84
+#: src/library/window_layout/bulk_bar.rs:95
 msgid "Stack selected"
 msgstr "선택 항목 스택"
 
-#: src/library/window_layout/bulk_bar.rs:86
+#: src/library/window_layout/bulk_bar.rs:97
 msgid "Remove from album"
 msgstr "앨범에서 제거"
 
-#: src/library/window_layout/bulk_bar.rs:239
+#: src/library/window_layout/bulk_bar.rs:258
 msgid "Set location for selected"
 msgstr "선택 항목의 위치 설정"
 
-#: src/library/window_layout/bulk_bar.rs:243
+#: src/library/window_layout/bulk_bar.rs:262
 msgid "Change date for selected"
 msgstr "선택 항목의 날짜 변경"
 
-#: src/library/window_layout/bulk_bar.rs:260
+#: src/library/window_layout/bulk_bar.rs:279
 msgid "Delete selected"
 msgstr "선택 항목 삭제"
 
-#: src/library/window_layout/bulk_bar.rs:265
+#: src/library/window_layout/bulk_bar.rs:284
 msgid "Download selected"
 msgstr "선택 항목 다운로드"
 
-#: src/library/window_layout/bulk_bar.rs:274
+#: src/library/window_layout/bulk_bar.rs:293
 msgid "Share selected"
 msgstr "선택 항목 공유"
 
@@ -7578,53 +7908,61 @@ msgstr "밝은 테마"
 msgid "Dark Theme"
 msgstr "어두운 테마"
 
-#: src/settings_window/apply.rs:183
+#: src/settings_window/apply.rs:192
 msgid "Secrets Stored in Files"
 msgstr "보안 비밀이 파일에 저장됨"
 
-#: src/settings_window/apply.rs:187
+#: src/settings_window/apply.rs:194
 msgid "API Key Stored in a File"
 msgstr "API 키가 파일에 저장됨"
 
-#: src/settings_window/apply.rs:191
+#: src/settings_window/apply.rs:196
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "사용자 지정 프록시 헤더가 파일에 저장됨"
 
-#: src/settings_window/apply.rs:199
+#: src/settings_window/apply.rs:198
+msgid "Certificate Password Stored in a File"
+msgstr "파일에 저장된 인증서 비밀번호"
+
+#: src/settings_window/apply.rs:206
 msgid "Settings Saved"
 msgstr "설정 저장됨"
 
-#: src/settings_window/apply.rs:200
+#: src/settings_window/apply.rs:207
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick이 업데이트된 설정을 성공적으로 저장했습니다."
 
-#: src/settings_window/apply.rs:236
+#: src/settings_window/apply.rs:243
 msgid "Startup Permission Needed"
 msgstr "시작 시 실행 권한 필요"
 
-#: src/settings_window/apply.rs:237
+#: src/settings_window/apply.rs:244
 msgid "Mimick was not allowed to start automatically at login."
 msgstr "Mimick이 로그인 시 자동으로 시작되도록 허용되지 않았습니다."
 
-#: src/settings_window/apply.rs:239
+#: src/settings_window/apply.rs:246
 msgid "Could Not Update Startup Setting"
 msgstr "시작 설정을 업데이트할 수 없음"
 
-#: src/settings_window/apply.rs:274
+#: src/settings_window/apply.rs:281
 msgid "Could Not Save Settings"
 msgstr "설정을 저장할 수 없음"
 
-#: src/settings_window/apply.rs:275
+#: src/settings_window/apply.rs:282
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick이 업데이트된 구성을 디스크에 쓸 수 없습니다."
 
-#: src/settings_window/apply.rs:307
+#: src/settings_window/apply.rs:316
 msgid "Could Not Save API Key"
 msgstr "API 키를 저장할 수 없음"
 
-#: src/settings_window/apply.rs:326
+#: src/settings_window/apply.rs:335
 msgid "Could Not Save Custom Headers"
 msgstr "사용자 지정 헤더를 저장할 수 없음"
+
+#: src/settings_window/apply.rs:355
+msgid "Could Not Save Client Certificate"
+msgstr "클라이언트 인증서를 저장할 수 없음"
 
 #: src/settings_window/behavior.rs:53
 msgid "Uploads"
@@ -7725,93 +8063,198 @@ msgstr "Mimick 시작 시 검사 대상"
 msgid "Folders can choose their own in Folder Rules."
 msgstr "폴더별로 '폴더 규칙'에서 자체 설정을 선택할 수 있습니다."
 
-#: src/settings_window/connectivity.rs:75
+#: src/settings_window/connectivity.rs:82
 msgid "Internal URL (LAN)"
 msgstr "내부 URL (LAN)"
 
-#: src/settings_window/connectivity.rs:77
+#: src/settings_window/connectivity.rs:84
 msgid "External URL (WAN)"
 msgstr "외부 URL (WAN)"
 
-#: src/settings_window/connectivity.rs:101
+#: src/settings_window/connectivity.rs:108
 msgid "Not tested yet"
 msgstr "아직 테스트되지 않음"
 
-#: src/settings_window/connectivity.rs:104
+#: src/settings_window/connectivity.rs:111
 msgid "Test Connection"
 msgstr "연결 테스트"
 
-#: src/settings_window/connectivity.rs:107
+#: src/settings_window/connectivity.rs:114
 msgid "Save and Connect"
 msgstr "저장 및 연결"
 
-#: src/settings_window/connectivity.rs:111 setup/dev.nicx.mimick.desktop:16
+#: src/settings_window/connectivity.rs:118 setup/dev.nicx.mimick.desktop:16
 msgid "Open Library"
 msgstr "라이브러리 열기"
 
-#: src/settings_window/connectivity.rs:139
+#: src/settings_window/connectivity.rs:146
 msgid "API Key"
 msgstr "API 키"
 
-#: src/settings_window/connectivity.rs:158
+#: src/settings_window/connectivity.rs:165
 msgid "Custom Proxy Headers"
 msgstr "사용자 지정 프록시 헤더"
 
-#: src/settings_window/connectivity.rs:174
+#: src/settings_window/connectivity.rs:181
 msgid "Optional HTTP headers for reverse proxies (e.g. Cloudflare Access)"
 msgstr "역방향 프록시용 선택적 HTTP 헤더(예: Cloudflare Access)"
 
-#: src/settings_window/connectivity.rs:177
+#: src/settings_window/connectivity.rs:184
 msgid "1 header configured"
 msgstr "헤더 1개 구성됨"
 
-#: src/settings_window/connectivity.rs:179
+#: src/settings_window/connectivity.rs:186
 msgid "headers configured"
 msgstr "개 헤더 구성됨"
 
-#: src/settings_window/connectivity.rs:229
+#: src/settings_window/connectivity.rs:236
 msgid "Remove header"
 msgstr "헤더 제거"
 
-#: src/settings_window/connectivity.rs:256
+#: src/settings_window/connectivity.rs:263
 msgid "Add Header…"
 msgstr "헤더 추가…"
 
-#: src/settings_window/connectivity.rs:279
+#: src/settings_window/connectivity.rs:286
 msgid "Paste from clipboard"
 msgstr "클립보드에서 붙여넣기"
 
-#: src/settings_window/connectivity.rs:353
+#: src/settings_window/connectivity.rs:360
 msgid "Header Name"
 msgstr "헤더 이름"
 
-#: src/settings_window/connectivity.rs:364
+#: src/settings_window/connectivity.rs:371
 msgid "Secret / Value"
 msgstr "보안 비밀 / 값"
 
-#: src/settings_window/connectivity.rs:381
+#: src/settings_window/connectivity.rs:388
 msgid "Scope"
 msgstr "범위"
 
-#: src/settings_window/connectivity.rs:406
+#: src/settings_window/connectivity.rs:413
 msgid "Add Custom Header"
 msgstr "사용자 지정 헤더 추가"
 
-#: src/settings_window/connectivity.rs:500
+#: src/settings_window/connectivity.rs:507
 msgid "LAN URL"
 msgstr "LAN URL"
 
-#: src/settings_window/connectivity.rs:501
+#: src/settings_window/connectivity.rs:508
 msgid "WAN URL"
 msgstr "WAN URL"
 
-#: src/settings_window/form.rs:134
+#: src/settings_window/connectivity/mtls_ui.rs:51
+msgid "Client Certificate & TLS (mTLS)"
+msgstr "클라이언트 인증서 및 TLS (mTLS)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:58
+msgid "Client Certificate"
+msgstr "클라이언트 인증서"
+
+#: src/settings_window/connectivity/mtls_ui.rs:59
+msgid "Private Key (PEM)"
+msgstr "개인 키 (PEM)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:60
+msgid "Custom CA Certificate"
+msgstr "사용자 지정 CA 인증서"
+
+#: src/settings_window/connectivity/mtls_ui.rs:103
+msgid "Enable Custom TLS / Client Certificate"
+msgstr "사용자 지정 TLS / 클라이언트 인증서 사용"
+
+#: src/settings_window/connectivity/mtls_ui.rs:109
+msgid "Certificate Password"
+msgstr "인증서 비밀번호"
+
+#: src/settings_window/connectivity/mtls_ui.rs:113
+msgid "Allow Self-Signed Server Certificates"
+msgstr "자체 서명된 서버 인증서 허용"
+
+#: src/settings_window/connectivity/mtls_ui.rs:115
+msgid "Skip certificate chain verification on the selected route"
+msgstr "선택한 경로에서 인증서 체인 검증 건너뛰기"
+
+#: src/settings_window/connectivity/mtls_ui.rs:134
+msgid "Route Scope"
+msgstr "경로 범위"
+
+#: src/settings_window/connectivity/mtls_ui.rs:147
+msgid "Certificate Format"
+msgstr "인증서 형식"
+
+#: src/settings_window/connectivity/mtls_ui.rs:164
+msgid "Remove file"
+msgstr "파일 제거"
+
+#: src/settings_window/connectivity/mtls_ui.rs:193
+#: src/settings_window/connectivity/mtls_ui.rs:206
+msgid "None (optional)"
+msgstr "없음 (선택 사항)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:198
+msgid "Optional if private key is included in the certificate PEM file"
+msgstr "개인 키가 인증서 PEM 파일에 포함된 경우 선택 사항"
+
+#: src/settings_window/connectivity/mtls_ui.rs:213
+msgid "Optional PKCS#12 / PEM client certificate or custom CA for WAN/LAN"
+msgstr "WAN/LAN용 선택적 PKCS#12 / PEM 클라이언트 인증서 또는 사용자 지정 CA"
+
+#: src/settings_window/connectivity/mtls_ui.rs:218
+#, rust-format
+msgid "{cert} ({scope})"
+msgstr "{cert} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:223
+#, rust-format
+msgid "CA: {ca} ({scope})"
+msgstr "CA: {ca} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:228
+#, rust-format
+msgid "Self-signed allowed ({scope})"
+msgstr "자체 서명 허용 ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:296
+msgid "Select Client Certificate"
+msgstr "클라이언트 인증서 선택"
+
+#: src/settings_window/connectivity/mtls_ui.rs:326
+msgid "Select Private Key (PEM)"
+msgstr "개인 키 선택 (PEM)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:359
+msgid "Select Custom CA Certificate"
+msgstr "사용자 지정 CA 인증서 선택"
+
+#: src/settings_window/connectivity/mtls_ui.rs:374
+msgid "Invalid CA Certificate"
+msgstr "잘못된 CA 인증서"
+
+#: src/settings_window/connectivity/mtls_ui.rs:438
+msgid "Could Not Read File"
+msgstr "파일을 읽을 수 없음"
+
+#: src/settings_window/connectivity/mtls_ui.rs:448
+msgid "Certificate file exceeds the 2 MB size limit."
+msgstr "인증서 파일이 2 MB 크기 제한을 초과합니다."
+
+#: src/settings_window/connectivity/mtls_ui.rs:452
+msgid "The selected certificate file is empty."
+msgstr "선택한 인증서 파일이 비어 있습니다."
+
+#: src/settings_window/form.rs:140
 msgid "Invalid Internal URL"
 msgstr "잘못된 내부 URL"
 
-#: src/settings_window/form.rs:139
+#: src/settings_window/form.rs:145
 msgid "Invalid External URL"
 msgstr "잘못된 외부 URL"
+
+#: src/settings_window/form.rs:151
+#: src/settings_window/wiring/connectivity_wiring.rs:89
+msgid "Invalid Client Certificate / TLS"
+msgstr "잘못된 클라이언트 인증서 / TLS"
 
 #: src/settings_window/library.rs:71
 msgid "Open Map Places in a Full Grid"
@@ -8026,27 +8469,43 @@ msgstr ""
 "\n"
 "참조: {url}"
 
-#: src/settings_window/mod.rs:152
+#: src/settings_window/mod.rs:153
+#, rust-format
+msgid ""
+"Settings were saved, but the system keyring is unavailable, so the client "
+"certificate password was stored in {path}.\n"
+"\n"
+"The file is readable only by your user account but is not encrypted.\n"
+"\n"
+"See: {url}"
+msgstr ""
+"설정이 저장되었지만 시스템 키링을 사용할 수 없어 클라이언트 인증서 비밀번호가 {path}에 저장되었습니다.\n"
+"\n"
+"이 파일은 사용자 계정으로만 읽을 수 있지만 암호화되지는 않았습니다.\n"
+"\n"
+"참조: {url}"
+
+#: src/settings_window/mod.rs:167
 msgid "No successful sync yet"
 msgstr "아직 성공한 동기화 없음"
 
-#: src/settings_window/mod.rs:162
+#: src/settings_window/mod.rs:177
 msgid "Less than a minute ago"
 msgstr "1분 미만 전"
 
-#: src/settings_window/mod.rs:168
+#: src/settings_window/mod.rs:183
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "{n}분 전"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:187
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "{n}시간 전"
 
-#: src/settings_window/mod.rs:175
+#: src/settings_window/mod.rs:190
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -8421,15 +8880,15 @@ msgstr "{name}에 연결할 수 없음"
 msgid "Couldn't reach Immich at either address"
 msgstr "두 주소 모두에서 Immich에 연결할 수 없습니다"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:78
+#: src/settings_window/wiring/connectivity_wiring.rs:99
 msgid "Testing…"
 msgstr "테스트 중…"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:175
+#: src/settings_window/wiring/connectivity_wiring.rs:209
 msgid "Invalid Selection"
 msgstr "잘못된 선택"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:176
+#: src/settings_window/wiring/connectivity_wiring.rs:210
 msgid "At least one URL (Internal or External) must be enabled."
 msgstr "하나 이상의 URL(내부 또는 외부)을 활성화해야 합니다."
 
@@ -8669,6 +9128,9 @@ msgstr "설정 - 서버 연결 및 감시 폴더"
 msgid "Status page with sync health dashboard"
 msgstr "동기화 상태 대시보드가 있는 상태 페이지"
 
+#~ msgid "More Styles"
+#~ msgstr "더 많은 스타일"
+
 #~ msgid "Mimick - Upload"
 #~ msgstr "Mimick - 업로드"
 
@@ -8784,9 +9246,6 @@ msgstr "동기화 상태 대시보드가 있는 상태 페이지"
 #~ msgid "Could not determine current user ID."
 #~ msgstr "현재 사용자 ID를 확인할 수 없습니다."
 
-#~ msgid "Import Paths"
-#~ msgstr "가져오기 경로"
-
 #~ msgid "One path per line."
 #~ msgstr "한 줄에 하나의 경로."
 
@@ -8864,9 +9323,6 @@ msgstr "동기화 상태 대시보드가 있는 상태 페이지"
 
 #~ msgid "New user"
 #~ msgstr "새 사용자"
-
-#~ msgid "No matching users."
-#~ msgstr "일치하는 사용자가 없습니다."
 
 #~ msgid "Deleted"
 #~ msgstr "삭제됨"

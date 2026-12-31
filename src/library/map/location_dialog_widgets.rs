@@ -7,9 +7,9 @@ use libadwaita::prelude::*;
 
 const WORLD_ZOOM: f64 = 2.0;
 const WORLD_CENTRE: (f64, f64) = (20.0, 0.0);
-const MIN_MAP_HEIGHT: i32 = 200;
-const DIALOG_HEIGHT: i32 = 640;
-const MAX_RESULTS_HEIGHT: i32 = 220;
+const MIN_MAP_HEIGHT: i32 = 220;
+const DIALOG_HEIGHT: i32 = 660;
+const MAX_RESULTS_HEIGHT: i32 = 200;
 
 pub(super) fn dialog_shell(
     subtitle: &str,
@@ -27,7 +27,15 @@ pub(super) fn dialog_shell(
         .build();
     header.pack_start(&cancel);
     header.pack_end(save);
-    let toolbar = libadwaita::ToolbarView::builder().content(content).build();
+    let scroller = gtk::ScrolledWindow::builder()
+        .child(content)
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .propagate_natural_height(true)
+        .vexpand(true)
+        .build();
+    let toolbar = libadwaita::ToolbarView::builder()
+        .content(&scroller)
+        .build();
     toolbar.add_top_bar(&header);
     let dialog = libadwaita::Dialog::builder()
         .title(gettext("Set Location"))
@@ -58,13 +66,18 @@ pub(super) fn results_list() -> (gtk::ListBox, gtk::ScrolledWindow) {
     (list, scroller)
 }
 
-/// The map fills the dialog's spare height, down to a minimum on small screens.
-pub(super) fn picker_map() -> (shumate::SimpleMap, shumate::MarkerLayer) {
+pub(super) struct PickerMapWidgets {
+    pub overlay: gtk::Overlay,
+    pub map: shumate::SimpleMap,
+    pub layer: shumate::MarkerLayer,
+    pub satellite_toggle: gtk::ToggleButton,
+}
+
+/// The map fills the dialog's spare height, with a corner toggle for Hybrid satellite imagery.
+pub(super) fn picker_map() -> PickerMapWidgets {
     let map = shumate::SimpleMap::builder()
         .height_request(MIN_MAP_HEIGHT)
         .vexpand(true)
-        .overflow(gtk::Overflow::Hidden)
-        .css_classes(["mimick-location-map"])
         .build();
     let viewport = map.viewport().expect("SimpleMap creates its viewport");
     viewport.set_zoom_level(WORLD_ZOOM);
@@ -73,7 +86,32 @@ pub(super) fn picker_map() -> (shumate::SimpleMap, shumate::MarkerLayer) {
     }
     let layer = shumate::MarkerLayer::new(&viewport);
     map.add_overlay_layer(&layer);
-    (map, layer)
+    let satellite_toggle = gtk::ToggleButton::builder()
+        .icon_name("mimick-layers-symbolic")
+        .tooltip_text(gettext("Toggle satellite view"))
+        .css_classes(["flat", "mimick-map-control"])
+        .build();
+    let card = gtk::Box::builder()
+        .overflow(gtk::Overflow::Hidden)
+        .halign(gtk::Align::End)
+        .valign(gtk::Align::Start)
+        .margin_top(10)
+        .margin_end(10)
+        .css_classes(["mimick-map-card"])
+        .build();
+    card.append(&satellite_toggle);
+    let overlay = gtk::Overlay::builder()
+        .child(&map)
+        .overflow(gtk::Overflow::Hidden)
+        .css_classes(["mimick-location-map"])
+        .build();
+    overlay.add_overlay(&card);
+    PickerMapWidgets {
+        overlay,
+        map,
+        layer,
+        satellite_toggle,
+    }
 }
 
 pub(super) fn coords_row() -> (libadwaita::EntryRow, gtk::Button, gtk::Button) {
@@ -118,4 +156,20 @@ pub(super) fn coords_list(
     list.append(coords);
     list.append(place);
     list
+}
+
+/// Destructive row inside a `GtkListBox` for clearing existing GPS coordinates.
+pub(super) fn remove_location_list() -> (gtk::ListBox, libadwaita::ActionRow) {
+    let row = libadwaita::ActionRow::builder()
+        .title(gettext("Remove Location"))
+        .activatable(true)
+        .css_classes(["error"])
+        .build();
+    row.add_prefix(&gtk::Image::from_icon_name("user-trash-symbolic"));
+    let list = gtk::ListBox::builder()
+        .selection_mode(gtk::SelectionMode::None)
+        .css_classes(["boxed-list"])
+        .build();
+    list.append(&row);
+    (list, row)
 }

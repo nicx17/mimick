@@ -11,6 +11,10 @@ mod folders;
 pub use folders::*;
 mod headers;
 pub use headers::{CustomHeader, HeaderScope};
+mod mtls;
+pub use mtls::{MtlsConfig, MtlsCredentials, MtlsFormat, parse_ca_certificates};
+#[cfg(test)]
+pub use mtls::{parse_pem_identity, parse_pkcs12_identity};
 mod schema;
 pub use schema::{ConfigData, DateHeadings, MapDateRange, MapFilters, SavedSearch};
 mod keyring;

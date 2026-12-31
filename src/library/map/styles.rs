@@ -6,11 +6,14 @@ use gettextrs::gettext;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum MapStyle {
     Immich,
+    Liberty,
+    Bright,
     Colorful,
     Natural,
     Muted,
     Gray,
     Toner,
+    Fiord,
     Positrino,
     Protocol,
     Protostar,
@@ -23,19 +26,24 @@ pub enum MapStyle {
     Mactaylor,
     Bingo,
     Satellite,
+    Hybrid,
     OpenStreetMap,
+    CyclOsm,
     OpenTopoMap,
     Humanitarian,
 }
 
 impl MapStyle {
-    pub const ALL: [Self; 21] = [
+    pub const ALL: [Self; 26] = [
         Self::Immich,
+        Self::Liberty,
+        Self::Bright,
         Self::Colorful,
         Self::Natural,
         Self::Muted,
         Self::Gray,
         Self::Toner,
+        Self::Fiord,
         Self::Positrino,
         Self::Protocol,
         Self::Protostar,
@@ -48,26 +56,33 @@ impl MapStyle {
         Self::Mactaylor,
         Self::Bingo,
         Self::Satellite,
+        Self::Hybrid,
         Self::OpenStreetMap,
+        Self::CyclOsm,
         Self::OpenTopoMap,
         Self::Humanitarian,
     ];
 
     /// Maps drawn as pictures by a tile server rather than from a bundled style.
-    pub const TILE_MAPS: [Self; 4] = [
+    pub const TILE_MAPS: [Self; 6] = [
         Self::Satellite,
+        Self::Hybrid,
         Self::OpenStreetMap,
+        Self::CyclOsm,
         Self::OpenTopoMap,
         Self::Humanitarian,
     ];
 
-    /// VersaTiles' own palettes, listed before the themes that resemble other maps.
-    pub const PALETTES: [Self; 5] = [
+    /// Primary vector palettes (OpenFreeMap and VersaTiles), listed before lookalikes.
+    pub const PALETTES: [Self; 8] = [
+        Self::Liberty,
+        Self::Bright,
         Self::Colorful,
         Self::Natural,
         Self::Muted,
         Self::Gray,
         Self::Toner,
+        Self::Fiord,
     ];
 
     pub const LOOKALIKES: [Self; 11] = [
@@ -96,11 +111,14 @@ impl MapStyle {
     /// Id and label for each style, in `ALL` order.
     const NAMES: [(&str, &str); Self::ALL.len()] = [
         ("immich", "Immich"),
+        ("liberty", "Liberty"),
+        ("bright", gettext_noop("Bright")),
         ("colorful", gettext_noop("Colorful")),
         ("natural", gettext_noop("Natural")),
         ("muted", gettext_noop("Muted")),
         ("gray", gettext_noop("Gray")),
         ("toner", "Toner"),
+        ("fiord", "Fiord"),
         ("positrino", "Positrino"),
         ("protocol", "Protocol"),
         ("protostar", "Protostar"),
@@ -113,7 +131,9 @@ impl MapStyle {
         ("mactaylor", "Mactaylor"),
         ("bingo", "Bingo"),
         ("satellite", gettext_noop("Satellite")),
+        ("hybrid", gettext_noop("Hybrid")),
         ("osm", "OpenStreetMap"),
+        ("cyclosm", "CyclOSM"),
         ("opentopomap", "OpenTopoMap"),
         ("humanitarian", gettext_noop("Humanitarian")),
     ];
@@ -136,7 +156,9 @@ impl MapStyle {
         match self {
             Self::Immich
             | Self::Satellite
+            | Self::Hybrid
             | Self::OpenStreetMap
+            | Self::CyclOsm
             | Self::OpenTopoMap
             | Self::Humanitarian => None,
             Self::Colorful
@@ -151,9 +173,13 @@ impl MapStyle {
         }
     }
 
-    /// The bundled labels-only theme drawn over the style's imagery.
+    /// The bundled vector overlay drawn over the style's satellite imagery.
     pub fn labels(self) -> Option<&'static str> {
-        (self == Self::Satellite).then_some("satellite-labels")
+        match self {
+            Self::Satellite => Some("satellite-labels"),
+            Self::Hybrid => Some("satellite-hybrid"),
+            _ => None,
+        }
     }
 }
 
@@ -243,6 +269,7 @@ mod tests {
         assert_eq!(MapStyle::Immich.themes(), None);
         assert_eq!(MapStyle::Satellite.themes(), None);
         assert_eq!(MapStyle::Satellite.labels(), Some("satellite-labels"));
+        assert_eq!(MapStyle::Hybrid.labels(), Some("satellite-hybrid"));
         assert_eq!(MapStyle::Gray.labels(), None);
         assert_eq!(MapStyle::OpenStreetMap.themes(), None);
     }

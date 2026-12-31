@@ -174,6 +174,14 @@ impl ImmichApiClient {
             .map(|_| ())
     }
 
+    /// Clear GPS coordinates (`latitude: null, longitude: null`) on every asset in `ids`.
+    pub async fn clear_assets_location(&self, ids: &[String]) -> Result<(), String> {
+        let body = serde_json::json!({ "ids": ids, "latitude": null, "longitude": null });
+        self.send_patch_or_put("/api/assets", body)
+            .await
+            .map(|_| ())
+    }
+
     /// Fetch assets in `ids` order, skipping any the server no longer has.
     pub async fn fetch_assets_by_ids(&self, ids: &[String]) -> Result<Vec<LibraryAsset>, String> {
         let results = stream::iter(ids)
@@ -186,6 +194,9 @@ impl ImmichApiClient {
 
     /// GET a public URL without the Immich API key (map styles, TileJSON, sprites).
     pub async fn fetch_public_bytes(&self, url: &str) -> Result<Vec<u8>, String> {
+        if self.is_manual_offline() {
+            return Err("Offline Mode is enabled".to_string());
+        }
         let resp = self
             .client
             .get(url)
@@ -205,6 +216,9 @@ impl ImmichApiClient {
 
     /// GET a public map tile, revalidating a cached copy when its `etag` is given.
     pub async fn fetch_map_tile(&self, url: &str, etag: Option<&str>) -> Result<TileFetch, String> {
+        if self.is_manual_offline() {
+            return Err("Offline Mode is enabled".to_string());
+        }
         let mut request = self
             .client
             .get(url)
