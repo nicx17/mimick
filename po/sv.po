@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:34+0530\n"
+"POT-Creation-Date: 2026-12-31 13:24+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Swedish\n"
@@ -53,26 +53,34 @@ msgstr "Kan inte hämta album för att verifiera existens"
 msgid "Could not reach the Immich server"
 msgstr "Kunde inte nå Immich-servern"
 
-#: src/api_client/connectivity.rs:158 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:132 src/library/masonry/canvas.rs:537
 msgid "Offline Mode is enabled"
 msgstr "Offlineläge är aktiverat"
 
-#: src/api_client/connectivity.rs:162 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:136 src/library/masonry/canvas.rs:537
 msgid "No active connection"
 msgstr "Ingen aktiv anslutning"
 
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
-msgstr "Servern svarade med HTTP {status}. Kontrollera serverloggarna och försök igen efter att du har bekräftat den aktuella konfigurationen."
+msgid ""
+"The server responded with HTTP {status}. Check the server logs and retry "
+"after confirming the current configuration."
+msgstr ""
+"Servern svarade med HTTP {status}. Kontrollera serverloggarna och försök "
+"igen efter att du har bekräftat den aktuella konfigurationen."
 
 #: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich avvisade API-nyckeln"
 
 #: src/api_client/errors.rs:50
-msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
-msgstr "Uppdatera API-nyckeln i Inställningar och bekräfta att den fortfarande har de nödvändiga behörigheterna för media och album (se README för hela listan)."
+msgid ""
+"Update the API key in Settings and confirm it still has the required Asset "
+"and Album permissions (see README for the full list)."
+msgstr ""
+"Uppdatera API-nyckeln i Inställningar och bekräfta att den fortfarande har "
+"de nödvändiga behörigheterna för media och album (se README för hela listan)."
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -80,31 +88,44 @@ msgstr "En albumreferens är inte längre giltig"
 
 #: src/api_client/errors.rs:60
 msgid "Refresh the album list or choose a different album before retrying."
-msgstr "Uppdatera albumlistan eller välj ett annat album innan du försöker igen."
+msgstr ""
+"Uppdatera albumlistan eller välj ett annat album innan du försöker igen."
 
 #: src/api_client/errors.rs:64 src/api_client/upload.rs:443
 msgid "Immich rejected a file as too large"
 msgstr "Immich avvisade en fil som för stor"
 
 #: src/api_client/errors.rs:66
-msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
-msgstr "Minska filstorleken, höj serverns uppladdningsgräns eller hoppa över för stora filer med mappregler."
+msgid ""
+"Reduce the file size, raise the server upload limit, or skip oversized files "
+"with folder rules."
+msgstr ""
+"Minska filstorleken, höj serverns uppladdningsgräns eller hoppa över för "
+"stora filer med mappregler."
 
 #: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich hastighetsbegränsade begäran"
 
 #: src/api_client/errors.rs:72
-msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
-msgstr "Vänta en stund och försök igen. Om detta inträffar ofta, sänk antalet samtidiga uppladdningar eller kontrollera gränserna för omvänd proxy."
+msgid ""
+"Wait a moment and retry. If this happens often, lower upload concurrency or "
+"check reverse proxy limits."
+msgstr ""
+"Vänta en stund och försök igen. Om detta inträffar ofta, sänk antalet "
+"samtidiga uppladdningar eller kontrollera gränserna för omvänd proxy."
 
 #: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich är tillfälligt otillgänglig"
 
 #: src/api_client/errors.rs:78
-msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
-msgstr "Vänta en stund och försök igen. Om det fortsätter att inträffa, kontrollera loggarna för server och omvänd proxy."
+msgid ""
+"Wait a moment and retry. If it keeps happening, inspect the server and "
+"reverse proxy logs."
+msgstr ""
+"Vänta en stund och försök igen. Om det fortsätter att inträffa, kontrollera "
+"loggarna för server och omvänd proxy."
 
 #: src/api_client/errors.rs:94
 msgid "the upload"
@@ -168,15 +189,23 @@ msgstr "Tidsgränsen för begäran till Immich överskreds"
 
 #: src/api_client/errors.rs:128
 msgid "Check network quality and server responsiveness, then retry."
-msgstr "Kontrollera nätverkskvalitet och serverns svarstid och försök sedan igen."
+msgstr ""
+"Kontrollera nätverkskvalitet och serverns svarstid och försök sedan igen."
 
 #: src/api_client/errors.rs:135
-msgid "Check the configured URLs, your network connection, and whether the server is online."
-msgstr "Kontrollera de konfigurerade URL-adresserna, din nätverksanslutning och om servern är online."
+msgid ""
+"Check the configured URLs, your network connection, and whether the server "
+"is online."
+msgstr ""
+"Kontrollera de konfigurerade URL-adresserna, din nätverksanslutning och om "
+"servern är online."
 
 #: src/api_client/errors.rs:143
-msgid "Retry the request after checking network connectivity and server health."
-msgstr "Försök igen med begäran efter att ha kontrollerat nätverksanslutning och serverstatus."
+msgid ""
+"Retry the request after checking network connectivity and server health."
+msgstr ""
+"Försök igen med begäran efter att ha kontrollerat nätverksanslutning och "
+"serverstatus."
 
 #: src/api_client/errors.rs:153
 msgid "The upload request failed before completion"
@@ -249,40 +278,67 @@ msgid "Mimick could not read a queued file"
 msgstr "Mimick kunde inte läsa en köad fil"
 
 #: src/api_client/upload.rs:308
-msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
-msgstr "Kontrollera att den bevakade mappen fortfarande finns och att filen inte flyttades eller togs bort före uppladdning."
+msgid ""
+"Check that the watched folder still exists and that the file was not moved "
+"or deleted before upload."
+msgstr ""
+"Kontrollera att den bevakade mappen fortfarande finns och att filen inte "
+"flyttades eller togs bort före uppladdning."
 
 #: src/api_client/upload.rs:310
-msgid "Verify folder permissions and make sure the file is still accessible to the app."
-msgstr "Kontrollera mappbehörigheter och säkerställ att programmet fortfarande har åtkomst till filen."
+msgid ""
+"Verify folder permissions and make sure the file is still accessible to the "
+"app."
+msgstr ""
+"Kontrollera mappbehörigheter och säkerställ att programmet fortfarande har "
+"åtkomst till filen."
 
 #: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick kunde inte öppna en köad fil"
 
 #: src/api_client/upload.rs:326
-msgid "The file may be locked, deleted, or outside the app's allowed folder access."
-msgstr "Filen kan vara låst, borttagen eller utanför programmets tillåtna mappåtkomst."
+msgid ""
+"The file may be locked, deleted, or outside the app's allowed folder access."
+msgstr ""
+"Filen kan vara låst, borttagen eller utanför programmets tillåtna "
+"mappåtkomst."
 
 #: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "Ingen aktiv serveranslutning"
 
 #: src/api_client/upload.rs:341
-msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
-msgstr "Testa serveranslutningen i Inställningar och bekräfta att minst en Immich-URL kan nås."
+msgid ""
+"Test the server connection in Settings and confirm at least one Immich URL "
+"is reachable."
+msgstr ""
+"Testa serveranslutningen i Inställningar och bekräfta att minst en Immich-"
+"URL kan nås."
 
 #: src/api_client/upload.rs:445
-msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
-msgstr "Minska filstorleken, höj serverns uppladdningsgränser eller använd en mappregel för att hoppa över för stora filer."
+msgid ""
+"Reduce the file size, raise the server's upload limits, or use a folder rule "
+"to skip oversized files."
+msgstr ""
+"Minska filstorleken, höj serverns uppladdningsgränser eller använd en "
+"mappregel för att hoppa över för stora filer."
 
 #: src/api_client/upload.rs:464
-msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
-msgstr "Vänta en stund och försök igen. Om det fortsätter att inträffa, kontrollera loggarna för server och omvänd proxy."
+msgid ""
+"Wait a moment and retry. If it keeps happening, check the server logs and "
+"reverse proxy."
+msgstr ""
+"Vänta en stund och försök igen. Om det fortsätter att inträffa, kontrollera "
+"loggarna för server och omvänd proxy."
 
 #: src/autostart.rs:50
-msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
-msgstr "Anledning till begäran om bakgrundsåtkomst: Mimick måste köras i bakgrunden för att automatiskt synkronisera media till Immich."
+msgid ""
+"Reason for requesting background access: Mimick must run in the background "
+"to automatically sync media to Immich."
+msgstr ""
+"Anledning till begäran om bakgrundsåtkomst: Mimick måste köras i bakgrunden "
+"för att automatiskt synkronisera media till Immich."
 
 #: src/autostart.rs:58
 #, rust-format
@@ -337,6 +393,77 @@ msgstr "ALLA"
 msgid "LAN"
 msgstr "LAN"
 
+#: src/config/mtls.rs:25
+msgid "PKCS#12 (.p12 / .pfx)"
+msgstr "PKCS#12 (.p12 / .pfx)"
+
+#: src/config/mtls.rs:26
+msgid "PEM Certificate + Key"
+msgstr "PEM-certifikat + nyckel"
+
+#: src/config/mtls.rs:120
+msgid "Client certificate file is missing."
+msgstr "Klientcertifikatfilen saknas."
+
+#: src/config/mtls.rs:139
+msgid "Custom CA certificate file is missing."
+msgstr "Den anpassade CA-certifikatfilen saknas."
+
+#: src/config/mtls.rs:148
+msgid "The file is not a valid PKCS#12 (.p12 / .pfx) certificate."
+msgstr "Filen är inte ett giltigt PKCS#12-certifikat (.p12 / .pfx)."
+
+#: src/config/mtls.rs:150
+msgid "Could not unlock the PKCS#12 certificate. Check the export password."
+msgstr "Kunde inte låsa upp PKCS#12-certifikatet. Kontrollera exportlösenordet."
+
+#: src/config/mtls.rs:154
+msgid ""
+"The PKCS#12 file must contain both a client certificate and its private key."
+msgstr "PKCS#12-filen måste innehålla både ett klientcertifikat och dess privata nyckel."
+
+#: src/config/mtls.rs:158
+msgid "Invalid PKCS#12 identity"
+msgstr "Ogiltig PKCS#12-identitet"
+
+#: src/config/mtls.rs:171
+msgid "Could not read a PEM X.509 certificate from the selected file."
+msgstr "Kunde inte läsa ett PEM X.509-certifikat från den valda filen."
+
+#: src/config/mtls.rs:174
+msgid "No X.509 certificate was found in the selected PEM file."
+msgstr "Inget X.509-certifikat hittades i den valda PEM-filen."
+
+#: src/config/mtls.rs:181
+msgid "Could not normalize the private key to PKCS#8 format."
+msgstr "Kunde inte normalisera den privata nyckeln till PKCS#8-format."
+
+#: src/config/mtls.rs:186
+msgid "Could not encode certificate chain."
+msgstr "Kunde inte koda certifikatkedjan."
+
+#: src/config/mtls.rs:190
+msgid "Invalid PEM certificate or key"
+msgstr "Ogiltigt PEM-certifikat eller ogiltig nyckel"
+
+#: src/config/mtls.rs:200
+msgid ""
+"No private key was found, or the private key is encrypted and needs a "
+"passphrase."
+msgstr "Ingen privat nyckel hittades, eller så är den privata nyckeln krypterad och kräver en lösenfras."
+
+#: src/config/mtls.rs:207
+msgid "Could not read the PEM private key. Check the file and passphrase."
+msgstr "Kunde inte läsa den privata PEM-nyckeln. Kontrollera filen och lösenfrasen."
+
+#: src/config/mtls.rs:227
+msgid "Invalid CA certificate in PEM bundle."
+msgstr "Ogiltigt CA-certifikat i PEM-paketet."
+
+#: src/config/mtls.rs:231
+msgid "The file is not a valid PEM or DER X.509 CA certificate."
+msgstr "Filen är inte ett giltigt PEM- eller DER-formaterat X.509 CA-certifikat."
+
 #: src/library/about_dialog.rs:40
 msgid "Repository"
 msgstr "Kodförråd"
@@ -382,11 +509,13 @@ msgstr "Serverdetaljer inte tillgängliga"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' "
+"permissions.\n"
 "\n"
 "{err}"
 msgstr ""
-"Din API-nyckel behöver behörigheterna 'server.about' och 'server.versionCheck'.\n"
+"Din API-nyckel behöver behörigheterna 'server.about' och "
+"'server.versionCheck'.\n"
 "\n"
 "{err}"
 
@@ -397,7 +526,8 @@ msgstr "Konto"
 #: src/library/account.rs:68
 #, rust-format
 msgid "Couldn't load this. Your API key needs the “{permission}” permission."
-msgstr "Kunde inte läsa in detta. Din API-nyckel behöver behörigheten ”{permission}”."
+msgstr ""
+"Kunde inte läsa in detta. Din API-nyckel behöver behörigheten ”{permission}”."
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
@@ -407,9 +537,10 @@ msgstr "Kunde inte läsa in detta. Din API-nyckel behöver behörigheten ”{per
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog_widgets.rs:19
+#: src/library/map/track_geotag/widgets.rs:356
 #: src/library/people_view/bulk.rs:371 src/library/shared_links_view.rs:381
 #: src/library/sharing_view.rs:405 src/library/tags_view.rs:369
-#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:334
+#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:341
 #: src/settings_window/watch_folders/rules_dialog.rs:143
 #: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
@@ -436,8 +567,12 @@ msgid "Signed-in Devices"
 msgstr "Inloggade enheter"
 
 #: src/library/account/devices.rs:22
-msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
-msgstr "Webbläsare och program som är inloggade på ditt konto. Mimick använder en API-nyckel, så det listas inte."
+msgid ""
+"Browsers and apps signed in to your account. Mimick uses an API key, so it "
+"isn't listed."
+msgstr ""
+"Webbläsare och program som är inloggade på ditt konto. Mimick använder en "
+"API-nyckel, så det listas inte."
 
 #: src/library/account/devices.rs:28
 msgid "Devices"
@@ -600,8 +735,12 @@ msgid "Get a new secret for this key?"
 msgstr "Hämta en ny hemlighet för denna nyckel?"
 
 #: src/library/account/keys.rs:269
-msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
-msgstr "Mimick sparar den nya hemligheten och fortsätter att fungera. Allt annat som använder denna nyckel slutar att fungera tills du anger den nya hemligheten."
+msgid ""
+"Mimick saves the new secret and keeps working. Anything else using this key "
+"stops working until you give it the new secret."
+msgstr ""
+"Mimick sparar den nya hemligheten och fortsätter att fungera. Allt annat som "
+"använder denna nyckel slutar att fungera tills du anger den nya hemligheten."
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -623,11 +762,13 @@ msgstr "Kopiera din nya hemlighet"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
+"it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
-"Mimick använder den nu men kunde inte spara den ({err}). Klistra in den i Inställningar så att den behålls:\n"
+"Mimick använder den nu men kunde inte spara den ({err}). Klistra in den i "
+"Inställningar så att den behålls:\n"
 "\n"
 "{secret}"
 
@@ -792,7 +933,7 @@ msgid "Profile"
 msgstr "Profil"
 
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
-#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
+#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:188
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
 #: src/library/map/location_dialog.rs:67 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
@@ -846,7 +987,8 @@ msgstr "Kunde inte läsa in ditt konto: {err}"
 
 #: src/library/account/profile.rs:195
 msgid "To use one of your photos, choose Set as Profile Picture in its menu."
-msgstr "Om du vill använda ett av dina foton, välj Ange som profilbild i dess meny."
+msgstr ""
+"Om du vill använda ett av dina foton, välj Ange som profilbild i dess meny."
 
 #: src/library/account/profile.rs:206
 msgid "Images"
@@ -895,7 +1037,7 @@ msgid "Add to Existing Link…"
 msgstr "Lägg till i befintlig länk…"
 
 #: src/library/actions.rs:277 src/library/people_view/bulk.rs:102
-#: src/library/utilities.rs:198
+#: src/library/utilities.rs:239
 #, rust-format
 msgid "{n} selected"
 msgid_plural "{n} selected"
@@ -914,12 +1056,20 @@ msgid "Not Your Photos"
 msgstr "Inte dina foton"
 
 #: src/library/actions.rs:345
-msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
-msgstr "Endast ägaren kan ändra var ett foto togs, och de markerade fotona tillhör andra personer."
+msgid ""
+"Only the owner can change where a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"Endast ägaren kan ändra var ett foto togs, och de markerade fotona tillhör "
+"andra personer."
 
 #: src/library/actions.rs:368
-msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
-msgstr "Endast ägaren kan ändra när ett foto togs, och de markerade fotona tillhör andra personer."
+msgid ""
+"Only the owner can change when a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"Endast ägaren kan ändra när ett foto togs, och de markerade fotona tillhör "
+"andra personer."
 
 #: src/library/actions/trash.rs:60
 #, rust-format
@@ -1054,11 +1204,12 @@ msgstr "{used} av {total} · {free} ledigt"
 msgid "Library Totals"
 msgstr "Bibliotek totalt"
 
-#: src/library/admin/overview.rs:194 src/library/content_state.rs:119
-#: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
-#: src/library/header_format.rs:177 src/library/map/markers.rs:173
-#: src/library/memories.rs:109 src/library/memories_view.rs:232
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
+#: src/library/admin/overview.rs:194 src/library/bulk_more.rs:279
+#: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
+#: src/library/export_dialog.rs:188 src/library/header_format.rs:177
+#: src/library/map/markers.rs:175 src/library/memories.rs:109
+#: src/library/memories_view.rs:232 src/library/server_stats_dialog.rs:227
+#: src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
@@ -1138,8 +1289,11 @@ msgstr "Fördröjda"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-msgstr "Aktiva {active} · Väntar {waiting} · Misslyckade {failed} · Fördröjda {delayed}"
+msgid ""
+"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr ""
+"Aktiva {active} · Väntar {waiting} · Misslyckade {failed} · Fördröjda "
+"{delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
@@ -1428,8 +1582,11 @@ msgid "Leave “{album_name}”?"
 msgstr "Lämna ”{album_name}”?"
 
 #: src/library/album_assets.rs:200
-msgid "You'll stop seeing its photos unless the owner shares it with you again."
-msgstr "Du kommer inte längre att se dess foton om inte ägaren delar det med dig igen."
+msgid ""
+"You'll stop seeing its photos unless the owner shares it with you again."
+msgstr ""
+"Du kommer inte längre att se dess foton om inte ägaren delar det med dig "
+"igen."
 
 #: src/library/album_assets.rs:201
 msgid "Leave"
@@ -1446,8 +1603,12 @@ msgstr "Kunde inte lämna albumet"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
-msgstr "Mimick laddar fortfarande upp. Ta bort ”{album_name}” när uppladdningarna är klara, så att det inte skapas igen."
+msgid ""
+"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
+"they don't create it again."
+msgstr ""
+"Mimick laddar fortfarande upp. Ta bort ”{album_name}” när uppladdningarna är "
+"klara, så att det inte skapas igen."
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1458,8 +1619,13 @@ msgid "Close Settings First"
 msgstr "Stäng inställningarna först"
 
 #: src/library/album_delete.rs:36
-msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
-msgstr "Om du tar bort detta album ändras dina bevakade mappar, och att spara det öppna inställningsfönstret skulle ångra det. Stäng Inställningar och ta sedan bort albumet."
+msgid ""
+"Deleting this album changes your watch folders, and saving the open Settings "
+"window would undo that. Close Settings, then delete the album."
+msgstr ""
+"Om du tar bort detta album ändras dina bevakade mappar, och att spara det "
+"öppna inställningsfönstret skulle ångra det. Stäng Inställningar och ta "
+"sedan bort albumet."
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1502,8 +1668,12 @@ msgid "Stop watching these folders"
 msgstr "Sluta bevaka dessa mappar"
 
 #: src/library/album_delete.rs:169
-msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
-msgstr "För att albumet inte ska återkomma skickas foton i dessa mappar till ditt bibliotek istället för till ett album uppkallat efter mappen:"
+msgid ""
+"So the album doesn't come back, photos in these folders go to your library "
+"instead of an album named after the folder:"
+msgstr ""
+"För att albumet inte ska återkomma skickas foton i dessa mappar till ditt "
+"bibliotek istället för till ett album uppkallat efter mappen:"
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1564,7 +1734,7 @@ msgid "Rename…"
 msgstr "Byt namn…"
 
 #: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:36
-#: src/library/window_layout/bulk_bar.rs:251
+#: src/library/window_layout/bulk_bar.rs:270
 msgid "Edit Description…"
 msgstr "Redigera beskrivning…"
 
@@ -1645,6 +1815,7 @@ msgid "Pick which directions to apply."
 msgstr "Välj vilka riktningar som ska tillämpas."
 
 #: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
+#: src/library/map/track_geotag/widgets.rs:101
 msgid "Apply"
 msgstr "Verkställ"
 
@@ -1678,10 +1849,16 @@ msgstr[1] "Flytta {n} lokala objekt till papperskorgen"
 
 #: src/library/album_link.rs:372
 #, rust-format
-msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
-msgstr[0] "Redan synkroniserat. ({n} fjärrobjekt kunde inte matchas — saknar kontrollsumma.)"
-msgstr[1] "Redan synkroniserat. ({n} fjärrobjekt kunde inte matchas — saknar kontrollsumma.)"
+msgid ""
+"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural ""
+"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgstr[0] ""
+"Redan synkroniserat. ({n} fjärrobjekt kunde inte matchas — saknar "
+"kontrollsumma.)"
+msgstr[1] ""
+"Redan synkroniserat. ({n} fjärrobjekt kunde inte matchas — saknar "
+"kontrollsumma.)"
 
 #: src/library/album_link.rs:379
 msgid "Already in sync."
@@ -1864,7 +2041,7 @@ msgid "Could Not Remove Person"
 msgstr "Kunde inte ta bort person"
 
 #: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
-#: src/settings_window/connectivity.rs:336
+#: src/settings_window/connectivity.rs:343
 msgid "Add"
 msgstr "Lägg till"
 
@@ -1967,7 +2144,9 @@ msgstr "Inga offlinealbum"
 
 #: src/library/albums_view/list.rs:230
 msgid "Mark albums as Available Offline while connected to view them here."
-msgstr "Markera album som ”Tillgängligt offline” när du är ansluten för att visa dem här."
+msgstr ""
+"Markera album som ”Tillgängligt offline” när du är ansluten för att visa dem "
+"här."
 
 #: src/library/albums_view/list.rs:234
 msgid "Couldn't Tell Which Albums Are Yours"
@@ -2051,7 +2230,7 @@ msgstr "Kunde inte avarkivera"
 msgid "Unarchive selected"
 msgstr "Avarkivera markerade"
 
-#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:82
+#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:93
 msgid "Archive selected"
 msgstr "Arkivera markerade"
 
@@ -2071,7 +2250,7 @@ msgstr "Välj datum och tid"
 msgid "Favorite"
 msgstr "Favorit"
 
-#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:174
+#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:187
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
@@ -2085,7 +2264,7 @@ msgstr "Redigera information"
 msgid "Could Not Save Info"
 msgstr "Kunde inte spara information"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:216
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:220
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich avvisade uppdateringen: {err}"
@@ -2277,60 +2456,60 @@ msgstr "Förskjut"
 msgid "Change Date and Time"
 msgstr "Ändra datum och tid"
 
-#: src/library/bulk_more.rs:73
+#: src/library/bulk_more.rs:86 src/library/bulk_more.rs:266
 msgid "Only the owner can change these photos"
 msgstr "Endast ägaren kan ändra dessa foton"
 
-#: src/library/bulk_more.rs:107
+#: src/library/bulk_more.rs:120
 msgid "Unfavorite selected"
 msgstr "Ta bort markerade från favoriter"
 
-#: src/library/bulk_more.rs:112 src/library/window_layout/bulk_bar.rs:247
+#: src/library/bulk_more.rs:125 src/library/window_layout/bulk_bar.rs:266
 msgid "Favorite selected"
 msgstr "Lägg till markerade i favoriter"
 
-#: src/library/bulk_more.rs:127
+#: src/library/bulk_more.rs:140
 msgid "Couldn't update favorites"
 msgstr "Kunde inte uppdatera favoriter"
 
-#: src/library/bulk_more.rs:139
+#: src/library/bulk_more.rs:152
 #, rust-format
 msgid "Added {n} photo to favorites"
 msgid_plural "Added {n} photos to favorites"
 msgstr[0] "La till {n} foto i favoriter"
 msgstr[1] "La till {n} foton i favoriter"
 
-#: src/library/bulk_more.rs:145
+#: src/library/bulk_more.rs:158
 #, rust-format
 msgid "Removed {n} photo from favorites"
 msgid_plural "Removed {n} photos from favorites"
 msgstr[0] "Tog bort {n} foto från favoriter"
 msgstr[1] "Tog bort {n} foton från favoriter"
 
-#: src/library/bulk_more.rs:161
+#: src/library/bulk_more.rs:174
 #, rust-format
 msgid "Describe {n} Photo"
 msgid_plural "Describe {n} Photos"
 msgstr[0] "Beskriv {n} foto"
 msgstr[1] "Beskriv {n} foton"
 
-#: src/library/bulk_more.rs:172
+#: src/library/bulk_more.rs:185
 msgid "Each photo gets this description in place of its own."
 msgstr "Varje foto får denna beskrivning istället för sin egen."
 
-#: src/library/bulk_more.rs:191
+#: src/library/bulk_more.rs:204
 msgid "Select one photo and one video to link"
 msgstr "Välj ett foto och en video att länka"
 
-#: src/library/bulk_more.rs:206
+#: src/library/bulk_more.rs:219
 msgid "Select at least one photo to export"
 msgstr "Välj minst ett foto att exportera"
 
-#: src/library/bulk_more.rs:240
+#: src/library/bulk_more.rs:253
 msgid "Description saved"
 msgstr "Beskrivning sparad"
 
-#: src/library/bulk_more.rs:241
+#: src/library/bulk_more.rs:254
 msgid "Couldn't save the description"
 msgstr "Kunde inte spara beskrivningen"
 
@@ -2395,7 +2574,9 @@ msgstr "Inga taggar ännu. Skriv ett namn för att skapa en."
 
 #: src/library/bulk_tags.rs:206
 msgid "Check tags to add or uncheck to remove, then click Apply."
-msgstr "Markera taggar för att lägga till eller avmarkera för att ta bort och klicka på Tillämpa."
+msgstr ""
+"Markera taggar för att lägga till eller avmarkera för att ta bort och klicka "
+"på Tillämpa."
 
 #: src/library/bulk_tags.rs:208
 msgid "Use Add or Remove on each tag."
@@ -2450,8 +2631,13 @@ msgstr[1] "Kopierade {n} foton"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
-msgstr "Att klistra in i ett album här lägger till alla {count}. Endast {local} finns på denna dator, så andra program som Filer klistrar in dem; använd Ladda ner för resten."
+msgid ""
+"Pasting into an album here adds all {count}. Only {local} are on this "
+"computer, so other apps such as Files paste those; use Download for the rest."
+msgstr ""
+"Att klistra in i ett album här lägger till alla {count}. Endast {local} "
+"finns på denna dator, så andra program som Filer klistrar in dem; använd "
+"Ladda ner för resten."
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2555,14 +2741,20 @@ msgid "Missing API Permissions"
 msgstr "API-behörigheter saknas"
 
 #: src/library/content_state.rs:372
-msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
-msgstr "Din API-nyckel saknar behörigheter som krävs för biblioteksvyn. Se till att nyckeln har 'asset.read', 'asset.view', 'asset.download' och 'person.read' aktiverade."
+msgid ""
+"Your API key is missing permissions required for the Library view. Please "
+"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
+"'person.read' enabled."
+msgstr ""
+"Din API-nyckel saknar behörigheter som krävs för biblioteksvyn. Se till att "
+"nyckeln har 'asset.read', 'asset.view', 'asset.download' och 'person.read' "
+"aktiverade."
 
 #: src/library/context_menu.rs:152
 msgid "Copy Image"
 msgstr "Kopiera bild"
 
-#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:74
+#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:84
 msgid "Export for Sharing…"
 msgstr "Exportera för delning…"
 
@@ -2849,8 +3041,12 @@ msgid "No Duplicates"
 msgstr "Inga duplikat"
 
 #: src/library/duplicates_view.rs:99
-msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
-msgstr "Immich har inte hittat några dubblettfoton. Immich söker efter dem när dess jobb för duplikatidentifiering körs."
+msgid ""
+"Immich hasn't found any duplicate photos. It looks for them when its "
+"duplicate detection job runs."
+msgstr ""
+"Immich har inte hittat några dubblettfoton. Immich söker efter dem när dess "
+"jobb för duplikatidentifiering körs."
 
 #: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
@@ -2888,7 +3084,8 @@ msgstr[1] "Ta bort {n} foton permanent?"
 
 #: src/library/duplicates_view.rs:357
 msgid "Trash is turned off on this server, so this can't be undone."
-msgstr "Papperskorgen är inaktiverad på denna server, så detta kan inte ångras."
+msgstr ""
+"Papperskorgen är inaktiverad på denna server, så detta kan inte ångras."
 
 #: src/library/duplicates_view.rs:376
 #, rust-format
@@ -3063,7 +3260,8 @@ msgid "Export Options"
 msgstr "Exportalternativ"
 
 #: src/library/export_dialog.rs:94
-msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
+msgid ""
+"GPS location, camera info, and EXIF metadata are stripped automatically."
 msgstr "GPS-plats, kamerainfo och EXIF-metadata tas bort automatiskt."
 
 #: src/library/export_dialog.rs:97
@@ -3475,7 +3673,9 @@ msgstr "Styrka"
 
 #: src/library/lightbox/edit/pages.rs:125
 msgid "Drag over what to hide. Tap a box to move, resize, or change it."
-msgstr "Dra över det som ska döljas. Tryck på en ruta för att flytta, ändra storlek eller ändra den."
+msgstr ""
+"Dra över det som ska döljas. Tryck på en ruta för att flytta, ändra storlek "
+"eller ändra den."
 
 #: src/library/lightbox/edit/pages.rs:135
 msgid "Hide Faces"
@@ -3531,8 +3731,12 @@ msgid "Keep Original Details"
 msgstr "Behåll originaldetaljer"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
-msgstr "En sparad kopia behåller originalets kameradetaljer, datum, plats, bildtext, betyg och album. Om inaktiverad är kopian ett eget nytt foto."
+msgid ""
+"A saved copy keeps the original's camera details, date, place, caption, "
+"rating, and albums. Off, the copy is a new photo of its own."
+msgstr ""
+"En sparad kopia behåller originalets kameradetaljer, datum, plats, bildtext, "
+"betyg och album. Om inaktiverad är kopian ett eget nytt foto."
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -4129,14 +4333,16 @@ msgstr "Platstjänsten returnerade en ogiltig position."
 
 #: src/library/map/locate.rs:63
 #, rust-format
-msgid "Location services are unavailable ({err}). Check that they are turned on."
-msgstr "Platstjänster är inte tillgängliga ({err}). Kontrollera att de är aktiverade."
+msgid ""
+"Location services are unavailable ({err}). Check that they are turned on."
+msgstr ""
+"Platstjänster är inte tillgängliga ({err}). Kontrollera att de är aktiverade."
 
-#: src/library/map/location_dialog.rs:161
+#: src/library/map/location_dialog.rs:165
 msgid "Choose"
 msgstr "Välj"
 
-#: src/library/map/location_dialog.rs:214
+#: src/library/map/location_dialog.rs:218
 msgid "Could Not Set Location"
 msgstr "Kunde inte ange plats"
 
@@ -4163,6 +4369,7 @@ msgid "Set Location"
 msgstr "Ange plats"
 
 #: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/track_geotag/widgets.rs:173
 msgid "Toggle satellite view"
 msgstr "Växla satellitvy"
 
@@ -4182,11 +4389,11 @@ msgstr "Klistra in koordinater"
 msgid "Remove Location"
 msgstr "Ta bort plats"
 
-#: src/library/map/markers.rs:140
+#: src/library/map/markers.rs:142
 msgid "You are here"
 msgstr "Du är här"
 
-#: src/library/map/markers.rs:166
+#: src/library/map/markers.rs:168
 #, rust-format
 msgid "{n} photo in {place}"
 msgid_plural "{n} photos in {place}"
@@ -4317,27 +4524,31 @@ msgstr "Visa"
 msgid "Date Range"
 msgstr "Datumintervall"
 
-#: src/library/map/status.rs:30
+#: src/library/map/status.rs:32
 msgid "Loading Map…"
 msgstr "Läser in karta…"
 
-#: src/library/map/status.rs:33 src/library/offline_ui.rs:268
+#: src/library/map/status.rs:37 src/library/offline_ui.rs:268
 msgid "Unavailable Offline"
 msgstr "Inte tillgängligt offline"
 
-#: src/library/map/status.rs:34
-msgid "Save albums as Available Offline or connect to your server to view map markers."
-msgstr "Gör album tillgängliga offline eller anslut till servern för att visa kartmarkörer."
+#: src/library/map/status.rs:39
+msgid ""
+"Save albums as Available Offline or connect to your server to view map "
+"markers."
+msgstr ""
+"Gör album tillgängliga offline eller anslut till servern för att visa "
+"kartmarkörer."
 
-#: src/library/map/status.rs:38
+#: src/library/map/status.rs:44
 msgid "No Photos With a Location"
 msgstr "Inga foton med en plats"
 
-#: src/library/map/status.rs:39
+#: src/library/map/status.rs:45
 msgid "Photos with GPS data, or a location you set, appear here"
 msgstr "Foton med GPS-data eller en plats du angett visas här"
 
-#: src/library/map/status.rs:43
+#: src/library/map/status.rs:49
 msgid "Could Not Load the Map"
 msgstr "Kunde inte läsa in kartan"
 
@@ -4384,7 +4595,217 @@ msgstr "Ljus"
 msgid "Dark"
 msgstr "Mörk"
 
-#: src/library/map/view.rs:251
+#: src/library/map/track_geotag.rs:157
+msgid "GPS Tracks (.gpx, .geojson, .json)"
+msgstr "GPS-spår (.gpx, .geojson, .json)"
+
+#: src/library/map/track_geotag.rs:162 src/library/utilities/controls.rs:30
+#: src/settings_window/behavior.rs:182
+#: src/settings_window/connectivity/mtls_ui.rs:404
+msgid "All Files"
+msgstr "Alla filer"
+
+#: src/library/map/track_geotag.rs:169
+msgid "Select GPX or GeoJSON Track"
+msgstr "Välj GPX- eller GeoJSON-spår"
+
+#: src/library/map/track_geotag.rs:202
+msgid "Could Not Load Track"
+msgstr "Kunde inte läsa in spåret"
+
+#: src/library/map/track_geotag.rs:211
+#, rust-format
+msgid "{n} point"
+msgid_plural "{n} points"
+msgstr[0] "{n} punkt"
+msgstr[1] "{n} punkter"
+
+#: src/library/map/track_geotag.rs:334
+#, rust-format
+msgid "Matched {matched} of {total} photo"
+msgid_plural "Matched {matched} of {total} photos"
+msgstr[0] "Matchade {matched} av {total} foto"
+msgstr[1] "Matchade {matched} av {total} foton"
+
+#: src/library/map/track_geotag.rs:345
+#, rust-format
+msgid "{n} outside track time"
+msgstr "{n} utanför spårtiden"
+
+#: src/library/map/track_geotag.rs:351
+#, rust-format
+msgid "{n} already geotagged"
+msgstr "{n} redan geotaggade"
+
+#: src/library/map/track_geotag.rs:451
+#, rust-format
+msgid "Geotagged {n} photo from track"
+msgid_plural "Geotagged {n} photos from track"
+msgstr[0] "Geotaggade {n} foto från spår"
+msgstr[1] "Geotaggade {n} foton från spår"
+
+#: src/library/map/track_geotag.rs:471
+msgid "Could Not Geotag All Photos"
+msgstr "Kunde inte geotagga alla foton"
+
+#: src/library/map/track_geotag.rs:473
+#, rust-format
+msgid "Immich rejected a location update: {err}"
+msgstr "Immich avvisade en platsuppdatering: {err}"
+
+#: src/library/map/track_geotag/parser.rs:54
+msgid "Track file exceeds the 50 MB size limit."
+msgstr "Spårfilen överskrider storleksgränsen på 50 MB."
+
+#: src/library/map/track_geotag/parser.rs:57
+msgid "Could not read the track file as UTF-8 text."
+msgstr "Kunde inte läsa spårfilen som UTF-8-text."
+
+#: src/library/map/track_geotag/parser.rs:74
+msgid ""
+"Unsupported track format. Select a GPX (.gpx) or GeoJSON (.geojson / .json) "
+"file."
+msgstr "Spårformatet stöds inte. Välj en GPX- (.gpx) eller GeoJSON-fil (.geojson / .json)."
+
+#: src/library/map/track_geotag/parser.rs:79
+msgid "This track does not contain any GPS points with timestamps."
+msgstr "Det här spåret innehåller inga GPS-punkter med tidsstämplar."
+
+#: src/library/map/track_geotag/parser.rs:87
+msgid "Could not parse the GPX XML document."
+msgstr "Kunde inte tolka GPX XML-dokumentet."
+
+#: src/library/map/track_geotag/parser.rs:90
+msgid "The XML file is not a GPX document."
+msgstr "XML-filen är inte ett GPX-dokument."
+
+#: src/library/map/track_geotag/parser.rs:173
+msgid "Could not parse the GeoJSON file."
+msgstr "Kunde inte tolka GeoJSON-filen."
+
+#: src/library/map/track_geotag/widgets.rs:125
+msgid "Track File"
+msgstr "Spårfil"
+
+#: src/library/map/track_geotag/widgets.rs:126
+msgid "Choose a GPX (.gpx) or GeoJSON (.geojson) track…"
+msgstr "Välj ett GPX- (.gpx) eller GeoJSON-spår (.geojson)…"
+
+#: src/library/map/track_geotag/widgets.rs:210
+msgid "Use photo timestamp as-is (UTC)"
+msgstr "Använd fotots tidsstämpel som den är (UTC)"
+
+#: src/library/map/track_geotag/widgets.rs:216
+msgid "Camera Time Zone"
+msgstr "Kamerans tidszon"
+
+#: src/library/map/track_geotag/widgets.rs:218
+msgid "Re-interpret local camera clock if photos lacked a time zone"
+msgstr "Omtolka kamerans lokala klocka om foton saknade tidszon"
+
+#: src/library/map/track_geotag/widgets.rs:242
+msgid "Clock Offset (Hours)"
+msgstr "Klockförskjutning (timmar)"
+
+#: src/library/map/track_geotag/widgets.rs:243
+msgid "Clock Offset (Minutes)"
+msgstr "Klockförskjutning (minuter)"
+
+#: src/library/map/track_geotag/widgets.rs:244
+msgid "Clock Offset (Seconds)"
+msgstr "Klockförskjutning (sekunder)"
+
+#: src/library/map/track_geotag/widgets.rs:250
+#: src/library/map/track_geotag/widgets.rs:269
+msgid "5 minutes"
+msgstr "5 minuter"
+
+#: src/library/map/track_geotag/widgets.rs:251
+#: src/library/map/track_geotag/widgets.rs:270
+msgid "15 minutes"
+msgstr "15 minuter"
+
+#: src/library/map/track_geotag/widgets.rs:252
+#: src/library/map/track_geotag/widgets.rs:271
+#: src/library/shared_link_dialog.rs:21
+msgid "1 hour"
+msgstr "1 timme"
+
+#: src/library/map/track_geotag/widgets.rs:253
+msgid "6 hours"
+msgstr "6 timmar"
+
+#: src/library/map/track_geotag/widgets.rs:254
+msgid "24 hours"
+msgstr "24 timmar"
+
+#: src/library/map/track_geotag/widgets.rs:258
+msgid "Max Interpolation Gap"
+msgstr "Max. interpoleringsglapp"
+
+#: src/library/map/track_geotag/widgets.rs:259
+msgid "Largest time gap bridged between two track points"
+msgstr "Största tidsglapp som överbryggas mellan två spårpunkter"
+
+#: src/library/map/track_geotag/widgets.rs:267
+msgid "Exact bounds only"
+msgstr "Endast exakta gränser"
+
+#: src/library/map/track_geotag/widgets.rs:268
+msgid "1 minute"
+msgstr "1 minut"
+
+#: src/library/map/track_geotag/widgets.rs:275
+msgid "Track Endpoint Tolerance"
+msgstr "Tolerans vid spårets ändpunkter"
+
+#: src/library/map/track_geotag/widgets.rs:277
+msgid "Snap photos taken slightly before or after the track"
+msgstr "Fäst foton tagna strax före eller efter spåret"
+
+#: src/library/map/track_geotag/widgets.rs:286
+msgid "Skip Already Geotagged Photos"
+msgstr "Hoppa över redan geotaggade foton"
+
+#: src/library/map/track_geotag/widgets.rs:294
+msgid "Preview Matches"
+msgstr "Förhandsgranska träffar"
+
+#: src/library/map/track_geotag/widgets.rs:318
+msgid "Time Zone & Clock Offset"
+msgstr "Tidszon och klockförskjutning"
+
+#: src/library/map/track_geotag/widgets.rs:319
+msgid "Align camera timestamps with the GPS track"
+msgstr "Justera kamerans tidsstämplar efter GPS-spåret"
+
+#: src/library/map/track_geotag/widgets.rs:327
+msgid "Matching Rules"
+msgstr "Matchningsregler"
+
+#: src/library/map/track_geotag/widgets.rs:328
+msgid "Interpolation gap and overwrite options"
+msgstr "Alternativ för interpoleringsglapp och överskrivning"
+
+#: src/library/map/track_geotag/widgets.rs:357
+msgid "Geotag from Track"
+msgstr "Geotagga från spår"
+
+#: src/library/map/track_geotag/widgets.rs:473
+#, rust-format
+msgid "±{s}s"
+msgstr "±{s} s"
+
+#: src/library/map/track_geotag/widgets.rs:477
+#, rust-format
+msgid "endpoint ±{s}s"
+msgstr "ändpunkt ±{s} s"
+
+#: src/library/map/track_geotag/widgets.rs:490
+msgid "Include this photo"
+msgstr "Inkludera detta foto"
+
+#: src/library/map/view.rs:250
 msgid "This Area"
 msgstr "Detta område"
 
@@ -4393,7 +4814,7 @@ msgstr "Detta område"
 msgid "Zoom to Area"
 msgstr "Zooma till område"
 
-#: src/library/map/view/render.rs:274
+#: src/library/map/view/render.rs:273
 msgid "Map Area"
 msgstr "Kartområde"
 
@@ -4412,8 +4833,12 @@ msgstr[0] "{n} fil"
 msgstr[1] "{n} filer"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
-msgstr "Din API-nyckel saknar behörigheter som krävs för att visa miniatyrbilder. Se till att nyckeln har 'asset.view' aktiverat."
+msgid ""
+"Your API key is missing permissions required to view thumbnails. Please "
+"ensure the key has 'asset.view' enabled."
+msgstr ""
+"Din API-nyckel saknar behörigheter som krävs för att visa miniatyrbilder. Se "
+"till att nyckeln har 'asset.view' aktiverat."
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4569,7 +4994,8 @@ msgstr "Tog bort offlinekopia av '{name}'"
 
 #: src/library/offline_ui.rs:227 src/library/offline_ui.rs:296
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
-msgstr "Aktivera ”Cacha filer på disk” i Inställningar för att spara album offline"
+msgstr ""
+"Aktivera ”Cacha filer på disk” i Inställningar för att spara album offline"
 
 #: src/library/offline_ui.rs:233
 msgid "Connect to the server to make this album available offline"
@@ -4598,8 +5024,11 @@ msgid "Offline sync incomplete"
 msgstr "Offlinesynkronisering ofullständig"
 
 #: src/library/offline_ui.rs:270
-msgid "Connect to the Immich server or turn off Offline Mode to view this page."
-msgstr "Anslut till Immich-servern eller stäng av offlineläge för att visa den här sidan."
+msgid ""
+"Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr ""
+"Anslut till Immich-servern eller stäng av offlineläge för att visa den här "
+"sidan."
 
 #: src/library/offline_ui.rs:280 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
@@ -4671,7 +5100,9 @@ msgstr "Kunde inte återkalla åtkomst"
 
 #: src/library/people_share_dialog.rs:271
 msgid "No other users found. Listing users needs the 'user.read' permission."
-msgstr "Inga andra användare hittades. Att lista användare kräver behörigheten 'user.read'."
+msgstr ""
+"Inga andra användare hittades. Att lista användare kräver behörigheten "
+"'user.read'."
 
 #: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
 #: src/library/sharing_view.rs:348
@@ -4713,7 +5144,8 @@ msgstr "Inga personer"
 
 #: src/library/people_view.rs:216
 msgid "People appear here once Immich has recognized faces in your photos."
-msgstr "Personer visas här så snart Immich har identifierat ansikten i dina foton."
+msgstr ""
+"Personer visas här så snart Immich har identifierat ansikten i dina foton."
 
 #: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
@@ -4755,7 +5187,7 @@ msgstr "Byt namn på person"
 msgid "This name is used in search and on the People page."
 msgstr "Detta namn används i sökningen och på sidan Personer."
 
-#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:269
+#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:288
 msgid "Clear selection"
 msgstr "Rensa markering"
 
@@ -4795,8 +5227,12 @@ msgstr "Slå samman"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
-msgstr "Välj de personer som egentligen är {name}. Deras ansikten flyttas till {name} och de tas bort. Detta kan inte ångras."
+msgid ""
+"Pick the people who are really {name}. Their faces move to {name} and "
+"they're removed. This can't be undone."
+msgstr ""
+"Välj de personer som egentligen är {name}. Deras ansikten flyttas till "
+"{name} och de tas bort. Detta kan inte ångras."
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -5263,8 +5699,13 @@ msgid "Server-wide statistics require administrator access."
 msgstr "Serverövergripande statistik kräver administratörsbehörighet."
 
 #: src/library/server_stats_dialog.rs:163
-msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr "Din API-nyckel måste inkludera behörigheterna 'server.about', 'server.versionCheck', 'server.statistics' och 'asset.statistics' för att visa statistik."
+msgid ""
+"Your API key must include the 'server.about', 'server.versionCheck', "
+"'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr ""
+"Din API-nyckel måste inkludera behörigheterna 'server.about', "
+"'server.versionCheck', 'server.statistics' och 'asset.statistics' för att "
+"visa statistik."
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5282,10 +5723,6 @@ msgstr "{used} av {quota}"
 #: src/library/shared_link_dialog.rs:20
 msgid "Never"
 msgstr "Aldrig"
-
-#: src/library/shared_link_dialog.rs:21
-msgid "1 hour"
-msgstr "1 timme"
 
 #: src/library/shared_link_dialog.rs:22
 msgid "1 day"
@@ -5375,8 +5812,12 @@ msgid "Photos in Link"
 msgstr "Foton i länk"
 
 #: src/library/shared_link_photos.rs:77
-msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
-msgstr "Tryck på foton för att ta bort dem. För att lägga till några väljer du dem i ditt bibliotek och väljer Lägg till i delningslänk."
+msgid ""
+"Tap photos to take them out. To add some, select them in your library and "
+"choose Add to Share Link."
+msgstr ""
+"Tryck på foton för att ta bort dem. För att lägga till några väljer du dem i "
+"ditt bibliotek och väljer Lägg till i delningslänk."
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5417,8 +5858,12 @@ msgid "No Links to Add To"
 msgstr "Inga länkar att lägga till i"
 
 #: src/library/shared_link_photos.rs:320
-msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
-msgstr "Albums länkar visar alltid hela albumet. Skapa en länk för några foton med Skapa delningslänk först."
+msgid ""
+"Albums' links always show the whole album. Make a link for some photos with "
+"Create Share Link first."
+msgstr ""
+"Albums länkar visar alltid hela albumet. Skapa en länk för några foton med "
+"Skapa delningslänk först."
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5470,8 +5915,12 @@ msgid "No Shared Links"
 msgstr "Inga delade länkar"
 
 #: src/library/shared_links_view.rs:47
-msgid "Create one from an album's or a photo's right-click menu, or from a selection."
-msgstr "Skapa en från ett albums eller ett fotos högerklicksmeny eller från en markering."
+msgid ""
+"Create one from an album's or a photo's right-click menu, or from a "
+"selection."
+msgstr ""
+"Skapa en från ett albums eller ett fotos högerklicksmeny eller från en "
+"markering."
 
 #: src/library/shared_links_view.rs:112
 msgid "Could Not Load Shared Links"
@@ -5549,8 +5998,12 @@ msgid "Sharing With You"
 msgstr "Delar med dig"
 
 #: src/library/sharing_view.rs:45
-msgid "People who added you as a partner. Switch one on to see their photos in Photos."
-msgstr "Personer som lagt till dig som partner. Aktivera en för att se deras foton i Foton."
+msgid ""
+"People who added you as a partner. Switch one on to see their photos in "
+"Photos."
+msgstr ""
+"Personer som lagt till dig som partner. Aktivera en för att se deras foton i "
+"Foton."
 
 #: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
@@ -5599,7 +6052,9 @@ msgstr "Läser in personer…"
 
 #: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
-msgstr "Inga andra personer hittades. Att lista personer kräver behörigheten 'user.read'."
+msgstr ""
+"Inga andra personer hittades. Att lista personer kräver behörigheten "
+"'user.read'."
 
 #: src/library/sharing_view.rs:379
 msgid "Add Partner"
@@ -5611,8 +6066,12 @@ msgid "Share your library with {name}?"
 msgstr "Dela ditt bibliotek med {name}?"
 
 #: src/library/sharing_view.rs:403
-msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
-msgstr "Personen kommer att kunna se alla dina foton och videor. Du kan sluta dela när som helst."
+msgid ""
+"They'll be able to see all your photos and videos. You can stop sharing at "
+"any time."
+msgstr ""
+"Personen kommer att kunna se alla dina foton och videor. Du kan sluta dela "
+"när som helst."
 
 #: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
@@ -5835,8 +6294,11 @@ msgid "Select a whole day"
 msgstr "Markera en hel dag"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid "The focused photo's day or month; or tap its date heading while selecting"
-msgstr "Det fokuserade fotots dag eller månad; eller klicka på dess datumrubrik vid markering"
+msgid ""
+"The focused photo's day or month; or tap its date heading while selecting"
+msgstr ""
+"Det fokuserade fotots dag eller månad; eller klicka på dess datumrubrik vid "
+"markering"
 
 #: src/library/shortcuts_dialog.rs:106
 msgid "Copy selection"
@@ -5844,7 +6306,9 @@ msgstr "Kopiera markering"
 
 #: src/library/shortcuts_dialog.rs:108
 msgid "Paste into an album to add them; one photo copies as a picture"
-msgstr "Klistra in i ett album för att lägga till dem; ett enskilt foto kopieras som en bild"
+msgstr ""
+"Klistra in i ett album för att lägga till dem; ett enskilt foto kopieras som "
+"en bild"
 
 #: src/library/shortcuts_dialog.rs:110
 msgid "Exit selection mode"
@@ -5924,7 +6388,9 @@ msgstr "Markera all igenkänd text"
 
 #: src/library/shortcuts_dialog.rs:153
 msgid "Drag across text to select it; Ctrl-click adds or removes a box"
-msgstr "Dra över text för att markera den; Ctrl-klick lägger till eller tar bort en ruta"
+msgstr ""
+"Dra över text för att markera den; Ctrl-klick lägger till eller tar bort en "
+"ruta"
 
 #: src/library/shortcuts_dialog.rs:156
 msgid "Copy recognized text"
@@ -5968,7 +6434,8 @@ msgstr "Gransknings- / gallringsläge"
 
 #: src/library/shortcuts_dialog.rs:182
 msgid "Auto-advances on Favorite (F), Reject to trash (X), or 1–5 star rating"
-msgstr "Går automatiskt vidare vid Favorit (F), Papperskorg (X) eller 1–5 stjärnor"
+msgstr ""
+"Går automatiskt vidare vid Favorit (F), Papperskorg (X) eller 1–5 stjärnor"
 
 #: src/library/shortcuts_dialog.rs:185
 msgid "Compare side by side"
@@ -5976,7 +6443,8 @@ msgstr "Jämför sida vid sida"
 
 #: src/library/shortcuts_dialog.rs:187
 msgid "Left/Right switch candidate, S swaps, +/- zoom in sync, 1/2 favorite"
-msgstr "Vänster/Höger byter kandidat, S växlar sida, +/- synkad zoom, 1/2 favorit"
+msgstr ""
+"Vänster/Höger byter kandidat, S växlar sida, +/- synkad zoom, 1/2 favorit"
 
 #: src/library/shortcuts_dialog.rs:193
 msgid "Pause or resume"
@@ -6102,12 +6570,12 @@ msgstr "360°-foton"
 msgid "Video"
 msgstr "Video"
 
-#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:100
+#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:107
 #: src/settings_window/status.rs:48
 msgid "Connection"
 msgstr "Anslutning"
 
-#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:39
+#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:44
 #: src/settings_window/status.rs:50
 msgid "Server"
 msgstr "Server"
@@ -6347,8 +6815,11 @@ msgid "Search is unavailable while offline."
 msgstr "Sökning är inte tillgänglig offline."
 
 #: src/library/source_loading.rs:259
-msgid "Not available offline. Open while online or make album available offline."
-msgstr "Inte tillgängligt offline. Öppna när du är online eller gör albumet tillgängligt offline."
+msgid ""
+"Not available offline. Open while online or make album available offline."
+msgstr ""
+"Inte tillgängligt offline. Öppna när du är online eller gör albumet "
+"tillgängligt offline."
 
 #: src/library/source_loading/pages.rs:95
 #, rust-format
@@ -6443,7 +6914,8 @@ msgstr "Uppladdning köad"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
+msgid_plural ""
+"{n} files queued for upload. Progress is visible in the queue inspector."
 msgstr[0] "{n} fil har köats för uppladdning. Förloppet syns i kögranskaren."
 msgstr[1] "{n} filer har köats för uppladdning. Förloppet syns i kögranskaren."
 
@@ -6483,7 +6955,8 @@ msgstr "Ta bort markerade från uppladdning"
 
 #: src/library/staging_view/layout.rs:104
 msgid "Server offline — uploads will queue until reconnected"
-msgstr "Servern är offline — uppladdningar köas tills anslutningen återupprättas"
+msgstr ""
+"Servern är offline — uppladdningar köas tills anslutningen återupprättas"
 
 #: src/library/staging_view/layout.rs:157
 msgid "No Files Staged"
@@ -6550,17 +7023,32 @@ msgstr[1] "Ladda upp {n} filer"
 
 #: src/library/staging_view/model_helpers.rs:177
 #, rust-format
-msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgstr[0] "{n} fil köad för uppladdning till ”{album}”. Förloppet visas i kögranskaren."
-msgstr[1] "{n} filer köade för uppladdning till ”{album}”. Förloppet visas i kögranskaren."
+msgid ""
+"{n} file queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgstr[0] ""
+"{n} fil köad för uppladdning till ”{album}”. Förloppet visas i kögranskaren."
+msgstr[1] ""
+"{n} filer köade för uppladdning till ”{album}”. Förloppet visas i "
+"kögranskaren."
 
 #: src/library/staging_view/model_helpers.rs:185
 #, rust-format
-msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
-msgstr[0] "{n} fil köad för uppladdning till ditt bibliotek. Förloppet visas i kögranskaren."
-msgstr[1] "{n} filer köade för uppladdning till ditt bibliotek. Förloppet visas i kögranskaren."
+msgid ""
+"{n} file queued for upload to your library. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to your library. Progress is visible in the "
+"queue inspector."
+msgstr[0] ""
+"{n} fil köad för uppladdning till ditt bibliotek. Förloppet visas i "
+"kögranskaren."
+msgstr[1] ""
+"{n} filer köade för uppladdning till ditt bibliotek. Förloppet visas i "
+"kögranskaren."
 
 #: src/library/staging_view/model_helpers.rs:195
 #, rust-format
@@ -6644,7 +7132,8 @@ msgid "No Tags"
 msgstr "Inga taggar"
 
 #: src/library/tags_view.rs:122
-msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgid ""
+"Create a tag with New Tag, or tag photos from the lightbox details pane."
 msgstr "Skapa en tagg med Ny tagg eller tagga foton från visarens detaljpanel."
 
 #: src/library/tags_view.rs:125
@@ -6827,8 +7316,12 @@ msgid "No cached photos for this month"
 msgstr "Inga cachade foton för den här månaden"
 
 #: src/library/trash_view.rs:36
-msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
-msgstr "Immich tar bort objekt i papperskorgen permanent efter sin lagringstid (30 dagar som standard)."
+msgid ""
+"Immich permanently deletes trashed items after its retention period (30 days "
+"by default)."
+msgstr ""
+"Immich tar bort objekt i papperskorgen permanent efter sin lagringstid (30 "
+"dagar som standard)."
 
 #: src/library/trash_view.rs:67
 msgid "Restore All"
@@ -6867,7 +7360,8 @@ msgid "Empty the trash?"
 msgstr "Tömma papperskorgen?"
 
 #: src/library/trash_view.rs:238
-msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
+msgid ""
+"Everything in the Immich trash is deleted permanently. This can't be undone."
 msgstr "Allt i Immichs papperskorg tas bort permanent. Detta kan inte ångras."
 
 #: src/library/trash_view.rs:244
@@ -6921,14 +7415,22 @@ msgstr "Markera foton, välj sedan Ändra datum"
 msgid "Select photos, then Add Location"
 msgstr "Markera foton, välj sedan Lägg till plats"
 
-#: src/library/utilities.rs:189
+#: src/library/utilities.rs:184
+msgid "Import Track"
+msgstr "Importera spår"
+
+#: src/library/utilities.rs:188
+msgid "Geotag photos from a GPX or GeoJSON track"
+msgstr "Geotagga foton från ett GPX- eller GeoJSON-spår"
+
+#: src/library/utilities.rs:210
+msgid "No photos to geotag"
+msgstr "Inga foton att geotagga"
+
+#: src/library/utilities.rs:230
 #, rust-format
 msgid "{size} in all"
 msgstr "{size} totalt"
-
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
-msgid "All Files"
-msgstr "Alla filer"
 
 #: src/library/utilities/controls.rs:32
 msgid "Kind of file"
@@ -7153,47 +7655,51 @@ msgstr "Synkronisera"
 msgid "Link"
 msgstr "Länka"
 
-#: src/library/window_layout/bulk_bar.rs:71
+#: src/library/window_layout/bulk_bar.rs:81
 msgid "Edit Tags…"
 msgstr "Redigera taggar…"
 
-#: src/library/window_layout/bulk_bar.rs:72
+#: src/library/window_layout/bulk_bar.rs:82
 msgid "Set Rating…"
 msgstr "Ange betyg…"
 
-#: src/library/window_layout/bulk_bar.rs:73
+#: src/library/window_layout/bulk_bar.rs:83
 msgid "Link as Live Photo"
 msgstr "Länka som Live Photo"
 
-#: src/library/window_layout/bulk_bar.rs:83
+#: src/library/window_layout/bulk_bar.rs:85
+msgid "Geotag from Track…"
+msgstr "Geotagga från spår…"
+
+#: src/library/window_layout/bulk_bar.rs:94
 msgid "Add to album"
 msgstr "Lägg till i album"
 
-#: src/library/window_layout/bulk_bar.rs:84
+#: src/library/window_layout/bulk_bar.rs:95
 msgid "Stack selected"
 msgstr "Stapla markerade"
 
-#: src/library/window_layout/bulk_bar.rs:86
+#: src/library/window_layout/bulk_bar.rs:97
 msgid "Remove from album"
 msgstr "Ta bort från album"
 
-#: src/library/window_layout/bulk_bar.rs:239
+#: src/library/window_layout/bulk_bar.rs:258
 msgid "Set location for selected"
 msgstr "Ange plats för markerade"
 
-#: src/library/window_layout/bulk_bar.rs:243
+#: src/library/window_layout/bulk_bar.rs:262
 msgid "Change date for selected"
 msgstr "Ändra datum för markerade"
 
-#: src/library/window_layout/bulk_bar.rs:260
+#: src/library/window_layout/bulk_bar.rs:279
 msgid "Delete selected"
 msgstr "Ta bort markerade"
 
-#: src/library/window_layout/bulk_bar.rs:265
+#: src/library/window_layout/bulk_bar.rs:284
 msgid "Download selected"
 msgstr "Ladda ner markerade"
 
-#: src/library/window_layout/bulk_bar.rs:274
+#: src/library/window_layout/bulk_bar.rs:293
 msgid "Share selected"
 msgstr "Dela markerade"
 
@@ -7417,8 +7923,12 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick: Anslutningen bröts"
 
 #: src/notifications.rs:57
-msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
-msgstr "Kunde inte nå Immich-servern. Uppladdningar återupptas automatiskt när anslutningen återställs."
+msgid ""
+"Could not reach the Immich server. Uploads will resume automatically when "
+"connectivity is restored."
+msgstr ""
+"Kunde inte nå Immich-servern. Uppladdningar återupptas automatiskt när "
+"anslutningen återställs."
 
 #: src/queue_manager.rs:268
 #, rust-format
@@ -7456,8 +7966,11 @@ msgid "Upload failed for {path}"
 msgstr "Uppladdning misslyckades för {path}"
 
 #: src/queue_manager/progress.rs:274
-msgid "Review the latest server and permission settings, then retry the failed item."
-msgstr "Granska de senaste server- och behörighetsinställningarna och försök sedan igen med det misslyckade objektet."
+msgid ""
+"Review the latest server and permission settings, then retry the failed item."
+msgstr ""
+"Granska de senaste server- och behörighetsinställningarna och försök sedan "
+"igen med det misslyckade objektet."
 
 #: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
@@ -7481,16 +7994,23 @@ msgid "Detailed Logs"
 msgstr "Detaljerade loggar"
 
 #: src/settings_window/actions_ui.rs:23
-msgid "Record more while you reproduce a problem, then export. The log grows faster."
-msgstr "Spela in mer medan du återskapar ett problem och exportera sedan. Loggen växer snabbare."
+msgid ""
+"Record more while you reproduce a problem, then export. The log grows faster."
+msgstr ""
+"Spela in mer medan du återskapar ett problem och exportera sedan. Loggen "
+"växer snabbare."
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
 msgstr "Exportera diagnostik"
 
 #: src/settings_window/actions_ui.rs:34
-msgid "For bug reports: settings, status, and the end of the log, with private details removed."
-msgstr "För felrapporter: inställningar, status och slutet av loggen, med privata uppgifter borttagna."
+msgid ""
+"For bug reports: settings, status, and the end of the log, with private "
+"details removed."
+msgstr ""
+"För felrapporter: inställningar, status och slutet av loggen, med privata "
+"uppgifter borttagna."
 
 #: src/settings_window/appearance.rs:22
 msgid "Style"
@@ -7504,53 +8024,61 @@ msgstr "Ljust tema"
 msgid "Dark Theme"
 msgstr "Mörkt tema"
 
-#: src/settings_window/apply.rs:183
+#: src/settings_window/apply.rs:192
 msgid "Secrets Stored in Files"
 msgstr "Hemligheter lagrade i filer"
 
-#: src/settings_window/apply.rs:187
+#: src/settings_window/apply.rs:194
 msgid "API Key Stored in a File"
 msgstr "API-nyckel lagrad i en fil"
 
-#: src/settings_window/apply.rs:191
+#: src/settings_window/apply.rs:196
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "Anpassade proxyrubriker lagrade i en fil"
 
-#: src/settings_window/apply.rs:199
+#: src/settings_window/apply.rs:198
+msgid "Certificate Password Stored in a File"
+msgstr "Certifikatlösenord sparat i en fil"
+
+#: src/settings_window/apply.rs:206
 msgid "Settings Saved"
 msgstr "Inställningar sparade"
 
-#: src/settings_window/apply.rs:200
+#: src/settings_window/apply.rs:207
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick sparade de uppdaterade inställningarna."
 
-#: src/settings_window/apply.rs:236
+#: src/settings_window/apply.rs:243
 msgid "Startup Permission Needed"
 msgstr "Startbehörighet krävs"
 
-#: src/settings_window/apply.rs:237
+#: src/settings_window/apply.rs:244
 msgid "Mimick was not allowed to start automatically at login."
 msgstr "Mimick tilläts inte att starta automatiskt vid inloggning."
 
-#: src/settings_window/apply.rs:239
+#: src/settings_window/apply.rs:246
 msgid "Could Not Update Startup Setting"
 msgstr "Kunde inte uppdatera startinställning"
 
-#: src/settings_window/apply.rs:274
+#: src/settings_window/apply.rs:281
 msgid "Could Not Save Settings"
 msgstr "Kunde inte spara inställningar"
 
-#: src/settings_window/apply.rs:275
+#: src/settings_window/apply.rs:282
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick kunde inte skriva den uppdaterade konfigurationen till disk."
 
-#: src/settings_window/apply.rs:307
+#: src/settings_window/apply.rs:316
 msgid "Could Not Save API Key"
 msgstr "Kunde inte spara API-nyckel"
 
-#: src/settings_window/apply.rs:326
+#: src/settings_window/apply.rs:335
 msgid "Could Not Save Custom Headers"
 msgstr "Kunde inte spara anpassade rubriker"
+
+#: src/settings_window/apply.rs:355
+msgid "Could Not Save Client Certificate"
+msgstr "Kunde inte spara klientcertifikat"
 
 #: src/settings_window/behavior.rs:53
 msgid "Uploads"
@@ -7651,93 +8179,198 @@ msgstr "När Mimick startar, kontrollera"
 msgid "Folders can choose their own in Folder Rules."
 msgstr "Mappar kan välja sina egna i Mappregler."
 
-#: src/settings_window/connectivity.rs:75
+#: src/settings_window/connectivity.rs:82
 msgid "Internal URL (LAN)"
 msgstr "Intern URL (LAN)"
 
-#: src/settings_window/connectivity.rs:77
+#: src/settings_window/connectivity.rs:84
 msgid "External URL (WAN)"
 msgstr "Extern URL (WAN)"
 
-#: src/settings_window/connectivity.rs:101
+#: src/settings_window/connectivity.rs:108
 msgid "Not tested yet"
 msgstr "Inte testad än"
 
-#: src/settings_window/connectivity.rs:104
+#: src/settings_window/connectivity.rs:111
 msgid "Test Connection"
 msgstr "Testa anslutning"
 
-#: src/settings_window/connectivity.rs:107
+#: src/settings_window/connectivity.rs:114
 msgid "Save and Connect"
 msgstr "Spara och anslut"
 
-#: src/settings_window/connectivity.rs:111 setup/dev.nicx.mimick.desktop:16
+#: src/settings_window/connectivity.rs:118 setup/dev.nicx.mimick.desktop:16
 msgid "Open Library"
 msgstr "Öppna bibliotek"
 
-#: src/settings_window/connectivity.rs:139
+#: src/settings_window/connectivity.rs:146
 msgid "API Key"
 msgstr "API-nyckel"
 
-#: src/settings_window/connectivity.rs:158
+#: src/settings_window/connectivity.rs:165
 msgid "Custom Proxy Headers"
 msgstr "Anpassade proxyrubriker"
 
-#: src/settings_window/connectivity.rs:174
+#: src/settings_window/connectivity.rs:181
 msgid "Optional HTTP headers for reverse proxies (e.g. Cloudflare Access)"
 msgstr "Valfria HTTP-rubriker för omvända proxyer (t.ex. Cloudflare Access)"
 
-#: src/settings_window/connectivity.rs:177
+#: src/settings_window/connectivity.rs:184
 msgid "1 header configured"
 msgstr "1 rubrik konfigurerad"
 
-#: src/settings_window/connectivity.rs:179
+#: src/settings_window/connectivity.rs:186
 msgid "headers configured"
 msgstr "rubriker konfigurerade"
 
-#: src/settings_window/connectivity.rs:229
+#: src/settings_window/connectivity.rs:236
 msgid "Remove header"
 msgstr "Ta bort rubrik"
 
-#: src/settings_window/connectivity.rs:256
+#: src/settings_window/connectivity.rs:263
 msgid "Add Header…"
 msgstr "Lägg till rubrik…"
 
-#: src/settings_window/connectivity.rs:279
+#: src/settings_window/connectivity.rs:286
 msgid "Paste from clipboard"
 msgstr "Klistra in från urklipp"
 
-#: src/settings_window/connectivity.rs:353
+#: src/settings_window/connectivity.rs:360
 msgid "Header Name"
 msgstr "Rubriknamn"
 
-#: src/settings_window/connectivity.rs:364
+#: src/settings_window/connectivity.rs:371
 msgid "Secret / Value"
 msgstr "Hemlighet / Värde"
 
-#: src/settings_window/connectivity.rs:381
+#: src/settings_window/connectivity.rs:388
 msgid "Scope"
 msgstr "Omfång"
 
-#: src/settings_window/connectivity.rs:406
+#: src/settings_window/connectivity.rs:413
 msgid "Add Custom Header"
 msgstr "Lägg till anpassad rubrik"
 
-#: src/settings_window/connectivity.rs:500
+#: src/settings_window/connectivity.rs:507
 msgid "LAN URL"
 msgstr "LAN-URL"
 
-#: src/settings_window/connectivity.rs:501
+#: src/settings_window/connectivity.rs:508
 msgid "WAN URL"
 msgstr "WAN-URL"
 
-#: src/settings_window/form.rs:134
+#: src/settings_window/connectivity/mtls_ui.rs:51
+msgid "Client Certificate & TLS (mTLS)"
+msgstr "Klientcertifikat och TLS (mTLS)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:58
+msgid "Client Certificate"
+msgstr "Klientcertifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:59
+msgid "Private Key (PEM)"
+msgstr "Privat nyckel (PEM)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:60
+msgid "Custom CA Certificate"
+msgstr "Anpassat CA-certifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:103
+msgid "Enable Custom TLS / Client Certificate"
+msgstr "Aktivera anpassad TLS / klientcertifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:109
+msgid "Certificate Password"
+msgstr "Certifikatlösenord"
+
+#: src/settings_window/connectivity/mtls_ui.rs:113
+msgid "Allow Self-Signed Server Certificates"
+msgstr "Tillåt självsignerade servercertifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:115
+msgid "Skip certificate chain verification on the selected route"
+msgstr "Hoppa över verifiering av certifikatkedjan på den valda rutten"
+
+#: src/settings_window/connectivity/mtls_ui.rs:134
+msgid "Route Scope"
+msgstr "Ruttomfång"
+
+#: src/settings_window/connectivity/mtls_ui.rs:147
+msgid "Certificate Format"
+msgstr "Certifikatformat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:164
+msgid "Remove file"
+msgstr "Ta bort fil"
+
+#: src/settings_window/connectivity/mtls_ui.rs:193
+#: src/settings_window/connectivity/mtls_ui.rs:206
+msgid "None (optional)"
+msgstr "Ingen (valfritt)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:198
+msgid "Optional if private key is included in the certificate PEM file"
+msgstr "Valfritt om den privata nyckeln ingår i certifikatets PEM-fil"
+
+#: src/settings_window/connectivity/mtls_ui.rs:213
+msgid "Optional PKCS#12 / PEM client certificate or custom CA for WAN/LAN"
+msgstr "Valfritt PKCS#12-/PEM-klientcertifikat eller anpassad CA för WAN/LAN"
+
+#: src/settings_window/connectivity/mtls_ui.rs:218
+#, rust-format
+msgid "{cert} ({scope})"
+msgstr "{cert} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:223
+#, rust-format
+msgid "CA: {ca} ({scope})"
+msgstr "CA: {ca} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:228
+#, rust-format
+msgid "Self-signed allowed ({scope})"
+msgstr "Självsignerat tillåtet ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:296
+msgid "Select Client Certificate"
+msgstr "Välj klientcertifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:326
+msgid "Select Private Key (PEM)"
+msgstr "Välj privat nyckel (PEM)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:359
+msgid "Select Custom CA Certificate"
+msgstr "Välj anpassat CA-certifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:374
+msgid "Invalid CA Certificate"
+msgstr "Ogiltigt CA-certifikat"
+
+#: src/settings_window/connectivity/mtls_ui.rs:438
+msgid "Could Not Read File"
+msgstr "Kunde inte läsa filen"
+
+#: src/settings_window/connectivity/mtls_ui.rs:448
+msgid "Certificate file exceeds the 2 MB size limit."
+msgstr "Certifikatfilen överskrider storleksgränsen på 2 MB."
+
+#: src/settings_window/connectivity/mtls_ui.rs:452
+msgid "The selected certificate file is empty."
+msgstr "Den valda certifikatfilen är tom."
+
+#: src/settings_window/form.rs:140
 msgid "Invalid Internal URL"
 msgstr "Ogiltig intern URL"
 
-#: src/settings_window/form.rs:139
+#: src/settings_window/form.rs:145
 msgid "Invalid External URL"
 msgstr "Ogiltig extern URL"
+
+#: src/settings_window/form.rs:151
+#: src/settings_window/wiring/connectivity_wiring.rs:89
+msgid "Invalid Client Certificate / TLS"
+msgstr "Ogiltigt klientcertifikat / TLS"
 
 #: src/settings_window/library.rs:71
 msgid "Open Map Places in a Full Grid"
@@ -7785,7 +8418,9 @@ msgstr "Anpassa miniatyrbilder till rutor"
 
 #: src/settings_window/library.rs:116
 msgid "Preview and Full Size thumbnails use far less memory."
-msgstr "Miniatyrbilder i förhandsvisnings- och full storlek använder betydligt mindre minne."
+msgstr ""
+"Miniatyrbilder i förhandsvisnings- och full storlek använder betydligt "
+"mindre minne."
 
 #: src/settings_window/library.rs:132
 msgid "Date Headings"
@@ -7828,8 +8463,12 @@ msgid "Full RAW Decoding"
 msgstr "Fullständig RAW-avkodning"
 
 #: src/settings_window/library.rs:177
-msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
-msgstr "Använder sensordata, inte den inbäddade förhandsvisningen, med varje färg kameran spelade in. Långsammare och använder mer minne."
+msgid ""
+"Uses the sensor data, not the embedded preview, with every colour the camera "
+"recorded. Slower, and uses more memory."
+msgstr ""
+"Använder sensordata, inte den inbäddade förhandsvisningen, med varje färg "
+"kameran spelade in. Långsammare och använder mer minne."
 
 #: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
@@ -7844,8 +8483,12 @@ msgid "Cache Files on Disk"
 msgstr "Cacha filer på disk"
 
 #: src/settings_window/library.rs:207
-msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
-msgstr "Sparar miniatyrer, förhandsvisningar och lokal metadata. Stäng av för att ladda direkt från servern."
+msgid ""
+"Save thumbnails, previews, and local metadata. Turn off to load directly "
+"from the server."
+msgstr ""
+"Sparar miniatyrer, förhandsvisningar och lokal metadata. Stäng av för att "
+"ladda direkt från servern."
 
 #: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
@@ -7913,13 +8556,15 @@ msgstr "Bibliotek (inget album)"
 #: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key "
+"was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Inställningarna sparades, men systemets nyckelring är inte tillgänglig, så API-nyckeln sparades i {path}.\n"
+"Inställningarna sparades, men systemets nyckelring är inte tillgänglig, så "
+"API-nyckeln sparades i {path}.\n"
 "\n"
 "Filen kan endast läsas av ditt användarkonto men är inte krypterad.\n"
 "\n"
@@ -7928,41 +8573,59 @@ msgstr ""
 #: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy "
+"headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Inställningarna sparades, men systemets nyckelring är inte tillgänglig, så anpassade proxyrubriker sparades i {path}.\n"
+"Inställningarna sparades, men systemets nyckelring är inte tillgänglig, så "
+"anpassade proxyrubriker sparades i {path}.\n"
 "\n"
 "Filen kan endast läsas av ditt användarkonto men är inte krypterad.\n"
 "\n"
 "Se: {url}"
 
-#: src/settings_window/mod.rs:152
+#: src/settings_window/mod.rs:153
+#, rust-format
+msgid ""
+"Settings were saved, but the system keyring is unavailable, so the client "
+"certificate password was stored in {path}.\n"
+"\n"
+"The file is readable only by your user account but is not encrypted.\n"
+"\n"
+"See: {url}"
+msgstr ""
+"Inställningarna sparades, men systemets nyckelring är inte tillgänglig, så lösenordet för klientcertifikatet sparades i {path}.\n"
+"\n"
+"Filen kan endast läsas av ditt användarkonto men är inte krypterad.\n"
+"\n"
+"Se: {url}"
+
+#: src/settings_window/mod.rs:167
 msgid "No successful sync yet"
 msgstr "Ingen lyckad synkronisering än"
 
-#: src/settings_window/mod.rs:162
+#: src/settings_window/mod.rs:177
 msgid "Less than a minute ago"
 msgstr "För mindre än en minut sedan"
 
-#: src/settings_window/mod.rs:168
+#: src/settings_window/mod.rs:183
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "För {n} minut sedan"
 msgstr[1] "För {n} minuter sedan"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:187
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "För {n} timme sedan"
 msgstr[1] "För {n} timmar sedan"
 
-#: src/settings_window/mod.rs:175
+#: src/settings_window/mod.rs:190
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -8303,16 +8966,21 @@ msgid "2. Add an API key"
 msgstr "2. Lägg till en API-nyckel"
 
 #: src/settings_window/wiring.rs:168
-msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
-msgstr "I Immich: Kontoinställningar → API-nycklar. Guiden listar behörigheterna."
+msgid ""
+"In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgstr ""
+"I Immich: Kontoinställningar → API-nycklar. Guiden listar behörigheterna."
 
 #: src/settings_window/wiring.rs:171
 msgid "3. Save and Connect"
 msgstr "3. Spara och anslut"
 
 #: src/settings_window/wiring.rs:173
-msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
-msgstr "Ditt bibliotek öppnas härnäst. Om du även vill säkerhetskopiera en mapp lägger du till den under Bevakade mappar."
+msgid ""
+"Your library opens next. To back up a folder too, add it under Watch Folders."
+msgstr ""
+"Ditt bibliotek öppnas härnäst. Om du även vill säkerhetskopiera en mapp "
+"lägger du till den under Bevakade mappar."
 
 #: src/settings_window/wiring.rs:193
 msgid "Guide"
@@ -8336,15 +9004,15 @@ msgstr "{name} kan inte nås"
 msgid "Couldn't reach Immich at either address"
 msgstr "Kunde inte nå Immich på någon av adresserna"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:78
+#: src/settings_window/wiring/connectivity_wiring.rs:99
 msgid "Testing…"
 msgstr "Testar…"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:175
+#: src/settings_window/wiring/connectivity_wiring.rs:209
 msgid "Invalid Selection"
 msgstr "Ogiltig markering"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:176
+#: src/settings_window/wiring/connectivity_wiring.rs:210
 msgid "At least one URL (Internal or External) must be enabled."
 msgstr "Minst en URL (intern eller extern) måste vara aktiverad."
 
@@ -8401,8 +9069,12 @@ msgid "Clear Offline Albums?"
 msgstr "Rensa offlinealbum?"
 
 #: src/settings_window/wiring/library_wiring.rs:88
-msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
-msgstr "Tar bort alla lokalt sparade offlinekopior av album från cachelagringen. Dina foton i Immich påverkas inte."
+msgid ""
+"Removes all locally saved offline album copies from cache storage. Your "
+"photos on Immich are not affected."
+msgstr ""
+"Tar bort alla lokalt sparade offlinekopior av album från cachelagringen. "
+"Dina foton i Immich påverkas inte."
 
 #: src/settings_window/wiring/library_wiring.rs:108
 msgid "Could Not Clear Offline Albums"
@@ -8475,10 +9147,12 @@ msgstr "Mimick"
 
 #: setup/dev.nicx.mimick.desktop:3
 msgid "Unofficial Immich desktop client and auto-sync agent"
-msgstr "Inofficiell Immich-skrivbordsklient och automatisk synkroniseringsagent"
+msgstr ""
+"Inofficiell Immich-skrivbordsklient och automatisk synkroniseringsagent"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgid ""
+"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
 msgstr "Foto;Foton;Bild;Bilder;Video;Videor;Synk;Synkronisering;Säkerhetskopia;Backup;Uppladdning;Immich;Galleri;Självvärd;"
 
 #: setup/dev.nicx.mimick.desktop:24
@@ -8490,32 +9164,62 @@ msgid "Back up and browse your photos"
 msgstr "Säkerhetskopiera och bläddra bland dina foton"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
-msgstr "Mimick är en infödd Linux-skrivbordsklient för självhostade Immich-servrar. Den övervakar dina mappar i bakgrunden och synkroniserar automatiskt foton och videor till din server."
+msgid ""
+"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
+"monitors your folders in the background and automatically syncs photos and "
+"videos to your server."
+msgstr ""
+"Mimick är en infödd Linux-skrivbordsklient för självhostade Immich-servrar. "
+"Den övervakar dina mappar i bakgrunden och synkroniserar automatiskt foton "
+"och videor till din server."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
-msgstr "Synkroniseringsmetoder per mapp: endast uppladdning, endast nedladdning eller full tvåvägssynkronisering med valfri spegling av borttagningar."
+msgid ""
+"Per-folder sync methods: upload only, download only, or full bidirectional "
+"sync with optional deletion mirroring."
+msgstr ""
+"Synkroniseringsmetoder per mapp: endast uppladdning, endast nedladdning "
+"eller full tvåvägssynkronisering med valfri spegling av borttagningar."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
-msgstr "Inbyggd biblioteksvy för att bläddra i din tidslinje, hantera album och söka med smart sökning, OCR och metadatafilter."
+msgid ""
+"Built-in Library View for browsing your timeline, managing albums, and "
+"searching with Smart Search, OCR, and metadata filters."
+msgstr ""
+"Inbyggd biblioteksvy för att bläddra i din tidslinje, hantera album och söka "
+"med smart sökning, OCR och metadatafilter."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
-msgstr "SHA-1-deduplicering, parallella uppladdningsarbetare och kö för frånkopplade återförsök för pålitliga överföringar."
+msgid ""
+"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
+"reliable transfers."
+msgstr ""
+"SHA-1-deduplicering, parallella uppladdningsarbetare och kö för frånkopplade "
+"återförsök för pålitliga överföringar."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
-msgstr "Omgivningsmedveten: pausar automatiskt vid batteridrift eller taxerade anslutningar. Konfigurerbara tysta timmar och mappspecifika regler."
+msgid ""
+"Environment-aware: automatically pauses on battery or metered connections. "
+"Configurable quiet hours and per-folder rules."
+msgstr ""
+"Omgivningsmedveten: pausar automatiskt vid batteridrift eller taxerade "
+"anslutningar. Konfigurerbara tysta timmar och mappspecifika regler."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
-msgstr "Byggd i Rust med GTK4 och Libadwaita. Integrering med systemfältet och stöd för Flatpak-sandlåda."
+msgid ""
+"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
+"sandbox support."
+msgstr ""
+"Byggd i Rust med GTK4 och Libadwaita. Integrering med systemfältet och stöd "
+"för Flatpak-sandlåda."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
-msgstr "Mimick är en klient utvecklad av gemenskapen och är inte ansluten till eller godkänd av Immich-projektet."
+msgid ""
+"Mimick is a community-developed client and is not affiliated with or "
+"endorsed by the Immich project."
+msgstr ""
+"Mimick är en klient utvecklad av gemenskapen och är inte ansluten till eller "
+"godkänd av Immich-projektet."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8667,9 +9371,6 @@ msgstr "Statussida med översikt över synkroniseringshälsa"
 #~ msgid "Could not determine current user ID."
 #~ msgstr "Kunde inte hämta aktuellt användar-ID."
 
-#~ msgid "Import Paths"
-#~ msgstr "Importsökvägar"
-
 #~ msgid "One path per line."
 #~ msgstr "En sökväg per rad."
 
@@ -8748,9 +9449,6 @@ msgstr "Statussida med översikt över synkroniseringshälsa"
 #~ msgid "New user"
 #~ msgstr "Ny användare"
 
-#~ msgid "No matching users."
-#~ msgstr "Inga matchande användare."
-
 #~ msgid "Deleted"
 #~ msgstr "Borttagen"
 
@@ -8766,7 +9464,9 @@ msgstr "Statussida med översikt över synkroniseringshälsa"
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "Tar bort användaren och dennes media permanent."
 
-#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
+#~ msgid ""
+#~ "This schedules the user for deletion. You can restore them before cleanup "
+#~ "runs."
 #~ msgstr "Schemalägger borttagning. Kan återställas före rensning."
 
 #~ msgid "Could Not Delete User"

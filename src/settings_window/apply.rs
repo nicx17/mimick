@@ -15,7 +15,8 @@ use super::form::{
     ConnectionValues, SettingsForm, SettingsValues, apply_to_config, validate_connection,
 };
 use super::{
-    FolderRowData, api_key_file_notice, custom_headers_file_notice, show_alert, watch_path_entry,
+    FolderRowData, api_key_file_notice, custom_headers_file_notice, mtls_passphrase_file_notice,
+    show_alert, watch_path_entry,
 };
 
 /// Non-widget state shared by the save path and the watch-folder rows.
@@ -79,6 +80,7 @@ struct ApplyRequest {
 struct SaveNotices {
     key_file: Option<String>,
     headers_file: Option<String>,
+    mtls_file: Option<String>,
 }
 
 /// `apply(include_connectivity, show_success_ack)`. Connection fields are only saved from
@@ -177,20 +179,25 @@ fn show_save_result(
     first_setup: bool,
     notices: SaveNotices,
 ) {
-    if let (Some(api_msg), Some(hdr_msg)) = (&notices.key_file, &notices.headers_file) {
-        show_alert(
-            &form.window,
-            &gettext("Secrets Stored in Files"),
-            &format!("{api_msg}\n\n{hdr_msg}"),
-        );
-    } else if let Some(notice) = notices.key_file {
-        show_alert(&form.window, &gettext("API Key Stored in a File"), &notice);
-    } else if let Some(notice) = notices.headers_file {
-        show_alert(
-            &form.window,
-            &gettext("Custom Proxy Headers Stored in a File"),
-            &notice,
-        );
+    let fallback_msgs: Vec<&str> = [
+        notices.key_file.as_deref(),
+        notices.headers_file.as_deref(),
+        notices.mtls_file.as_deref(),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    if !fallback_msgs.is_empty() {
+        let heading = if fallback_msgs.len() > 1 {
+            gettext("Secrets Stored in Files")
+        } else if notices.key_file.is_some() {
+            gettext("API Key Stored in a File")
+        } else if notices.headers_file.is_some() {
+            gettext("Custom Proxy Headers Stored in a File")
+        } else {
+            gettext("Certificate Password Stored in a File")
+        };
+        show_alert(&form.window, &heading, &fallback_msgs.join("\n\n"));
     } else if first_setup && request.values.library_view_enabled {
         open_library(form, ctx);
     } else if request.show_success_ack {
@@ -288,11 +295,13 @@ fn save_connection_secrets(
         return Some(SaveNotices {
             key_file: None,
             headers_file: None,
+            mtls_file: None,
         });
     }
     Some(SaveNotices {
         key_file: store_api_key(form, config, &request.conn.api_key)?,
         headers_file: store_custom_headers(form, config, &request.conn.custom_headers)?,
+        mtls_file: store_mtls_credentials(form, config, &request.conn.mtls)?,
     })
 }
 
@@ -331,11 +340,34 @@ fn store_custom_headers(
     }
 }
 
+fn store_mtls_credentials(
+    form: &SettingsForm,
+    config: &Config,
+    creds: &crate::config::MtlsCredentials,
+) -> Option<Option<String>> {
+    let has_pass = creds.config.has_client_identity() && !creds.passphrase.is_empty();
+    match config.set_mtls_credentials(creds) {
+        Ok(ApiKeyStorage::File(path)) if has_pass => Some(Some(mtls_passphrase_file_notice(&path))),
+        Ok(_) => Some(None),
+        Err(detail) => {
+            show_alert(
+                &form.window,
+                &gettext("Could Not Save Client Certificate"),
+                &detail,
+            );
+            None
+        }
+    }
+}
+
 /// Point the API client at the new addresses; after a connection change, check it again so
 /// the Status page shows the new route or problem, and refresh the album list.
 async fn update_api_client(state: &ApplyState, request: &ApplyRequest) {
     let (internal, external) = request.conn.runtime_urls();
     let api_client = &state.ctx.api_client;
+    if request.include_connectivity {
+        api_client.set_mtls_credentials(&request.conn.mtls);
+    }
     api_client
         .update_settings(
             internal,

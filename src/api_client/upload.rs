@@ -182,7 +182,7 @@ impl ImmichApiClient {
         asset_id: String,
         post: UploadPostActions,
     ) {
-        let client = self.client.clone();
+        let client = self.client_for_url(&base_url);
         let settings = self.settings_snapshot();
         let is_external = settings.server_route(&base_url).unwrap_or(true);
         let headers: Vec<(String, String)> = settings

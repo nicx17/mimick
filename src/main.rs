@@ -446,12 +446,14 @@ fn build_api_client(config: &Config) -> ImmichApiClient {
         );
     }
     let custom_headers = config.get_custom_headers();
-    ImmichApiClient::new(
+    let client = ImmichApiClient::new(
         runtime_internal_url,
         runtime_external_url,
         api_key,
         custom_headers,
-    )
+    );
+    client.set_mtls_credentials(&config.get_mtls_credentials());
+    client
 }
 
 /// Flush the sync index every 10s so a crash loses at most that much progress.

@@ -6,6 +6,9 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use super::{Config, CustomHeader};
 
+#[path = "keyring/mtls_storage.rs"]
+mod mtls_storage;
+
 const KEYRING_CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
 static KEYRING_UNRESPONSIVE: AtomicBool = AtomicBool::new(false);
 
@@ -70,8 +73,19 @@ impl Config {
     /// Returns where the key ended up, or user-facing guidance if both failed.
     pub fn set_api_key(&self, key: &str) -> Result<ApiKeyStorage, String> {
         log::debug!("Attempting to save API key to keyring...");
+        match self.save_api_key_in_keyring(key) {
+            Ok(()) => {
+                log::info!("API key saved via oo7 keyring.");
+                remove_api_key_file_fallback(&self.config_file);
+                Ok(ApiKeyStorage::Keyring)
+            }
+            Err(e) => self.save_api_key_fallback(key, e),
+        }
+    }
+
+    fn save_api_key_in_keyring(&self, key: &str) -> Result<(), KeyringError> {
         let secret = key.to_string();
-        let result = tokio::task::block_in_place(|| {
+        tokio::task::block_in_place(|| {
             tokio::runtime::Handle::current().block_on(async {
                 let keyring = keyring_with_dbus_fallback().await?;
                 let account = crate::profile::keyring_account();
@@ -86,36 +100,33 @@ impl Config {
                     .await?;
                 Ok::<(), KeyringError>(())
             })
-        });
+        })
+    }
 
-        match result {
+    fn save_api_key_fallback(
+        &self,
+        key: &str,
+        keyring_err: KeyringError,
+    ) -> Result<ApiKeyStorage, String> {
+        log::error!(
+            "Failed to save API key via oo7 keyring: {:?} -- using file fallback",
+            keyring_err
+        );
+        match write_api_key_file_fallback(&self.config_file, key) {
             Ok(()) => {
-                log::info!("API key saved via oo7 keyring.");
-                remove_api_key_file_fallback(&self.config_file);
-                Ok(ApiKeyStorage::Keyring)
+                log::info!("API key saved via file fallback.");
+                Ok(ApiKeyStorage::File(api_key_fallback_path(
+                    &self.config_file,
+                )))
             }
-            Err(e) => {
-                log::error!(
-                    "Failed to save API key via oo7 keyring: {:?} -- using file fallback",
-                    e
-                );
-                match write_api_key_file_fallback(&self.config_file, key) {
-                    Ok(()) => {
-                        log::info!("API key saved via file fallback.");
-                        Ok(ApiKeyStorage::File(api_key_fallback_path(
-                            &self.config_file,
-                        )))
-                    }
-                    Err(file_err) => {
-                        log::error!("File fallback also failed: {}", file_err);
-                        Err(format!(
-                            "{}\n\nFile fallback also failed: {}\n\nTechnical detail: {}",
-                            keyring_error_message(&e),
-                            file_err,
-                            e
-                        ))
-                    }
-                }
+            Err(file_err) => {
+                log::error!("File fallback also failed: {}", file_err);
+                Err(format!(
+                    "{}\n\nFile fallback also failed: {}\n\nTechnical detail: {}",
+                    keyring_error_message(&keyring_err),
+                    file_err,
+                    keyring_err
+                ))
             }
         }
     }
@@ -308,7 +319,7 @@ async fn with_connect_timeout<T, E: Into<KeyringError>>(
 
 /// Try `oo7::Keyring::new()`, which auto-selects portal (Flatpak) or
 /// D-Bus (native), falling back to the D-Bus Secret Service if the portal fails.
-async fn keyring_with_dbus_fallback() -> Result<oo7::Keyring, KeyringError> {
+pub(super) async fn keyring_with_dbus_fallback() -> Result<oo7::Keyring, KeyringError> {
     if KEYRING_UNRESPONSIVE.load(Ordering::Relaxed) {
         log::debug!("Keyring timed out earlier this session; not retrying.");
         return Err(KeyringError::Timeout("Keyring connection"));
@@ -364,7 +375,7 @@ pub(super) fn keyring_error_message(e: &KeyringError) -> &'static str {
 }
 
 /// Short diagnostic label for log messages.
-fn keyring_error_hint(e: &KeyringError) -> &'static str {
+pub(super) fn keyring_error_hint(e: &KeyringError) -> &'static str {
     match e {
         KeyringError::Backend(backend) => match **backend {
             oo7::Error::File(_) => "portal backend error",
@@ -412,7 +423,7 @@ pub(super) fn read_api_key_file_fallback(config_file: &Path) -> Option<String> {
 }
 
 /// Helper to write sensitive data to a fallback file with 0600 permissions.
-fn write_secure_file(path: &Path, content: &[u8]) -> Result<(), String> {
+pub(super) fn write_secure_file(path: &Path, content: &[u8]) -> Result<(), String> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|e| format!("cannot create dir: {}", e))?;
     }

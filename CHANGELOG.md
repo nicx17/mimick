@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added **Mutual TLS (mTLS) & Custom TLS** support (`#354`) under **Settings → Server → Client Certificate & TLS (mTLS)** with route-based scoping (**WAN only**, **All (LAN & WAN)**, or **LAN only**):
+  - Supports **PKCS#12 (`.p12` / `.pfx`)** bundles (matching the Immich mobile app) as well as **PEM Certificate + Private Key** pairs (combined or split, including RSA, EC, PKCS#8, and passphrase-encrypted keys), plus optional **Custom CA Certificate** bundles (`.pem` / `.crt` / `.der`) and an **Allow Self-Signed Server Certificates** toggle.
+  - Copies imported certificate files into a `0600` profile-isolated folder for Flatpak portal persistence, stores certificate passwords in the system keyring (`oo7`, with `0600` file fallback), validates certificates immediately during **Test Connection**, and isolates custom TLS handshakes strictly to matching Immich routes so public map/geocoding services are unaffected.
+- Added **GPX / GeoJSON Track Geotagging** (`#385`), available from **Selection → More actions (`⋯`) → Geotag from Track…** and from the **Import Track** header button in **Utilities → Missing Location**:
+  - Parses GPX (`1.0`/`1.1` `<trkpt>`, `<rtept>`, `<wpt>`) and GeoJSON (`FeatureCollection`, `LineString`/`MultiLineString` with `coordTimes`/`times`/4D coordinates, and timestamped `Point` features) with shortest-arc antimeridian interpolation.
+  - Provides interactive **Camera Time Zone** re-interpretation, **Clock Offset** (`± hours / minutes / seconds`) drift adjustment, **Max Interpolation Gap**, **Track Endpoint Tolerance**, and **Skip Already Geotagged Photos** controls with a live `libshumate` map polyline + pin preview and per-photo toggleable match list before applying locations in batches.
 - Upgraded the **Map** page and **Set Location** dialog:
   - Added five new free map styles: **Liberty**, **Bright**, and **Fiord** (OpenFreeMap vector themes), **Hybrid** (VersaTiles satellite imagery with vector roads, administrative boundaries, and street/place labels), and **CyclOSM** (outdoor/topographic/cycling raster tiles), organized into **Vector Themes**, **Classic & Lookalikes**, and **Satellite & Terrain** sections.
   - Replaced plain numeric cluster circles on the map with **photo-thumbnail cluster cards** displaying each cluster's lead photo and a count pill badge, plus a cluster context menu (**Show Photos** / **Zoom to Area**) and a **Zoom to Area** header button when viewing a map area's photos.

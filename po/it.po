@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mimick\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 16:34+0530\n"
+"POT-Creation-Date: 2026-12-31 13:24+0530\n"
 "PO-Revision-Date: 2026-11-09 20:57+0530\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Italian\n"
@@ -53,26 +53,35 @@ msgstr "Impossibile recuperare gli album per verificarne l'esistenza"
 msgid "Could not reach the Immich server"
 msgstr "Impossibile raggiungere il server Immich"
 
-#: src/api_client/connectivity.rs:158 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:132 src/library/masonry/canvas.rs:537
 msgid "Offline Mode is enabled"
 msgstr "La modalità offline è attiva"
 
-#: src/api_client/connectivity.rs:162 src/library/masonry/canvas.rs:537
+#: src/api_client/connectivity.rs:136 src/library/masonry/canvas.rs:537
 msgid "No active connection"
 msgstr "Nessuna connessione attiva"
 
 #: src/api_client/errors.rs:39
 #, rust-format
-msgid "The server responded with HTTP {status}. Check the server logs and retry after confirming the current configuration."
-msgstr "Il server ha risposto con HTTP {status}. Controllare i log del server e riprovare dopo aver confermato la configurazione attuale."
+msgid ""
+"The server responded with HTTP {status}. Check the server logs and retry "
+"after confirming the current configuration."
+msgstr ""
+"Il server ha risposto con HTTP {status}. Controllare i log del server e "
+"riprovare dopo aver confermato la configurazione attuale."
 
 #: src/api_client/errors.rs:48 src/api_client/upload.rs:453
 msgid "Immich rejected the API key"
 msgstr "Immich ha rifiutato la chiave API"
 
 #: src/api_client/errors.rs:50
-msgid "Update the API key in Settings and confirm it still has the required Asset and Album permissions (see README for the full list)."
-msgstr "Aggiornare la chiave API nelle Impostazioni e verificare che abbia ancora i permessi richiesti per Risorse e Album (consultare il file README per l'elenco completo)."
+msgid ""
+"Update the API key in Settings and confirm it still has the required Asset "
+"and Album permissions (see README for the full list)."
+msgstr ""
+"Aggiornare la chiave API nelle Impostazioni e verificare che abbia ancora i "
+"permessi richiesti per Risorse e Album (consultare il file README per "
+"l'elenco completo)."
 
 #: src/api_client/errors.rs:59
 msgid "An album reference is no longer valid"
@@ -80,31 +89,45 @@ msgstr "Un riferimento all'album non è più valido"
 
 #: src/api_client/errors.rs:60
 msgid "Refresh the album list or choose a different album before retrying."
-msgstr "Aggiornare l'elenco degli album o scegliere un album diverso prima di riprovare."
+msgstr ""
+"Aggiornare l'elenco degli album o scegliere un album diverso prima di "
+"riprovare."
 
 #: src/api_client/errors.rs:64 src/api_client/upload.rs:443
 msgid "Immich rejected a file as too large"
 msgstr "Immich ha rifiutato un file perché troppo grande"
 
 #: src/api_client/errors.rs:66
-msgid "Reduce the file size, raise the server upload limit, or skip oversized files with folder rules."
-msgstr "Ridurre le dimensioni del file, aumentare il limite di caricamento del server o ignorare i file troppo grandi con le regole della cartella."
+msgid ""
+"Reduce the file size, raise the server upload limit, or skip oversized files "
+"with folder rules."
+msgstr ""
+"Ridurre le dimensioni del file, aumentare il limite di caricamento del "
+"server o ignorare i file troppo grandi con le regole della cartella."
 
 #: src/api_client/errors.rs:70
 msgid "Immich rate-limited the request"
 msgstr "Immich ha limitato la frequenza delle richieste"
 
 #: src/api_client/errors.rs:72
-msgid "Wait a moment and retry. If this happens often, lower upload concurrency or check reverse proxy limits."
-msgstr "Attendere un momento e riprovare. Se accade spesso, ridurre il caricamento simultaneo o controllare i limiti del reverse proxy."
+msgid ""
+"Wait a moment and retry. If this happens often, lower upload concurrency or "
+"check reverse proxy limits."
+msgstr ""
+"Attendere un momento e riprovare. Se accade spesso, ridurre il caricamento "
+"simultaneo o controllare i limiti del reverse proxy."
 
 #: src/api_client/errors.rs:76 src/api_client/upload.rs:462
 msgid "Immich is temporarily unavailable"
 msgstr "Immich è temporaneamente non disponibile"
 
 #: src/api_client/errors.rs:78
-msgid "Wait a moment and retry. If it keeps happening, inspect the server and reverse proxy logs."
-msgstr "Attendere un momento e riprovare. Se continua a verificarsi, esaminare i log del server e del reverse proxy."
+msgid ""
+"Wait a moment and retry. If it keeps happening, inspect the server and "
+"reverse proxy logs."
+msgstr ""
+"Attendere un momento e riprovare. Se continua a verificarsi, esaminare i log "
+"del server e del reverse proxy."
 
 #: src/api_client/errors.rs:94
 msgid "the upload"
@@ -160,7 +183,8 @@ msgstr "Immich non ha potuto caricare le statistiche della libreria"
 
 #: src/api_client/errors.rs:119
 msgid "Immich could not load server version information"
-msgstr "Immich non ha potuto caricare le informazioni sulla versione del server"
+msgstr ""
+"Immich non ha potuto caricare le informazioni sulla versione del server"
 
 #: src/api_client/errors.rs:127
 msgid "The Immich request timed out"
@@ -168,15 +192,24 @@ msgstr "La richiesta a Immich è scaduta"
 
 #: src/api_client/errors.rs:128
 msgid "Check network quality and server responsiveness, then retry."
-msgstr "Controllare la qualità della rete e la reattività del server, quindi riprovare."
+msgstr ""
+"Controllare la qualità della rete e la reattività del server, quindi "
+"riprovare."
 
 #: src/api_client/errors.rs:135
-msgid "Check the configured URLs, your network connection, and whether the server is online."
-msgstr "Controllare gli URL configurati, la connessione di rete e verificare che il server sia online."
+msgid ""
+"Check the configured URLs, your network connection, and whether the server "
+"is online."
+msgstr ""
+"Controllare gli URL configurati, la connessione di rete e verificare che il "
+"server sia online."
 
 #: src/api_client/errors.rs:143
-msgid "Retry the request after checking network connectivity and server health."
-msgstr "Riprovare la richiesta dopo aver verificato la connettività di rete e lo stato del server."
+msgid ""
+"Retry the request after checking network connectivity and server health."
+msgstr ""
+"Riprovare la richiesta dopo aver verificato la connettività di rete e lo "
+"stato del server."
 
 #: src/api_client/errors.rs:153
 msgid "The upload request failed before completion"
@@ -188,11 +221,13 @@ msgstr "La richiesta relativa all'album non è riuscita prima del completamento"
 
 #: src/api_client/errors.rs:156
 msgid "The album creation request failed before completion"
-msgstr "La richiesta di creazione dell'album non è riuscita prima del completamento"
+msgstr ""
+"La richiesta di creazione dell'album non è riuscita prima del completamento"
 
 #: src/api_client/errors.rs:159
 msgid "The album assignment request failed before completion"
-msgstr "La richiesta di assegnazione all'album non è riuscita prima del completamento"
+msgstr ""
+"La richiesta di assegnazione all'album non è riuscita prima del completamento"
 
 #: src/api_client/errors.rs:161
 msgid "The thumbnail request failed before completion"
@@ -200,27 +235,36 @@ msgstr "La richiesta della miniatura non è riuscita prima del completamento"
 
 #: src/api_client/errors.rs:162
 msgid "The library asset request failed before completion"
-msgstr "La richiesta dell'elemento della libreria non è riuscita prima del completamento"
+msgstr ""
+"La richiesta dell'elemento della libreria non è riuscita prima del "
+"completamento"
 
 #: src/api_client/errors.rs:163
 msgid "The smart search request failed before completion"
-msgstr "La richiesta di ricerca intelligente non è riuscita prima del completamento"
+msgstr ""
+"La richiesta di ricerca intelligente non è riuscita prima del completamento"
 
 #: src/api_client/errors.rs:165
 msgid "The metadata search request failed before completion"
-msgstr "La richiesta di ricerca per metadati non è riuscita prima del completamento"
+msgstr ""
+"La richiesta di ricerca per metadati non è riuscita prima del completamento"
 
 #: src/api_client/errors.rs:168
 msgid "The asset download request failed before completion"
-msgstr "La richiesta di scaricamento dell'elemento non è riuscita prima del completamento"
+msgstr ""
+"La richiesta di scaricamento dell'elemento non è riuscita prima del "
+"completamento"
 
 #: src/api_client/errors.rs:171
 msgid "The library statistics request failed before completion"
-msgstr "La richiesta delle statistiche della libreria non è riuscita prima del completamento"
+msgstr ""
+"La richiesta delle statistiche della libreria non è riuscita prima del "
+"completamento"
 
 #: src/api_client/errors.rs:174
 msgid "The server version request failed before completion"
-msgstr "La richiesta della versione del server non è riuscita prima del completamento"
+msgstr ""
+"La richiesta della versione del server non è riuscita prima del completamento"
 
 #: src/api_client/search.rs:339
 msgid "Immich can't count by file name or deleted photos"
@@ -233,7 +277,8 @@ msgstr "Immich non ha restituito il tag \"{value}\""
 
 #: src/api_client/tags.rs:92
 msgid "Renaming tags needs a newer version of Immich."
-msgstr "La ridenominazione dei tag richiede una versione più recente di Immich."
+msgstr ""
+"La ridenominazione dei tag richiede una versione più recente di Immich."
 
 #: src/api_client/timeline.rs:213 src/api_client/timeline.rs:267
 #, rust-format
@@ -249,40 +294,68 @@ msgid "Mimick could not read a queued file"
 msgstr "Mimick non ha potuto leggere un file in coda"
 
 #: src/api_client/upload.rs:308
-msgid "Check that the watched folder still exists and that the file was not moved or deleted before upload."
-msgstr "Verificare che la cartella monitorata esista ancora e che il file non sia stato spostato o eliminato prima del caricamento."
+msgid ""
+"Check that the watched folder still exists and that the file was not moved "
+"or deleted before upload."
+msgstr ""
+"Verificare che la cartella monitorata esista ancora e che il file non sia "
+"stato spostato o eliminato prima del caricamento."
 
 #: src/api_client/upload.rs:310
-msgid "Verify folder permissions and make sure the file is still accessible to the app."
-msgstr "Verificare i permessi della cartella e assicurarsi che il file sia ancora accessibile dall'applicazione."
+msgid ""
+"Verify folder permissions and make sure the file is still accessible to the "
+"app."
+msgstr ""
+"Verificare i permessi della cartella e assicurarsi che il file sia ancora "
+"accessibile dall'applicazione."
 
 #: src/api_client/upload.rs:325
 msgid "Mimick could not open a queued file"
 msgstr "Mimick non ha potuto aprire un file in coda"
 
 #: src/api_client/upload.rs:326
-msgid "The file may be locked, deleted, or outside the app's allowed folder access."
-msgstr "Il file potrebbe essere bloccato, eliminato o al di fuori delle cartelle a cui l'applicazione può accedere."
+msgid ""
+"The file may be locked, deleted, or outside the app's allowed folder access."
+msgstr ""
+"Il file potrebbe essere bloccato, eliminato o al di fuori delle cartelle a "
+"cui l'applicazione può accedere."
 
 #: src/api_client/upload.rs:340
 msgid "No active server connection"
 msgstr "Nessuna connessione al server attiva"
 
 #: src/api_client/upload.rs:341
-msgid "Test the server connection in Settings and confirm at least one Immich URL is reachable."
-msgstr "Verificare la connessione al server nelle Impostazioni e confermare che almeno un URL di Immich sia raggiungibile."
+msgid ""
+"Test the server connection in Settings and confirm at least one Immich URL "
+"is reachable."
+msgstr ""
+"Verificare la connessione al server nelle Impostazioni e confermare che "
+"almeno un URL di Immich sia raggiungibile."
 
 #: src/api_client/upload.rs:445
-msgid "Reduce the file size, raise the server's upload limits, or use a folder rule to skip oversized files."
-msgstr "Ridurre le dimensioni del file, aumentare i limiti di caricamento del server o utilizzare una regola della cartella per ignorare i file troppo grandi."
+msgid ""
+"Reduce the file size, raise the server's upload limits, or use a folder rule "
+"to skip oversized files."
+msgstr ""
+"Ridurre le dimensioni del file, aumentare i limiti di caricamento del server "
+"o utilizzare una regola della cartella per ignorare i file troppo grandi."
 
 #: src/api_client/upload.rs:464
-msgid "Wait a moment and retry. If it keeps happening, check the server logs and reverse proxy."
-msgstr "Attendere un momento e riprovare. Se continua a verificarsi, controllare i log del server e del reverse proxy."
+msgid ""
+"Wait a moment and retry. If it keeps happening, check the server logs and "
+"reverse proxy."
+msgstr ""
+"Attendere un momento e riprovare. Se continua a verificarsi, controllare i "
+"log del server e del reverse proxy."
 
 #: src/autostart.rs:50
-msgid "Reason for requesting background access: Mimick must run in the background to automatically sync media to Immich."
-msgstr "Motivo della richiesta di accesso in background: Mimick deve essere eseguito in background per sincronizzare automaticamente i file multimediali su Immich."
+msgid ""
+"Reason for requesting background access: Mimick must run in the background "
+"to automatically sync media to Immich."
+msgstr ""
+"Motivo della richiesta di accesso in background: Mimick deve essere eseguito "
+"in background per sincronizzare automaticamente i file multimediali su "
+"Immich."
 
 #: src/autostart.rs:58
 #, rust-format
@@ -337,6 +410,77 @@ msgstr "TUTTI"
 msgid "LAN"
 msgstr "LAN"
 
+#: src/config/mtls.rs:25
+msgid "PKCS#12 (.p12 / .pfx)"
+msgstr "PKCS#12 (.p12 / .pfx)"
+
+#: src/config/mtls.rs:26
+msgid "PEM Certificate + Key"
+msgstr "Certificato + chiave PEM"
+
+#: src/config/mtls.rs:120
+msgid "Client certificate file is missing."
+msgstr "Il file del certificato client è mancante."
+
+#: src/config/mtls.rs:139
+msgid "Custom CA certificate file is missing."
+msgstr "Il file del certificato CA personalizzato è mancante."
+
+#: src/config/mtls.rs:148
+msgid "The file is not a valid PKCS#12 (.p12 / .pfx) certificate."
+msgstr "Il file non è un certificato PKCS#12 (.p12 / .pfx) valido."
+
+#: src/config/mtls.rs:150
+msgid "Could not unlock the PKCS#12 certificate. Check the export password."
+msgstr "Impossibile sbloccare il certificato PKCS#12. Controllare la password di esportazione."
+
+#: src/config/mtls.rs:154
+msgid ""
+"The PKCS#12 file must contain both a client certificate and its private key."
+msgstr "Il file PKCS#12 deve contenere sia un certificato client sia la relativa chiave privata."
+
+#: src/config/mtls.rs:158
+msgid "Invalid PKCS#12 identity"
+msgstr "Identità PKCS#12 non valida"
+
+#: src/config/mtls.rs:171
+msgid "Could not read a PEM X.509 certificate from the selected file."
+msgstr "Impossibile leggere un certificato X.509 PEM dal file selezionato."
+
+#: src/config/mtls.rs:174
+msgid "No X.509 certificate was found in the selected PEM file."
+msgstr "Nessun certificato X.509 trovato nel file PEM selezionato."
+
+#: src/config/mtls.rs:181
+msgid "Could not normalize the private key to PKCS#8 format."
+msgstr "Impossibile normalizzare la chiave privata nel formato PKCS#8."
+
+#: src/config/mtls.rs:186
+msgid "Could not encode certificate chain."
+msgstr "Impossibile codificare la catena di certificati."
+
+#: src/config/mtls.rs:190
+msgid "Invalid PEM certificate or key"
+msgstr "Certificato o chiave PEM non validi"
+
+#: src/config/mtls.rs:200
+msgid ""
+"No private key was found, or the private key is encrypted and needs a "
+"passphrase."
+msgstr "Nessuna chiave privata trovata, oppure la chiave privata è crittografata e richiede una passphrase."
+
+#: src/config/mtls.rs:207
+msgid "Could not read the PEM private key. Check the file and passphrase."
+msgstr "Impossibile leggere la chiave privata PEM. Controllare il file e la passphrase."
+
+#: src/config/mtls.rs:227
+msgid "Invalid CA certificate in PEM bundle."
+msgstr "Certificato CA non valido nel bundle PEM."
+
+#: src/config/mtls.rs:231
+msgid "The file is not a valid PEM or DER X.509 CA certificate."
+msgstr "Il file non è un certificato CA X.509 PEM o DER valido."
+
 #: src/library/about_dialog.rs:40
 msgid "Repository"
 msgstr "Repository"
@@ -382,7 +526,8 @@ msgstr "Dettagli del server non disponibili"
 #: src/library/about_dialog.rs:235
 #, rust-format
 msgid ""
-"Your API key needs the 'server.about' and 'server.versionCheck' permissions.\n"
+"Your API key needs the 'server.about' and 'server.versionCheck' "
+"permissions.\n"
 "\n"
 "{err}"
 msgstr ""
@@ -397,7 +542,9 @@ msgstr "Account"
 #: src/library/account.rs:68
 #, rust-format
 msgid "Couldn't load this. Your API key needs the “{permission}” permission."
-msgstr "Impossibile caricare questo elemento. La chiave API richiede il permesso “{permission}”."
+msgstr ""
+"Impossibile caricare questo elemento. La chiave API richiede il permesso "
+"“{permission}”."
 
 #: src/library/account.rs:82 src/library/account/avatar_crop.rs:414
 #: src/library/account/keys.rs:98 src/library/actions/trash.rs:183
@@ -407,9 +554,10 @@ msgstr "Impossibile caricare questo elemento. La chiave API richiede il permesso
 #: src/library/dialogs.rs:40 src/library/dialogs.rs:85
 #: src/library/dialogs.rs:110 src/library/lightbox/edit/panel.rs:101
 #: src/library/map/location_dialog_widgets.rs:19
+#: src/library/map/track_geotag/widgets.rs:356
 #: src/library/people_view/bulk.rs:371 src/library/shared_links_view.rs:381
 #: src/library/sharing_view.rs:405 src/library/tags_view.rs:369
-#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:334
+#: src/library/trash_view.rs:263 src/settings_window/connectivity.rs:341
 #: src/settings_window/watch_folders/rules_dialog.rs:143
 #: src/settings_window/wiring/library_wiring.rs:91
 msgid "Cancel"
@@ -436,8 +584,12 @@ msgid "Signed-in Devices"
 msgstr "Dispositivi connessi"
 
 #: src/library/account/devices.rs:22
-msgid "Browsers and apps signed in to your account. Mimick uses an API key, so it isn't listed."
-msgstr "Browser e applicazioni che hanno effettuato l'accesso al tuo account. Mimick usa una chiave API, quindi non è presente nell'elenco."
+msgid ""
+"Browsers and apps signed in to your account. Mimick uses an API key, so it "
+"isn't listed."
+msgstr ""
+"Browser e applicazioni che hanno effettuato l'accesso al tuo account. Mimick "
+"usa una chiave API, quindi non è presente nell'elenco."
 
 #: src/library/account/devices.rs:28
 msgid "Devices"
@@ -600,8 +752,13 @@ msgid "Get a new secret for this key?"
 msgstr "Ottenere un nuovo segreto per questa chiave?"
 
 #: src/library/account/keys.rs:269
-msgid "Mimick saves the new secret and keeps working. Anything else using this key stops working until you give it the new secret."
-msgstr "Mimick salverà il nuovo segreto e continuerà a funzionare. Qualsiasi altra applicazione che usa questa chiave smetterà di funzionare finché non le fornirai il nuovo segreto."
+msgid ""
+"Mimick saves the new secret and keeps working. Anything else using this key "
+"stops working until you give it the new secret."
+msgstr ""
+"Mimick salverà il nuovo segreto e continuerà a funzionare. Qualsiasi altra "
+"applicazione che usa questa chiave smetterà di funzionare finché non le "
+"fornirai il nuovo segreto."
 
 #: src/library/account/keys.rs:271
 msgid "Rotate"
@@ -623,11 +780,13 @@ msgstr "Copia il nuovo segreto"
 #: src/library/account/keys.rs:306
 #, rust-format
 msgid ""
-"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so it's kept:\n"
+"Mimick is using it now but couldn't save it ({err}). Paste it in Settings so "
+"it's kept:\n"
 "\n"
 "{secret}"
 msgstr ""
-"Mimick lo sta utilizzando ora ma non è stato possibile salvarlo ({err}). Incollalo in Impostazioni per conservarlo:\n"
+"Mimick lo sta utilizzando ora ma non è stato possibile salvarlo ({err}). "
+"Incollalo in Impostazioni per conservarlo:\n"
 "\n"
 "{secret}"
 
@@ -647,7 +806,9 @@ msgstr "Eliminare questa chiave?"
 
 #: src/library/account/keys.rs:336
 msgid "Anything signing in with it stops working. This can't be undone."
-msgstr "Qualsiasi applicazione effettui l'accesso con essa smetterà di funzionare. L'operazione non può essere annullata."
+msgstr ""
+"Qualsiasi applicazione effettui l'accesso con essa smetterà di funzionare. "
+"L'operazione non può essere annullata."
 
 #: src/library/account/keys.rs:337 src/library/actions/trash.rs:187
 #: src/library/album_activity/feed.rs:245 src/library/duplicates_view.rs:358
@@ -792,7 +953,7 @@ msgid "Profile"
 msgstr "Profilo"
 
 #: src/library/account/profile.rs:55 src/library/asset_edit.rs:255
-#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:175
+#: src/library/bulk_date.rs:318 src/library/bulk_more.rs:188
 #: src/library/dialogs.rs:86 src/library/lightbox/edit/panel.rs:103
 #: src/library/map/location_dialog.rs:67 src/library/people_view.rs:517
 #: src/library/people_view/bulk.rs:376 src/library/saved_searches.rs:116
@@ -846,7 +1007,9 @@ msgstr "Impossibile caricare l'account: {err}"
 
 #: src/library/account/profile.rs:195
 msgid "To use one of your photos, choose Set as Profile Picture in its menu."
-msgstr "Per usare una delle tue foto, scegli «Imposta come immagine del profilo» nel relativo menu."
+msgstr ""
+"Per usare una delle tue foto, scegli «Imposta come immagine del profilo» nel "
+"relativo menu."
 
 #: src/library/account/profile.rs:206
 msgid "Images"
@@ -895,7 +1058,7 @@ msgid "Add to Existing Link…"
 msgstr "Aggiungi a collegamento esistente…"
 
 #: src/library/actions.rs:277 src/library/people_view/bulk.rs:102
-#: src/library/utilities.rs:198
+#: src/library/utilities.rs:239
 #, rust-format
 msgid "{n} selected"
 msgid_plural "{n} selected"
@@ -914,12 +1077,20 @@ msgid "Not Your Photos"
 msgstr "Foto non tue"
 
 #: src/library/actions.rs:345
-msgid "Only the owner can change where a photo was taken, and the selected photos belong to other people."
-msgstr "Solo il proprietario può modificare il luogo in cui è stata scattata una foto, e le foto selezionate appartengono ad altre persone."
+msgid ""
+"Only the owner can change where a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"Solo il proprietario può modificare il luogo in cui è stata scattata una "
+"foto, e le foto selezionate appartengono ad altre persone."
 
 #: src/library/actions.rs:368
-msgid "Only the owner can change when a photo was taken, and the selected photos belong to other people."
-msgstr "Solo il proprietario può modificare la data in cui è stata scattata una foto, e le foto selezionate appartengono ad altre persone."
+msgid ""
+"Only the owner can change when a photo was taken, and the selected photos "
+"belong to other people."
+msgstr ""
+"Solo il proprietario può modificare la data in cui è stata scattata una "
+"foto, e le foto selezionate appartengono ad altre persone."
 
 #: src/library/actions/trash.rs:60
 #, rust-format
@@ -951,7 +1122,9 @@ msgstr "Gli elementi possono essere ripristinati dal cestino di Immich."
 
 #: src/library/actions/trash.rs:91
 msgid "The Immich trash is turned off, so this can't be undone."
-msgstr "Il cestino di Immich è disattivato, quindi l'operazione non può essere annullata."
+msgstr ""
+"Il cestino di Immich è disattivato, quindi l'operazione non può essere "
+"annullata."
 
 #: src/library/actions/trash.rs:95
 msgid "Local copies in your watch folders are kept."
@@ -961,8 +1134,10 @@ msgstr "Le copie locali nelle cartelle monitorate verranno mantenute."
 #, rust-format
 msgid "{n} local-only item is not on the server and will be skipped."
 msgid_plural "{n} local-only items are not on the server and will be skipped."
-msgstr[0] "{n} elemento solo locale non è presente sul server e verrà ignorato."
-msgstr[1] "{n} elementi solo locali non sono presenti sul server e verranno ignorati."
+msgstr[0] ""
+"{n} elemento solo locale non è presente sul server e verrà ignorato."
+msgstr[1] ""
+"{n} elementi solo locali non sono presenti sul server e verranno ignorati."
 
 #: src/library/actions/trash.rs:159 src/library/actions/trash.rs:213
 msgid "Could Not Move to Trash"
@@ -1054,11 +1229,12 @@ msgstr "{used} di {total} · {free} liberi"
 msgid "Library Totals"
 msgstr "Totali libreria"
 
-#: src/library/admin/overview.rs:194 src/library/content_state.rs:119
-#: src/library/explore_view/calendar.rs:43 src/library/export_dialog.rs:188
-#: src/library/header_format.rs:177 src/library/map/markers.rs:173
-#: src/library/memories.rs:109 src/library/memories_view.rs:232
-#: src/library/server_stats_dialog.rs:227 src/library/source_header.rs:269
+#: src/library/admin/overview.rs:194 src/library/bulk_more.rs:279
+#: src/library/content_state.rs:119 src/library/explore_view/calendar.rs:43
+#: src/library/export_dialog.rs:188 src/library/header_format.rs:177
+#: src/library/map/markers.rs:175 src/library/memories.rs:109
+#: src/library/memories_view.rs:232 src/library/server_stats_dialog.rs:227
+#: src/library/source_header.rs:269
 #, rust-format
 msgid "{n} photo"
 msgid_plural "{n} photos"
@@ -1138,8 +1314,11 @@ msgstr "Ritardate"
 
 #: src/library/admin/queue_card.rs:218
 #, rust-format
-msgid "Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
-msgstr "Attive {active} · In attesa {waiting} · Fallite {failed} · Ritardate {delayed}"
+msgid ""
+"Active {active} · Waiting {waiting} · Failed {failed} · Delayed {delayed}"
+msgstr ""
+"Attive {active} · In attesa {waiting} · Fallite {failed} · Ritardate "
+"{delayed}"
 
 #: src/library/admin/queue_card.rs:260 src/library/admin/queue_card.rs:324
 #: src/settings_window/status.rs:154 src/settings_window/status_poll.rs:115
@@ -1283,7 +1462,9 @@ msgstr "Eseguire tutti i lavori {name}?"
 
 #: src/library/admin/queues.rs:281
 msgid "This re-processes every item in this queue and may take a long time."
-msgstr "Questa operazione rielabora ogni elemento in questa coda e può richiedere molto tempo."
+msgstr ""
+"Questa operazione rielabora ogni elemento in questa coda e può richiedere "
+"molto tempo."
 
 #: src/library/admin/queues.rs:282 src/library/admin/queues.rs:346
 msgid "Run"
@@ -1428,8 +1609,11 @@ msgid "Leave “{album_name}”?"
 msgstr "Abbandonare «{album_name}»?"
 
 #: src/library/album_assets.rs:200
-msgid "You'll stop seeing its photos unless the owner shares it with you again."
-msgstr "Non vedrai più le sue foto a meno che il proprietario non lo condivida di nuovo con te."
+msgid ""
+"You'll stop seeing its photos unless the owner shares it with you again."
+msgstr ""
+"Non vedrai più le sue foto a meno che il proprietario non lo condivida di "
+"nuovo con te."
 
 #: src/library/album_assets.rs:201
 msgid "Leave"
@@ -1446,8 +1630,12 @@ msgstr "Impossibile abbandonare l'album"
 
 #: src/library/album_delete.rs:28
 #, rust-format
-msgid "Mimick is still uploading. Delete “{album_name}” when uploads finish, so they don't create it again."
-msgstr "Mimick sta ancora caricando. Elimina «{album_name}» al termine dei caricamenti per evitare che venga ricreato."
+msgid ""
+"Mimick is still uploading. Delete “{album_name}” when uploads finish, so "
+"they don't create it again."
+msgstr ""
+"Mimick sta ancora caricando. Elimina «{album_name}» al termine dei "
+"caricamenti per evitare che venga ricreato."
 
 #: src/library/album_delete.rs:29
 msgid "Uploads in Progress"
@@ -1458,8 +1646,13 @@ msgid "Close Settings First"
 msgstr "Chiudi prima Impostazioni"
 
 #: src/library/album_delete.rs:36
-msgid "Deleting this album changes your watch folders, and saving the open Settings window would undo that. Close Settings, then delete the album."
-msgstr "L'eliminazione di questo album modifica le cartelle monitorate, e il salvataggio nella finestra Impostazioni aperta annullerebbe questa modifica. Chiudi Impostazioni, quindi elimina l'album."
+msgid ""
+"Deleting this album changes your watch folders, and saving the open Settings "
+"window would undo that. Close Settings, then delete the album."
+msgstr ""
+"L'eliminazione di questo album modifica le cartelle monitorate, e il "
+"salvataggio nella finestra Impostazioni aperta annullerebbe questa modifica. "
+"Chiudi Impostazioni, quindi elimina l'album."
 
 #: src/library/album_delete.rs:45
 msgid "Its photos stay in your library."
@@ -1502,8 +1695,12 @@ msgid "Stop watching these folders"
 msgstr "Smetti di monitorare queste cartelle"
 
 #: src/library/album_delete.rs:169
-msgid "So the album doesn't come back, photos in these folders go to your library instead of an album named after the folder:"
-msgstr "Affinché l'album non venga ricreato, le foto in queste cartelle andranno nella libreria invece che in un album con il nome della cartella:"
+msgid ""
+"So the album doesn't come back, photos in these folders go to your library "
+"instead of an album named after the folder:"
+msgstr ""
+"Affinché l'album non venga ricreato, le foto in queste cartelle andranno "
+"nella libreria invece che in un album con il nome della cartella:"
 
 #: src/library/album_delete.rs:221
 msgid "Could Not Delete Album"
@@ -1564,7 +1761,7 @@ msgid "Rename…"
 msgstr "Rinomina…"
 
 #: src/library/album_edit.rs:74 src/library/albums_view/menu.rs:36
-#: src/library/window_layout/bulk_bar.rs:251
+#: src/library/window_layout/bulk_bar.rs:270
 msgid "Edit Description…"
 msgstr "Modifica descrizione…"
 
@@ -1626,7 +1823,8 @@ msgstr "Nessuna cartella locale collegata"
 
 #: src/library/album_link.rs:54 src/library/window_layout.rs:503
 msgid "Drop files in the linked folder to sync this album"
-msgstr "Trascina i file nella cartella collegata per sincronizzare questo album"
+msgstr ""
+"Trascina i file nella cartella collegata per sincronizzare questo album"
 
 #: src/library/album_link.rs:58 src/library/window_layout/responsive.rs:178
 msgid "Link folder…"
@@ -1645,6 +1843,7 @@ msgid "Pick which directions to apply."
 msgstr "Scegli quali direzioni applicare."
 
 #: src/library/album_link.rs:268 src/library/bulk_tags.rs:72
+#: src/library/map/track_geotag/widgets.rs:101
 msgid "Apply"
 msgstr "Applica"
 
@@ -1678,10 +1877,16 @@ msgstr[1] "Sposta {n} elementi locali nel cestino"
 
 #: src/library/album_link.rs:372
 #, rust-format
-msgid "Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
-msgid_plural "Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
-msgstr[0] "Già sincronizzato. (Impossibile associare {n} elemento remoto — checksum mancante.)"
-msgstr[1] "Già sincronizzato. (Impossibile associare {n} elementi remoti — checksum mancante.)"
+msgid ""
+"Already in sync. ({n} remote item couldn't be matched — missing checksum.)"
+msgid_plural ""
+"Already in sync. ({n} remote items couldn't be matched — missing checksum.)"
+msgstr[0] ""
+"Già sincronizzato. (Impossibile associare {n} elemento remoto — checksum "
+"mancante.)"
+msgstr[1] ""
+"Già sincronizzato. (Impossibile associare {n} elementi remoti — checksum "
+"mancante.)"
 
 #: src/library/album_link.rs:379
 msgid "Already in sync."
@@ -1709,7 +1914,8 @@ msgstr "Commenti e mi piace"
 
 #: src/library/album_options.rs:26
 msgid "Let people in this album like and comment"
-msgstr "Consenti alle persone in questo album di aggiungere mi piace e commentare"
+msgstr ""
+"Consenti alle persone in questo album di aggiungere mi piace e commentare"
 
 #: src/library/album_options.rs:30
 msgid "Display"
@@ -1864,7 +2070,7 @@ msgid "Could Not Remove Person"
 msgstr "Impossibile rimuovere la persona"
 
 #: src/library/album_share_dialog.rs:191 src/library/sharing_view.rs:393
-#: src/settings_window/connectivity.rs:336
+#: src/settings_window/connectivity.rs:343
 msgid "Add"
 msgstr "Aggiungi"
 
@@ -1967,7 +2173,9 @@ msgstr "Nessun album offline"
 
 #: src/library/albums_view/list.rs:230
 msgid "Mark albums as Available Offline while connected to view them here."
-msgstr "Contrassegna gli album come «Disponibile offline» mentre sei connesso per visualizzarli qui."
+msgstr ""
+"Contrassegna gli album come «Disponibile offline» mentre sei connesso per "
+"visualizzarli qui."
 
 #: src/library/albums_view/list.rs:234
 msgid "Couldn't Tell Which Albums Are Yours"
@@ -1983,7 +2191,9 @@ msgstr "Nessun album condiviso"
 
 #: src/library/albums_view/list.rs:240
 msgid "Share one of your albums, or ask someone to share one with you."
-msgstr "Condividi uno dei tuoi album oppure chiedi a qualcuno di condividerne uno con te."
+msgstr ""
+"Condividi uno dei tuoi album oppure chiedi a qualcuno di condividerne uno "
+"con te."
 
 #: src/library/albums_view/menu.rs:29 src/library/albums_view/menu.rs:46
 #: src/library/albums_view/menu.rs:145
@@ -2019,7 +2229,8 @@ msgstr "Rimuovi copia offline"
 #: src/library/albums_view/stats.rs:40
 #, rust-format
 msgid "{owned} owned · {shared} shared · {not_shared} not shared"
-msgstr "{owned} di tua proprietà · {shared} condivisi · {not_shared} non condivisi"
+msgstr ""
+"{owned} di tua proprietà · {shared} condivisi · {not_shared} non condivisi"
 
 #: src/library/archive.rs:24
 msgid "Unarchive"
@@ -2051,7 +2262,7 @@ msgstr "Impossibile disarchiviare"
 msgid "Unarchive selected"
 msgstr "Disarchivia selezionati"
 
-#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:82
+#: src/library/archive.rs:90 src/library/window_layout/bulk_bar.rs:93
 msgid "Archive selected"
 msgstr "Archivia selezionati"
 
@@ -2071,7 +2282,7 @@ msgstr "Scegli data e ora"
 msgid "Favorite"
 msgstr "Preferito"
 
-#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:174
+#: src/library/asset_edit.rs:192 src/library/bulk_more.rs:187
 #: src/library/lightbox/details.rs:147 src/library/shared_link_dialog.rs:122
 #: src/library/workflows_view/editor.rs:124
 msgid "Description"
@@ -2085,7 +2296,7 @@ msgstr "Modifica informazioni"
 msgid "Could Not Save Info"
 msgstr "Impossibile salvare le informazioni"
 
-#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:216
+#: src/library/asset_edit.rs:351 src/library/map/location_dialog.rs:220
 #, rust-format
 msgid "Immich rejected the update: {err}"
 msgstr "Immich ha rifiutato l'aggiornamento: {err}"
@@ -2277,60 +2488,60 @@ msgstr "Sposta"
 msgid "Change Date and Time"
 msgstr "Modifica data e ora"
 
-#: src/library/bulk_more.rs:73
+#: src/library/bulk_more.rs:86 src/library/bulk_more.rs:266
 msgid "Only the owner can change these photos"
 msgstr "Solo il proprietario può modificare queste foto"
 
-#: src/library/bulk_more.rs:107
+#: src/library/bulk_more.rs:120
 msgid "Unfavorite selected"
 msgstr "Rimuovi selezionati dai preferiti"
 
-#: src/library/bulk_more.rs:112 src/library/window_layout/bulk_bar.rs:247
+#: src/library/bulk_more.rs:125 src/library/window_layout/bulk_bar.rs:266
 msgid "Favorite selected"
 msgstr "Aggiungi selezionati ai preferiti"
 
-#: src/library/bulk_more.rs:127
+#: src/library/bulk_more.rs:140
 msgid "Couldn't update favorites"
 msgstr "Impossibile aggiornare i preferiti"
 
-#: src/library/bulk_more.rs:139
+#: src/library/bulk_more.rs:152
 #, rust-format
 msgid "Added {n} photo to favorites"
 msgid_plural "Added {n} photos to favorites"
 msgstr[0] "Aggiunta {n} foto ai preferiti"
 msgstr[1] "Aggiunte {n} foto ai preferiti"
 
-#: src/library/bulk_more.rs:145
+#: src/library/bulk_more.rs:158
 #, rust-format
 msgid "Removed {n} photo from favorites"
 msgid_plural "Removed {n} photos from favorites"
 msgstr[0] "Rimossa {n} foto dai preferiti"
 msgstr[1] "Rimosse {n} foto dai preferiti"
 
-#: src/library/bulk_more.rs:161
+#: src/library/bulk_more.rs:174
 #, rust-format
 msgid "Describe {n} Photo"
 msgid_plural "Describe {n} Photos"
 msgstr[0] "Descrivi {n} foto"
 msgstr[1] "Descrivi {n} foto"
 
-#: src/library/bulk_more.rs:172
+#: src/library/bulk_more.rs:185
 msgid "Each photo gets this description in place of its own."
 msgstr "Ogni foto riceverà questa descrizione al posto della propria."
 
-#: src/library/bulk_more.rs:191
+#: src/library/bulk_more.rs:204
 msgid "Select one photo and one video to link"
 msgstr "Seleziona una foto e un video da collegare"
 
-#: src/library/bulk_more.rs:206
+#: src/library/bulk_more.rs:219
 msgid "Select at least one photo to export"
 msgstr "Seleziona almeno una foto da esportare"
 
-#: src/library/bulk_more.rs:240
+#: src/library/bulk_more.rs:253
 msgid "Description saved"
 msgstr "Descrizione salvata"
 
-#: src/library/bulk_more.rs:241
+#: src/library/bulk_more.rs:254
 msgid "Couldn't save the description"
 msgstr "Impossibile salvare la descrizione"
 
@@ -2395,7 +2606,9 @@ msgstr "Nessun tag ancora. Digita un nome per crearne uno."
 
 #: src/library/bulk_tags.rs:206
 msgid "Check tags to add or uncheck to remove, then click Apply."
-msgstr "Seleziona i tag da aggiungere o deseleziona per rimuovere, poi fai clic su Applica."
+msgstr ""
+"Seleziona i tag da aggiungere o deseleziona per rimuovere, poi fai clic su "
+"Applica."
 
 #: src/library/bulk_tags.rs:208
 msgid "Use Add or Remove on each tag."
@@ -2450,8 +2663,13 @@ msgstr[1] "Copiate {n} foto"
 
 #: src/library/clipboard.rs:155
 #, rust-format
-msgid "Pasting into an album here adds all {count}. Only {local} are on this computer, so other apps such as Files paste those; use Download for the rest."
-msgstr "Incollando in un album qui vengono aggiunti tutti i {count}. Solo {local} sono su questo computer, quindi altre applicazioni come File incolleranno quelli; usa Scarica per il resto."
+msgid ""
+"Pasting into an album here adds all {count}. Only {local} are on this "
+"computer, so other apps such as Files paste those; use Download for the rest."
+msgstr ""
+"Incollando in un album qui vengono aggiunti tutti i {count}. Solo {local} "
+"sono su questo computer, quindi altre applicazioni come File incolleranno "
+"quelli; usa Scarica per il resto."
 
 #: src/library/clipboard.rs:166
 msgid "Paste in Photos or albums"
@@ -2555,14 +2773,20 @@ msgid "Missing API Permissions"
 msgstr "Permessi API mancanti"
 
 #: src/library/content_state.rs:372
-msgid "Your API key is missing permissions required for the Library view. Please ensure the key has 'asset.read', 'asset.view', 'asset.download', and 'person.read' enabled."
-msgstr "La chiave API non dispone dei permessi richiesti per la vista Libreria. Assicurarsi che la chiave abbia 'asset.read', 'asset.view', 'asset.download' e 'person.read' abilitati."
+msgid ""
+"Your API key is missing permissions required for the Library view. Please "
+"ensure the key has 'asset.read', 'asset.view', 'asset.download', and "
+"'person.read' enabled."
+msgstr ""
+"La chiave API non dispone dei permessi richiesti per la vista Libreria. "
+"Assicurarsi che la chiave abbia 'asset.read', 'asset.view', 'asset.download' "
+"e 'person.read' abilitati."
 
 #: src/library/context_menu.rs:152
 msgid "Copy Image"
 msgstr "Copia immagine"
 
-#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:74
+#: src/library/context_menu.rs:170 src/library/window_layout/bulk_bar.rs:84
 msgid "Export for Sharing…"
 msgstr "Esporta per la condivisione…"
 
@@ -2849,8 +3073,12 @@ msgid "No Duplicates"
 msgstr "Nessun duplicato"
 
 #: src/library/duplicates_view.rs:99
-msgid "Immich hasn't found any duplicate photos. It looks for them when its duplicate detection job runs."
-msgstr "Immich non ha trovato foto duplicate. La ricerca viene effettuata quando viene eseguita l'attività di rilevamento dei duplicati."
+msgid ""
+"Immich hasn't found any duplicate photos. It looks for them when its "
+"duplicate detection job runs."
+msgstr ""
+"Immich non ha trovato foto duplicate. La ricerca viene effettuata quando "
+"viene eseguita l'attività di rilevamento dei duplicati."
 
 #: src/library/duplicates_view.rs:124
 msgid "Tap a photo to keep it or trash it."
@@ -2888,7 +3116,9 @@ msgstr[1] "Eliminare definitivamente {n} foto?"
 
 #: src/library/duplicates_view.rs:357
 msgid "Trash is turned off on this server, so this can't be undone."
-msgstr "Il cestino è disabilitato su questo server, quindi l'operazione non può essere annullata."
+msgstr ""
+"Il cestino è disabilitato su questo server, quindi l'operazione non può "
+"essere annullata."
 
 #: src/library/duplicates_view.rs:376
 #, rust-format
@@ -3063,8 +3293,11 @@ msgid "Export Options"
 msgstr "Opzioni di esportazione"
 
 #: src/library/export_dialog.rs:94
-msgid "GPS location, camera info, and EXIF metadata are stripped automatically."
-msgstr "Posizione GPS, info fotocamera e metadati EXIF vengono rimossi automaticamente."
+msgid ""
+"GPS location, camera info, and EXIF metadata are stripped automatically."
+msgstr ""
+"Posizione GPS, info fotocamera e metadati EXIF vengono rimossi "
+"automaticamente."
 
 #: src/library/export_dialog.rs:97
 msgid "Format"
@@ -3475,7 +3708,9 @@ msgstr "Intensità"
 
 #: src/library/lightbox/edit/pages.rs:125
 msgid "Drag over what to hide. Tap a box to move, resize, or change it."
-msgstr "Trascina sopra l'area da nascondere. Tocca un riquadro per spostarlo, ridimensionarlo o modificarlo."
+msgstr ""
+"Trascina sopra l'area da nascondere. Tocca un riquadro per spostarlo, "
+"ridimensionarlo o modificarlo."
 
 #: src/library/lightbox/edit/pages.rs:135
 msgid "Hide Faces"
@@ -3531,8 +3766,13 @@ msgid "Keep Original Details"
 msgstr "Mantieni dettagli originali"
 
 #: src/library/lightbox/edit/panel.rs:171
-msgid "A saved copy keeps the original's camera details, date, place, caption, rating, and albums. Off, the copy is a new photo of its own."
-msgstr "Una copia salvata mantiene i dettagli della fotocamera, la data, il luogo, la didascalia, la valutazione e gli album dell'originale. Se disattivata, la copia sarà una nuova foto a sé stante."
+msgid ""
+"A saved copy keeps the original's camera details, date, place, caption, "
+"rating, and albums. Off, the copy is a new photo of its own."
+msgstr ""
+"Una copia salvata mantiene i dettagli della fotocamera, la data, il luogo, "
+"la didascalia, la valutazione e gli album dell'originale. Se disattivata, la "
+"copia sarà una nuova foto a sé stante."
 
 #: src/library/lightbox/edit/panel.rs:176
 msgid "Stack with Original"
@@ -3540,7 +3780,9 @@ msgstr "Crea pila con l'originale"
 
 #: src/library/lightbox/edit/panel.rs:177
 msgid "A saved copy becomes the cover of a stack, with the original under it."
-msgstr "Una copia salvata diventa la copertina di una pila, con l'originale al di sotto."
+msgstr ""
+"Una copia salvata diventa la copertina di una pila, con l'originale al di "
+"sotto."
 
 #: src/library/lightbox/edit/saving.rs:73
 msgid "Revert to the Original?"
@@ -3548,7 +3790,8 @@ msgstr "Ripristinare all'originale?"
 
 #: src/library/lightbox/edit/saving.rs:74
 msgid "Every crop, turn, and flip made in Immich is removed."
-msgstr "Ogni ritaglio, rotazione e capovolgimento effettuato in Immich verrà rimosso."
+msgstr ""
+"Ogni ritaglio, rotazione e capovolgimento effettuato in Immich verrà rimosso."
 
 #: src/library/lightbox/edit/saving.rs:75
 msgid "Revert"
@@ -3572,7 +3815,8 @@ msgstr "Impossibile aprire l'originale"
 
 #: src/library/lightbox/edit/saving.rs:220
 msgid "Saved as a new photo, but not everything carried over"
-msgstr "Salvata come nuova foto, ma non tutte le informazioni sono state trasferite"
+msgstr ""
+"Salvata come nuova foto, ma non tutte le informazioni sono state trasferite"
 
 #: src/library/lightbox/edit/saving.rs:224
 msgid "Saved as a new photo, stacked with the original"
@@ -4121,7 +4365,8 @@ msgstr "Accesso alla posizione non consentito ({err})."
 
 #: src/library/map/locate.rs:56
 msgid "The location service stopped before finding you."
-msgstr "Il servizio di localizzazione si è interrotto prima di rilevare la posizione."
+msgstr ""
+"Il servizio di localizzazione si è interrotto prima di rilevare la posizione."
 
 #: src/library/map/locate.rs:58
 msgid "The location service returned an invalid position."
@@ -4129,14 +4374,17 @@ msgstr "Il servizio di localizzazione ha restituito una posizione non valida."
 
 #: src/library/map/locate.rs:63
 #, rust-format
-msgid "Location services are unavailable ({err}). Check that they are turned on."
-msgstr "I servizi di localizzazione non sono disponibili ({err}). Verificare che siano attivi."
+msgid ""
+"Location services are unavailable ({err}). Check that they are turned on."
+msgstr ""
+"I servizi di localizzazione non sono disponibili ({err}). Verificare che "
+"siano attivi."
 
-#: src/library/map/location_dialog.rs:161
+#: src/library/map/location_dialog.rs:165
 msgid "Choose"
 msgstr "Scegli"
 
-#: src/library/map/location_dialog.rs:214
+#: src/library/map/location_dialog.rs:218
 msgid "Could Not Set Location"
 msgstr "Impossibile impostare la posizione"
 
@@ -4163,6 +4411,7 @@ msgid "Set Location"
 msgstr "Imposta posizione"
 
 #: src/library/map/location_dialog_widgets.rs:91
+#: src/library/map/track_geotag/widgets.rs:173
 msgid "Toggle satellite view"
 msgstr "Attiva/disattiva vista satellite"
 
@@ -4182,11 +4431,11 @@ msgstr "Incolla coordinate"
 msgid "Remove Location"
 msgstr "Rimuovi posizione"
 
-#: src/library/map/markers.rs:140
+#: src/library/map/markers.rs:142
 msgid "You are here"
 msgstr "Ti trovi qui"
 
-#: src/library/map/markers.rs:166
+#: src/library/map/markers.rs:168
 #, rust-format
 msgid "{n} photo in {place}"
 msgid_plural "{n} photos in {place}"
@@ -4317,27 +4566,31 @@ msgstr "Mostra"
 msgid "Date Range"
 msgstr "Intervallo di date"
 
-#: src/library/map/status.rs:30
+#: src/library/map/status.rs:32
 msgid "Loading Map…"
 msgstr "Caricamento mappa…"
 
-#: src/library/map/status.rs:33 src/library/offline_ui.rs:268
+#: src/library/map/status.rs:37 src/library/offline_ui.rs:268
 msgid "Unavailable Offline"
 msgstr "Non disponibile offline"
 
-#: src/library/map/status.rs:34
-msgid "Save albums as Available Offline or connect to your server to view map markers."
-msgstr "Salva gli album come «Disponibile offline» o connettiti al server per visualizzare i segnaposto sulla mappa."
+#: src/library/map/status.rs:39
+msgid ""
+"Save albums as Available Offline or connect to your server to view map "
+"markers."
+msgstr ""
+"Salva gli album come «Disponibile offline» o connettiti al server per "
+"visualizzare i segnaposto sulla mappa."
 
-#: src/library/map/status.rs:38
+#: src/library/map/status.rs:44
 msgid "No Photos With a Location"
 msgstr "Nessuna foto con posizione"
 
-#: src/library/map/status.rs:39
+#: src/library/map/status.rs:45
 msgid "Photos with GPS data, or a location you set, appear here"
 msgstr "Le foto con dati GPS o con una posizione impostata appariranno qui"
 
-#: src/library/map/status.rs:43
+#: src/library/map/status.rs:49
 msgid "Could Not Load the Map"
 msgstr "Impossibile caricare la mappa"
 
@@ -4384,7 +4637,217 @@ msgstr "Chiaro"
 msgid "Dark"
 msgstr "Scuro"
 
-#: src/library/map/view.rs:251
+#: src/library/map/track_geotag.rs:157
+msgid "GPS Tracks (.gpx, .geojson, .json)"
+msgstr "Tracce GPS (.gpx, .geojson, .json)"
+
+#: src/library/map/track_geotag.rs:162 src/library/utilities/controls.rs:30
+#: src/settings_window/behavior.rs:182
+#: src/settings_window/connectivity/mtls_ui.rs:404
+msgid "All Files"
+msgstr "Tutti i file"
+
+#: src/library/map/track_geotag.rs:169
+msgid "Select GPX or GeoJSON Track"
+msgstr "Seleziona traccia GPX o GeoJSON"
+
+#: src/library/map/track_geotag.rs:202
+msgid "Could Not Load Track"
+msgstr "Impossibile caricare la traccia"
+
+#: src/library/map/track_geotag.rs:211
+#, rust-format
+msgid "{n} point"
+msgid_plural "{n} points"
+msgstr[0] "{n} punto"
+msgstr[1] "{n} punti"
+
+#: src/library/map/track_geotag.rs:334
+#, rust-format
+msgid "Matched {matched} of {total} photo"
+msgid_plural "Matched {matched} of {total} photos"
+msgstr[0] "Abbinata {matched} di {total} foto"
+msgstr[1] "Abbinate {matched} di {total} foto"
+
+#: src/library/map/track_geotag.rs:345
+#, rust-format
+msgid "{n} outside track time"
+msgstr "{n} fuori dall'orario della traccia"
+
+#: src/library/map/track_geotag.rs:351
+#, rust-format
+msgid "{n} already geotagged"
+msgstr "{n} già geotaggate"
+
+#: src/library/map/track_geotag.rs:451
+#, rust-format
+msgid "Geotagged {n} photo from track"
+msgid_plural "Geotagged {n} photos from track"
+msgstr[0] "Geotaggata {n} foto dalla traccia"
+msgstr[1] "Geotaggate {n} foto dalla traccia"
+
+#: src/library/map/track_geotag.rs:471
+msgid "Could Not Geotag All Photos"
+msgstr "Impossibile geotaggare tutte le foto"
+
+#: src/library/map/track_geotag.rs:473
+#, rust-format
+msgid "Immich rejected a location update: {err}"
+msgstr "Immich ha rifiutato un aggiornamento della posizione: {err}"
+
+#: src/library/map/track_geotag/parser.rs:54
+msgid "Track file exceeds the 50 MB size limit."
+msgstr "Il file di traccia supera il limite di dimensione di 50 MB."
+
+#: src/library/map/track_geotag/parser.rs:57
+msgid "Could not read the track file as UTF-8 text."
+msgstr "Impossibile leggere il file di traccia come testo UTF-8."
+
+#: src/library/map/track_geotag/parser.rs:74
+msgid ""
+"Unsupported track format. Select a GPX (.gpx) or GeoJSON (.geojson / .json) "
+"file."
+msgstr "Formato traccia non supportato. Seleziona un file GPX (.gpx) o GeoJSON (.geojson / .json)."
+
+#: src/library/map/track_geotag/parser.rs:79
+msgid "This track does not contain any GPS points with timestamps."
+msgstr "Questa traccia non contiene punti GPS con timestamp."
+
+#: src/library/map/track_geotag/parser.rs:87
+msgid "Could not parse the GPX XML document."
+msgstr "Impossibile analizzare il documento XML GPX."
+
+#: src/library/map/track_geotag/parser.rs:90
+msgid "The XML file is not a GPX document."
+msgstr "Il file XML non è un documento GPX."
+
+#: src/library/map/track_geotag/parser.rs:173
+msgid "Could not parse the GeoJSON file."
+msgstr "Impossibile analizzare il file GeoJSON."
+
+#: src/library/map/track_geotag/widgets.rs:125
+msgid "Track File"
+msgstr "File di traccia"
+
+#: src/library/map/track_geotag/widgets.rs:126
+msgid "Choose a GPX (.gpx) or GeoJSON (.geojson) track…"
+msgstr "Scegli una traccia GPX (.gpx) o GeoJSON (.geojson)…"
+
+#: src/library/map/track_geotag/widgets.rs:210
+msgid "Use photo timestamp as-is (UTC)"
+msgstr "Usa il timestamp della foto così com'è (UTC)"
+
+#: src/library/map/track_geotag/widgets.rs:216
+msgid "Camera Time Zone"
+msgstr "Fuso orario fotocamera"
+
+#: src/library/map/track_geotag/widgets.rs:218
+msgid "Re-interpret local camera clock if photos lacked a time zone"
+msgstr "Reinterpreta l'orologio locale della fotocamera se le foto non avevano un fuso orario"
+
+#: src/library/map/track_geotag/widgets.rs:242
+msgid "Clock Offset (Hours)"
+msgstr "Scostamento orologio (ore)"
+
+#: src/library/map/track_geotag/widgets.rs:243
+msgid "Clock Offset (Minutes)"
+msgstr "Scostamento orologio (minuti)"
+
+#: src/library/map/track_geotag/widgets.rs:244
+msgid "Clock Offset (Seconds)"
+msgstr "Scostamento orologio (secondi)"
+
+#: src/library/map/track_geotag/widgets.rs:250
+#: src/library/map/track_geotag/widgets.rs:269
+msgid "5 minutes"
+msgstr "5 minuti"
+
+#: src/library/map/track_geotag/widgets.rs:251
+#: src/library/map/track_geotag/widgets.rs:270
+msgid "15 minutes"
+msgstr "15 minuti"
+
+#: src/library/map/track_geotag/widgets.rs:252
+#: src/library/map/track_geotag/widgets.rs:271
+#: src/library/shared_link_dialog.rs:21
+msgid "1 hour"
+msgstr "1 ora"
+
+#: src/library/map/track_geotag/widgets.rs:253
+msgid "6 hours"
+msgstr "6 ore"
+
+#: src/library/map/track_geotag/widgets.rs:254
+msgid "24 hours"
+msgstr "24 ore"
+
+#: src/library/map/track_geotag/widgets.rs:258
+msgid "Max Interpolation Gap"
+msgstr "Intervallo massimo di interpolazione"
+
+#: src/library/map/track_geotag/widgets.rs:259
+msgid "Largest time gap bridged between two track points"
+msgstr "Intervallo di tempo più grande coperto tra due punti della traccia"
+
+#: src/library/map/track_geotag/widgets.rs:267
+msgid "Exact bounds only"
+msgstr "Solo limiti esatti"
+
+#: src/library/map/track_geotag/widgets.rs:268
+msgid "1 minute"
+msgstr "1 minuto"
+
+#: src/library/map/track_geotag/widgets.rs:275
+msgid "Track Endpoint Tolerance"
+msgstr "Tolleranza agli estremi della traccia"
+
+#: src/library/map/track_geotag/widgets.rs:277
+msgid "Snap photos taken slightly before or after the track"
+msgstr "Aggancia le foto scattate poco prima o dopo la traccia"
+
+#: src/library/map/track_geotag/widgets.rs:286
+msgid "Skip Already Geotagged Photos"
+msgstr "Salta le foto già geotaggate"
+
+#: src/library/map/track_geotag/widgets.rs:294
+msgid "Preview Matches"
+msgstr "Anteprima corrispondenze"
+
+#: src/library/map/track_geotag/widgets.rs:318
+msgid "Time Zone & Clock Offset"
+msgstr "Fuso orario e scostamento orologio"
+
+#: src/library/map/track_geotag/widgets.rs:319
+msgid "Align camera timestamps with the GPS track"
+msgstr "Allinea i timestamp della fotocamera alla traccia GPS"
+
+#: src/library/map/track_geotag/widgets.rs:327
+msgid "Matching Rules"
+msgstr "Regole di corrispondenza"
+
+#: src/library/map/track_geotag/widgets.rs:328
+msgid "Interpolation gap and overwrite options"
+msgstr "Opzioni di intervallo di interpolazione e sovrascrittura"
+
+#: src/library/map/track_geotag/widgets.rs:357
+msgid "Geotag from Track"
+msgstr "Geotag da traccia"
+
+#: src/library/map/track_geotag/widgets.rs:473
+#, rust-format
+msgid "±{s}s"
+msgstr "±{s} s"
+
+#: src/library/map/track_geotag/widgets.rs:477
+#, rust-format
+msgid "endpoint ±{s}s"
+msgstr "estremo ±{s} s"
+
+#: src/library/map/track_geotag/widgets.rs:490
+msgid "Include this photo"
+msgstr "Includi questa foto"
+
+#: src/library/map/view.rs:250
 msgid "This Area"
 msgstr "Quest'area"
 
@@ -4393,7 +4856,7 @@ msgstr "Quest'area"
 msgid "Zoom to Area"
 msgstr "Zoom sull'area"
 
-#: src/library/map/view/render.rs:274
+#: src/library/map/view/render.rs:273
 msgid "Map Area"
 msgstr "Area della mappa"
 
@@ -4412,8 +4875,12 @@ msgstr[0] "{n} file"
 msgstr[1] "{n} file"
 
 #: src/library/masonry/canvas_helpers.rs:144
-msgid "Your API key is missing permissions required to view thumbnails. Please ensure the key has 'asset.view' enabled."
-msgstr "Alla chiave API mancano i permessi necessari per visualizzare le miniature. Verificare che la chiave abbia abilitato 'asset.view'."
+msgid ""
+"Your API key is missing permissions required to view thumbnails. Please "
+"ensure the key has 'asset.view' enabled."
+msgstr ""
+"Alla chiave API mancano i permessi necessari per visualizzare le miniature. "
+"Verificare che la chiave abbia abilitato 'asset.view'."
 
 #: src/library/memories.rs:161
 #, rust-format
@@ -4569,7 +5036,9 @@ msgstr "Copia offline di '{name}' rimossa"
 
 #: src/library/offline_ui.rs:227 src/library/offline_ui.rs:296
 msgid "Enable Cache Files on Disk in Settings to save albums offline"
-msgstr "Attiva «Memorizza file nella cache su disco» nelle Impostazioni per salvare gli album offline"
+msgstr ""
+"Attiva «Memorizza file nella cache su disco» nelle Impostazioni per salvare "
+"gli album offline"
 
 #: src/library/offline_ui.rs:233
 msgid "Connect to the server to make this album available offline"
@@ -4598,8 +5067,11 @@ msgid "Offline sync incomplete"
 msgstr "Sincronizzazione offline incompleta"
 
 #: src/library/offline_ui.rs:270
-msgid "Connect to the Immich server or turn off Offline Mode to view this page."
-msgstr "Connettiti al server Immich o disattiva la modalità offline per visualizzare questa pagina."
+msgid ""
+"Connect to the Immich server or turn off Offline Mode to view this page."
+msgstr ""
+"Connettiti al server Immich o disattiva la modalità offline per visualizzare "
+"questa pagina."
 
 #: src/library/offline_ui.rs:280 src/library/sharing_view.rs:201
 #: src/library/workflows_view.rs:238 src/library/workflows_view.rs:333
@@ -4671,7 +5143,9 @@ msgstr "Impossibile revocare l'accesso"
 
 #: src/library/people_share_dialog.rs:271
 msgid "No other users found. Listing users needs the 'user.read' permission."
-msgstr "Nessun altro utente trovato. Elencare gli utenti richiede il permesso 'user.read'."
+msgstr ""
+"Nessun altro utente trovato. Elencare gli utenti richiede il permesso "
+"'user.read'."
 
 #: src/library/people_share_dialog.rs:273 src/library/people_view.rs:221
 #: src/library/sharing_view.rs:348
@@ -4713,7 +5187,9 @@ msgstr "Nessuna persona"
 
 #: src/library/people_view.rs:216
 msgid "People appear here once Immich has recognized faces in your photos."
-msgstr "Le persone appariranno qui quando Immich avrà riconosciuto i volti nelle tue foto."
+msgstr ""
+"Le persone appariranno qui quando Immich avrà riconosciuto i volti nelle tue "
+"foto."
 
 #: src/library/people_view.rs:220 src/library/places_view.rs:286
 msgid "No Matches"
@@ -4755,7 +5231,7 @@ msgstr "Rinomina persona"
 msgid "This name is used in search and on the People page."
 msgstr "Questo nome viene usato nella ricerca e nella pagina Persone."
 
-#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:269
+#: src/library/people_view/bulk.rs:75 src/library/window_layout/bulk_bar.rs:288
 msgid "Clear selection"
 msgstr "Annulla selezione"
 
@@ -4795,8 +5271,12 @@ msgstr "Unisci"
 
 #: src/library/person_merge_dialog.rs:95
 #, rust-format
-msgid "Pick the people who are really {name}. Their faces move to {name} and they're removed. This can't be undone."
-msgstr "Seleziona le persone che corrispondono a {name}. I loro volti verranno assegnati a {name} e saranno rimosse. L'azione non può essere annullata."
+msgid ""
+"Pick the people who are really {name}. Their faces move to {name} and "
+"they're removed. This can't be undone."
+msgstr ""
+"Seleziona le persone che corrispondono a {name}. I loro volti verranno "
+"assegnati a {name} e saranno rimosse. L'azione non può essere annullata."
 
 #: src/library/person_merge_dialog.rs:124
 #, rust-format
@@ -5239,7 +5719,8 @@ msgstr "Caricamento di tutte le foto da selezionare…"
 
 #: src/library/select_all.rs:48
 msgid "Some photos couldn't be loaded, so not all are selected"
-msgstr "Impossibile caricare alcune foto, pertanto non tutte sono state selezionate"
+msgstr ""
+"Impossibile caricare alcune foto, pertanto non tutte sono state selezionate"
 
 #: src/library/server_stats_dialog.rs:23
 msgid "Server statistics"
@@ -5260,11 +5741,17 @@ msgstr "Totale"
 
 #: src/library/server_stats_dialog.rs:145
 msgid "Server-wide statistics require administrator access."
-msgstr "Le statistiche globali del server richiedono l'accesso di amministratore."
+msgstr ""
+"Le statistiche globali del server richiedono l'accesso di amministratore."
 
 #: src/library/server_stats_dialog.rs:163
-msgid "Your API key must include the 'server.about', 'server.versionCheck', 'server.statistics', and 'asset.statistics' permissions to view stats."
-msgstr "La chiave API deve includere i permessi 'server.about', 'server.versionCheck', 'server.statistics' e 'asset.statistics' per visualizzare le statistiche."
+msgid ""
+"Your API key must include the 'server.about', 'server.versionCheck', "
+"'server.statistics', and 'asset.statistics' permissions to view stats."
+msgstr ""
+"La chiave API deve includere i permessi 'server.about', "
+"'server.versionCheck', 'server.statistics' e 'asset.statistics' per "
+"visualizzare le statistiche."
 
 #: src/library/server_stats_dialog.rs:168
 msgid "Unable to load statistics"
@@ -5282,10 +5769,6 @@ msgstr "{used} di {quota}"
 #: src/library/shared_link_dialog.rs:20
 msgid "Never"
 msgstr "Mai"
-
-#: src/library/shared_link_dialog.rs:21
-msgid "1 hour"
-msgstr "1 ora"
 
 #: src/library/shared_link_dialog.rs:22
 msgid "1 day"
@@ -5375,8 +5858,12 @@ msgid "Photos in Link"
 msgstr "Foto nel collegamento"
 
 #: src/library/shared_link_photos.rs:77
-msgid "Tap photos to take them out. To add some, select them in your library and choose Add to Share Link."
-msgstr "Tocca le foto per rimuoverle. Per aggiungerne altre, selezionale nella raccolta e scegli «Aggiungi a collegamento di condivisione»."
+msgid ""
+"Tap photos to take them out. To add some, select them in your library and "
+"choose Add to Share Link."
+msgstr ""
+"Tocca le foto per rimuoverle. Per aggiungerne altre, selezionale nella "
+"raccolta e scegli «Aggiungi a collegamento di condivisione»."
 
 #: src/library/shared_link_photos.rs:111
 #, rust-format
@@ -5417,8 +5904,12 @@ msgid "No Links to Add To"
 msgstr "Nessun collegamento a cui aggiungere"
 
 #: src/library/shared_link_photos.rs:320
-msgid "Albums' links always show the whole album. Make a link for some photos with Create Share Link first."
-msgstr "I collegamenti agli album mostrano sempre l'intero album. Crea prima un collegamento per alcune foto con «Crea collegamento di condivisione»."
+msgid ""
+"Albums' links always show the whole album. Make a link for some photos with "
+"Create Share Link first."
+msgstr ""
+"I collegamenti agli album mostrano sempre l'intero album. Crea prima un "
+"collegamento per alcune foto con «Crea collegamento di condivisione»."
 
 #: src/library/shared_link_photos.rs:339 src/library/shared_link_qr.rs:115
 #: src/library/shared_link_qr.rs:129
@@ -5470,8 +5961,12 @@ msgid "No Shared Links"
 msgstr "Nessun collegamento condiviso"
 
 #: src/library/shared_links_view.rs:47
-msgid "Create one from an album's or a photo's right-click menu, or from a selection."
-msgstr "Creane uno dal menu contestuale di un album o di una foto, oppure da una selezione."
+msgid ""
+"Create one from an album's or a photo's right-click menu, or from a "
+"selection."
+msgstr ""
+"Creane uno dal menu contestuale di un album o di una foto, oppure da una "
+"selezione."
 
 #: src/library/shared_links_view.rs:112
 msgid "Could Not Load Shared Links"
@@ -5499,7 +5994,9 @@ msgstr "Eliminare questo collegamento?"
 
 #: src/library/shared_links_view.rs:378
 msgid "Anyone using it will lose access. This can't be undone."
-msgstr "Chiunque lo stia utilizzando ne perderà l'accesso. L'azione non può essere annullata."
+msgstr ""
+"Chiunque lo stia utilizzando ne perderà l'accesso. L'azione non può essere "
+"annullata."
 
 #: src/library/shared_links_view.rs:394
 msgid "Could Not Delete Link"
@@ -5549,8 +6046,12 @@ msgid "Sharing With You"
 msgstr "Condivisione con te"
 
 #: src/library/sharing_view.rs:45
-msgid "People who added you as a partner. Switch one on to see their photos in Photos."
-msgstr "Persone che ti hanno aggiunto come partner. Attiva l'opzione per visualizzare le loro foto in Foto."
+msgid ""
+"People who added you as a partner. Switch one on to see their photos in "
+"Photos."
+msgstr ""
+"Persone che ti hanno aggiunto come partner. Attiva l'opzione per "
+"visualizzare le loro foto in Foto."
 
 #: src/library/sharing_view.rs:109
 msgid "Could Not Load Partners"
@@ -5599,7 +6100,9 @@ msgstr "Caricamento persone…"
 
 #: src/library/sharing_view.rs:346
 msgid "No other people found. Listing people needs the 'user.read' permission."
-msgstr "Nessun'altra persona trovata. L'elenco delle persone richiede il permesso 'user.read'."
+msgstr ""
+"Nessun'altra persona trovata. L'elenco delle persone richiede il permesso "
+"'user.read'."
 
 #: src/library/sharing_view.rs:379
 msgid "Add Partner"
@@ -5611,8 +6114,12 @@ msgid "Share your library with {name}?"
 msgstr "Condividere la raccolta con {name}?"
 
 #: src/library/sharing_view.rs:403
-msgid "They'll be able to see all your photos and videos. You can stop sharing at any time."
-msgstr "Potrà visualizzare tutte le tue foto e i tuoi video. Puoi interrompere la condivisione in qualsiasi momento."
+msgid ""
+"They'll be able to see all your photos and videos. You can stop sharing at "
+"any time."
+msgstr ""
+"Potrà visualizzare tutte le tue foto e i tuoi video. Puoi interrompere la "
+"condivisione in qualsiasi momento."
 
 #: src/library/sharing_view.rs:413
 msgid "Could Not Add Partner"
@@ -5775,7 +6282,8 @@ msgstr "Apri menu contestuale"
 
 #: src/library/shortcuts_dialog.rs:52
 msgid "Or the Menu key; in the grid, the viewer, and on album tiles"
-msgstr "O il tasto Menu; nella griglia, nel visualizzatore e nei riquadri degli album"
+msgstr ""
+"O il tasto Menu; nella griglia, nel visualizzatore e nei riquadri degli album"
 
 #: src/library/shortcuts_dialog.rs:70
 msgid "Move between photos"
@@ -5835,8 +6343,11 @@ msgid "Select a whole day"
 msgstr "Seleziona un'intera giornata"
 
 #: src/library/shortcuts_dialog.rs:103
-msgid "The focused photo's day or month; or tap its date heading while selecting"
-msgstr "Il giorno o il mese della foto evidenziata, oppure tocca la sua intestazione di data durante la selezione"
+msgid ""
+"The focused photo's day or month; or tap its date heading while selecting"
+msgstr ""
+"Il giorno o il mese della foto evidenziata, oppure tocca la sua intestazione "
+"di data durante la selezione"
 
 #: src/library/shortcuts_dialog.rs:106
 msgid "Copy selection"
@@ -5844,7 +6355,9 @@ msgstr "Copia selezione"
 
 #: src/library/shortcuts_dialog.rs:108
 msgid "Paste into an album to add them; one photo copies as a picture"
-msgstr "Incolla in un album per aggiungerli; una singola foto viene copiata come immagine"
+msgstr ""
+"Incolla in un album per aggiungerli; una singola foto viene copiata come "
+"immagine"
 
 #: src/library/shortcuts_dialog.rs:110
 msgid "Exit selection mode"
@@ -5924,7 +6437,8 @@ msgstr "Seleziona tutto il testo riconosciuto"
 
 #: src/library/shortcuts_dialog.rs:153
 msgid "Drag across text to select it; Ctrl-click adds or removes a box"
-msgstr "Trascina sul testo per selezionarlo; Ctrl-clic aggiunge o rimuove una casella"
+msgstr ""
+"Trascina sul testo per selezionarlo; Ctrl-clic aggiunge o rimuove una casella"
 
 #: src/library/shortcuts_dialog.rs:156
 msgid "Copy recognized text"
@@ -5948,7 +6462,8 @@ msgstr "Attiva/Disattiva schermo intero"
 
 #: src/library/shortcuts_dialog.rs:171
 msgid "Or the header button; double-click a video; Esc exits"
-msgstr "Oppure il pulsante nell'intestazione; doppio clic su un video; Esc per uscire"
+msgstr ""
+"Oppure il pulsante nell'intestazione; doppio clic su un video; Esc per uscire"
 
 #: src/library/shortcuts_dialog.rs:174
 msgid "Play or stop a live photo"
@@ -5968,7 +6483,9 @@ msgstr "Modalità revisione / selezione"
 
 #: src/library/shortcuts_dialog.rs:182
 msgid "Auto-advances on Favorite (F), Reject to trash (X), or 1–5 star rating"
-msgstr "Avanza automaticamente con Preferito (F), Cestino (X) o valutazione 1–5 stelle"
+msgstr ""
+"Avanza automaticamente con Preferito (F), Cestino (X) o valutazione 1–5 "
+"stelle"
 
 #: src/library/shortcuts_dialog.rs:185
 msgid "Compare side by side"
@@ -5976,7 +6493,9 @@ msgstr "Confronta affiancate"
 
 #: src/library/shortcuts_dialog.rs:187
 msgid "Left/Right switch candidate, S swaps, +/- zoom in sync, 1/2 favorite"
-msgstr "Sinistra/Destra cambia candidata, S scambia, +/- zoom sincronizzato, 1/2 preferita"
+msgstr ""
+"Sinistra/Destra cambia candidata, S scambia, +/- zoom sincronizzato, 1/2 "
+"preferita"
 
 #: src/library/shortcuts_dialog.rs:193
 msgid "Pause or resume"
@@ -6102,12 +6621,12 @@ msgstr "Foto a 360°"
 msgid "Video"
 msgstr "Video"
 
-#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:100
+#: src/library/sidebar.rs:37 src/settings_window/connectivity.rs:107
 #: src/settings_window/status.rs:48
 msgid "Connection"
 msgstr "Connessione"
 
-#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:39
+#: src/library/sidebar.rs:38 src/settings_window/connectivity.rs:44
 #: src/settings_window/status.rs:50
 msgid "Server"
 msgstr "Server"
@@ -6347,8 +6866,11 @@ msgid "Search is unavailable while offline."
 msgstr "La ricerca non è disponibile in modalità offline."
 
 #: src/library/source_loading.rs:259
-msgid "Not available offline. Open while online or make album available offline."
-msgstr "Non disponibile offline. Apri mentre sei online o rendi l'album disponibile offline."
+msgid ""
+"Not available offline. Open while online or make album available offline."
+msgstr ""
+"Non disponibile offline. Apri mentre sei online o rendi l'album disponibile "
+"offline."
 
 #: src/library/source_loading/pages.rs:95
 #, rust-format
@@ -6443,9 +6965,14 @@ msgstr "Caricamento in coda"
 #: src/library/staging_view/album_picker.rs:53
 #, rust-format
 msgid "{n} file queued for upload. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload. Progress is visible in the queue inspector."
-msgstr[0] "{n} file in coda per il caricamento. L'avanzamento è visibile nell'ispettore coda."
-msgstr[1] "{n} file in coda per il caricamento. L'avanzamento è visibile nell'ispettore coda."
+msgid_plural ""
+"{n} files queued for upload. Progress is visible in the queue inspector."
+msgstr[0] ""
+"{n} file in coda per il caricamento. L'avanzamento è visibile nell'ispettore "
+"coda."
+msgstr[1] ""
+"{n} file in coda per il caricamento. L'avanzamento è visibile nell'ispettore "
+"coda."
 
 #: src/library/staging_view/album_picker.rs:62
 msgid "Upload Failed"
@@ -6456,7 +6983,8 @@ msgstr "Caricamento non riuscito"
 msgid "{n} file failed to enqueue. Check the logs for details."
 msgid_plural "All {n} files failed to enqueue. Check the logs for details."
 msgstr[0] "Impossibile accodare {n} file. Controllare i log per i dettagli."
-msgstr[1] "Impossibile accodare tutti i {n} file. Controllare i log per i dettagli."
+msgstr[1] ""
+"Impossibile accodare tutti i {n} file. Controllare i log per i dettagli."
 
 #: src/library/staging_view/album_picker.rs:74
 msgid "Upload Partially Queued"
@@ -6466,8 +6994,10 @@ msgstr "Caricamento parzialmente in coda"
 #, rust-format
 msgid "{n} file queued, {skipped} skipped (hash or path errors)."
 msgid_plural "{n} files queued, {skipped} skipped (hash or path errors)."
-msgstr[0] "{n} file in coda, {skipped} ignorato (errori di hash o di percorso)."
-msgstr[1] "{n} file in coda, {skipped} ignorati (errori di hash o di percorso)."
+msgstr[0] ""
+"{n} file in coda, {skipped} ignorato (errori di hash o di percorso)."
+msgstr[1] ""
+"{n} file in coda, {skipped} ignorati (errori di hash o di percorso)."
 
 #: src/library/staging_view/layout.rs:59 src/library/staging_view/layout.rs:151
 msgid "Add Files…"
@@ -6483,7 +7013,8 @@ msgstr "Rimuovi i selezionati dal caricamento"
 
 #: src/library/staging_view/layout.rs:104
 msgid "Server offline — uploads will queue until reconnected"
-msgstr "Server offline — i caricamenti rimarranno in coda fino alla riconnessione"
+msgstr ""
+"Server offline — i caricamenti rimarranno in coda fino alla riconnessione"
 
 #: src/library/staging_view/layout.rs:157
 msgid "No Files Staged"
@@ -6550,17 +7081,33 @@ msgstr[1] "Carica {n} file"
 
 #: src/library/staging_view/model_helpers.rs:177
 #, rust-format
-msgid "{n} file queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to “{album}”. Progress is visible in the queue inspector."
-msgstr[0] "{n} file in coda per il caricamento in «{album}». L'avanzamento è visibile nell'ispettore coda."
-msgstr[1] "{n} file in coda per il caricamento in «{album}». L'avanzamento è visibile nell'ispettore coda."
+msgid ""
+"{n} file queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to “{album}”. Progress is visible in the queue "
+"inspector."
+msgstr[0] ""
+"{n} file in coda per il caricamento in «{album}». L'avanzamento è visibile "
+"nell'ispettore coda."
+msgstr[1] ""
+"{n} file in coda per il caricamento in «{album}». L'avanzamento è visibile "
+"nell'ispettore coda."
 
 #: src/library/staging_view/model_helpers.rs:185
 #, rust-format
-msgid "{n} file queued for upload to your library. Progress is visible in the queue inspector."
-msgid_plural "{n} files queued for upload to your library. Progress is visible in the queue inspector."
-msgstr[0] "{n} file in coda per il caricamento nella libreria. L'avanzamento è visibile nell'ispettore coda."
-msgstr[1] "{n} file in coda per il caricamento nella libreria. L'avanzamento è visibile nell'ispettore coda."
+msgid ""
+"{n} file queued for upload to your library. Progress is visible in the queue "
+"inspector."
+msgid_plural ""
+"{n} files queued for upload to your library. Progress is visible in the "
+"queue inspector."
+msgstr[0] ""
+"{n} file in coda per il caricamento nella libreria. L'avanzamento è visibile "
+"nell'ispettore coda."
+msgstr[1] ""
+"{n} file in coda per il caricamento nella libreria. L'avanzamento è visibile "
+"nell'ispettore coda."
 
 #: src/library/staging_view/model_helpers.rs:195
 #, rust-format
@@ -6644,8 +7191,11 @@ msgid "No Tags"
 msgstr "Nessun tag"
 
 #: src/library/tags_view.rs:122
-msgid "Create a tag with New Tag, or tag photos from the lightbox details pane."
-msgstr "Crea un tag con «Nuovo tag», oppure applica tag alle foto dal riquadro dettagli del visualizzatore."
+msgid ""
+"Create a tag with New Tag, or tag photos from the lightbox details pane."
+msgstr ""
+"Crea un tag con «Nuovo tag», oppure applica tag alle foto dal riquadro "
+"dettagli del visualizzatore."
 
 #: src/library/tags_view.rs:125
 msgid "No Tags Inside"
@@ -6711,7 +7261,9 @@ msgstr "Eliminare “{name}”?"
 
 #: src/library/tags_view.rs:339
 msgid "The tag is removed from every photo. This can't be undone."
-msgstr "Il tag verrà rimosso da tutte le foto. Questa operazione non può essere annullata."
+msgstr ""
+"Il tag verrà rimosso da tutte le foto. Questa operazione non può essere "
+"annullata."
 
 #: src/library/tags_view.rs:344
 msgid "Could Not Delete Tag"
@@ -6827,8 +7379,12 @@ msgid "No cached photos for this month"
 msgstr "Nessuna foto nella cache per questo mese"
 
 #: src/library/trash_view.rs:36
-msgid "Immich permanently deletes trashed items after its retention period (30 days by default)."
-msgstr "Immich elimina definitivamente gli elementi nel cestino dopo il periodo di conservazione (30 giorni per impostazione predefinita)."
+msgid ""
+"Immich permanently deletes trashed items after its retention period (30 days "
+"by default)."
+msgstr ""
+"Immich elimina definitivamente gli elementi nel cestino dopo il periodo di "
+"conservazione (30 giorni per impostazione predefinita)."
 
 #: src/library/trash_view.rs:67
 msgid "Restore All"
@@ -6856,7 +7412,9 @@ msgstr "Eliminare definitivamente questo elemento?"
 
 #: src/library/trash_view.rs:189
 msgid "This can't be undone. Local copies in your watch folders are kept."
-msgstr "Questa operazione non può essere annullata. Le copie locali nelle cartelle monitorate verranno mantenute."
+msgstr ""
+"Questa operazione non può essere annullata. Le copie locali nelle cartelle "
+"monitorate verranno mantenute."
 
 #: src/library/trash_view.rs:218
 msgid "Could Not Delete"
@@ -6867,8 +7425,11 @@ msgid "Empty the trash?"
 msgstr "Svuotare il cestino?"
 
 #: src/library/trash_view.rs:238
-msgid "Everything in the Immich trash is deleted permanently. This can't be undone."
-msgstr "Tutti gli elementi nel cestino di Immich verranno eliminati definitivamente. Questa operazione non può essere annullata."
+msgid ""
+"Everything in the Immich trash is deleted permanently. This can't be undone."
+msgstr ""
+"Tutti gli elementi nel cestino di Immich verranno eliminati definitivamente. "
+"Questa operazione non può essere annullata."
 
 #: src/library/trash_view.rs:244
 msgid "Could Not Empty Trash"
@@ -6921,14 +7482,22 @@ msgstr "Seleziona le foto, quindi «Cambia data»"
 msgid "Select photos, then Add Location"
 msgstr "Seleziona le foto, quindi «Aggiungi posizione»"
 
-#: src/library/utilities.rs:189
+#: src/library/utilities.rs:184
+msgid "Import Track"
+msgstr "Importa traccia"
+
+#: src/library/utilities.rs:188
+msgid "Geotag photos from a GPX or GeoJSON track"
+msgstr "Geotagga le foto da una traccia GPX o GeoJSON"
+
+#: src/library/utilities.rs:210
+msgid "No photos to geotag"
+msgstr "Nessuna foto da geotaggare"
+
+#: src/library/utilities.rs:230
 #, rust-format
 msgid "{size} in all"
 msgstr "{size} in totale"
-
-#: src/library/utilities/controls.rs:30 src/settings_window/behavior.rs:182
-msgid "All Files"
-msgstr "Tutti i file"
 
 #: src/library/utilities/controls.rs:32
 msgid "Kind of file"
@@ -7153,47 +7722,51 @@ msgstr "Sincronizzazione"
 msgid "Link"
 msgstr "Collega"
 
-#: src/library/window_layout/bulk_bar.rs:71
+#: src/library/window_layout/bulk_bar.rs:81
 msgid "Edit Tags…"
 msgstr "Modifica tag…"
 
-#: src/library/window_layout/bulk_bar.rs:72
+#: src/library/window_layout/bulk_bar.rs:82
 msgid "Set Rating…"
 msgstr "Imposta valutazione…"
 
-#: src/library/window_layout/bulk_bar.rs:73
+#: src/library/window_layout/bulk_bar.rs:83
 msgid "Link as Live Photo"
 msgstr "Collega come Live Photo"
 
-#: src/library/window_layout/bulk_bar.rs:83
+#: src/library/window_layout/bulk_bar.rs:85
+msgid "Geotag from Track…"
+msgstr "Geotag da traccia…"
+
+#: src/library/window_layout/bulk_bar.rs:94
 msgid "Add to album"
 msgstr "Aggiungi all'album"
 
-#: src/library/window_layout/bulk_bar.rs:84
+#: src/library/window_layout/bulk_bar.rs:95
 msgid "Stack selected"
 msgstr "Impila selezionati"
 
-#: src/library/window_layout/bulk_bar.rs:86
+#: src/library/window_layout/bulk_bar.rs:97
 msgid "Remove from album"
 msgstr "Rimuovi dall'album"
 
-#: src/library/window_layout/bulk_bar.rs:239
+#: src/library/window_layout/bulk_bar.rs:258
 msgid "Set location for selected"
 msgstr "Imposta posizione per i selezionati"
 
-#: src/library/window_layout/bulk_bar.rs:243
+#: src/library/window_layout/bulk_bar.rs:262
 msgid "Change date for selected"
 msgstr "Cambia data per i selezionati"
 
-#: src/library/window_layout/bulk_bar.rs:260
+#: src/library/window_layout/bulk_bar.rs:279
 msgid "Delete selected"
 msgstr "Elimina selezionati"
 
-#: src/library/window_layout/bulk_bar.rs:265
+#: src/library/window_layout/bulk_bar.rs:284
 msgid "Download selected"
 msgstr "Scarica selezionati"
 
-#: src/library/window_layout/bulk_bar.rs:274
+#: src/library/window_layout/bulk_bar.rs:293
 msgid "Share selected"
 msgstr "Condividi selezionati"
 
@@ -7417,8 +7990,12 @@ msgid "Mimick: Connection lost"
 msgstr "Mimick: Connessione persa"
 
 #: src/notifications.rs:57
-msgid "Could not reach the Immich server. Uploads will resume automatically when connectivity is restored."
-msgstr "Impossibile raggiungere il server Immich. I caricamenti riprenderanno automaticamente al ripristino della connessione."
+msgid ""
+"Could not reach the Immich server. Uploads will resume automatically when "
+"connectivity is restored."
+msgstr ""
+"Impossibile raggiungere il server Immich. I caricamenti riprenderanno "
+"automaticamente al ripristino della connessione."
 
 #: src/queue_manager.rs:268
 #, rust-format
@@ -7456,8 +8033,11 @@ msgid "Upload failed for {path}"
 msgstr "Caricamento non riuscito per {path}"
 
 #: src/queue_manager/progress.rs:274
-msgid "Review the latest server and permission settings, then retry the failed item."
-msgstr "Verificare le impostazioni più recenti del server e dei permessi, quindi riprovare l'elemento non riuscito."
+msgid ""
+"Review the latest server and permission settings, then retry the failed item."
+msgstr ""
+"Verificare le impostazioni più recenti del server e dei permessi, quindi "
+"riprovare l'elemento non riuscito."
 
 #: src/queue_manager/progress.rs:287
 msgid "Queued for retry"
@@ -7481,16 +8061,23 @@ msgid "Detailed Logs"
 msgstr "Log dettagliati"
 
 #: src/settings_window/actions_ui.rs:23
-msgid "Record more while you reproduce a problem, then export. The log grows faster."
-msgstr "Registra più informazioni durante la riproduzione del problema, quindi esporta. Il log cresce più rapidamente."
+msgid ""
+"Record more while you reproduce a problem, then export. The log grows faster."
+msgstr ""
+"Registra più informazioni durante la riproduzione del problema, quindi "
+"esporta. Il log cresce più rapidamente."
 
 #: src/settings_window/actions_ui.rs:32
 msgid "Export Diagnostics"
 msgstr "Esporta diagnostica"
 
 #: src/settings_window/actions_ui.rs:34
-msgid "For bug reports: settings, status, and the end of the log, with private details removed."
-msgstr "Per le segnalazioni di bug: impostazioni, stato e la fine del log, con i dati riservati rimossi."
+msgid ""
+"For bug reports: settings, status, and the end of the log, with private "
+"details removed."
+msgstr ""
+"Per le segnalazioni di bug: impostazioni, stato e la fine del log, con i "
+"dati riservati rimossi."
 
 #: src/settings_window/appearance.rs:22
 msgid "Style"
@@ -7504,53 +8091,61 @@ msgstr "Tema chiaro"
 msgid "Dark Theme"
 msgstr "Tema scuro"
 
-#: src/settings_window/apply.rs:183
+#: src/settings_window/apply.rs:192
 msgid "Secrets Stored in Files"
 msgstr "Segreti memorizzati nei file"
 
-#: src/settings_window/apply.rs:187
+#: src/settings_window/apply.rs:194
 msgid "API Key Stored in a File"
 msgstr "Chiave API memorizzata in un file"
 
-#: src/settings_window/apply.rs:191
+#: src/settings_window/apply.rs:196
 msgid "Custom Proxy Headers Stored in a File"
 msgstr "Intestazioni proxy personalizzate memorizzate in un file"
 
-#: src/settings_window/apply.rs:199
+#: src/settings_window/apply.rs:198
+msgid "Certificate Password Stored in a File"
+msgstr "Password del certificato memorizzata in un file"
+
+#: src/settings_window/apply.rs:206
 msgid "Settings Saved"
 msgstr "Impostazioni salvate"
 
-#: src/settings_window/apply.rs:200
+#: src/settings_window/apply.rs:207
 msgid "Mimick saved the updated settings successfully."
 msgstr "Mimick ha salvato le impostazioni aggiornate con successo."
 
-#: src/settings_window/apply.rs:236
+#: src/settings_window/apply.rs:243
 msgid "Startup Permission Needed"
 msgstr "Autorizzazione all'avvio necessaria"
 
-#: src/settings_window/apply.rs:237
+#: src/settings_window/apply.rs:244
 msgid "Mimick was not allowed to start automatically at login."
 msgstr "A Mimick non è stato consentito l'avvio automatico all'accesso."
 
-#: src/settings_window/apply.rs:239
+#: src/settings_window/apply.rs:246
 msgid "Could Not Update Startup Setting"
 msgstr "Impossibile aggiornare l'impostazione di avvio"
 
-#: src/settings_window/apply.rs:274
+#: src/settings_window/apply.rs:281
 msgid "Could Not Save Settings"
 msgstr "Impossibile salvare le impostazioni"
 
-#: src/settings_window/apply.rs:275
+#: src/settings_window/apply.rs:282
 msgid "Mimick could not write the updated configuration to disk."
 msgstr "Mimick non ha potuto scrivere la configurazione aggiornata sul disco."
 
-#: src/settings_window/apply.rs:307
+#: src/settings_window/apply.rs:316
 msgid "Could Not Save API Key"
 msgstr "Impossibile salvare la chiave API"
 
-#: src/settings_window/apply.rs:326
+#: src/settings_window/apply.rs:335
 msgid "Could Not Save Custom Headers"
 msgstr "Impossibile salvare le intestazioni personalizzate"
+
+#: src/settings_window/apply.rs:355
+msgid "Could Not Save Client Certificate"
+msgstr "Impossibile salvare il certificato client"
 
 #: src/settings_window/behavior.rs:53
 msgid "Uploads"
@@ -7649,95 +8244,201 @@ msgstr "All'avvio di Mimick, controlla"
 
 #: src/settings_window/behavior.rs:191
 msgid "Folders can choose their own in Folder Rules."
-msgstr "Le cartelle possono avere impostazioni personalizzate nelle Regole cartella."
+msgstr ""
+"Le cartelle possono avere impostazioni personalizzate nelle Regole cartella."
 
-#: src/settings_window/connectivity.rs:75
+#: src/settings_window/connectivity.rs:82
 msgid "Internal URL (LAN)"
 msgstr "URL interno (LAN)"
 
-#: src/settings_window/connectivity.rs:77
+#: src/settings_window/connectivity.rs:84
 msgid "External URL (WAN)"
 msgstr "URL esterno (WAN)"
 
-#: src/settings_window/connectivity.rs:101
+#: src/settings_window/connectivity.rs:108
 msgid "Not tested yet"
 msgstr "Non ancora testato"
 
-#: src/settings_window/connectivity.rs:104
+#: src/settings_window/connectivity.rs:111
 msgid "Test Connection"
 msgstr "Verifica connessione"
 
-#: src/settings_window/connectivity.rs:107
+#: src/settings_window/connectivity.rs:114
 msgid "Save and Connect"
 msgstr "Salva e connetti"
 
-#: src/settings_window/connectivity.rs:111 setup/dev.nicx.mimick.desktop:16
+#: src/settings_window/connectivity.rs:118 setup/dev.nicx.mimick.desktop:16
 msgid "Open Library"
 msgstr "Apri libreria"
 
-#: src/settings_window/connectivity.rs:139
+#: src/settings_window/connectivity.rs:146
 msgid "API Key"
 msgstr "Chiave API"
 
-#: src/settings_window/connectivity.rs:158
+#: src/settings_window/connectivity.rs:165
 msgid "Custom Proxy Headers"
 msgstr "Intestazioni proxy personalizzate"
 
-#: src/settings_window/connectivity.rs:174
+#: src/settings_window/connectivity.rs:181
 msgid "Optional HTTP headers for reverse proxies (e.g. Cloudflare Access)"
 msgstr "Intestazioni HTTP opzionali per reverse proxy (es. Cloudflare Access)"
 
-#: src/settings_window/connectivity.rs:177
+#: src/settings_window/connectivity.rs:184
 msgid "1 header configured"
 msgstr "1 intestazione configurata"
 
-#: src/settings_window/connectivity.rs:179
+#: src/settings_window/connectivity.rs:186
 msgid "headers configured"
 msgstr "intestazioni configurate"
 
-#: src/settings_window/connectivity.rs:229
+#: src/settings_window/connectivity.rs:236
 msgid "Remove header"
 msgstr "Rimuovi intestazione"
 
-#: src/settings_window/connectivity.rs:256
+#: src/settings_window/connectivity.rs:263
 msgid "Add Header…"
 msgstr "Aggiungi intestazione…"
 
-#: src/settings_window/connectivity.rs:279
+#: src/settings_window/connectivity.rs:286
 msgid "Paste from clipboard"
 msgstr "Incolla dagli appunti"
 
-#: src/settings_window/connectivity.rs:353
+#: src/settings_window/connectivity.rs:360
 msgid "Header Name"
 msgstr "Nome intestazione"
 
-#: src/settings_window/connectivity.rs:364
+#: src/settings_window/connectivity.rs:371
 msgid "Secret / Value"
 msgstr "Segreto / Valore"
 
-#: src/settings_window/connectivity.rs:381
+#: src/settings_window/connectivity.rs:388
 msgid "Scope"
 msgstr "Ambito"
 
-#: src/settings_window/connectivity.rs:406
+#: src/settings_window/connectivity.rs:413
 msgid "Add Custom Header"
 msgstr "Aggiungi intestazione personalizzata"
 
-#: src/settings_window/connectivity.rs:500
+#: src/settings_window/connectivity.rs:507
 msgid "LAN URL"
 msgstr "URL LAN"
 
-#: src/settings_window/connectivity.rs:501
+#: src/settings_window/connectivity.rs:508
 msgid "WAN URL"
 msgstr "URL WAN"
 
-#: src/settings_window/form.rs:134
+#: src/settings_window/connectivity/mtls_ui.rs:51
+msgid "Client Certificate & TLS (mTLS)"
+msgstr "Certificato client e TLS (mTLS)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:58
+msgid "Client Certificate"
+msgstr "Certificato client"
+
+#: src/settings_window/connectivity/mtls_ui.rs:59
+msgid "Private Key (PEM)"
+msgstr "Chiave privata (PEM)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:60
+msgid "Custom CA Certificate"
+msgstr "Certificato CA personalizzato"
+
+#: src/settings_window/connectivity/mtls_ui.rs:103
+msgid "Enable Custom TLS / Client Certificate"
+msgstr "Abilita TLS personalizzato / certificato client"
+
+#: src/settings_window/connectivity/mtls_ui.rs:109
+msgid "Certificate Password"
+msgstr "Password del certificato"
+
+#: src/settings_window/connectivity/mtls_ui.rs:113
+msgid "Allow Self-Signed Server Certificates"
+msgstr "Consenti certificati server autofirmati"
+
+#: src/settings_window/connectivity/mtls_ui.rs:115
+msgid "Skip certificate chain verification on the selected route"
+msgstr "Salta la verifica della catena di certificati sul percorso selezionato"
+
+#: src/settings_window/connectivity/mtls_ui.rs:134
+msgid "Route Scope"
+msgstr "Ambito percorso"
+
+#: src/settings_window/connectivity/mtls_ui.rs:147
+msgid "Certificate Format"
+msgstr "Formato certificato"
+
+#: src/settings_window/connectivity/mtls_ui.rs:164
+msgid "Remove file"
+msgstr "Rimuovi file"
+
+#: src/settings_window/connectivity/mtls_ui.rs:193
+#: src/settings_window/connectivity/mtls_ui.rs:206
+msgid "None (optional)"
+msgstr "Nessuno (facoltativo)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:198
+msgid "Optional if private key is included in the certificate PEM file"
+msgstr "Facoltativo se la chiave privata è inclusa nel file PEM del certificato"
+
+#: src/settings_window/connectivity/mtls_ui.rs:213
+msgid "Optional PKCS#12 / PEM client certificate or custom CA for WAN/LAN"
+msgstr "Certificato client PKCS#12 / PEM o CA personalizzata facoltativi per WAN/LAN"
+
+#: src/settings_window/connectivity/mtls_ui.rs:218
+#, rust-format
+msgid "{cert} ({scope})"
+msgstr "{cert} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:223
+#, rust-format
+msgid "CA: {ca} ({scope})"
+msgstr "CA: {ca} ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:228
+#, rust-format
+msgid "Self-signed allowed ({scope})"
+msgstr "Autofirmati consentiti ({scope})"
+
+#: src/settings_window/connectivity/mtls_ui.rs:296
+msgid "Select Client Certificate"
+msgstr "Seleziona certificato client"
+
+#: src/settings_window/connectivity/mtls_ui.rs:326
+msgid "Select Private Key (PEM)"
+msgstr "Seleziona chiave privata (PEM)"
+
+#: src/settings_window/connectivity/mtls_ui.rs:359
+msgid "Select Custom CA Certificate"
+msgstr "Seleziona certificato CA personalizzato"
+
+#: src/settings_window/connectivity/mtls_ui.rs:374
+msgid "Invalid CA Certificate"
+msgstr "Certificato CA non valido"
+
+#: src/settings_window/connectivity/mtls_ui.rs:438
+msgid "Could Not Read File"
+msgstr "Impossibile leggere il file"
+
+#: src/settings_window/connectivity/mtls_ui.rs:448
+msgid "Certificate file exceeds the 2 MB size limit."
+msgstr "Il file del certificato supera il limite di dimensione di 2 MB."
+
+#: src/settings_window/connectivity/mtls_ui.rs:452
+msgid "The selected certificate file is empty."
+msgstr "Il file del certificato selezionato è vuoto."
+
+#: src/settings_window/form.rs:140
 msgid "Invalid Internal URL"
 msgstr "URL interno non valido"
 
-#: src/settings_window/form.rs:139
+#: src/settings_window/form.rs:145
 msgid "Invalid External URL"
 msgstr "URL esterno non valido"
+
+#: src/settings_window/form.rs:151
+#: src/settings_window/wiring/connectivity_wiring.rs:89
+msgid "Invalid Client Certificate / TLS"
+msgstr "Certificato client / TLS non valido"
 
 #: src/settings_window/library.rs:71
 msgid "Open Map Places in a Full Grid"
@@ -7785,7 +8486,8 @@ msgstr "Adatta le miniature ai riquadri"
 
 #: src/settings_window/library.rs:116
 msgid "Preview and Full Size thumbnails use far less memory."
-msgstr "Le miniature Anteprima e Dimensione intera utilizzano molta meno memoria."
+msgstr ""
+"Le miniature Anteprima e Dimensione intera utilizzano molta meno memoria."
 
 #: src/settings_window/library.rs:132
 msgid "Date Headings"
@@ -7828,8 +8530,12 @@ msgid "Full RAW Decoding"
 msgstr "Decodifica RAW completa"
 
 #: src/settings_window/library.rs:177
-msgid "Uses the sensor data, not the embedded preview, with every colour the camera recorded. Slower, and uses more memory."
-msgstr "Utilizza i dati del sensore, non l'anteprima incorporata, con tutti i colori registrati dalla fotocamera. Più lenta e richiede più memoria."
+msgid ""
+"Uses the sensor data, not the embedded preview, with every colour the camera "
+"recorded. Slower, and uses more memory."
+msgstr ""
+"Utilizza i dati del sensore, non l'anteprima incorporata, con tutti i colori "
+"registrati dalla fotocamera. Più lenta e richiede più memoria."
 
 #: src/settings_window/library.rs:182
 msgid "Keep Decoded RAW Files"
@@ -7844,8 +8550,12 @@ msgid "Cache Files on Disk"
 msgstr "Memorizza file nella cache su disco"
 
 #: src/settings_window/library.rs:207
-msgid "Save thumbnails, previews, and local metadata. Turn off to load directly from the server."
-msgstr "Salva miniature, anteprime e metadati locali. Disattiva per caricare direttamente dal server."
+msgid ""
+"Save thumbnails, previews, and local metadata. Turn off to load directly "
+"from the server."
+msgstr ""
+"Salva miniature, anteprime e metadati locali. Disattiva per caricare "
+"direttamente dal server."
 
 #: src/settings_window/library.rs:212
 msgid "Cache Limit (MB)"
@@ -7869,7 +8579,9 @@ msgstr "Svuota cache"
 
 #: src/settings_window/library.rs:254
 msgid "Free cached thumbnails and metadata. Offline albums are kept."
-msgstr "Libera le miniature e i metadati nella cache. Gli album offline vengono conservati."
+msgstr ""
+"Libera le miniature e i metadati nella cache. Gli album offline vengono "
+"conservati."
 
 #: src/settings_window/library.rs:270
 msgid "Offline Albums"
@@ -7913,13 +8625,15 @@ msgstr "Libreria (nessun album)"
 #: src/settings_window/mod.rs:123
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so the API key was stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so the API key "
+"was stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Le impostazioni sono state salvate, ma il portachiavi di sistema non è disponibile, quindi la chiave API è stata memorizzata in {path}.\n"
+"Le impostazioni sono state salvate, ma il portachiavi di sistema non è "
+"disponibile, quindi la chiave API è stata memorizzata in {path}.\n"
 "\n"
 "Il file è leggibile solo dal proprio account utente ma non è crittografato.\n"
 "\n"
@@ -7928,41 +8642,60 @@ msgstr ""
 #: src/settings_window/mod.rs:138
 #, rust-format
 msgid ""
-"Settings were saved, but the system keyring is unavailable, so custom proxy headers were stored in {path}.\n"
+"Settings were saved, but the system keyring is unavailable, so custom proxy "
+"headers were stored in {path}.\n"
 "\n"
 "The file is readable only by your user account but is not encrypted.\n"
 "\n"
 "See: {url}"
 msgstr ""
-"Le impostazioni sono state salvate, ma il portachiavi di sistema non è disponibile, quindi le intestazioni proxy personalizzate sono state memorizzate in {path}.\n"
+"Le impostazioni sono state salvate, ma il portachiavi di sistema non è "
+"disponibile, quindi le intestazioni proxy personalizzate sono state "
+"memorizzate in {path}.\n"
 "\n"
 "Il file è leggibile solo dal proprio account utente ma non è crittografato.\n"
 "\n"
 "Consultare: {url}"
 
-#: src/settings_window/mod.rs:152
+#: src/settings_window/mod.rs:153
+#, rust-format
+msgid ""
+"Settings were saved, but the system keyring is unavailable, so the client "
+"certificate password was stored in {path}.\n"
+"\n"
+"The file is readable only by your user account but is not encrypted.\n"
+"\n"
+"See: {url}"
+msgstr ""
+"Le impostazioni sono state salvate, ma il portachiavi di sistema non è disponibile, quindi la password del certificato client è stata memorizzata in {path}.\n"
+"\n"
+"Il file è leggibile solo dal proprio account utente ma non è crittografato.\n"
+"\n"
+"Consultare: {url}"
+
+#: src/settings_window/mod.rs:167
 msgid "No successful sync yet"
 msgstr "Nessuna sincronizzazione completata finora"
 
-#: src/settings_window/mod.rs:162
+#: src/settings_window/mod.rs:177
 msgid "Less than a minute ago"
 msgstr "Meno di un minuto fa"
 
-#: src/settings_window/mod.rs:168
+#: src/settings_window/mod.rs:183
 #, rust-format
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "{n} minuto fa"
 msgstr[1] "{n} minuti fa"
 
-#: src/settings_window/mod.rs:172
+#: src/settings_window/mod.rs:187
 #, rust-format
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "{n} ora fa"
 msgstr[1] "{n} ore fa"
 
-#: src/settings_window/mod.rs:175
+#: src/settings_window/mod.rs:190
 #, rust-format
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
@@ -8086,7 +8819,9 @@ msgstr "In attesa di Immich"
 
 #: src/settings_window/status_poll.rs:237
 msgid "Failed uploads retry when the server is reachable."
-msgstr "I caricamenti non riusciti verranno riprovati quando il server sarà raggiungibile."
+msgstr ""
+"I caricamenti non riusciti verranno riprovati quando il server sarà "
+"raggiungibile."
 
 #: src/settings_window/status_poll.rs:246
 #, rust-format
@@ -8171,7 +8906,8 @@ msgstr "Sovrascrivi posizione esistente"
 
 #: src/settings_window/watch_folders/location_rows.rs:55
 msgid "Replace GPS coordinates even when a photo already has a location."
-msgstr "Sostituisci le coordinate GPS anche quando una foto ha già una posizione."
+msgstr ""
+"Sostituisci le coordinate GPS anche quando una foto ha già una posizione."
 
 #: src/settings_window/watch_folders/location_rows.rs:184
 msgid "Tag newly added files with this device's location."
@@ -8303,16 +9039,21 @@ msgid "2. Add an API key"
 msgstr "2. Aggiungi una chiave API"
 
 #: src/settings_window/wiring.rs:168
-msgid "In Immich: Account Settings → API Keys. The guide lists the permissions."
-msgstr "In Immich: Impostazioni account → Chiavi API. La guida elenca i permessi."
+msgid ""
+"In Immich: Account Settings → API Keys. The guide lists the permissions."
+msgstr ""
+"In Immich: Impostazioni account → Chiavi API. La guida elenca i permessi."
 
 #: src/settings_window/wiring.rs:171
 msgid "3. Save and Connect"
 msgstr "3. Salva e connetti"
 
 #: src/settings_window/wiring.rs:173
-msgid "Your library opens next. To back up a folder too, add it under Watch Folders."
-msgstr "Successivamente si aprirà la libreria. Per eseguire anche il backup di una cartella, aggiungila in Cartelle monitorate."
+msgid ""
+"Your library opens next. To back up a folder too, add it under Watch Folders."
+msgstr ""
+"Successivamente si aprirà la libreria. Per eseguire anche il backup di una "
+"cartella, aggiungila in Cartelle monitorate."
 
 #: src/settings_window/wiring.rs:193
 msgid "Guide"
@@ -8336,15 +9077,15 @@ msgstr "{name} non raggiungibile"
 msgid "Couldn't reach Immich at either address"
 msgstr "Impossibile raggiungere Immich a entrambi gli indirizzi"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:78
+#: src/settings_window/wiring/connectivity_wiring.rs:99
 msgid "Testing…"
 msgstr "Test in corso…"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:175
+#: src/settings_window/wiring/connectivity_wiring.rs:209
 msgid "Invalid Selection"
 msgstr "Selezione non valida"
 
-#: src/settings_window/wiring/connectivity_wiring.rs:176
+#: src/settings_window/wiring/connectivity_wiring.rs:210
 msgid "At least one URL (Internal or External) must be enabled."
 msgstr "Almeno un URL (interno o esterno) deve essere abilitato."
 
@@ -8394,15 +9135,20 @@ msgstr "Seleziona cartella monitorata"
 
 #: src/settings_window/wiring/library_wiring.rs:69
 msgid "Turn on Cache Files on Disk to save albums offline"
-msgstr "Attiva «Memorizza file nella cache su disco» per salvare gli album offline"
+msgstr ""
+"Attiva «Memorizza file nella cache su disco» per salvare gli album offline"
 
 #: src/settings_window/wiring/library_wiring.rs:86
 msgid "Clear Offline Albums?"
 msgstr "Svuotare gli album offline?"
 
 #: src/settings_window/wiring/library_wiring.rs:88
-msgid "Removes all locally saved offline album copies from cache storage. Your photos on Immich are not affected."
-msgstr "Rimuove tutte le copie locali degli album offline dall'archiviazione della cache. Le tue foto su Immich non vengono toccate."
+msgid ""
+"Removes all locally saved offline album copies from cache storage. Your "
+"photos on Immich are not affected."
+msgstr ""
+"Rimuove tutte le copie locali degli album offline dall'archiviazione della "
+"cache. Le tue foto su Immich non vengono toccate."
 
 #: src/settings_window/wiring/library_wiring.rs:108
 msgid "Could Not Clear Offline Albums"
@@ -8475,11 +9221,16 @@ msgstr "Mimick"
 
 #: setup/dev.nicx.mimick.desktop:3
 msgid "Unofficial Immich desktop client and auto-sync agent"
-msgstr "Client desktop e agente di sincronizzazione automatica non ufficiale per Immich"
+msgstr ""
+"Client desktop e agente di sincronizzazione automatica non ufficiale per "
+"Immich"
 
 #: setup/dev.nicx.mimick.desktop:10
-msgid "Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
-msgstr "Foto;Fotografie;Immagini;Video;Sync;Sincronizzazione;Backup;Carica;Caricamento;Immich;Galleria;Self-hosted;"
+msgid ""
+"Photo;Photos;Picture;Video;Sync;Backup;Upload;Immich;Gallery;Self-hosted;"
+msgstr ""
+"Foto;Fotografie;Immagini;Video;Sync;Sincronizzazione;Backup;Carica;Caricamento;Immich;Galleria;Self-"
+"hosted;"
 
 #: setup/dev.nicx.mimick.desktop:24
 msgid "Upload with Mimick"
@@ -8490,32 +9241,63 @@ msgid "Back up and browse your photos"
 msgstr "Esegui il backup ed esplora le tue foto"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:17
-msgid "Mimick is a native Linux desktop client for self-hosted Immich servers. It monitors your folders in the background and automatically syncs photos and videos to your server."
-msgstr "Mimick è un client desktop nativo per Linux per server Immich self-hosted. Monitora le cartelle in background e sincronizza automaticamente foto e video sul server."
+msgid ""
+"Mimick is a native Linux desktop client for self-hosted Immich servers. It "
+"monitors your folders in the background and automatically syncs photos and "
+"videos to your server."
+msgstr ""
+"Mimick è un client desktop nativo per Linux per server Immich self-hosted. "
+"Monitora le cartelle in background e sincronizza automaticamente foto e "
+"video sul server."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:20
-msgid "Per-folder sync methods: upload only, download only, or full bidirectional sync with optional deletion mirroring."
-msgstr "Metodi di sincronizzazione per cartella: solo caricamento, solo scaricamento o sincronizzazione bidirezionale completa con mirroring opzionale delle eliminazioni."
+msgid ""
+"Per-folder sync methods: upload only, download only, or full bidirectional "
+"sync with optional deletion mirroring."
+msgstr ""
+"Metodi di sincronizzazione per cartella: solo caricamento, solo scaricamento "
+"o sincronizzazione bidirezionale completa con mirroring opzionale delle "
+"eliminazioni."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:22
-msgid "Built-in Library View for browsing your timeline, managing albums, and searching with Smart Search, OCR, and metadata filters."
-msgstr "Vista libreria integrata per esplorare la cronologia, gestire gli album ed eseguire ricerche con Ricerca intelligente, OCR e filtri sui metadati."
+msgid ""
+"Built-in Library View for browsing your timeline, managing albums, and "
+"searching with Smart Search, OCR, and metadata filters."
+msgstr ""
+"Vista libreria integrata per esplorare la cronologia, gestire gli album ed "
+"eseguire ricerche con Ricerca intelligente, OCR e filtri sui metadati."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:24
-msgid "SHA-1 deduplication, parallel upload workers, and offline retry queue for reliable transfers."
-msgstr "Deduplicazione SHA-1, processi di caricamento paralleli e coda di nuovi tentativi offline per trasferimenti affidabili."
+msgid ""
+"SHA-1 deduplication, parallel upload workers, and offline retry queue for "
+"reliable transfers."
+msgstr ""
+"Deduplicazione SHA-1, processi di caricamento paralleli e coda di nuovi "
+"tentativi offline per trasferimenti affidabili."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:26
-msgid "Environment-aware: automatically pauses on battery or metered connections. Configurable quiet hours and per-folder rules."
-msgstr "Consapevole dell'ambiente: si sospende automaticamente su batteria o connessioni a consumo. Ore di silenzio e regole per cartella configurabili."
+msgid ""
+"Environment-aware: automatically pauses on battery or metered connections. "
+"Configurable quiet hours and per-folder rules."
+msgstr ""
+"Consapevole dell'ambiente: si sospende automaticamente su batteria o "
+"connessioni a consumo. Ore di silenzio e regole per cartella configurabili."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:28
-msgid "Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak sandbox support."
-msgstr "Sviluppato in Rust con GTK4 e Libadwaita. Integrazione nell'area di notifica e supporto al sandbox Flatpak."
+msgid ""
+"Built in Rust with GTK4 and Libadwaita. System tray integration and Flatpak "
+"sandbox support."
+msgstr ""
+"Sviluppato in Rust con GTK4 e Libadwaita. Integrazione nell'area di notifica "
+"e supporto al sandbox Flatpak."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:31
-msgid "Mimick is a community-developed client and is not affiliated with or endorsed by the Immich project."
-msgstr "Mimick è un client sviluppato dalla comunità e non è affiliato né approvato dal progetto Immich."
+msgid ""
+"Mimick is a community-developed client and is not affiliated with or "
+"endorsed by the Immich project."
+msgstr ""
+"Mimick è un client sviluppato dalla comunità e non è affiliato né approvato "
+"dal progetto Immich."
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:38
 msgid "Library View - Photos page with sidebar"
@@ -8539,7 +9321,9 @@ msgstr "Ricerca OCR per il testo all'interno delle immagini"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:63
 msgid "Album sync dialog with upload and download actions"
-msgstr "Finestra di dialogo di sincronizzazione dell'album con azioni di caricamento e scaricamento"
+msgstr ""
+"Finestra di dialogo di sincronizzazione dell'album con azioni di caricamento "
+"e scaricamento"
 
 #: setup/metainfo/dev.nicx.mimick.metainfo.xml:68
 msgid "Settings - Server connection and watch folders"
@@ -8566,7 +9350,8 @@ msgstr "Pagina di stato con dashboard sull'integrità della sincronizzazione"
 #~ msgstr "Aggiungi posizione"
 
 #~ msgid "Free the space now. Thumbnails reload as you browse."
-#~ msgstr "Libera spazio adesso. Le miniature si ricaricano durante l'esplorazione."
+#~ msgstr ""
+#~ "Libera spazio adesso. Le miniature si ricaricano durante l'esplorazione."
 
 #~ msgid "Copy"
 #~ msgstr "Copia"
@@ -8667,9 +9452,6 @@ msgstr "Pagina di stato con dashboard sull'integrità della sincronizzazione"
 #~ msgid "Could not determine current user ID."
 #~ msgstr "Impossibile determinare l'ID utente corrente."
 
-#~ msgid "Import Paths"
-#~ msgstr "Percorsi di importazione"
-
 #~ msgid "One path per line."
 #~ msgstr "Un percorso per riga."
 
@@ -8748,9 +9530,6 @@ msgstr "Pagina di stato con dashboard sull'integrità della sincronizzazione"
 #~ msgid "New user"
 #~ msgstr "Nuovo utente"
 
-#~ msgid "No matching users."
-#~ msgstr "Nessun utente corrispondente."
-
 #~ msgid "Deleted"
 #~ msgstr "Eliminato"
 
@@ -8766,7 +9545,9 @@ msgstr "Pagina di stato con dashboard sull'integrità della sincronizzazione"
 #~ msgid "This permanently deletes the user and their assets."
 #~ msgstr "Elimina definitivamente l'utente e i suoi elementi."
 
-#~ msgid "This schedules the user for deletion. You can restore them before cleanup runs."
+#~ msgid ""
+#~ "This schedules the user for deletion. You can restore them before cleanup "
+#~ "runs."
 #~ msgstr "Pianifica l'eliminazione. Ripristinabile prima della pulizia."
 
 #~ msgid "Could Not Delete User"

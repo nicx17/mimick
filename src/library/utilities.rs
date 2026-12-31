@@ -108,7 +108,7 @@ pub(super) fn header_actions(ui: &Rc<LibraryWindowUi>, source: &LibrarySource) -
         LibrarySource::MissingLocation { range } => {
             let detail = controls::range_text(range);
             super::source_header::set_details(&ui.header, detail.into_iter().collect());
-            vec![controls::dates_button(ui, range)]
+            vec![controls::dates_button(ui, range), track_button(ui)]
         }
         LibrarySource::UnusualDates { which } => {
             let detail = controls::odd_dates_text(*which);
@@ -163,13 +163,54 @@ pub(super) fn after_fixing(
     let ui = ui.clone();
     Rc::new(move || {
         then();
-        if matches!(
-            current(&ui),
-            Some(Utility::MissingLocation | Utility::UnusualDates)
-        ) {
-            super::actions::remove_assets_from_grid(&ui, &ids);
-        }
+        remove_fixed_if_utility(&ui, &ids);
     })
+}
+
+pub(super) fn remove_fixed_if_utility(ui: &Rc<LibraryWindowUi>, ids: &[String]) {
+    if matches!(
+        current(ui),
+        Some(Utility::MissingLocation | Utility::UnusualDates)
+    ) {
+        super::actions::remove_assets_from_grid(ui, ids);
+    }
+}
+
+fn track_button(ui: &Rc<LibraryWindowUi>) -> gtk::Widget {
+    let button = gtk::Button::builder()
+        .child(
+            &libadwaita::ButtonContent::builder()
+                .icon_name("document-open-symbolic")
+                .label(gettext("Import Track"))
+                .can_shrink(true)
+                .build(),
+        )
+        .tooltip_text(gettext("Geotag photos from a GPX or GeoJSON track"))
+        .valign(gtk::Align::Center)
+        .build();
+    button.connect_clicked(clone!(
+        #[weak]
+        ui,
+        move |_| launch_utility_track_geotagger(&ui)
+    ));
+    button.upcast()
+}
+
+fn launch_utility_track_geotagger(ui: &Rc<LibraryWindowUi>) {
+    if ui.grid.selection.selection().size() > 0 {
+        super::bulk_more::geotag_selected_from_track(ui);
+        return;
+    }
+    let all_owned: Vec<AssetObject> = (0..ui.grid.model.n_items())
+        .filter_map(|i| ui.grid.model.item(i).and_downcast::<AssetObject>())
+        .filter(|item| super::actions::is_mine(ui, item) && !item.remote_id().is_empty())
+        .collect();
+    if all_owned.is_empty() {
+        ui.toasts
+            .add_toast(libadwaita::Toast::new(&gettext("No photos to geotag")));
+        return;
+    }
+    super::bulk_more::open_track_geotagger(ui, all_owned, false);
 }
 
 /// Large Files' header: the listed files' combined size beside their count.

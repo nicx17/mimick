@@ -291,6 +291,17 @@ Under the coordinates, **Place** names the spot as Immich's place data knows it,
 
 **Save** sends the location to Immich for every chosen photo. Immich fills in the city and country shortly after, once it has looked the place up.
 
+### Geotagging from a GPX or GeoJSON Track
+
+If you recorded a walk, trip, or drive with a GPS logger or phone app while shooting on a camera without GPS, Mimick can match photo timestamps against the track:
+
+1. Select photos in any view and choose **Geotag from Track…** from the selection bar's **⋯** (**More actions**) menu, or open **Utilities → Missing Location** and click **Import Track** in the header (which acts on your selection if any, or all loaded photos in the list).
+2. Choose a **GPX** (`.gpx`) or **GeoJSON** (`.geojson` / `.json`) file containing timestamped track points.
+3. Review the **live map preview** (showing the recorded track line and matched photo pins, with a corner button to toggle **Hybrid** satellite view) and adjust alignment if needed:
+    * **Time Zone & Clock Offset**: Keep **Use photo timestamp as-is (UTC)** when your photos already carry accurate UTC instants, or pick a **Camera Time Zone** to re-interpret naive camera wall-clock times, plus **Clock Offset** (`± hours / minutes / seconds`) if the camera clock had drifted.
+    * **Matching Rules**: Configure **Max Interpolation Gap** (largest time gap bridged linearly between two GPS fixes), **Track Endpoint Tolerance** (snapping photos taken slightly before or after the track), and **Skip Already Geotagged Photos**.
+4. Click any row under **Preview Matches** to focus that photo's interpolated spot on the map, untick individual photos you want to exclude, and press **Apply** to update their locations on Immich.
+
 ---
 
 ## Selection Mode
@@ -319,7 +330,7 @@ In selection mode:
 - **Move to trash** — moves selected remote assets to the Immich trash after a confirmation dialog. They can be restored from the [Trash](#trash) view or the Immich web UI. Local copies in your watch folders are kept, and local-only assets are skipped (the dialog says how many).
 - **Clear** — deselects all items without taking action
 
-The **⋯** (More actions) menu holds **Edit Description…**, which gives every selected photo you own the same description, **Edit Tags…**, which tags or untags every selected photo you own (on Immich v4.0.0+, tags already on the selection are pre-checked with All/Some/None states and applied in bulk; older v3 servers show Add and Remove buttons per tag), **Set Rating…**, which sets or clears the star rating across selected owned photos, and **Refresh Faces**, **Refresh Metadata**, **Refresh Thumbnails**, and **Refresh Video**, which ask Immich to redo that work on them (needs `job.create`).
+The **⋯** (More actions) menu holds **Geotag from Track…** (matches selected photos to a GPX or GeoJSON track; see [Geotagging from a GPX or GeoJSON Track](#geotagging-from-a-gpx-or-geojson-track)), **Export for Sharing…**, **Edit Description…**, which gives every selected photo you own the same description, **Edit Tags…**, which tags or untags every selected photo you own (on Immich v4.0.0+, tags already on the selection are pre-checked with All/Some/None states and applied in bulk; older v3 servers show Add and Remove buttons per tag), **Set Rating…**, which sets or clears the star rating across selected owned photos, **Link as Live Photo**, and **Refresh Faces**, **Refresh Metadata**, **Refresh Thumbnails**, and **Refresh Video**, which ask Immich to redo that work on them (needs `job.create`).
 
 **Ctrl+A** selects every photo in the view, not only the ones scrolled to so far: Photos loads its remaining months, and albums, search, and other views their remaining pages, then selects them all.
 
