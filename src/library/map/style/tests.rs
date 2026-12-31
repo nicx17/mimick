@@ -62,6 +62,9 @@ fn parse_without_gtk(style: &Value) -> Result<(), String> {
         )
     };
     if renderer.is_null() {
+        if error.is_null() {
+            return Err("shumate_vector_renderer_new returned null without error".to_string());
+        }
         let error: glib::Error = unsafe { glib::Error::from_glib_full(error) };
         return Err(error.to_string());
     }

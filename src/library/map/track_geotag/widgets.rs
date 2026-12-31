@@ -55,26 +55,28 @@ pub(super) fn build_widgets(
     has_existing_locations: bool,
 ) -> TrackDialogWidgets {
     let apply_btn = suggested_apply_button();
-    let track_row = build_track_file_row();
+    let (track_row, summary_label, progress) = (
+        build_track_file_row(),
+        dim_caption_label(),
+        build_progress_bar(),
+    );
     let (map_overlay, map, marker_layer) = build_preview_map(api, base_style, appearance);
     let (zones, zone_row) = build_camera_zone_row();
     let offsets = build_offset_rows();
     let rules = build_rule_rows(has_existing_locations);
-    let summary_label = dim_caption_label();
     let (matches_group, matches_list) = build_matches_group();
-    let progress = build_progress_bar();
-    let content = assemble_dialog_body(
-        &track_row,
-        &map_overlay,
-        (&zone_row, &offsets.0, &offsets.1, &offsets.2),
-        (&rules.0, &rules.1, &rules.2),
-        &summary_label,
-        &matches_group,
-        &progress,
-    );
-    let dialog = wrap_dialog_shell(subtitle, &content, &apply_btn);
+    let content = assemble_dialog_body(DialogBodyParts {
+        track_row: &track_row,
+        map_overlay: &map_overlay,
+        zone_row: &zone_row,
+        offsets: &offsets,
+        rules: &rules,
+        summary_label: &summary_label,
+        matches_group: &matches_group,
+        progress: &progress,
+    });
     TrackDialogWidgets {
-        dialog,
+        dialog: wrap_dialog_shell(subtitle, &content, &apply_btn),
         apply_btn,
         track_row,
         map_overlay,
@@ -322,34 +324,37 @@ fn build_expander(title: &str, subtitle: &str, rows: &[&gtk::Widget]) -> adw::Ex
     expander
 }
 
-fn assemble_dialog_body(
-    track_row: &adw::ActionRow,
-    map_overlay: &gtk::Overlay,
-    time_rows: (&adw::ComboRow, &adw::SpinRow, &adw::SpinRow, &adw::SpinRow),
-    rule_rows: (&adw::ComboRow, &adw::ComboRow, &adw::SwitchRow),
-    summary_label: &gtk::Label,
-    matches_group: &adw::PreferencesGroup,
-    progress: &gtk::ProgressBar,
-) -> gtk::Box {
+struct DialogBodyParts<'a> {
+    track_row: &'a adw::ActionRow,
+    map_overlay: &'a gtk::Overlay,
+    zone_row: &'a adw::ComboRow,
+    offsets: &'a (adw::SpinRow, adw::SpinRow, adw::SpinRow),
+    rules: &'a (adw::ComboRow, adw::ComboRow, adw::SwitchRow),
+    summary_label: &'a gtk::Label,
+    matches_group: &'a adw::PreferencesGroup,
+    progress: &'a gtk::ProgressBar,
+}
+
+fn assemble_dialog_body(parts: DialogBodyParts<'_>) -> gtk::Box {
     let file_group = adw::PreferencesGroup::new();
-    file_group.add(track_row);
+    file_group.add(parts.track_row);
     let timing_expander = build_expander(
         &gettext("Time Zone & Clock Offset"),
         &gettext("Align camera timestamps with the GPS track"),
         &[
-            time_rows.0.upcast_ref(),
-            time_rows.1.upcast_ref(),
-            time_rows.2.upcast_ref(),
-            time_rows.3.upcast_ref(),
+            parts.zone_row.upcast_ref(),
+            parts.offsets.0.upcast_ref(),
+            parts.offsets.1.upcast_ref(),
+            parts.offsets.2.upcast_ref(),
         ],
     );
     let rules_expander = build_expander(
         &gettext("Matching Rules"),
         &gettext("Interpolation gap and overwrite options"),
         &[
-            rule_rows.0.upcast_ref(),
-            rule_rows.1.upcast_ref(),
-            rule_rows.2.upcast_ref(),
+            parts.rules.0.upcast_ref(),
+            parts.rules.1.upcast_ref(),
+            parts.rules.2.upcast_ref(),
         ],
     );
     let options_group = adw::PreferencesGroup::new();
@@ -364,11 +369,11 @@ fn assemble_dialog_body(
         .margin_end(14)
         .build();
     body.append(&file_group);
-    body.append(map_overlay);
+    body.append(parts.map_overlay);
     body.append(&options_group);
-    body.append(progress);
-    body.append(summary_label);
-    body.append(matches_group);
+    body.append(parts.progress);
+    body.append(parts.summary_label);
+    body.append(parts.matches_group);
     body
 }
 
