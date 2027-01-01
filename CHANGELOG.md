@@ -27,6 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Included `libshumate` and satellite map tile caches in **Settings → Storage → Clear Cache** and automatic cache-limit pruning.
 - Expanded Photon place-search language matching to include Italian (`it`) and omit `lang` for other locales so native local-script names are returned.
 
+### Security
+
+- Restricted Immich HTTP clients (default and route-scoped mTLS/custom-TLS) to a strict **same-origin redirect policy** (matching scheme, host, and port, blocking cross-origin redirects and HTTPS-to-HTTP downgrades) while isolating unauthenticated map/geocoding requests onto a dedicated public client, preventing `x-api-key` and route-scoped custom headers from being forwarded on cross-origin redirects. Thanks to Ugur Celik ([@ucsurf](https://github.com/ucsurf)) for reporting this issue.
+
 ### Fixed
 
 - Fixed a `256 px` vs. `512 px` tile-size math mismatch between `map::cluster` and `libshumate`'s 512 px vector/satellite sources that caused **Show photos in this area** to capture 4× the visible area, doubled cluster merge radius on vector/satellite maps, and over-zoomed initial camera fitting by one level.

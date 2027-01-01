@@ -175,8 +175,10 @@ pub(super) struct AlbumSummary {
 
 /// Asynchronous Immich API client with failover and request serialization.
 pub struct ImmichApiClient {
-    /// Default HTTP client instance (also used for unscoped / third-party requests).
+    /// Default HTTP client for Immich server calls (enforces same-origin redirects).
     pub client: Client,
+    /// Unauthenticated HTTP client for public map tiles/styles and geocoding.
+    pub(super) public_client: Client,
     /// Optional route-scoped mTLS / custom-CA HTTP client.
     mtls_client: RwLock<Option<mtls_client::ScopedTlsClient>>,
     /// Configuration settings wrapper.
@@ -224,6 +226,7 @@ impl ImmichApiClient {
         custom_headers: Vec<crate::config::CustomHeader>,
     ) -> Self {
         let client = mtls_client::build_default_client();
+        let public_client = mtls_client::build_public_client();
 
         let int = internal_url.trim_end_matches('/').to_string();
         let ext = external_url.trim_end_matches('/').to_string();
@@ -236,6 +239,7 @@ impl ImmichApiClient {
 
         Self {
             client,
+            public_client,
             mtls_client: RwLock::new(None),
             settings: RwLock::new(ApiClientSettings {
                 internal_url: int,
@@ -476,6 +480,8 @@ where
 mod header_tests;
 #[cfg(test)]
 mod mtls_tests;
+#[cfg(test)]
+mod redirect_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

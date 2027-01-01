@@ -198,7 +198,7 @@ impl ImmichApiClient {
             return Err("Offline Mode is enabled".to_string());
         }
         let resp = self
-            .client
+            .public_client
             .get(url)
             .header(reqwest::header::USER_AGENT, MAP_USER_AGENT)
             .timeout(Duration::from_secs(15))
@@ -220,7 +220,7 @@ impl ImmichApiClient {
             return Err("Offline Mode is enabled".to_string());
         }
         let mut request = self
-            .client
+            .public_client
             .get(url)
             .header(reqwest::header::USER_AGENT, MAP_USER_AGENT)
             .timeout(Duration::from_secs(15));
