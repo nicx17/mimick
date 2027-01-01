@@ -2,11 +2,13 @@
 
 use std::time::Duration;
 
-use reqwest::Client;
+use reqwest::{Client, Url, redirect};
 
 use crate::config::{HeaderScope, MtlsCredentials};
 
 use super::{ImmichApiClient, PREVIEW_DOWNLOADS, THUMBNAIL_DOWNLOADS};
+
+const MAX_REDIRECT_HOPS: usize = 5;
 
 /// Paired route scope and configured HTTP client carrying mTLS identity / custom CA settings.
 #[derive(Clone)]
@@ -15,16 +17,57 @@ pub(super) struct ScopedTlsClient {
     pub(super) client: Client,
 }
 
-pub(super) fn base_client_builder() -> reqwest::ClientBuilder {
-    Client::builder()
+pub(super) fn is_same_origin(initial: &Url, next: &Url) -> bool {
+    next.scheme() == initial.scheme()
+        && next.host_str() == initial.host_str()
+        && next.port_or_known_default() == initial.port_or_known_default()
+}
+
+/// Only follow redirects on the exact origin of the initial request so `x-api-key`
+/// and route-scoped custom headers are never forwarded across hosts, ports, or HTTP downgrades.
+pub(super) fn same_origin_redirect_policy() -> redirect::Policy {
+    redirect::Policy::custom(|attempt| {
+        if attempt.previous().len() > MAX_REDIRECT_HOPS {
+            return attempt.error("too many redirects");
+        }
+        let Some(initial) = attempt.previous().first() else {
+            return attempt.stop();
+        };
+        if is_same_origin(initial, attempt.url()) {
+            attempt.follow()
+        } else {
+            attempt.stop()
+        }
+    })
+}
+
+fn shared_pool_builder() -> reqwest::ClientBuilder {
+    let builder = Client::builder()
         .connect_timeout(Duration::from_secs(15))
         .read_timeout(Duration::from_secs(60))
         .pool_max_idle_per_host(THUMBNAIL_DOWNLOADS + PREVIEW_DOWNLOADS)
-        .pool_idle_timeout(Duration::from_secs(90))
+        .pool_idle_timeout(Duration::from_secs(90));
+    #[cfg(test)]
+    let builder = builder.no_proxy();
+    builder
+}
+
+pub(super) fn base_client_builder() -> reqwest::ClientBuilder {
+    shared_pool_builder().redirect(same_origin_redirect_policy())
 }
 
 pub(super) fn build_default_client() -> Client {
-    base_client_builder().build().unwrap_or_default()
+    base_client_builder()
+        .build()
+        .expect("build default HTTP client")
+}
+
+/// Unauthenticated client for public map tiles/styles and geocoding (allows CDN redirects).
+pub(super) fn build_public_client() -> Client {
+    shared_pool_builder()
+        .redirect(redirect::Policy::limited(MAX_REDIRECT_HOPS))
+        .build()
+        .expect("build public HTTP client")
 }
 
 /// Build an HTTP client configured with `creds` (client certificate, custom CA, self-signed).

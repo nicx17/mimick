@@ -68,7 +68,7 @@ impl ImmichApiClient {
             return Err("Offline Mode is enabled".to_string());
         }
         let resp = self
-            .client
+            .public_client
             .get(photon_url(query, lang, bias))
             .header(reqwest::header::USER_AGENT, MAP_USER_AGENT)
             .timeout(Duration::from_secs(10))
